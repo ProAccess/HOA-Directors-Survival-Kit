@@ -974,11 +974,11 @@
             "reasons": [
                 "No consistent pattern could be inferred from the stored links."
             ],
-            "checked_at": "2026-10-10T14:58:08-07:00"
+            "checked_at": "2026-10-10T16:48:35-07:00"
         },
         "attempt": {
-            "on": "2026-10-10T14:58:08-07:00",
-            "evidence": 74,
+            "on": "2026-10-10T16:48:35-07:00",
+            "evidence": 79,
             "ai_used": true
         }
     }

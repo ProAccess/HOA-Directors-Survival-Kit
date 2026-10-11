@@ -273,7 +273,9 @@ abstract class AbstractAiClient implements AiClientInterface
     protected static function extractSelfAssessedConfidence(string $text): array
     {
         if (preg_match('/\R?-{2,3}\s*CONFIDENCE:\s*([01](?:\.\d+)?)\s*\|\s*(.*)\z/is', $text, $m)) {
-            $clean = trim(substr($text, 0, -mb_strlen($m[0])));
+            // The model often sets the marker off with a rule of its own ("---" on the line above). Left behind, that
+            // rule made the draft end in dashes, read as cut off, and capped at 0.3 (us/pa, 2026-10-10: 18 drafts).
+            $clean = self::stripTrailingMarkerDebris(trim(substr($text, 0, -mb_strlen($m[0]))));
             $confidence = max(0.0, min(1.0, (float)$m[1]));
             return [$clean, $confidence, trim((string)$m[2])];
         }
@@ -526,21 +528,9 @@ abstract class AbstractAiClient implements AiClientInterface
         }
 
         $stillTruncated = self::looksTruncated($suggestedText);
-        $confidence = $stillTruncated ? 0.3 : 0.75;
         $lengthExceeded = ($maxAllowedWords > 0 && $wordCount > $maxAllowedWords);
         $lengthBelowMinimum = ($minAllowedWords > 0 && $wordCount > 0 && $wordCount < $minAllowedWords);
-        if ($lengthExceeded) {
-            $confidence = min($confidence, 0.5);
-        }
-        if ($lengthBelowMinimum) {
-            $confidence = min($confidence, 0.6);
-        }
-        // The AI's own grounding self-assessment can only ever LOWER the mechanical score,
-        // never raise it above what truncation/length checks already established — it is an
-        // additional signal, not a replacement for the safety floor.
-        if ($selfConfidence !== null) {
-            $confidence = min($confidence, $selfConfidence);
-        }
+        $confidence = self::draftConfidence($suggestedText, $selfConfidence, $minWords, $maxWords);
 
         return [
             'ok' => true,
@@ -564,6 +554,25 @@ abstract class AbstractAiClient implements AiClientInterface
             'model' => $this->model,
             'request_id' => $result['request_id'] ?? '',
         ];
+    }
+
+    /**
+     * A draft's confidence before any check of its sources: 0.75 for complete text, 0.3 for text that reads as cut off,
+     * lower again when it misses its target length, and never above the AI's own grounding self-assessment, which can
+     * only lower the mechanical score. The one rule: drafting uses it, and so does re-scoring a saved draft whose text
+     * has since been repaired (legal_maint.php, checkRunRescoreRepairedDraft()).
+     */
+    public static function draftConfidence(string $text, ?float $selfConfidence, int $minWords = 0, int $maxWords = 0): float
+    {
+        $confidence = self::looksTruncated($text) ? 0.3 : 0.75;
+        $tolerance = self::targetLengthTolerance();
+        $wordCount = self::countWords($text);
+        $maxAllowedWords = $maxWords > 0 ? (int)ceil($maxWords * (1 + $tolerance)) : 0;
+        $minAllowedWords = $minWords > 0 ? (int)floor($minWords * (1 - $tolerance)) : 0;
+        if ($maxAllowedWords > 0 && $wordCount > $maxAllowedWords) $confidence = min($confidence, 0.5);
+        if ($minAllowedWords > 0 && $wordCount > 0 && $wordCount < $minAllowedWords) $confidence = min($confidence, 0.6);
+        if ($selfConfidence !== null) $confidence = min($confidence, $selfConfidence);
+        return $confidence;
     }
 
     protected static function targetLengthTolerance(): float

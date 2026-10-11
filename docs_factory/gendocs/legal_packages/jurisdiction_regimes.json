@@ -3144,8 +3144,9 @@
                         "on": "2026-10-04T15:26:21-07:00",
                         "carried_over": true
                     },
-                    "text_pages_searched_on": "2026-10-09T21:06:55-07:00",
-                    "text_pages_finder": 8
+                    "text_pages_searched_on": "2026-10-10T19:19:36-07:00",
+                    "text_pages_finder": 8,
+                    "text_pages_probed_on": "2026-10-10T19:19:36-07:00"
                 },
                 {
                     "key": "nonprofit_corp_general_duties",
@@ -3164,8 +3165,9 @@
                         "on": "2026-10-04T15:26:21-07:00",
                         "carried_over": true
                     },
-                    "text_pages_searched_on": "2026-10-09T21:07:06-07:00",
-                    "text_pages_finder": 8
+                    "text_pages_searched_on": "2026-10-10T19:19:49-07:00",
+                    "text_pages_finder": 8,
+                    "text_pages_probed_on": "2026-10-10T19:19:49-07:00"
                 }
             ],
             "verified_by": "person:1",

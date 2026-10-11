@@ -7806,6 +7806,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 confidence: s.discovery_confidence !== undefined && s.discovery_confidence !== '' ? Number(s.discovery_confidence) : null,
                 admissionStatus: String(s.admission_status || ''),
                 discoveredAt: String(s.discovered_at || ''),
+                textChanges: _srcOpenTextChanges(s),
             };
             _sourceDiscoveryActiveRowKey = '';
             state.reviewIndex = index;
@@ -8012,13 +8013,47 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 // Re-runs the free check so the accepted source leaves the list it is sitting in,
                 // rather than lingering until the operator thinks to press the button again.
                 await _runSourceIntegrityCheck(jKey);
+                return true;
             } catch (e) {
                 if (btn) {
                     btn.disabled = false;
                     btn.innerHTML = '<i class="fa fa-check"></i> Accept new text';
                 }
                 alert(_friendlyActionError('source_stamp', e.message));
+                return false;
             }
+        }
+
+        // A source's subjects whose cited wording changed since it was accepted, with what the comparison found.
+        function _srcOpenTextChanges(source) {
+            const td = (source && source.topic_discovery && typeof source.topic_discovery === 'object') ? source.topic_discovery : {};
+            return Object.entries(td).filter(([, e]) => e && e.verification && e.verification.change).map(([topic, e]) => {
+                const c = e.verification.change;
+                const review = c.ai_review || {};
+                return {
+                    topic,
+                    added: Number(c.words_added || 0),
+                    removed: Number(c.words_removed || 0),
+                    noticed: String(c.detected_at || '').slice(0, 10),
+                    verdict: String(review.verdict || ''),
+                    summary: String(review.summary || ''),
+                };
+            });
+        }
+
+        // The Review pane's 'Accept New Text': the same act as the report's link, from where the source is being read.
+        async function _srcReviewAcceptChangedText(btn) {
+            const proposal = _activeSourceDiscoveryProposal;
+            if (!proposal || proposal.mode !== 'accepted') return false;
+            const source = ((_srcAccordionState[proposal.jurisdiction] || {}).sources || [])[proposal.sourceIndex] || {};
+            // Accepting reloads the source list, which would drop edits typed here and not yet saved.
+            const coverageEdited = Object.entries(proposal.coverage || {}).some(([t, ticked]) => ticked !== _srcCoverageInitial(proposal, t));
+            if (coverageEdited || proposal.citation !== String(source.citation || '') || proposal.url !== String(source.url || '') || proposal.notes !== String(source.notes || '')) {
+                alert('This form has edits that are not saved yet. Click \'Save Changes\' first, then \'Accept New Text\'.');
+                return false;
+            }
+            if (await _srcAcceptChangedText(proposal.jurisdiction, proposal.sourceIndex, btn)) _returnFromSourceReview();
+            return false;
         }
 
         async function _srcMarkVerified(jKey, i) {
@@ -13536,6 +13571,24 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
         }
 
+        // What changed in the cited wording, above 'Accept New Text', so the decision is made with the facts in view.
+        function _srcReviewTextChangeHtml(proposal, show) {
+            const changes = show ? (proposal.textChanges || []) : [];
+            if (!changes.length) return '';
+            const verdictText = {
+                law_changed: 'An AI comparison of both readings judged this a change in the law\'s wording',
+                uncertain: 'An AI comparison of both readings could not tell whether the law changed or only how the page was read',
+            };
+            return '<div class="alert alert-info py-2 px-3 mb-3" style="font-size:0.85em">' +
+                '<strong><i class="fa fa-exchange-alt"></i> The wording of this section changed since it was accepted.</strong>' +
+                changes.map(c => '<div class="mt-1"><code>' + escapeHtml(c.topic) + '</code>: ' + c.added + ' word(s) added, ' + c.removed + ' removed' +
+                    (c.noticed ? ', first noticed ' + escapeHtml(c.noticed) : '') + '. ' +
+                    escapeHtml(verdictText[c.verdict] || 'The two readings have not been compared yet; the next \'Check Source Health\' compares them') +
+                    (c.summary ? ': ' + escapeHtml(c.summary) : '.') + '</div>').join('') +
+                '<div class="mt-1">Open the page with \'Link\' above and read the current section. If the guidance still holds against it, click \'Accept New Text\' below. If the guidance needs updating, accept the text and then redraft the topic in the Topics tab.</div>' +
+                '</div>';
+        }
+
         // One form for both uses: the pane above the list (a search result being reviewed) and, embedded,
         // inside an accepted source's own card.
         function _sourceReviewHtml(proposal, embedded) {
@@ -13557,7 +13610,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<div class="form-group mt-3 mb-2"><label>Source citation <span class="text-danger">*</span></label><input type="text" class="form-control form-control-sm" id="sourceDiscoveryReviewCitation" oninput="_srcReviewDraft(\'citation\', this.value)" value="' + escapeHtml(proposal.citation) + '"></div>' +
                 '<div class="form-group mb-2"><label>Source URL <small class="text-muted">(optional)</small> <button type="button" class="btn btn-sm btn-outline-primary py-0 ml-2" onclick="return _openSourceDiscoveryReviewLink()"><i class="fa fa-external-link-alt"></i> Link</button></label><input type="url" class="form-control form-control-sm" id="sourceDiscoveryReviewUrl" oninput="_srcReviewDraft(\'url\', this.value)" value="' + escapeHtml(proposal.url) + '"></div>' +
                 '<div class="form-group mb-3"><label>Notes <small class="text-muted">(optional)</small></label><textarea class="form-control form-control-sm" id="sourceDiscoveryReviewNotes" oninput="_srcReviewDraft(\'notes\', this.value)" rows="4">' + escapeHtml(proposal.notes) + '</textarea></div>' +
+                _srcReviewTextChangeHtml(proposal, isAccepted && !isRejectedWhole) +
                 '<button type="button" class="btn btn-sm btn-outline-secondary mr-2" title="Return without further changes." onclick="return _returnFromSourceReview()"><i class="fa fa-arrow-left"></i> Done</button>' +
+                (isAccepted && !isRejectedWhole && (proposal.textChanges || []).length ?
+                    '<button type="button" class="btn btn-sm btn-info mr-2" title="Record that you have read the current wording of this section and that the guidance still holds against it. From now on the source is measured against this wording. The citation and link are not changed." onclick="return _srcReviewAcceptChangedText(this)"><i class="fa fa-check"></i> Accept New Text</button>' : '') +
                 (isRejectedWhole ?
                     '<button type="button" class="btn btn-sm btn-outline-success mr-2" title="Restore this source to active status." onclick="return _restoreAcceptedSource()"><i class="fa fa-undo"></i> Restore</button>' :
                     '<button type="button" class="btn btn-sm btn-outline-danger mr-2" title="' + (isAccepted ? 'Mark this entire source as rejected. It stays on file but is treated as not in effect; you can restore it later.' : 'Do not add this source. This is remembered so it stays marked Rejected in the results list.') + '" onclick="return ' + (isAccepted ? '_rejectAcceptedSourceWhole()' : '_rejectSourceDiscoveryProposal()') + '"><i class="fa fa-ban"></i> Reject Source</button>') +

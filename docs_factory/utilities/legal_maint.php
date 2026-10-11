@@ -7160,6 +7160,13 @@ function loadCheckRun(string $jKey, string $layer): array
             if ($cleaned !== $value) $data['records'][$i][$field] = $cleaned;
         }
 
+        // The cap the debris caused outlives it too, so the draft is scored again by the rule it was drafted under.
+        $rescored = checkRunRescoreRepairedDraft($data['records'][$i]);
+        if ($rescored !== null) {
+            $data['records'][$i]['confidence'] = $rescored;
+            $data['records'][$i]['decision_notes'] = trim((string)($data['records'][$i]['decision_notes'] ?? '') . ' ' . CHECK_RUN_RESCORED_NOTE);
+        }
+
         // The warning outlives the defect it describes: once the debris is gone the text is
         // complete, and leaving the sentence in place reports a problem that no longer exists.
         $notes = (string)($data['records'][$i]['decision_notes'] ?? '');
@@ -7179,7 +7186,40 @@ function loadCheckRun(string $jKey, string $layer): array
     return $data;
 }
 
-// Most recent date any of the free source checks actually ran for this jurisdiction:
+const CHECK_RUN_RESCORED_NOTE = 'Confidence recalculated: a stray "---" left at the end of this draft made it read as cut off, which capped it at 0.3; the text is complete.';
+
+/**
+ * The confidence a draft awaiting review should carry once stray marker debris is gone, or null when it needs none.
+ *
+ * Drafting caps text that reads as cut off at 0.3. Until 2026-10-10 the model's own "---" above its confidence marker
+ * was left on the draft, so complete drafts were capped (us/pa: 18 awaiting review), and loading later removed the
+ * debris and its warning but kept the cap. Only an undecided draft at exactly 0.3 whose text is now complete is
+ * re-scored, by AbstractAiClient::draftConfidence() with the source caps its notes record; a decided draft keeps the
+ * score its reviewer saw. A draft written after the fix is never at 0.3 for this reason, and one already re-scored
+ * carries the note, so this changes nothing on a second load.
+ */
+function checkRunRescoreRepairedDraft(array $record): ?float
+{
+    if (strtolower((string)($record['record_stage'] ?? 'synthesis')) !== 'synthesis') return null;
+    if ((string)($record['decision'] ?? '') !== 'deferred') return null;
+    if (abs((float)($record['confidence'] ?? -1) - 0.3) > 1e-9) return null;
+    // Drafts from before the self-assessment existed were scored by older rules; their 0.3 cannot be read back.
+    if (!array_key_exists('ai_self_confidence', $record)) return null;
+    $notes = (string)($record['decision_notes'] ?? '');
+    if (str_contains($notes, CHECK_RUN_RESCORED_NOTE)) return null;
+    $text = (string)($record['recommended_text'] ?? '');
+    if ($text === '' || \HOAKit\AI\AbstractAiClient::looksTruncated($text)) return null;
+
+    $self = $record['ai_self_confidence'] === null ? null : (float)$record['ai_self_confidence'];
+    $params = (array)($record['adaptive_topic_parameters'] ?? []);
+    $confidence = \HOAKit\AI\AbstractAiClient::draftConfidence($text, $self, (int)($params['target_length_words_min'] ?? 0), (int)($params['target_length_words_max'] ?? 0));
+    // The source caps buildRecommendationWithClaudeFallback() applies, read back from the warnings it wrote.
+    if (empty($record['grounding_overridden'])) {
+        if (str_contains($notes, 'could not fetch full text')) $confidence = min($confidence, 0.3);
+        if (str_contains($notes, 'could not be matched to section')) $confidence = min($confidence, 0.6);
+    }
+    return abs($confidence - 0.3) > 1e-9 ? $confidence : null;
+}
 // per-source screening (link_checked_at) and the relevance run (checkRun.checked_at). The
 // structural check (part of "Check Source Health") has no run date of its own to
 // include - it is stateless, recomputed fresh from what is on file every time - so this is

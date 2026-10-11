@@ -1140,6 +1140,35 @@ class TemplateExpressionHandler
     }
 
     /**
+     * Every profile field formfields.json defines, as a blank variable when the profile lacks it.
+     *
+     * A profile saved before a field existed has no entry for it, and Symfony rejects an unknown variable outright, so a
+     * template testing a field added later (valueExists(some_new_field)) failed for every older profile. A
+     * field that is absent and a field left blank mean the same thing. Names formfields.json does not define still fail,
+     * so a typo in a template is still reported.
+     */
+    public static function withBlankProfileFields(array $variables): array
+    {
+        static $names = null;
+        if ($names === null) {
+            $names = [];
+            $data = json_decode((string)@file_get_contents(dirname(__DIR__) . '/formfields.json'), true);
+            foreach ((array)$data as $section => $fields) {
+                if (!is_array($fields) || in_array($section, ['setup', 'appearance'], true)) continue;
+                foreach ($fields as $name => $definition) {
+                    if (!is_string($name) || !is_array($definition) || !isset($definition['type'])) continue;
+                    if (str_starts_with($name, 'section') || str_starts_with($name, '_')) continue;
+                    $names[] = $name;
+                }
+            }
+        }
+        foreach ($names as $name) {
+            if (!array_key_exists($name, $variables)) $variables[$name] = '';
+        }
+        return $variables;
+    }
+
+    /**
      * Evaluate a template expression with enhanced error handling
      */
     public function evaluate(string $expression, array $variables = []): array
@@ -1147,6 +1176,7 @@ class TemplateExpressionHandler
         // Merge provided variables with any runtime variables created by let()
         // Runtime variables (from let()) take precedence over incoming variables
         $this->availableVariables = array_merge($variables, $this->availableVariables);
+        $this->availableVariables = self::withBlankProfileFields($this->availableVariables);
         $normalizedVariables = $this->normalizeVariablesForEvaluation($this->availableVariables);
 
         // 🔧 SMART OPERATOR CONVERSION: Convert + to ~ for string concatenation

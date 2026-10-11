@@ -1,13 +1,17 @@
-A rule enforced selectively is worse than no rule at all. It supports the argument that we singled someone out, it undermines the rules we do enforce, and it can give the owner a defense to the violation itself.
+A rule enforced selectively is worse than no rule at all. It supports the argument that we singled someone out, undermines the rules we do enforce, and can weaken our position if an owner challenges the violation.
 
-{ifThenElse(hasText(lowerCase(assn_type), "condo"), "Pennsylvania's Uniform Planned Community Act requires planned communities to act in good faith when enforcing duties governed by that Act (68 Pa.C.S. § 5113). Whether or not that Act governs us directly, we should hold ourselves to the same standard.", ifThenElse(hasText(lowerCase(assn_type), "coop"), "Pennsylvania's Uniform Planned Community Act requires planned communities to act in good faith when enforcing duties governed by that Act (68 Pa.C.S. § 5113). Whether or not that Act governs us directly, we should hold ourselves to the same standard.", "In Pennsylvania, this is a legal duty, not just good manners. Under 68 Pa.C.S. § 5113, every contract or duty governed by the Uniform Planned Community Act carries an obligation of good faith in its performance or enforcement. Enforcement that is arbitrary, retaliatory, or reserved for disfavored owners is hard to square with that obligation."))}
+{ifThenElse(hasText(lowerCase(assn_type), "condo"), "Pennsylvania's Uniform Condominium Act lets us levy only reasonable fines, and only after notice and an opportunity to be heard (68 Pa.C.S. § 3302(a)(11)). A fine imposed on one owner but not on others in the same situation is difficult to defend as reasonable. Pennsylvania's Uniform Planned Community Act also requires good faith in enforcing the duties it governs (68 Pa.C.S. § 5113). We should hold ourselves to that same standard.", ifThenElse(hasText(lowerCase(assn_type), "coop"), "Pennsylvania's Uniform Planned Community Act requires planned communities to act in good faith when enforcing duties governed by that Act (68 Pa.C.S. § 5113). That Act does not govern cooperatives, but we should hold ourselves to the same standard.", "In Pennsylvania, this is a legal duty, not just good manners. Under 68 Pa.C.S. § 5113, every contract or duty governed by the Uniform Planned Community Act carries an obligation of good faith in its performance or enforcement. Enforcement that is arbitrary, retaliatory, or reserved for disfavored owners is hard to square with that obligation."))}
 
-Consistency does not mean mechanical identity. It means comparable violations produce comparable responses. Any departure should have a reason we can state and have recorded. Examples include a first offense versus a fifth, a resident who cured immediately versus one who ignored notices, and a safety hazard versus a cosmetic issue.
+Consistency does not mean mechanical identity. It means comparable violations produce comparable responses. Any departure should have a reason we can state and record. Examples include:
 
-Watch for the recurring failure modes. Each of these produces the same result:
+- a first offense versus a fifth
+- a resident who cured immediately versus one who ignored notices
+- a safety hazard versus a cosmetic issue
+
+Watch for these common failure modes. Each one invites the same charge of selective enforcement:
 
 - enforcing against a member who criticized the board
-- letting a long-tolerated violation go unaddressed, then enforcing abruptly without warning of the change in practice
+- tolerating a violation for years, then enforcing abruptly without warning of the change in practice
 - exempting directors or their neighbors
 - enforcing a rule that was never properly adopted or distributed
 
@@ -18,4 +22,4 @@ Practical safeguards:
 - Before resuming enforcement of a dormant rule, announce the change in practice and allow a reasonable cure period.
 - Review enforcement decisions periodically for uniformity.
 
-Check our {docs_abbrev} for any additional uniform-enforcement or anti-retaliation provisions. Consult counsel before pursuing a contested violation.
+Check our {docs_abbrev} for uniform-enforcement, anti-retaliation, or non-waiver provisions. A non-waiver clause states that past failure to enforce a rule does not give up our right to enforce it later. Consult counsel before pursuing a contested violation.

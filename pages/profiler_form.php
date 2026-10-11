@@ -3860,7 +3860,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
                         <div class="input-col" :id="\'fld_\' + \'item.fldname\'" :style="{\'display\': \'inline-block\'}">  
 
-                        <div class="input_field relative" :style="{\'z-index\': \'1\'}"><input-item ref="theInput" @iconAnim="getIconError" @triggerValidateSec="$emit(\'triggerValidateSec\')" @triggerremoveSecStatus="$emit(\'triggerremoveSecStatus\')" :section=\'section\' :fldname=\'item.fldname\' :fld=\'item.fld\' :type=\'item.fld.type\' :section_color=\'section_color\' :fldLabel=\'item.fld.placeholder\'></input-item></div><div v-if="item.fld.errCheck && item.fld.type != \'checkbox\' && item.fld.type != \'radio\'" class="required_astrsk">*</div>  
+                        <div class="input_field relative" :style="{\'z-index\': \'1\'}"><input-item ref="theInput" @iconAnim="getIconError" @triggerValidateSec="$emit(\'triggerValidateSec\')" @triggerremoveSecStatus="$emit(\'triggerremoveSecStatus\')" :section=\'section\' :fldname=\'item.fldname\' :fld=\'item.fld\' :type=\'item.fld.type\' :section_color=\'section_color\' :fldLabel=\'item.fld.placeholder\'></input-item></div><div v-if="item.fld.errCheck && !item.fld.optional && item.fld.type != \'checkbox\' && item.fld.type != \'radio\'" class="required_astrsk">*</div>  
 
                         <div :id="\'icon_\' + item.fldname" v-if="item.fld.errCheck" class="fld_err_icon"><img src="/images/symbol_caution.svg" :style="{width: \'100%\', \'z-index\': \'0\', \'padding-bottom\': \'5px\'}"></div>  
                         </div>  
@@ -3903,6 +3903,19 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     },
 
                     methods: {
+                        // 'width' in formfields.json is a size class ("cf_size_small") or, for a field the scale does not
+                        // fit, a CSS length ("100px"); a length becomes the field's width, anything else its class.
+                        fieldWidthIsLength: function() {
+                            return /^\d+(\.\d+)?(px|em|rem|ch|%)$/.test(String(this.fld.width ?? '').trim());
+                        },
+                        fieldWidthClass: function() {
+                            return this.fieldWidthIsLength() ? '' : this.fld.width;
+                        },
+                        fieldWidthStyle: function() {
+                            return this.fieldWidthIsLength() ? {
+                                width: String(this.fld.width).trim()
+                            } : {};
+                        },
                         getHelp: function() {
                             if (this.fld.hlpMsg == undefined) { // Ensure help message exists
                                 this.fld.hlpMsg = "";
@@ -4465,14 +4478,14 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     template: `<div v-if="fld.type === \'heading\'" :class="fld.style" style="padding-top:16px">{{fld.text}}</div> 
 
                         <!-- Single-line text input -->
-                        <div class="relative" :class="fld.width" v-else-if="fld.type === \'text\' || fld.type === \'number\' || fld.type === \'tel\' || fld.type === \'email\' || fld.type === \'url\'" style="padding-top:12px">
+                        <div class="relative" :class="fieldWidthClass()" :style="fieldWidthStyle()" v-else-if="fld.type === \'text\' || fld.type === \'number\' || fld.type === \'tel\' || fld.type === \'email\' || fld.type === \'url\'" style="padding-top:12px">
                             <tooltip-item :text="getHelp()">
                                 <input :id="\'input_\' + fldname" :name="\'input_\' + fldname" :type="fld.type" v-model="fld.value" @input="screenAndReformatInput" placeholder=" " class="input-base" :class="{ \'has-value\': fld.value && fld.value.trim() !== \'\' }" @change="reformatInput" style="z-index: 1"><label :for="\'input_\' + fldname" class="floating-label">{{fld.placeholder}}</label>
                             </tooltip-item>
                         </div> 
 
                         <!-- Multi-line text input -->
-                        <div class="relative" :class="fld.width" v-else-if="fld.type === \'textarea\'" style="padding-top:12px;">
+                        <div class="relative" :class="fieldWidthClass()" :style="fieldWidthStyle()" v-else-if="fld.type === \'textarea\'" style="padding-top:12px;">
                             <tooltip-item :text="getHelp()">
                                 <textarea id="input_textarea" :name="\'input_\' + fldname" v-model="fld.value" placeholder="" class="input-base" @change=this.validate(false) style="z-index: 1; resize: both"></textarea>
                             </tooltip-item>
@@ -4482,7 +4495,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                              Dropdown is a raw DOM div appended to document.body (_comboCreatePortal),
                              so it shares the same effective z-index scheme as the native datalist:
                              nothing special is needed inside the form itself. -->
-                        <div class="relative" :class="fld.width" v-else-if="fld.type === \'select_smart\'" style="padding-top:12px">
+                        <div class="relative" :class="fieldWidthClass()" :style="fieldWidthStyle()" v-else-if="fld.type === \'select_smart\'" style="padding-top:12px">
                             <tooltip-item :text="getHelp()">
                                 <input
                                     :id="\'input_\' + fldname"
@@ -4502,7 +4515,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         </div> 
 
                         <!-- Checkbox -->
-                        <div v-else-if="fld.type === 'file'" :class="fld.width" style="padding-top:12px">
+                        <div v-else-if="fld.type === 'file'" :class="fieldWidthClass()" :style="fieldWidthStyle()" style="padding-top:12px">
                             <tooltip-item :text="getHelp()">
                                 <div
                                     class="governing-upload-dropzone"
@@ -12432,11 +12445,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         }
 
         function yearsSince(year) {
-            if (typeof(year) === "string") {
-                yr = Number(fields[year].value);
-            } else {
-                yr = Number(year);
-            }
+            // A field name ("yr_assn") reads that field; a value ("2030", as profile values arrive) is used as is.
+            const yr = (typeof year === "string" && fields[year]) ? Number(fields[year].value) : Number(year);
             const currentYear = new Date().getFullYear();
             return currentYear - yr;
         }
