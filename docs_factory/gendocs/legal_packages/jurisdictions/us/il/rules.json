@@ -3,7 +3,7 @@
     "jurisdiction_label": "United States \u2014 Illinois",
     "version": "0.4",
     "effective_date": "",
-    "last_verified": "2026-10-06T16:31:39-07:00",
+    "last_verified": "2026-10-11T14:09:28-07:00",
     "next_review_due": "2028-01-01",
     "sources": [
         {
@@ -3056,16 +3056,17 @@
             "citation": "765 ILCS 605/9.1",
             "url": "https://www.hopb.co/illinois-condominium-property-act-765-ilcs-605",
             "last_verified": "2026-10-06T16:31:36-07:00",
-            "last_change_check": "2026-10-06T16:31:36-07:00",
+            "last_change_check": "2026-10-11T14:09:28-07:00",
             "last_verified_method": "ai",
-            "content_hash": "f0d0719704407db12e50f57c13bff819538eb836c89909fbbf7a0936982bd7cd",
+            "content_hash": "ae5f3b42bda2bccf52653e7b9a0982ae99565bb8adec59359ee5a9d9bb53c413",
             "notes": "Found by reading the whole document at www.hopb.co.",
             "topic_keys": [
+                "corp_structure/entity_type",
                 "fiduciary/liability_exposure"
             ],
             "admission_status": "admitted",
             "discovery_confidence": 0.8,
-            "discovered_at": "2026-10-02T11:13:48-07:00",
+            "discovered_at": "2026-10-11T14:09:28-07:00",
             "topic_discovery": {
                 "fiduciary/liability_exposure": {
                     "confidence": 0.8,
@@ -3099,17 +3100,49 @@
                         "last_change_check": "2026-10-05T15:45:28-07:00"
                     },
                     "candidates": []
+                },
+                "corp_structure/entity_type": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: Section 18.3 describes the unit owners' association as an organization (incorporated or not) with powers under the General Not For Profit Corporation Act of 1986, which bears on its legal entity classification as a not-for-profit entity."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-11T14:09:28-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-11T14:09:28-07:00",
+                        "verified_url": "https://www.hopb.co/illinois-condominium-property-act-765-ilcs-605",
+                        "content_hash": "ae5f3b42bda2bccf52653e7b9a0982ae99565bb8adec59359ee5a9d9bb53c413",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "765 ILCS 605/18.3",
+                        "sections_observed": [
+                            "765",
+                            "18.3"
+                        ],
+                        "sections_not_on_page": [
+                            "605"
+                        ],
+                        "page_age": "",
+                        "excerpt_chars": 1506,
+                        "excerpt_opening": "765 ILCS 605 - the Act that governs every condominium in Illinois, and voids any condominium instrument that conflicts with it. The unit owners\u2019 association and its board, reserves and the 115% budget rule, the assessment lien and its priority, ten categories of records deemed denied after ten business days, and the Ombudsperson duty that expires in 2029. Full text of all 61 sections, with a plain",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Section 18.3 describes the unit owners' association as an organization (incorporated or not) with powers under the General Not For Profit Corporation Act of 1986, which bears on its legal entity classification as a not-for-profit entity."
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-05T15:45:28-07:00",
-            "link_content_hash": "f0d0719704407db12e50f57c13bff819538eb836c89909fbbf7a0936982bd7cd",
+            "link_checked_at": "2026-10-11T14:09:28-07:00",
+            "link_content_hash": "ae5f3b42bda2bccf52653e7b9a0982ae99565bb8adec59359ee5a9d9bb53c413",
             "link_url_status": {
                 "https://www.hopb.co/illinois-condominium-property-act-765-ilcs-605": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-05T15:45:33-07:00"
+                    "checked_at": "2026-10-11T14:09:28-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -3221,18 +3254,18 @@
             "attempts": 2
         },
         "corp_structure/entity_type": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "765 ILCS 160/1-75 (Illinois Common Interest Community Association Act, exemptions for small common interest communities)",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.hopb.co.",
+            "citation_proposed": "765 ILCS 605/18.3",
+            "authority_tier": "secondary",
             "fallback_recommendation": "",
-            "candidates_tried": 8,
+            "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-30T20:03:24-07:00",
-            "recheck_after": "2026-10-30T20:03:24-07:00",
-            "attempts": 2
+            "checked_at": "2026-10-11T14:09:28-07:00",
+            "recheck_after": "2026-11-10T13:09:28-08:00",
+            "attempts": 4
         },
         "corp_structure/governing_hierarchy": {
             "status": "no_authority_found",
@@ -3643,7 +3676,7 @@
         "learned": true
     },
     "integrity_last_check": {
-        "checked_at": "2026-10-06T16:31:36-07:00",
+        "checked_at": "2026-10-11T14:09:31-07:00",
         "healthy": true
     },
     "topic_basis": {

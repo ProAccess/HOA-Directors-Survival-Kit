@@ -3,7 +3,7 @@
     "jurisdiction_label": "United States \u2014 Tennessee",
     "version": "0.2",
     "effective_date": "",
-    "last_verified": "2026-10-06T20:11:53-07:00",
+    "last_verified": "2026-10-11T13:55:21-07:00",
     "next_review_due": "2028-01-01",
     "sources": [
         {
@@ -1613,6 +1613,84 @@
             "admission_replaced": null,
             "folded_into": null,
             "authority_tier": "secondary"
+        },
+        {
+            "citation": "Tenn. Code Ann. \u00a7 66-27-112",
+            "url": "https://www.hopb.co/tennessee-horizontal-property-act-title-66-chapter-27-part-1",
+            "last_verified": "2026-10-11T13:55:21-07:00",
+            "last_change_check": "2026-10-11T13:55:21-07:00",
+            "last_verified_method": "",
+            "content_hash": "b8420077cb6d0aae11540ed14f640db747aa9c2b95423549c991343085d79824",
+            "notes": "Found by reading the whole document at www.hopb.co.",
+            "topic_keys": [
+                "meetings/minutes_requirement"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-11T13:55:21-07:00",
+            "topic_discovery": {
+                "meetings/minutes_requirement": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: The section requires bylaws to specify who keeps the minute book in which co-owner assembly resolutions are recorded, so it addresses minutes recording. It says nothing about owner access to or availability of the minutes, so it only partly covers the topic."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-11T13:55:21-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-11T13:55:21-07:00",
+                        "verified_url": "https://www.hopb.co/tennessee-horizontal-property-act-title-66-chapter-27-part-1",
+                        "content_hash": "b8420077cb6d0aae11540ed14f640db747aa9c2b95423549c991343085d79824",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Tenn. Code Ann. \u00a7 66-27-112",
+                        "sections_observed": [
+                            "66-27-112"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1565,
+                        "excerpt_opening": "\u00a7 66-27-112 Contents of bylaws - Modification (a) The bylaws must necessarily provide for at least the following: (1) Form of administration, indicating whether this shall be in charge of an administrator or of a board of administration, or otherwise, and specifying the powers, manner of removal, and, where proper, the compensation of such administrator, board of administration, or otherwise; (2) ",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section requires bylaws to specify who keeps the minute book in which co-owner assembly resolutions are recorded, so it addresses minutes recording. It says nothing about owner access to or availability of the minutes, so it only partly covers the topic."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-11T13:55:21-07:00",
+            "link_content_hash": "b8420077cb6d0aae11540ed14f640db747aa9c2b95423549c991343085d79824",
+            "link_url_status": {
+                "https://www.hopb.co/tennessee-horizontal-property-act-title-66-chapter-27-part-1": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-11T13:55:21-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary"
         }
     ],
     "topic_status": {
@@ -1995,18 +2073,18 @@
             "attempts": 1
         },
         "meetings/minutes_requirement": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Tenn. Code Ann. \u00a7 48-66-101 (Tennessee Nonprofit Corporation Act, corporate records)",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.hopb.co.",
+            "citation_proposed": "Tenn. Code Ann. \u00a7 66-27-112",
+            "authority_tier": "secondary",
             "fallback_recommendation": "",
-            "candidates_tried": 8,
+            "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-10-01T16:53:42-07:00",
-            "recheck_after": "2026-10-31T16:53:42-07:00",
-            "attempts": 1
+            "checked_at": "2026-10-11T13:55:21-07:00",
+            "recheck_after": "2026-11-10T12:55:21-08:00",
+            "attempts": 2
         },
         "meetings/notice_requirement": {
             "status": "no_authority_found",
@@ -2108,7 +2186,7 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-10-06T22:50:19-07:00",
+        "checked_at": "2026-10-11T13:56:28-07:00",
         "healthy": true
     },
     "source_discovery": {

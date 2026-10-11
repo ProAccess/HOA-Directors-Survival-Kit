@@ -2,8 +2,8 @@
     "version": 1,
     "documents": {
         "https://communityassociations.law/tennessee-condominium-act/": {
-            "designation": "Tenn. Code Ann",
-            "read_at": "2026-10-01T20:41:07-07:00",
+            "designation": "Tenn. Code Ann.",
+            "read_at": "2026-10-11T13:52:46-07:00",
             "sections": {
                 "66-27-307": {
                     "heading": "§ 66-27-307. Allocation of Common Element Interests, Votes, and Common Expense Liabilities The declaration shall allocate a fraction or perc",
@@ -47,12 +47,19 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "assessments/general_and_notices": {
+                            "verdict": "proposed",
+                            "reason": "Requires the declaration to allocate common expense liabilities among units (including equitable allocation to the declarant) and gives the association a lien to secure payment.",
+                            "at": "2026-10-11T13:52:51-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-01T19:28:01-07:00"
-                    }
+                        "checked_at": "2026-10-11T13:52:48-07:00"
+                    },
+                    "read_by": 2
                 },
                 "66-27-201": {
                     "heading": "§ 66-27-201. Short Title This part and parts 3-5 of this chapter shall be known and may be cited as the “Tennessee Condominium Act of 2008.”",
@@ -168,8 +175,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-01T19:28:07-07:00"
-                    }
+                        "checked_at": "2026-10-11T13:52:52-07:00"
+                    },
+                    "read_by": 2
                 },
                 "66-27-204": {
                     "heading": "§ 66-27-204. Variation by Agreement Except as expressly provided in this part and parts 3-5 of this chapter, this part and parts 3-5 of this",
@@ -364,8 +372,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-01T19:28:12-07:00"
-                    }
+                        "checked_at": "2026-10-11T13:52:53-07:00"
+                    },
+                    "read_by": 2
                 },
                 "66-27-208": {
                     "heading": "§ 66-27-208. Supplemental General Principles of Law Applicable The principles of law and equity, including the law of corporations and uninc",
@@ -560,8 +569,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-01T19:28:19-07:00"
-                    }
+                        "checked_at": "2026-10-11T13:52:55-07:00"
+                    },
+                    "read_by": 2
                 },
                 "66-27-301": {
                     "heading": "§ 66-27-301. Creation of Condominium A condominium may be created pursuant to part 2, this part and parts 4 and 5 of this chapter only by re",
@@ -609,8 +619,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-01T19:28:21-07:00"
-                    }
+                        "checked_at": "2026-10-11T13:52:57-07:00"
+                    },
+                    "read_by": 2
                 },
                 "66-27-302": {
                     "heading": "§ 66-27-302. Unit Boundaries Except as provided by the declaration: If walls, floors or ceilings are designated as boundaries of a unit, all",
@@ -658,8 +669,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-01T19:28:22-07:00"
-                    }
+                        "checked_at": "2026-10-11T13:52:58-07:00"
+                    },
+                    "read_by": 2
                 },
                 "66-27-303": {
                     "heading": "§ 66-27-303. Construction and Validity of Declaration and Bylaws All provisions of the declaration and bylaws are severable. The rule agains",
@@ -811,8 +823,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-01T19:28:27-07:00"
-                    }
+                        "checked_at": "2026-10-11T13:53:00-07:00"
+                    },
+                    "read_by": 2
                 },
                 "66-27-306": {
                     "heading": "§ 66-27-306. Leasehold Condominiums Any lease, the expiration or termination of which may terminate the condominium or reduce its size, shal",
@@ -860,8 +873,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-01T19:28:28-07:00"
-                    }
+                        "checked_at": "2026-10-11T13:53:01-07:00"
+                    },
+                    "read_by": 2
                 },
                 "66-27-308": {
                     "heading": "§ 66-27-308. Allocation of Limited Common Elements Except for the limited common elements described in § 66-27-302(2) and (4), the declarati",
@@ -909,8 +923,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-01T19:28:30-07:00"
-                    }
+                        "checked_at": "2026-10-11T13:53:03-07:00"
+                    },
+                    "read_by": 2
                 },
                 "66-27-309": {
                     "heading": "§ 66-27-309. Plats and Plans Plats and plans are a part of the declaration. Separate plats and plans are not required by part 2, this part a",
@@ -958,8 +973,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-01T19:28:31-07:00"
-                    }
+                        "checked_at": "2026-10-11T13:53:06-07:00"
+                    },
+                    "read_by": 2
                 },
                 "66-27-310": {
                     "heading": "§ 66-27-310. Exercise of Development Rights To exercise any development right reserved under § 66-27-305(a)(7), the declarant shall prepare,",
@@ -1007,8 +1023,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-01T19:28:33-07:00"
-                    }
+                        "checked_at": "2026-10-11T13:53:07-07:00"
+                    },
+                    "read_by": 2
                 },
                 "66-27-311": {
                     "heading": "§ 66-27-311. Alterations of Units Subject to the declaration and other law, a unit owner: May make any improvements or alterations to the un",
@@ -1111,8 +1128,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-01T19:28:37-07:00"
-                    }
+                        "checked_at": "2026-10-11T13:53:09-07:00"
+                    },
+                    "read_by": 2
                 },
                 "66-27-313": {
                     "heading": "§ 66-27-313. Subdivision of Units In addition to any development rights relating to the subdivision of units that may be reserved to the dec",
@@ -1160,8 +1178,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-01T19:28:38-07:00"
-                    }
+                        "checked_at": "2026-10-11T13:53:11-07:00"
+                    },
+                    "read_by": 2
                 },
                 "66-27-314": {
                     "heading": "§ 66-27-314. Monuments as Boundaries The existing physical boundaries of a unit or the physical boundaries of a unit reconstructed in substa",
@@ -1209,8 +1228,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-01T19:28:40-07:00"
-                    }
+                        "checked_at": "2026-10-11T13:53:12-07:00"
+                    },
+                    "read_by": 2
                 },
                 "66-27-315": {
                     "heading": "§ 66-27-315. Use for Sales Purposes A declarant may maintain sales offices, management offices, and models in units owned by the declarant. ",
@@ -1258,8 +1278,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-01T19:28:41-07:00"
-                    }
+                        "checked_at": "2026-10-11T13:53:14-07:00"
+                    },
+                    "read_by": 2
                 },
                 "66-27-316": {
                     "heading": "§ 66-27-316. Easement Rights Subject to the declaration, a declarant has an easement through the common elements as may be reasonably necess",
@@ -1356,8 +1377,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-01T19:28:44-07:00"
-                    }
+                        "checked_at": "2026-10-11T13:53:15-07:00"
+                    },
+                    "read_by": 2
                 },
                 "66-27-318": {
                     "heading": "§ 66-27-318. Termination of Condominium Except in the case of a taking of all the units by eminent domain pursuant to § 66-27-207, a condomi",
@@ -1405,8 +1427,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-01T19:28:46-07:00"
-                    }
+                        "checked_at": "2026-10-11T13:53:17-07:00"
+                    },
+                    "read_by": 2
                 },
                 "66-27-319": {
                     "heading": "§ 66-27-319. Rights of Secured Lenders The declaration may require that all or a specified number or percentage of the mortgagees or benefic",
@@ -1454,8 +1477,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-01T19:28:48-07:00"
-                    }
+                        "checked_at": "2026-10-11T13:53:19-07:00"
+                    },
+                    "read_by": 2
                 },
                 "66-27-320": {
                     "heading": "§ 66-27-320. Obligation to Complete or Restore The declarant or unit owner or owners, as applicable, shall promptly repair and restore, to a",
@@ -1591,8 +1615,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-01T19:28:59-07:00"
-                    }
+                        "checked_at": "2026-10-11T13:53:21-07:00"
+                    },
+                    "read_by": 2
                 },
                 "66-27-323": {
                     "heading": "§ 66-27-323. Merger or Consolidation of Condominiums Any two (2) or more condominiums, by agreement of the unit owners as provided in subsec",
@@ -1640,8 +1665,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-01T19:29:04-07:00"
-                    }
+                        "checked_at": "2026-10-11T13:53:24-07:00"
+                    },
+                    "read_by": 2
                 },
                 "66-27-401": {
                     "heading": "§ 66-27-401. Organization of Unit Owners’ Association A unit owners’ association must be organized no later than the date the first unit in ",
@@ -1899,8 +1925,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-01T19:29:28-07:00"
-                    }
+                        "checked_at": "2026-10-11T13:53:25-07:00"
+                    },
+                    "read_by": 2
                 },
                 "66-27-405": {
                     "heading": "§ 66-27-405. Termination of Contracts and Leases of Declarant If entered into before the board of directors elected by the unit owners pursu",
@@ -1948,8 +1975,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-01T19:29:29-07:00"
-                    }
+                        "checked_at": "2026-10-11T13:53:27-07:00"
+                    },
+                    "read_by": 2
                 },
                 "66-27-406": {
                     "heading": "§ 66-27-406. Bylaws The bylaws of the association must provide for: The number of members of the board of directors and the titles of the of",
@@ -1993,12 +2021,19 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "election/candidate_eligibility": {
+                            "verdict": "proposed",
+                            "reason": "Requires the bylaws to set the qualifications, terms, and manner of electing and removing directors and officers.",
+                            "at": "2026-10-11T13:53:32-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-01T19:29:35-07:00"
-                    }
+                        "checked_at": "2026-10-11T13:53:30-07:00"
+                    },
+                    "read_by": 2
                 },
                 "66-27-407": {
                     "heading": "§ 66-27-407. Upkeep of Condominium Except to the extent provided by the declaration, subsection (b), or § 66-27-413(h), the association is r",
@@ -2046,8 +2081,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-01T19:29:36-07:00"
-                    }
+                        "checked_at": "2026-10-11T13:53:33-07:00"
+                    },
+                    "read_by": 2
                 },
                 "66-27-408": {
                     "heading": "§ 66-27-408. Meetings A meeting of the association must be held at least once each year. Special meetings of the association may be called b",
@@ -2215,8 +2251,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-01T19:29:50-07:00"
-                    }
+                        "checked_at": "2026-10-11T13:53:34-07:00"
+                    },
+                    "read_by": 2
                 },
                 "66-27-411": {
                     "heading": "§ 66-27-411. Tort and Contract Liability Any action alleging a wrong done by the association must be brought against the association and not",
@@ -2313,8 +2350,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-01T19:29:53-07:00"
-                    }
+                        "checked_at": "2026-10-11T13:53:37-07:00"
+                    },
+                    "read_by": 2
                 },
                 "66-27-413": {
                     "heading": "§ 66-27-413. Insurance Commencing no later than the time of the first conveyance of a unit to a person other than a declarant, the associati",
@@ -2548,12 +2586,19 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "fiduciary/liability_exposure": {
+                            "verdict": "proposed",
+                            "reason": "Limits a unit owner's liability for judgments against the association to the owner's percentage interest in the common elements, and lets an owner pay off a lien attributable to their unit.",
+                            "at": "2026-10-11T13:53:41-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-01T19:30:12-07:00"
-                    }
+                        "checked_at": "2026-10-11T13:53:38-07:00"
+                    },
+                    "read_by": 2
                 },
                 "66-27-417": {
                     "heading": "§ 66-27-417. Association Records The association shall keep financial records sufficiently detailed to enable the association to comply with",
@@ -2661,8 +2706,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-01T19:30:18-07:00"
-                    }
+                        "checked_at": "2026-10-11T13:53:41-07:00"
+                    },
+                    "read_by": 2
                 },
                 "66-27-501": {
                     "heading": "§ 66-27-501. Applicability - Waiver This part applies only to units restricted to residential purposes, unless expressly made applicable by ",
@@ -2879,8 +2925,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-01T19:30:28-07:00"
-                    }
+                        "checked_at": "2026-10-11T13:53:43-07:00"
+                    },
+                    "read_by": 2
                 },
                 "66-27-505": {
                     "heading": "§ 66-27-505. Remedies for Noncompliance If the association or declarant, as applicable, fails to provide the information required by § 66-27",
@@ -2983,13 +3030,14 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-01T19:30:34-07:00"
-                    }
+                        "checked_at": "2026-10-11T13:53:48-07:00"
+                    },
+                    "read_by": 2
                 },
                 "66-27-507": {
                     "heading": "§ 66-27-507. Conversion Buildings A declarant of a condominium containing conversion buildings, who offers units in the condominium, shall g",
-                    "text_hash": "0a974519041ad03a3e6831ebf9779c20fcb83269",
-                    "words": 292,
+                    "text_hash": "3a9b0410c775b444d3954beab2ab65a0505e5ce1",
+                    "words": 295,
                     "first_seen": "2026-10-01T19:28:00-07:00",
                     "examined": [
                         "architectural/appeal_rights",
@@ -3029,17 +3077,20 @@
                         "rules/enforcement_consistency"
                     ],
                     "topics": [],
+                    "changed_at": "2026-10-11T13:52:46-07:00",
+                    "previous_hash": "0a974519041ad03a3e6831ebf9779c20fcb83269",
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-01T19:30:36-07:00"
-                    }
+                        "checked_at": "2026-10-11T13:53:50-07:00"
+                    },
+                    "read_by": 2
                 }
             }
         },
         "https://www.tn.gov/content/dam/tn/tacir/commission-meetings/2015-january/2015Tab%209HOA_AppendixE.pdf": {
-            "designation": "Tenn. Code Ann",
-            "read_at": "2026-10-01T19:30:41-07:00",
+            "designation": "Tenn. Code Ann.",
+            "read_at": "2026-10-11T13:53:52-07:00",
             "sections": {
                 "66-27-201": {
                     "heading": "66-27-201 1-101 1-101 1-101 67-27-202 1-102 1-102 1-102 67-27-203 1-103 1-103 1-103 67-27-204 1-104 1-104 1-104",
@@ -3234,8 +3285,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-01T19:30:46-07:00"
-                    }
+                        "checked_at": "2026-10-11T13:53:53-07:00"
+                    },
+                    "read_by": 2
                 },
                 "66-27-302": {
                     "heading": "66-27-302 2-101 2-102 2-101 2-102 2-101 2-102 Construction and Validity of Declaration and Bylaws Description of Units Contents of Declarati",
@@ -3479,8 +3531,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-01T19:30:55-07:00"
-                    }
+                        "checked_at": "2026-10-11T13:53:54-07:00"
+                    },
+                    "read_by": 2
                 },
                 "66-27-401": {
                     "heading": "66-27-401 3-101 3-101 3-101 Section 9 Powers and Duties of Unit Owners Association Executive Board Members and Officers Transfer of Special ",
@@ -3724,8 +3777,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-01T19:31:02-07:00"
-                    }
+                        "checked_at": "2026-10-11T13:53:56-07:00"
+                    },
+                    "read_by": 2
                 },
                 "66-27-505": {
                     "heading": "66-27-505 Protection of Purchasers 4-101 4-101 4-102 to 4107 4-108 4-109 4-110 4-111 4-112 4-113 4-114 4-102 to 4107 4-108 4-109 4-110 4-111",
@@ -3920,8 +3974,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-01T19:31:08-07:00"
-                    }
+                        "checked_at": "2026-10-11T13:53:57-07:00"
+                    },
+                    "read_by": 2
                 }
             }
         },
@@ -4827,6 +4882,2735 @@
                         "reason": "",
                         "checked_at": "2026-10-06T20:11:50-07:00"
                     }
+                }
+            }
+        },
+        "https://www.hopb.co/tennessee-horizontal-property-act-title-66-chapter-27-part-1": {
+            "designation": "Tenn. Code Ann.",
+            "read_at": "2026-10-11T13:54:51-07:00",
+            "sections": {
+                "66-27-103": {
+                    "heading": "§ 66-27-103 Horizontal property regime - Planned unit development - Establishment (a) Whenever a developer, the sole owner, or the co-owners",
+                    "text_hash": "f3f4a85ee8fd7339efdfd7286b331a404b931c91",
+                    "words": 189,
+                    "first_seen": "2026-10-11T13:54:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T13:54:01-07:00"
+                    },
+                    "read_by": 2
+                },
+                "66-27-107": {
+                    "heading": "§ 66-27-107 Recordation and contents of master deed, lease or declaration (a) A master deed, or lease or declaration shall be recorded in th",
+                    "text_hash": "2e2de0892749f7b60bb33716a35c3ac3c290c791",
+                    "words": 226,
+                    "first_seen": "2026-10-11T13:54:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T13:54:03-07:00"
+                    },
+                    "read_by": 2
+                },
+                "66-27-120": {
+                    "heading": "§ 66-27-120 Identification of estates for taxation, residential ground rent purposes (a) Taxes, assessments and other charges of any taxing ",
+                    "text_hash": "e010b48c7ad56a8a4be890a5a30d4b63e3a99e35",
+                    "words": 656,
+                    "first_seen": "2026-10-11T13:54:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T13:54:05-07:00"
+                    },
+                    "read_by": 2
+                },
+                "66-27-123": {
+                    "heading": "§ 66-27-123 Notice to tenant of intent to convert rental units to units for sale (a) All owners or lessors of buildings, apartments, rooms, ",
+                    "text_hash": "60e427166c5ba4286d2356ab7a1822037c10f438",
+                    "words": 685,
+                    "first_seen": "2026-10-11T13:54:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T13:54:07-07:00"
+                    },
+                    "read_by": 2
+                },
+                "66-27-101": {
+                    "heading": "§ 66-27-101 Title This part shall be known as the “Horizontal Property Act.” Acts 1963, ch. 124, § 1; T.C.A., § 64-2701.",
+                    "text_hash": "5ef59f7457b40ae66b663af3c11ada896852444b",
+                    "words": 24,
+                    "first_seen": "2026-10-11T13:54:01-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows a list of citations rather than statutory text, so the section number found here is a reference to the law and not the law itself.",
+                        "checked_at": "2026-10-11T13:54:08-07:00"
+                    }
+                },
+                "66-27-102": {
+                    "heading": "§ 66-27-102 Part definitions (a) As used in this part, unless the context otherwise requires: (1) (A) “Apartment” means a part of the proper",
+                    "text_hash": "534e7310d8924e464ce82902729a925bb3ee6d62",
+                    "words": 801,
+                    "first_seen": "2026-10-11T13:54:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T13:54:08-07:00"
+                    },
+                    "read_by": 2
+                },
+                "66-27-104": {
+                    "heading": "§ 66-27-104 Ownership - Building code compliance (a) Once the property is submitted to the horizontal property regime, an apartment in the b",
+                    "text_hash": "39aa3c1a71c22d1ba39dc17d56e035ba8cd22666",
+                    "words": 189,
+                    "first_seen": "2026-10-11T13:54:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T13:54:10-07:00"
+                    },
+                    "read_by": 2
+                },
+                "66-27-105": {
+                    "heading": "§ 66-27-105 Joint ownership Any apartment may be held and owned by more than one (1) person, as tenants in common, as tenants by the entiret",
+                    "text_hash": "59eb19c9793ec43301b0a68bb7e7ba888340b7d0",
+                    "words": 49,
+                    "first_seen": "2026-10-11T13:54:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T13:54:12-07:00"
+                    },
+                    "read_by": 2
+                },
+                "66-27-106": {
+                    "heading": "§ 66-27-106 Owner's rights - Exclusive and common (a) An apartment owner shall have an exclusive ownership to the apartment and shall have a",
+                    "text_hash": "8e895bb372d420708892502b3f42d5c528d2670a",
+                    "words": 117,
+                    "first_seen": "2026-10-11T13:54:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T13:54:13-07:00"
+                    },
+                    "read_by": 2
+                },
+                "66-27-108": {
+                    "heading": "§ 66-27-108 Recordation and conveyance of apartments (a) The deed of each individual apartment shall be recorded in the same manner and subj",
+                    "text_hash": "b608736c9d00737ec4795a83a8638b85919e7383",
+                    "words": 152,
+                    "first_seen": "2026-10-11T13:54:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T13:54:15-07:00"
+                    },
+                    "read_by": 2
+                },
+                "66-27-109": {
+                    "heading": "§ 66-27-109 Merger of filial estates with principal property All of the co-owners or the sole owner of a building constituted into a horizon",
+                    "text_hash": "4f2f89409c25a952b7a991764894beff56adf2a6",
+                    "words": 88,
+                    "first_seen": "2026-10-11T13:54:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T13:54:16-07:00"
+                    },
+                    "read_by": 2
+                },
+                "66-27-110": {
+                    "heading": "§ 66-27-110 Horizontal property regime following merger The merger provided for in § 66-27-109 shall in no way bar the subsequent constituti",
+                    "text_hash": "653df6c4a101ea0885a290e56c9ff33e4fdd4db4",
+                    "words": 49,
+                    "first_seen": "2026-10-11T13:54:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T13:54:18-07:00"
+                    },
+                    "read_by": 2
+                },
+                "66-27-111": {
+                    "heading": "§ 66-27-111 Administrative bylaws recorded The administration of every building constituted into horizontal property shall be governed by by",
+                    "text_hash": "1b30037c082d41f35daecbc99a9f67f19e2f58e1",
+                    "words": 52,
+                    "first_seen": "2026-10-11T13:54:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T13:54:52-07:00"
+                    },
+                    "read_by": 2
+                },
+                "66-27-112": {
+                    "heading": "§ 66-27-112 Contents of bylaws - Modification (a) The bylaws must necessarily provide for at least the following: (1) Form of administration",
+                    "text_hash": "5b1aa2c0aa67dc99f5659e6aa2967fc383d81355",
+                    "words": 255,
+                    "first_seen": "2026-10-11T13:54:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "meetings/minutes_requirement": {
+                            "verdict": "yes",
+                            "reason": "The section requires bylaws to specify who keeps the minute book in which co-owner assembly resolutions are recorded, so it addresses minutes recording. It says nothing about owner access to or availability of the minutes, so it only partly covers the topic.",
+                            "at": "2026-10-11T13:54:59-07:00",
+                            "admission": {
+                                "ok": true,
+                                "at": "2026-10-11T13:55:21-07:00",
+                                "reason": ""
+                            }
+                        },
+                        "assessments/general_and_notices": {
+                            "verdict": "proposed",
+                            "reason": "Bylaws must provide the manner of collecting common expenses from co-owners.",
+                            "at": "2026-10-11T13:54:57-07:00"
+                        },
+                        "election/quorum": {
+                            "verdict": "proposed",
+                            "reason": "Bylaws must provide that a majority of co-owners is required to adopt decisions at assembly.",
+                            "at": "2026-10-11T13:54:57-07:00"
+                        },
+                        "corp_structure/governing_hierarchy": {
+                            "verdict": "proposed",
+                            "reason": "Specifies mandatory bylaw contents and requires a recorded instrument for modification (two-thirds co-owner approval), establishing bylaws' role in the regime.",
+                            "at": "2026-10-11T13:54:57-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T13:54:54-07:00"
+                    },
+                    "read_by": 2
+                },
+                "66-27-113": {
+                    "heading": "§ 66-27-113 Administrator's books - Examination by co-owners (a) The administrator, or the board of administration, or other form of adminis",
+                    "text_hash": "dadefd56902af442875beba7465afcda4a1d2c02",
+                    "words": 108,
+                    "first_seen": "2026-10-11T13:54:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "Requires the administrator to keep a detailed receipts and expenditures book and make it and its vouchers available for co-owner examination at announced convenient hours.",
+                            "at": "2026-10-11T13:55:01-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T13:54:59-07:00"
+                    },
+                    "read_by": 2
+                },
+                "66-27-114": {
+                    "heading": "§ 66-27-114 Expenses prorated - No exemptions (a) The co-owners of the apartments are bound to contribute pro rata toward the expenses of ad",
+                    "text_hash": "f7b89e7c0c839b38e7b368e2df1f96ee49375b5b",
+                    "words": 104,
+                    "first_seen": "2026-10-11T13:54:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "assessments/general_and_notices": {
+                            "verdict": "proposed",
+                            "reason": "Requires co-owners to contribute pro rata to administration, maintenance and repair expenses and bars exemption by waiver of use, abandonment or other means.",
+                            "at": "2026-10-11T13:55:04-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T13:55:01-07:00"
+                    },
+                    "read_by": 2
+                },
+                "66-27-115": {
+                    "heading": "§ 66-27-115 Homestead provisions applicable The provisions of Constitution of Tennessee, Article XI, § 11 relating to homestead and exemptio",
+                    "text_hash": "6f51804d5f3b40dcdbe5a043c79a91c0189a55cd",
+                    "words": 107,
+                    "first_seen": "2026-10-11T13:54:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T13:55:04-07:00"
+                    },
+                    "read_by": 2
+                },
+                "66-27-116": {
+                    "heading": "§ 66-27-116 Prorated expenses and taxes - Lien The sale or conveyance of an apartment shall in all cases be subject to all unpaid assessment",
+                    "text_hash": "4881254fdbaf30c2441a9a91351bd011ce3f00cc",
+                    "words": 105,
+                    "first_seen": "2026-10-11T13:54:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "assessments/general_and_notices": {
+                            "verdict": "proposed",
+                            "reason": "Unpaid assessments against an apartment remain a lien on it after sale or conveyance and must be paid by the new owner.",
+                            "at": "2026-10-11T13:55:08-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T13:55:05-07:00"
+                    },
+                    "read_by": 2
+                },
+                "66-27-117": {
+                    "heading": "§ 66-27-117 Building insurance The co-owners may, upon resolution of a majority, insure the building against risks, without prejudice to the",
+                    "text_hash": "4424977c123585bf0e1e82e1bbf0f6cc438631eb",
+                    "words": 49,
+                    "first_seen": "2026-10-11T13:54:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T13:55:08-07:00"
+                    },
+                    "read_by": 2
+                },
+                "66-27-118": {
+                    "heading": "§ 66-27-118 Reconstruction of damaged building (a) In case of fire or any other disaster, the insurance indemnity shall, except as provided ",
+                    "text_hash": "efbd1888b40387b08410649b07be69cabd4656e4",
+                    "words": 145,
+                    "first_seen": "2026-10-11T13:54:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T13:55:10-07:00"
+                    },
+                    "read_by": 2
+                },
+                "66-27-119": {
+                    "heading": "§ 66-27-119 Costs of reconstruction (a) Where the building is not insured or where the insurance indemnity is insufficient to cover the cost",
+                    "text_hash": "900474644de0ad03fa048e56aa76be6b006bbc01",
+                    "words": 150,
+                    "first_seen": "2026-10-11T13:54:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "assessments/special_assessment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Uninsured or underinsured reconstruction costs are charged to the affected co-owners in proportion to value or as the bylaws provide, and the majority may proceed over minority refusal by resolution, subject to a unanimous-resolution override.",
+                            "at": "2026-10-11T13:55:15-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T13:55:12-07:00"
+                    },
+                    "read_by": 2
+                },
+                "66-27-121": {
+                    "heading": "§ 66-27-121 Supplemental rules and regulations Whenever they deem it proper, the planning and zoning commission of any county or municipalit",
+                    "text_hash": "1a7881800a3ae6f5dac1cf5d007466faee0163ed",
+                    "words": 51,
+                    "first_seen": "2026-10-11T13:54:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T13:55:15-07:00"
+                    },
+                    "read_by": 2
+                },
+                "66-27-122": {
+                    "heading": "§ 66-27-122 Construction with other laws This part shall be in addition to and supplemental to all other laws of the state; provided, that w",
+                    "text_hash": "1d7ac712a5c55abae07c7a2994dc65014d07943a",
+                    "words": 51,
+                    "first_seen": "2026-10-11T13:54:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "corp_structure/governing_hierarchy": {
+                            "verdict": "proposed",
+                            "reason": "States that this part supplements other state laws and prevails wherever it conflicts with them, which sets a priority rule for the statute.",
+                            "at": "2026-10-11T13:55:21-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T13:55:17-07:00"
+                    },
+                    "read_by": 2
+                }
+            }
+        },
+        "https://www.hopb.co/tennessee-condominium-act-of-2008-title-66-chapter-27-parts-2-to-5": {
+            "designation": "Tenn. Code Ann.",
+            "read_at": "2026-10-11T13:55:21-07:00",
+            "sections": {
+                "66-27-419": {
+                    "heading": "§ 66-27-419 Prohibitions and restrictions. [Effective July 1, 2026.] (a) An association shall not prohibit, including through the associatio",
+                    "text_hash": "75f202195d334df7c0054958f01b0fc54b74ec38",
+                    "words": 301,
+                    "first_seen": "2026-10-11T13:55:21-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T13:55:22-07:00"
+                    },
+                    "read_by": 2
+                }
+            }
+        },
+        "https://www.hopb.co/tennessee-hoa-laws-title-66-chapter-27-parts-6-to-10": {
+            "designation": "Tenn. Code Ann.",
+            "read_at": "2026-10-11T13:55:24-07:00",
+            "sections": {
+                "66-27-602": {
+                    "heading": "§ 66-27-602 Display of flags by property owners - Applicability of section (a) Except as provided in subsection (b), no homeowners' associat",
+                    "text_hash": "a4987cf4f9bb51d81315dddf7df75827d45c7f8d",
+                    "words": 162,
+                    "first_seen": "2026-10-11T13:55:24-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "corp_structure/governing_hierarchy": {
+                            "verdict": "proposed",
+                            "reason": "Bars HOA dedicatory instruments from prohibiting display of the U.S. or armed forces flags, so the statute overrides conflicting governing documents, and applies to instruments created or amended on or after July 1, 2017.",
+                            "at": "2026-10-11T13:55:29-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T13:55:24-07:00"
+                    },
+                    "read_by": 2
+                },
+                "66-27-603": {
+                    "heading": "§ 66-27-603 Display of sign to warn of health, safety, or dangerous natural conditions associated with water on property by property owners ",
+                    "text_hash": "ae42adf060e4dc7808bda2c8c1a6696d953517a0",
+                    "words": 214,
+                    "first_seen": "2026-10-11T13:55:24-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T13:55:29-07:00"
+                    },
+                    "read_by": 2
+                },
+                "66-27-706": {
+                    "heading": "§ 66-27-706 Special assessment levies for nonessential amenities - Requirements - Foreclosure prohibited (a) A homeowners' association seeki",
+                    "text_hash": "05af5e1b83f3d6767a021866e99b898e2e6f7d6f",
+                    "words": 110,
+                    "first_seen": "2026-10-11T13:55:24-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "assessments/special_assessment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Requires a two-thirds vote of total members and a financing or payment plan for special assessments for nonessential amenities, and bars foreclosure for nonpayment.",
+                            "at": "2026-10-11T13:55:34-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T13:55:33-07:00"
+                    },
+                    "read_by": 2
+                },
+                "66-27-802": {
+                    "heading": "§ 66-27-802 Requests for criminal activity reports - Responsibilities of homeowners board - Applicability (a) (1) A member of a homeowners' ",
+                    "text_hash": "503f615a47dd0a7294a11b50e1afb822f8e2add7",
+                    "words": 174,
+                    "first_seen": "2026-10-11T13:55:24-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "Lets a member request a criminal activity report from the board, which must obtain police activity and arrest data and make it available to each household.",
+                            "at": "2026-10-11T13:55:36-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T13:55:34-07:00"
+                    },
+                    "read_by": 2
+                },
+                "66-27-902": {
+                    "heading": "§ 66-27-902 Homeowners’ association blanket fidelity bond or insurance policy. [Effective January 1, 2027.] A homeowners' association collec",
+                    "text_hash": "f2fdf441cea194a316ca59de3a79b7d05edf0d95",
+                    "words": 126,
+                    "first_seen": "2026-10-11T13:55:24-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "fiduciary/liability_exposure": {
+                            "verdict": "proposed",
+                            "reason": "Requires the HOA to maintain a blanket fidelity bond or insurance covering theft or dishonesty by officers, directors, and managing agents, with a minimum coverage amount.",
+                            "at": "2026-10-11T13:55:39-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T13:55:36-07:00"
+                    },
+                    "read_by": 2
+                },
+                "66-27-1002": {
+                    "heading": "§ 66-27-1002 Installation of chargers. [Effective July 1, 2026.] (a) A homeowners' association shall not prohibit a property owner from inst",
+                    "text_hash": "f0ccd762200cee552e4724ee2338ead5d97354c6",
+                    "words": 497,
+                    "first_seen": "2026-10-11T13:55:24-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "architectural/approval_authority": {
+                            "verdict": "proposed",
+                            "reason": "Bars an HOA from prohibiting owner-installed EV chargers on the owner's property or designated parking, while allowing reasonable restrictions on number, size and placement, and allowing prohibition or restriction in common areas.",
+                            "at": "2026-10-11T13:55:42-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T13:55:39-07:00"
+                    },
+                    "read_by": 2
+                },
+                "66-27-601": {
+                    "heading": "§ 66-27-601 Part definitions As used in this part: (1) “Dedicatory instrument”: (A) Means each document governing the establishment, mainten",
+                    "text_hash": "38dc0e37bf58735f52a0172d61c5ab22ff344481",
+                    "words": 177,
+                    "first_seen": "2026-10-11T13:55:24-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T13:55:42-07:00"
+                    },
+                    "read_by": 2
+                },
+                "66-27-701": {
+                    "heading": "§ 66-27-701 Part definitions As used in this part: (1) “Business entity” means a corporation, association, partnership, limited liability co",
+                    "text_hash": "2ae9ce4e3e3941bd5391ddd83d38121e9806c87e",
+                    "words": 622,
+                    "first_seen": "2026-10-11T13:55:24-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T13:55:43-07:00"
+                    },
+                    "read_by": 2
+                },
+                "66-27-702": {
+                    "heading": "§ 66-27-702 Provision of voting record upon request A homeowners' association shall, upon written request from a member, provide a record of",
+                    "text_hash": "1eb355466f277f4b112eb0ef8a0ea835dd4b93b1",
+                    "words": 121,
+                    "first_seen": "2026-10-11T13:55:24-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "Requires the association, on a member's written request, to provide a record of votes cast on a declaration amendment prohibiting long-term rentals, including ballot language, proof of mailing, and vote counts.",
+                            "at": "2026-10-11T13:55:47-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T13:55:45-07:00"
+                    },
+                    "read_by": 2
+                },
+                "66-27-703": {
+                    "heading": "§ 66-27-703 Vested right to lease residential property The owner of a property subject to a declaration that is amended to prohibit, or effe",
+                    "text_hash": "4dadd1614723845a35290fe2339bafc12f341b19",
+                    "words": 69,
+                    "first_seen": "2026-10-11T13:55:24-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T13:55:47-07:00"
+                    },
+                    "read_by": 2
+                },
+                "66-27-704": {
+                    "heading": "§ 66-27-704 Notice of change of business entity information (a) A business entity that owns residential property in this state that is subje",
+                    "text_hash": "e4a94144113dfa03ef256499dee7ae0b53c16ba0",
+                    "words": 137,
+                    "first_seen": "2026-10-11T13:55:24-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T13:55:49-07:00"
+                    },
+                    "read_by": 2
+                },
+                "66-27-705": {
+                    "heading": "§ 66-27-705 Application of part Sections 66-27-702, 66-27-703, and 66-27-704 apply to declaration amendments that are enacted on or after Ma",
+                    "text_hash": "a988e6ee6a9aa572efad7564c198fcda4284ad44",
+                    "words": 30,
+                    "first_seen": "2026-10-11T13:55:24-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T13:55:51-07:00"
+                    },
+                    "read_by": 2
+                },
+                "66-27-801": {
+                    "heading": "§ 66-27-801 Part definitions As used in this part: (1) “Gated subdivision” means a neighborhood with at least three hundred (300) single fam",
+                    "text_hash": "4edcbfb56b2d3523019aa09c784f59b4e1c18203",
+                    "words": 58,
+                    "first_seen": "2026-10-11T13:55:24-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T13:55:52-07:00"
+                    },
+                    "read_by": 2
+                },
+                "66-27-901": {
+                    "heading": "§ 66-27-901 Part definitions. [Effective January 1, 2027.] As used in this part: (1) “Board of directors” means the body, regardless of name",
+                    "text_hash": "c956e65bd689588189b40e1525a5b630b8ffd67e",
+                    "words": 134,
+                    "first_seen": "2026-10-11T13:55:24-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T13:55:54-07:00"
+                    },
+                    "read_by": 2
+                },
+                "66-27-1001": {
+                    "heading": "§ 66-27-1001 Part definitions. [Effective July 1, 2026.] As used in this part: (1) “Declaration” means an instrument, however denominated, t",
+                    "text_hash": "6c12864ae6217160f44740c4356db165f72f6602",
+                    "words": 152,
+                    "first_seen": "2026-10-11T13:55:24-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T13:55:55-07:00"
+                    },
+                    "read_by": 2
+                }
+            }
+        },
+        "https://www.hopb.co/tennessee-nonprofit-corporation-act-title-48": {
+            "designation": "Tenn. Code Ann.",
+            "read_at": "2026-10-11T13:55:58-07:00",
+            "sections": {
+                "48-51-303": {
+                    "heading": "§ 48-51-303 Filing, service, and copying fees. [Effective on July 1, 2026. See the version effective until July 1, 2026.] (a) The secretary ",
+                    "text_hash": "57342512c546b5e05b0abf2420f8f2e270761bb2",
+                    "words": 497,
+                    "first_seen": "2026-10-11T13:55:58-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T13:55:58-07:00"
+                    },
+                    "read_by": 2
+                },
+                "48-51-307": {
+                    "heading": "§ 48-51-307 Appeal from secretary of state's refusal to file document (a) If the secretary of state refuses to file a document delivered to ",
+                    "text_hash": "dbe7c0f6ee0756d6daa984e99626136db30e7e6e",
+                    "words": 150,
+                    "first_seen": "2026-10-11T13:55:58-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T13:56:01-07:00"
+                    },
+                    "read_by": 2
+                },
+                "48-51-701": {
+                    "heading": "§ 48-51-701 Attorney general and reporter (a) The attorney general and reporter shall be given notice of the commencement of any proceeding ",
+                    "text_hash": "6eb65fb84dc72a088cd07c45bd6178064853b63b",
+                    "words": 55435,
+                    "first_seen": "2026-10-11T13:55:58-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T13:56:03-07:00"
+                    },
+                    "read_by": 2
+                },
+                "48-51-103": {
+                    "heading": "§ 48-51-103 Eminent domain Chapters 51-68 of this title do not repeal or affect the right or power of eminent domain under other existing la",
+                    "text_hash": "6bcc0877fc9715b7fa69eedd058e7030241921ae",
+                    "words": 105,
+                    "first_seen": "2026-10-11T13:55:58-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T13:56:05-07:00"
+                    },
+                    "read_by": 2
+                },
+                "48-51-201": {
+                    "heading": "§ 48-51-201 Definitions for chapters 51 through 68 As used in chapters 51-68 of this title, unless the context otherwise requires: (1) “Appr",
+                    "text_hash": "bb3e3495c156203525a3bb539e2c5ce2d691c623",
+                    "words": 2267,
+                    "first_seen": "2026-10-11T13:55:58-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T13:56:06-07:00"
+                    },
+                    "read_by": 2
+                },
+                "48-51-202": {
+                    "heading": "§ 48-51-202 Notice (a) Notice under chapters 51-68 of this title shall be in writing unless oral notice is reasonable in circumstances and n",
+                    "text_hash": "cd6d12d52af5440355b9f3ab68a9db0b55560ece",
+                    "words": 964,
+                    "first_seen": "2026-10-11T13:55:58-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T13:56:09-07:00"
+                    },
+                    "read_by": 2
+                },
+                "48-51-301": {
+                    "heading": "§ 48-51-301 Filing requirements (a) The form and filing of a document must satisfy the requirements of this section, and of all other applic",
+                    "text_hash": "c7bfc6dcc1ea743ecc024bfa08875788c00222a4",
+                    "words": 1055,
+                    "first_seen": "2026-10-11T13:55:58-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T13:56:11-07:00"
+                    },
+                    "read_by": 2
+                },
+                "48-51-304": {
+                    "heading": "§ 48-51-304 Effective time and date of document (a) Except as provided in subsection (b) and § 48-51-305(c), a document accepted for filing ",
+                    "text_hash": "688ae3a4b7f5239bdec5e49f011b065d7f92ba27",
+                    "words": 288,
+                    "first_seen": "2026-10-11T13:55:58-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T13:56:13-07:00"
+                    },
+                    "read_by": 2
+                },
+                "48-51-306": {
+                    "heading": "§ 48-51-306 Filing duty of secretary of state (a) If the form and filing of a document delivered to the office of the secretary of state for",
+                    "text_hash": "f7abb06dae3c3542922796227a8da267101dc2ae",
+                    "words": 429,
+                    "first_seen": "2026-10-11T13:55:58-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T13:56:15-07:00"
+                    },
+                    "read_by": 2
+                },
+                "48-51-308": {
+                    "heading": "§ 48-51-308 Evidentiary effect of copy of filed document A certificate attached, or certification affixed, to a copy of a document filed by ",
+                    "text_hash": "f1511135fa0240b56351559fc99c88ced9e0d6c8",
+                    "words": 63,
+                    "first_seen": "2026-10-11T13:55:58-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T13:56:16-07:00"
+                    },
+                    "read_by": 2
+                },
+                "48-51-309": {
+                    "heading": "§ 48-51-309 Certificate of existence (a) Any person may apply to the secretary of state to furnish a certificate of existence for a domestic",
+                    "text_hash": "e77754c0b779713d538e409c95d4542dab0c6dfe",
+                    "words": 381,
+                    "first_seen": "2026-10-11T13:55:58-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T13:56:18-07:00"
+                    },
+                    "read_by": 2
+                },
+                "48-51-310": {
+                    "heading": "§ 48-51-310 Penalty for signing false document A person who signs a document, knowing it to be false in any material respect, with intent th",
+                    "text_hash": "1b29a83fdd2091efad63e964ed5326fb9e5c4d2c",
+                    "words": 48,
+                    "first_seen": "2026-10-11T13:55:58-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T13:56:20-07:00"
+                    },
+                    "read_by": 2
+                },
+                "48-51-401": {
+                    "heading": "§ 48-51-401 Powers The secretary of state has the power reasonably necessary to perform the duties required of the secretary of state by cha",
+                    "text_hash": "6d904cb3ad9ad51271e348310f0657cf5e122611",
+                    "words": 90,
+                    "first_seen": "2026-10-11T13:55:58-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T13:56:22-07:00"
+                    },
+                    "read_by": 2
+                },
+                "48-51-501": {
+                    "heading": "§ 48-51-501 Private foundations (a) (1) Except when otherwise determined by a court of competent jurisdiction, a corporation which is a “pri",
+                    "text_hash": "7535234633083cd744f561ce4994556b798d5e40",
+                    "words": 266,
+                    "first_seen": "2026-10-11T13:55:58-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T13:56:24-07:00"
+                    },
+                    "read_by": 2
                 }
             }
         }

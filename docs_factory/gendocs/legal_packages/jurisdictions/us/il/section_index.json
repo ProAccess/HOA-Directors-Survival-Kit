@@ -2,8 +2,8 @@
     "version": 1,
     "documents": {
         "https://idfpr.illinois.gov/content/dam/soi/en/web/idfpr/ccico/pdfs/cicaa-full-act-2022-effective-may-27-2022.pdf": {
-            "designation": "",
-            "read_at": "2026-10-02T11:09:17-07:00",
+            "designation": "765 ILCS 160/",
+            "read_at": "2026-10-11T14:08:27-07:00",
             "sections": {
                 "1-25": {
                     "heading": "Sec. 1-25. Board of managers, board of directors, duties, elections, and voting. (a) Elections shall be held in accordance with the communit",
@@ -279,8 +279,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:09:37-07:00"
-                    }
+                        "checked_at": "2026-10-11T14:07:30-07:00"
+                    },
+                    "read_by": 2
                 },
                 "1-10": {
                     "heading": "Sec. 1-10. Applicability. Unless expressly provided otherwise herein, the provisions of this Act are applicable to all common interest commu",
@@ -377,8 +378,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:09:40-07:00"
-                    }
+                        "checked_at": "2026-10-11T14:07:31-07:00"
+                    },
+                    "read_by": 2
                 },
                 "1-20": {
                     "heading": "Sec. 1-20. Amendments to the declaration, bylaws, or operating agreement. (a) The administration of every property shall be governed by the ",
@@ -856,12 +858,19 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "fiduciary/liability_exposure": {
+                            "verdict": "proposed",
+                            "reason": "Requires associations with 30 or more units to carry fidelity insurance, and management companies to carry fidelity bonds, covering persons who control or disburse association funds.",
+                            "at": "2026-10-11T14:07:36-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:10:20-07:00"
-                    }
+                        "checked_at": "2026-10-11T14:07:33-07:00"
+                    },
+                    "read_by": 2
                 },
                 "1-60": {
                     "heading": "Sec. 1-60. Errors, omissions, and inconsistencies. (a) If a provision of the community instruments does not conform to this Act or to anothe",
@@ -905,12 +914,19 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "corp_structure/governing_hierarchy": {
+                            "verdict": "proposed",
+                            "reason": "Lets the board amend community instruments by two-thirds vote, without a membership vote, to conform them to the Act and other law, so the statute overrides nonconforming instrument provisions.",
+                            "at": "2026-10-11T14:07:40-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:10:22-07:00"
-                    }
+                        "checked_at": "2026-10-11T14:07:36-07:00"
+                    },
+                    "read_by": 2
                 },
                 "1-65": {
                     "heading": "Sec. 1-65. Management company. A management company holding reserve funds of an association shall at all times maintain a separate account f",
@@ -958,8 +974,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:10:24-07:00"
-                    }
+                        "checked_at": "2026-10-11T14:07:40-07:00"
+                    },
+                    "read_by": 2
                 },
                 "1-70": {
                     "heading": "Sec. 1-70. Display of American flag or military flag. (a) Notwithstanding any provision in the declaration, bylaws, community instruments, r",
@@ -1003,12 +1020,19 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "corp_structure/governing_hierarchy": {
+                            "verdict": "proposed",
+                            "reason": "The section applies 'notwithstanding' the declaration, bylaws, rules and board interpretations, so the statute overrides those instruments on flag display.",
+                            "at": "2026-10-11T14:08:30-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:10:25-07:00"
-                    }
+                        "checked_at": "2026-10-11T14:08:27-07:00"
+                    },
+                    "read_by": 2
                 },
                 "1-75": {
                     "heading": "Sec. 1-75. Exemptions for small common interest communities. (a) A common interest community association organized under the General Not for",
@@ -1165,14 +1189,15 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:10:34-07:00"
-                    }
+                        "checked_at": "2026-10-11T14:08:30-07:00"
+                    },
+                    "read_by": 2
                 }
             }
         },
         "https://www.hopb.co/illinois-common-interest-community-association-act-765-ilcs-160": {
             "designation": "765 ILCS 160/",
-            "read_at": "2026-10-02T11:12:35-07:00",
+            "read_at": "2026-10-11T14:08:35-07:00",
             "sections": {
                 "765": {
                     "heading": "765 ILCS 160 - the 2010 Act for townhome, villa and single-family communities that are not condominiums. Who it exempts and the condition mo",
@@ -1216,12 +1241,19 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "meetings/notice_requirement": {
+                            "verdict": "proposed",
+                            "reason": "Even a partially exempt association must give members notice of meetings in a manner and at a time that lets them participate.",
+                            "at": "2026-10-11T14:08:40-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:12:36-07:00"
-                    }
+                        "checked_at": "2026-10-11T14:08:36-07:00"
+                    },
+                    "read_by": 2
                 },
                 "805": {
                     "heading": "805 ILCS 105. Managers are licensed separately, under the Community Association Manager Licensing and Disciplinary Act, 225 ILCS 427 - a dif",
@@ -1367,8 +1399,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:12:42-07:00"
-                    }
+                        "checked_at": "2026-10-11T14:08:40-07:00"
+                    },
+                    "read_by": 2
                 },
                 "1-71": {
                     "heading": "§ 1-71 Heating and cooling standards (a) When a common interest community building has a cooling system or heating system or both serving th",
@@ -1416,14 +1449,15 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:12:44-07:00"
-                    }
+                        "checked_at": "2026-10-11T14:08:42-07:00"
+                    },
+                    "read_by": 2
                 }
             }
         },
         "https://www.hopb.co/illinois-condominium-property-act-765-ilcs-605": {
-            "designation": "765 ILCS 160/",
-            "read_at": "2026-10-02T11:12:46-07:00",
+            "designation": "765 ILCS 605/",
+            "read_at": "2026-10-11T14:08:44-07:00",
             "sections": {
                 "4.1": {
                     "heading": "§ 4.1 Construction, interpretation, and validity of Condominium Instruments (a) Except to the extent otherwise provided by the declaration o",
@@ -1526,8 +1560,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:12:50-07:00"
-                    }
+                        "checked_at": "2026-10-11T14:08:44-07:00"
+                    },
+                    "read_by": 2
                 },
                 "14.3": {
                     "heading": "§ 14.3 Granting of easement for laying of cable television or high speed Internet cable Unless the condominium instrument expressly provides",
@@ -1575,8 +1610,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:12:52-07:00"
-                    }
+                        "checked_at": "2026-10-11T14:08:46-07:00"
+                    },
+                    "read_by": 2
                 },
                 "14.4": {
                     "heading": "§ 14.4 Granting of easement to a governmental body for protection against water damage or erosion Unless the condominium instrument expressl",
@@ -1673,8 +1709,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:12:55-07:00"
-                    }
+                        "checked_at": "2026-10-11T14:08:48-07:00"
+                    },
+                    "read_by": 2
                 },
                 "18.2": {
                     "heading": "§ 18.2 Administration of property prior to election of initial board of managers (a) Until election of the initial board of managers that is",
@@ -1778,12 +1815,19 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "The board must give a copy of its accessible parking policy to any unit owner who requests it.",
+                            "at": "2026-10-11T14:08:54-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:12:59-07:00"
-                    }
+                        "checked_at": "2026-10-11T14:08:50-07:00"
+                    },
+                    "read_by": 2
                 },
                 "22.2": {
                     "heading": "§ 22.2 Resale approval In the event of a sale of a condominium unit by a unit owner, no condominium association shall exercise any right of ",
@@ -1831,8 +1875,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:13:01-07:00"
-                    }
+                        "checked_at": "2026-10-11T14:08:54-07:00"
+                    },
+                    "read_by": 2
                 },
                 "30.5": {
                     "heading": "§ 30.5 Conversion of apartments In the case of the conversion of an apartment building into condominium units, a municipality shall have the",
@@ -1880,8 +1925,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:13:03-07:00"
-                    }
+                        "checked_at": "2026-10-11T14:08:56-07:00"
+                    },
+                    "read_by": 2
                 },
                 "2.1": {
                     "heading": "§ 2.1 Applicability Unless otherwise expressly provided in another Section, the provisions of this Act are applicable to all condominiums in",
@@ -2044,8 +2090,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:13:11-07:00"
-                    }
+                        "checked_at": "2026-10-11T14:09:00-07:00"
+                    },
+                    "read_by": 2
                 },
                 "9.3": {
                     "heading": "§ 9.3 Eminent domain proceedings; standing The unit owners' association shall be named as defendant on behalf of all unit owners in any emin",
@@ -2142,8 +2189,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:13:15-07:00"
-                    }
+                        "checked_at": "2026-10-11T14:09:02-07:00"
+                    },
+                    "read_by": 2
                 },
                 "9.5": {
                     "heading": "§ 9.5 Successor developers Any assignment of a developer's interest in the property is not effective until the successor: (i) obtains the as",
@@ -2191,8 +2239,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:13:16-07:00"
-                    }
+                        "checked_at": "2026-10-11T14:09:04-07:00"
+                    },
+                    "read_by": 2
                 },
                 "14.1": {
                     "heading": "§ 14.1 Disposition or removal of any portion of the property (a) The condominium instruments may provide for the withdrawal of any portion o",
@@ -2240,8 +2289,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:13:18-07:00"
-                    }
+                        "checked_at": "2026-10-11T14:09:07-07:00"
+                    },
+                    "read_by": 2
                 },
                 "14.2": {
                     "heading": "§ 14.2 Street and utilities dedication Unless the condominium instrument expressly provides for a greater percentage or different procedures",
@@ -2289,8 +2339,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:13:19-07:00"
-                    }
+                        "checked_at": "2026-10-11T14:09:09-07:00"
+                    },
+                    "read_by": 2
                 },
                 "18.1": {
                     "heading": "§ 18.1 (a) The owner or owners of the property, or the board of managers, may cause to be incorporated a not-for-profit corporation under th",
@@ -2336,9 +2387,14 @@
                     ],
                     "topics": {
                         "corp_structure/entity_type": {
-                            "verdict": "proposed",
-                            "reason": "Authorizes the owners or board to incorporate a not-for-profit corporation for administering the condominium property and requires the Secretary of State to track which corporations are condominium associations.",
-                            "at": "2026-10-02T11:13:23-07:00"
+                            "verdict": "yes",
+                            "reason": "Section 18.1 of the Illinois Condominium Property Act authorizes incorporating the condominium association as a not-for-profit corporation under the General Not For Profit Corporation Act, which directly addresses legal entity classification.",
+                            "at": "2026-10-11T14:09:26-07:00",
+                            "admission": {
+                                "ok": true,
+                                "at": "2026-10-11T14:09:28-07:00",
+                                "reason": ""
+                            }
                         },
                         "corp_structure/governing_hierarchy": {
                             "verdict": "proposed",
@@ -2396,9 +2452,14 @@
                     ],
                     "topics": {
                         "corp_structure/entity_type": {
-                            "verdict": "proposed",
-                            "reason": "States the association, incorporated or not, has powers under the General Not For Profit Corporation Act of 1986 and is administered through an elected board of managers.",
-                            "at": "2026-10-02T11:13:26-07:00"
+                            "verdict": "yes",
+                            "reason": "Section 18.3 describes the unit owners' association as an organization (incorporated or not) with powers under the General Not For Profit Corporation Act of 1986, which bears on its legal entity classification as a not-for-profit entity.",
+                            "at": "2026-10-11T14:09:28-07:00",
+                            "admission": {
+                                "ok": true,
+                                "at": "2026-10-11T14:09:28-07:00",
+                                "reason": ""
+                            }
                         }
                     },
                     "page": {
@@ -2519,12 +2580,44 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "assessments/general_and_notices": {
+                            "verdict": "proposed",
+                            "reason": "Requires owners to receive a proposed budget 30 days before adoption and 10-30 days' written notice of board meetings on the budget, budget increases or assessments.",
+                            "at": "2026-10-11T14:09:14-07:00"
+                        },
+                        "assessments/regular_assessment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Sets the annual budget process: owners get the proposed budget 30 days before adoption, and notice goes out before meetings on budget increases.",
+                            "at": "2026-10-11T14:09:14-07:00"
+                        },
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "Requires the master board to give owners an annual itemized accounting of common expenses, amounts collected and net excess or deficit.",
+                            "at": "2026-10-11T14:09:14-07:00"
+                        },
+                        "meetings/notice_requirement": {
+                            "verdict": "proposed",
+                            "reason": "Requires notice of board meetings mailed or delivered at least 48 hours ahead and posted conspicuously, unless waived in writing.",
+                            "at": "2026-10-11T14:09:14-07:00"
+                        },
+                        "meetings/member_participation": {
+                            "verdict": "proposed",
+                            "reason": "Opens master board meetings to unit owners and allows owners to record the proceedings, subject to reasonable board rules.",
+                            "at": "2026-10-11T14:09:14-07:00"
+                        },
+                        "meetings/executive_session": {
+                            "verdict": "proposed",
+                            "reason": "Limits closed sessions to pending or imminent litigation, employee matters, and rule violations or unpaid expenses, with votes taken in open session.",
+                            "at": "2026-10-11T14:09:14-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:13:29-07:00"
-                    }
+                        "checked_at": "2026-10-11T14:09:10-07:00"
+                    },
+                    "read_by": 2
                 },
                 "18.6": {
                     "heading": "§ 18.6 Display of American flag or military flag (a) Notwithstanding any provision in the declaration, bylaws, rules, regulations, or agreem",
@@ -2568,12 +2661,19 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "corp_structure/governing_hierarchy": {
+                            "verdict": "proposed",
+                            "reason": "States that the flag-display rule applies notwithstanding any declaration, bylaws, rules, or board construction, so the statute overrides the association's own documents.",
+                            "at": "2026-10-11T14:09:18-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:13:32-07:00"
-                    }
+                        "checked_at": "2026-10-11T14:09:14-07:00"
+                    },
+                    "read_by": 2
                 },
                 "18.7": {
                     "heading": "§ 18.7 Standards for community association managers (a) \"Community association\" means an association in which membership is a condition of o",
@@ -2621,8 +2721,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:13:34-07:00"
-                    }
+                        "checked_at": "2026-10-11T14:09:18-07:00"
+                    },
+                    "read_by": 2
                 },
                 "18.8": {
                     "heading": "§ 18.8 Use of technology (a) Any notice required to be sent or received or signature, vote, consent, or approval required to be obtained und",
@@ -2666,12 +2767,19 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "meetings/virtual_meetings": {
+                            "verdict": "proposed",
+                            "reason": "Authorizes the association and owners to give notices, sign, vote and consent by acceptable technological means, with a record kept and non-consenting persons served without technology.",
+                            "at": "2026-10-11T14:09:22-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:13:35-07:00"
-                    }
+                        "checked_at": "2026-10-11T14:09:20-07:00"
+                    },
+                    "read_by": 2
                 },
                 "18.9": {
                     "heading": "§ 18.9 Common elements; rights of board (a) Any provision in a condominium instrument is void as against public policy and ineffective if it",
@@ -2823,8 +2931,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:13:44-07:00"
-                    }
+                        "checked_at": "2026-10-11T14:09:22-07:00"
+                    },
+                    "read_by": 2
                 },
                 "22.1": {
                     "heading": "§ 22.1 (a) In the event of any resale of a condominium unit by a unit owner other than the developer such owner shall obtain from the Board ",
@@ -2889,11 +2998,12 @@
             }
         },
         "https://www.ilga.gov/Documents/legislation/ilcs/documents/076501600K1-45.htm": {
-            "read_at": "2026-10-05T14:58:20-07:00",
+            "read_at": "2026-10-11T14:07:27-07:00",
             "designation": "765 ILCS 160/",
             "sections": [],
             "too_few": 1,
-            "contents_checked": true
+            "contents_checked": true,
+            "reader": 2
         },
         "https://witnessslips.ilga.gov/Documents/legislation/ilcs/documents/076501600K1-45.htm": {
             "read_at": "2026-10-02T18:59:01-07:00",
@@ -2907,25 +3017,28 @@
             "sections": []
         },
         "https://ilga.gov/documents/legislation/ilcs/documents/076501600K1-35.htm": {
-            "read_at": "2026-10-05T14:58:21-07:00",
+            "read_at": "2026-10-11T14:07:28-07:00",
             "designation": "765 ILCS 160/",
             "sections": [],
             "too_few": 1,
-            "contents_checked": true
+            "contents_checked": true,
+            "reader": 2
         },
         "https://ilga.gov/documents/legislation/ilcs/documents/076501600K1-25.htm": {
-            "read_at": "2026-10-05T14:58:21-07:00",
+            "read_at": "2026-10-11T14:07:29-07:00",
             "designation": "765 ILCS 160/",
             "sections": [],
             "too_few": 1,
-            "contents_checked": true
+            "contents_checked": true,
+            "reader": 2
         },
         "https://ilga.gov/Documents/legislation/ilcs/documents/076501600K1-40.htm": {
-            "read_at": "2026-10-05T14:58:22-07:00",
+            "read_at": "2026-10-11T14:08:34-07:00",
             "designation": "765 ILCS 160/",
             "sections": [],
             "too_few": 1,
-            "contents_checked": true
+            "contents_checked": true,
+            "reader": 2
         },
         "https://www.ilga.gov/legislation/ilcs/fulltext?DocName=076501600K1-30": {
             "read_at": "2026-10-02T18:59:03-07:00",
@@ -2934,18 +3047,20 @@
             "too_few": 2
         },
         "https://ilga.gov/documents/legislation/ilcs/documents/076501600K1-20.htm": {
-            "read_at": "2026-10-05T14:58:20-07:00",
+            "read_at": "2026-10-11T14:07:27-07:00",
             "designation": "765 ILCS 160/",
             "sections": [],
             "too_few": 1,
-            "contents_checked": true
+            "contents_checked": true,
+            "reader": 2
         },
         "https://www.ilga.gov/documents/legislation/ilcs/documents/076501600K1-30.htm": {
-            "read_at": "2026-10-05T14:58:21-07:00",
+            "read_at": "2026-10-11T14:07:28-07:00",
             "designation": "765 ILCS 160/",
             "sections": [],
             "too_few": 1,
-            "contents_checked": true
+            "contents_checked": true,
+            "reader": 2
         },
         "https://ilga.gov/legislation/ILCS/details?MajorTopic=RIGHTS+AND+REMEDIES&Chapter=PROPERTY&ActName=Common+Interest+Community+Association+Act.&ActID=3273&ChapterID=62&SeqStart=&ChapAct=FullText": {
             "designation": "765 ILCS 160/",
@@ -3033,6 +3148,11 @@
                     }
                 }
             }
+        },
+        "https://ilga.gov/legislation/ILCS/details?MajorTopic=RIGHTS+AND+REMEDIES&Chapter=PROPERTY&ActName=Common+Interest+Community+Association+Act.&ActID=3273&ChapterID=62&SeqStart=&ChapAct=FullText&Print=True": {
+            "designation": "765 ILCS 160/",
+            "read_at": "2026-10-11T14:09:29-07:00",
+            "sections": []
         }
     }
 }

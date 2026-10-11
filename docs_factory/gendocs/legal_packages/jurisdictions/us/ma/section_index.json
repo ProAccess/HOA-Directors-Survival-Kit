@@ -3029,7 +3029,7 @@
         "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter157B": {
             "kind": "contents",
             "designation": "M.G.L. c. 157B",
-            "read_at": "2026-10-08T19:09:20-07:00",
+            "read_at": "2026-10-11T14:17:05-07:00",
             "contents": {
                 "1": {
                     "title": "Purpose of chapter",
@@ -3873,7 +3873,7 @@
         "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter180": {
             "kind": "contents",
             "designation": "M.G.L. c. 180",
-            "read_at": "2026-10-08T19:25:11-07:00",
+            "read_at": "2026-10-11T14:17:05-07:00",
             "contents": {
                 "1": {
                     "title": "Application of chapter",
@@ -7085,6 +7085,30 @@
                     }
                 }
             }
+        },
+        "https://malegislature.gov/Laws/GeneralLaws/Chapter183A/Section10": {
+            "read_at": "2026-10-11T14:11:48-07:00",
+            "designation": "M.G.L. c. 183A",
+            "sections": [],
+            "too_few": 1,
+            "contents_checked": true,
+            "reader": 2
+        },
+        "https://malegislature.gov/Laws/GeneralLaws/Chapter183A/Section6": {
+            "read_at": "2026-10-11T14:11:48-07:00",
+            "designation": "M.G.L. c. 183A",
+            "sections": [],
+            "too_few": 1,
+            "contents_checked": true,
+            "reader": 2
+        },
+        "https://malegislature.gov/Laws/GeneralLaws/Chapter183A/Section12": {
+            "read_at": "2026-10-11T14:11:49-07:00",
+            "designation": "M.G.L. c. 183A",
+            "sections": [],
+            "too_few": 1,
+            "contents_checked": true,
+            "reader": 2
         }
     }
 }

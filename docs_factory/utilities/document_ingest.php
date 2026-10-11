@@ -209,7 +209,10 @@ function documentIngestSegment(string $jKey, string $text, string $designation):
 function documentIngestBlockText(string $html): string
 {
     $html = (string)preg_replace('~<\s*/?\s*(?:p|div|li|tr|td|th|h[1-6]|br|section|article|table|ul|ol|dd|dt)\b[^>]*>~i', "\n", $html);
-    $text = html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    // Not strip_tags(): it tracks quotes inside a tag, so one apostrophe in an attribute (Virginia's
+    // title='Chapter 18. Property Owners' Association Act') swallows the rest of the page.
+    $html = (string)preg_replace(['~<!--.*?-->~s', '~<\s*(script|style)\b[^>]*>.*?<\s*/\s*\1\s*>~is', '~</?[a-z][^>]*>~i'], '', $html);
+    $text = html_entity_decode($html, ENT_QUOTES | ENT_HTML5, 'UTF-8');
     $text = normalizeLegalTextWhitespace($text);
     $text = (string)preg_replace('/[ \t]+/', ' ', $text);
     return trim((string)preg_replace('/\s*\n\s*/', "\n", $text));
@@ -452,7 +455,7 @@ function documentIngestPrepareContents($client, string $jKey, string $layer, str
     $now = date('c');
     sectionIndexUpdate($jKey, $layer, static function (array &$index) use ($url, $record, $designation, $now): bool {
         $doc = (array)($index['documents'][$url] ?? []);
-        unset($doc['too_few']);
+        unset($doc['too_few'], $doc['reread']);
         $index['documents'][$url] = ['kind' => 'contents', 'designation' => $designation, 'read_at' => $now, 'contents' => $record] + $doc;
         return true;
     });
@@ -619,6 +622,15 @@ function documentIngestCandidates(string $jKey, string $layer, ?array $textPages
         $isPdf = (bool)preg_match('/\.pdf(?:$|[?#])/i', $group['url']);
         if ($isPdf || count($group['citing']) >= 2 || !empty($group['whole_act'])) $out[] = ['url' => $group['url'], 'sources' => count($group['citing'])];
     }
+    // A page recorded as a list of headings stands for the page that holds its text; one text page reached by two lists is read once.
+    $documents = (array)(sectionIndexLoad($jKey, $layer)['documents'] ?? []);
+    $merged = [];
+    foreach ($out as $row) {
+        $row['url'] = (string)($documents[$row['url']]['full_text_url'] ?? '') ?: $row['url'];
+        if (isset($merged[$row['url']])) $merged[$row['url']]['sources'] += $row['sources'];
+        else $merged[$row['url']] = $row;
+    }
+    $out = array_values($merged);
     usort($out, static fn(array $a, array $b): int => $b['sources'] <=> $a['sources']);
     return $out;
 }
@@ -729,7 +741,7 @@ function documentIngestSaveIndex(string $jKey, string $layer, string $url, array
  * answers admit for free later. $allTopics also confirms and admits subjects that already have a
  * reliable source. $classify and $confirm are injectable for testing.
  */
-function documentIngestRead($client, string $jKey, string $layer, string $url, bool $apply, bool $allTopics = false, ?callable $onProgress = null, ?callable $classify = null, ?callable $confirm = null, ?int $maxSections = null, ?callable $screen = null): array
+function documentIngestRead($client, string $jKey, string $layer, string $url, bool $apply, bool $allTopics = false, ?callable $onProgress = null, ?callable $classify = null, ?callable $confirm = null, ?int $maxSections = null, ?callable $screen = null, array $via = []): array
 {
     $classify ??= static fn(string $citation, string $text, array $topics): array => documentIngestClassify($client, $citation, $text, $topics);
     $confirm ??= static fn(array $topic, string $citation, string $text): array => verifyFetchedContentMatchesTopic($client, $topic, $citation, $text, 4000);
@@ -767,6 +779,26 @@ function documentIngestRead($client, string $jKey, string $layer, string $url, b
             return ['message' => count($sections) . ' section(s) of this state\'s recorded acts were found in the document, too few to be a whole act, and it is not a contents list of section pages. Single sections are found by the ordinary search.'] + $report;
         }
         $report['sections_found'] = count($entries);
+    }
+
+    // Headings with no law under them are not read as sections: each would be refused by the page check, and the page
+    // would be recorded as sections that were never judged. Its text is read from the page its link names as the whole
+    // chapter or, failing that, from the pages its section links lead to; with neither it is recorded as a list.
+    if (!$entries && documentIngestPageIsHeadingList($sections)) {
+        $route = documentIngestHeadingListRoute($jKey, $url, (string)($document['html'] ?? ''), $designation);
+        if (count($route['entries']) >= DOCUMENT_INGEST_MIN_SECTIONS) {
+            $entries = $route['entries'];
+            $sections = [];
+            $report['sections_found'] = count($entries);
+        } else {
+            documentIngestRecordHeadingList($jKey, $layer, $url, $route['full'], $designation, count($sections));
+            if ($route['full'] !== '' && !in_array($route['full'], $via, true) && count($via) < 2) {
+                $followed = documentIngestRead($client, $jKey, $layer, $route['full'], $apply, $allTopics, $onProgress, $classify, $confirm, $maxSections, $screen, array_merge($via, [$url]));
+                $followed['followed_from'] = $url;
+                return $followed;
+            }
+            return ['message' => 'The page lists ' . count($sections) . ' section headings with no statutory text, and links to no page that has it.'] + $report;
+        }
     }
 
     $definitions = [];
@@ -959,26 +991,218 @@ function documentIngestIndexLinks(string $jKey, string $pageUrl, string $html, i
     return array_slice(array_keys($scored), 0, $limit);
 }
 
+// The share of a page's sections that must show no law, by the page check's own test, for the page to count as a list of headings.
+const DOCUMENT_INGEST_HEADING_LIST_SHARE = 0.75;
+
+/**
+ * A page's sections as the reader cuts them: from its text, or from its markup when the text runs them together.
+ *
+ * @return array<string,string> section number => text
+ */
+function documentIngestPageSections(string $jKey, array $document, string $designation): array
+{
+    $sections = documentIngestSegment($jKey, (string)($document['text'] ?? ''), $designation);
+    if (count($sections) < DOCUMENT_INGEST_MIN_SECTIONS && trim((string)($document['html'] ?? '')) !== '') {
+        $byBlock = documentIngestSegment($jKey, documentIngestBlockText((string)$document['html']), $designation);
+        if (count($byBlock) >= DOCUMENT_INGEST_MIN_SECTIONS) $sections = $byBlock;
+    }
+    return $sections;
+}
+
+/**
+ * Whether a page is a list of section headings with no law under them (Virginia's /vacode/ chapter pages, Minnesota's
+ * /statutes/cite/ pages), not a page of text. Judged by the test the page check applies to each section, so the two
+ * cannot disagree: a list's sections all fail it, a text page's all pass. Measured 2026-10-11 on 12 live pages: lists
+ * scored 0.80 to 0.99 and pages of text 0.00. Sections short enough to be headings are not enough: Florida's chapter 617
+ * and Rhode Island's index pages have them and carry their text.
+ *
+ * @param array<string,string> $sections section number => text
+ */
+function documentIngestPageIsHeadingList(array $sections): bool
+{
+    if (count($sections) < DOCUMENT_INGEST_MIN_SECTIONS) return false;
+    $headings = count(array_filter($sections, static fn($text): bool => excerptLooksHeadingOnly((string)$text)));
+    return $headings / count($sections) >= DOCUMENT_INGEST_HEADING_LIST_SHARE;
+}
+
+/**
+ * The page that holds a list's text, from the list's own link to it ("Read Chapter", "Full Chapter Text", "Download
+ * Entire Chapter"): on the same site, and named for the same chapter or act, so a menu's "Read Chapter 5" cannot lead
+ * elsewhere. A page of text is preferred to a PDF of it. '' when the page offers none.
+ */
+function documentIngestFullTextLink(string $url, string $html): string
+{
+    if (trim($html) === '' || !class_exists('DOMDocument')) return '';
+    $host = strtolower((string)(parse_url($url, PHP_URL_HOST) ?: ''));
+    $name = strtolower((string)preg_replace('/\.[a-z]{2,4}$/i', '', basename(rtrim((string)parse_url($url, PHP_URL_PATH), '/'))));
+    // A last segment with no number ("index") says nothing about which chapter this is.
+    if ($host === '' || strlen($name) < 3 || !preg_match('/\d/', $name)) return '';
+
+    $previous = libxml_use_internal_errors(true);
+    $dom = new DOMDocument();
+    $loaded = $dom->loadHTML('<meta http-equiv="Content-Type" content="text/html; charset=utf-8">' . $html, LIBXML_NOWARNING | LIBXML_NOERROR);
+    libxml_clear_errors();
+    libxml_use_internal_errors($previous);
+    if (!$loaded) return '';
+
+    $self = (string)preg_replace('/#.*$/', '', $url);
+    $page = '';
+    $pdf = '';
+    foreach ($dom->getElementsByTagName('a') as $a) {
+        $label = trim((string)preg_replace('/\s+/', ' ', domNodePlainText($a)));
+        if (!preg_match('/\b(?:read|view|full|entire|whole|complete)\s+(?:the\s+)?(?:(?:full|entire|whole|complete)\s+)?(?:chapter|act|title)\b/i', $label)) continue;
+        $href = trim($a->getAttribute('href'));
+        if ($href === '' || $href[0] === '#' || preg_match('~^(?:mailto|javascript|tel|data):~i', $href)) continue;
+        $target = (string)preg_replace('/#.*$/', '', documentIngestResolveUrl($url, $href));
+        if ($target === '' || $target === $self || strtolower((string)(parse_url($target, PHP_URL_HOST) ?: '')) !== $host) continue;
+        if (!str_contains(strtolower((string)parse_url($target, PHP_URL_PATH)), $name)) continue;
+        if (preg_match('/\.pdf(?:$|[?#])/i', $target)) $pdf = $pdf ?: $target;
+        else $page = $page ?: $target;
+    }
+    return $page ?: $pdf;
+}
+
+/**
+ * Where to read a heading list's text: the page its link names as the whole chapter, or failing that the pages its
+ * section links lead to (the contents-list reader, which fetches only sections whose titles suggest a wanted subject).
+ *
+ * @return array{full:string,entries:array<string,array{title:string,url:string}>}
+ */
+function documentIngestHeadingListRoute(string $jKey, string $url, string $html, string $designation): array
+{
+    $full = documentIngestFullTextLink($url, $html);
+    return ['full' => $full, 'entries' => $full === '' ? documentIngestContentsEntries($jKey, $url, $html, $designation) : []];
+}
+
+/** Sections whose text has been judged, as opposed to headings the page check refused: the part of a list's record worth keeping. */
+function documentIngestJudgedSections(array $sections): array
+{
+    return array_filter($sections, static fn($s): bool => is_array($s) && !empty($s['examined']) && !pageVerdictIsHeadingOnly((array)($s['page'] ?? [])));
+}
+
+/**
+ * Records a page found to be a list of headings, so its headings are not catalogued as sections and are not read again
+ * for a year, and remembers where its text is ($full, '' when it links to none). Judgments already made of its
+ * sections are kept: they are of real text, and the full-text page reuses them.
+ */
+function documentIngestRecordHeadingList(string $jKey, string $layer, string $url, string $full, string $designation, int $headings): void
+{
+    sectionIndexUpdate($jKey, $layer, static function (array &$index) use ($url, $designation, $headings, $full): bool {
+        $index['documents'][$url] = [
+            'read_at' => date('c'),
+            'designation' => $designation,
+            'sections' => documentIngestJudgedSections((array)($index['documents'][$url]['sections'] ?? [])),
+            'too_few' => $headings,
+            'contents_checked' => true,
+            'reader' => SECTION_INDEX_READER_VERSION,
+            'heading_only' => true,
+            'full_text_url' => $full,
+        ];
+        return true;
+    });
+}
+
+/**
+ * A recorded page found to be a list whose section links lead to the text: its refused headings are dropped, its
+ * judgments kept, and it is marked to be read again, through the contents-list reader, at the next reading.
+ */
+function documentIngestQueueContentsRead(string $jKey, string $layer, string $url): void
+{
+    sectionIndexUpdate($jKey, $layer, static function (array &$index) use ($url): bool {
+        $doc = (array)($index['documents'][$url] ?? []);
+        $doc['sections'] = documentIngestJudgedSections((array)($doc['sections'] ?? []));
+        $doc['reread'] = true;
+        unset($doc['heading_list_checked']);
+        $index['documents'][$url] = $doc;
+        return true;
+    });
+}
+
+/**
+ * Pages recorded before heading lists were recognised hold their headings as sections, each refused by the page check.
+ * Looks again (fetching only, free) at the ones where most sections were refused; those that are lists are recorded as
+ * lists, and the rest are marked looked-at so they are not fetched on every run.
+ *
+ * @param array<int,array{url:string}> $candidates
+ * @return int pages recorded as lists
+ */
+function documentIngestRetireHeadingLists(string $jKey, string $layer, array $candidates): int
+{
+    $index = sectionIndexLoad($jKey, $layer);
+    $recorded = 0;
+    foreach ($candidates as $candidate) {
+        $url = (string)$candidate['url'];
+        $doc = (array)($index['documents'][$url] ?? []);
+        if (!documentIngestMayBeHeadingList($doc)) continue;
+        $document = fetchUrlDocument($url, DOCUMENT_INGEST_FETCH_TIMEOUT_SECS);
+        if (empty($document['ok'])) continue;
+        $designation = documentIngestDesignation($jKey, $layer, $url, (string)$document['text']);
+        $sections = documentIngestPageSections($jKey, $document, $designation);
+        if (documentIngestPageIsHeadingList($sections)) {
+            $html = (string)($document['html'] ?? '');
+            $route = documentIngestHeadingListRoute($jKey, $url, $html, $designation);
+            if (count($route['entries']) >= DOCUMENT_INGEST_MIN_SECTIONS) documentIngestQueueContentsRead($jKey, $layer, $url);
+            else documentIngestRecordHeadingList($jKey, $layer, $url, $route['full'], $designation, count($sections));
+            $recorded++;
+            continue;
+        }
+        sectionIndexUpdate($jKey, $layer, static function (array &$idx) use ($url): bool {
+            if (!isset($idx['documents'][$url])) return false;
+            $idx['documents'][$url]['heading_list_checked'] = date('c');
+            return true;
+        });
+    }
+    return $recorded;
+}
+
+/** Whether a recorded document is worth looking at again as a possible list of headings: most of its sections were refused. */
+function documentIngestMayBeHeadingList(array $doc): bool
+{
+    if (!empty($doc['heading_only']) || !empty($doc['too_few']) || ($doc['kind'] ?? '') === 'contents') return false;
+    if (sectionIndexRecently((string)($doc['heading_list_checked'] ?? ''), 90)) return false;
+    $live = sectionIndexLiveSections($doc);
+    if (count($live) < DOCUMENT_INGEST_MIN_SECTIONS) return false;
+    $refused = count(array_filter($live, static fn($s): bool => (($s['page']['contains'] ?? null) === false)));
+    return $refused / count($live) >= DOCUMENT_INGEST_HEADING_LIST_SHARE;
+}
+
 /**
  * Whether the page lists or contains at least DOCUMENT_INGEST_MIN_SECTIONS sections under this act. Read from the page
  * itself, so a wrong guess is never recorded. Free: fetching only.
  */
-function documentIngestPageCarriesAct(string $jKey, string $layer, string $actKey, string $url, callable $fetch, ?array &$tokensOut = null): bool
+function documentIngestPageCarriesAct(string $jKey, string $layer, string $actKey, string $url, callable $fetch, ?array &$tokensOut = null, ?string &$fullTextOut = null): bool
 {
+    $fullTextOut = '';
     $document = $fetch($url);
     if (empty($document['ok'])) return false;
     // A bill reproduces the sections it amends, so it would otherwise pass for the act's own text.
     if (looksLikeBillOrSessionLaw($url, (string)$document['text'])) return false;
     $designation = documentIngestDesignation($jKey, $layer, $url, (string)$document['text']);
-    $tokens = array_keys(documentIngestSegment($jKey, (string)$document['text'], $designation));
-    if (count($tokens) < DOCUMENT_INGEST_MIN_SECTIONS && trim((string)($document['html'] ?? '')) !== '') {
-        $tokens = array_keys(documentIngestSegment($jKey, documentIngestBlockText((string)$document['html']), $designation));
-    }
-    if (count($tokens) < DOCUMENT_INGEST_MIN_SECTIONS) $tokens = array_keys(documentIngestContentsEntries($jKey, $url, (string)($document['html'] ?? ''), $designation));
-    elseif (count($tokens) < 40 && trim((string)($document['html'] ?? '')) !== '') {
+    $sections = documentIngestPageSections($jKey, $document, $designation);
+    $tokens = array_keys($sections);
+    $isContentsList = false;
+    if (count($tokens) < DOCUMENT_INGEST_MIN_SECTIONS) {
+        $tokens = array_keys(documentIngestContentsEntries($jKey, $url, (string)($document['html'] ?? ''), $designation));
+        $isContentsList = true;
+    } elseif (count($tokens) < 40 && trim((string)($document['html'] ?? '')) !== '') {
         // Same rule as documentIngestRead(): a list that names far more sections than were found quoted is a contents list.
         $listed = array_keys(documentIngestContentsEntries($jKey, $url, (string)$document['html'], $designation));
-        if (count($listed) >= DOCUMENT_INGEST_MIN_SECTIONS && count($listed) > count($tokens) * 3) $tokens = $listed;
+        if (count($listed) >= DOCUMENT_INGEST_MIN_SECTIONS && count($listed) > count($tokens) * 3) {
+            $tokens = $listed;
+            $isContentsList = true;
+        }
+    }
+    // Headings with no law under them are not the act's text, however many sections they name. The page its link
+    // offers ("Read Chapter") may be, so the caller is told where it is. A list whose section links lead to the text
+    // is still a page worth reading, through the contents-list reader.
+    if (!$isContentsList && documentIngestPageIsHeadingList($sections)) {
+        $route = documentIngestHeadingListRoute($jKey, $url, (string)($document['html'] ?? ''), $designation);
+        if (count($route['entries']) >= DOCUMENT_INGEST_MIN_SECTIONS) {
+            $tokens = array_keys($route['entries']);
+        } else {
+            $fullTextOut = $route['full'];
+            return false;
+        }
     }
     $ofThisAct = array_filter($tokens, static fn($token): bool => in_array($actKey, matchDeclaredRegimes($jKey, documentIngestCitation($designation, (string)$token)), true));
     $tokensOut = array_map('strval', array_values($ofThisAct));
@@ -1092,14 +1316,18 @@ function documentIngestFindTextPages(string $jKey, string $layer, string $actKey
     $fetch ??= static fn(string $url): array => fetchUrlDocument($url, DOCUMENT_INGEST_FETCH_TIMEOUT_SECS);
     $tried = [];
     $found = [];
-    $carries = function (string $url) use (&$tried, &$found, $jKey, $layer, $actKey, $fetch, $max): bool {
+    $carries = function (string $url) use (&$tried, &$found, &$carries, $jKey, $layer, $actKey, $fetch, $max): bool {
         // The same page under another spelling (INDEX.htm / index.htm, chapter / fullchapter, 27A / 27a) is tried once.
         $key = strtolower((string)preg_replace('~/fullchapter/~i', '/chapter/', $url));
         if (count($found) >= $max || isset($tried[$key])) return false;
         $tried[$key] = true;
         if (!documentIngestTextPageUrlAcceptable($url)) return false;
         $tokens = [];
-        if (!documentIngestPageCarriesAct($jKey, $layer, $actKey, $url, $fetch, $tokens)) return false;
+        $fullText = '';
+        if (!documentIngestPageCarriesAct($jKey, $layer, $actKey, $url, $fetch, $tokens, $fullText)) {
+            // A list of headings (Virginia's /vacode/ chapter) is not the text; the page it links to as the whole chapter may be.
+            return $fullText !== '' && $carries($fullText);
+        }
         // A page whose own address names one of the sections it lists is that section's page, with its neighbours in a menu.
         $squash = static fn(string $s): string => strtolower((string)preg_replace('/[^a-z0-9]/i', '', $s));
         $path = $squash((string)parse_url($url, PHP_URL_PATH));
@@ -1338,6 +1566,9 @@ function documentIngestReadPending($client, string $jKey, string $layer, ?callab
             'message' => 'Searched for the page that lists ' . $textPages['probed'] . ' act(s) sections; found ' . count($textPages['recorded']) . '.'
         ];
     }
+    // Pages recorded before headings were told from text are looked at again (fetching only), so a list is replaced
+    // by the page that holds its text before anything is read.
+    documentIngestRetireHeadingLists($jKey, $layer, documentIngestCandidates($jKey, $layer));
     $index = sectionIndexLoad($jKey, $layer);
     $topicKeys = [];
     $wanted = [];
@@ -1346,11 +1577,18 @@ function documentIngestReadPending($client, string $jKey, string $layer, ?callab
         if (empty(sourceDiscoveryExistingRegistration($jKey, $layer, $topic['topic_key'])['registered_reliable'])) $wanted[] = $topic['topic_key'];
     }
 
-    foreach (documentIngestCandidates($jKey, $layer) as $candidate) {
+    $pending = array_values(array_filter(documentIngestCandidates($jKey, $layer), static fn(array $c): bool => sectionIndexOwesWork((array)($index['documents'][$c['url']] ?? []), $topicKeys, $wanted)));
+    if ($onProgress && $pending) {
+        $resume = documentIngestResumeNote($index, $pending, $topicKeys, $wanted);
+        if ($resume !== '') $onProgress($resume);
+    }
+    foreach ($pending as $position => $candidate) {
         if (documentIngestStopRequested()) break;
-        $doc = (array)($index['documents'][$candidate['url']] ?? []);
-        if (!sectionIndexOwesWork($doc, $topicKeys, $wanted)) continue;
-        $report = documentIngestRead($client, $jKey, $layer, $candidate['url'], true, false, $onProgress, null, null, $budget);
+        // Names the document as well as the section, since the section count restarts with each document.
+        $docProgress = ($onProgress && count($pending) > 1)
+            ? static fn(string $activity) => $onProgress('Document ' . ($position + 1) . ' of ' . count($pending) . ' · ' . $activity)
+            : $onProgress;
+        $report = documentIngestRead($client, $jKey, $layer, $candidate['url'], true, false, $docProgress, null, null, $budget);
         $reports[] = $report;
         if (str_contains((string)$report['message'], 'AI service could not be reached')) break;
         $budget -= (int)$report['sections_read'];
@@ -1360,6 +1598,28 @@ function documentIngestReadPending($client, string $jKey, string $layer, ?callab
         }
     }
     return $reports;
+}
+
+/**
+ * The line shown when reading resumes part-way through documents: sections judged earlier are not paid for again.
+ * Free: counted from the section index. Empty when nothing was judged before, so a first run says nothing.
+ *
+ * @param array<int,array{url:string}> $pending documents still owing work
+ * @param string[] $topicKeys
+ */
+function documentIngestResumeNote(array $index, array $pending, array $topicKeys, array $wantedKeys): string
+{
+    $judged = 0;
+    $owed = 0;
+    foreach ($pending as $candidate) {
+        $doc = (array)($index['documents'][$candidate['url']] ?? []);
+        $need = sectionIndexOwedSections($doc, $topicKeys, $wantedKeys);
+        $judged += max(0, count(sectionIndexLiveSections($doc)) - count(sectionIndexUnexamined($doc, $topicKeys)));
+        $owed += count($need);
+    }
+    if ($judged <= 0) return '';
+    return 'Continuing: ' . $judged . ' section' . ($judged === 1 ? '' : 's') . ' already judged ' . ($judged === 1 ? 'is' : 'are') . ' skipped; '
+        . $owed . ' left to read.';
 }
 
 /**
@@ -1390,6 +1650,10 @@ function documentIngestPlan(string $jKey, string $layer): array
         $row['sections'] = count($sections);
         $listedPlan = (count($sections) < 40 && trim((string)($document['html'] ?? '')) !== '') ? documentIngestContentsEntries($jKey, $candidate['url'], (string)$document['html'], $designation) : [];
         if (count($listedPlan) >= DOCUMENT_INGEST_MIN_SECTIONS && count($listedPlan) > count($sections) * 3) $sections = [];
+        if ($sections && documentIngestPageIsHeadingList($sections)) {
+            $out[] = ['note' => 'a list of section headings with no text; the page holding its text is read instead, if it links to one', 'unjudged' => 0] + $row;
+            continue;
+        }
         if (count($sections) < DOCUMENT_INGEST_MIN_SECTIONS) {
             $entries = documentIngestContentsEntries($jKey, $candidate['url'], (string)($document['html'] ?? ''), $designation);
             if (count($entries) >= DOCUMENT_INGEST_MIN_SECTIONS) {

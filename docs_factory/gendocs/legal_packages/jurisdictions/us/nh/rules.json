@@ -1504,7 +1504,7 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary"
+            "authority_tier": "official"
         },
         {
             "citation": "N.H. Rev. Stat. Ann. \u00a7 356-B:37-d",
@@ -1583,7 +1583,7 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary"
+            "authority_tier": "official"
         },
         {
             "citation": "N.H. Rev. Stat. Ann. \u00a7 356-B:37-e",
@@ -1662,7 +1662,7 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary"
+            "authority_tier": "official"
         },
         {
             "citation": "N.H. Rev. Stat. Ann. \u00a7 356-B:40-a",
@@ -1777,7 +1777,7 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary"
+            "authority_tier": "official"
         },
         {
             "citation": "N.H. Rev. Stat. Ann. \u00a7 356-B:38",
@@ -1856,7 +1856,7 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary"
+            "authority_tier": "official"
         },
         {
             "citation": "N.H. Rev. Stat. Ann. \u00a7 356-B:39-a",
@@ -1971,7 +1971,7 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary"
+            "authority_tier": "official"
         },
         {
             "citation": "N.H. Rev. Stat. Ann. \u00a7 356-B:40",
@@ -2117,7 +2117,7 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary"
+            "authority_tier": "official"
         },
         {
             "citation": "N.H. Rev. Stat. Ann. \u00a7 356-B:45",
@@ -2196,7 +2196,7 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary"
+            "authority_tier": "official"
         },
         {
             "citation": "N.H. Rev. Stat. Ann. \u00a7 356-B:40-c",
@@ -2373,7 +2373,7 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary"
+            "authority_tier": "official"
         },
         {
             "citation": "N.H. Rev. Stat. Ann. \u00a7 356-B:52",
@@ -2452,7 +2452,7 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary"
+            "authority_tier": "official"
         },
         {
             "citation": "N.H. Rev. Stat. Ann. \u00a7 356-B:58",
@@ -2567,7 +2567,7 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary"
+            "authority_tier": "official"
         },
         {
             "citation": "N.H. Rev. Stat. Ann. \u00a7 356-B:42",
@@ -2646,7 +2646,7 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary"
+            "authority_tier": "official"
         },
         {
             "citation": "N.H. Rev. Stat. Ann. \u00a7 356-B:43",
@@ -2725,7 +2725,7 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary"
+            "authority_tier": "official"
         },
         {
             "citation": "N.H. Rev. Stat. Ann. \u00a7 301-A:10",
@@ -2804,7 +2804,7 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary"
+            "authority_tier": "official"
         },
         {
             "citation": "N.H. Rev. Stat. Ann. \u00a7 356-B:30(I) (Condominium Act, Alterations Within Units)",
@@ -4900,7 +4900,7 @@
         "learned": true
     },
     "integrity_last_check": {
-        "checked_at": "2026-10-08T20:13:58-07:00",
+        "checked_at": "2026-10-11T14:18:03-07:00",
         "healthy": true
     },
     "topic_basis": {

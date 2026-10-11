@@ -30,152 +30,9 @@
             "contents_checked": true
         },
         "https://www.revisor.mn.gov/statutes/cite/515B": {
+            "read_at": "2026-10-11T14:50:09-07:00",
             "designation": "Minn. Stat.",
-            "read_at": "2026-10-06T18:04:04-07:00",
             "sections": {
-                "515B.2-110": {
-                    "heading": "515B.2-110 COMMON INTEREST COMMUNITY PLAT (CIC PLAT); CIC CREATED BEFORE AUGUST 1, 2010.",
-                    "text_hash": "245434a29b84f1eca73c10743dbe48559994def0",
-                    "words": 12,
-                    "first_seen": "2026-10-06T18:04:04-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T18:04:04-07:00"
-                    }
-                },
-                "515B.2-1101": {
-                    "heading": "515B.2-1101 COMMON INTEREST COMMUNITY PLAT (CIC PLAT); CIC CREATED ON OR AFTER AUGUST 1, 2010.",
-                    "text_hash": "5f737921e614fcafddd4cf2673a1a54394d03d93",
-                    "words": 14,
-                    "first_seen": "2026-10-06T18:04:04-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T18:04:04-07:00"
-                    }
-                },
-                "515B.3-104": {
-                    "heading": "515B.3-104 TRANSFER OF SPECIAL DECLARANT RIGHTS; SPECIAL DECLARANT RIGHTS TRANSFERRED BEFORE AUGUST 1, 2010.",
-                    "text_hash": "61b2b951dd4447ac7b64c3d9416f8af9a0cde667",
-                    "words": 13,
-                    "first_seen": "2026-10-06T18:04:04-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T18:04:04-07:00"
-                    }
-                },
-                "515B.3-1041": {
-                    "heading": "515B.3-1041 SPECIAL DECLARANT RIGHTS; TRANSFER, LIABILITY OF TRANSFEROR AND TRANSFEREE, AND TERMINATION; SPECIAL DECLARANT RIGHTS TRANSFERRE",
-                    "text_hash": "ad25ec96931df4a954c2b3f0f0b3983d2c8350e0",
-                    "words": 21,
-                    "first_seen": "2026-10-06T18:04:04-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T18:04:04-07:00"
-                    }
-                },
-                "515B.3-1051": {
-                    "heading": "515B.3-1051 TERMINATION OF CONTRACTS, LEASES, LICENSES; CIC CREATED ON OR AFTER AUGUST 1, 2010.",
-                    "text_hash": "c74d1ef4f24be81ae327b67e4c8b35df07c08efc",
-                    "words": 13,
-                    "first_seen": "2026-10-06T18:04:04-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T18:04:04-07:00"
-                    }
-                },
-                "515B.3-112": {
-                    "heading": "515B.3-112 CONVEYANCE OF, OR CREATION OF SECURITY INTERESTS IN, COMMON ELEMENTS.",
-                    "text_hash": "cfb780ed914e37633865980107d8ea261b08c92a",
-                    "words": 12,
-                    "first_seen": "2026-10-06T18:04:04-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T18:04:04-07:00"
-                    }
-                },
-                "515B.3-1151": {
-                    "heading": "515B.3-1151 ASSESSMENTS FOR COMMON EXPENSES; CIC CREATED ON OR AFTER AUGUST 1, 2010.",
-                    "text_hash": "6835440dba5deb11183643945417e478906cc634",
-                    "words": 12,
-                    "first_seen": "2026-10-06T18:04:04-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T18:04:04-07:00"
-                    }
-                },
-                "515B.4-1021": {
-                    "heading": "515B.4-1021 DISCLOSURE STATEMENT; GENERAL PROVISIONS; CIC CREATED ON OR AFTER AUGUST 1, 2010.",
-                    "text_hash": "6673000e3985f4f90134b03496d6a28cd281e5cd",
-                    "words": 12,
-                    "first_seen": "2026-10-06T18:04:04-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T18:04:05-07:00"
-                    }
-                },
-                "515B.4-103": {
-                    "heading": "515B.4-103 COMMON INTEREST COMMUNITIES SUBJECT TO RIGHTS TO ADD ADDITIONAL REAL ESTATE.",
-                    "text_hash": "562b8d9a93fb5fb77e58cc820a30a616402c04e6",
-                    "words": 13,
-                    "first_seen": "2026-10-06T18:04:04-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T18:04:05-07:00"
-                    }
-                },
-                "515B.4-1151": {
-                    "heading": "515B.4-1151 STATUTE OF LIMITATIONS FOR WARRANTIES; CIC CREATED ON OR AFTER AUGUST 1, 2010, AND BEFORE AUGUST 1, 2011.",
-                    "text_hash": "6ac59006a86947f555976ec10fbfd6e841fe487a",
-                    "words": 16,
-                    "first_seen": "2026-10-06T18:04:04-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T18:04:05-07:00"
-                    }
-                },
-                "515B.4-1152": {
-                    "heading": "515B.4-1152 STATUTE OF LIMITATIONS FOR WARRANTIES; CIC CREATED ON OR AFTER AUGUST 1, 2011.",
-                    "text_hash": "5ed8e17dfa301e7f068f4b174fd15914f34cd5ca",
-                    "words": 13,
-                    "first_seen": "2026-10-06T18:04:04-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T18:04:05-07:00"
-                    }
-                },
                 "515B.4-118": {
                     "heading": "515B.4-118 DECLARANT'S OBLIGATION TO COMPLETE AND RESTORE. Official Publication of the State of Minnesota Revisor of Statutes About the Legi",
                     "text_hash": "d54df40b1d8754a7d1d303d260a3e379e42670f7",
@@ -225,7 +82,12 @@
                         "checked_at": "2026-10-06T18:04:05-07:00"
                     }
                 }
-            }
+            },
+            "too_few": 12,
+            "contents_checked": true,
+            "reader": 2,
+            "heading_only": true,
+            "full_text_url": "https://www.revisor.mn.gov/statutes/cite/515B/full"
         },
         "https://www.revisor.mn.gov/statutes/cite/317A/full": {
             "designation": "Minn. Stat.",

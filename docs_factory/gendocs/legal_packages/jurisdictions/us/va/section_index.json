@@ -2,93 +2,45 @@
     "version": 1,
     "documents": {
         "https://law.lis.virginia.gov/vacode/55.1-1965/": {
-            "read_at": "2026-10-06T20:41:57-07:00",
+            "read_at": "2026-10-11T14:28:24-07:00",
             "designation": "Va. Code",
             "sections": [],
             "too_few": 1,
-            "contents_checked": true
+            "contents_checked": true,
+            "reader": 2
         },
         "https://law.lis.virginia.gov/vacode/55.1-1819/": {
-            "read_at": "2026-10-06T20:41:58-07:00",
+            "read_at": "2026-10-11T14:28:25-07:00",
             "designation": "Va. Code",
             "sections": [],
             "too_few": 1,
-            "contents_checked": true
+            "contents_checked": true,
+            "reader": 2
         },
         "https://law.lis.virginia.gov/vacode/55.1-2133/": {
-            "read_at": "2026-10-06T20:41:59-07:00",
+            "read_at": "2026-10-11T14:28:24-07:00",
             "designation": "Va. Code",
             "sections": [],
             "too_few": 1,
-            "contents_checked": true
+            "contents_checked": true,
+            "reader": 2
         },
         "https://law.lis.virginia.gov/vacode/55.1-1815/": {
-            "read_at": "2026-10-06T20:41:59-07:00",
+            "read_at": "2026-10-11T14:28:27-07:00",
             "designation": "Va. Code",
             "sections": [],
             "too_few": 1,
-            "contents_checked": true
+            "contents_checked": true,
+            "reader": 2
         },
         "https://law.lis.virginia.gov/vacode/title55.1/chapter18/": {
+            "read_at": "2026-10-11T14:48:18-07:00",
             "designation": "Va. Code",
-            "read_at": "2026-10-06T20:42:01-07:00",
             "sections": {
-                "55.1-1802": {
-                    "heading": "§ 55.1-1802 Developer to register and file annual report; payment of real estate taxes attributable to the common area",
-                    "text_hash": "8a7da4063eb453f4edd37ebf471aa2bf16838716",
-                    "words": 19,
-                    "first_seen": "2026-10-06T20:42:01-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:01-07:00"
-                    }
-                },
-                "55.1-1804": {
-                    "heading": "§ 55.1-1804 Documents to be provided by declarant upon transfer of control",
-                    "text_hash": "c59f74328435df3b65a3183becbc5483bab00ee8",
-                    "words": 12,
-                    "first_seen": "2026-10-06T20:42:01-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:01-07:00"
-                    }
-                },
-                "55.1-1807": {
-                    "heading": "§ 55.1-1807 Statement of lot owner rights Article 2. Disclosure Requirements; Authorized Fees Read all",
-                    "text_hash": "f9317495ad8e85f2f328f5f0d44b03472ef0c235",
-                    "words": 14,
-                    "first_seen": "2026-10-06T20:42:01-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows a list of citations rather than statutory text, so the section number found here is a reference to the law and not the law itself.",
-                        "checked_at": "2026-10-06T20:42:01-07:00"
-                    }
-                },
-                "55.1-1820": {
-                    "heading": "§ 55.1-1820 Display of the flag of the United States; necessary supporting structures; affirmative defense",
-                    "text_hash": "454e190938b327e3efa2c1ddc8e799bdb2998895",
-                    "words": 15,
-                    "first_seen": "2026-10-06T20:42:01-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:01-07:00"
-                    }
-                },
                 "55.1-1837": {
                     "heading": "§ 55.1-1837 Termination and duration of certain management contracts Cancel Code of Virginia Popular Names 2026 Updates Section Look Up Go A",
-                    "text_hash": "9d420e86688dd882acd9e9a0df511a04d7f255fb",
-                    "words": 109,
+                    "text_hash": "9358f0e8187cf188e0b5f025243e9c3937870124",
+                    "words": 60,
                     "first_seen": "2026-10-06T20:42:01-07:00",
                     "examined": [
                         "architectural/appeal_rights",
@@ -128,271 +80,36 @@
                         "rules/enforcement_consistency"
                     ],
                     "topics": [],
+                    "changed_at": "2026-10-11T14:28:27-07:00",
+                    "previous_hash": "9d420e86688dd882acd9e9a0df511a04d7f255fb",
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:42:01-07:00"
-                    }
+                        "checked_at": "2026-10-11T14:28:28-07:00"
+                    },
+                    "read_by": 2
                 }
-            }
+            },
+            "too_few": 5,
+            "contents_checked": true,
+            "reader": 2,
+            "heading_only": true,
+            "full_text_url": "https://law.lis.virginia.gov/vacodefull/title55.1/chapter18/"
         },
         "https://law.lis.virginia.gov/vacode/title55.1/chapter19/": {
+            "read_at": "2026-10-11T14:48:18-07:00",
             "designation": "Va. Code",
-            "read_at": "2026-10-06T20:42:04-07:00",
-            "sections": {
-                "55.1-1905": {
-                    "heading": "§ 55.1-1905 Local ordinances; nonconforming conversion condominiums; applicability of Uniform Statewide Building Code; other regulations",
-                    "text_hash": "57499176953d767bdc4ef0c7bddaa0503503b0a5",
-                    "words": 15,
-                    "first_seen": "2026-10-06T20:42:04-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:05-07:00"
-                    }
-                },
-                "55.1-1906": {
-                    "heading": "§ 55.1-1906 Eminent domain Article 2. Creation, Alteration, and Termination of Condominiums Read all",
-                    "text_hash": "4f634a4cde6ae5bdfcfa5d8ef7810b6da4597e9a",
-                    "words": 13,
-                    "first_seen": "2026-10-06T20:42:04-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows a list of citations rather than statutory text, so the section number found here is a reference to the law and not the law itself.",
-                        "checked_at": "2026-10-06T20:42:05-07:00"
-                    }
-                },
-                "55.1-1939": {
-                    "heading": "§ 55.1-1939 Statement of unit owner rights Article 3. Management of Condominium Read all",
-                    "text_hash": "12c8fb0add62a8a0e38dc1714fa78328c674f8b8",
-                    "words": 13,
-                    "first_seen": "2026-10-06T20:42:04-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows a list of citations rather than statutory text, so the section number found here is a reference to the law and not the law itself.",
-                        "checked_at": "2026-10-06T20:42:05-07:00"
-                    }
-                },
-                "55.1-1940": {
-                    "heading": "§ 55.1-1940 Bylaws to be recorded with declaration; contents; unit owners' association; executive board; amendment of bylaws",
-                    "text_hash": "fa27cb4f27ea09c7429cb07e25759f834bbe1377",
-                    "words": 17,
-                    "first_seen": "2026-10-06T20:42:04-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:05-07:00"
-                    }
-                },
-                "55.1-1951": {
-                    "heading": "§ 55.1-1951 Display of the flag of the United States; necessary supporting structures; affirmative defense",
-                    "text_hash": "b7ae006c9159e1442d90d2395a943dfed312dc35",
-                    "words": 15,
-                    "first_seen": "2026-10-06T20:42:04-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:05-07:00"
-                    }
-                },
-                "55.1-1953": {
-                    "heading": "§ 55.1-1953 Meetings of unit owners' association and executive board; voting by unit owners; proxies",
-                    "text_hash": "484fc9ef59f27e1015a32cb6be4f3dcdbe6c9ca2",
-                    "words": 15,
-                    "first_seen": "2026-10-06T20:42:04-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:05-07:00"
-                    }
-                },
-                "55.1-1955": {
-                    "heading": "§ 55.1-1955 Upkeep of condominiums; warranty against structural defects; statute of limitations for warranty; warranty review committee",
-                    "text_hash": "be14f5db85a7783e762cb4bf6e0007cdb2d63b27",
-                    "words": 17,
-                    "first_seen": "2026-10-06T20:42:04-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:05-07:00"
-                    }
-                },
-                "55.1-1959": {
-                    "heading": "§ 55.1-1959 Suspension of services for failure to pay assessments; corrective action; assessment of charges for violations; notice; hearing;",
-                    "text_hash": "c40491afdc2e07a8f60836c4eb0c9248ada3349a",
-                    "words": 26,
-                    "first_seen": "2026-10-06T20:42:04-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:05-07:00"
-                    }
-                },
-                "55.1-1964": {
-                    "heading": "§ 55.1-1964 Liability for common expenses; late fees; additional assessment; authority to borrow",
-                    "text_hash": "87b69a1a717c6397114a7a5dd6d2b5188c3c7919",
-                    "words": 13,
-                    "first_seen": "2026-10-06T20:42:04-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:05-07:00"
-                    }
-                },
-                "55.1-1969": {
-                    "heading": "§ 55.1-1969 Restraints on alienation Article 4. Administration of Chapter; Sale, Etc., of Condominium Units Read all",
-                    "text_hash": "8163ac1881bea4b902c8194762d50f7a256d55c2",
-                    "words": 16,
-                    "first_seen": "2026-10-06T20:42:04-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows a list of citations rather than statutory text, so the section number found here is a reference to the law and not the law itself.",
-                        "checked_at": "2026-10-06T20:42:05-07:00"
-                    }
-                },
-                "55.1-1971": {
-                    "heading": "§ 55.1-1971 General powers and duties of the Common Interest Community Board",
-                    "text_hash": "f29de7d383decd3f74be3d8525fd593f2822f1f0",
-                    "words": 12,
-                    "first_seen": "2026-10-06T20:42:04-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:05-07:00"
-                    }
-                },
-                "55.1-1990": {
-                    "heading": "§ 55.1-1990 Repealed Cancel Code of Virginia Popular Names 2026 Updates Section Look Up Go Administrative Code Constitution of Virginia Char",
-                    "text_hash": "8ec5ff7fd933b550f00c201e6e326632d9ea809a",
-                    "words": 54,
-                    "first_seen": "2026-10-06T20:42:04-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "The official page shows this section as repealed, so it is no longer the law (55.1-1990).",
-                        "checked_at": "2026-10-06T20:42:05-07:00"
-                    }
-                }
-            }
+            "sections": [],
+            "too_few": 12,
+            "contents_checked": true,
+            "reader": 2,
+            "heading_only": true,
+            "full_text_url": "https://law.lis.virginia.gov/vacodefull/title55.1/chapter19/"
         },
         "https://law.lis.virginia.gov/vacode/title55.1/chapter21/": {
+            "read_at": "2026-10-11T14:48:20-07:00",
             "designation": "Va. Code",
-            "read_at": "2026-10-06T20:42:06-07:00",
             "sections": {
-                "55.1-2104": {
-                    "heading": "§ 55.1-2104 Applicability of local ordinances, regulations, and building codes; local authority",
-                    "text_hash": "70d3733ae43981e0c907224caffa938a8eb46b78",
-                    "words": 12,
-                    "first_seen": "2026-10-06T20:42:06-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:07-07:00"
-                    }
-                },
-                "55.1-2111": {
-                    "heading": "§ 55.1-2111 Remedies to be liberally administered Article 2. Creation, Alteration, and Termination of Cooperatives Read all",
-                    "text_hash": "b42c4a80226f8d5329dd3654f503b7d9c5e230e4",
-                    "words": 16,
-                    "first_seen": "2026-10-06T20:42:06-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows a list of citations rather than statutory text, so the section number found here is a reference to the law and not the law itself.",
-                        "checked_at": "2026-10-06T20:42:07-07:00"
-                    }
-                },
-                "55.1-2131": {
-                    "heading": "§ 55.1-2131 Merger or consolidation of cooperatives Article 3. Management of Cooperatives Read all",
-                    "text_hash": "e4ace563159de850f14b3f493c4ff0b00dd4b51c",
-                    "words": 13,
-                    "first_seen": "2026-10-06T20:42:06-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows a list of citations rather than statutory text, so the section number found here is a reference to the law and not the law itself.",
-                        "checked_at": "2026-10-06T20:42:07-07:00"
-                    }
-                },
-                "55.1-2152": {
-                    "heading": "§ 55.1-2152 Association as trustee Article 4. Protection of Cooperative Purchasers Read all",
-                    "text_hash": "9847638f1b1b603649eaa1c4ba9479853b34e8fb",
-                    "words": 12,
-                    "first_seen": "2026-10-06T20:42:06-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows a list of citations rather than statutory text, so the section number found here is a reference to the law and not the law itself.",
-                        "checked_at": "2026-10-06T20:42:07-07:00"
-                    }
-                },
-                "55.1-2169": {
-                    "heading": "§ 55.1-2169 Effect of violation on rights of action; attorney fees; arbitration of disputes",
-                    "text_hash": "34349e9c148201fe4e2ec46ce852ae6c5a1a4784",
-                    "words": 14,
-                    "first_seen": "2026-10-06T20:42:06-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:07-07:00"
-                    }
-                },
-                "55.1-2172": {
-                    "heading": "§ 55.1-2172 Substantial completion of units Article 5. Administration and Registration of Cooperatives Read all",
-                    "text_hash": "2b1e7036b220ea5721a62c863abf08dcd4b90251",
-                    "words": 14,
-                    "first_seen": "2026-10-06T20:42:06-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows a list of citations rather than statutory text, so the section number found here is a reference to the law and not the law itself.",
-                        "checked_at": "2026-10-06T20:42:07-07:00"
-                    }
-                },
-                "55.1-2174": {
-                    "heading": "§ 55.1-2174 General powers and duties of the Common Interest Community Board",
-                    "text_hash": "61e3d07e1a7f8c7fd212d144283bb4888b8d9bed",
-                    "words": 12,
-                    "first_seen": "2026-10-06T20:42:06-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:07-07:00"
-                    }
-                },
                 "55.1-2184": {
                     "heading": "§ 55.1-2184 Penalties Cancel Code of Virginia Popular Names 2026 Updates Section Look Up Go Administrative Code Constitution of Virginia Cha",
                     "text_hash": "c7fa0d5df1da8c692632108c514a34ab3565f724",
@@ -439,171 +156,21 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:42:07-07:00"
-                    }
+                        "checked_at": "2026-10-11T14:28:35-07:00"
+                    },
+                    "read_by": 2
                 }
-            }
+            },
+            "too_few": 8,
+            "contents_checked": true,
+            "reader": 2,
+            "heading_only": true,
+            "full_text_url": "https://law.lis.virginia.gov/vacodefull/title55.1/chapter21/"
         },
         "https://law.lis.virginia.gov/vacode/title13.1/chapter10/": {
+            "read_at": "2026-10-11T14:48:21-07:00",
             "designation": "Va. Code",
-            "read_at": "2026-10-06T20:42:12-07:00",
             "sections": {
-                "13.1-804": {
-                    "heading": "§ 13.1-804 (Effective until January 1, 2027) Filing requirements § 13.1-804 (Effective January 1, 2027) Filing requirements",
-                    "text_hash": "223081793086c5450167c2d520d61a8769ec01b2",
-                    "words": 13,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:13-07:00"
-                    }
-                },
-                "13.1-804.1": {
-                    "heading": "§ 13.1-804.1 (Effective until January 1, 2027) Filing with the Commission pursuant to reorganization § 13.1-804.1 (Effective January 1, 2027",
-                    "text_hash": "99e9ece5e6763b158940291c7ae402333eb85536",
-                    "words": 23,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:13-07:00"
-                    }
-                },
-                "13.1-806": {
-                    "heading": "§ 13.1-806 (Effective until January 1, 2027) Effective time and date of document § 13.1-806 (Effective January 1, 2027) Effective time and d",
-                    "text_hash": "f3980d9bf0e742df7f67c2aca11724a5c91d5742",
-                    "words": 21,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:13-07:00"
-                    }
-                },
-                "13.1-807": {
-                    "heading": "§ 13.1-807 (Effective until January 1, 2027) Correcting filed articles § 13.1-807 (Effective January 1, 2027) Correcting filed articles",
-                    "text_hash": "925a2f4610714cb527be47fedf552b7110c5cd35",
-                    "words": 15,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:13-07:00"
-                    }
-                },
-                "13.1-808": {
-                    "heading": "§ 13.1-808 (Effective until January 1, 2027) Evidentiary effect of copy of filed document § 13.1-808 (Effective January 1, 2027) Evidentiary",
-                    "text_hash": "3949afda4360db74bbdcba6550bb66a5765493ff",
-                    "words": 23,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:13-07:00"
-                    }
-                },
-                "13.1-809": {
-                    "heading": "§ 13.1-809 (Effective until January 1, 2027) Certificate of good standing § 13.1-809 (Effective January 1, 2027) Certificate of good standin",
-                    "text_hash": "137104d61dcb7d52967bb816c8dde16308c8a2a6",
-                    "words": 17,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:13-07:00"
-                    }
-                },
-                "13.1-810": {
-                    "heading": "§ 13.1-810 (Effective until January 1, 2027) Notices and other communications § 13.1-810 (Effective January 1, 2027) Notices and other commu",
-                    "text_hash": "cdb96ff1c66b700a8b6ca4d78bf087eac61b70d2",
-                    "words": 17,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:13-07:00"
-                    }
-                },
-                "13.1-810.1": {
-                    "heading": "§ 13.1-810.1 (Effective until January 1, 2027) Number of members § 13.1-810.1 (Effective January 1, 2027) Number of members",
-                    "text_hash": "8e85aac6a67f887f1ae717b356e6e2eb2f11c7a1",
-                    "words": 15,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:13-07:00"
-                    }
-                },
-                "13.1-811": {
-                    "heading": "§ 13.1-811 (Effective until January 1, 2027) Penalty for signing false documents § 13.1-811 (Effective January 1, 2027) Penalty for signing ",
-                    "text_hash": "40d0f8d76c0a77df4ca45536ef56450e635afd16",
-                    "words": 19,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:13-07:00"
-                    }
-                },
-                "13.1-812": {
-                    "heading": "§ 13.1-812 Unlawful to transact or offer to transact business as a corporation unless authorized",
-                    "text_hash": "31cfe3bcc3e5df38ab7ae693bd93f452a19e2016",
-                    "words": 15,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:13-07:00"
-                    }
-                },
-                "13.1-813": {
-                    "heading": "§ 13.1-813 (Effective until January 1, 2027) Hearing and finality of Commission action; injunctions § 13.1-813 (Effective January 1, 2027) H",
-                    "text_hash": "6e0714f58042284abb9b338c9843bb19929d6525",
-                    "words": 23,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:13-07:00"
-                    }
-                },
-                "13.1-814": {
-                    "heading": "§ 13.1-814 (Effective until January 1, 2027) Shares of stock and dividends prohibited § 13.1-814 (Effective January 1, 2027) Shares of stock",
-                    "text_hash": "8fc03f8376b72c407b82454824da84a5f8462baf",
-                    "words": 21,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:13-07:00"
-                    }
-                },
                 "13.1-814.1": {
                     "heading": "§ 13.1-814.1 (Effective until January 1, 2027) Special provisions for community associations § 13.1-814.1 (Effective January 1, 2027) Specia",
                     "text_hash": "b6041e590dddfa0207aa3bbb4f19d2f5b76de551",
@@ -702,97 +269,6 @@
                         "checked_at": "2026-10-06T20:42:15-07:00"
                     }
                 },
-                "13.1-815": {
-                    "heading": "§ 13.1-815 (Effective until January 1, 2027) Fees to be collected by Commission; payment of fees prerequisite to Commission action; exceptio",
-                    "text_hash": "ba022300051e5e594450e87b7acf3b9ffc1659e7",
-                    "words": 40,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:17-07:00"
-                    }
-                },
-                "13.1-815.1": {
-                    "heading": "§ 13.1-815.1 (Effective until January 1, 2027) Charter and entrance fees for corporations § 13.1-815.1 (Effective January 1, 2027) Charter a",
-                    "text_hash": "37af0619d8ead890532e2b7143b85a5bbbcb5904",
-                    "words": 21,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:17-07:00"
-                    }
-                },
-                "13.1-816": {
-                    "heading": "§ 13.1-816 (Effective until January 1, 2027) Fees for filing documents or issuing certificates § 13.1-816 (Effective January 1, 2027) Fees f",
-                    "text_hash": "7d04866c3ef3f0220d4b15ed4fc2c57fb329f307",
-                    "words": 23,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:17-07:00"
-                    }
-                },
-                "13.1-819": {
-                    "heading": "§ 13.1-819 (Effective until January 1, 2027) Articles of incorporation § 13.1-819 (Effective January 1, 2027) Articles of incorporation",
-                    "text_hash": "ddd08e56c4d371371e3e3d3befe2ae3b3b2b68d2",
-                    "words": 15,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:17-07:00"
-                    }
-                },
-                "13.1-820": {
-                    "heading": "§ 13.1-820 (Effective until January 1, 2027) Issuance of certificate of incorporation § 13.1-820 (Effective January 1, 2027) Issuance of cer",
-                    "text_hash": "c14610c3ddfd3d5339960a1749ef254fdfafbdea",
-                    "words": 19,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:17-07:00"
-                    }
-                },
-                "13.1-821": {
-                    "heading": "§ 13.1-821 (Effective until January 1, 2027) Liability for preincorporation transactions § 13.1-821 (Effective January 1, 2027) Liability fo",
-                    "text_hash": "83186d40b10504df20c68365f4722e31913f4cd6",
-                    "words": 17,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:17-07:00"
-                    }
-                },
-                "13.1-822": {
-                    "heading": "§ 13.1-822 (Effective until January 1, 2027) Organization of corporation § 13.1-822 (Effective January 1, 2027) Organization of corporation",
-                    "text_hash": "c761b5347bda828e2cba0addf521fde91214c08d",
-                    "words": 15,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:17-07:00"
-                    }
-                },
                 "13.1-824": {
                     "heading": "§ 13.1-824 (Effective until January 1, 2027) Emergency bylaws § 13.1-824 (Effective January 1, 2027) Emergency bylaws Article 4. Purposes an",
                     "text_hash": "e9f1e4f749fa3e81f589a4cf55f5bd4fc834c9d6",
@@ -840,32 +316,6 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-06T20:42:17-07:00"
-                    }
-                },
-                "13.1-826": {
-                    "heading": "§ 13.1-826 (Effective until January 1, 2027) General powers § 13.1-826 (Effective January 1, 2027) General powers",
-                    "text_hash": "3be2753604166dcb71c47e932c92b5c24320a0fd",
-                    "words": 13,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:19-07:00"
-                    }
-                },
-                "13.1-827": {
-                    "heading": "§ 13.1-827 (Effective until January 1, 2027) Emergency powers § 13.1-827 (Effective January 1, 2027) Emergency powers",
-                    "text_hash": "5702f229268ac5f5d3ae2412a34b591cbba4da20",
-                    "words": 13,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:19-07:00"
                     }
                 },
                 "13.1-828": {
@@ -917,266 +367,6 @@
                         "checked_at": "2026-10-06T20:42:19-07:00"
                     }
                 },
-                "13.1-831": {
-                    "heading": "§ 13.1-831 (Effective until January 1, 2027) Registered name § 13.1-831 (Effective January 1, 2027) Registered name",
-                    "text_hash": "f2ed44f33aba8caacba2ed12b67f489eb1e95c51",
-                    "words": 13,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:21-07:00"
-                    }
-                },
-                "13.1-834": {
-                    "heading": "§ 13.1-834 (Effective until January 1, 2027) Change of registered office or registered agent § 13.1-834 (Effective January 1, 2027) Change o",
-                    "text_hash": "a315d63bbcfebb0fcde8d63a7793fe6b52701f2f",
-                    "words": 23,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:21-07:00"
-                    }
-                },
-                "13.1-835": {
-                    "heading": "§ 13.1-835 (Effective until January 1, 2027) Resignation of registered agent § 13.1-835 (Effective January 1, 2027) Resignation of registere",
-                    "text_hash": "aabc76bb35f31a58040fb755db1b472aff80358c",
-                    "words": 17,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:21-07:00"
-                    }
-                },
-                "13.1-838": {
-                    "heading": "§ 13.1-838 (Effective until January 1, 2027) Annual meeting § 13.1-838 (Effective January 1, 2027) Annual meeting",
-                    "text_hash": "5a6ff2c9cff52fb2ef48673e981f78b48790b082",
-                    "words": 13,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:21-07:00"
-                    }
-                },
-                "13.1-839": {
-                    "heading": "§ 13.1-839 (Effective until January 1, 2027) Special meeting § 13.1-839 (Effective January 1, 2027) Special meeting",
-                    "text_hash": "5dce2668595ccc564234c075b15be181994ed409",
-                    "words": 13,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:21-07:00"
-                    }
-                },
-                "13.1-840": {
-                    "heading": "§ 13.1-840 (Effective until January 1, 2027) Court-ordered meeting § 13.1-840 (Effective January 1, 2027) Court-ordered meeting",
-                    "text_hash": "d3b0efd3ffde8d83207e1e19b4c72ea32051cd9e",
-                    "words": 13,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:21-07:00"
-                    }
-                },
-                "13.1-841": {
-                    "heading": "§ 13.1-841 (Effective until January 1, 2027) Corporate action without meeting § 13.1-841 (Effective January 1, 2027) Corporate action withou",
-                    "text_hash": "2c8ef1e1c0c5568c7eb533abf5d79b770471263b",
-                    "words": 17,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:21-07:00"
-                    }
-                },
-                "13.1-842": {
-                    "heading": "§ 13.1-842 (Effective until January 1, 2027) Notice of meeting § 13.1-842 (Effective January 1, 2027) Notice of meeting",
-                    "text_hash": "24360cc7f9378179c5e111062d1a20868b5e680b",
-                    "words": 15,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:21-07:00"
-                    }
-                },
-                "13.1-843": {
-                    "heading": "§ 13.1-843 (Effective until January 1, 2027) Waiver of notice § 13.1-843 (Effective January 1, 2027) Waiver of notice",
-                    "text_hash": "861d98b0bac8025c0e5306ed79ceeac4074ddbd2",
-                    "words": 15,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:21-07:00"
-                    }
-                },
-                "13.1-844": {
-                    "heading": "§ 13.1-844 (Effective until January 1, 2027) Record date § 13.1-844 (Effective January 1, 2027) Record date",
-                    "text_hash": "8ab00c8417fd404174f143c64641da56c8b0c1da",
-                    "words": 13,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:21-07:00"
-                    }
-                },
-                "13.1-844.1": {
-                    "heading": "§ 13.1-844.1 (Effective until January 1, 2027) Conduct of the meeting § 13.1-844.1 (Effective January 1, 2027) Conduct of the meeting",
-                    "text_hash": "14b73695cb673febdc5fb8e73de928f0b6b6a59f",
-                    "words": 17,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:21-07:00"
-                    }
-                },
-                "13.1-844.2": {
-                    "heading": "§ 13.1-844.2 (Effective until January 1, 2027) Remote participation in annual and special meetings § 13.1-844.2 (Effective January 1, 2027) ",
-                    "text_hash": "b7911e40344abdb54482289ecac8c65e3bdc718f",
-                    "words": 23,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:21-07:00"
-                    }
-                },
-                "13.1-845": {
-                    "heading": "§ 13.1-845 (Effective until January 1, 2027) Members' list for meeting § 13.1-845 (Effective January 1, 2027) Members' list for meeting",
-                    "text_hash": "4de136872d661e507caed1c4ec75786bc5bfc415",
-                    "words": 17,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:21-07:00"
-                    }
-                },
-                "13.1-846": {
-                    "heading": "§ 13.1-846 (Effective until January 1, 2027) Voting entitlement of members § 13.1-846 (Effective January 1, 2027) Voting entitlement of memb",
-                    "text_hash": "a19940d1f9b4c70f703110e9cb7e94f7bc708e6f",
-                    "words": 17,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:21-07:00"
-                    }
-                },
-                "13.1-847.1": {
-                    "heading": "§ 13.1-847.1 (Effective until January 1, 2027) Voting procedures and inspectors of elections § 13.1-847.1 (Effective January 1, 2027) Voting",
-                    "text_hash": "da9842e4213a00dee1eabacabf3dfcb4cef3b1d3",
-                    "words": 21,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:21-07:00"
-                    }
-                },
-                "13.1-848": {
-                    "heading": "§ 13.1-848 (Effective until January 1, 2027) Corporation's acceptance of votes § 13.1-848 (Effective January 1, 2027) Corporation's acceptan",
-                    "text_hash": "6f043bbde8ce7d3aa63395fd4605400853d27489",
-                    "words": 17,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:21-07:00"
-                    }
-                },
-                "13.1-849": {
-                    "heading": "§ 13.1-849 (Effective until January 1, 2027) Quorum and voting requirements for voting groups § 13.1-849 (Effective January 1, 2027) Quorum ",
-                    "text_hash": "8a18dde1589cbf036003d15e6f114de0286badf8",
-                    "words": 20,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:21-07:00"
-                    }
-                },
-                "13.1-850": {
-                    "heading": "§ 13.1-850 (Effective until January 1, 2027) Action by single and multiple voting groups § 13.1-850 (Effective January 1, 2027) Action by si",
-                    "text_hash": "54e885f18849ab5c1aa3102a7cf991fd80f1ab63",
-                    "words": 23,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:21-07:00"
-                    }
-                },
-                "13.1-851": {
-                    "heading": "§ 13.1-851 (Effective until January 1, 2027) Change in quorum or voting requirements § 13.1-851 (Effective January 1, 2027) Modifying quorum",
-                    "text_hash": "ba2c369827c612b9586e12085693efa4c8d4b840",
-                    "words": 20,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:21-07:00"
-                    }
-                },
-                "13.1-852": {
-                    "heading": "§ 13.1-852 (Effective until January 1, 2027) Voting for directors; cumulative voting § 13.1-852 (Effective January 1, 2027) Voting for direc",
-                    "text_hash": "c22c3b0c8b6d30cfc833c10dbfa6c040d5d22bb7",
-                    "words": 19,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:21-07:00"
-                    }
-                },
                 "13.1-852.01": {
                     "heading": "§ 13.1-852.01 (Effective January 1, 2027) Judicial determination of corporate offices and review of elections and member votes Article 7.1. ",
                     "text_hash": "90ed125ec959f0908fb6b16c135588fec55d46a2",
@@ -1224,19 +414,6 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-06T20:42:21-07:00"
-                    }
-                },
-                "13.1-852.1": {
-                    "heading": "§ 13.1-852.1 (Effective until January 1, 2027) Member or director agreements § 13.1-852.1 (Effective January 1, 2027) Member or director agr",
-                    "text_hash": "a7bfb37dd35e4ce8f0fc7f6295e77a17b9682ab9",
-                    "words": 17,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:23-07:00"
                     }
                 },
                 "13.1-852.7": {
@@ -1288,240 +465,6 @@
                         "checked_at": "2026-10-06T20:42:23-07:00"
                     }
                 },
-                "13.1-853": {
-                    "heading": "§ 13.1-853 (Effective until January 1, 2027) Requirement for and duties of board of directors § 13.1-853 (Effective January 1, 2027) Require",
-                    "text_hash": "4ed6a1d19803d521d6738f4dd9fafee336977cc2",
-                    "words": 25,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:25-07:00"
-                    }
-                },
-                "13.1-854": {
-                    "heading": "§ 13.1-854 (Effective until January 1, 2027) Qualification of directors § 13.1-854 (Effective January 1, 2027) Qualification of directors",
-                    "text_hash": "5adc4141aec0a098003cde59fa916a27b0f4f745",
-                    "words": 15,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:25-07:00"
-                    }
-                },
-                "13.1-855": {
-                    "heading": "§ 13.1-855 (Effective until January 1, 2027) Number and election of directors § 13.1-855 (Effective January 1, 2027) Number and election of ",
-                    "text_hash": "57d297b4109113689247bbf5eed0b99f1454efe4",
-                    "words": 19,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:25-07:00"
-                    }
-                },
-                "13.1-856": {
-                    "heading": "§ 13.1-856 (Effective until January 1, 2027) Election of directors by certain classes of members § 13.1-856 (Effective January 1, 2027) Elec",
-                    "text_hash": "140a4a772dd472777b9d6b6c51c13757844d9dfe",
-                    "words": 25,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:25-07:00"
-                    }
-                },
-                "13.1-857": {
-                    "heading": "§ 13.1-857 (Effective until January 1, 2027) Terms of directors generally § 13.1-857 (Effective January 1, 2027) Terms of directors generall",
-                    "text_hash": "eaa53b26952290a1f5f018f5c6bcdb633d8d1f9a",
-                    "words": 17,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:25-07:00"
-                    }
-                },
-                "13.1-858": {
-                    "heading": "§ 13.1-858 (Effective until January 1, 2027) Staggered terms of directors § 13.1-858 (Effective January 1, 2027) Staggered terms of director",
-                    "text_hash": "cad8e0b08c807636774681a1a448f8edc1b75fe2",
-                    "words": 17,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:25-07:00"
-                    }
-                },
-                "13.1-859": {
-                    "heading": "§ 13.1-859 (Effective until January 1, 2027) Resignation of directors § 13.1-859 (Effective January 1, 2027) Resignation of directors",
-                    "text_hash": "06e1735fcfd6c2219e6e156d6fec1dd3801cec0f",
-                    "words": 15,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:25-07:00"
-                    }
-                },
-                "13.1-860": {
-                    "heading": "§ 13.1-860 (Effective until January 1, 2027) Removal of directors § 13.1-860 (Effective January 1, 2027) Removal of directors",
-                    "text_hash": "291b63496227b4d93c417df730f019033ecd40d9",
-                    "words": 15,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:25-07:00"
-                    }
-                },
-                "13.1-862": {
-                    "heading": "§ 13.1-862 (Effective until January 1, 2027) Vacancy on board of directors § 13.1-862 (Effective January 1, 2027) Vacancy on board of direct",
-                    "text_hash": "18bc44cd207e4ebf7a804a4e6c15331fb763cc94",
-                    "words": 19,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:25-07:00"
-                    }
-                },
-                "13.1-864": {
-                    "heading": "§ 13.1-864 (Effective until January 1, 2027) Meetings of the board of directors § 13.1-864 (Effective January 1, 2027) Meetings of the board",
-                    "text_hash": "9e458509c0d4e7f7f765daf33997fe24efb82343",
-                    "words": 21,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:25-07:00"
-                    }
-                },
-                "13.1-865": {
-                    "heading": "§ 13.1-865 (Effective until January 1, 2027) Action without meeting of board of directors § 13.1-865 (Effective January 1, 2027) Action with",
-                    "text_hash": "f70791f2ba3c73a7347af7f10645f32ab334c04d",
-                    "words": 23,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:25-07:00"
-                    }
-                },
-                "13.1-867": {
-                    "heading": "§ 13.1-867 (Effective until January 1, 2027) Waiver of notice by director § 13.1-867 (Effective January 1, 2027) Waiver of notice by directo",
-                    "text_hash": "ea5d19bd9214634430688f130e3b2f93d0a53cd8",
-                    "words": 19,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:25-07:00"
-                    }
-                },
-                "13.1-868": {
-                    "heading": "§ 13.1-868 (Effective until January 1, 2027) Quorum and voting by directors § 13.1-868 (Effective January 1, 2027) Quorum and voting by dire",
-                    "text_hash": "0db8cab6470af2368d21cc8cc56b029cdb50938f",
-                    "words": 19,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:25-07:00"
-                    }
-                },
-                "13.1-870": {
-                    "heading": "§ 13.1-870 (Effective until January 1, 2027) General standards of conduct for directors § 13.1-870 (Effective January 1, 2027) General stand",
-                    "text_hash": "e0548623b0b7c6e562e5c53d9348f7d8ce65bcb2",
-                    "words": 21,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:25-07:00"
-                    }
-                },
-                "13.1-870.1": {
-                    "heading": "§ 13.1-870.1 (Effective until January 1, 2027) Limitation on liability of officers and directors; exception § 13.1-870.1 (Effective January ",
-                    "text_hash": "cee74c4c74fc32d547af9b851e67a2d30ff79a87",
-                    "words": 25,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:25-07:00"
-                    }
-                },
-                "13.1-871": {
-                    "heading": "§ 13.1-871 (Effective until January 1, 2027) Director conflict of interests § 13.1-871 (Effective January 1, 2027) Director conflict of inte",
-                    "text_hash": "e44631e6dfbe8c9fa360a42f8d33d435c0d78631",
-                    "words": 17,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:25-07:00"
-                    }
-                },
-                "13.1-872": {
-                    "heading": "§ 13.1-872 (Effective until January 1, 2027) Required officers § 13.1-872 (Effective January 1, 2027) Required officers",
-                    "text_hash": "883a4b9d2232206a94db8c6b95d52c10ebc0de9a",
-                    "words": 13,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:25-07:00"
-                    }
-                },
-                "13.1-873": {
-                    "heading": "§ 13.1-873 (Effective until January 1, 2027) Duties of officers § 13.1-873 (Effective January 1, 2027) Duties of officers",
-                    "text_hash": "1caa1893c6064a6d18b8e4036ce72756cd8687db",
-                    "words": 15,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:25-07:00"
-                    }
-                },
                 "13.1-874": {
                     "heading": "§ 13.1-874 (Effective until January 1, 2027) Resignation and removal of officers § 13.1-874 (Effective January 1, 2027) Resignation and remo",
                     "text_hash": "ca77b36e8681c57f9762a3e1e41dd966294f3b9a",
@@ -1569,84 +512,6 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-06T20:42:25-07:00"
-                    }
-                },
-                "13.1-876": {
-                    "heading": "§ 13.1-876 (Effective until January 1, 2027) Authority to indemnify § 13.1-876 (Effective January 1, 2027) Authority to indemnify",
-                    "text_hash": "9dbc8008f9e2d2758329537d56ea64b16a9f1c42",
-                    "words": 15,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:27-07:00"
-                    }
-                },
-                "13.1-877": {
-                    "heading": "§ 13.1-877 (Effective until January 1, 2027) Mandatory indemnification § 13.1-877 (Effective January 1, 2027) Mandatory indemnification",
-                    "text_hash": "2dcb896a234da20b6cb76edcbc7b6389dfa2d095",
-                    "words": 13,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:27-07:00"
-                    }
-                },
-                "13.1-878": {
-                    "heading": "§ 13.1-878 (Effective until January 1, 2027) Advance for expenses § 13.1-878 (Effective January 1, 2027) Advance for expenses",
-                    "text_hash": "4c07792b564b089241a40c545f6a797452ba9899",
-                    "words": 15,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:27-07:00"
-                    }
-                },
-                "13.1-879.1": {
-                    "heading": "§ 13.1-879.1 (Effective until January 1, 2027) Court orders for advances, reimbursement or indemnification § 13.1-879.1 (Effective January 1",
-                    "text_hash": "d9048653fc1cdc856feca1a1157e6acc0f303554",
-                    "words": 23,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:27-07:00"
-                    }
-                },
-                "13.1-880": {
-                    "heading": "§ 13.1-880 (Effective until January 1, 2027) Determination and authorization of indemnification § 13.1-880 (Effective January 1, 2027) Deter",
-                    "text_hash": "7f7a608ea0e7fd20c2b8cd941c40dd32b0249772",
-                    "words": 19,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:27-07:00"
-                    }
-                },
-                "13.1-881": {
-                    "heading": "§ 13.1-881 (Effective until January 1, 2027) Indemnification of officers § 13.1-881 (Effective January 1, 2027) Advances for expenses and in",
-                    "text_hash": "ae1053936f8ba225b27dd63b8bcdf9963d98adb1",
-                    "words": 19,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:27-07:00"
                     }
                 },
                 "13.1-883": {
@@ -1698,136 +563,6 @@
                         "checked_at": "2026-10-06T20:42:27-07:00"
                     }
                 },
-                "13.1-884": {
-                    "heading": "§ 13.1-884 (Effective until January 1, 2027) Authority to amend articles of incorporation § 13.1-884 (Effective January 1, 2027) Authority t",
-                    "text_hash": "6d9a3f2b856158b940f60c3d926cd0456136ee65",
-                    "words": 21,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:29-07:00"
-                    }
-                },
-                "13.1-885": {
-                    "heading": "§ 13.1-885 (Effective until January 1, 2027) Amendment of articles of incorporation by directors § 13.1-885 (Effective January 1, 2027) Amen",
-                    "text_hash": "814948529087414cfeee65078a5b1ab94c987ce3",
-                    "words": 23,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:29-07:00"
-                    }
-                },
-                "13.1-886": {
-                    "heading": "§ 13.1-886 (Effective until January 1, 2027) Amendment of articles of incorporation by directors and members § 13.1-886 (Effective January 1",
-                    "text_hash": "bc69e8544f5946dffaf4586d47e0187d22bb0914",
-                    "words": 27,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:29-07:00"
-                    }
-                },
-                "13.1-887": {
-                    "heading": "§ 13.1-887 (Effective until January 1, 2027) Voting on amendments by voting groups § 13.1-887 (Effective January 1, 2027) Voting on amendmen",
-                    "text_hash": "5b57a418131b2871ddc44ad61cd549ce6dc10444",
-                    "words": 21,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:29-07:00"
-                    }
-                },
-                "13.1-887.1": {
-                    "heading": "§ 13.1-887.1 (Effective until January 1, 2027) Amendment prior to organization § 13.1-887.1 (Effective January 1, 2027) Amendment prior to o",
-                    "text_hash": "685b033463de5229713353cc9f0af07140005442",
-                    "words": 17,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:29-07:00"
-                    }
-                },
-                "13.1-888": {
-                    "heading": "§ 13.1-888 (Effective until January 1, 2027) Articles of amendment § 13.1-888 (Effective January 1, 2027) Articles of amendment",
-                    "text_hash": "da189c394546f758c7b37876a88280e1b8c3ecc8",
-                    "words": 15,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:29-07:00"
-                    }
-                },
-                "13.1-889": {
-                    "heading": "§ 13.1-889 (Effective until January 1, 2027) Restated articles of incorporation § 13.1-889 (Effective January 1, 2027) Restated articles of ",
-                    "text_hash": "ed5fa3e293518356d5a1c5adf3937e56e67bbe65",
-                    "words": 17,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:29-07:00"
-                    }
-                },
-                "13.1-889.1": {
-                    "heading": "§ 13.1-889.1 (Effective January 1, 2027) Abandonment of amendment or restatement of articles of incorporation",
-                    "text_hash": "10cf5643626b809464166752ae6d4fc3f90a9928",
-                    "words": 13,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:29-07:00"
-                    }
-                },
-                "13.1-891": {
-                    "heading": "§ 13.1-891 (Effective until January 1, 2027) Effect of amendment of articles of incorporation § 13.1-891 (Effective January 1, 2027) Effect ",
-                    "text_hash": "c04ee706df01b7509e8d28e4e9f85baa1f89dca3",
-                    "words": 23,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:29-07:00"
-                    }
-                },
-                "13.1-892": {
-                    "heading": "§ 13.1-892 (Effective until January 1, 2027) Amendment of bylaws by board of directors or members § 13.1-892 (Effective January 1, 2027) Ame",
-                    "text_hash": "10aadf34e9ec850e796d643a1fc792e5d2692e83",
-                    "words": 27,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:29-07:00"
-                    }
-                },
                 "13.1-893": {
                     "heading": "§ 13.1-893 (Effective until January 1, 2027) Bylaw provisions increasing quorum or voting requirements for directors § 13.1-893 (Effective J",
                     "text_hash": "60a5feb3a17ace88172dde629e83d0963621fe2d",
@@ -1875,123 +610,6 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-06T20:42:29-07:00"
-                    }
-                },
-                "13.1-895": {
-                    "heading": "§ 13.1-895 (Effective until January 1, 2027) Action on plan of merger § 13.1-895 (Effective January 1, 2027) Action on plan of merger or int",
-                    "text_hash": "57cfca52c73c1e1f040359880f3b4c8603cfbbc3",
-                    "words": 22,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:32-07:00"
-                    }
-                },
-                "13.1-895.1": {
-                    "heading": "§ 13.1-895.1 (Effective January 1, 2027) Merger between parent and subsidiary or between subsidiaries",
-                    "text_hash": "6d16f7f2eb30b29b04fbce7e129706adeec7ed03",
-                    "words": 12,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:32-07:00"
-                    }
-                },
-                "13.1-896": {
-                    "heading": "§ 13.1-896 (Effective until January 1, 2027) Articles of merger § 13.1-896 (Effective January 1, 2027) Articles of merger or interest exchan",
-                    "text_hash": "b976b159e5b3757fee450fca379f007d1025fcfb",
-                    "words": 18,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:32-07:00"
-                    }
-                },
-                "13.1-897": {
-                    "heading": "§ 13.1-897 (Effective until January 1, 2027) Effect of merger § 13.1-897 (Effective January 1, 2027) Effect of merger or interest exchange",
-                    "text_hash": "c813a596144baf265a78f98360587dbd85988798",
-                    "words": 18,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:32-07:00"
-                    }
-                },
-                "13.1-897.1": {
-                    "heading": "§ 13.1-897.1 (Effective until January 1, 2027) Abandonment of a merger § 13.1-897.1 (Effective January 1, 2027) Abandonment of a merger or i",
-                    "text_hash": "6dce9f64e8e5fb9e33a64e1ae0851985c5f9e054",
-                    "words": 20,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:32-07:00"
-                    }
-                },
-                "13.1-898.3": {
-                    "heading": "§ 13.1-898.3 (Effective until January 1, 2027) Action on plan of domestication by a domestic corporation § 13.1-898.3 (Effective January 1, ",
-                    "text_hash": "7e1e5080d27da603795c163832502bb930aba847",
-                    "words": 27,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:32-07:00"
-                    }
-                },
-                "13.1-898.4": {
-                    "heading": "§ 13.1-898.4 (Effective until January 1, 2027) Articles of domestication § 13.1-898.4 (Effective January 1, 2027) Articles of domestication;",
-                    "text_hash": "e7a53f3eb2f5887361ab4bbdda0ec45e090c2cc4",
-                    "words": 16,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:32-07:00"
-                    }
-                },
-                "13.1-898.5": {
-                    "heading": "§ 13.1-898.5 (Effective until January 1, 2027) Surrender of articles of incorporation upon domestication § 13.1-898.5 (Effective January 1, ",
-                    "text_hash": "4fc297abd184cdd672bcda76b9420f692a2de85b",
-                    "words": 29,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:32-07:00"
-                    }
-                },
-                "13.1-898.7": {
-                    "heading": "§ 13.1-898.7 (Repealed effective January 1, 2027) Abandonment of domestication Article 11.2. Conversions Read all",
-                    "text_hash": "620d104221bb53a1a0ae3d5a0b669d0cd72cf7e7",
-                    "words": 12,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "The official page shows this section as repealed, so it is no longer the law (13.1-898.7).",
-                        "checked_at": "2026-10-06T20:42:32-07:00"
                     }
                 },
                 "13.1-898.14": {
@@ -2043,266 +661,6 @@
                         "checked_at": "2026-10-06T20:42:32-07:00"
                     }
                 },
-                "13.1-899": {
-                    "heading": "§ 13.1-899 (Effective until January 1, 2027) Sale of assets in regular course of business § 13.1-899 (Effective January 1, 2027) Disposition",
-                    "text_hash": "338c883f2f655f56f5ea78e4a87c9a022c874043",
-                    "words": 24,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:34-07:00"
-                    }
-                },
-                "13.1-900": {
-                    "heading": "§ 13.1-900 (Effective until January 1, 2027) Sale of assets other than in regular course of business § 13.1-900 (Effective January 1, 2027) ",
-                    "text_hash": "8c516918ecee584fb183441f6a766563bc359ee7",
-                    "words": 24,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:34-07:00"
-                    }
-                },
-                "13.1-902": {
-                    "heading": "§ 13.1-902 (Effective until January 1, 2027) Dissolution by directors and members § 13.1-902 (Effective January 1, 2027) Dissolution by dire",
-                    "text_hash": "b9a8870ad45c2c3a3eac1e63e9c6fdfe89add670",
-                    "words": 19,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:34-07:00"
-                    }
-                },
-                "13.1-904": {
-                    "heading": "§ 13.1-904 (Effective until January 1, 2027) Articles of dissolution § 13.1-904 (Effective January 1, 2027) Articles of dissolution",
-                    "text_hash": "d2cbe3c91076ac0769cf75cc43f79d60814fa30d",
-                    "words": 15,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:34-07:00"
-                    }
-                },
-                "13.1-905": {
-                    "heading": "§ 13.1-905 (Effective until January 1, 2027) Revocation of dissolution § 13.1-905 (Effective January 1, 2027) Revocation of dissolution",
-                    "text_hash": "17f5834708941e5e197ca2631d698ba34a101eff",
-                    "words": 15,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:34-07:00"
-                    }
-                },
-                "13.1-906": {
-                    "heading": "§ 13.1-906 (Effective until January 1, 2027) Effect of dissolution § 13.1-906 (Effective January 1, 2027) Effect of dissolution",
-                    "text_hash": "927c12f815e05792880a3fe729661ac5b501556f",
-                    "words": 15,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:35-07:00"
-                    }
-                },
-                "13.1-907": {
-                    "heading": "§ 13.1-907 (Effective until January 1, 2027) Distribution and plan of distribution of assets § 13.1-907 (Effective January 1, 2027) Distribu",
-                    "text_hash": "7ffc087af3c728f9776b54afec19b5a7ef31cb83",
-                    "words": 23,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:35-07:00"
-                    }
-                },
-                "13.1-908": {
-                    "heading": "§ 13.1-908 (Effective until January 1, 2027) Known claims against dissolved corporation § 13.1-908 (Effective January 1, 2027) Known claims ",
-                    "text_hash": "c8048e1a7c00926d50d8226c3a1f3b360f877c37",
-                    "words": 19,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:35-07:00"
-                    }
-                },
-                "13.1-908.1": {
-                    "heading": "§ 13.1-908.1 (Effective until January 1, 2027) Other claims against dissolved corporation § 13.1-908.1 (Effective January 1, 2027) Other cla",
-                    "text_hash": "82fcd1a5d1e29b75c59597788a272ac001b75a5a",
-                    "words": 19,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:35-07:00"
-                    }
-                },
-                "13.1-908.2": {
-                    "heading": "§ 13.1-908.2 (Effective until January 1, 2027) Court proceedings § 13.1-908.2 (Effective January 1, 2027) Court proceedings",
-                    "text_hash": "b58e11d6d264b3cd76b31d364da774c6a80f751f",
-                    "words": 13,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:35-07:00"
-                    }
-                },
-                "13.1-908.3": {
-                    "heading": "§ 13.1-908.3 (Effective until January 1, 2027) Director duties § 13.1-908.3 (Effective January 1, 2027) Director duties",
-                    "text_hash": "03d6ca12fab9024eaa829782d01675205cf4e281",
-                    "words": 13,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:35-07:00"
-                    }
-                },
-                "13.1-909": {
-                    "heading": "§ 13.1-909 (Effective until January 1, 2027) Grounds for judicial dissolution § 13.1-909 (Effective January 1, 2027) Grounds for judicial di",
-                    "text_hash": "b6053072c415f33d27d6e65591fd6bcf8a7d4593",
-                    "words": 17,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:35-07:00"
-                    }
-                },
-                "13.1-910": {
-                    "heading": "§ 13.1-910 (Effective until January 1, 2027) Receivership or custodianship § 13.1-910 (Effective January 1, 2027) Receivership or custodians",
-                    "text_hash": "8bb2f5ceb45a3e23666d2da3ad4334561b4ec284",
-                    "words": 15,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:35-07:00"
-                    }
-                },
-                "13.1-912": {
-                    "heading": "§ 13.1-912 (Effective until January 1, 2027) Articles of termination of corporate existence § 13.1-912 (Effective January 1, 2027) Articles ",
-                    "text_hash": "6efc62f7aa4711d82a5f622397d158f0faccfbfe",
-                    "words": 21,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:35-07:00"
-                    }
-                },
-                "13.1-913": {
-                    "heading": "§ 13.1-913 (Effective until January 1, 2027) Termination of corporate existence by incorporators or initial directors § 13.1-913 (Effective ",
-                    "text_hash": "2fc043acfef11e4f89b2d7a354ac74d2230940b6",
-                    "words": 27,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:35-07:00"
-                    }
-                },
-                "13.1-914": {
-                    "heading": "§ 13.1-914 (Effective until January 1, 2027) Automatic termination of corporate existence § 13.1-914 (Effective January 1, 2027) Automatic t",
-                    "text_hash": "c8aa7c413af469b1ebd6b6d0ffa71e2c35227723",
-                    "words": 19,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:35-07:00"
-                    }
-                },
-                "13.1-915": {
-                    "heading": "§ 13.1-915 (Effective until January 1, 2027) Involuntary termination of corporate existence § 13.1-915 (Effective January 1, 2027) Involunta",
-                    "text_hash": "fafa095a85d0e6f5fa8a1d5890c863065a3436b3",
-                    "words": 19,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:35-07:00"
-                    }
-                },
-                "13.1-916": {
-                    "heading": "§ 13.1-916 (Effective until January 1, 2027) Reinstatement of a corporation that has ceased to exist § 13.1-916 (Effective January 1, 2027) ",
-                    "text_hash": "b431194674a906a0e00f6cd5393efc94d5bedb8f",
-                    "words": 27,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:35-07:00"
-                    }
-                },
-                "13.1-917": {
-                    "heading": "§ 13.1-917 (Effective until January 1, 2027) Survival of remedy after termination of corporate existence § 13.1-917 (Effective January 1, 20",
-                    "text_hash": "6dd0f2c628cf44c8a7755b7566dda9f50c65b9a0",
-                    "words": 25,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:35-07:00"
-                    }
-                },
-                "13.1-918": {
-                    "heading": "§ 13.1-918 Repealed Article 13.1. Charitable Corporations and Other Entities with a Charitable Purpose Read all",
-                    "text_hash": "bc1312cc3ccaa4588f1c3fbedc2ea3fa47885006",
-                    "words": 15,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "The official page shows this section as repealed, so it is no longer the law (13.1-918).",
-                        "checked_at": "2026-10-06T20:42:35-07:00"
-                    }
-                },
                 "13.1-918.2": {
                     "heading": "§ 13.1-918.2 (Effective January 1, 2027) Authority of the Attorney General Article 14. Foreign Corporations Read all",
                     "text_hash": "a263ab0fc29be66ad5a26a5f68e708967729757d",
@@ -2350,188 +708,6 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-06T20:42:35-07:00"
-                    }
-                },
-                "13.1-919": {
-                    "heading": "§ 13.1-919 (Effective until January 1, 2027) Authority to transact business required § 13.1-919 (Effective January 1, 2027) Authority to tra",
-                    "text_hash": "d7c171b5814850f6309b81a6dfb5ef90eb5239e6",
-                    "words": 19,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:37-07:00"
-                    }
-                },
-                "13.1-920": {
-                    "heading": "§ 13.1-920 (Effective until January 1, 2027) Consequences of transacting business without authority § 13.1-920 (Effective January 1, 2027) C",
-                    "text_hash": "4c266f74894a944789f3b677e501fe9f8c4a8284",
-                    "words": 21,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:37-07:00"
-                    }
-                },
-                "13.1-921": {
-                    "heading": "§ 13.1-921 (Effective until January 1, 2027) Application for certificate of authority § 13.1-921 (Effective January 1, 2027) Application for",
-                    "text_hash": "95ec63dd3d2f4725a40fb2a027f94e39ec2d4b61",
-                    "words": 19,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:37-07:00"
-                    }
-                },
-                "13.1-922": {
-                    "heading": "§ 13.1-922 (Effective until January 1, 2027) Amended certificate of authority § 13.1-922 (Effective January 1, 2027) Amended certificate of ",
-                    "text_hash": "6d371bb256736578b68ca2d56814c32245459131",
-                    "words": 17,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:37-07:00"
-                    }
-                },
-                "13.1-923": {
-                    "heading": "§ 13.1-923 (Effective until January 1, 2027) Effect of certificate of authority § 13.1-923 (Effective January 1, 2027) Effect of certificate",
-                    "text_hash": "cbb45212583d0219c5f57c60f5b84fb44fa63e02",
-                    "words": 19,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:37-07:00"
-                    }
-                },
-                "13.1-925": {
-                    "heading": "§ 13.1-925 (Effective until January 1, 2027) Registered office and registered agent of foreign corporation § 13.1-925 (Effective January 1, ",
-                    "text_hash": "06148b780702889128e26d58cd0b652563bfd3ea",
-                    "words": 25,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:37-07:00"
-                    }
-                },
-                "13.1-926": {
-                    "heading": "§ 13.1-926 (Effective until January 1, 2027) Change of registered office or registered agent of a foreign corporation § 13.1-926 (Effective ",
-                    "text_hash": "3cc1b121b4738af1d55a038b25ffa0c9d9739079",
-                    "words": 31,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:37-07:00"
-                    }
-                },
-                "13.1-927": {
-                    "heading": "§ 13.1-927 (Effective until January 1, 2027) Resignation of registered agent of foreign corporation § 13.1-927 (Effective January 1, 2027) R",
-                    "text_hash": "853471dbeeed6841dcd81420d1714d445d6338b5",
-                    "words": 23,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:37-07:00"
-                    }
-                },
-                "13.1-928": {
-                    "heading": "§ 13.1-928 (Effective until January 1, 2027) Service of process on foreign corporation § 13.1-928 (Effective January 1, 2027) Service of pro",
-                    "text_hash": "7b42a1e6ba1e776e0aa1ecb7fb9034c43ec29f08",
-                    "words": 21,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:37-07:00"
-                    }
-                },
-                "13.1-928.1": {
-                    "heading": "§ 13.1-928.1 (Effective until January 1, 2027) Merger of foreign corporation authorized to transact business in Commonwealth § 13.1-928.1 (E",
-                    "text_hash": "0e8bd1ee10b01e4193fda96734970b617ca7ec6e",
-                    "words": 29,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:37-07:00"
-                    }
-                },
-                "13.1-928.2": {
-                    "heading": "§ 13.1-928.2 (Effective until January 1, 2027) Entity conversion of foreign corporation authorized to transact business in Commonwealth § 13",
-                    "text_hash": "6719c3f526784ba673ee02d444762a98b1c5c3c5",
-                    "words": 31,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:37-07:00"
-                    }
-                },
-                "13.1-929": {
-                    "heading": "§ 13.1-929 (Effective until January 1, 2027) Withdrawal of foreign corporation § 13.1-929 (Effective January 1, 2027) Withdrawal of foreign ",
-                    "text_hash": "e6e441b582c5881239ef9709117ec2b197ac428e",
-                    "words": 17,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:37-07:00"
-                    }
-                },
-                "13.1-930": {
-                    "heading": "§ 13.1-930 (Effective until January 1, 2027) Automatic revocation of certificate of authority § 13.1-930 (Effective January 1, 2027) Automat",
-                    "text_hash": "9d4e11bc340b3f8f65de42f924a85cc7edc0335c",
-                    "words": 21,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:37-07:00"
-                    }
-                },
-                "13.1-931": {
-                    "heading": "§ 13.1-931 (Effective until January 1, 2027) Involuntary revocation of certificate of authority § 13.1-931 (Effective January 1, 2027) Invol",
-                    "text_hash": "4062d86c2bf06445f3924c10667b6cde33d54de3",
-                    "words": 21,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:37-07:00"
                     }
                 },
                 "13.1-931.1": {
@@ -2583,97 +759,6 @@
                         "checked_at": "2026-10-06T20:42:37-07:00"
                     }
                 },
-                "13.1-932": {
-                    "heading": "§ 13.1-932 (Effective until January 1, 2027) Corporate records § 13.1-932 (Effective January 1, 2027) Corporate records",
-                    "text_hash": "cb343ea73993c141b02ba33b73aa740d8ecf8039",
-                    "words": 13,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:39-07:00"
-                    }
-                },
-                "13.1-933": {
-                    "heading": "§ 13.1-933 (Effective until January 1, 2027) Inspection of records by members § 13.1-933 (Effective January 1, 2027) Inspection of records b",
-                    "text_hash": "263e5a46109dbac4dbead9ea60271def24c530ee",
-                    "words": 19,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:39-07:00"
-                    }
-                },
-                "13.1-934": {
-                    "heading": "§ 13.1-934 (Effective until January 1, 2027) Scope of inspection right § 13.1-934 (Effective January 1, 2027) Scope of inspection right",
-                    "text_hash": "46975e3183595b12abe323199d0a2377f45adf2c",
-                    "words": 17,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:39-07:00"
-                    }
-                },
-                "13.1-935": {
-                    "heading": "§ 13.1-935 (Effective until January 1, 2027) Court-ordered inspection § 13.1-935 (Effective January 1, 2027) Court-ordered inspection",
-                    "text_hash": "31197af9137a823fe81f364f038003f5fd47439f",
-                    "words": 13,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:39-07:00"
-                    }
-                },
-                "13.1-935.1": {
-                    "heading": "§ 13.1-935.1 (Effective until January 1, 2027) Inspection of records by directors § 13.1-935.1 (Effective January 1, 2027) Inspection of rec",
-                    "text_hash": "bfac626f7fd31d73d3c0c759bfdc620a66bdf8cf",
-                    "words": 19,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:39-07:00"
-                    }
-                },
-                "13.1-936": {
-                    "heading": "§ 13.1-936 (Effective until January 1, 2027) Annual report of domestic and foreign corporations § 13.1-936 (Effective January 1, 2027) Annua",
-                    "text_hash": "129279aeec3626cd4e916f7b2b4fc2f60d131f41",
-                    "words": 23,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:39-07:00"
-                    }
-                },
-                "13.1-936.1": {
-                    "heading": "§ 13.1-936.1 (Effective until January 1, 2027) Annual registration fees to be paid by domestic and foreign corporations; penalty for failure",
-                    "text_hash": "7c218ce096c558b04cd7d122cb3a4a86b21bb74a",
-                    "words": 43,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:39-07:00"
-                    }
-                },
                 "13.1-936.2": {
                     "heading": "§ 13.1-936.2 Collection of unpaid bills for registration fees Article 16. Transition Provisions Read all",
                     "text_hash": "a27f32c83a91bf2c749c1190413e90eda9f31533",
@@ -2723,88 +808,10 @@
                         "checked_at": "2026-10-06T20:42:39-07:00"
                     }
                 },
-                "13.1-937": {
-                    "heading": "§ 13.1-937 (Effective until January 1, 2027) Application to existing corporations § 13.1-937 (Effective January 1, 2027) Application to exis",
-                    "text_hash": "4213afe94bb908e157971e632185bd3a1c1cc321",
-                    "words": 17,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:41-07:00"
-                    }
-                },
-                "13.1-938": {
-                    "heading": "§ 13.1-938 Application to certain social, patriotic and benevolent societies incorporated before year 1900; reports by such societies",
-                    "text_hash": "37887c3f5f3ca9419ea42a8713afae356a97e350",
-                    "words": 17,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:41-07:00"
-                    }
-                },
-                "13.1-939": {
-                    "heading": "§ 13.1-939 (Effective until January 1, 2027) Saving provision § 13.1-939 (Effective January 1, 2027) Saving provision",
-                    "text_hash": "d7f9e15973e6b6353f7c4a6044cadfa53359daac",
-                    "words": 13,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:41-07:00"
-                    }
-                },
-                "13.1-941.01": {
-                    "heading": "§ 13.1-941.01 Repealed Article 17.1. Conversion to a Limited Liability Company Read all",
-                    "text_hash": "dd76f1c3ec932b855d289049ed169c60dcda43e8",
-                    "words": 12,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "The official page shows this section as repealed, so it is no longer the law (13.1-941.01).",
-                        "checked_at": "2026-10-06T20:42:41-07:00"
-                    }
-                },
-                "13.1-944.7": {
-                    "heading": "§ 13.1-944.7 (Repealed effective January 1, 2027) Abandonment of entity conversion Article 18. Miscellaneous Provisions Read all",
-                    "text_hash": "a4a092671a148d8fe1cd4f3887a55a718705fb73",
-                    "words": 14,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "The official page shows this section as repealed, so it is no longer the law (13.1-944.7).",
-                        "checked_at": "2026-10-06T20:42:41-07:00"
-                    }
-                },
-                "13.1-945": {
-                    "heading": "§ 13.1-945 (Effective until January 1, 2027) Property title records § 13.1-945 (Effective January 1, 2027) Property title records",
-                    "text_hash": "e5ccc6aa1036a37eed6de00a5449eb880c1f860d",
-                    "words": 15,
-                    "first_seen": "2026-10-06T20:42:12-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-06T20:42:41-07:00"
-                    }
-                },
                 "13.1-946": {
                     "heading": "§ 13.1-946 Reserved Cancel Code of Virginia Popular Names 2026 Updates Section Look Up Go Administrative Code Constitution of Virginia Chart",
-                    "text_hash": "fa73baa074c87f20ae8ab2e1215f59eaeb219e53",
-                    "words": 103,
+                    "text_hash": "4766c6fecf5c4743684efb0aadd58979138b38b0",
+                    "words": 54,
                     "first_seen": "2026-10-06T20:42:12-07:00",
                     "examined": [
                         "architectural/appeal_rights",
@@ -2844,17 +851,25 @@
                         "rules/enforcement_consistency"
                     ],
                     "topics": [],
+                    "changed_at": "2026-10-11T14:28:40-07:00",
+                    "previous_hash": "fa73baa074c87f20ae8ab2e1215f59eaeb219e53",
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:42:41-07:00"
-                    }
+                        "checked_at": "2026-10-11T14:28:41-07:00"
+                    },
+                    "read_by": 2
                 }
-            }
+            },
+            "too_few": 146,
+            "contents_checked": true,
+            "reader": 2,
+            "heading_only": true,
+            "full_text_url": "https://law.lis.virginia.gov/vacodefull/title13.1/chapter10/"
         },
         "https://law.lis.virginia.gov/vacodefull/title54.1/chapter23.3/": {
             "designation": "Va. Code",
-            "read_at": "2026-10-06T20:42:44-07:00",
+            "read_at": "2026-10-11T14:29:57-07:00",
             "sections": {
                 "54.1-2345": {
                     "heading": "§ 54.1-2345. Definitions. As used in this chapter, unless the context requires a different meaning: \"Association\" includes condominium, coop",
@@ -2902,8 +917,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:42:44-07:00"
-                    }
+                        "checked_at": "2026-10-11T14:28:51-07:00"
+                    },
+                    "read_by": 2
                 },
                 "54.1-2345.1": {
                     "heading": "§ 54.1-2345.1. Certain real estate arrangements and covenants not deemed to constitute a common interest community. A. An arrangement betwee",
@@ -3016,8 +1032,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:42:49-07:00"
-                    }
+                        "checked_at": "2026-10-11T14:28:52-07:00"
+                    },
+                    "read_by": 2
                 },
                 "54.1-2347": {
                     "heading": "§ 54.1-2347. Exceptions and exemptions generally. A. The provisions of this article shall not be construed to prevent or prohibit: 1. An emp",
@@ -3065,8 +1082,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:42:50-07:00"
-                    }
+                        "checked_at": "2026-10-11T14:29:13-07:00"
+                    },
+                    "read_by": 2
                 },
                 "54.1-2348": {
                     "heading": "§ 54.1-2348. Common Interest Community Board; membership; meetings; quorum. There is hereby created the Common Interest Community Board (the",
@@ -3114,8 +1132,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:42:52-07:00"
-                    }
+                        "checked_at": "2026-10-11T14:29:14-07:00"
+                    },
+                    "read_by": 2
                 },
                 "54.1-2349": {
                     "heading": "§ 54.1-2349. Powers and duties of the Board. A. The Board shall administer and enforce the provisions of this article. In addition to the pr",
@@ -3163,8 +1182,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:42:54-07:00"
-                    }
+                        "checked_at": "2026-10-11T14:29:16-07:00"
+                    },
+                    "read_by": 2
                 },
                 "54.1-2350": {
                     "heading": "§ 54.1-2350. Annual report; form to accompany resale certificates. In addition to the provisions of § 54.1-2349, the Board shall: 1. Adminis",
@@ -3272,8 +1292,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:42:58-07:00"
-                    }
+                        "checked_at": "2026-10-11T14:29:18-07:00"
+                    },
+                    "read_by": 2
                 },
                 "54.1-2352": {
                     "heading": "§ 54.1-2352. Cease and desist orders. A. The Board may issue an order requiring the governing board of the association to cease and desist f",
@@ -3321,8 +1342,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:43:00-07:00"
-                    }
+                        "checked_at": "2026-10-11T14:29:40-07:00"
+                    },
+                    "read_by": 2
                 },
                 "54.1-2353": {
                     "heading": "§ 54.1-2353. Protection of the interests of associations; appointment of receiver for common interest community manager. A. A common interes",
@@ -3370,8 +1392,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:43:01-07:00"
-                    }
+                        "checked_at": "2026-10-11T14:29:42-07:00"
+                    },
+                    "read_by": 2
                 },
                 "54.1-2354": {
                     "heading": "§ 54.1-2354. Variation by agreement. Except as expressly provided in this article, provisions of this article may not be varied by agreement",
@@ -3419,8 +1442,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:43:03-07:00"
-                    }
+                        "checked_at": "2026-10-11T14:29:45-07:00"
+                    },
+                    "read_by": 2
                 },
                 "54.1-2354.1": {
                     "heading": "§ 54.1-2354.1. Definitions. As used in this article, unless the context requires a different meaning: \"Balance of the fund\" means cash, secu",
@@ -3468,8 +1492,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:43:05-07:00"
-                    }
+                        "checked_at": "2026-10-11T14:29:57-07:00"
+                    },
+                    "read_by": 2
                 },
                 "54.1-2354.2": {
                     "heading": "§ 54.1-2354.2. Common Interest Community Management Information Fund. A. There is hereby created the Common Interest Community Management In",
@@ -3517,8 +1542,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:43:07-07:00"
-                    }
+                        "checked_at": "2026-10-11T14:29:59-07:00"
+                    },
+                    "read_by": 2
                 },
                 "54.1-2354.3": {
                     "heading": "§ 54.1-2354.3. Common Interest Community Ombudsman; appointment; powers and duties. A. The Director in accordance with § 54.1-303 shall appo",
@@ -3566,8 +1592,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:43:08-07:00"
-                    }
+                        "checked_at": "2026-10-11T14:30:00-07:00"
+                    },
+                    "read_by": 2
                 },
                 "54.1-2354.4": {
                     "heading": "§ 54.1-2354.4. Association complaint procedures; final adverse decisions. A. The Board shall establish by regulation a requirement that each",
@@ -3670,14 +1697,15 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:43:13-07:00"
-                    }
+                        "checked_at": "2026-10-11T14:30:03-07:00"
+                    },
+                    "read_by": 2
                 }
             }
         },
         "https://law.lis.virginia.gov/vacodefull/title55.1/chapter23.1/": {
             "designation": "Va. Code",
-            "read_at": "2026-10-06T20:43:16-07:00",
+            "read_at": "2026-10-11T14:30:06-07:00",
             "sections": {
                 "55.1-2307": {
                     "heading": "§ 55.1-2307. Definitions. As used in this chapter, unless the context requires a different meaning: \"Agent\" means the authorized agent desig",
@@ -3725,8 +1753,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:43:17-07:00"
-                    }
+                        "checked_at": "2026-10-11T14:30:07-07:00"
+                    },
+                    "read_by": 2
                 },
                 "55.1-2308": {
                     "heading": "§ 55.1-2308. Contract for resale; disclosures. Unless exempt pursuant to § 55.1-2317, any contract for the resale of a unit in a common inte",
@@ -4175,8 +2204,8 @@
                 },
                 "55.1-2316": {
                     "heading": "§ 55.1-2316. Resale certificate; fees. A. An association may charge a post-closing fee and fees for preparation, delivery, and expedited del",
-                    "text_hash": "88c6a6f908c035764d1268cff84eba8cfcd88db6",
-                    "words": 849,
+                    "text_hash": "746656665c9b571d19769bed6d255adfecfc33ba",
+                    "words": 800,
                     "first_seen": "2026-10-06T20:43:16-07:00",
                     "examined": [
                         "architectural/appeal_rights",
@@ -4218,24 +2247,116 @@
                     "topics": {
                         "disclosures/resale_disclosure": {
                             "verdict": "proposed",
-                            "reason": "Sets who pays fees for preparing and delivering resale certificates, updates and financial updates, when fees are due, the fee schedule that must be published, and the conditions an association must meet to collect them.",
-                            "at": "2026-10-06T20:43:39-07:00"
+                            "reason": "Sets rules on who pays, when fees are due, maximum fees, fee schedule publication and conditions for charging fees for preparing and delivering resale certificates, updates and financial updates, including the option of electronic delivery.",
+                            "at": "2026-10-11T14:30:11-07:00"
                         }
                     },
+                    "changed_at": "2026-10-11T14:30:06-07:00",
+                    "previous_hash": "88c6a6f908c035764d1268cff84eba8cfcd88db6",
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:43:37-07:00"
-                    }
+                        "checked_at": "2026-10-11T14:30:08-07:00"
+                    },
+                    "read_by": 2
                 }
             }
         },
         "https://law.lis.virginia.gov/vacode/55.1-1800/": {
-            "read_at": "2026-10-06T22:54:04-07:00",
+            "read_at": "2026-10-11T14:28:26-07:00",
             "designation": "Va. Code",
             "sections": [],
             "too_few": 1,
-            "contents_checked": true
+            "contents_checked": true,
+            "reader": 2
+        },
+        "https://law.lis.virginia.gov/vacode/title55.1/chapter18": {
+            "designation": "Va. Code",
+            "read_at": "2026-10-11T14:28:30-07:00",
+            "sections": {
+                "55.1-1802": {
+                    "heading": "§ 55.1-1802 Developer to register and file annual report; payment of real estate taxes attributable to the common area",
+                    "text_hash": "8a7da4063eb453f4edd37ebf471aa2bf16838716",
+                    "words": 19,
+                    "first_seen": "2026-10-11T14:28:30-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-11T14:28:31-07:00"
+                    }
+                },
+                "55.1-1804": {
+                    "heading": "§ 55.1-1804 Documents to be provided by declarant upon transfer of control",
+                    "text_hash": "c59f74328435df3b65a3183becbc5483bab00ee8",
+                    "words": 12,
+                    "first_seen": "2026-10-11T14:28:30-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-11T14:28:31-07:00"
+                    }
+                },
+                "55.1-1807": {
+                    "heading": "§ 55.1-1807 Statement of lot owner rights Article 2. Disclosure Requirements; Authorized Fees Read all",
+                    "text_hash": "f9317495ad8e85f2f328f5f0d44b03472ef0c235",
+                    "words": 14,
+                    "first_seen": "2026-10-11T14:28:30-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows a list of citations rather than statutory text, so the section number found here is a reference to the law and not the law itself.",
+                        "checked_at": "2026-10-11T14:28:31-07:00"
+                    }
+                },
+                "55.1-1820": {
+                    "heading": "§ 55.1-1820 Display of the flag of the United States; necessary supporting structures; affirmative defense",
+                    "text_hash": "454e190938b327e3efa2c1ddc8e799bdb2998895",
+                    "words": 15,
+                    "first_seen": "2026-10-11T14:28:30-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-11T14:28:31-07:00"
+                    }
+                }
+            }
+        },
+        "https://law.lis.virginia.gov/vacode/title55.1/chapter19": {
+            "read_at": "2026-10-11T14:48:19-07:00",
+            "designation": "Va. Code",
+            "sections": [],
+            "too_few": 12,
+            "contents_checked": true,
+            "reader": 2,
+            "heading_only": true,
+            "full_text_url": "https://law.lis.virginia.gov/vacodefull/title55.1/chapter19/"
+        },
+        "https://law.lis.virginia.gov/vacode/title55.1/chapter21": {
+            "read_at": "2026-10-11T14:48:20-07:00",
+            "designation": "Va. Code",
+            "sections": [],
+            "too_few": 8,
+            "contents_checked": true,
+            "reader": 2,
+            "heading_only": true,
+            "full_text_url": "https://law.lis.virginia.gov/vacodefull/title55.1/chapter21/"
+        },
+        "https://law.lis.virginia.gov/vacode/title13.1/chapter10": {
+            "read_at": "2026-10-11T14:48:22-07:00",
+            "designation": "Va. Code",
+            "sections": [],
+            "too_few": 146,
+            "contents_checked": true,
+            "reader": 2,
+            "heading_only": true,
+            "full_text_url": "https://law.lis.virginia.gov/vacodefull/title13.1/chapter10/"
         }
     }
 }

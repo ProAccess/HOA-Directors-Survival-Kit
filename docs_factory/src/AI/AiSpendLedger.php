@@ -19,6 +19,20 @@ final class AiSpendLedger
     public const REFUSAL = 'Not sent: this batch run reached its spending limit. It asks whether to continue for more.';
 
     private static string $scope = '';
+    // What every AI call this request has cost so far, in or out of a batch: the live figure progress displays use.
+    private static float $requestUsd = 0.0;
+
+    /** Approximate dollars of AI calls made so far by the current request, counted as each call returns. */
+    public static function requestSpentUsd(): float
+    {
+        return self::$requestUsd;
+    }
+
+    /** Starts the request tally over (a long-running worker handling several jobs, and tests). */
+    public static function resetRequestTally(): void
+    {
+        self::$requestUsd = 0.0;
+    }
 
     public static function dir(): string
     {
@@ -94,15 +108,17 @@ final class AiSpendLedger
         return is_array($ledger) && (float)$ledger['limit_usd'] > 0 && (float)$ledger['spent_usd'] >= (float)$ledger['limit_usd'];
     }
 
-    /** Adds one AI response's cost to the current request's batch, if it is in one. $json is the provider's response. */
+    /** Adds one AI response's cost to the request tally, and to the current request's batch ledger if it is in one. $json is the provider's response. */
     public static function record(string $model, ?array $json): void
     {
-        if (self::$scope === '' || !is_array($json)) return;
+        if (!is_array($json)) return;
         $usage = (array)($json['usage'] ?? []);
         // Cache writes cost 1.25x and reads 0.1x an ordinary input token; the provider's input_tokens leaves both out.
         $input = (int)($usage['input_tokens'] ?? 0)
             + (int)round((int)($usage['cache_creation_input_tokens'] ?? 0) * 1.25 + (int)($usage['cache_read_input_tokens'] ?? 0) * 0.1);
         $usd = self::estimateUsd($input, (int)($usage['output_tokens'] ?? 0), (int)($usage['server_tool_use']['web_search_requests'] ?? 0), $model);
+        self::$requestUsd += $usd;
+        if (self::$scope === '') return;
         self::update(self::$scope, static function (array $ledger) use ($usd): array {
             $ledger['spent_usd'] = round((float)$ledger['spent_usd'] + $usd, 6);
             $ledger['calls'] = (int)$ledger['calls'] + 1;

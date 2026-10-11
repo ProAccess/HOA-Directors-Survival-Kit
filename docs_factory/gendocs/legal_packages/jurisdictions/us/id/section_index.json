@@ -5483,113 +5483,9 @@
             "too_few": 1
         },
         "https://legislature.idaho.gov/statutesrules/idstat/title55/t55ch15/": {
+            "read_at": "2026-10-11T14:50:08-07:00",
             "designation": "Idaho Code",
-            "read_at": "2026-10-05T14:57:02-07:00",
             "sections": {
-                "55-1506": {
-                    "heading": "55-1506 ADMINISTRATION - BY-LAWS - ARTICLES OF INCORPORATION - RECORDATION REQUIRED TO MODIFY OR AMEND.",
-                    "text_hash": "ff4b1712be79fb6b92c979a81f135cbdf0b2ca6d",
-                    "words": 15,
-                    "first_seen": "2026-10-05T14:57:02-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-05T14:57:02-07:00"
-                    }
-                },
-                "55-1509": {
-                    "heading": "55-1509 GRANT - PHYSICAL BOUNDARIES OF UNITS - INCIDENTS EXCLUDED - COMMON AREAS - DECORATING RIGHTS OF OWNER.",
-                    "text_hash": "c193347fd0a0dc840dfd064bda992d1062407176",
-                    "words": 18,
-                    "first_seen": "2026-10-05T14:57:02-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-05T14:57:02-07:00"
-                    }
-                },
-                "55-1512": {
-                    "heading": "55-1512 ACTIONS RELATING TO COMMON AREAS - PERSONS DESIGNATED TO RECEIVE PROCESS - NEW DESIGNATION FILED - SERVICE ON AUDITOR - COPY FROM AU",
-                    "text_hash": "bf236cc1e7079ce2b2e27f465d3862a2329c6ac5",
-                    "words": 32,
-                    "first_seen": "2026-10-05T14:57:02-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-05T14:57:02-07:00"
-                    }
-                },
-                "55-1515": {
-                    "heading": "55-1515 OWNERS PROPORTIONATELY LIABLE FOR COMMON AREAS - REMAINING BALANCE NOT PREJUDICED BY SETTLEMENT - INDEMNIFICATION.",
-                    "text_hash": "3ac6380a8e1e40870960586f035b35b21c830be2",
-                    "words": 16,
-                    "first_seen": "2026-10-05T14:57:02-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-05T14:57:02-07:00"
-                    }
-                },
-                "55-1516": {
-                    "heading": "55-1516 LIABILITY OF UNIT OWNERS, TENANTS, EMPLOYEES - DUTIES AND POWERS OF OWNERS.",
-                    "text_hash": "2e9d4e801d30b11e32c2d8b82e48482a98f258ad",
-                    "words": 13,
-                    "first_seen": "2026-10-05T14:57:02-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-05T14:57:02-07:00"
-                    }
-                },
-                "55-1518": {
-                    "heading": "55-1518 ASSESSMENT AND OTHER CHARGES A LIEN - NOTICE RECORDED - PAYMENT AND RELEASE - PRIORITY OF LIENS - EXPIRATION - EXTENSION - ENFORCEME",
-                    "text_hash": "1223e6c108e48b6392d7579d648ee1fc2a7aa32a",
-                    "words": 31,
-                    "first_seen": "2026-10-05T14:57:02-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-05T14:57:02-07:00"
-                    }
-                },
-                "55-1519": {
-                    "heading": "55-1519 LIENS FOR LABOR, SERVICES OR MATERIALS - EXPRESS CONSENT - EMERGENCY REPAIRS - PROPORTIONATE PAYMENT FOR REMOVAL OF LIEN.",
-                    "text_hash": "ddf747d64871392d43d01e8d68dfac4abbdbafe9",
-                    "words": 20,
-                    "first_seen": "2026-10-05T14:57:02-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-05T14:57:02-07:00"
-                    }
-                },
-                "55-1520": {
-                    "heading": "55-1520 PERSONAL PROPERTY ACQUIRED, HELD AND DISPOSED OF BY MANAGEMENT BODY - BENEFICIAL INTEREST PROPORTIONATE - TRANSFER.",
-                    "text_hash": "25d9dbb252d37f0ed0e7c35b03188bd5e2134977",
-                    "words": 17,
-                    "first_seen": "2026-10-05T14:57:02-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
-                        "checked_at": "2026-10-05T14:57:02-07:00"
-                    }
-                },
                 "55-1528": {
                     "heading": "55-1528 STATEMENT OF ACCOUNT - DISCLOSURE OF FEES. How current is this law? Who’s My Legislator? State Senate P.O. Box 83720Boise, ID 83720-",
                     "text_hash": "1e27ceb2a04b247970c897029bd742d6d9017aa2",
@@ -5639,7 +5535,12 @@
                         "checked_at": "2026-10-05T14:57:02-07:00"
                     }
                 }
-            }
+            },
+            "too_few": 9,
+            "contents_checked": true,
+            "reader": 2,
+            "heading_only": true,
+            "full_text_url": "https://legislature.idaho.gov/wp-content/uploads/statutesrules/idstat/Title55/T55CH15.pdf"
         },
         "https://legislature.idaho.gov/statutesrules/idstat/title55/t55ch32/": {
             "kind": "contents",

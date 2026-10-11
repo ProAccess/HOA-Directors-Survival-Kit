@@ -2833,6 +2833,15 @@ function looksLikeBillOrSessionLaw(string $url, string $text): bool
     return false;
 }
 
+// How the page check words a refusal for a page that names a section but carries no law; stored with each section's verdict.
+const PAGE_CHECK_HEADING_ONLY_REASON = 'Page shows the section heading but no statutory text';
+
+/** Whether a stored page-check verdict refused a section for carrying only its heading. */
+function pageVerdictIsHeadingOnly(array $page): bool
+{
+    return ($page['contains'] ?? null) === false && str_starts_with((string)($page['reason'] ?? ''), PAGE_CHECK_HEADING_ONLY_REASON);
+}
+
 /**
  * The deterministic gate. Fetches a candidate page and requires the cited section to
  * be present as a locatable heading with body text — the test that landing pages,
@@ -2897,7 +2906,7 @@ function verifyCandidateContainsSection(string $url, string $citation, int $time
     if (excerptLooksHeadingOnly($excerpt)) {
         return [
             'contains' => false,
-            'reason' => 'Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.',
+            'reason' => PAGE_CHECK_HEADING_ONLY_REASON . ', so there is nothing to rely on or to detect a later change in.',
             'excerpt' => '',
             'found_sections' => [],
             'missing_sections' => $tokens,
@@ -15944,8 +15953,8 @@ switch ($action) {
                     // Shown continuously so a slow run reads as deliberate courtesy rather
                     // than as the system having stalled.
                     'pacing_note' => 'Requests to each government website are deliberately spaced out so this search does not slow the site down for anyone else. This makes the run take longer on purpose.',
-                    'approx_cost' => formatApproxSpend(estimateAiSpendUsd($spentInputTokens, $spentOutputTokens, $spentSearches, (string)($GLOBALS['ai_discovery_model'] ?? ''))),
-                    'approx_cost_note' => 'Approximate running cost, estimated from current usage. Not a bill.',
+                    'approx_cost' => formatApproxSpend(\HOAKit\AI\AiSpendLedger::requestSpentUsd()),
+                    'approx_cost_note' => 'Approximate running cost, counted call by call as the AI service answers. Not a bill.',
                     'parse_retries' => $parseRetries,
                     'url_retries' => $urlRetries,
                 ]);
@@ -16105,7 +16114,7 @@ switch ($action) {
                         $spentInputTokens += (int)($found['input_tokens'] ?? 0);
                         $spentOutputTokens += (int)($found['output_tokens'] ?? 0);
                         $spentSearches += (int)($found['search_requests'] ?? 0);
-                        $spendText = ' Cost so far: ' . formatApproxSpend(estimateAiSpendUsd($spentInputTokens, $spentOutputTokens, $spentSearches, (string)($GLOBALS['ai_discovery_model'] ?? ''))) . '.';
+                        $spendText = ' Cost so far: ' . formatApproxSpend(\HOAKit\AI\AiSpendLedger::requestSpentUsd()) . '.';
                         if ($status === 'admitted') {
                             $summary['admitted']++;
                             $savedSources++;

@@ -235,20 +235,37 @@ function sectionIndexUnconfirmed(array $doc, array $wantedKeys): array
 }
 
 /**
+ * Sections of a document that reading it would judge: those not yet judged against some subject. In a contents list
+ * only sections whose titles suggest a wanted subject are ever fetched, so an old empty reading of any other section
+ * (Massachusetts's Chapter 180) is not work the document can do; counting it kept the document owed forever.
+ *
+ * @return array<string,string[]> section number => subjects
+ */
+function sectionIndexOwedSections(array $doc, array $topicKeys, array $wantedKeys): array
+{
+    $unexamined = sectionIndexUnexamined($doc, $topicKeys);
+    if (($doc['kind'] ?? '') !== 'contents') return $unexamined;
+    return array_filter($unexamined, static fn($need, $token): bool => (bool)array_intersect((array)($doc['contents'][$token]['candidates'] ?? []), $wantedKeys), ARRAY_FILTER_USE_BOTH);
+}
+
+/**
  * Whether reading this document again would do anything: some section not yet judged against some
  * subject, a wanted pairing not yet confirmed, or a confirmed one not yet admitted. False means every
  * answer is already on file.
  */
 function sectionIndexOwesWork(array $doc, array $topicKeys, array $wantedKeys): bool
 {
+    // Set when a record is known to need reading again whatever it holds (a list of headings whose section links lead to the text).
+    if (!empty($doc['reread'])) return true;
     // A page judged too small by an older reader is read again once: Massachusetts's chapter pages (bare section numbers) were.
     if (!empty($doc['too_few']) && (int)($doc['reader'] ?? 0) < SECTION_INDEX_READER_VERSION) return true;
     // A page with too few sections to read whole is looked at again only after a while. One recorded before contents
     // lists could be read (no contents_checked) is looked at once more, since it may be one.
     if (!empty($doc['too_few'])) return empty($doc['contents_checked']) || !sectionIndexRecently((string)($doc['read_at'] ?? ''), 365);
+    $unexamined = sectionIndexOwedSections($doc, $topicKeys, $wantedKeys);
     if (($doc['kind'] ?? '') === 'contents' && sectionIndexContentsOwes($doc, $topicKeys, $wantedKeys)) return true;
     return $doc === []
-        || sectionIndexUnexamined($doc, $topicKeys) !== []
+        || $unexamined !== []
         || sectionIndexUnconfirmed($doc, $wantedKeys) !== []
         || sectionIndexAdmissionOwed($doc, $wantedKeys) !== [];
 }

@@ -3173,6 +3173,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         const LEGAL_CHECK_AUTO_APPLY_MIN_CONFIDENCE_DEFAULT = <?php echo json_encode((float)($legal_check_auto_apply['min_confidence_default'] ?? 0.7)); ?>;
         // Spending limit for one batch run (config.php), shown in its estimate; the server enforces it.
         const MAX_BATCH_DOLLAR_LIMIT = <?php echo json_encode((float)($max_batch_dollar_limit ?? 0)); ?>;
+        // Whole dollars for amounts of $10 or more, cents below that, so a small limit does not read as "$0".
+        function _fmtDollars(n) {
+            n = Number(n) || 0;
+            return n >= 10 ? n.toFixed(0) : n.toFixed(2);
+        }
         const LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_DEFAULT = <?php echo json_encode((int)($legal_check_auto_apply['max_change_chars_default'] ?? 2000)); ?>;
         const LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_LIMIT = <?php echo json_encode((int)($legal_check_auto_apply['max_change_chars_limit'] ?? 5000)); ?>;
         const SOURCE_TOPIC_MIN_CONFIDENCE = <?php echo json_encode(SOURCE_TOPIC_MIN_CONFIDENCE); ?>;
@@ -14100,12 +14105,16 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             // Before the first topic, the work reported is whatever the activity says (reading a document on file);
             // its "(n of m)" is that step's count.
             const reading = hasProgress ? null : activity.match(/\((\d+) of (\d+)\)/);
+            // A state with several documents to read names which one, since the section count restarts for each.
+            const docOf = reading ? activity.match(/Document (\d+) of (\d+) ·/) : null;
+            const compared = /matching section/i.test(activity);
             const item = hasProgress && total > 0 ? {
                     text: processed + ' of ' + total + ' subjects checked',
                     fraction: processed / total
                 } :
                 (reading ? {
-                    text: reading[1] + ' of ' + reading[2] + (/matching section/i.test(activity) ? ' matching sections compared' : ' sections of a document on file'),
+                    text: (docOf ? 'document ' + docOf[1] + ' of ' + docOf[2] + ' · section ' + reading[1] + ' of ' + reading[2] :
+                        reading[1] + ' of ' + reading[2] + (compared ? ' matching sections compared' : ' sections of a document on file')),
                     fraction: Number(reading[1]) / Number(reading[2])
                 } : null);
             const parseRetries = Number(progress && progress.parse_retries || 0);
@@ -14547,7 +14556,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         // Asks how much more a batch run at its spending limit may spend, offering the configured amount; the admin may
         // type another. True once the server has raised the limit; false (Cancel) leaves the run paused.
         async function _askSpendExtension(scope, spent, limit, step, where) {
-            let offer = String(Math.round(Number(step) || MAX_BATCH_DOLLAR_LIMIT || 200));
+            let offer = _fmtDollars(Number(step) || MAX_BATCH_DOLLAR_LIMIT || 200);
             for (;;) {
                 const answer = prompt('This batch run has spent about $' + Number(spent).toFixed(2) + ', reaching its spending limit of $' +
                     Number(limit).toFixed(2) + ' (an estimate, not a bill).\n\n' + where + ' Everything found so far is kept.\n\n' +
@@ -14700,7 +14709,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 ].filter(Boolean);
                 const paid = !!(c.searchFirst || c.autoFixes || c.generateTopics);
                 const spentNote = paid && active.spend ? ' <i class="fa fa-coins ml-1"></i> Spent so far: about $' + Number(active.spend.spent_usd || 0).toFixed(2) +
-                    (Number(active.spend.limit_usd || 0) > 0 ? ' of its $' + Number(active.spend.limit_usd).toFixed(0) + ' limit' : '') + '.' : '';
+                    (Number(active.spend.limit_usd || 0) > 0 ? ' of its $' + _fmtDollars(active.spend.limit_usd) + ' limit' : '') + '.' : '';
                 wrap.innerHTML = '<span style="color:#6c757d"><i class="fa fa-calculator"></i> ' + active.jurisdictions.length + ' jurisdiction' +
                     (active.jurisdictions.length === 1 ? '' : 's') + ' \u2014 this run: ' + escapeHtml(does.join(', ')) + '. ' +
                     (paid ? '<i class="fa fa-coins ml-1"></i> Includes paid AI work.' + ((c.autoFixes && c.searchMissing) || c.generateTopics ? ' Jurisdictions whose sources are not settled are skipped for ' + [(c.autoFixes && c.searchMissing) && 'the settled-state search', c.generateTopics && 'drafting'].filter(Boolean).join(' and ') + '.' : '') :
@@ -14741,7 +14750,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 costText += ' <i class="fa fa-coins ml-1"></i> Then drafting up to <strong>' + t + '</strong> Adaptive Topic' + (t === 1 ? '' : 's') + ' with AI, only in jurisdictions whose sources are settled.';
             }
             if (costText.includes('fa-coins') && MAX_BATCH_DOLLAR_LIMIT > 0) {
-                costText += ' Spending limit for the run: about <strong>$' + MAX_BATCH_DOLLAR_LIMIT.toFixed(0) + '</strong> (config.php); at the limit it pauses and asks how much more to allow.';
+                costText += ' Spending limit for the run: about <strong>$' + _fmtDollars(MAX_BATCH_DOLLAR_LIMIT) + '</strong> (config.php); at the limit it pauses and asks how much more to allow.';
             }
             wrap.innerHTML = '<span style="' + (heavy ? 'color:#725b00;font-weight:600' : 'color:#6c757d') + '">' +
                 '<i class="fa fa-calculator"></i> ' + jCount + ' jurisdiction' + (jCount === 1 ? '' : 's') +
@@ -14823,7 +14832,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     if (run.searchProgressId === '' || !statusEl) return;
                     // Reading documents and comparing sections comes before the first subject, with no subject count yet.
                     if (!p.total) {
-                        if (p.activity) statusEl.innerHTML = _estateHealthStatusHtml(escapeHtml(String(p.activity)), i / total);
+                        if (p.activity) statusEl.innerHTML = _estateHealthStatusHtml(escapeHtml(String(p.activity)) +
+                            (p.approx_cost ? ' <span class="text-muted">\u00b7 ' + escapeHtml(String(p.approx_cost)) + ' so far</span>' : ''), i / total);
                         return;
                     }
                     run.actionFraction = Number(p.processed || 0) / Number(p.total);

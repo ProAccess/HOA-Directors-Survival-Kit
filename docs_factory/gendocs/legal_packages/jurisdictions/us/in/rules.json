@@ -3,7 +3,7 @@
     "jurisdiction_label": "United States \u2014 Indiana",
     "version": "0.2",
     "effective_date": "",
-    "last_verified": "2026-10-05T14:59:04-07:00",
+    "last_verified": "2026-10-11T13:45:50-07:00",
     "next_review_due": "2028-01-01",
     "sources": [
         {
@@ -1348,6 +1348,426 @@
                 "probe_checked_at": "2026-10-02T17:37:43-07:00",
                 "probe_result": "none_found"
             }
+        },
+        {
+            "citation": "Ind. Code \u00a7 32-25-5-2",
+            "url": "https://www.hopb.co/indiana-condominium-act-title-32-article-25",
+            "last_verified": "2026-10-11T13:44:45-07:00",
+            "last_change_check": "2026-10-11T13:44:45-07:00",
+            "last_verified_method": "",
+            "content_hash": "156b25b6261c21c3d97e911e69979d80c4940e152f965c1e18c3b47c959f7f74",
+            "notes": "Found by reading the whole document at www.hopb.co.",
+            "topic_keys": [
+                "disclosures/resale_disclosure"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-11T13:44:45-07:00",
+            "topic_discovery": {
+                "disclosures/resale_disclosure": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: The section entitles a grantee in a condominium unit conveyance to a statement of unpaid assessments from the association and sets a 10-business-day deadline, which is a document required at resale. It does not cover a full disclosure packet, but it does address the resale statement."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-11T13:44:45-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-11T13:44:45-07:00",
+                        "verified_url": "https://www.hopb.co/indiana-condominium-act-title-32-article-25",
+                        "content_hash": "156b25b6261c21c3d97e911e69979d80c4940e152f965c1e18c3b47c959f7f74",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Ind. Code \u00a7 32-25-5-2",
+                        "sections_observed": [
+                            "32-25-5-2"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1702,
+                        "excerpt_opening": "IC 32-25-5-2 Unpaid assessments; grantee and grantor jointly and severally liable (a) Except as provided in subsection (b) or (d), in a voluntary conveyance, the grantee of a condominium unit is jointly and severally liable with the grantor for all unpaid assessments against the grantor for the grantor's share of the common expenses incurred before the grant or conveyance, without prejudice to the",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section entitles a grantee in a condominium unit conveyance to a statement of unpaid assessments from the association and sets a 10-business-day deadline, which is a document required at resale. It does not cover a full disclosure packet, but it does address the resale statement."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-11T13:44:45-07:00",
+            "link_content_hash": "156b25b6261c21c3d97e911e69979d80c4940e152f965c1e18c3b47c959f7f74",
+            "link_url_status": {
+                "https://www.hopb.co/indiana-condominium-act-title-32-article-25": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-11T13:44:45-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "Ind. Code \u00a7 32-25-7-5",
+            "url": "https://www.hopb.co/indiana-condominium-act-title-32-article-25",
+            "last_verified": "2026-10-11T13:44:45-07:00",
+            "last_change_check": "2026-10-11T13:44:45-07:00",
+            "last_verified_method": "",
+            "content_hash": "6a652571f27f3bcd41cdf7d13a845b870f0842b4defc9c3745b8b752e779d12d",
+            "notes": "Found by reading the whole document at www.hopb.co.",
+            "topic_keys": [
+                "disclosures/resale_disclosure"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-11T13:44:45-07:00",
+            "topic_discovery": {
+                "disclosures/resale_disclosure": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: The section governs conveyance of condominium units and requires deeds to state use, restrictions, and unpaid assessments. Subsection (f) also requires the association to give a statement of current and delinquent assessments within five days of a request from an owner, prospective grantee, title insurer, or mortgagee. These are resale-related disclosures, though it is not a full resale disclosure packet."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-11T13:44:45-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-11T13:44:45-07:00",
+                        "verified_url": "https://www.hopb.co/indiana-condominium-act-title-32-article-25",
+                        "content_hash": "6a652571f27f3bcd41cdf7d13a845b870f0842b4defc9c3745b8b752e779d12d",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Ind. Code \u00a7 32-25-7-5",
+                        "sections_observed": [
+                            "32-25-7-5"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2496,
+                        "excerpt_opening": "IC 32-25-7-5 Designation; conveyance (a) Each condominium unit in a building shall be designated, on the set of floor plans referred to in section 4 of this chapter, by letter, number, or other appropriate designation. (b) Any instrument recognized by the state for the conveyance or transfer of interests in title, which describes the apartment by using the designation referred to in subsection (a)",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section governs conveyance of condominium units and requires deeds to state use, restrictions, and unpaid assessments. Subsection (f) also requires the association to give a statement of current and delinquent assessments within five days of a request from an owner, prospective grantee, title in"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-11T13:44:45-07:00",
+            "link_content_hash": "6a652571f27f3bcd41cdf7d13a845b870f0842b4defc9c3745b8b752e779d12d",
+            "link_url_status": {
+                "https://www.hopb.co/indiana-condominium-act-title-32-article-25": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-11T13:44:45-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "Ind. Code \u00a7 32-25-9-1",
+            "url": "https://www.hopb.co/indiana-condominium-act-title-32-article-25",
+            "last_verified": "2026-10-11T13:44:45-07:00",
+            "last_change_check": "2026-10-11T13:44:45-07:00",
+            "last_verified_method": "",
+            "content_hash": "898330bf75562778d49c2c01e6bfc45821c927fb0f705c9cb4304723c6ae6dd0",
+            "notes": "Found by reading the whole document at www.hopb.co.",
+            "topic_keys": [
+                "corp_structure/entity_type"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-11T13:44:45-07:00",
+            "topic_discovery": {
+                "corp_structure/entity_type": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: Subsection (c) states that the association of co-owners may be organized as a nonprofit corporation under IC 23-17 (or the former IC 23-7-1.1) or as an unincorporated association, which directly addresses the entity type classification. The section covers condominium associations rather than HOAs generally, but the entity-type content fits the topic."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-11T13:44:45-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-11T13:44:45-07:00",
+                        "verified_url": "https://www.hopb.co/indiana-condominium-act-title-32-article-25",
+                        "content_hash": "898330bf75562778d49c2c01e6bfc45821c927fb0f705c9cb4304723c6ae6dd0",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Ind. Code \u00a7 32-25-9-1",
+                        "sections_observed": [
+                            "32-25-9-1"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1048,
+                        "excerpt_opening": "IC 32-25-9-1 Compliance with articles, bylaws, covenants, etc.; organization of co-owners (a) Each condominium unit owner shall comply with: (1) the articles of incorporation or association; (2) the bylaws; (3) any administrative rules adopted under: (A) the articles of incorporation or association; or (B) the bylaws; and (4) the covenants, conditions, and restrictions set forth in: (A) the declar",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Subsection (c) states that the association of co-owners may be organized as a nonprofit corporation under IC 23-17 (or the former IC 23-7-1.1) or as an unincorporated association, which directly addresses the entity type classification. The section covers condominium associations rather than HOAs ge"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-11T13:44:45-07:00",
+            "link_content_hash": "898330bf75562778d49c2c01e6bfc45821c927fb0f705c9cb4304723c6ae6dd0",
+            "link_url_status": {
+                "https://www.hopb.co/indiana-condominium-act-title-32-article-25": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-11T13:44:45-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "Ind. Code \u00a7 32-25-8-2",
+            "url": "https://www.hopb.co/indiana-condominium-act-title-32-article-25",
+            "last_verified": "2026-10-11T13:44:45-07:00",
+            "last_change_check": "2026-10-11T13:44:45-07:00",
+            "last_verified_method": "",
+            "content_hash": "7fd328b79e2770ee1af0931bb2563bfb0b01b97de17afaf3b1fc4dbdb6550c69",
+            "notes": "Found by reading the whole document at www.hopb.co.",
+            "topic_keys": [
+                "rules/amendment_procedures"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-11T13:44:45-07:00",
+            "topic_discovery": {
+                "rules/amendment_procedures": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: The section requires condominium bylaws to provide the method of adopting and amending administrative rules governing operation and use of common areas (subdivision 9), and the percentage of votes needed to amend the bylaws (subdivision 11). Both bear directly on procedures for adopting or amending operating rules."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-11T13:44:45-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-11T13:44:45-07:00",
+                        "verified_url": "https://www.hopb.co/indiana-condominium-act-title-32-article-25",
+                        "content_hash": "7fd328b79e2770ee1af0931bb2563bfb0b01b97de17afaf3b1fc4dbdb6550c69",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Ind. Code \u00a7 32-25-8-2",
+                        "sections_observed": [
+                            "32-25-8-2"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2889,
+                        "excerpt_opening": "IC 32-25-8-2 Bylaws; contents The bylaws must provide for the following: (1) With respect to the board of directors: (A) the election of the board from among the co-owners; (B) the number of persons constituting the board; (C) the expiration of the terms of at least one-third (1/3) of the directors annually; (D) the powers and duties of the board, including whether the board may engage the service",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section requires condominium bylaws to provide the method of adopting and amending administrative rules governing operation and use of common areas (subdivision 9), and the percentage of votes needed to amend the bylaws (subdivision 11). Both bear directly on procedures for adopting or amending "
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-11T13:44:45-07:00",
+            "link_content_hash": "7fd328b79e2770ee1af0931bb2563bfb0b01b97de17afaf3b1fc4dbdb6550c69",
+            "link_url_status": {
+                "https://www.hopb.co/indiana-condominium-act-title-32-article-25": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-11T13:44:45-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "Ind. Code \u00a7 32-25.5-3-12",
+            "url": "https://www.hopb.co/indiana-homeowners-associations-act-title-32-article-255",
+            "last_verified": "2026-10-11T13:45:50-07:00",
+            "last_change_check": "2026-10-11T13:45:50-07:00",
+            "last_verified_method": "",
+            "content_hash": "c35ebdc8032d08ac35acd35164291463b75cf1be585463cc57f4cd40e73f8ca7",
+            "notes": "Found by reading the whole document at www.hopb.co.",
+            "topic_keys": [
+                "enforcement/due_process",
+                "enforcement/fine_schedule"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-11T13:45:50-07:00",
+            "topic_discovery": {
+                "enforcement/fine_schedule": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: IC 32-25.5-3-12 governs how a homeowners association may set fines. The board must adopt a schedule of fines with amounts per violation and a maximum aggregate amount, and must give notice and follow amendment procedures. This addresses the fine schedule topic directly."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-11T13:45:50-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-11T13:45:50-07:00",
+                        "verified_url": "https://www.hopb.co/indiana-homeowners-associations-act-title-32-article-255",
+                        "content_hash": "c35ebdc8032d08ac35acd35164291463b75cf1be585463cc57f4cd40e73f8ca7",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Ind. Code \u00a7 32-25.5-3-12",
+                        "sections_observed": [
+                            "32-25.5-3-12"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3552,
+                        "excerpt_opening": "IC 32-25.5-3-12 Fine for member's violation of covenant; schedule of fines; amending or repealing schedule of fines; notice to member of violation and fine; other remedies not waived (a) A homeowners association may assess a fine for a member's violation of a covenant described in IC 32-25.5-2-3(2) if the board first adopts a schedule of fines that sets forth: (1) the covenant violations that are ",
+                        "topic_match": "yes",
+                        "topic_match_reason": "IC 32-25.5-3-12 governs how a homeowners association may set fines. The board must adopt a schedule of fines with amounts per violation and a maximum aggregate amount, and must give notice and follow amendment procedures. This addresses the fine schedule topic directly."
+                    },
+                    "candidates": []
+                },
+                "enforcement/due_process": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: IC 32-25.5-3-12 governs fines by an HOA: it requires an adopted schedule of fines with notice to members and, before a fine is assessed, notice to the member of the violation, amount, and date. These are the required notice procedures. It does not mention a hearing, but it squarely addresses pre-fine notice."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-11T13:45:50-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-11T13:45:50-07:00",
+                        "verified_url": "https://www.hopb.co/indiana-homeowners-associations-act-title-32-article-255",
+                        "content_hash": "c35ebdc8032d08ac35acd35164291463b75cf1be585463cc57f4cd40e73f8ca7",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Ind. Code \u00a7 32-25.5-3-12",
+                        "sections_observed": [
+                            "32-25.5-3-12"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3552,
+                        "excerpt_opening": "IC 32-25.5-3-12 Fine for member's violation of covenant; schedule of fines; amending or repealing schedule of fines; notice to member of violation and fine; other remedies not waived (a) A homeowners association may assess a fine for a member's violation of a covenant described in IC 32-25.5-2-3(2) if the board first adopts a schedule of fines that sets forth: (1) the covenant violations that are ",
+                        "topic_match": "yes",
+                        "topic_match_reason": "IC 32-25.5-3-12 governs fines by an HOA: it requires an adopted schedule of fines with notice to members and, before a fine is assessed, notice to the member of the violation, amount, and date. These are the required notice procedures. It does not mention a hearing, but it squarely addresses pre-fin"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-11T13:45:50-07:00",
+            "link_content_hash": "c35ebdc8032d08ac35acd35164291463b75cf1be585463cc57f4cd40e73f8ca7",
+            "link_url_status": {
+                "https://www.hopb.co/indiana-homeowners-associations-act-title-32-article-255": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-11T13:45:50-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary"
         }
     ],
     "topic_status": {
@@ -1436,18 +1856,18 @@
             "attempts": 2
         },
         "corp_structure/entity_type": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Ind. Code \u00a7 32-25.5-2-4 (\"Homeowners association\")",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.hopb.co.",
+            "citation_proposed": "Ind. Code \u00a7 32-25-9-1",
+            "authority_tier": "secondary",
             "fallback_recommendation": "",
-            "candidates_tried": 8,
+            "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-10-01T10:19:17-07:00",
-            "recheck_after": "2026-10-31T10:19:17-07:00",
-            "attempts": 1
+            "checked_at": "2026-10-11T13:44:45-07:00",
+            "recheck_after": "2026-11-10T12:44:45-08:00",
+            "attempts": 2
         },
         "corp_structure/governing_hierarchy": {
             "status": "no_authority_found",
@@ -1492,18 +1912,18 @@
             "attempts": 2
         },
         "disclosures/resale_disclosure": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Ind. Code \u00a7 32-21-5-8.5 (Disclosures relating to property covered by governing documents of homeowners association)",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.hopb.co.",
+            "citation_proposed": "Ind. Code \u00a7 32-25-7-5",
+            "authority_tier": "secondary",
             "fallback_recommendation": "",
-            "candidates_tried": 10,
+            "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-10-01T10:20:21-07:00",
-            "recheck_after": "2026-10-31T10:20:21-07:00",
-            "attempts": 1
+            "checked_at": "2026-10-11T13:44:45-07:00",
+            "recheck_after": "2026-11-10T12:44:45-08:00",
+            "attempts": 3
         },
         "election/ballot_requirements": {
             "status": "no_authority_found",
@@ -1590,32 +2010,32 @@
             "attempts": 4
         },
         "enforcement/due_process": {
-            "status": "no_authority_found",
-            "reason_code": "no_authority_found",
-            "detail": "I could not retrieve a codified section for this topic, so I am not giving a citation. Secondary sources (a law-firm blog, a management-company guide, and others) say HEA 1115 (2026), effective July 1, 2026, added a fine provision to the Indiana HOA statute, IC 32-25.5. As they describe it, the board must first adopt a schedule of fines. It must then give the member written notice of the violation, the fine amount, the assessment date, and whether the fine recurs. The only primary-source text I retrieved was the introduced version of HB 1115 and a committee amendment. Those are bills, not the codified law, so I did not use them. The Justia pages I retrieved (IC 32-25.5-3-1, -3-9, and the Chapter 4 index) do not address fine notice or hearings. Chapter 4 covers Attorney General actions. Nothing I retrieved shows that Indiana requires a hearing, a 10-day notice period, or a written decision before fines. Some secondary sites claim a hearing is required, but I could not verify that in any statute text. The condominium act (IC 32-25) was not checked. To resolve this, find the new fine section in the current IC 32-25.5 on iga.in.gov or an official code publisher and confirm its section number.",
-            "citation_proposed": "",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.hopb.co.",
+            "citation_proposed": "Ind. Code \u00a7 32-25.5-3-12",
+            "authority_tier": "secondary",
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-10-01T10:22:10-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00",
-            "attempts": 1
+            "checked_at": "2026-10-11T13:45:50-07:00",
+            "recheck_after": "2026-11-10T12:45:50-08:00",
+            "attempts": 2
         },
         "enforcement/fine_schedule": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Ind. Code \u00a7 32-25.5-3-12 (Fine for member's violation of covenant; schedule of fines; amending or repealing schedule of fines; notice to member of violation and fine; other remedies not waived)",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.hopb.co.",
+            "citation_proposed": "Ind. Code \u00a7 32-25.5-3-12",
+            "authority_tier": "secondary",
             "fallback_recommendation": "",
-            "candidates_tried": 8,
+            "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-10-01T10:22:24-07:00",
-            "recheck_after": "2026-10-31T10:22:24-07:00",
-            "attempts": 1
+            "checked_at": "2026-10-11T13:45:50-07:00",
+            "recheck_after": "2026-11-10T12:45:50-08:00",
+            "attempts": 2
         },
         "enforcement/idrs": {
             "status": "no_authority_found",
@@ -1814,18 +2234,18 @@
             "attempts": 1
         },
         "rules/amendment_procedures": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Ind. Code \u00a7 32-25-8-2(9) (condominium bylaws must provide the method of adopting and amending administrative rules)",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.hopb.co.",
+            "citation_proposed": "Ind. Code \u00a7 32-25-8-2",
+            "authority_tier": "secondary",
             "fallback_recommendation": "",
-            "candidates_tried": 8,
+            "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-10-01T10:26:10-07:00",
-            "recheck_after": "2026-10-31T10:26:10-07:00",
-            "attempts": 1
+            "checked_at": "2026-10-11T13:44:45-07:00",
+            "recheck_after": "2026-11-10T12:44:45-08:00",
+            "attempts": 2
         },
         "rules/enforcement_consistency": {
             "status": "no_authority_found",
@@ -1851,7 +2271,7 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-10-05T14:58:38-07:00",
+        "checked_at": "2026-10-11T13:47:37-07:00",
         "healthy": true
     },
     "topic_basis": {
