@@ -1,630 +1,18 @@
 {
-    "run_id": "run_36dd064068a724de",
-    "checked_at": "2026-10-12T01:05:14-07:00",
+    "run_id": "run_926c0b41edffde3b",
+    "checked_at": "2026-10-12T11:28:17-07:00",
     "jurisdiction": "us/de",
     "level": "system",
     "category": "all",
     "topic_key": "",
     "source_index": null,
     "context_key": "",
-    "record_count": 763,
-    "completed_count": 28,
+    "record_count": 764,
+    "completed_count": 8,
     "total_count": 35,
     "status": "completed",
-    "run_mode": "evidence_only",
+    "run_mode": "synthesis_only",
     "records": [
-        {
-            "record_id": "chk_2738e933508dd058f7c0",
-            "record_stage": "synthesis",
-            "source_index": null,
-            "context_key": "",
-            "checked_at": "2026-10-05T14:20:45-07:00",
-            "jurisdiction": "us/de",
-            "level": "system",
-            "entity": {
-                "type": "adaptive_topic",
-                "topic_key": "architectural/approval_authority",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/architectural/approval_authority.md"
-            },
-            "sources_consulted": [
-                {
-                    "citation": "25 Del. C \u00a7 81-320",
-                    "consulted_at": "2026-10-05T14:20:31-07:00",
-                    "source_index": 23,
-                    "url": "https://delcode.delaware.gov/title25/c081/sc03",
-                    "snapshot_hash": "7686509094ba2a5b635e9ae6d2737aa0c37d8b3736d4021ca4a0cb7ef2248088",
-                    "notes": "Narrowed on 2026-09-30 from: 25 Del. C. \u00a7 81-320(b) (Delaware Uniform Common Interest Ownership Act, Rules) \u2014 Subsection (b) applies when the declaration reserves the right to adopt design criteria and aesthetic standards under \u00a7 81-205(a)(16). The association must then adopt procedures for enforcing those standards and for approving applications, including a reasonable time to act after an application is submitted. The text I retrieved does not mention a member's right to appeal a denied application, a hearing, or reconsideration. Any appeal right would therefore come from the association's own procedures or governing documents, not from an express statutory duty. I could not retrieve delcode.delaware.gov, so the URLs are code-publisher copies. Subsection (b) text came from the 2022 Justia and LawServer pages. The 2025 Justia snippet showed only other subsections of \u00a7 81-320, so check that page for any later change to (b).",
-                    "topic_keys": [
-                        "architectural/approval_authority"
-                    ]
-                }
-            ],
-            "previous_text": "Our authority to review exterior modifications comes from our {docs_abbrev} and the architectural rules the board adopts under them. That authority is real, but not unlimited.\n\nBest practice, consistent with CAI guidance and the Uniform Common Interest Ownership Act where adopted:\n\n- Adopt written standards before applying them, and make them available to owners.\n- Use a written application and review procedure with defined decision deadlines.\n- Decide in good faith on the adopted standards, treating similarly situated owners alike.\n- Put denials in writing, state the reasons, and give the owner a chance to be heard or appeal.\n- Record decisions in minutes or a review log so precedent is traceable.\n\nDecisions made without an adopted standard, or standards applied unevenly, invite challenge regardless of the authority our {docs_abbrev} grant. When a request raises a question our standards do not answer, amend the standards prospectively rather than improvise a one-off ruling.",
-            "canonical_text": "Our authority to review exterior modifications comes from our {docs_abbrev} and the architectural rules the board adopts under them. That authority is real, but not unlimited.\n\nBest practice, consistent with CAI guidance and the Uniform Common Interest Ownership Act where adopted:\n\n- Adopt written standards before applying them, and make them available to owners.\n- Use a written application and review procedure with defined decision deadlines.\n- Decide in good faith on the adopted standards, treating similarly situated owners alike.\n- Put denials in writing, state the reasons, and give the owner a chance to be heard or appeal.\n- Record decisions in minutes or a review log so precedent is traceable.\n\nDecisions made without an adopted standard, or standards applied unevenly, invite challenge regardless of the authority our {docs_abbrev} grant. When a request raises a question our standards do not answer, amend the standards prospectively rather than improvise a one-off ruling.",
-            "superseded_record_id": "",
-            "recommended_text": "Our authority to review exterior modifications rests on our {docs_abbrev} and Delaware law. Under 25 Del. C. \u00a7 81-320(b), if our declaration reserves the right, the association may adopt rules setting construction and design criteria and aesthetic standards. If we do, we must also adopt procedures for enforcing those standards and for approving applications, including a reasonable deadline for acting on each application.\n\n{ifThenElse(yearsSince(yr_assn) > 2, \"\", \"This power is subject to any special declarant right, reserved in our declaration, to control design review during the period of declarant control. \")}Before adopting or substantially amending these rules, the board must notify all owners of the proposal and of a meeting date to receive their comments (\u00a7 81-320(a)). All rules must be reasonable (\u00a7 81-320(e)), and the board must keep a current, complete statement of them available for reference.\n\nAs best practice, apply the standards consistently, put denials and their reasons in writing, and log every decision so precedent is traceable.",
-            "accepted_text": "Our authority to review exterior modifications rests on our {docs_abbrev} and Delaware law. Under 25 Del. C. \u00a7 81-320(b), if our declaration reserves the right, the association may adopt rules setting construction and design criteria and aesthetic standards. If we do, we must also adopt procedures for enforcing those standards and for approving applications, including a reasonable deadline for acting on each application.\n\n{ifThenElse(yearsSince(yr_assn) > 2, \"\", \"This power is subject to any special declarant right, reserved in our declaration, to control design review during the period of declarant control. \")}Before adopting or substantially amending these rules, the board must notify all owners of the proposal and of a meeting date to receive their comments (\u00a7 81-320(a)). All rules must be reasonable (\u00a7 81-320(e)), and the board must keep a current, complete statement of them available for reference.\n\nAs best practice, apply the standards consistently, put denials and their reasons in writing, and log every decision so precedent is traceable.",
-            "adaptive_topic_parameters": {
-                "target_length_words_max": 150,
-                "search_terms_reference": [
-                    "architectural control",
-                    "architectural review committee",
-                    "design guidelines",
-                    "design criteria",
-                    "approval of plans",
-                    "prior written approval",
-                    "exterior modification",
-                    "improvement to a unit",
-                    "alteration"
-                ],
-                "topic_description_reference": "Statutory basis for architectural approval authority"
-            },
-            "risk_classification": "substantive",
-            "confidence": 0.75,
-            "ai_self_confidence": 0.85,
-            "ai_self_confidence_reason": "The supplied \u00a7 81-320 excerpt directly supports each statutory claim. Remaining guidance is labeled best practice.",
-            "grounding_overridden": false,
-            "decision": "accepted",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
-            "reviewed_by": {
-                "uid": 1,
-                "email": "georgemarkle@icloud.com",
-                "role": "author"
-            },
-            "reviewed_at": "2026-10-05T14:23:33-07:00",
-            "provider": "anthropic",
-            "model": "claude-opus-5",
-            "prompt_version": "1.0",
-            "token_usage": {
-                "input_tokens": 0,
-                "output_tokens": 0,
-                "estimated_cost_usd": 0
-            },
-            "auto_applied": true,
-            "evidence": [
-                {
-                    "type": "other",
-                    "path_or_url": "phase1-skeleton://placeholder",
-                    "notes": "No external fetch performed in Phase 1 skeleton mode."
-                }
-            ],
-            "applied_at": "2026-10-05T14:23:34-07:00",
-            "applied_by": {
-                "uid": 1,
-                "email": "georgemarkle@icloud.com"
-            }
-        },
-        {
-            "record_id": "chk_ba16530038578bace937",
-            "record_stage": "synthesis",
-            "source_index": null,
-            "context_key": "",
-            "checked_at": "2026-10-05T14:21:30-07:00",
-            "jurisdiction": "us/de",
-            "level": "system",
-            "entity": {
-                "type": "adaptive_topic",
-                "topic_key": "election/quorum",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/election/quorum.md"
-            },
-            "sources_consulted": [
-                {
-                    "citation": "25 Del. C. \u00a7 81-309 (Delaware Uniform Common Interest Ownership Act) \u2014 Quorums",
-                    "consulted_at": "2026-10-05T14:20:46-07:00",
-                    "source_index": 11,
-                    "url": "https://delcode.delaware.gov/title25/c081/sc03|https://www.whitefordlaw.com/sitefiles/practices/delaware%201%20-%20ducioa-final.doc.pdf",
-                    "snapshot_hash": "eb2d03c88351b36ca4082692256b6cbd7804743848d999b45b19bc4f5cc08577",
-                    "notes": "I retrieved this text from Justia, a code publisher. I did not retrieve the official delcode.delaware.gov page. Unless the bylaws say otherwise, a quorum for an association meeting is either (1) owners entitled to cast at least 20% of the votes present in person, by proxy or by ballot at the start, provided at least 25% of the unit owners not related to the declarant are present, or (2) enough ballots solicited under \u00a7 81-310(f) are delivered to the secretary to make up a quorum together with those present. Under subsection (b), an executive board quorum is a majority of the board's votes, unless the bylaws say otherwise. The section sets a default quorum for owner meetings generally, which would cover director elections and owner votes. It has no separate director-election quorum. It applies to common interest communities covered by DUCIOA, and the bylaws can override it.",
-                    "topic_keys": [
-                        "election/quorum"
-                    ]
-                }
-            ],
-            "previous_text": "Quorum is the minimum participation required before a member meeting or election is valid. Determine three things in advance: the threshold, what counts toward it, and what happens if we fall short.\n\nThe threshold and counting rules come from our {docs_abbrev} and bylaws, read together with state law. Whether proxies, written ballots, and electronic votes count toward quorum varies, and getting it wrong can invalidate otherwise sound business. Note also that quorum for a member meeting and quorum for a board meeting are different questions with different answers.\n\nPlan for falling short. Many governing documents allow adjournment and reconvening at a reduced quorum, and some states supply a default. Know that procedure before the meeting rather than improvising in front of the membership, and follow whatever notice the adjournment procedure requires.\n\nRecord attendance and the basis on which quorum was determined in the minutes. When a decision is later challenged, that entry frequently resolves it. Verify the current quorum and reduced-quorum provisions in {state} before relying on them.",
-            "canonical_text": "Quorum is the minimum participation required before a member meeting or election is valid. Determine three things in advance: the threshold, what counts toward it, and what happens if we fall short.\n\nThe threshold and counting rules come from our {docs_abbrev} and bylaws, read together with state law. Whether proxies, written ballots, and electronic votes count toward quorum varies, and getting it wrong can invalidate otherwise sound business. Note also that quorum for a member meeting and quorum for a board meeting are different questions with different answers.\n\nPlan for falling short. Many governing documents allow adjournment and reconvening at a reduced quorum, and some states supply a default. Know that procedure before the meeting rather than improvising in front of the membership, and follow whatever notice the adjournment procedure requires.\n\nRecord attendance and the basis on which quorum was determined in the minutes. When a decision is later challenged, that entry frequently resolves it. Verify the current quorum and reduced-quorum provisions in {state} before relying on them.",
-            "superseded_record_id": "",
-            "recommended_text": "Quorum is the minimum participation our members need before they can validly elect directors or vote on association business. Without a quorum, owners can still discuss matters, but no member vote or election taken at that meeting is valid.\n\nThe Delaware Uniform Common Interest Ownership Act sets the default rule in 25 Del. C. \u00a7 81-309(a), which applies *unless our bylaws provide otherwise*. Under that default, a quorum exists at a member meeting when, at the beginning of the meeting:\n\n- owners entitled to cast at least 20 percent of the association's votes are present in person, by proxy, or by ballot, and\n- at least 25 percent of our owners{ifThenElse(yearsSince(yr_assn) > 2, \"\", \" not related to the declarant\")} are present.\n\nBoth tests must be met. The first counts votes. The second counts owners. Where votes are allocated unequally, a meeting can satisfy one test and still fail the other, so our check-in process should track both figures.\n\nBallots also count. Under \u00a7 81-309(a)(2), quorum is met when ballots solicited under \u00a7 81-310(f) reach the secretary on time from enough owners that, together with those present in person, by proxy, or by ballot at the start of the meeting, they would make up a quorum. Collecting ballots early is one of the most reliable ways to secure quorum for an election.\n\nOnce quorum is established at the start, the statute treats it as present *throughout* the meeting. Owners who leave early do not undo it, and voting can continue.\n\nThe same quorum rules apply to director elections and to other owner votes held at a member meeting. If our bylaws set a different quorum, the bylaw figure governs.\n\nAs best practice, plan for a shortfall before the meeting. Know whether our bylaws allow adjourning and reconvening, and give any notice that procedure requires. In the minutes, record the number of owners and votes present in person, by proxy, and by ballot, along with the basis for finding quorum. If an election result is later challenged, that entry often settles the question.",
-            "accepted_text": "Quorum is the minimum participation our members need before they can validly elect directors or vote on association business. Without a quorum, owners can still discuss matters, but no member vote or election taken at that meeting is valid.\n\nThe Delaware Uniform Common Interest Ownership Act sets the default rule in 25 Del. C. \u00a7 81-309(a), which applies *unless our bylaws provide otherwise*. Under that default, a quorum exists at a member meeting when, at the beginning of the meeting:\n\n- owners entitled to cast at least 20 percent of the association's votes are present in person, by proxy, or by ballot, and\n- at least 25 percent of our owners{ifThenElse(yearsSince(yr_assn) > 2, \"\", \" not related to the declarant\")} are present.\n\nBoth tests must be met. The first counts votes. The second counts owners. Where votes are allocated unequally, a meeting can satisfy one test and still fail the other, so our check-in process should track both figures.\n\nBallots also count. Under \u00a7 81-309(a)(2), quorum is met when ballots solicited under \u00a7 81-310(f) reach the secretary on time from enough owners that, together with those present in person, by proxy, or by ballot at the start of the meeting, they would make up a quorum. Collecting ballots early is one of the most reliable ways to secure quorum for an election.\n\nOnce quorum is established at the start, the statute treats it as present *throughout* the meeting. Owners who leave early do not undo it, and voting can continue.\n\nThe same quorum rules apply to director elections and to other owner votes held at a member meeting. If our bylaws set a different quorum, the bylaw figure governs.\n\nAs best practice, plan for a shortfall before the meeting. Know whether our bylaws allow adjourning and reconvening, and give any notice that procedure requires. In the minutes, record the number of owners and votes present in person, by proxy, and by ballot, along with the basis for finding quorum. If an election result is later challenged, that entry often settles the question.",
-            "adaptive_topic_parameters": {
-                "entry_purpose": "To inform directors about members' quorum thresholds for elections and owner votes",
-                "must_include": [
-                    "Discussion of quorum for elections of directors and member votes"
-                ],
-                "must_avoid": [
-                    "discussion of directors' quorum",
-                    "referencing conditional quorum if law or documents require it; you have access to laws and governing documents so consult them",
-                    "legal advice phrasing",
-                    "fabricated citations",
-                    "dangling conditional clauses",
-                    "analysis narration or drafting-process commentary",
-                    "tutorial-style HOA type explainers unless legally necessary for the topic",
-                    "branchy narrative prose where expression-safe conditional wording is more accurate"
-                ],
-                "search_terms_reference": [
-                    "quorum",
-                    "quorum requirement",
-                    "present in person or by proxy",
-                    "members entitled to vote",
-                    "percentage of the voting power",
-                    "quorum shall consist of",
-                    "no quorum is required to elect directors",
-                    "one-third of the voting interests",
-                    "adjourned meeting quorum"
-                ],
-                "topic_description_reference": "Quorum thresholds for director elections and owner votes"
-            },
-            "risk_classification": "substantive",
-            "confidence": 0.3,
-            "ai_self_confidence": 0.78,
-            "ai_self_confidence_reason": "The quorum thresholds, ballot counting, and \"throughout the meeting\" rule come directly from the \u00a7 81-309 excerpt, but the excerpt does not say which Delaware communities DUCIOA covers, and the adjournment guidance is best practice only.",
-            "grounding_overridden": false,
-            "decision": "accepted",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: could not fetch full text for 1 consulted source URL(s) (network error or the site blocks automated access) \u2014 this recommendation may rely on the citation label alone for those authorities: https://www.whitefordlaw.com/sitefiles/practices/delaware%201%20-%20ducioa-final.doc.pdf.",
-            "reviewed_by": {
-                "uid": 1,
-                "email": "georgemarkle@icloud.com",
-                "role": "author"
-            },
-            "reviewed_at": "2026-10-05T14:28:11-07:00",
-            "provider": "anthropic",
-            "model": "claude-opus-5",
-            "prompt_version": "1.0",
-            "token_usage": {
-                "input_tokens": 0,
-                "output_tokens": 0,
-                "estimated_cost_usd": 0
-            },
-            "auto_applied": true,
-            "evidence": [
-                {
-                    "type": "other",
-                    "path_or_url": "phase1-skeleton://placeholder",
-                    "notes": "No external fetch performed in Phase 1 skeleton mode."
-                }
-            ],
-            "applied_at": "2026-10-05T14:28:22-07:00",
-            "applied_by": {
-                "uid": 1,
-                "email": "georgemarkle@icloud.com"
-            }
-        },
-        {
-            "record_id": "chk_9c2622b1ac9f481b11d1",
-            "record_stage": "synthesis",
-            "source_index": null,
-            "context_key": "",
-            "checked_at": "2026-10-05T14:21:51-07:00",
-            "jurisdiction": "us/de",
-            "level": "system",
-            "entity": {
-                "type": "adaptive_topic",
-                "topic_key": "enforcement/adrs",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/enforcement/adrs.md"
-            },
-            "sources_consulted": [
-                {
-                    "citation": "25 Del. C. \u00a7 81-302(a)(18) (Delaware Uniform Common Interest Ownership Act, Powers of unit owners' association)",
-                    "consulted_at": "2026-10-05T14:21:30-07:00",
-                    "source_index": 12,
-                    "url": "https://delcode.delaware.gov/title25/c081/sc03",
-                    "snapshot_hash": "ffb41f413691193cc25265df2648106d41d05955a7cb2a763413580ae13aeb04",
-                    "notes": "Section 81-302(a)(18) says an association may, by rule, require that disputes between the executive board and unit owners, or between 2 or more unit owners, go to nonbinding ADR before a judicial proceeding. The Justia and FindLaw pages show this text. The official delcode.delaware.gov page I retrieved is the Subchapter III page, which includes \u00a7 81-302. Its excerpt showed (a)(1)-(4) but not (a)(18), so I confirmed (a)(18) only from the alternate publishers. The statute does not impose a statewide pre-suit ADR mandate. ADR is optional and depends on the association adopting a rule. I found no provision in DUCIOA for a certificate of compliance, tolling of limitations, cost allocation, service of the request, or court consideration of a refusal to participate. The other pages I retrieved (Justia/FindLaw for \u00a7 81-302, and court rules) did not show any such provisions.",
-                    "topic_keys": [
-                        "enforcement/adrs"
-                    ]
-                }
-            ],
-            "previous_text": "Alternative Dispute Resolution (ADR) refers to processes \u2014 typically mediation or binding/non-binding arbitration \u2014 that engage a neutral third party to help resolve a dispute outside of court. Many US state common-interest statutes require associations to offer or to attempt ADR before filing certain categories of lawsuits \u2014 most commonly enforcement of governing documents, election challenges, assessment disputes (in some states), and disputes over the meaning of recorded covenants.\n\n**Common categories of statutorily required pre-suit ADR:**\n\n- Enforcement of CC&Rs, bylaws, or rules;\n- Disputes over the interpretation or validity of governing documents;\n- Election challenges and member-voting disputes;\n- Architectural-review denials (in some jurisdictions);\n- Some jurisdictions exclude collection actions and small-claims matters from the ADR requirement.\n\n**Typical statutory mechanics:**\n\n- A party initiates ADR by serving a written **Request for Resolution** (or equivalent) on the other party.\n- The recipient has a stated period (often 30 days) to accept, reject, or remain silent. Silence is typically treated as rejection.\n- If accepted, ADR must be completed within a stated period (often 90 days, extendable by agreement).\n- If rejected (or silently rejected), the requesting party may proceed to court, often subject to filing a **certificate of compliance** with the ADR requirement.\n- A mediated settlement is enforceable as a contract once reduced to writing and signed; a binding arbitration award is enforceable through court confirmation under the relevant arbitration statute.\n\n**Practical guidance:**\n\n- The association's representative in ADR must have authority to settle within a pre-agreed range; absence of settlement authority frustrates mediation and breeds bad faith.\n- Confidentiality of mediation communications is typically protected by statute or rule; preserve that confidentiality by addressing communications properly.\n- Costs of the neutral are typically shared; confirm allocation in advance.\n- The pre-suit ADR requirement does not generally apply to disciplinary-hearing proceedings under the rule-enforcement statutes; those have their own procedural framework.\n\nStatutory requirements vary substantially by state. Confirm current requirements with counsel before initiating or responding to any community-association lawsuit; failure to satisfy a mandatory pre-suit ADR requirement can result in dismissal or in shifting of attorneys' fees.",
-            "canonical_text": "Alternative Dispute Resolution (ADR) refers to processes \u2014 typically mediation or binding/non-binding arbitration \u2014 that engage a neutral third party to help resolve a dispute outside of court. Many US state common-interest statutes require associations to offer or to attempt ADR before filing certain categories of lawsuits \u2014 most commonly enforcement of governing documents, election challenges, assessment disputes (in some states), and disputes over the meaning of recorded covenants.\n\n**Common categories of statutorily required pre-suit ADR:**\n\n- Enforcement of CC&Rs, bylaws, or rules;\n- Disputes over the interpretation or validity of governing documents;\n- Election challenges and member-voting disputes;\n- Architectural-review denials (in some jurisdictions);\n- Some jurisdictions exclude collection actions and small-claims matters from the ADR requirement.\n\n**Typical statutory mechanics:**\n\n- A party initiates ADR by serving a written **Request for Resolution** (or equivalent) on the other party.\n- The recipient has a stated period (often 30 days) to accept, reject, or remain silent. Silence is typically treated as rejection.\n- If accepted, ADR must be completed within a stated period (often 90 days, extendable by agreement).\n- If rejected (or silently rejected), the requesting party may proceed to court, often subject to filing a **certificate of compliance** with the ADR requirement.\n- A mediated settlement is enforceable as a contract once reduced to writing and signed; a binding arbitration award is enforceable through court confirmation under the relevant arbitration statute.\n\n**Practical guidance:**\n\n- The association's representative in ADR must have authority to settle within a pre-agreed range; absence of settlement authority frustrates mediation and breeds bad faith.\n- Confidentiality of mediation communications is typically protected by statute or rule; preserve that confidentiality by addressing communications properly.\n- Costs of the neutral are typically shared; confirm allocation in advance.\n- The pre-suit ADR requirement does not generally apply to disciplinary-hearing proceedings under the rule-enforcement statutes; those have their own procedural framework.\n\nStatutory requirements vary substantially by state. Confirm current requirements with counsel before initiating or responding to any community-association lawsuit; failure to satisfy a mandatory pre-suit ADR requirement can result in dismissal or in shifting of attorneys' fees.",
-            "superseded_record_id": "",
-            "recommended_text": "Alternative dispute resolution (ADR) means resolving a disagreement outside court with help from a neutral third party, usually through mediation or arbitration. In mediation, a neutral helps the parties negotiate their own settlement. In nonbinding arbitration, a neutral hears both sides and issues a recommended decision that neither side must accept.\n\n*What Delaware law provides*\n\nUnder the Delaware Uniform Common Interest Ownership Act, 25 Del. C. \u00a7 81-302(a)(18), our association may adopt a rule requiring that certain disputes go to nonbinding ADR before anyone files a court case. The rule may cover disputes about the community between the executive board and unit owners, or between two or more unit owners. The ADR must follow \"the manner described in the rule.\"\n\nFour points matter for our board:\n\n- *It is optional.* The statute does not impose pre-suit ADR on its own. The requirement exists only if we adopt a rule creating it.\n- *It must be adopted as a rule.* We follow our normal rulemaking process (see \u00a7 81-320).\n- *It must be nonbinding.* A rule under this section cannot force anyone into binding arbitration.\n- *It applies before court.* Completing ADR becomes a prerequisite to starting a judicial proceeding.\n\nSeparately, \u00a7 81-302(a)(4) allows our association to start, defend, or join litigation, arbitration, mediation, or administrative proceedings in its own name.\n\nThe statute does not prescribe any notice language, deadlines, or procedures. Our rule must supply them.\n\n*What a good ADR rule covers (best practice)*\n\n- How a party starts the process, such as a written request delivered to the other party.\n- Deadlines to respond and to complete ADR, with extensions by mutual agreement.\n- Who selects the neutral and how the neutral's fees are shared.\n- What happens if a party declines to participate or the deadline passes.\n- Sensible exclusions, such as routine assessment collection or emergencies needing immediate court relief.\n\nAsk counsel to review the draft rule, including how it interacts with legal filing deadlines. A pre-suit rule does not by itself pause a statute of limitations.\n\n*Internal processes come first*\n\nADR is distinct from our internal enforcement steps. For example, \u00a7 81-302(a)(11) requires notice and an opportunity to be heard before we levy a fine. That hearing is an internal board process, not ADR.\n\n*During ADR*\n\nSend a board representative who has authority to settle within a range the board agreed on in advance. Keep mediation communications confidential. Document any settlement in a signed writing, and record the board's approval in the minutes.",
-            "accepted_text": "Alternative dispute resolution (ADR) means resolving a disagreement outside court with help from a neutral third party, usually through mediation or arbitration. In mediation, a neutral helps the parties negotiate their own settlement. In nonbinding arbitration, a neutral hears both sides and issues a recommended decision that neither side must accept.\n\n*What Delaware law provides*\n\nUnder the Delaware Uniform Common Interest Ownership Act, 25 Del. C. \u00a7 81-302(a)(18), our association may adopt a rule requiring that certain disputes go to nonbinding ADR before anyone files a court case. The rule may cover disputes about the community between the executive board and unit owners, or between two or more unit owners. The ADR must follow \"the manner described in the rule.\"\n\nFour points matter for our board:\n\n- *It is optional.* The statute does not impose pre-suit ADR on its own. The requirement exists only if we adopt a rule creating it.\n- *It must be adopted as a rule.* We follow our normal rulemaking process (see \u00a7 81-320).\n- *It must be nonbinding.* A rule under this section cannot force anyone into binding arbitration.\n- *It applies before court.* Completing ADR becomes a prerequisite to starting a judicial proceeding.\n\nSeparately, \u00a7 81-302(a)(4) allows our association to start, defend, or join litigation, arbitration, mediation, or administrative proceedings in its own name.\n\nThe statute does not prescribe any notice language, deadlines, or procedures. Our rule must supply them.\n\n*What a good ADR rule covers (best practice)*\n\n- How a party starts the process, such as a written request delivered to the other party.\n- Deadlines to respond and to complete ADR, with extensions by mutual agreement.\n- Who selects the neutral and how the neutral's fees are shared.\n- What happens if a party declines to participate or the deadline passes.\n- Sensible exclusions, such as routine assessment collection or emergencies needing immediate court relief.\n\nAsk counsel to review the draft rule, including how it interacts with legal filing deadlines. A pre-suit rule does not by itself pause a statute of limitations.\n\n*Internal processes come first*\n\nADR is distinct from our internal enforcement steps. For example, \u00a7 81-302(a)(11) requires notice and an opportunity to be heard before we levy a fine. That hearing is an internal board process, not ADR.\n\n*During ADR*\n\nSend a board representative who has authority to settle within a range the board agreed on in advance. Keep mediation communications confidential. Document any settlement in a signed writing, and record the board's approval in the minutes.",
-            "adaptive_topic_parameters": {
-                "target_length_words_max": 400,
-                "must_include": [
-                    "jurisdiction-appropriate authority framing",
-                    "plain-language, easily understood governance guidance",
-                    "brief allusion to internal dispute resolution in context of dispute resolution process",
-                    "any related notice text mandated by statute, with citation"
-                ],
-                "must_avoid": [
-                    "legal advice phrasing",
-                    "fabricated citations",
-                    "dangling conditional clauses",
-                    "detailed discussion of internal dispute resolution"
-                ],
-                "search_terms_reference": [
-                    "alternative dispute resolution",
-                    "certificate of compliance with prefiling requirements",
-                    "acceptance of the request for resolution",
-                    "tolling of the applicable statute of limitations",
-                    "costs and fees of the dispute resolution proceeding",
-                    "service of the request on the other party",
-                    "refusal to participate considered by the court"
-                ],
-                "topic_description_reference": "Alternative dispute resolution requirements before litigation"
-            },
-            "risk_classification": "substantive",
-            "confidence": 0.75,
-            "ai_self_confidence": 0.8,
-            "ai_self_confidence_reason": "The core claims track \u00a7 81-302(a)(4), (a)(11), and (a)(18) directly, while the rule-content items are framed as best practice rather than statutory requirements.",
-            "grounding_overridden": false,
-            "decision": "accepted",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
-            "reviewed_by": {
-                "uid": 1,
-                "email": "georgemarkle@icloud.com",
-                "role": "author"
-            },
-            "reviewed_at": "2026-10-05T14:23:33-07:00",
-            "provider": "anthropic",
-            "model": "claude-opus-5",
-            "prompt_version": "1.0",
-            "token_usage": {
-                "input_tokens": 0,
-                "output_tokens": 0,
-                "estimated_cost_usd": 0
-            },
-            "auto_applied": true,
-            "evidence": [
-                {
-                    "type": "other",
-                    "path_or_url": "phase1-skeleton://placeholder",
-                    "notes": "No external fetch performed in Phase 1 skeleton mode."
-                }
-            ],
-            "applied_at": "2026-10-05T14:23:34-07:00",
-            "applied_by": {
-                "uid": 1,
-                "email": "georgemarkle@icloud.com"
-            }
-        },
-        {
-            "record_id": "chk_50fd391b2ac7e7e41e11",
-            "record_stage": "synthesis",
-            "source_index": null,
-            "context_key": "",
-            "checked_at": "2026-10-05T14:22:13-07:00",
-            "jurisdiction": "us/de",
-            "level": "system",
-            "entity": {
-                "type": "adaptive_topic",
-                "topic_key": "fiduciary/business_judgment",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/fiduciary/business_judgment.md"
-            },
-            "sources_consulted": [
-                {
-                    "citation": "25 Del. C. \u00a7 81-303(a) (Delaware Uniform Common Interest Ownership Act), Executive board members and officers",
-                    "consulted_at": "2026-10-05T14:21:52-07:00",
-                    "source_index": 15,
-                    "url": "https://attorneygeneral.delaware.gov/wp-content/uploads/sites/50/2022/02/DUCIOA-with-links-to-sections_01_26_22.pdf",
-                    "snapshot_hash": "9fb14ca8b46a72f5f7d01d6af1fd1549e14ba54db6dba4f026cb02587175c52b",
-                    "notes": "I could not retrieve the official delcode.delaware.gov page, so this is the Justia reproduction of the 2025 Delaware Code. Section 81-303(a) says that, in performing their duties, officers and executive board members must exercise the degree of care and loyalty required of an officer or director of a corporation organized under Delaware law. It does not mention the business judgment rule or its limits. It incorporates Delaware corporate fiduciary standards by reference, and the business judgment rule would come from that body of law, such as the DGCL and case law. Older versions of the section (2012, 2018) separated declarant-appointed board members from those the declarant did not appoint. The 2012 version also said the standards apply regardless of the association's legal form. The current text I retrieved is truncated and does not clearly show that last sentence. The section applies to common interest communities under DUCIOA, and pre-existing communities may be only partly covered. The section is not specific to homeowners associations, because Chapter 81 covers condominiums, cooperatives and planned communities.",
-                    "topic_keys": [
-                        "fiduciary/business_judgment"
-                    ]
-                }
-            ],
-            "previous_text": "The business judgment rule protects directors who decide carefully, not directors who decide casually. In most states a director who acts in good faith, in what they reasonably believe to be the association's best interests, and on reasonable inquiry is shielded from personal liability for a decision that later proves wrong.\n\nNotice what the protection rewards: process, not outcome. A board that reviews the reserve study, obtains competent bids, asks questions, and records its reasoning is well positioned even if the roof still fails early. A board that decides the same question in a hallway conversation has no record to point to.\n\nThe protection has boundaries. It does not cover acts outside our authority, decisions made despite an undisclosed conflict, disregard of our {docs_abbrev} or a statute, or inaction in the face of a known hazard. Nor does it protect a decision no informed board could have reached.\n\nThe working rule for us: before a consequential vote, ask what a careful board would want to know, obtain it, and record what we relied on. Confirm how {state} formulates the standard, since the phrasing and the degree of deference courts extend to association boards differ meaningfully among states.",
-            "canonical_text": "The business judgment rule protects directors who decide carefully, not directors who decide casually. In most states a director who acts in good faith, in what they reasonably believe to be the association's best interests, and on reasonable inquiry is shielded from personal liability for a decision that later proves wrong.\n\nNotice what the protection rewards: process, not outcome. A board that reviews the reserve study, obtains competent bids, asks questions, and records its reasoning is well positioned even if the roof still fails early. A board that decides the same question in a hallway conversation has no record to point to.\n\nThe protection has boundaries. It does not cover acts outside our authority, decisions made despite an undisclosed conflict, disregard of our {docs_abbrev} or a statute, or inaction in the face of a known hazard. Nor does it protect a decision no informed board could have reached.\n\nThe working rule for us: before a consequential vote, ask what a careful board would want to know, obtain it, and record what we relied on. Confirm how {state} formulates the standard, since the phrasing and the degree of deference courts extend to association boards differ meaningfully among states.",
-            "superseded_record_id": "",
-            "recommended_text": "The business judgment rule protects directors who decide carefully, not directors who decide casually. Courts generally shield a director from personal liability for a decision that later proves wrong if the director acted:\n\n- in good faith,\n- in what the director reasonably believed to be the association's best interests, and\n- after reasonable inquiry.\n\nNotice what the protection rewards: process, not outcome. A board that reviews the reserve study, obtains competent bids, asks questions, and records its reasoning is well positioned even if the roof still fails early. A board that decides the same question in a hallway conversation has no record to point to.\n\nThe protection has boundaries. It generally does not cover acts outside our authority, decisions tainted by an undisclosed conflict, disregard of our {docs_abbrev} or a statute, or inaction in the face of a known hazard. Nor does it protect a decision no informed board could have reached.\n\n{ifThen(incorporated, \"Because we are incorporated, DUCIOA \u00a7 81-326 provides that, as a Delaware corporation, we are also governed by Title 8 of the Delaware Code wherever it does not conflict with DUCIOA. Our counsel should consider both when assessing a director's exposure. \")}Our working rule is simple. Before a consequential vote, we ask what a careful board would want to know, obtain it, and record what we relied on. Delaware case law shapes how much deference courts give association boards, so we ask our attorney before relying on the rule in a contested matter.",
-            "accepted_text": "The business judgment rule protects directors who decide carefully, not directors who decide casually. Courts generally shield a director from personal liability for a decision that later proves wrong if the director acted:\n\n- in good faith,\n- in what the director reasonably believed to be the association's best interests, and\n- after reasonable inquiry.\n\nNotice what the protection rewards: process, not outcome. A board that reviews the reserve study, obtains competent bids, asks questions, and records its reasoning is well positioned even if the roof still fails early. A board that decides the same question in a hallway conversation has no record to point to.\n\nThe protection has boundaries. It generally does not cover acts outside our authority, decisions tainted by an undisclosed conflict, disregard of our {docs_abbrev} or a statute, or inaction in the face of a known hazard. Nor does it protect a decision no informed board could have reached.\n\n{ifThen(incorporated, \"Because we are incorporated, DUCIOA \u00a7 81-326 provides that, as a Delaware corporation, we are also governed by Title 8 of the Delaware Code wherever it does not conflict with DUCIOA. Our counsel should consider both when assessing a director's exposure. \")}Our working rule is simple. Before a consequential vote, we ask what a careful board would want to know, obtain it, and record what we relied on. Delaware case law shapes how much deference courts give association boards, so we ask our attorney before relying on the rule in a contested matter.",
-            "adaptive_topic_parameters": {
-                "target_length_words_max": 250,
-                "search_terms_reference": [
-                    "business judgment rule",
-                    "director liability",
-                    "good faith",
-                    "ordinarily prudent person",
-                    "board of directors",
-                    "discharging the duties of a director",
-                    "reasonably believes to be in the best interests"
-                ],
-                "topic_description_reference": "Business judgment rule protection and its limits"
-            },
-            "risk_classification": "substantive",
-            "confidence": 0.3,
-            "ai_self_confidence": 0.35,
-            "ai_self_confidence_reason": "The supplied excerpt does not contain \u00a7 81-303(a)'s standard-of-care text, so the business judgment rule content rests on general knowledge, though \u00a7 81-326 directly supports the Title 8 point.",
-            "grounding_overridden": false,
-            "decision": "accepted",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
-            "reviewed_by": {
-                "uid": 1,
-                "email": "georgemarkle@icloud.com",
-                "role": "author"
-            },
-            "reviewed_at": "2026-10-05T14:28:11-07:00",
-            "provider": "anthropic",
-            "model": "claude-opus-5",
-            "prompt_version": "1.0",
-            "token_usage": {
-                "input_tokens": 0,
-                "output_tokens": 0,
-                "estimated_cost_usd": 0
-            },
-            "auto_applied": true,
-            "evidence": [
-                {
-                    "type": "other",
-                    "path_or_url": "phase1-skeleton://placeholder",
-                    "notes": "No external fetch performed in Phase 1 skeleton mode."
-                }
-            ],
-            "applied_at": "2026-10-05T14:28:22-07:00",
-            "applied_by": {
-                "uid": 1,
-                "email": "georgemarkle@icloud.com"
-            }
-        },
-        {
-            "record_id": "chk_2aeb81e2330df203cbfc",
-            "record_stage": "synthesis",
-            "source_index": null,
-            "context_key": "",
-            "checked_at": "2026-10-05T14:22:40-07:00",
-            "jurisdiction": "us/de",
-            "level": "system",
-            "entity": {
-                "type": "adaptive_topic",
-                "topic_key": "meetings/member_participation",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/meetings/member_participation.md"
-            },
-            "sources_consulted": [
-                {
-                    "citation": "25 Del. C. \u00a7 81-308",
-                    "consulted_at": "2026-10-05T14:22:13-07:00",
-                    "source_index": 24,
-                    "url": "https://delcode.delaware.gov/title25/c081/sc03",
-                    "snapshot_hash": "a92b63d793df2707d3aa6ffd5631837072a607787673715f5e41e45f004a9b50",
-                    "notes": "Found by reading the whole document at delcode.delaware.gov.",
-                    "topic_keys": [
-                        "meetings/member_participation"
-                    ]
-                },
-                {
-                    "citation": "25 Del. C. \u00a7 81-308A",
-                    "consulted_at": "2026-10-05T14:22:13-07:00",
-                    "source_index": 25,
-                    "url": "https://delcode.delaware.gov/title25/c081/sc03",
-                    "snapshot_hash": "bfafa94a050e22c323274b9b7ac872058b9d3894caecb505bcd9c6756dfdccf4",
-                    "notes": "Found by reading the whole document at delcode.delaware.gov.",
-                    "topic_keys": [
-                        "meetings/member_participation",
-                        "meetings/notice_requirement",
-                        "meetings/virtual_meetings"
-                    ]
-                }
-            ],
-            "previous_text": "Members are generally entitled to attend open board meetings and, in many states, to address the board during a designated period. Treat that as a feature rather than an obstacle: a board that hears objections early usually avoids litigating them later.\n\nSet the ground rules in advance and apply them evenly. A stated time limit per speaker, a total time for member comment, a sign-up procedure, and a rule that comments are addressed to the board rather than to other members will handle almost every meeting. Announce the rules at the start so that enforcing them does not look personal.\n\nUnderstand the limit on what follows. In many states the board may listen to a matter raised from the floor but may not act on an item that was not on the agenda, except in narrow circumstances such as a genuine emergency or a brief response to a member's question. The right answer to an unexpected proposal is usually to place it on the next agenda.\n\nMembers generally have no right to participate in executive session, and the attendance right does not extend to committee meetings unless our documents or the statute say so. Confirm the notice, agenda, comment, and remote-access requirements in {state}, and check whether our {docs_abbrev} grants members more.",
-            "canonical_text": "Members are generally entitled to attend open board meetings and, in many states, to address the board during a designated period. Treat that as a feature rather than an obstacle: a board that hears objections early usually avoids litigating them later.\n\nSet the ground rules in advance and apply them evenly. A stated time limit per speaker, a total time for member comment, a sign-up procedure, and a rule that comments are addressed to the board rather than to other members will handle almost every meeting. Announce the rules at the start so that enforcing them does not look personal.\n\nUnderstand the limit on what follows. In many states the board may listen to a matter raised from the floor but may not act on an item that was not on the agenda, except in narrow circumstances such as a genuine emergency or a brief response to a member's question. The right answer to an unexpected proposal is usually to place it on the next agenda.\n\nMembers generally have no right to participate in executive session, and the attendance right does not extend to committee meetings unless our documents or the statute say so. Confirm the notice, agenda, comment, and remote-access requirements in {state}, and check whether our {docs_abbrev} grants members more.",
-            "superseded_record_id": "",
-            "recommended_text": "Delaware law gives us, as owners, a real voice at meetings. Under 25 Del. C. \u00a7 81-308A(c), executive board meetings are open to unit owners except for executive sessions.{ifThenElse(yearsSince(yr_assn) > 2, \"\", \" That open-meeting requirement begins once the period of declarant (developer) control ends.\")}\n\nEvery board meeting notice must include an opportunity for owners to comment to the board on any matter affecting the community (\u00a7 81-308A(b)). At owner meetings, owners must have a reasonable opportunity to comment regardless of the agenda (\u00a7 81-308).\n\nWhen the board meets by phone or video, owners must be able to hear the discussion and offer comments (\u00a7 81-308A(e)). Materials sent to directors before a meeting must be made reasonably available to owners at the same time. Unapproved minutes and executive-session materials are the exception (\u00a7 81-308A(d)).\n\nTreat comment as a feature: objections heard early rarely become lawsuits.\n\nBecause the law requires a \"reasonable\" opportunity, evenhanded ground rules are appropriate. As best practice, we should:\n\n- set a time limit for each speaker and a total comment period,\n- use a sign-up sheet, and\n- ask that remarks be addressed to the board.\n\nAnnounce the rules at the start of each meeting so enforcing them never looks personal.\n\nParticipation has limits. Under \u00a7 81-308A(c), owners may not attend executive sessions held for these purposes:\n\n- consulting counsel about, or discussing, litigation, mediation, arbitration, administrative proceedings, or contract matters,\n- labor or personnel matters,\n- contract negotiations where premature disclosure would disadvantage us, and\n- owner complaints or alleged violations where public knowledge would violate the owner's privacy.\n\nAt a special owner meeting, only matters described in the notice may be considered. At other owner meetings, the president may add agenda items only if no owner present objects (\u00a7 81-308).\n\nThe statute does not address committee meetings, so check our {docs_abbrev}. When an unexpected proposal comes from the floor, the usual answer is to place it on the next agenda.",
-            "accepted_text": "Delaware law gives us, as owners, a real voice at meetings. Under 25 Del. C. \u00a7 81-308A(c), executive board meetings are open to unit owners except for executive sessions.{ifThenElse(yearsSince(yr_assn) > 2, \"\", \" That open-meeting requirement begins once the period of declarant (developer) control ends.\")}\n\nEvery board meeting notice must include an opportunity for owners to comment to the board on any matter affecting the community (\u00a7 81-308A(b)). At owner meetings, owners must have a reasonable opportunity to comment regardless of the agenda (\u00a7 81-308).\n\nWhen the board meets by phone or video, owners must be able to hear the discussion and offer comments (\u00a7 81-308A(e)). Materials sent to directors before a meeting must be made reasonably available to owners at the same time. Unapproved minutes and executive-session materials are the exception (\u00a7 81-308A(d)).\n\nTreat comment as a feature: objections heard early rarely become lawsuits.\n\nBecause the law requires a \"reasonable\" opportunity, evenhanded ground rules are appropriate. As best practice, we should:\n\n- set a time limit for each speaker and a total comment period,\n- use a sign-up sheet, and\n- ask that remarks be addressed to the board.\n\nAnnounce the rules at the start of each meeting so enforcing them never looks personal.\n\nParticipation has limits. Under \u00a7 81-308A(c), owners may not attend executive sessions held for these purposes:\n\n- consulting counsel about, or discussing, litigation, mediation, arbitration, administrative proceedings, or contract matters,\n- labor or personnel matters,\n- contract negotiations where premature disclosure would disadvantage us, and\n- owner complaints or alleged violations where public knowledge would violate the owner's privacy.\n\nAt a special owner meeting, only matters described in the notice may be considered. At other owner meetings, the president may add agenda items only if no owner present objects (\u00a7 81-308).\n\nThe statute does not address committee meetings, so check our {docs_abbrev}. When an unexpected proposal comes from the floor, the usual answer is to place it on the next agenda.",
-            "adaptive_topic_parameters": {
-                "target_length_words_max": 300,
-                "must_include": [
-                    "Succinct description of members rights and opportunity to be heard, limits on participation."
-                ],
-                "must_avoid": [
-                    "Meeting topics covered elsewhere."
-                ],
-                "search_terms_reference": [
-                    "right to attend",
-                    "right to speak",
-                    "meetings shall be open to all members",
-                    "reasonable opportunity to be heard",
-                    "designated period for owner comment",
-                    "prior to a vote on an agenda item",
-                    "rules governing member comments",
-                    "subject to reasonable rules of order",
-                    "before board action is taken"
-                ],
-                "topic_description_reference": "Member rights to attend and speak at open meetings"
-            },
-            "risk_classification": "substantive",
-            "confidence": 0.3,
-            "ai_self_confidence": 0.85,
-            "ai_self_confidence_reason": "All legal claims are drawn directly from the supplied texts of \u00a7\u00a7 81-308 and 81-308A; committee and ground-rule points are framed as best practice.",
-            "grounding_overridden": false,
-            "decision": "accepted",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
-            "reviewed_by": {
-                "uid": 1,
-                "email": "georgemarkle@icloud.com",
-                "role": "author"
-            },
-            "reviewed_at": "2026-10-05T14:28:11-07:00",
-            "provider": "anthropic",
-            "model": "claude-opus-5",
-            "prompt_version": "1.0",
-            "token_usage": {
-                "input_tokens": 0,
-                "output_tokens": 0,
-                "estimated_cost_usd": 0
-            },
-            "auto_applied": true,
-            "evidence": [
-                {
-                    "type": "other",
-                    "path_or_url": "phase1-skeleton://placeholder",
-                    "notes": "No external fetch performed in Phase 1 skeleton mode."
-                }
-            ],
-            "applied_at": "2026-10-05T14:28:22-07:00",
-            "applied_by": {
-                "uid": 1,
-                "email": "georgemarkle@icloud.com"
-            }
-        },
-        {
-            "record_id": "chk_f7786cdbfdad60713336",
-            "record_stage": "synthesis",
-            "source_index": null,
-            "context_key": "",
-            "checked_at": "2026-10-05T14:22:57-07:00",
-            "jurisdiction": "us/de",
-            "level": "system",
-            "entity": {
-                "type": "adaptive_topic",
-                "topic_key": "meetings/notice_requirement",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/meetings/notice_requirement.md"
-            },
-            "sources_consulted": [
-                {
-                    "citation": "25 Del. C. \u00a7 81-308A",
-                    "consulted_at": "2026-10-05T14:22:13-07:00",
-                    "source_index": 25,
-                    "url": "https://delcode.delaware.gov/title25/c081/sc03",
-                    "snapshot_hash": "bfafa94a050e22c323274b9b7ac872058b9d3894caecb505bcd9c6756dfdccf4",
-                    "notes": "Found by reading the whole document at delcode.delaware.gov.",
-                    "topic_keys": [
-                        "meetings/member_participation",
-                        "meetings/notice_requirement",
-                        "meetings/virtual_meetings"
-                    ]
-                }
-            ],
-            "previous_text": "A board meeting is valid only if the required notice went out correctly. Notice should state the date, time, and place \u2014 or the electronic access information \u2014 and, in most states, be accompanied by an agenda identifying the items to be considered.\n\nTwo details cause most problems. The first is the delivery method: posting, mail, email, or a website may each be required or merely permitted depending on the statute and our {docs_abbrev}, and a method that is convenient is not necessarily sufficient. The second is the deadline, which is typically counted in days before the meeting and does not bend for scheduling pressure.\n\nEmergency meetings are the recognized exception, and they are narrower than boards assume. An emergency generally means a circumstance requiring immediate action that could not have been reasonably foreseen, not a decision the board would prefer to make quickly. Where we use that route, record the nature of the emergency in the minutes.\n\nKeep proof. A dated copy of the notice and agenda, plus a record of how and when they were delivered, resolves most later challenges. Confirm the current notice period, agenda, and delivery requirements in {state} before scheduling, and follow our {docs_abbrev} where it demands more.",
-            "canonical_text": "A board meeting is valid only if the required notice went out correctly. Notice should state the date, time, and place \u2014 or the electronic access information \u2014 and, in most states, be accompanied by an agenda identifying the items to be considered.\n\nTwo details cause most problems. The first is the delivery method: posting, mail, email, or a website may each be required or merely permitted depending on the statute and our {docs_abbrev}, and a method that is convenient is not necessarily sufficient. The second is the deadline, which is typically counted in days before the meeting and does not bend for scheduling pressure.\n\nEmergency meetings are the recognized exception, and they are narrower than boards assume. An emergency generally means a circumstance requiring immediate action that could not have been reasonably foreseen, not a decision the board would prefer to make quickly. Where we use that route, record the nature of the emergency in the minutes.\n\nKeep proof. A dated copy of the notice and agenda, plus a record of how and when they were delivered, resolves most later challenges. Confirm the current notice period, agenda, and delivery requirements in {state} before scheduling, and follow our {docs_abbrev} where it demands more.",
-            "superseded_record_id": "",
-            "recommended_text": "Under 25 Del. C. \u00a7 81-308A(b), our secretary, or the officer our bylaws designate, must deliver notice of every regular and special board meeting to each unit owner *not fewer than 10 nor more than 60 days* before the meeting. Owners must receive notice no later than directors do.\n\nDelivery may use any method authorized by \u00a7 81-127. Before relying on email, posting, or a website, confirm that the method appears in \u00a7 81-127 and that our {docs_abbrev} don't require something more.\n\nThe notice must state:\n- the time and place of the meeting;\n- the items on the agenda; and\n- an opportunity for owners to comment to the board on any matter affecting the community.\n\nIf the board will meet by telephone, video, or another electronic method, the notice must say so (\u00a7 81-308A(e)). Unless the meeting is an executive session, the notice must also explain how owners can participate, either directly or at a central location or conference connection. This applies unless our declaration or bylaws provide otherwise.\n\nThe statute allows two exceptions to separate notice:\n- A meeting identified in a schedule of meetings already distributed to owners needs no further notice.\n- Emergency meetings may be held without prior notice.\n\nThe statute does not define \"emergency,\" so it is best practice to read the term narrowly. Treat it as a situation requiring immediate action that could not reasonably have been foreseen, not a decision we would simply prefer to make quickly. When we use this route, record the nature of the emergency in the minutes.\n\nAny materials sent to directors before a meeting must be made reasonably available to owners at the same time (\u00a7 81-308A(d)). Unapproved minutes and executive-session materials are excluded.\n\nKeep proof. A dated copy of each notice and agenda, plus a record of how and when it was delivered, such as an affidavit of mailing or posting, resolves most later challenges.",
-            "accepted_text": "Under 25 Del. C. \u00a7 81-308A(b), our secretary, or the officer our bylaws designate, must deliver notice of every regular and special board meeting to each unit owner *not fewer than 10 nor more than 60 days* before the meeting. Owners must receive notice no later than directors do.\n\nDelivery may use any method authorized by \u00a7 81-127. Before relying on email, posting, or a website, confirm that the method appears in \u00a7 81-127 and that our {docs_abbrev} don't require something more.\n\nThe notice must state:\n- the time and place of the meeting;\n- the items on the agenda; and\n- an opportunity for owners to comment to the board on any matter affecting the community.\n\nIf the board will meet by telephone, video, or another electronic method, the notice must say so (\u00a7 81-308A(e)). Unless the meeting is an executive session, the notice must also explain how owners can participate, either directly or at a central location or conference connection. This applies unless our declaration or bylaws provide otherwise.\n\nThe statute allows two exceptions to separate notice:\n- A meeting identified in a schedule of meetings already distributed to owners needs no further notice.\n- Emergency meetings may be held without prior notice.\n\nThe statute does not define \"emergency,\" so it is best practice to read the term narrowly. Treat it as a situation requiring immediate action that could not reasonably have been foreseen, not a decision we would simply prefer to make quickly. When we use this route, record the nature of the emergency in the minutes.\n\nAny materials sent to directors before a meeting must be made reasonably available to owners at the same time (\u00a7 81-308A(d)). Unapproved minutes and executive-session materials are excluded.\n\nKeep proof. A dated copy of each notice and agenda, plus a record of how and when it was delivered, such as an affidavit of mailing or posting, resolves most later challenges.",
-            "adaptive_topic_parameters": {
-                "target_length_words_max": 300,
-                "search_terms_reference": [
-                    "notice of the meeting",
-                    "notice of a board meeting",
-                    "at least ten days before the meeting",
-                    "days before the meeting",
-                    "hand delivery or first-class mail",
-                    "notice by electronic mail",
-                    "posted on the association website",
-                    "time date and location of the meeting",
-                    "emergency meeting without notice",
-                    "notice shall state",
-                    "affidavit of mailing or posting"
-                ],
-                "topic_description_reference": "Required advance notice period and delivery method for board meetings"
-            },
-            "risk_classification": "substantive",
-            "confidence": 0.3,
-            "ai_self_confidence": 0.75,
-            "ai_self_confidence_reason": "Notice period, content, exceptions, and electronic-meeting rules come directly from the \u00a7 81-308A excerpt, but \u00a7 81-127 delivery methods and DUCIOA applicability were not supplied.",
-            "grounding_overridden": false,
-            "decision": "accepted",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
-            "reviewed_by": {
-                "uid": 1,
-                "email": "georgemarkle@icloud.com",
-                "role": "author"
-            },
-            "reviewed_at": "2026-10-05T14:28:11-07:00",
-            "provider": "anthropic",
-            "model": "claude-opus-5",
-            "prompt_version": "1.0",
-            "token_usage": {
-                "input_tokens": 0,
-                "output_tokens": 0,
-                "estimated_cost_usd": 0
-            },
-            "auto_applied": true,
-            "evidence": [
-                {
-                    "type": "other",
-                    "path_or_url": "phase1-skeleton://placeholder",
-                    "notes": "No external fetch performed in Phase 1 skeleton mode."
-                }
-            ],
-            "applied_at": "2026-10-05T14:28:22-07:00",
-            "applied_by": {
-                "uid": 1,
-                "email": "georgemarkle@icloud.com"
-            }
-        },
-        {
-            "record_id": "chk_5bc0cc216a510a28e993",
-            "record_stage": "synthesis",
-            "source_index": null,
-            "context_key": "",
-            "checked_at": "2026-10-05T14:23:32-07:00",
-            "jurisdiction": "us/de",
-            "level": "system",
-            "entity": {
-                "type": "adaptive_topic",
-                "topic_key": "reserves/study_requirement",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/reserves/study_requirement.md"
-            },
-            "sources_consulted": [
-                {
-                    "citation": "25 Del. C. \u00a7 81-315 (Assessments for common expenses), read with the 'reserve study' definition in 25 Del. C. \u00a7 81-103",
-                    "consulted_at": "2026-10-05T14:22:57-07:00",
-                    "source_index": 20,
-                    "url": "https://attorneygeneral.delaware.gov/wp-content/uploads/sites/50/2022/02/DUCIOA-with-links-to-sections_01_26_22.pdf",
-                    "snapshot_hash": "f65a0cc5159807b88ce5cb02475654a955c612cfc8f06bf478054a83a554bb0c",
-                    "notes": "I could not retrieve the official delcode.delaware.gov page, so the URL is Justia's 2025 reproduction of the codified section. Section 81-315 requires condominium and cooperative budgets to include a reserve line item sufficient to reach the level of funding in the reserve study. It sets minimum budget percentages (15%, 10% or 5%, depending on how many listed systems the board maintains) that apply if the association has no current reserve study. The search snippets I retrieved show no fixed-interval mandate. They show 'current' is defined in \u00a7 81-103 as performed or updated within the last 5 years by independent engineering, architectural or construction contractors or other qualified persons. That definition covers the remaining useful life and replacement cost of each common-element system and component. I saw \u00a7 81-103 only in a 2017 Justia snippet and the AG's 2021 compilation, not as a current page. The duty applies to condominiums and cooperatives, not to other planned communities. Senate Bill 352 (legis.delaware.gov) proposes changes to reserve-study timing, inspections and frequency. I did not confirm whether it was enacted or is reflected in the current code, so check the official code for any post-2025 amendments.",
-                    "topic_keys": [
-                        "reserves/study_requirement"
-                    ]
-                }
-            ],
-            "previous_text": "A reserve study inventories the components ours is obligated to repair or replace, estimates their remaining useful life and replacement cost, and models the contributions needed to fund them. It is the analytical foundation for both our budget and our reserve disclosures.\n\nCAI's national standards describe reserve studies by level of service: a full study that builds the component inventory and includes an on-site inspection, an update with a site visit, and an update without one. The common practice pattern \u2014 and the one many states codify \u2014 is a full study or site inspection at longer intervals, lighter updates in between, and board review every year. Even where no statute compels a study, a current one is what allows directors to show they acted on information rather than assumption.\n\nThe study should also state the funding goal it assumes. Whether we target baseline funding (keeping the balance above zero), threshold funding (holding a set floor), or full funding (matching accumulated deterioration), that choice drives the contribution figure and belongs in our budget discussion, along with the percent-funded measure the study reports.\n\nScope matters as much as frequency. The study should cover what our {docs_abbrev} makes us responsible for, which is not always what members assume, and it should be prepared by someone competent to assess both condition and cost. Update it after events that change the assumptions: a major repair, a casualty loss, a significant cost shift, or the discovery of an unanticipated component condition.\n\nDirectors are generally entitled to rely on qualified professionals, so record in the minutes the study we received, who prepared it, and the funding decision we based on it.\n\nReview the study annually and connect it to the budget in the same cycle, so the contribution we adopt and the figures we disclose come from the same source. Confirm the study, inspection, and review requirements that apply in {state}.",
-            "canonical_text": "A reserve study inventories the components ours is obligated to repair or replace, estimates their remaining useful life and replacement cost, and models the contributions needed to fund them. It is the analytical foundation for both our budget and our reserve disclosures.\n\nCAI's national standards describe reserve studies by level of service: a full study that builds the component inventory and includes an on-site inspection, an update with a site visit, and an update without one. The common practice pattern \u2014 and the one many states codify \u2014 is a full study or site inspection at longer intervals, lighter updates in between, and board review every year. Even where no statute compels a study, a current one is what allows directors to show they acted on information rather than assumption.\n\nThe study should also state the funding goal it assumes. Whether we target baseline funding (keeping the balance above zero), threshold funding (holding a set floor), or full funding (matching accumulated deterioration), that choice drives the contribution figure and belongs in our budget discussion, along with the percent-funded measure the study reports.\n\nScope matters as much as frequency. The study should cover what our {docs_abbrev} makes us responsible for, which is not always what members assume, and it should be prepared by someone competent to assess both condition and cost. Update it after events that change the assumptions: a major repair, a casualty loss, a significant cost shift, or the discovery of an unanticipated component condition.\n\nDirectors are generally entitled to rely on qualified professionals, so record in the minutes the study we received, who prepared it, and the funding decision we based on it.\n\nReview the study annually and connect it to the budget in the same cycle, so the contribution we adopt and the figures we disclose come from the same source. Confirm the study, inspection, and review requirements that apply in {state}.",
-            "superseded_record_id": "",
-            "recommended_text": "A reserve study inventories the components we must repair or replace, estimates their remaining useful life and replacement cost, and models the contributions needed to fund them. In Delaware, \"reserve study\" is a defined term in 25 Del. C. \u00a7 81-103, and \u00a7 81-315 ties our annual budget directly to it.\n\n{ifThenElse(hasText(assn_type, \"ondo\"), \"Because ours is a \" + assn_type + \", \u00a7 81-315(a)(2) requires the budget we adopt each year to include a line item paying into the repair and replacement reserve. That payment must be enough to reach the funding level noted in the reserve study, or to keep the reserve at that level. The statute also sets minimum percentages of the annual budget for the reserve: 15% if the board maintains, repairs, and replaces four or more of the listed components, 10% for three, and 5% for two or fewer. The listed components are hallways, stairwells, management offices, roofs, windows, exterior walls, elevators, HVAC systems, pools, exercise facilities, clubhouses, parking garages, vehicle-bearing masonry bridges, bulkheads, and docks. Those percentages are expressly the floor whenever we lack a current reserve study. If our accountant certifies that the reserve exceeds full funding, the board must refund or credit the surplus to owners.\", ifThenElse(hasText(assn_type, \"oop\"), \"Because ours is a \" + assn_type + \", \u00a7 81-315(a)(2) requires the budget we adopt each year to include a line item paying into the repair and replacement reserve. That payment must be enough to reach the funding level noted in the reserve study, or to keep the reserve at that level. The statute also sets minimum percentages of the annual budget for the reserve: 15% if the board maintains, repairs, and replaces four or more of the listed components, 10% for three, and 5% for two or fewer. The listed components are hallways, stairwells, management offices, roofs, windows, exterior walls, elevators, HVAC systems, pools, exercise facilities, clubhouses, parking garages, vehicle-bearing masonry bridges, bulkheads, and docks. Those percentages are expressly the floor whenever we lack a current reserve study. If our accountant certifies that the reserve exceeds full funding, the board must refund or credit the surplus to owners.\", \"The reserve line item and minimum-percentage rules in \u00a7 81-315(a)(2) are written for condominiums and cooperatives. Even so, budgeting a reserve contribution that matches what a current study recommends is sound practice for ours.\"))}{ifThenElse(yearsSince(yr_assn) > 2, \"\", \" Until the association makes its first common expense assessment, \u00a7 81-315(a)(1) requires the declarant (the developer) to pay all common expenses. For a condominium or cooperative, the declarant must also pay all sums needed to fully fund the repair and replacement reserve until then.\")}\n\nKeeping the study current is the board's job. A common practice is a full study with an on-site inspection at longer intervals, lighter updates in between, and board review every year. Confirm with counsel what makes a study \"current\" under \u00a7 81-103's definition.\n\nThe study should state the funding goal it assumes. That goal might be baseline funding (keeping the balance above zero), threshold funding (holding a set floor), or full funding (matching accumulated deterioration). The choice drives the contribution figure and belongs in our budget discussion, along with the percent-funded measure the study reports.\n\nScope matters as much as frequency. The study should cover everything our declaration makes us responsible for, which is not always what members assume. Someone competent to assess both condition and cost should prepare it.\n\nUpdate the study after events that change its assumptions, such as:\n\n- a major repair\n- a casualty loss\n- a significant cost shift\n- the discovery of an unexpected component condition\n\nDirectors are generally entitled to rely on qualified professionals. Record in the minutes which study we received, who prepared it, and the funding decision we based on it.\n\nReview the study each year in the same cycle as the budget. That way, the reserve contribution we adopt and the figures we disclose come from the same source.",
-            "accepted_text": "A reserve study inventories the components we must repair or replace, estimates their remaining useful life and replacement cost, and models the contributions needed to fund them. In Delaware, \"reserve study\" is a defined term in 25 Del. C. \u00a7 81-103, and \u00a7 81-315 ties our annual budget directly to it.\n\n{ifThenElse(hasText(assn_type, \"ondo\"), \"Because ours is a \" + assn_type + \", \u00a7 81-315(a)(2) requires the budget we adopt each year to include a line item paying into the repair and replacement reserve. That payment must be enough to reach the funding level noted in the reserve study, or to keep the reserve at that level. The statute also sets minimum percentages of the annual budget for the reserve: 15% if the board maintains, repairs, and replaces four or more of the listed components, 10% for three, and 5% for two or fewer. The listed components are hallways, stairwells, management offices, roofs, windows, exterior walls, elevators, HVAC systems, pools, exercise facilities, clubhouses, parking garages, vehicle-bearing masonry bridges, bulkheads, and docks. Those percentages are expressly the floor whenever we lack a current reserve study. If our accountant certifies that the reserve exceeds full funding, the board must refund or credit the surplus to owners.\", ifThenElse(hasText(assn_type, \"oop\"), \"Because ours is a \" + assn_type + \", \u00a7 81-315(a)(2) requires the budget we adopt each year to include a line item paying into the repair and replacement reserve. That payment must be enough to reach the funding level noted in the reserve study, or to keep the reserve at that level. The statute also sets minimum percentages of the annual budget for the reserve: 15% if the board maintains, repairs, and replaces four or more of the listed components, 10% for three, and 5% for two or fewer. The listed components are hallways, stairwells, management offices, roofs, windows, exterior walls, elevators, HVAC systems, pools, exercise facilities, clubhouses, parking garages, vehicle-bearing masonry bridges, bulkheads, and docks. Those percentages are expressly the floor whenever we lack a current reserve study. If our accountant certifies that the reserve exceeds full funding, the board must refund or credit the surplus to owners.\", \"The reserve line item and minimum-percentage rules in \u00a7 81-315(a)(2) are written for condominiums and cooperatives. Even so, budgeting a reserve contribution that matches what a current study recommends is sound practice for ours.\"))}{ifThenElse(yearsSince(yr_assn) > 2, \"\", \" Until the association makes its first common expense assessment, \u00a7 81-315(a)(1) requires the declarant (the developer) to pay all common expenses. For a condominium or cooperative, the declarant must also pay all sums needed to fully fund the repair and replacement reserve until then.\")}\n\nKeeping the study current is the board's job. A common practice is a full study with an on-site inspection at longer intervals, lighter updates in between, and board review every year. Confirm with counsel what makes a study \"current\" under \u00a7 81-103's definition.\n\nThe study should state the funding goal it assumes. That goal might be baseline funding (keeping the balance above zero), threshold funding (holding a set floor), or full funding (matching accumulated deterioration). The choice drives the contribution figure and belongs in our budget discussion, along with the percent-funded measure the study reports.\n\nScope matters as much as frequency. The study should cover everything our declaration makes us responsible for, which is not always what members assume. Someone competent to assess both condition and cost should prepare it.\n\nUpdate the study after events that change its assumptions, such as:\n\n- a major repair\n- a casualty loss\n- a significant cost shift\n- the discovery of an unexpected component condition\n\nDirectors are generally entitled to rely on qualified professionals. Record in the minutes which study we received, who prepared it, and the funding decision we based on it.\n\nReview the study each year in the same cycle as the budget. That way, the reserve contribution we adopt and the figures we disclose come from the same source.",
-            "adaptive_topic_parameters": {
-                "search_terms_reference": [
-                    "structural integrity reserve study",
-                    "reserve analysis",
-                    "reserve study",
-                    "study of the reserves",
-                    "conducted at least once every three years",
-                    "qualifications of the person preparing the study",
-                    "identification of common element components",
-                    "estimated cost of repair or replacement of components",
-                    "date of the last reserve study",
-                    "on-site inspection of components",
-                    "scope of the study"
-                ],
-                "topic_description_reference": "Mandatory reserve study frequency and scope"
-            },
-            "risk_classification": "substantive",
-            "confidence": 0.62,
-            "ai_self_confidence": 0.62,
-            "ai_self_confidence_reason": "Section 81-315 is directly excerpted, but the \u00a7 81-103 \"reserve study\" definition was truncated, so frequency and scope details rest on best practice rather than the supplied text.",
-            "grounding_overridden": false,
-            "decision": "accepted",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
-            "reviewed_by": {
-                "uid": 1,
-                "email": "georgemarkle@icloud.com",
-                "role": "author"
-            },
-            "reviewed_at": "2026-10-05T14:23:33-07:00",
-            "provider": "anthropic",
-            "model": "claude-opus-5",
-            "prompt_version": "1.0",
-            "token_usage": {
-                "input_tokens": 0,
-                "output_tokens": 0,
-                "estimated_cost_usd": 0
-            },
-            "auto_applied": true,
-            "evidence": [
-                {
-                    "type": "other",
-                    "path_or_url": "phase1-skeleton://placeholder",
-                    "notes": "No external fetch performed in Phase 1 skeleton mode."
-                }
-            ],
-            "applied_at": "2026-10-05T14:23:34-07:00",
-            "applied_by": {
-                "uid": 1,
-                "email": "georgemarkle@icloud.com"
-            }
-        },
         {
             "record_id": "chk_fa20822d8249a9640cc7",
             "record_stage": "evidence",
@@ -50800,9 +50188,717 @@
                     "notes": "Evidence relevance scoring record generated during source verification."
                 }
             ]
+        },
+        {
+            "record_id": "chk_1a41185a520fbdbb9c1a",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-12T11:28:40-07:00",
+            "jurisdiction": "us/de",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "assessments/special_assessment_procedures",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/assessments/special_assessment_procedures.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "25 Del. C. \u00a7 81-324 (Adoption of budget), Delaware Uniform Common Interest Ownership Act",
+                    "consulted_at": "2026-10-12T11:28:17-07:00",
+                    "source_index": 7,
+                    "url": "https://delcode.delaware.gov/title25/c081/sc03",
+                    "snapshot_hash": "97fa1c8c31810fe04587c40eac61d25e1415e14e0bbdfb25a88252a7308c1474",
+                    "notes": "Section 81-324 requires the executive board to prepare a proposed budget at least annually. Within 30 days after adopting a proposed budget (after declarant control), the board must give all unit owners a summary. The summary must cover reserves and the basis on which they are calculated and funded. The board must also set an owner ratification meeting 14 to 60 days after the summary. Notice of an emergency special assessment must be given promptly. This covers only the annual and assessment disclosures. Owner-requested disclosures fall under 25 Del. C. \u00a7 81-318 (Association records): records are open to unit owners for examination and copying on 5 days' written notice. I retrieved only search snippets of \u00a7 81-318, on Justia and FindLaw, and did not open it in full. I could not retrieve the official delcode.delaware.gov page for \u00a7 81-324. The official subchapter page (https://delcode.delaware.gov/title25/c081/sc03) appeared in results, but only the text of \u00a7\u00a7 81-301 and 81-302 was visible. The URL given is therefore a code-publisher (Justia) page, and the FindLaw page is an alternate. Resale disclosures are excluded per the topic.",
+                    "topic_keys": [
+                        "assessments/special_assessment_procedures",
+                        "disclosures/general_disclosures"
+                    ]
+                }
+            ],
+            "previous_text": "A special assessment is a significant event for our members, and the board should treat it as one. The notice should state the purpose, the total amount, how each owner's share was calculated, the payment schedule, the authority for the levy, and whether a member vote is required.\n\nDo the threshold analysis first. Many states, and most well-drafted governing documents, limit what a board may levy without owner approval, often as a percentage of the annual budget. Determine before announcing anything whether the amount we need falls under our {docs_abbrev} limit and under the statutory limit, and follow whichever is stricter.\n\nExplain why reserves are not covering it. Members reasonably ask that question, and a clear answer \u2014 an unanticipated failure, an uninsured loss, or a shortfall the board has already begun correcting \u2014 does more to preserve confidence than procedural correctness alone.\n\nKeep the supporting material: bids, engineering reports, insurance correspondence, and the board's deliberation. If the assessment is later challenged, that file is the defense. Confirm the current notice, approval, and collection requirements in {state} before proceeding.",
+            "canonical_text": "A special assessment is a significant event for our members, and the board should treat it as one. The notice should state the purpose, the total amount, how each owner's share was calculated, the payment schedule, the authority for the levy, and whether a member vote is required.\n\nDo the threshold analysis first. Many states, and most well-drafted governing documents, limit what a board may levy without owner approval, often as a percentage of the annual budget. Determine before announcing anything whether the amount we need falls under our {docs_abbrev} limit and under the statutory limit, and follow whichever is stricter.\n\nExplain why reserves are not covering it. Members reasonably ask that question, and a clear answer \u2014 an unanticipated failure, an uninsured loss, or a shortfall the board has already begun correcting \u2014 does more to preserve confidence than procedural correctness alone.\n\nKeep the supporting material: bids, engineering reports, insurance correspondence, and the board's deliberation. If the assessment is later challenged, that file is the defense. Confirm the current notice, approval, and collection requirements in {state} before proceeding.",
+            "superseded_record_id": "",
+            "recommended_text": "A special assessment is a significant event for our members, and the board should treat it as one. In Delaware, 25 Del. C. \u00a7 81-324 sets the basic process, and our {docs_abbrev} may add requirements.\n\nThe board may propose a budget requiring a special assessment against all units at any time. The assessment takes effect only if the board follows the same ratification steps used for the regular budget:\n\n- Provide all unit owners a summary of the proposed special assessment budget.\n- At the same time, set a meeting of unit owners no fewer than 14 and no more than 60 days after the summary is provided.\n- At that meeting, the assessment is ratified unless a majority of *all* unit owners (not just those attending), or any larger vote the declaration specifies, voting in person or by proxy, rejects it. It is ratified whether or not a quorum is present.\n\nUnder the statute, the owners hold a veto rather than an approval right. Our {docs_abbrev} may impose further limits, such as a dollar cap, a percentage-of-budget threshold above which owners must affirmatively approve, or a larger rejection vote. Check these before announcing anything. Best practice is to plan for compliance with both the statute and our documents, and to consult counsel if they appear to conflict.\n\nFor a true emergency, the statute offers a faster path. If the board determines by *unanimous* vote that the special assessment is necessary to respond to an emergency, the assessment becomes effective immediately according to the terms of the vote. The board must promptly notify all unit owners, and it may spend the funds solely for the purposes described in the vote. Draft that resolution carefully: the emergency, the amount, and the permitted uses it describes become the spending limits. If the vote is not unanimous, use the standard ratification process.\n\nAs a best practice, the owner notice should state the purpose, the total amount, how each owner's share was calculated, the payment schedule, the authority for the levy, and the meeting date and rejection threshold. It should also explain why reserves are not covering the cost. Members reasonably ask that question. A clear answer, such as an unanticipated failure, an uninsured loss, or a shortfall the board has already begun correcting, preserves confidence better than procedural correctness alone.\n\nKeep the supporting material: bids, engineering reports, insurance correspondence, the summary and meeting notice, and the board's deliberation and vote. If the assessment is later challenged, that file is our defense.",
+            "accepted_text": "A special assessment is a significant event for our members, and the board should treat it as one. In Delaware, 25 Del. C. \u00a7 81-324 sets the basic process, and our {docs_abbrev} may add requirements.\n\nThe board may propose a budget requiring a special assessment against all units at any time. The assessment takes effect only if the board follows the same ratification steps used for the regular budget:\n\n- Provide all unit owners a summary of the proposed special assessment budget.\n- At the same time, set a meeting of unit owners no fewer than 14 and no more than 60 days after the summary is provided.\n- At that meeting, the assessment is ratified unless a majority of *all* unit owners (not just those attending), or any larger vote the declaration specifies, voting in person or by proxy, rejects it. It is ratified whether or not a quorum is present.\n\nUnder the statute, the owners hold a veto rather than an approval right. Our {docs_abbrev} may impose further limits, such as a dollar cap, a percentage-of-budget threshold above which owners must affirmatively approve, or a larger rejection vote. Check these before announcing anything. Best practice is to plan for compliance with both the statute and our documents, and to consult counsel if they appear to conflict.\n\nFor a true emergency, the statute offers a faster path. If the board determines by *unanimous* vote that the special assessment is necessary to respond to an emergency, the assessment becomes effective immediately according to the terms of the vote. The board must promptly notify all unit owners, and it may spend the funds solely for the purposes described in the vote. Draft that resolution carefully: the emergency, the amount, and the permitted uses it describes become the spending limits. If the vote is not unanimous, use the standard ratification process.\n\nAs a best practice, the owner notice should state the purpose, the total amount, how each owner's share was calculated, the payment schedule, the authority for the levy, and the meeting date and rejection threshold. It should also explain why reserves are not covering the cost. Members reasonably ask that question. A clear answer, such as an unanticipated failure, an uninsured loss, or a shortfall the board has already begun correcting, preserves confidence better than procedural correctness alone.\n\nKeep the supporting material: bids, engineering reports, insurance correspondence, the summary and meeting notice, and the board's deliberation and vote. If the assessment is later challenged, that file is our defense.",
+            "adaptive_topic_parameters": {
+                "target_length_words_max": 400,
+                "must_include": [
+                    "any special assessment limits, considering both statutes and governing documents"
+                ],
+                "must_avoid": [
+                    "material unrelated to special assessments"
+                ],
+                "search_terms_reference": [
+                    "capital improvement assessment",
+                    "assessment in excess of",
+                    "emergency special assessment",
+                    "vote of owners required for assessment",
+                    "one-time assessment",
+                    "extraordinary expense assessment",
+                    "special assessment notice and meeting",
+                    "special assessment",
+                    "levy a special assessment",
+                    "unbudgeted expense"
+                ],
+                "topic_description_reference": "Special assessment authority, process, limits and member-vote triggers"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "ai_self_confidence": 0.82,
+            "ai_self_confidence_reason": "The ratification, rejection-vote, and emergency provisions come directly from the supplied \u00a7 81-324 excerpt, and the document-limit and notice-content points are framed as best practice.",
+            "grounding_overridden": false,
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "author"
+            },
+            "reviewed_at": "2026-10-12T11:28:43-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": true,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ],
+            "applied_at": "2026-10-12T11:28:44-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
+        },
+        {
+            "record_id": "chk_2738e933508dd058f7c0",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-05T14:20:45-07:00",
+            "jurisdiction": "us/de",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "architectural/approval_authority",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/architectural/approval_authority.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "25 Del. C \u00a7 81-320",
+                    "consulted_at": "2026-10-05T14:20:31-07:00",
+                    "source_index": 23,
+                    "url": "https://delcode.delaware.gov/title25/c081/sc03",
+                    "snapshot_hash": "7686509094ba2a5b635e9ae6d2737aa0c37d8b3736d4021ca4a0cb7ef2248088",
+                    "notes": "Narrowed on 2026-09-30 from: 25 Del. C. \u00a7 81-320(b) (Delaware Uniform Common Interest Ownership Act, Rules) \u2014 Subsection (b) applies when the declaration reserves the right to adopt design criteria and aesthetic standards under \u00a7 81-205(a)(16). The association must then adopt procedures for enforcing those standards and for approving applications, including a reasonable time to act after an application is submitted. The text I retrieved does not mention a member's right to appeal a denied application, a hearing, or reconsideration. Any appeal right would therefore come from the association's own procedures or governing documents, not from an express statutory duty. I could not retrieve delcode.delaware.gov, so the URLs are code-publisher copies. Subsection (b) text came from the 2022 Justia and LawServer pages. The 2025 Justia snippet showed only other subsections of \u00a7 81-320, so check that page for any later change to (b).",
+                    "topic_keys": [
+                        "architectural/approval_authority"
+                    ]
+                }
+            ],
+            "previous_text": "Our authority to review exterior modifications comes from our {docs_abbrev} and the architectural rules the board adopts under them. That authority is real, but not unlimited.\n\nBest practice, consistent with CAI guidance and the Uniform Common Interest Ownership Act where adopted:\n\n- Adopt written standards before applying them, and make them available to owners.\n- Use a written application and review procedure with defined decision deadlines.\n- Decide in good faith on the adopted standards, treating similarly situated owners alike.\n- Put denials in writing, state the reasons, and give the owner a chance to be heard or appeal.\n- Record decisions in minutes or a review log so precedent is traceable.\n\nDecisions made without an adopted standard, or standards applied unevenly, invite challenge regardless of the authority our {docs_abbrev} grant. When a request raises a question our standards do not answer, amend the standards prospectively rather than improvise a one-off ruling.",
+            "canonical_text": "Our authority to review exterior modifications comes from our {docs_abbrev} and the architectural rules the board adopts under them. That authority is real, but not unlimited.\n\nBest practice, consistent with CAI guidance and the Uniform Common Interest Ownership Act where adopted:\n\n- Adopt written standards before applying them, and make them available to owners.\n- Use a written application and review procedure with defined decision deadlines.\n- Decide in good faith on the adopted standards, treating similarly situated owners alike.\n- Put denials in writing, state the reasons, and give the owner a chance to be heard or appeal.\n- Record decisions in minutes or a review log so precedent is traceable.\n\nDecisions made without an adopted standard, or standards applied unevenly, invite challenge regardless of the authority our {docs_abbrev} grant. When a request raises a question our standards do not answer, amend the standards prospectively rather than improvise a one-off ruling.",
+            "superseded_record_id": "",
+            "recommended_text": "Our authority to review exterior modifications rests on our {docs_abbrev} and Delaware law. Under 25 Del. C. \u00a7 81-320(b), if our declaration reserves the right, the association may adopt rules setting construction and design criteria and aesthetic standards. If we do, we must also adopt procedures for enforcing those standards and for approving applications, including a reasonable deadline for acting on each application.\n\n{ifThenElse(yearsSince(yr_assn) > 2, \"\", \"This power is subject to any special declarant right, reserved in our declaration, to control design review during the period of declarant control. \")}Before adopting or substantially amending these rules, the board must notify all owners of the proposal and of a meeting date to receive their comments (\u00a7 81-320(a)). All rules must be reasonable (\u00a7 81-320(e)), and the board must keep a current, complete statement of them available for reference.\n\nAs best practice, apply the standards consistently, put denials and their reasons in writing, and log every decision so precedent is traceable.",
+            "accepted_text": "Our authority to review exterior modifications rests on our {docs_abbrev} and Delaware law. Under 25 Del. C. \u00a7 81-320(b), if our declaration reserves the right, the association may adopt rules setting construction and design criteria and aesthetic standards. If we do, we must also adopt procedures for enforcing those standards and for approving applications, including a reasonable deadline for acting on each application.\n\n{ifThenElse(yearsSince(yr_assn) > 2, \"\", \"This power is subject to any special declarant right, reserved in our declaration, to control design review during the period of declarant control. \")}Before adopting or substantially amending these rules, the board must notify all owners of the proposal and of a meeting date to receive their comments (\u00a7 81-320(a)). All rules must be reasonable (\u00a7 81-320(e)), and the board must keep a current, complete statement of them available for reference.\n\nAs best practice, apply the standards consistently, put denials and their reasons in writing, and log every decision so precedent is traceable.",
+            "adaptive_topic_parameters": {
+                "target_length_words_max": 150,
+                "search_terms_reference": [
+                    "architectural control",
+                    "architectural review committee",
+                    "design guidelines",
+                    "design criteria",
+                    "approval of plans",
+                    "prior written approval",
+                    "exterior modification",
+                    "improvement to a unit",
+                    "alteration"
+                ],
+                "topic_description_reference": "Statutory basis for architectural approval authority"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "ai_self_confidence": 0.85,
+            "ai_self_confidence_reason": "The supplied \u00a7 81-320 excerpt directly supports each statutory claim. Remaining guidance is labeled best practice.",
+            "grounding_overridden": false,
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "author"
+            },
+            "reviewed_at": "2026-10-05T14:23:33-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": true,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ],
+            "applied_at": "2026-10-05T14:23:34-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
+        },
+        {
+            "record_id": "chk_ba16530038578bace937",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-05T14:21:30-07:00",
+            "jurisdiction": "us/de",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "election/quorum",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/election/quorum.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "25 Del. C. \u00a7 81-309 (Delaware Uniform Common Interest Ownership Act) \u2014 Quorums",
+                    "consulted_at": "2026-10-05T14:20:46-07:00",
+                    "source_index": 11,
+                    "url": "https://delcode.delaware.gov/title25/c081/sc03|https://www.whitefordlaw.com/sitefiles/practices/delaware%201%20-%20ducioa-final.doc.pdf",
+                    "snapshot_hash": "eb2d03c88351b36ca4082692256b6cbd7804743848d999b45b19bc4f5cc08577",
+                    "notes": "I retrieved this text from Justia, a code publisher. I did not retrieve the official delcode.delaware.gov page. Unless the bylaws say otherwise, a quorum for an association meeting is either (1) owners entitled to cast at least 20% of the votes present in person, by proxy or by ballot at the start, provided at least 25% of the unit owners not related to the declarant are present, or (2) enough ballots solicited under \u00a7 81-310(f) are delivered to the secretary to make up a quorum together with those present. Under subsection (b), an executive board quorum is a majority of the board's votes, unless the bylaws say otherwise. The section sets a default quorum for owner meetings generally, which would cover director elections and owner votes. It has no separate director-election quorum. It applies to common interest communities covered by DUCIOA, and the bylaws can override it.",
+                    "topic_keys": [
+                        "election/quorum"
+                    ]
+                }
+            ],
+            "previous_text": "Quorum is the minimum participation required before a member meeting or election is valid. Determine three things in advance: the threshold, what counts toward it, and what happens if we fall short.\n\nThe threshold and counting rules come from our {docs_abbrev} and bylaws, read together with state law. Whether proxies, written ballots, and electronic votes count toward quorum varies, and getting it wrong can invalidate otherwise sound business. Note also that quorum for a member meeting and quorum for a board meeting are different questions with different answers.\n\nPlan for falling short. Many governing documents allow adjournment and reconvening at a reduced quorum, and some states supply a default. Know that procedure before the meeting rather than improvising in front of the membership, and follow whatever notice the adjournment procedure requires.\n\nRecord attendance and the basis on which quorum was determined in the minutes. When a decision is later challenged, that entry frequently resolves it. Verify the current quorum and reduced-quorum provisions in {state} before relying on them.",
+            "canonical_text": "Quorum is the minimum participation required before a member meeting or election is valid. Determine three things in advance: the threshold, what counts toward it, and what happens if we fall short.\n\nThe threshold and counting rules come from our {docs_abbrev} and bylaws, read together with state law. Whether proxies, written ballots, and electronic votes count toward quorum varies, and getting it wrong can invalidate otherwise sound business. Note also that quorum for a member meeting and quorum for a board meeting are different questions with different answers.\n\nPlan for falling short. Many governing documents allow adjournment and reconvening at a reduced quorum, and some states supply a default. Know that procedure before the meeting rather than improvising in front of the membership, and follow whatever notice the adjournment procedure requires.\n\nRecord attendance and the basis on which quorum was determined in the minutes. When a decision is later challenged, that entry frequently resolves it. Verify the current quorum and reduced-quorum provisions in {state} before relying on them.",
+            "superseded_record_id": "",
+            "recommended_text": "Quorum is the minimum participation our members need before they can validly elect directors or vote on association business. Without a quorum, owners can still discuss matters, but no member vote or election taken at that meeting is valid.\n\nThe Delaware Uniform Common Interest Ownership Act sets the default rule in 25 Del. C. \u00a7 81-309(a), which applies *unless our bylaws provide otherwise*. Under that default, a quorum exists at a member meeting when, at the beginning of the meeting:\n\n- owners entitled to cast at least 20 percent of the association's votes are present in person, by proxy, or by ballot, and\n- at least 25 percent of our owners{ifThenElse(yearsSince(yr_assn) > 2, \"\", \" not related to the declarant\")} are present.\n\nBoth tests must be met. The first counts votes. The second counts owners. Where votes are allocated unequally, a meeting can satisfy one test and still fail the other, so our check-in process should track both figures.\n\nBallots also count. Under \u00a7 81-309(a)(2), quorum is met when ballots solicited under \u00a7 81-310(f) reach the secretary on time from enough owners that, together with those present in person, by proxy, or by ballot at the start of the meeting, they would make up a quorum. Collecting ballots early is one of the most reliable ways to secure quorum for an election.\n\nOnce quorum is established at the start, the statute treats it as present *throughout* the meeting. Owners who leave early do not undo it, and voting can continue.\n\nThe same quorum rules apply to director elections and to other owner votes held at a member meeting. If our bylaws set a different quorum, the bylaw figure governs.\n\nAs best practice, plan for a shortfall before the meeting. Know whether our bylaws allow adjourning and reconvening, and give any notice that procedure requires. In the minutes, record the number of owners and votes present in person, by proxy, and by ballot, along with the basis for finding quorum. If an election result is later challenged, that entry often settles the question.",
+            "accepted_text": "Quorum is the minimum participation our members need before they can validly elect directors or vote on association business. Without a quorum, owners can still discuss matters, but no member vote or election taken at that meeting is valid.\n\nThe Delaware Uniform Common Interest Ownership Act sets the default rule in 25 Del. C. \u00a7 81-309(a), which applies *unless our bylaws provide otherwise*. Under that default, a quorum exists at a member meeting when, at the beginning of the meeting:\n\n- owners entitled to cast at least 20 percent of the association's votes are present in person, by proxy, or by ballot, and\n- at least 25 percent of our owners{ifThenElse(yearsSince(yr_assn) > 2, \"\", \" not related to the declarant\")} are present.\n\nBoth tests must be met. The first counts votes. The second counts owners. Where votes are allocated unequally, a meeting can satisfy one test and still fail the other, so our check-in process should track both figures.\n\nBallots also count. Under \u00a7 81-309(a)(2), quorum is met when ballots solicited under \u00a7 81-310(f) reach the secretary on time from enough owners that, together with those present in person, by proxy, or by ballot at the start of the meeting, they would make up a quorum. Collecting ballots early is one of the most reliable ways to secure quorum for an election.\n\nOnce quorum is established at the start, the statute treats it as present *throughout* the meeting. Owners who leave early do not undo it, and voting can continue.\n\nThe same quorum rules apply to director elections and to other owner votes held at a member meeting. If our bylaws set a different quorum, the bylaw figure governs.\n\nAs best practice, plan for a shortfall before the meeting. Know whether our bylaws allow adjourning and reconvening, and give any notice that procedure requires. In the minutes, record the number of owners and votes present in person, by proxy, and by ballot, along with the basis for finding quorum. If an election result is later challenged, that entry often settles the question.",
+            "adaptive_topic_parameters": {
+                "entry_purpose": "To inform directors about members' quorum thresholds for elections and owner votes",
+                "must_include": [
+                    "Discussion of quorum for elections of directors and member votes"
+                ],
+                "must_avoid": [
+                    "discussion of directors' quorum",
+                    "referencing conditional quorum if law or documents require it; you have access to laws and governing documents so consult them",
+                    "legal advice phrasing",
+                    "fabricated citations",
+                    "dangling conditional clauses",
+                    "analysis narration or drafting-process commentary",
+                    "tutorial-style HOA type explainers unless legally necessary for the topic",
+                    "branchy narrative prose where expression-safe conditional wording is more accurate"
+                ],
+                "search_terms_reference": [
+                    "quorum",
+                    "quorum requirement",
+                    "present in person or by proxy",
+                    "members entitled to vote",
+                    "percentage of the voting power",
+                    "quorum shall consist of",
+                    "no quorum is required to elect directors",
+                    "one-third of the voting interests",
+                    "adjourned meeting quorum"
+                ],
+                "topic_description_reference": "Quorum thresholds for director elections and owner votes"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.3,
+            "ai_self_confidence": 0.78,
+            "ai_self_confidence_reason": "The quorum thresholds, ballot counting, and \"throughout the meeting\" rule come directly from the \u00a7 81-309 excerpt, but the excerpt does not say which Delaware communities DUCIOA covers, and the adjournment guidance is best practice only.",
+            "grounding_overridden": false,
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: could not fetch full text for 1 consulted source URL(s) (network error or the site blocks automated access) \u2014 this recommendation may rely on the citation label alone for those authorities: https://www.whitefordlaw.com/sitefiles/practices/delaware%201%20-%20ducioa-final.doc.pdf.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "author"
+            },
+            "reviewed_at": "2026-10-05T14:28:11-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": true,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ],
+            "applied_at": "2026-10-05T14:28:22-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
+        },
+        {
+            "record_id": "chk_9c2622b1ac9f481b11d1",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-05T14:21:51-07:00",
+            "jurisdiction": "us/de",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "enforcement/adrs",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/enforcement/adrs.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "25 Del. C. \u00a7 81-302(a)(18) (Delaware Uniform Common Interest Ownership Act, Powers of unit owners' association)",
+                    "consulted_at": "2026-10-05T14:21:30-07:00",
+                    "source_index": 12,
+                    "url": "https://delcode.delaware.gov/title25/c081/sc03",
+                    "snapshot_hash": "ffb41f413691193cc25265df2648106d41d05955a7cb2a763413580ae13aeb04",
+                    "notes": "Section 81-302(a)(18) says an association may, by rule, require that disputes between the executive board and unit owners, or between 2 or more unit owners, go to nonbinding ADR before a judicial proceeding. The Justia and FindLaw pages show this text. The official delcode.delaware.gov page I retrieved is the Subchapter III page, which includes \u00a7 81-302. Its excerpt showed (a)(1)-(4) but not (a)(18), so I confirmed (a)(18) only from the alternate publishers. The statute does not impose a statewide pre-suit ADR mandate. ADR is optional and depends on the association adopting a rule. I found no provision in DUCIOA for a certificate of compliance, tolling of limitations, cost allocation, service of the request, or court consideration of a refusal to participate. The other pages I retrieved (Justia/FindLaw for \u00a7 81-302, and court rules) did not show any such provisions.",
+                    "topic_keys": [
+                        "enforcement/adrs"
+                    ]
+                }
+            ],
+            "previous_text": "Alternative Dispute Resolution (ADR) refers to processes \u2014 typically mediation or binding/non-binding arbitration \u2014 that engage a neutral third party to help resolve a dispute outside of court. Many US state common-interest statutes require associations to offer or to attempt ADR before filing certain categories of lawsuits \u2014 most commonly enforcement of governing documents, election challenges, assessment disputes (in some states), and disputes over the meaning of recorded covenants.\n\n**Common categories of statutorily required pre-suit ADR:**\n\n- Enforcement of CC&Rs, bylaws, or rules;\n- Disputes over the interpretation or validity of governing documents;\n- Election challenges and member-voting disputes;\n- Architectural-review denials (in some jurisdictions);\n- Some jurisdictions exclude collection actions and small-claims matters from the ADR requirement.\n\n**Typical statutory mechanics:**\n\n- A party initiates ADR by serving a written **Request for Resolution** (or equivalent) on the other party.\n- The recipient has a stated period (often 30 days) to accept, reject, or remain silent. Silence is typically treated as rejection.\n- If accepted, ADR must be completed within a stated period (often 90 days, extendable by agreement).\n- If rejected (or silently rejected), the requesting party may proceed to court, often subject to filing a **certificate of compliance** with the ADR requirement.\n- A mediated settlement is enforceable as a contract once reduced to writing and signed; a binding arbitration award is enforceable through court confirmation under the relevant arbitration statute.\n\n**Practical guidance:**\n\n- The association's representative in ADR must have authority to settle within a pre-agreed range; absence of settlement authority frustrates mediation and breeds bad faith.\n- Confidentiality of mediation communications is typically protected by statute or rule; preserve that confidentiality by addressing communications properly.\n- Costs of the neutral are typically shared; confirm allocation in advance.\n- The pre-suit ADR requirement does not generally apply to disciplinary-hearing proceedings under the rule-enforcement statutes; those have their own procedural framework.\n\nStatutory requirements vary substantially by state. Confirm current requirements with counsel before initiating or responding to any community-association lawsuit; failure to satisfy a mandatory pre-suit ADR requirement can result in dismissal or in shifting of attorneys' fees.",
+            "canonical_text": "Alternative Dispute Resolution (ADR) refers to processes \u2014 typically mediation or binding/non-binding arbitration \u2014 that engage a neutral third party to help resolve a dispute outside of court. Many US state common-interest statutes require associations to offer or to attempt ADR before filing certain categories of lawsuits \u2014 most commonly enforcement of governing documents, election challenges, assessment disputes (in some states), and disputes over the meaning of recorded covenants.\n\n**Common categories of statutorily required pre-suit ADR:**\n\n- Enforcement of CC&Rs, bylaws, or rules;\n- Disputes over the interpretation or validity of governing documents;\n- Election challenges and member-voting disputes;\n- Architectural-review denials (in some jurisdictions);\n- Some jurisdictions exclude collection actions and small-claims matters from the ADR requirement.\n\n**Typical statutory mechanics:**\n\n- A party initiates ADR by serving a written **Request for Resolution** (or equivalent) on the other party.\n- The recipient has a stated period (often 30 days) to accept, reject, or remain silent. Silence is typically treated as rejection.\n- If accepted, ADR must be completed within a stated period (often 90 days, extendable by agreement).\n- If rejected (or silently rejected), the requesting party may proceed to court, often subject to filing a **certificate of compliance** with the ADR requirement.\n- A mediated settlement is enforceable as a contract once reduced to writing and signed; a binding arbitration award is enforceable through court confirmation under the relevant arbitration statute.\n\n**Practical guidance:**\n\n- The association's representative in ADR must have authority to settle within a pre-agreed range; absence of settlement authority frustrates mediation and breeds bad faith.\n- Confidentiality of mediation communications is typically protected by statute or rule; preserve that confidentiality by addressing communications properly.\n- Costs of the neutral are typically shared; confirm allocation in advance.\n- The pre-suit ADR requirement does not generally apply to disciplinary-hearing proceedings under the rule-enforcement statutes; those have their own procedural framework.\n\nStatutory requirements vary substantially by state. Confirm current requirements with counsel before initiating or responding to any community-association lawsuit; failure to satisfy a mandatory pre-suit ADR requirement can result in dismissal or in shifting of attorneys' fees.",
+            "superseded_record_id": "",
+            "recommended_text": "Alternative dispute resolution (ADR) means resolving a disagreement outside court with help from a neutral third party, usually through mediation or arbitration. In mediation, a neutral helps the parties negotiate their own settlement. In nonbinding arbitration, a neutral hears both sides and issues a recommended decision that neither side must accept.\n\n*What Delaware law provides*\n\nUnder the Delaware Uniform Common Interest Ownership Act, 25 Del. C. \u00a7 81-302(a)(18), our association may adopt a rule requiring that certain disputes go to nonbinding ADR before anyone files a court case. The rule may cover disputes about the community between the executive board and unit owners, or between two or more unit owners. The ADR must follow \"the manner described in the rule.\"\n\nFour points matter for our board:\n\n- *It is optional.* The statute does not impose pre-suit ADR on its own. The requirement exists only if we adopt a rule creating it.\n- *It must be adopted as a rule.* We follow our normal rulemaking process (see \u00a7 81-320).\n- *It must be nonbinding.* A rule under this section cannot force anyone into binding arbitration.\n- *It applies before court.* Completing ADR becomes a prerequisite to starting a judicial proceeding.\n\nSeparately, \u00a7 81-302(a)(4) allows our association to start, defend, or join litigation, arbitration, mediation, or administrative proceedings in its own name.\n\nThe statute does not prescribe any notice language, deadlines, or procedures. Our rule must supply them.\n\n*What a good ADR rule covers (best practice)*\n\n- How a party starts the process, such as a written request delivered to the other party.\n- Deadlines to respond and to complete ADR, with extensions by mutual agreement.\n- Who selects the neutral and how the neutral's fees are shared.\n- What happens if a party declines to participate or the deadline passes.\n- Sensible exclusions, such as routine assessment collection or emergencies needing immediate court relief.\n\nAsk counsel to review the draft rule, including how it interacts with legal filing deadlines. A pre-suit rule does not by itself pause a statute of limitations.\n\n*Internal processes come first*\n\nADR is distinct from our internal enforcement steps. For example, \u00a7 81-302(a)(11) requires notice and an opportunity to be heard before we levy a fine. That hearing is an internal board process, not ADR.\n\n*During ADR*\n\nSend a board representative who has authority to settle within a range the board agreed on in advance. Keep mediation communications confidential. Document any settlement in a signed writing, and record the board's approval in the minutes.",
+            "accepted_text": "Alternative dispute resolution (ADR) means resolving a disagreement outside court with help from a neutral third party, usually through mediation or arbitration. In mediation, a neutral helps the parties negotiate their own settlement. In nonbinding arbitration, a neutral hears both sides and issues a recommended decision that neither side must accept.\n\n*What Delaware law provides*\n\nUnder the Delaware Uniform Common Interest Ownership Act, 25 Del. C. \u00a7 81-302(a)(18), our association may adopt a rule requiring that certain disputes go to nonbinding ADR before anyone files a court case. The rule may cover disputes about the community between the executive board and unit owners, or between two or more unit owners. The ADR must follow \"the manner described in the rule.\"\n\nFour points matter for our board:\n\n- *It is optional.* The statute does not impose pre-suit ADR on its own. The requirement exists only if we adopt a rule creating it.\n- *It must be adopted as a rule.* We follow our normal rulemaking process (see \u00a7 81-320).\n- *It must be nonbinding.* A rule under this section cannot force anyone into binding arbitration.\n- *It applies before court.* Completing ADR becomes a prerequisite to starting a judicial proceeding.\n\nSeparately, \u00a7 81-302(a)(4) allows our association to start, defend, or join litigation, arbitration, mediation, or administrative proceedings in its own name.\n\nThe statute does not prescribe any notice language, deadlines, or procedures. Our rule must supply them.\n\n*What a good ADR rule covers (best practice)*\n\n- How a party starts the process, such as a written request delivered to the other party.\n- Deadlines to respond and to complete ADR, with extensions by mutual agreement.\n- Who selects the neutral and how the neutral's fees are shared.\n- What happens if a party declines to participate or the deadline passes.\n- Sensible exclusions, such as routine assessment collection or emergencies needing immediate court relief.\n\nAsk counsel to review the draft rule, including how it interacts with legal filing deadlines. A pre-suit rule does not by itself pause a statute of limitations.\n\n*Internal processes come first*\n\nADR is distinct from our internal enforcement steps. For example, \u00a7 81-302(a)(11) requires notice and an opportunity to be heard before we levy a fine. That hearing is an internal board process, not ADR.\n\n*During ADR*\n\nSend a board representative who has authority to settle within a range the board agreed on in advance. Keep mediation communications confidential. Document any settlement in a signed writing, and record the board's approval in the minutes.",
+            "adaptive_topic_parameters": {
+                "target_length_words_max": 400,
+                "must_include": [
+                    "jurisdiction-appropriate authority framing",
+                    "plain-language, easily understood governance guidance",
+                    "brief allusion to internal dispute resolution in context of dispute resolution process",
+                    "any related notice text mandated by statute, with citation"
+                ],
+                "must_avoid": [
+                    "legal advice phrasing",
+                    "fabricated citations",
+                    "dangling conditional clauses",
+                    "detailed discussion of internal dispute resolution"
+                ],
+                "search_terms_reference": [
+                    "alternative dispute resolution",
+                    "certificate of compliance with prefiling requirements",
+                    "acceptance of the request for resolution",
+                    "tolling of the applicable statute of limitations",
+                    "costs and fees of the dispute resolution proceeding",
+                    "service of the request on the other party",
+                    "refusal to participate considered by the court"
+                ],
+                "topic_description_reference": "Alternative dispute resolution requirements before litigation"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "ai_self_confidence": 0.8,
+            "ai_self_confidence_reason": "The core claims track \u00a7 81-302(a)(4), (a)(11), and (a)(18) directly, while the rule-content items are framed as best practice rather than statutory requirements.",
+            "grounding_overridden": false,
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "author"
+            },
+            "reviewed_at": "2026-10-05T14:23:33-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": true,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ],
+            "applied_at": "2026-10-05T14:23:34-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
+        },
+        {
+            "record_id": "chk_50fd391b2ac7e7e41e11",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-05T14:22:13-07:00",
+            "jurisdiction": "us/de",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "fiduciary/business_judgment",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/fiduciary/business_judgment.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "25 Del. C. \u00a7 81-303(a) (Delaware Uniform Common Interest Ownership Act), Executive board members and officers",
+                    "consulted_at": "2026-10-05T14:21:52-07:00",
+                    "source_index": 15,
+                    "url": "https://attorneygeneral.delaware.gov/wp-content/uploads/sites/50/2022/02/DUCIOA-with-links-to-sections_01_26_22.pdf",
+                    "snapshot_hash": "9fb14ca8b46a72f5f7d01d6af1fd1549e14ba54db6dba4f026cb02587175c52b",
+                    "notes": "I could not retrieve the official delcode.delaware.gov page, so this is the Justia reproduction of the 2025 Delaware Code. Section 81-303(a) says that, in performing their duties, officers and executive board members must exercise the degree of care and loyalty required of an officer or director of a corporation organized under Delaware law. It does not mention the business judgment rule or its limits. It incorporates Delaware corporate fiduciary standards by reference, and the business judgment rule would come from that body of law, such as the DGCL and case law. Older versions of the section (2012, 2018) separated declarant-appointed board members from those the declarant did not appoint. The 2012 version also said the standards apply regardless of the association's legal form. The current text I retrieved is truncated and does not clearly show that last sentence. The section applies to common interest communities under DUCIOA, and pre-existing communities may be only partly covered. The section is not specific to homeowners associations, because Chapter 81 covers condominiums, cooperatives and planned communities.",
+                    "topic_keys": [
+                        "fiduciary/business_judgment"
+                    ]
+                }
+            ],
+            "previous_text": "The business judgment rule protects directors who decide carefully, not directors who decide casually. In most states a director who acts in good faith, in what they reasonably believe to be the association's best interests, and on reasonable inquiry is shielded from personal liability for a decision that later proves wrong.\n\nNotice what the protection rewards: process, not outcome. A board that reviews the reserve study, obtains competent bids, asks questions, and records its reasoning is well positioned even if the roof still fails early. A board that decides the same question in a hallway conversation has no record to point to.\n\nThe protection has boundaries. It does not cover acts outside our authority, decisions made despite an undisclosed conflict, disregard of our {docs_abbrev} or a statute, or inaction in the face of a known hazard. Nor does it protect a decision no informed board could have reached.\n\nThe working rule for us: before a consequential vote, ask what a careful board would want to know, obtain it, and record what we relied on. Confirm how {state} formulates the standard, since the phrasing and the degree of deference courts extend to association boards differ meaningfully among states.",
+            "canonical_text": "The business judgment rule protects directors who decide carefully, not directors who decide casually. In most states a director who acts in good faith, in what they reasonably believe to be the association's best interests, and on reasonable inquiry is shielded from personal liability for a decision that later proves wrong.\n\nNotice what the protection rewards: process, not outcome. A board that reviews the reserve study, obtains competent bids, asks questions, and records its reasoning is well positioned even if the roof still fails early. A board that decides the same question in a hallway conversation has no record to point to.\n\nThe protection has boundaries. It does not cover acts outside our authority, decisions made despite an undisclosed conflict, disregard of our {docs_abbrev} or a statute, or inaction in the face of a known hazard. Nor does it protect a decision no informed board could have reached.\n\nThe working rule for us: before a consequential vote, ask what a careful board would want to know, obtain it, and record what we relied on. Confirm how {state} formulates the standard, since the phrasing and the degree of deference courts extend to association boards differ meaningfully among states.",
+            "superseded_record_id": "",
+            "recommended_text": "The business judgment rule protects directors who decide carefully, not directors who decide casually. Courts generally shield a director from personal liability for a decision that later proves wrong if the director acted:\n\n- in good faith,\n- in what the director reasonably believed to be the association's best interests, and\n- after reasonable inquiry.\n\nNotice what the protection rewards: process, not outcome. A board that reviews the reserve study, obtains competent bids, asks questions, and records its reasoning is well positioned even if the roof still fails early. A board that decides the same question in a hallway conversation has no record to point to.\n\nThe protection has boundaries. It generally does not cover acts outside our authority, decisions tainted by an undisclosed conflict, disregard of our {docs_abbrev} or a statute, or inaction in the face of a known hazard. Nor does it protect a decision no informed board could have reached.\n\n{ifThen(incorporated, \"Because we are incorporated, DUCIOA \u00a7 81-326 provides that, as a Delaware corporation, we are also governed by Title 8 of the Delaware Code wherever it does not conflict with DUCIOA. Our counsel should consider both when assessing a director's exposure. \")}Our working rule is simple. Before a consequential vote, we ask what a careful board would want to know, obtain it, and record what we relied on. Delaware case law shapes how much deference courts give association boards, so we ask our attorney before relying on the rule in a contested matter.",
+            "accepted_text": "The business judgment rule protects directors who decide carefully, not directors who decide casually. Courts generally shield a director from personal liability for a decision that later proves wrong if the director acted:\n\n- in good faith,\n- in what the director reasonably believed to be the association's best interests, and\n- after reasonable inquiry.\n\nNotice what the protection rewards: process, not outcome. A board that reviews the reserve study, obtains competent bids, asks questions, and records its reasoning is well positioned even if the roof still fails early. A board that decides the same question in a hallway conversation has no record to point to.\n\nThe protection has boundaries. It generally does not cover acts outside our authority, decisions tainted by an undisclosed conflict, disregard of our {docs_abbrev} or a statute, or inaction in the face of a known hazard. Nor does it protect a decision no informed board could have reached.\n\n{ifThen(incorporated, \"Because we are incorporated, DUCIOA \u00a7 81-326 provides that, as a Delaware corporation, we are also governed by Title 8 of the Delaware Code wherever it does not conflict with DUCIOA. Our counsel should consider both when assessing a director's exposure. \")}Our working rule is simple. Before a consequential vote, we ask what a careful board would want to know, obtain it, and record what we relied on. Delaware case law shapes how much deference courts give association boards, so we ask our attorney before relying on the rule in a contested matter.",
+            "adaptive_topic_parameters": {
+                "target_length_words_max": 250,
+                "search_terms_reference": [
+                    "business judgment rule",
+                    "director liability",
+                    "good faith",
+                    "ordinarily prudent person",
+                    "board of directors",
+                    "discharging the duties of a director",
+                    "reasonably believes to be in the best interests"
+                ],
+                "topic_description_reference": "Business judgment rule protection and its limits"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.3,
+            "ai_self_confidence": 0.35,
+            "ai_self_confidence_reason": "The supplied excerpt does not contain \u00a7 81-303(a)'s standard-of-care text, so the business judgment rule content rests on general knowledge, though \u00a7 81-326 directly supports the Title 8 point.",
+            "grounding_overridden": false,
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "author"
+            },
+            "reviewed_at": "2026-10-05T14:28:11-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": true,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ],
+            "applied_at": "2026-10-05T14:28:22-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
+        },
+        {
+            "record_id": "chk_2aeb81e2330df203cbfc",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-05T14:22:40-07:00",
+            "jurisdiction": "us/de",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "meetings/member_participation",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/meetings/member_participation.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "25 Del. C. \u00a7 81-308",
+                    "consulted_at": "2026-10-05T14:22:13-07:00",
+                    "source_index": 24,
+                    "url": "https://delcode.delaware.gov/title25/c081/sc03",
+                    "snapshot_hash": "a92b63d793df2707d3aa6ffd5631837072a607787673715f5e41e45f004a9b50",
+                    "notes": "Found by reading the whole document at delcode.delaware.gov.",
+                    "topic_keys": [
+                        "meetings/member_participation"
+                    ]
+                },
+                {
+                    "citation": "25 Del. C. \u00a7 81-308A",
+                    "consulted_at": "2026-10-05T14:22:13-07:00",
+                    "source_index": 25,
+                    "url": "https://delcode.delaware.gov/title25/c081/sc03",
+                    "snapshot_hash": "bfafa94a050e22c323274b9b7ac872058b9d3894caecb505bcd9c6756dfdccf4",
+                    "notes": "Found by reading the whole document at delcode.delaware.gov.",
+                    "topic_keys": [
+                        "meetings/member_participation",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings"
+                    ]
+                }
+            ],
+            "previous_text": "Members are generally entitled to attend open board meetings and, in many states, to address the board during a designated period. Treat that as a feature rather than an obstacle: a board that hears objections early usually avoids litigating them later.\n\nSet the ground rules in advance and apply them evenly. A stated time limit per speaker, a total time for member comment, a sign-up procedure, and a rule that comments are addressed to the board rather than to other members will handle almost every meeting. Announce the rules at the start so that enforcing them does not look personal.\n\nUnderstand the limit on what follows. In many states the board may listen to a matter raised from the floor but may not act on an item that was not on the agenda, except in narrow circumstances such as a genuine emergency or a brief response to a member's question. The right answer to an unexpected proposal is usually to place it on the next agenda.\n\nMembers generally have no right to participate in executive session, and the attendance right does not extend to committee meetings unless our documents or the statute say so. Confirm the notice, agenda, comment, and remote-access requirements in {state}, and check whether our {docs_abbrev} grants members more.",
+            "canonical_text": "Members are generally entitled to attend open board meetings and, in many states, to address the board during a designated period. Treat that as a feature rather than an obstacle: a board that hears objections early usually avoids litigating them later.\n\nSet the ground rules in advance and apply them evenly. A stated time limit per speaker, a total time for member comment, a sign-up procedure, and a rule that comments are addressed to the board rather than to other members will handle almost every meeting. Announce the rules at the start so that enforcing them does not look personal.\n\nUnderstand the limit on what follows. In many states the board may listen to a matter raised from the floor but may not act on an item that was not on the agenda, except in narrow circumstances such as a genuine emergency or a brief response to a member's question. The right answer to an unexpected proposal is usually to place it on the next agenda.\n\nMembers generally have no right to participate in executive session, and the attendance right does not extend to committee meetings unless our documents or the statute say so. Confirm the notice, agenda, comment, and remote-access requirements in {state}, and check whether our {docs_abbrev} grants members more.",
+            "superseded_record_id": "",
+            "recommended_text": "Delaware law gives us, as owners, a real voice at meetings. Under 25 Del. C. \u00a7 81-308A(c), executive board meetings are open to unit owners except for executive sessions.{ifThenElse(yearsSince(yr_assn) > 2, \"\", \" That open-meeting requirement begins once the period of declarant (developer) control ends.\")}\n\nEvery board meeting notice must include an opportunity for owners to comment to the board on any matter affecting the community (\u00a7 81-308A(b)). At owner meetings, owners must have a reasonable opportunity to comment regardless of the agenda (\u00a7 81-308).\n\nWhen the board meets by phone or video, owners must be able to hear the discussion and offer comments (\u00a7 81-308A(e)). Materials sent to directors before a meeting must be made reasonably available to owners at the same time. Unapproved minutes and executive-session materials are the exception (\u00a7 81-308A(d)).\n\nTreat comment as a feature: objections heard early rarely become lawsuits.\n\nBecause the law requires a \"reasonable\" opportunity, evenhanded ground rules are appropriate. As best practice, we should:\n\n- set a time limit for each speaker and a total comment period,\n- use a sign-up sheet, and\n- ask that remarks be addressed to the board.\n\nAnnounce the rules at the start of each meeting so enforcing them never looks personal.\n\nParticipation has limits. Under \u00a7 81-308A(c), owners may not attend executive sessions held for these purposes:\n\n- consulting counsel about, or discussing, litigation, mediation, arbitration, administrative proceedings, or contract matters,\n- labor or personnel matters,\n- contract negotiations where premature disclosure would disadvantage us, and\n- owner complaints or alleged violations where public knowledge would violate the owner's privacy.\n\nAt a special owner meeting, only matters described in the notice may be considered. At other owner meetings, the president may add agenda items only if no owner present objects (\u00a7 81-308).\n\nThe statute does not address committee meetings, so check our {docs_abbrev}. When an unexpected proposal comes from the floor, the usual answer is to place it on the next agenda.",
+            "accepted_text": "Delaware law gives us, as owners, a real voice at meetings. Under 25 Del. C. \u00a7 81-308A(c), executive board meetings are open to unit owners except for executive sessions.{ifThenElse(yearsSince(yr_assn) > 2, \"\", \" That open-meeting requirement begins once the period of declarant (developer) control ends.\")}\n\nEvery board meeting notice must include an opportunity for owners to comment to the board on any matter affecting the community (\u00a7 81-308A(b)). At owner meetings, owners must have a reasonable opportunity to comment regardless of the agenda (\u00a7 81-308).\n\nWhen the board meets by phone or video, owners must be able to hear the discussion and offer comments (\u00a7 81-308A(e)). Materials sent to directors before a meeting must be made reasonably available to owners at the same time. Unapproved minutes and executive-session materials are the exception (\u00a7 81-308A(d)).\n\nTreat comment as a feature: objections heard early rarely become lawsuits.\n\nBecause the law requires a \"reasonable\" opportunity, evenhanded ground rules are appropriate. As best practice, we should:\n\n- set a time limit for each speaker and a total comment period,\n- use a sign-up sheet, and\n- ask that remarks be addressed to the board.\n\nAnnounce the rules at the start of each meeting so enforcing them never looks personal.\n\nParticipation has limits. Under \u00a7 81-308A(c), owners may not attend executive sessions held for these purposes:\n\n- consulting counsel about, or discussing, litigation, mediation, arbitration, administrative proceedings, or contract matters,\n- labor or personnel matters,\n- contract negotiations where premature disclosure would disadvantage us, and\n- owner complaints or alleged violations where public knowledge would violate the owner's privacy.\n\nAt a special owner meeting, only matters described in the notice may be considered. At other owner meetings, the president may add agenda items only if no owner present objects (\u00a7 81-308).\n\nThe statute does not address committee meetings, so check our {docs_abbrev}. When an unexpected proposal comes from the floor, the usual answer is to place it on the next agenda.",
+            "adaptive_topic_parameters": {
+                "target_length_words_max": 300,
+                "must_include": [
+                    "Succinct description of members rights and opportunity to be heard, limits on participation."
+                ],
+                "must_avoid": [
+                    "Meeting topics covered elsewhere."
+                ],
+                "search_terms_reference": [
+                    "right to attend",
+                    "right to speak",
+                    "meetings shall be open to all members",
+                    "reasonable opportunity to be heard",
+                    "designated period for owner comment",
+                    "prior to a vote on an agenda item",
+                    "rules governing member comments",
+                    "subject to reasonable rules of order",
+                    "before board action is taken"
+                ],
+                "topic_description_reference": "Member rights to attend and speak at open meetings"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.3,
+            "ai_self_confidence": 0.85,
+            "ai_self_confidence_reason": "All legal claims are drawn directly from the supplied texts of \u00a7\u00a7 81-308 and 81-308A; committee and ground-rule points are framed as best practice.",
+            "grounding_overridden": false,
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "author"
+            },
+            "reviewed_at": "2026-10-05T14:28:11-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": true,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ],
+            "applied_at": "2026-10-05T14:28:22-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
+        },
+        {
+            "record_id": "chk_f7786cdbfdad60713336",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-05T14:22:57-07:00",
+            "jurisdiction": "us/de",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "meetings/notice_requirement",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/meetings/notice_requirement.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "25 Del. C. \u00a7 81-308A",
+                    "consulted_at": "2026-10-05T14:22:13-07:00",
+                    "source_index": 25,
+                    "url": "https://delcode.delaware.gov/title25/c081/sc03",
+                    "snapshot_hash": "bfafa94a050e22c323274b9b7ac872058b9d3894caecb505bcd9c6756dfdccf4",
+                    "notes": "Found by reading the whole document at delcode.delaware.gov.",
+                    "topic_keys": [
+                        "meetings/member_participation",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings"
+                    ]
+                }
+            ],
+            "previous_text": "A board meeting is valid only if the required notice went out correctly. Notice should state the date, time, and place \u2014 or the electronic access information \u2014 and, in most states, be accompanied by an agenda identifying the items to be considered.\n\nTwo details cause most problems. The first is the delivery method: posting, mail, email, or a website may each be required or merely permitted depending on the statute and our {docs_abbrev}, and a method that is convenient is not necessarily sufficient. The second is the deadline, which is typically counted in days before the meeting and does not bend for scheduling pressure.\n\nEmergency meetings are the recognized exception, and they are narrower than boards assume. An emergency generally means a circumstance requiring immediate action that could not have been reasonably foreseen, not a decision the board would prefer to make quickly. Where we use that route, record the nature of the emergency in the minutes.\n\nKeep proof. A dated copy of the notice and agenda, plus a record of how and when they were delivered, resolves most later challenges. Confirm the current notice period, agenda, and delivery requirements in {state} before scheduling, and follow our {docs_abbrev} where it demands more.",
+            "canonical_text": "A board meeting is valid only if the required notice went out correctly. Notice should state the date, time, and place \u2014 or the electronic access information \u2014 and, in most states, be accompanied by an agenda identifying the items to be considered.\n\nTwo details cause most problems. The first is the delivery method: posting, mail, email, or a website may each be required or merely permitted depending on the statute and our {docs_abbrev}, and a method that is convenient is not necessarily sufficient. The second is the deadline, which is typically counted in days before the meeting and does not bend for scheduling pressure.\n\nEmergency meetings are the recognized exception, and they are narrower than boards assume. An emergency generally means a circumstance requiring immediate action that could not have been reasonably foreseen, not a decision the board would prefer to make quickly. Where we use that route, record the nature of the emergency in the minutes.\n\nKeep proof. A dated copy of the notice and agenda, plus a record of how and when they were delivered, resolves most later challenges. Confirm the current notice period, agenda, and delivery requirements in {state} before scheduling, and follow our {docs_abbrev} where it demands more.",
+            "superseded_record_id": "",
+            "recommended_text": "Under 25 Del. C. \u00a7 81-308A(b), our secretary, or the officer our bylaws designate, must deliver notice of every regular and special board meeting to each unit owner *not fewer than 10 nor more than 60 days* before the meeting. Owners must receive notice no later than directors do.\n\nDelivery may use any method authorized by \u00a7 81-127. Before relying on email, posting, or a website, confirm that the method appears in \u00a7 81-127 and that our {docs_abbrev} don't require something more.\n\nThe notice must state:\n- the time and place of the meeting;\n- the items on the agenda; and\n- an opportunity for owners to comment to the board on any matter affecting the community.\n\nIf the board will meet by telephone, video, or another electronic method, the notice must say so (\u00a7 81-308A(e)). Unless the meeting is an executive session, the notice must also explain how owners can participate, either directly or at a central location or conference connection. This applies unless our declaration or bylaws provide otherwise.\n\nThe statute allows two exceptions to separate notice:\n- A meeting identified in a schedule of meetings already distributed to owners needs no further notice.\n- Emergency meetings may be held without prior notice.\n\nThe statute does not define \"emergency,\" so it is best practice to read the term narrowly. Treat it as a situation requiring immediate action that could not reasonably have been foreseen, not a decision we would simply prefer to make quickly. When we use this route, record the nature of the emergency in the minutes.\n\nAny materials sent to directors before a meeting must be made reasonably available to owners at the same time (\u00a7 81-308A(d)). Unapproved minutes and executive-session materials are excluded.\n\nKeep proof. A dated copy of each notice and agenda, plus a record of how and when it was delivered, such as an affidavit of mailing or posting, resolves most later challenges.",
+            "accepted_text": "Under 25 Del. C. \u00a7 81-308A(b), our secretary, or the officer our bylaws designate, must deliver notice of every regular and special board meeting to each unit owner *not fewer than 10 nor more than 60 days* before the meeting. Owners must receive notice no later than directors do.\n\nDelivery may use any method authorized by \u00a7 81-127. Before relying on email, posting, or a website, confirm that the method appears in \u00a7 81-127 and that our {docs_abbrev} don't require something more.\n\nThe notice must state:\n- the time and place of the meeting;\n- the items on the agenda; and\n- an opportunity for owners to comment to the board on any matter affecting the community.\n\nIf the board will meet by telephone, video, or another electronic method, the notice must say so (\u00a7 81-308A(e)). Unless the meeting is an executive session, the notice must also explain how owners can participate, either directly or at a central location or conference connection. This applies unless our declaration or bylaws provide otherwise.\n\nThe statute allows two exceptions to separate notice:\n- A meeting identified in a schedule of meetings already distributed to owners needs no further notice.\n- Emergency meetings may be held without prior notice.\n\nThe statute does not define \"emergency,\" so it is best practice to read the term narrowly. Treat it as a situation requiring immediate action that could not reasonably have been foreseen, not a decision we would simply prefer to make quickly. When we use this route, record the nature of the emergency in the minutes.\n\nAny materials sent to directors before a meeting must be made reasonably available to owners at the same time (\u00a7 81-308A(d)). Unapproved minutes and executive-session materials are excluded.\n\nKeep proof. A dated copy of each notice and agenda, plus a record of how and when it was delivered, such as an affidavit of mailing or posting, resolves most later challenges.",
+            "adaptive_topic_parameters": {
+                "target_length_words_max": 300,
+                "search_terms_reference": [
+                    "notice of the meeting",
+                    "notice of a board meeting",
+                    "at least ten days before the meeting",
+                    "days before the meeting",
+                    "hand delivery or first-class mail",
+                    "notice by electronic mail",
+                    "posted on the association website",
+                    "time date and location of the meeting",
+                    "emergency meeting without notice",
+                    "notice shall state",
+                    "affidavit of mailing or posting"
+                ],
+                "topic_description_reference": "Required advance notice period and delivery method for board meetings"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.3,
+            "ai_self_confidence": 0.75,
+            "ai_self_confidence_reason": "Notice period, content, exceptions, and electronic-meeting rules come directly from the \u00a7 81-308A excerpt, but \u00a7 81-127 delivery methods and DUCIOA applicability were not supplied.",
+            "grounding_overridden": false,
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "author"
+            },
+            "reviewed_at": "2026-10-05T14:28:11-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": true,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ],
+            "applied_at": "2026-10-05T14:28:22-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
+        },
+        {
+            "record_id": "chk_5bc0cc216a510a28e993",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-05T14:23:32-07:00",
+            "jurisdiction": "us/de",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "reserves/study_requirement",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/reserves/study_requirement.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "25 Del. C. \u00a7 81-315 (Assessments for common expenses), read with the 'reserve study' definition in 25 Del. C. \u00a7 81-103",
+                    "consulted_at": "2026-10-05T14:22:57-07:00",
+                    "source_index": 20,
+                    "url": "https://attorneygeneral.delaware.gov/wp-content/uploads/sites/50/2022/02/DUCIOA-with-links-to-sections_01_26_22.pdf",
+                    "snapshot_hash": "f65a0cc5159807b88ce5cb02475654a955c612cfc8f06bf478054a83a554bb0c",
+                    "notes": "I could not retrieve the official delcode.delaware.gov page, so the URL is Justia's 2025 reproduction of the codified section. Section 81-315 requires condominium and cooperative budgets to include a reserve line item sufficient to reach the level of funding in the reserve study. It sets minimum budget percentages (15%, 10% or 5%, depending on how many listed systems the board maintains) that apply if the association has no current reserve study. The search snippets I retrieved show no fixed-interval mandate. They show 'current' is defined in \u00a7 81-103 as performed or updated within the last 5 years by independent engineering, architectural or construction contractors or other qualified persons. That definition covers the remaining useful life and replacement cost of each common-element system and component. I saw \u00a7 81-103 only in a 2017 Justia snippet and the AG's 2021 compilation, not as a current page. The duty applies to condominiums and cooperatives, not to other planned communities. Senate Bill 352 (legis.delaware.gov) proposes changes to reserve-study timing, inspections and frequency. I did not confirm whether it was enacted or is reflected in the current code, so check the official code for any post-2025 amendments.",
+                    "topic_keys": [
+                        "reserves/study_requirement"
+                    ]
+                }
+            ],
+            "previous_text": "A reserve study inventories the components ours is obligated to repair or replace, estimates their remaining useful life and replacement cost, and models the contributions needed to fund them. It is the analytical foundation for both our budget and our reserve disclosures.\n\nCAI's national standards describe reserve studies by level of service: a full study that builds the component inventory and includes an on-site inspection, an update with a site visit, and an update without one. The common practice pattern \u2014 and the one many states codify \u2014 is a full study or site inspection at longer intervals, lighter updates in between, and board review every year. Even where no statute compels a study, a current one is what allows directors to show they acted on information rather than assumption.\n\nThe study should also state the funding goal it assumes. Whether we target baseline funding (keeping the balance above zero), threshold funding (holding a set floor), or full funding (matching accumulated deterioration), that choice drives the contribution figure and belongs in our budget discussion, along with the percent-funded measure the study reports.\n\nScope matters as much as frequency. The study should cover what our {docs_abbrev} makes us responsible for, which is not always what members assume, and it should be prepared by someone competent to assess both condition and cost. Update it after events that change the assumptions: a major repair, a casualty loss, a significant cost shift, or the discovery of an unanticipated component condition.\n\nDirectors are generally entitled to rely on qualified professionals, so record in the minutes the study we received, who prepared it, and the funding decision we based on it.\n\nReview the study annually and connect it to the budget in the same cycle, so the contribution we adopt and the figures we disclose come from the same source. Confirm the study, inspection, and review requirements that apply in {state}.",
+            "canonical_text": "A reserve study inventories the components ours is obligated to repair or replace, estimates their remaining useful life and replacement cost, and models the contributions needed to fund them. It is the analytical foundation for both our budget and our reserve disclosures.\n\nCAI's national standards describe reserve studies by level of service: a full study that builds the component inventory and includes an on-site inspection, an update with a site visit, and an update without one. The common practice pattern \u2014 and the one many states codify \u2014 is a full study or site inspection at longer intervals, lighter updates in between, and board review every year. Even where no statute compels a study, a current one is what allows directors to show they acted on information rather than assumption.\n\nThe study should also state the funding goal it assumes. Whether we target baseline funding (keeping the balance above zero), threshold funding (holding a set floor), or full funding (matching accumulated deterioration), that choice drives the contribution figure and belongs in our budget discussion, along with the percent-funded measure the study reports.\n\nScope matters as much as frequency. The study should cover what our {docs_abbrev} makes us responsible for, which is not always what members assume, and it should be prepared by someone competent to assess both condition and cost. Update it after events that change the assumptions: a major repair, a casualty loss, a significant cost shift, or the discovery of an unanticipated component condition.\n\nDirectors are generally entitled to rely on qualified professionals, so record in the minutes the study we received, who prepared it, and the funding decision we based on it.\n\nReview the study annually and connect it to the budget in the same cycle, so the contribution we adopt and the figures we disclose come from the same source. Confirm the study, inspection, and review requirements that apply in {state}.",
+            "superseded_record_id": "",
+            "recommended_text": "A reserve study inventories the components we must repair or replace, estimates their remaining useful life and replacement cost, and models the contributions needed to fund them. In Delaware, \"reserve study\" is a defined term in 25 Del. C. \u00a7 81-103, and \u00a7 81-315 ties our annual budget directly to it.\n\n{ifThenElse(hasText(assn_type, \"ondo\"), \"Because ours is a \" + assn_type + \", \u00a7 81-315(a)(2) requires the budget we adopt each year to include a line item paying into the repair and replacement reserve. That payment must be enough to reach the funding level noted in the reserve study, or to keep the reserve at that level. The statute also sets minimum percentages of the annual budget for the reserve: 15% if the board maintains, repairs, and replaces four or more of the listed components, 10% for three, and 5% for two or fewer. The listed components are hallways, stairwells, management offices, roofs, windows, exterior walls, elevators, HVAC systems, pools, exercise facilities, clubhouses, parking garages, vehicle-bearing masonry bridges, bulkheads, and docks. Those percentages are expressly the floor whenever we lack a current reserve study. If our accountant certifies that the reserve exceeds full funding, the board must refund or credit the surplus to owners.\", ifThenElse(hasText(assn_type, \"oop\"), \"Because ours is a \" + assn_type + \", \u00a7 81-315(a)(2) requires the budget we adopt each year to include a line item paying into the repair and replacement reserve. That payment must be enough to reach the funding level noted in the reserve study, or to keep the reserve at that level. The statute also sets minimum percentages of the annual budget for the reserve: 15% if the board maintains, repairs, and replaces four or more of the listed components, 10% for three, and 5% for two or fewer. The listed components are hallways, stairwells, management offices, roofs, windows, exterior walls, elevators, HVAC systems, pools, exercise facilities, clubhouses, parking garages, vehicle-bearing masonry bridges, bulkheads, and docks. Those percentages are expressly the floor whenever we lack a current reserve study. If our accountant certifies that the reserve exceeds full funding, the board must refund or credit the surplus to owners.\", \"The reserve line item and minimum-percentage rules in \u00a7 81-315(a)(2) are written for condominiums and cooperatives. Even so, budgeting a reserve contribution that matches what a current study recommends is sound practice for ours.\"))}{ifThenElse(yearsSince(yr_assn) > 2, \"\", \" Until the association makes its first common expense assessment, \u00a7 81-315(a)(1) requires the declarant (the developer) to pay all common expenses. For a condominium or cooperative, the declarant must also pay all sums needed to fully fund the repair and replacement reserve until then.\")}\n\nKeeping the study current is the board's job. A common practice is a full study with an on-site inspection at longer intervals, lighter updates in between, and board review every year. Confirm with counsel what makes a study \"current\" under \u00a7 81-103's definition.\n\nThe study should state the funding goal it assumes. That goal might be baseline funding (keeping the balance above zero), threshold funding (holding a set floor), or full funding (matching accumulated deterioration). The choice drives the contribution figure and belongs in our budget discussion, along with the percent-funded measure the study reports.\n\nScope matters as much as frequency. The study should cover everything our declaration makes us responsible for, which is not always what members assume. Someone competent to assess both condition and cost should prepare it.\n\nUpdate the study after events that change its assumptions, such as:\n\n- a major repair\n- a casualty loss\n- a significant cost shift\n- the discovery of an unexpected component condition\n\nDirectors are generally entitled to rely on qualified professionals. Record in the minutes which study we received, who prepared it, and the funding decision we based on it.\n\nReview the study each year in the same cycle as the budget. That way, the reserve contribution we adopt and the figures we disclose come from the same source.",
+            "accepted_text": "A reserve study inventories the components we must repair or replace, estimates their remaining useful life and replacement cost, and models the contributions needed to fund them. In Delaware, \"reserve study\" is a defined term in 25 Del. C. \u00a7 81-103, and \u00a7 81-315 ties our annual budget directly to it.\n\n{ifThenElse(hasText(assn_type, \"ondo\"), \"Because ours is a \" + assn_type + \", \u00a7 81-315(a)(2) requires the budget we adopt each year to include a line item paying into the repair and replacement reserve. That payment must be enough to reach the funding level noted in the reserve study, or to keep the reserve at that level. The statute also sets minimum percentages of the annual budget for the reserve: 15% if the board maintains, repairs, and replaces four or more of the listed components, 10% for three, and 5% for two or fewer. The listed components are hallways, stairwells, management offices, roofs, windows, exterior walls, elevators, HVAC systems, pools, exercise facilities, clubhouses, parking garages, vehicle-bearing masonry bridges, bulkheads, and docks. Those percentages are expressly the floor whenever we lack a current reserve study. If our accountant certifies that the reserve exceeds full funding, the board must refund or credit the surplus to owners.\", ifThenElse(hasText(assn_type, \"oop\"), \"Because ours is a \" + assn_type + \", \u00a7 81-315(a)(2) requires the budget we adopt each year to include a line item paying into the repair and replacement reserve. That payment must be enough to reach the funding level noted in the reserve study, or to keep the reserve at that level. The statute also sets minimum percentages of the annual budget for the reserve: 15% if the board maintains, repairs, and replaces four or more of the listed components, 10% for three, and 5% for two or fewer. The listed components are hallways, stairwells, management offices, roofs, windows, exterior walls, elevators, HVAC systems, pools, exercise facilities, clubhouses, parking garages, vehicle-bearing masonry bridges, bulkheads, and docks. Those percentages are expressly the floor whenever we lack a current reserve study. If our accountant certifies that the reserve exceeds full funding, the board must refund or credit the surplus to owners.\", \"The reserve line item and minimum-percentage rules in \u00a7 81-315(a)(2) are written for condominiums and cooperatives. Even so, budgeting a reserve contribution that matches what a current study recommends is sound practice for ours.\"))}{ifThenElse(yearsSince(yr_assn) > 2, \"\", \" Until the association makes its first common expense assessment, \u00a7 81-315(a)(1) requires the declarant (the developer) to pay all common expenses. For a condominium or cooperative, the declarant must also pay all sums needed to fully fund the repair and replacement reserve until then.\")}\n\nKeeping the study current is the board's job. A common practice is a full study with an on-site inspection at longer intervals, lighter updates in between, and board review every year. Confirm with counsel what makes a study \"current\" under \u00a7 81-103's definition.\n\nThe study should state the funding goal it assumes. That goal might be baseline funding (keeping the balance above zero), threshold funding (holding a set floor), or full funding (matching accumulated deterioration). The choice drives the contribution figure and belongs in our budget discussion, along with the percent-funded measure the study reports.\n\nScope matters as much as frequency. The study should cover everything our declaration makes us responsible for, which is not always what members assume. Someone competent to assess both condition and cost should prepare it.\n\nUpdate the study after events that change its assumptions, such as:\n\n- a major repair\n- a casualty loss\n- a significant cost shift\n- the discovery of an unexpected component condition\n\nDirectors are generally entitled to rely on qualified professionals. Record in the minutes which study we received, who prepared it, and the funding decision we based on it.\n\nReview the study each year in the same cycle as the budget. That way, the reserve contribution we adopt and the figures we disclose come from the same source.",
+            "adaptive_topic_parameters": {
+                "search_terms_reference": [
+                    "structural integrity reserve study",
+                    "reserve analysis",
+                    "reserve study",
+                    "study of the reserves",
+                    "conducted at least once every three years",
+                    "qualifications of the person preparing the study",
+                    "identification of common element components",
+                    "estimated cost of repair or replacement of components",
+                    "date of the last reserve study",
+                    "on-site inspection of components",
+                    "scope of the study"
+                ],
+                "topic_description_reference": "Mandatory reserve study frequency and scope"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.62,
+            "ai_self_confidence": 0.62,
+            "ai_self_confidence_reason": "Section 81-315 is directly excerpted, but the \u00a7 81-103 \"reserve study\" definition was truncated, so frequency and scope details rest on best practice rather than the supplied text.",
+            "grounding_overridden": false,
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "author"
+            },
+            "reviewed_at": "2026-10-05T14:23:33-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": true,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ],
+            "applied_at": "2026-10-05T14:23:34-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         }
     ],
-    "updated_at": "2026-10-12T01:05:19-07:00",
+    "draft_plan": {
+        "planned": 1,
+        "skipped_current": 30,
+        "skipped_no_source": 4,
+        "drafted": 1,
+        "only_missing": true
+    },
+    "updated_at": "2026-10-12T11:28:43-07:00",
     "sources_fingerprint": "a8781a25c169ae70d3ca74632aa3dae68fdf180f151374f18d725cbcaa024afe",
     "evidence_fingerprint": "f6c25abb305a4dd0720d73b811a130faf8967c7f1edc29134f3a64dd0f9706f9"
 }

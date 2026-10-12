@@ -982,6 +982,14 @@ function sourceOfficialUrlBuilders(): array
             if (!preg_match('/^(\d{1,3})\.(\d+[A-Za-z]?)$/', $section, $m)) return '';
             return 'https://www.leg.state.nv.us/NRS/NRS-' . $m[1] . '.html#NRS' . $m[1] . 'Sec' . $m[2];
         },
+        // District of Columbia — the Council's per-section page. Added 2026-10-12: 24 of 27 DC sources pointed at a law
+        // firm's Condominium Act PDFs, and the firm took six of them down (HTTP 404). §§ 42-1903.03, .08 and .12 each
+        // answered here with their own text; three DC sources already used this shape.
+        'us/dc' => static function (string $citation, string $section): string {
+            if (!preg_match('/\bD\.?\s*C\.?\s+(?:Official\s+)?Code\b/i', $citation)) return '';
+            if (!preg_match('/^\d{1,2}[A-Za-z]?-\d{3,4}(?:\.\d{1,3}[A-Za-z]?)?$/', $section)) return '';
+            return 'https://code.dccouncil.gov/us/dc/council/code/sections/' . $section;
+        },
         // North Carolina — per-section HTML. The chapter page all 9 stored sources point at is
         // a table of section headings, which is why 8 of them screen as a citation list. Use
         // the HTML form, not the PDF: the PDF of the same section carries the heading and no
@@ -4640,6 +4648,50 @@ function sourceDiscoveryRecordPublisherProbe(string $jKey, string $layer, array 
 
     $rules['source_discovery'] = $discovery;
     return saveRulesJson($jKey, $layer, $rules);
+}
+
+/** Official sources reading correctly that prove a state's official site is readable after all. */
+const LEARNED_GATE_LIFT_MIN_OFFICIAL_OK = 2;
+
+/**
+ * Lifts a LEARNED "secondary only" gate once the state's official site proves readable: at least two active sources
+ * on official hosts screen ok. The gate was learned from one failed attempt (ten states on 2026-09-29/30) and nothing
+ * revisited it, so the official upgrade stayed blocked and every search was confined to one law-firm or publisher
+ * site — District of Columbia's searched only a firm whose Condominium Act PDFs then went dead (2026-10-12), while
+ * code.dccouncil.gov read fine. The publisher is kept as a fallback; a gate a person set (no `learned`) is never
+ * touched. Free. Returns the reason when it lifted the gate, else ''.
+ */
+function sourceDiscoveryRevisitLearnedGate(string $jKey, string $layer, bool $dryRun = false): string
+{
+    $rules = loadRulesJson($jKey, $layer);
+    $discovery = is_array($rules['source_discovery'] ?? null) ? $rules['source_discovery'] : [];
+    if (jurisdictionAuthorityPreference($jKey, $rules) !== 'secondary_only' || empty($discovery['learned'])) return '';
+
+    $officialOk = [];
+    foreach ((array)($rules['sources'] ?? []) as $s) {
+        if (!is_array($s) || (string)($s['admission_status'] ?? '') === 'rejected' || (string)($s['link_status'] ?? '') !== 'ok') continue;
+        $host = strtolower((string)(parse_url(trim((string)(explode('|', (string)($s['url'] ?? ''))[0] ?? '')), PHP_URL_HOST) ?: ''));
+        if ($host !== '' && sourceDiscoveryIsLikelyOfficialHost($host)) $officialOk[$host] = ($officialOk[$host] ?? 0) + 1;
+    }
+    $count = array_sum($officialOk);
+    if ($count < LEARNED_GATE_LIFT_MIN_OFFICIAL_OK) return '';
+
+    $reason = $count . ' source(s) on the official site (' . implode(', ', array_keys($officialOk)) . ') read correctly, so it can be read by software after all.';
+    if ($dryRun) return $reason;
+    $lifted = updateRulesJson($jKey, $layer, static function (array &$rules) use ($reason) {
+        $d = (array)($rules['source_discovery'] ?? []);
+        if (($d['authority_preference'] ?? '') !== 'secondary_only' || empty($d['learned'])) return false;
+        $d['publisher_fallback'] = ['hosts' => array_values((array)($d['search_domains'] ?? [])), 'recorded_on' => (string)($d['recorded_on'] ?? '')];
+        $d['gate_lifted'] = ['on' => date('Y-m-d'), 'reason' => $reason, 'previous_reason' => (string)($d['reason'] ?? '')];
+        $d['authority_preference'] = 'official_first';
+        unset($d['search_domains']);
+        $d['reason'] = 'Official pages first. ' . $reason;
+        $rules['source_discovery'] = $d;
+        return true;
+    });
+    if (!$lifted) return '';
+    if (!str_starts_with($jKey, 'test/')) appendAuditLog('learnedGateLifted', ['jurisdiction' => $jKey, 'layer' => $layer, 'reason' => $reason]);
+    return $reason;
 }
 
 function sourceDiscoveryTopicDefinitions(array $requestedTopicKeys = []): array
@@ -11996,6 +12048,13 @@ switch ($action) {
             jsonExit(readerReleaseHeld($id, (string)($_SESSION['user_email'] ?? 'admin')));
         }
 
+    case 'readerDismiss': {
+            requireLegalMaint();
+            requireSystemLegalMaint();
+            $id = preg_replace('/[^a-f0-9]/', '', (string)($params['id'] ?? ''));
+            jsonExit(readerDismissIncident($id, (string)($_SESSION['user_email'] ?? 'admin')));
+        }
+
     case 'readerReport': {
             requireLegalMaint();
             $id = preg_replace('/[^a-f0-9]/', '', (string)($params['id'] ?? ''));
@@ -16103,6 +16162,10 @@ switch ($action) {
             foreach (array_keys($jurisdictionKeys) as $jKey) {
                 $jurisdiction = $knownJurisdictions[$jKey] ?? ['key' => $jKey, 'label' => $jKey];
                 $jurisdictionPosition++;
+
+                // A learned "secondary only" gate confines every search to one publisher; it is lifted first when the
+                // official site has since proved readable, so this run searches official pages (free).
+                sourceDiscoveryRevisitLearnedGate((string)$jKey, $layer);
 
                 // Known material before paid searching: a whole act already on file covers many subjects in one
                 // reading, and a subject it covers is then skipped below as already covered.

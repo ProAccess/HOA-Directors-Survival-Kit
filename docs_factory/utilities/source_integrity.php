@@ -764,7 +764,7 @@ function sourceIntegrityCoverageGaps(string $jKey, array $rules, bool $isParalle
                 'topic_key' => '',
                 'citation' => '',
                 'url' => '',
-                'detail' => 'Nothing cites the ' . $acts[$regimeKey] . ' because no search has been aimed at it yet. '
+                'detail' => 'No saved source cites the ' . $acts[$regimeKey] . ' yet: no search has been aimed at it. The act is listed under Governing acts; it just has no sources of its own. '
                     . 'Nothing on file is wrong; the work has not been started. Until it is, guidance for an association governed by '
                     . 'that act rests on the other acts\' provisions or on general guidance.'
                     . ($owedSentence !== '' ? ' ' . $owedSentence : ''),
@@ -1554,6 +1554,18 @@ function sourceReadinessSummary(string $jKey, string $layer = 'system'): array
     // nothing built on them should move (reader_doctor.php).
     foreach (readerIncidentsOpen($jKey, $layer) as $incident) {
         $state = (string)($incident['status'] ?? '');
+        if (!empty($incident['advisory'])) {
+            // Tells a person something; holds nothing, so it never stands in the way of drafting (optional).
+            $steps[] = [
+                'key' => 'reader',
+                'text' => (string)($incident['title'] ?? 'Look at a site problem'),
+                'why' => (string)($incident['explanation'] ?? '') . ' ' . (string)($incident['suggestion'] ?? ''),
+                'needs_person' => true,
+                'optional' => true,
+                'incident' => (string)$incident['id'],
+            ];
+            continue;
+        }
         $steps[] = [
             'key' => 'reader',
             'text' => $state === 'rule_proven' ? 'Approve a reading repair for ' . $incident['host'] : 'Look at a reading problem on ' . $incident['host'],

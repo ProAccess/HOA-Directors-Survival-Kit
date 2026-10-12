@@ -4587,7 +4587,7 @@
             "regimes": [
                 {
                     "key": "condominium",
-                    "label": "Condominiums (D.C. Code Title 42, Chapter 19; the chapter heading, no formal short title retrieved)",
+                    "label": "Condominiums (D.C. Code Title 42, Chapter 19)",
                     "citation_prefix": "D.C. Code § 42-1901.01 et seq. (last section not confirmed from retrieved pages)",
                     "match": {
                         "section_prefixes": [
@@ -4622,7 +4622,8 @@
                         "https://code.dccouncil.gov/us/dc/council/code/titles/42/chapters/19/subchapters/I"
                     ],
                     "text_pages_by": "auto",
-                    "text_pages_on": "2026-10-08T22:20:39-07:00"
+                    "text_pages_on": "2026-10-08T22:20:39-07:00",
+                    "label_original": "Condominiums (D.C. Code Title 42, Chapter 19; the chapter heading, no formal short title retrieved)"
                 },
                 {
                     "key": "cooperative",
@@ -4802,7 +4803,7 @@
             "regimes": [
                 {
                     "key": "condominium",
-                    "label": "Chapter 514B, Condominiums (Hawaii Revised Statutes; the chapter has a section 514B-1 titled \"Short title\", but its wording was not retrieved)",
+                    "label": "Chapter 514B, Condominiums (Hawaii Revised Statutes)",
                     "citation_prefix": "HRS §514B-1 et seq. (the last section number was not confirmed from retrieved pages)",
                     "match": {
                         "section_prefixes": [
@@ -4863,7 +4864,8 @@
                         "https://www.hopb.co/hawaii-condominium-property-act-title-28-chapter-514b"
                     ],
                     "text_pages_by": "auto",
-                    "text_pages_on": "2026-10-09T21:08:10-07:00"
+                    "text_pages_on": "2026-10-09T21:08:10-07:00",
+                    "label_original": "Chapter 514B, Condominiums (Hawaii Revised Statutes; the chapter has a section 514B-1 titled \"Short title\", but its wording was not retrieved)"
                 },
                 {
                     "key": "planned_community",
@@ -4935,7 +4937,7 @@
                 },
                 {
                     "key": "cooperative",
-                    "label": "Cooperative Housing Corporations (HRS Chapter 421I; the chapter has no formal short title)",
+                    "label": "Cooperative Housing Corporations (HRS Chapter 421I)",
                     "citation_prefix": "HRS §421I-1 to §421I-13",
                     "match": {
                         "section_ranges": [
@@ -4994,7 +4996,8 @@
                     ],
                     "text_pages_searched_on": "2026-10-11T18:29:46-07:00",
                     "text_pages_probed_on": "2026-10-11T18:29:46-07:00",
-                    "text_pages_finder": 8
+                    "text_pages_finder": 8,
+                    "label_original": "Cooperative Housing Corporations (HRS Chapter 421I; the chapter has no formal short title)"
                 }
             ],
             "bootstrap": {
@@ -5732,7 +5735,7 @@
             "regimes": [
                 {
                     "key": "condominium",
-                    "label": "Condominiums (Indiana Code Title 32, Article 25). The Justia code page gives no formal short title; \"Indiana Condominium Act\" is only a label used by law-firm and other secondary sites.",
+                    "label": "Condominiums (Indiana Code Title 32, Article 25)",
                     "citation_prefix": "IC 32-25-1-1 through IC 32-25-9 (Chapters 1–9, including 8.5). I did not retrieve the last section number of Chapter 9.",
                     "match": {
                         "section_prefixes": [
@@ -5781,11 +5784,12 @@
                         "https://www.hopb.co/indiana-condominium-act-title-32-article-25"
                     ],
                     "text_pages_by": "auto",
-                    "text_pages_on": "2026-10-09T21:08:33-07:00"
+                    "text_pages_on": "2026-10-09T21:08:33-07:00",
+                    "label_original": "Condominiums (Indiana Code Title 32, Article 25). The Justia code page gives no formal short title; \"Indiana Condominium Act\" is only a label used by law-firm and other secondary sites."
                 },
                 {
                     "key": "planned_community",
-                    "label": "Homeowners Associations (Indiana Code Title 32, Article 25.5). The publisher gives no formal short title, and secondary sources call it the Indiana Homeowners Associations Act.",
+                    "label": "Homeowners Associations (Indiana Code Title 32, Article 25.5)",
                     "citation_prefix": "IC 32-25.5 (Article 25.5, Chapters 1 through 5; first section IC 32-25.5-1-1; last section number not confirmed)",
                     "match": {
                         "section_prefixes": [
@@ -5834,7 +5838,8 @@
                         "https://www.hopb.co/indiana-homeowners-associations-act-title-32-article-255"
                     ],
                     "text_pages_by": "auto",
-                    "text_pages_on": "2026-10-09T21:08:39-07:00"
+                    "text_pages_on": "2026-10-09T21:08:39-07:00",
+                    "label_original": "Homeowners Associations (Indiana Code Title 32, Article 25.5). The publisher gives no formal short title, and secondary sources call it the Indiana Homeowners Associations Act."
                 }
             ],
             "bootstrap": {
@@ -6487,7 +6492,7 @@
                 },
                 {
                     "key": "planned_community",
-                    "label": "Planned communities (KRS 381.785 to 381.801); no formal short title found, so this is the chapter description",
+                    "label": "Planned communities (KRS 381.785 to 381.801)",
                     "citation_prefix": "KRS 381.785 to 381.801",
                     "match": {
                         "section_ranges": [
@@ -6525,7 +6530,8 @@
                         "https://apps.legislature.ky.gov/law/statutes/chapter.aspx?id=39147"
                     ],
                     "text_pages_by": "person:1",
-                    "text_pages_on": "2026-10-09T11:47:54-07:00"
+                    "text_pages_on": "2026-10-09T11:47:54-07:00",
+                    "label_original": "Planned communities (KRS 381.785 to 381.801); no formal short title found, so this is the chapter description"
                 }
             ],
             "bootstrap": {
@@ -6674,7 +6680,7 @@
             "overlays": [
                 {
                     "key": "nonprofit_corp",
-                    "label": "Nonprofit corporations (KRS Chapter 273, KRS 273.161 to 273.390). The retrieved pages give no formal short title, only the chapter description.",
+                    "label": "Nonprofit corporations (KRS Chapter 273, KRS 273.161 to 273.390)",
                     "citation_prefix": "KRS 273.161 to 273.390",
                     "match": {
                         "section_prefixes": [
@@ -6705,7 +6711,8 @@
                         "https://apps.legislature.ky.gov/law/statutes/chapter.aspx?id=38571"
                     ],
                     "text_pages_by": "person:1",
-                    "text_pages_on": "2026-10-09T11:47:54-07:00"
+                    "text_pages_on": "2026-10-09T11:47:54-07:00",
+                    "label_original": "Nonprofit corporations (KRS Chapter 273, KRS 273.161 to 273.390). The retrieved pages give no formal short title, only the chapter description."
                 }
             ]
         },
@@ -6787,7 +6794,7 @@
                 },
                 {
                     "key": "cooperative",
-                    "label": "Cooperative housing corporations (Title 12 of the Louisiana Revised Statutes). The retrieved pages did not show a formal short title or the Part heading.",
+                    "label": "Cooperative housing corporations (Title 12 of the Louisiana Revised Statutes)",
                     "citation_prefix": "R.S. 12:499.4 is confirmed as part of the act. The first and last section numbers were not retrieved.",
                     "match": {
                         "section_prefixes": [
@@ -6817,7 +6824,8 @@
                     ],
                     "text_pages_searched_on": "2026-10-11T21:21:55-07:00",
                     "text_pages_probed_on": "2026-10-11T21:21:55-07:00",
-                    "text_pages_finder": 8
+                    "text_pages_finder": 8,
+                    "label_original": "Cooperative housing corporations (Title 12 of the Louisiana Revised Statutes). The retrieved pages did not show a formal short title or the Part heading."
                 }
             ],
             "bootstrap": {
@@ -7036,7 +7044,7 @@
                 },
                 {
                     "key": "cooperative",
-                    "label": "Cooperative affordable housing corporations (Title 13, Chapter 85, Subchapter 2). The retrieved pages give no formal short title.",
+                    "label": "Cooperative affordable housing corporations (Title 13, Chapter 85, Subchapter 2)",
                     "citation_prefix": "Title 13, §1742 to §1764 (Chapter 85, Subchapter 2). I did not retrieve the subchapter's first section, so the start of the range is unconfirmed.",
                     "match": {
                         "section_ranges": [
@@ -7074,7 +7082,8 @@
                         "https://legislature.maine.gov/statutes/13/title13ch85.pdf"
                     ],
                     "text_pages_by": "auto",
-                    "text_pages_on": "2026-10-08T22:20:39-07:00"
+                    "text_pages_on": "2026-10-08T22:20:39-07:00",
+                    "label_original": "Cooperative affordable housing corporations (Title 13, Chapter 85, Subchapter 2). The retrieved pages give no formal short title."
                 }
             ],
             "bootstrap": {
@@ -7248,7 +7257,7 @@
             "regimes": [
                 {
                     "key": "cooperative",
-                    "label": "Corporations and Associations Article, Title 5, Subtitle 6B (governing cooperative housing corporations; no formal short title found on the pages retrieved)",
+                    "label": "Corporations and Associations Article, Title 5, Subtitle 6B (governing cooperative housing corporations)",
                     "citation_prefix": "Md. Code, Corps. & Ass'ns §§ 5-6B-01 to 5-6B-33 (first section and § 5-6B-32 confirmed; the last section number was not directly verified)",
                     "match": {
                         "code": "CorpsAssns",
@@ -7287,7 +7296,8 @@
                     ],
                     "text_pages_by": "auto",
                     "text_pages_on": "2026-10-08T22:14:01-07:00",
-                    "text_pages_finder": 8
+                    "text_pages_finder": 8,
+                    "label_original": "Corporations and Associations Article, Title 5, Subtitle 6B (governing cooperative housing corporations; no formal short title found on the pages retrieved)"
                 },
                 {
                     "key": "condominium",
@@ -8010,7 +8020,7 @@
             "regimes": [
                 {
                     "key": "condominium",
-                    "label": "CONDOMINIUMS (SDCL chapter 43-15A; the chapter description, with no formal short title shown)",
+                    "label": "CONDOMINIUMS (SDCL chapter 43-15A)",
                     "citation_prefix": "SDCL 43-15A-1 to 43-15A-29 (first section not seen directly; 43-15A-29 was the highest section I retrieved and there may be later sections)",
                     "match": {
                         "section_ranges": [
@@ -8048,7 +8058,8 @@
                     "text_pages_on": "2026-10-08T22:14:19-07:00",
                     "text_pages_searched_on": "2026-10-08T22:14:19-07:00",
                     "text_pages_probed_on": "2026-10-06T20:12:05-07:00",
-                    "text_pages_finder": 8
+                    "text_pages_finder": 8,
+                    "label_original": "CONDOMINIUMS (SDCL chapter 43-15A; the chapter description, with no formal short title shown)"
                 }
             ],
             "bootstrap": {
@@ -8868,7 +8879,7 @@
                 },
                 {
                     "key": "cooperative",
-                    "label": "Cooperative Housing Corporations (chapter description from the chapter index; no formal short title seen)",
+                    "label": "Cooperative Housing Corporations",
                     "citation_prefix": "R.I. Gen. Laws § 7-6.1-1 to § 7-6.1-3",
                     "match": {
                         "section_ranges": [
@@ -8903,7 +8914,8 @@
                         "by": "person:1",
                         "on": "2026-10-04T10:06:54-07:00",
                         "carried_over": true
-                    }
+                    },
+                    "label_original": "Cooperative Housing Corporations (chapter description from the chapter index; no formal short title seen)"
                 }
             ],
             "bootstrap": {
@@ -9960,7 +9972,7 @@
             "regimes": [
                 {
                     "key": "condominium",
-                    "label": "Condominium Ownership of Real Property (North Dakota Century Code chapter 47-04.1; the retrieved pages give no formal short title)",
+                    "label": "Condominium Ownership of Real Property (North Dakota Century Code chapter 47-04.1)",
                     "citation_prefix": "N.D.C.C. 47-04.1-01 to 47-04.1-[last section not retrieved]",
                     "match": {
                         "section_prefixes": [
@@ -10005,11 +10017,12 @@
                         "https://ndlegis.gov/cencode/t47c04-1.pdf"
                     ],
                     "text_pages_by": "auto",
-                    "text_pages_on": "2026-10-08T22:20:39-07:00"
+                    "text_pages_on": "2026-10-08T22:20:39-07:00",
+                    "label_original": "Condominium Ownership of Real Property (North Dakota Century Code chapter 47-04.1; the retrieved pages give no formal short title)"
                 },
                 {
                     "key": "cooperative",
-                    "label": "Cooperative Associations (chapter 10-15, North Dakota Century Code; chapter title only, no formal short title)",
+                    "label": "Cooperative Associations (chapter 10-15, North Dakota Century Code)",
                     "citation_prefix": "N.D.C.C. 10-15-01 to 10-15-54 (the last section is unconfirmed)",
                     "match": {
                         "section_ranges": [
@@ -10057,7 +10070,8 @@
                         "https://ndlegis.gov/cencode/t10c15.pdf"
                     ],
                     "text_pages_by": "auto",
-                    "text_pages_on": "2026-10-08T22:20:39-07:00"
+                    "text_pages_on": "2026-10-08T22:20:39-07:00",
+                    "label_original": "Cooperative Associations (chapter 10-15, North Dakota Century Code; chapter title only, no formal short title)"
                 }
             ],
             "bootstrap": {
@@ -10284,7 +10298,7 @@
                 },
                 {
                     "key": "cooperative",
-                    "label": "Cooperative Housing Corporations (G.L. c. 157B; the publisher gives this as the chapter title and no short title)",
+                    "label": "Cooperative Housing Corporations (G.L. c. 157B)",
                     "citation_prefix": "G.L. c. 157B, § 1 through the chapter's last section (the last section number was not visible in the retrieved pages)",
                     "match": {
                         "section_prefixes": [
@@ -10318,7 +10332,8 @@
                         "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter157B"
                     ],
                     "text_pages_by": "person:1",
-                    "text_pages_on": "2026-10-08T18:43:37-07:00"
+                    "text_pages_on": "2026-10-08T18:43:37-07:00",
+                    "label_original": "Cooperative Housing Corporations (G.L. c. 157B; the publisher gives this as the chapter title and no short title)"
                 }
             ],
             "bootstrap": {
@@ -11025,7 +11040,7 @@
                 },
                 {
                     "key": "cooperative",
-                    "label": "Cooperative Companies (Missouri Revised Statutes Chapter 357; chapter description, no formal short title)",
+                    "label": "Cooperative Companies (Missouri Revised Statutes Chapter 357)",
                     "citation_prefix": "RSMo 357.010 to 357.190",
                     "match": {
                         "section_ranges": [
@@ -11062,7 +11077,8 @@
                     "text_pages_by": "auto",
                     "text_pages_on": "2026-10-08T22:17:56-07:00",
                     "text_pages_searched_on": "2026-10-08T22:17:56-07:00",
-                    "text_pages_finder": 8
+                    "text_pages_finder": 8,
+                    "label_original": "Cooperative Companies (Missouri Revised Statutes Chapter 357; chapter description, no formal short title)"
                 }
             ],
             "bootstrap": {
@@ -11277,7 +11293,7 @@
                 },
                 {
                     "key": "cooperative",
-                    "label": "Cooperative Associations (Title 35, chapter 15, MCA; chapter description, no formal short title)",
+                    "label": "Cooperative Associations (Title 35, chapter 15, MCA)",
                     "citation_prefix": "35-15-101 to 35-15-211 and any later sections (Title 35, chapter 15). I only confirmed sections 35-15-103 through 35-15-211, so the exact first and last sections are unverified.",
                     "match": {
                         "section_ranges": [
@@ -11310,7 +11326,8 @@
                     ],
                     "text_pages_searched_on": "2026-10-11T18:48:08-07:00",
                     "text_pages_probed_on": "2026-10-11T18:48:08-07:00",
-                    "text_pages_finder": 8
+                    "text_pages_finder": 8,
+                    "label_original": "Cooperative Associations (Title 35, chapter 15, MCA; chapter description, no formal short title)"
                 }
             ],
             "overlays": [
@@ -11733,7 +11750,7 @@
                 },
                 {
                     "key": "cooperative",
-                    "label": "Consumers' Cooperative Associations (RSA chapter 301-A; chapter description, no formal short title found)",
+                    "label": "Consumers' Cooperative Associations (RSA chapter 301-A)",
                     "citation_prefix": "RSA 301-A:1 to RSA 301-A:37",
                     "match": {
                         "section_prefixes": [
@@ -11767,7 +11784,8 @@
                         "https://www.gencourt.state.nh.us/rsa/html/NHTOC/NHTOC-XXVII-301-A.htm"
                     ],
                     "text_pages_by": "person:1",
-                    "text_pages_on": "2026-10-08T21:00:00-07:00"
+                    "text_pages_on": "2026-10-08T21:00:00-07:00",
+                    "label_original": "Consumers' Cooperative Associations (RSA chapter 301-A; chapter description, no formal short title found)"
                 }
             ],
             "overlays": [
@@ -12694,7 +12712,7 @@
                 },
                 {
                     "key": "planned_community",
-                    "label": "Homeowners' associations; regulation (Wis. Stat. § 710.18), which is the section heading and not a formal short title",
+                    "label": "Homeowners' associations; regulation (Wis. Stat. § 710.18)",
                     "citation_prefix": "Wis. Stat. § 710.18",
                     "match": {
                         "section_prefixes": [
@@ -12738,7 +12756,8 @@
                     "text_pages_by": "auto",
                     "text_pages_on": "2026-10-08T22:19:27-07:00",
                     "text_pages_searched_on": "2026-10-08T22:19:27-07:00",
-                    "text_pages_finder": 8
+                    "text_pages_finder": 8,
+                    "label_original": "Homeowners' associations; regulation (Wis. Stat. § 710.18), which is the section heading and not a formal short title"
                 },
                 {
                     "key": "cooperative",
@@ -12912,7 +12931,7 @@
             "overlays": [
                 {
                     "key": "nonprofit_corp",
-                    "label": "Nonstock Corporations (Chapter 181, Wisconsin Statutes; the chapter title as published, with no formal short title seen)",
+                    "label": "Nonstock Corporations (Chapter 181, Wisconsin Statutes)",
                     "citation_prefix": "Wis. Stat. ss. 181.0103 to 181.1703",
                     "match": {
                         "section_ranges": [
@@ -12946,7 +12965,8 @@
                     "text_pages_by": "auto",
                     "text_pages_on": "2026-10-08T22:19:43-07:00",
                     "text_pages_searched_on": "2026-10-08T22:19:43-07:00",
-                    "text_pages_finder": 8
+                    "text_pages_finder": 8,
+                    "label_original": "Nonstock Corporations (Chapter 181, Wisconsin Statutes; the chapter title as published, with no formal short title seen)"
                 }
             ],
             "ratify_last": {

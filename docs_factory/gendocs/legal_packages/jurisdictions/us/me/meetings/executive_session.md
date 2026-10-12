@@ -3,14 +3,16 @@
 - Consult with our attorney about legal matters.
 - Discuss existing or potential litigation, mediation, arbitration, or administrative proceedings.
 - Discuss labor or personnel matters.
-- Discuss contracts, leases, or other purchases or sales of goods or services currently being negotiated, including review of bids or proposals, if premature general knowledge would put the association at a disadvantage.
-- Prevent public knowledge of a matter when the board determines it would violate someone's privacy. Examples include an owner's payment plan, hardship request, or alleged rule violation.
+- Discuss contracts, leases, or other commercial transactions to buy or provide goods or services that are currently being negotiated, including review of bids or proposals, if premature general knowledge would put the association at a disadvantage.
+- Keep a matter out of public view when the board determines that public knowledge would violate someone's privacy. Examples include an owner's payment plan, hardship request, or alleged rule violation.
 
-That list is a limit, not a convenience. The most common misuse is discussing routine operations privately because the conversation will be easier without owners present, and it reliably damages a board's credibility. Avoid "deciding" business through email chains among directors for the same reason: owners lose the chance to see how decisions are made.
+That list is a limit, not a convenience. The most common misuse is discussing routine operations privately because the conversation will be easier without owners present. That reliably damages a board's credibility.
+
+Avoid "deciding" business through email chains among directors for the same reason. Owners lose the chance to see how decisions are made.
 
 {ifThenElse(hasText(assn_type, "condo"), "The Act flatly prohibits taking", "Following the Act, we do not take")} any final vote or action in executive session. Directors may deliberate privately, but the vote happens after the board returns to open session, without disclosing confidential details.
 
-Follow the mechanics:
+Follow these steps:
 
 - List the executive session and its general topic in the meeting notice{ifThen(hasText(assn_type, "condo"), ", which Maine requires to state the topics proposed for discussion at board meetings")}.
 - Convene from an open meeting and announce which permitted purpose applies, without revealing confidential content.
@@ -20,4 +22,4 @@ Follow the mechanics:
 
 Keep what is said there confidential. A director who repeats executive session discussion undermines the protection the session exists to provide.
 
-Read these rules together with our declaration and bylaws, which may add requirements, and consult our attorney when it is unclear whether a subject qualifies.
+Read these rules together with our declaration and bylaws, which may add requirements. Consult our attorney when it is unclear whether a subject qualifies.

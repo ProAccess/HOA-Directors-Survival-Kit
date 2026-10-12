@@ -4546,6 +4546,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         const _readerDoctorBusy = new Set();
 
         const _READER_STATUS_LABELS = {
+            advisory: ['For your attention', 'badge-info'],
             open: ['Waiting for diagnosis', 'badge-warning'],
             diagnosing: ['Diagnosing…', 'badge-info'],
             rule_proven: ['Repair ready for your approval', 'badge-success'],
@@ -4584,11 +4585,18 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const card = incident => {
                 const id = String(incident.id || '');
                 const d = incident.diagnosis || {};
-                const [label, badge] = _READER_STATUS_LABELS[incident.status] || [incident.status, 'badge-light'];
+                const advisory = !!incident.advisory;
+                const [label, badge] = (advisory && incident.status === 'needs_person') ? _READER_STATUS_LABELS.advisory : (_READER_STATUS_LABELS[incident.status] || [incident.status, 'badge-light']);
                 const busy = _readerDoctorBusy.has(id) || incident.status === 'diagnosing';
                 const isOpen = _readerDoctorIsOpen(incident);
-                const what = d.explanation || (((incident.history || [])[0] || {}).detail) || '';
+                const what = (advisory ? incident.explanation : '') || d.explanation || (((incident.history || [])[0] || {}).detail) || '';
                 let body = '<p class="mb-2">' + escapeHtml(what) + '</p>';
+                if (advisory && incident.suggestion) {
+                    body += '<p class="mb-2"><strong>Suggested:</strong> ' + escapeHtml(incident.suggestion) + '</p>';
+                }
+                if (advisory && (incident.samples || []).length) {
+                    body += '<ul class="mb-2 pl-3" style="font-size:0.86em">' + incident.samples.map(x => '<li>' + escapeHtml(x.citation) + ' <span class="text-muted">— ' + escapeHtml(x.url) + '</span></li>').join('') + '</ul>';
+                }
                 if (d.at) {
                     body += '<div class="text-muted mb-2" style="font-size:0.85em">Diagnosed ' + escapeHtml(fmtDateText(d.at)) + ' as <strong>' + escapeHtml(String(d.classification || '').replace(/_/g, ' ')) + '</strong> · ' +
                         Number(d.attempts || 0) + ' attempt(s) · about $' + _fmtDollars(Number(d.cost_usd || 0)) + (d.error ? ' · ' + escapeHtml(d.error) : '') + '</div>';
@@ -4616,14 +4624,17 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         '<li>Click <strong>Diagnose with a HAR file</strong> here and choose that file.</li></ol>' +
                         'Only the site\'s own data requests are used; cookies and sign-in details are removed before anything is sent.</details>';
                     body += '<div class="d-flex flex-wrap align-items-center" style="gap:8px">' +
+                        ((incident.actions || []).includes('move_to_official') ? '<button type="button" class="btn btn-sm btn-success" ' + (busy ? 'disabled ' : '') + 'onclick="_readerDoctorMoveToOfficial(\'' + id + '\',\'' + escapeHtml(incident.jurisdiction) + '\')" title="Repoints each source to the state\'s own page for the same section, when that page shows it. Free; the old links stay as alternates.">Move to official pages <span class="badge badge-light">free</span></button>' : '') +
                         '<button type="button" class="btn btn-sm btn-primary" ' + (busy ? 'disabled ' : '') + 'onclick="_readerDoctorDiagnose(\'' + id + '\')" title="Gathers the evidence (free), then asks the AI what went wrong and, for a site problem, writes and proves a repair. Uses AI, within the spending limit set under Scope.">' +
                         (busy ? '<i class="fa fa-spinner fa-spin"></i> Diagnosing…' : (d.at ? 'Diagnose again' : 'Diagnose') + ' <span class="badge badge-light">uses AI</span>') + '</button>' +
                         '<button type="button" class="btn btn-sm btn-outline-primary" ' + (busy ? 'disabled ' : '') + 'onclick="_readerDoctorPickHar(\'' + id + '\')">Diagnose with a HAR file</button>' +
                         '<button type="button" class="btn btn-sm btn-outline-secondary" onclick="_readerDoctorDownload(\'' + id + '\')" title="A report for a developer or a coding agent: what happened, the evidence, how to reproduce it, and the AI\'s analysis.">Download report</button>' +
-                        (_readerDoctorData.github_configured && d.at ? (incident.github_issue ?
+                        (_readerDoctorData.github_configured && (d.at || advisory) ? (incident.github_issue ?
                             '<a class="btn btn-sm btn-outline-dark" href="' + escapeHtml(incident.github_issue) + '" target="_blank" rel="noopener">View GitHub issue</a>' :
                             '<button type="button" class="btn btn-sm btn-outline-dark" onclick="_readerDoctorIssue(\'' + id + '\')" title="Opens an issue holding the report, labelled reader-bug. On GitHub it can be assigned to Copilot to write the fix.">Open a GitHub issue</button>') : '') +
-                        '<button type="button" class="btn btn-sm btn-link text-danger" onclick="_readerDoctorRelease(\'' + id + '\')" title="Use when the law or the sources really changed: every held source takes its new, failing reading, and this problem is closed.">The law really changed — accept the new readings</button>' +
+                        (advisory ?
+                            '<button type="button" class="btn btn-sm btn-link text-secondary" onclick="_readerDoctorDismiss(\'' + id + '\')" title="Close this without acting. It comes back only if it gets clearly worse.">Dismiss</button>' :
+                            '<button type="button" class="btn btn-sm btn-link text-danger" onclick="_readerDoctorRelease(\'' + id + '\')" title="Use when the law or the sources really changed: every held source takes its new, failing reading, and this problem is closed.">The law really changed — accept the new readings</button>') +
                         '</div>' + harHelp;
                 }
                 const history = (incident.history || []).map(h => '<li>' + escapeHtml(fmtDateText(h.at)) + ' — ' + escapeHtml(h.event.replace(/_/g, ' ')) + (h.detail ? ': ' + escapeHtml(h.detail) : '') + '</li>').join('');
@@ -4631,7 +4642,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 return '<div class="border rounded p-2 mb-2" style="background:' + (isOpen ? '#fffaf3' : '#f8f9fa') + '">' +
                     '<div class="d-flex flex-wrap align-items-center mb-1" style="gap:8px"><strong>' + escapeHtml(String(incident.jurisdiction || '').toUpperCase().replace('US/', '')) + ': ' + escapeHtml(incident.host || '') + '</strong>' +
                     '<span class="badge ' + badge + '">' + escapeHtml(label) + '</span>' +
-                    '<span class="text-muted" style="font-size:0.84em">' + escapeHtml(String((incident.counts || {}).flipped || 0)) + ' source(s) held since ' + escapeHtml(fmtDateText(incident.opened_at || '')) + '</span></div>' +
+                    '<span class="text-muted" style="font-size:0.84em">' + (advisory ? escapeHtml(incident.title || '') + ' · noticed ' : escapeHtml(String((incident.counts || {}).flipped || 0)) + ' source(s) held since ') + escapeHtml(fmtDateText(incident.opened_at || '')) + '</span></div>' +
                     body + '</div>';
             };
             const ruleRow = r => '<li>' + escapeHtml(String(r.jurisdiction || '').toUpperCase().replace('US/', '')) + ': <strong>' + escapeHtml(r.host) + '</strong>' +
@@ -4639,7 +4650,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<button type="button" class="btn btn-sm btn-link p-0 text-danger" onclick="_readerDoctorReject(\'' + escapeHtml(r.id) + '\', true)">Turn off</button></li>';
             panel.innerHTML = '<div class="alert ' + (open.length ? 'alert-warning' : 'alert-light border') + ' py-2 px-3 mb-0" style="font-size:0.92em">' +
                 '<strong><i class="fas fa-stethoscope"></i> Reader problems</strong>' +
-                (open.length ? ': ' + open.length + ' site(s) cannot be read correctly right now. Their sources keep their last good results until this is fixed, and nothing built on them moves meanwhile.' : ': none open.') +
+                (open.length ? ': ' + open.length + ' open. ' + (open.some(x => !x.advisory) ? 'Sources on a site that cannot be read correctly keep their last good results until it is fixed. ' : '') + (open.some(x => x.advisory) ? 'Items marked "For your attention" change nothing by themselves.' : '') : ': none open.') +
                 '<div class="mt-2">' + open.map(card).join('') + '</div>' +
                 (closed.length ? '<details class="mt-1"><summary style="cursor:pointer">Earlier problems (' + closed.length + ')</summary><div class="mt-1">' + closed.map(card).join('') + '</div></details>' : '') +
                 (active.length ? '<details class="mt-1"><summary style="cursor:pointer">Site reading rules in use (' + active.length + ')</summary><ul class="mb-0 mt-1 pl-3">' + active.map(ruleRow).join('') + '</ul></details>' : '') +
@@ -4719,6 +4730,36 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 alert('The rule could not be turned off: ' + (e && e.message ? e.message : String(e)));
             }
             await _readerDoctorLoad();
+        }
+
+        async function _readerDoctorDismiss(id) {
+            try {
+                await call('readerDismiss', {
+                    id
+                });
+            } catch (e) {
+                alert('It could not be dismissed: ' + (e && e.message ? e.message : String(e)));
+            }
+            await _readerDoctorLoad();
+            loadReviewStatus();
+        }
+
+        // The free official-page upgrade (no search). Afterwards the state's sources are re-read, so the problem resolves itself if it is gone.
+        async function _readerDoctorMoveToOfficial(id, jKey) {
+            _readerDoctorBusy.add(id);
+            _readerDoctorRender();
+            try {
+                const r = await call('upgradeToOfficial', {
+                    jurisdiction: jKey
+                });
+                alert((r.message || 'Done.') + '\n\nThe old links are kept as alternates.');
+            } catch (e) {
+                alert('The sources could not be moved: ' + (e && e.message ? e.message : String(e)));
+            } finally {
+                _readerDoctorBusy.delete(id);
+                await _readerDoctorLoad();
+                loadReviewStatus();
+            }
         }
 
         async function _readerDoctorRelease(id) {

@@ -54,7 +54,7 @@ function regimeEvidenceProposeWithAi($client, string $place, array $node, array 
     $user = json_encode([
         'jurisdiction' => $place,
         'act' => $label,
-        'act_citation' => (string)($node['citation_prefix'] ?? ''),
+        'act_citation' => regimeCleanCitationPrefix((string)($node['citation_prefix'] ?? ''))['text'],
         'applies_when' => (string)($node['applies_when'] ?? ''),
         'official_domains' => $anyPublisher ? [] : array_values($domains),
     ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);

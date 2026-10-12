@@ -1,16 +1,16 @@
 {
     "jurisdiction": "us/mn",
     "jurisdiction_label": "United States \u2014 Minnesota",
-    "version": "0.3",
+    "version": "0.4",
     "effective_date": "",
-    "last_verified": "2026-10-11T21:32:22-07:00",
+    "last_verified": "2026-10-12T11:39:19-07:00",
     "next_review_due": "2028-01-01",
     "sources": [
         {
             "citation": "Minn. Stat. \u00a7 515B.3-102(a)(1)(iv)-(v) (Powers of unit owners' association)",
             "url": "https://www.revisor.mn.gov/statutes/cite/515B.3-102",
-            "last_verified": "2026-10-12T01:07:09-07:00",
-            "last_change_check": "2026-10-12T01:07:09-07:00",
+            "last_verified": "2026-10-12T11:39:19-07:00",
+            "last_change_check": "2026-10-12T11:39:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "be6188ec2139ef9d98e4b1ddc6476e034e76eb51a9baa487a7ef7b6da42be820",
             "notes": "Subject to the declaration and bylaws, the association may adopt rules regulating changes in the appearance of the common elements. It may also adopt rules regulating the exterior appearance of the community, including balconies and patios, window treatments and signs, whether or not inside a unit. This is the closest general grant of architectural-control authority I found in the Minnesota Common Interest Ownership Act. I found no provision that sets up an architectural review committee or prescribes a plan-approval procedure. Those details are left to the declaration, bylaws and rules. The current revisor page carries a notice that Chapter 82, Section 3 has amended the section. I did not treat that session law as the law of record. The cited subsections are the same in the retrieved 2024 version.",
@@ -48,7 +48,7 @@
                         "excerpt_opening": "515B.3-102 POWERS OF UNIT OWNERS' ASSOCIATION. (a) Except as provided in subsections (b), (c), (d), (e), and (f) and subject to the provisions of the declaration or bylaws, the association shall have the power to: (1) adopt, amend and revoke rules and regulations not inconsistent with the articles of incorporation, bylaws and declaration, as follows: (i) regulating the use of the common elements; ",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 515B.3-102(a)(1)(iv)-(v) authorizes the association to adopt rules regulating changes in the appearance of the common elements and the exterior appearance of the community, which is the statutory basis for architectural control authority. It does not set out an approval process explicitly, b",
-                        "last_change_check": "2026-10-06T21:53:40-07:00"
+                        "last_change_check": "2026-10-12T11:38:06-07:00"
                     },
                     "candidates": [
                         {
@@ -63,13 +63,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T21:53:40-07:00",
+            "link_checked_at": "2026-10-12T11:38:06-07:00",
             "link_content_hash": "be6188ec2139ef9d98e4b1ddc6476e034e76eb51a9baa487a7ef7b6da42be820",
             "link_url_status": {
                 "https://www.revisor.mn.gov/statutes/cite/515B.3-102": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T21:53:41-07:00"
+                    "checked_at": "2026-10-12T11:38:07-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -103,8 +103,8 @@
         {
             "citation": "Minn. Stat. \u00a7 515B.3-1151 (Assessments for Common Expenses; CIC Created on or after August 1, 2010)",
             "url": "https://www.revisor.mn.gov/statutes/cite/515B.3-1151",
-            "last_verified": "2026-10-12T01:07:09-07:00",
-            "last_change_check": "2026-10-12T01:07:09-07:00",
+            "last_verified": "2026-10-12T11:39:19-07:00",
+            "last_change_check": "2026-10-12T11:39:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "15d8fc966a2377473bca744ffe2f08940b24a4c142ff9daaf62ca2bfdac25068",
             "notes": "The Minnesota Common Interest Ownership Act (ch. 515B) has two parallel assessment sections. \u00a7 515B.3-1151 covers communities created on or after Aug. 1, 2010. \u00a7 515B.3-115 covers communities created before that date: https://www.revisor.mn.gov/statutes/cite/515B.3-115. Section 3-1151 requires the association to approve an annual budget of common expenses. It sets who pays common expenses (declarant or unit owners), the permitted purposes of special assessments (emergency, replenishing reserves, unbudgeted expenses, certain replacements), and how expenses are allocated. It also covers assessments against fewer than all units and a three-year limit on those. The pages I retrieved did not show a general requirement to give notice of assessments. The revisor page I retrieved carries a banner saying the section was amended by Chapter 82, \u00a7 8, with effective dates in the session law. I did not review that amendment's text, so the section may currently include budget-copy or notice provisions I did not confirm. Notice for assessments against specific units for damage is addressed separately in \u00a7 515B.3-102(c), which I saw only in a secondary snippet and did not retrieve directly.",
@@ -239,8 +239,8 @@
         {
             "citation": "Minn. Stat. \u00a7 515B.3-1151(c) (Assessments for Common Expenses; CIC created on or after August 1, 2010)",
             "url": "https://www.revisor.mn.gov/statutes/cite/515B.3-1151",
-            "last_verified": "2026-10-12T01:07:09-07:00",
-            "last_change_check": "2026-10-12T01:07:09-07:00",
+            "last_verified": "2026-10-12T11:39:19-07:00",
+            "last_change_check": "2026-10-12T11:39:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "15d8fc966a2377473bca744ffe2f08940b24a4c142ff9daaf62ca2bfdac25068",
             "notes": "The search snippets show that special assessments are allowed only if the declaration provides for them. They are levied against all units on the same formula as annual assessments. The permitted purposes are (1) emergencies, (2) replenishing underfunded replacement reserves, (3) unbudgeted capital or operating expenses, and (4) replacing certain components under \u00a7 515B.3-114(a) when that alternative funding is approved under \u00a7 515B.3-114(a)(5). The cited text for the purposes and the declaration condition comes from the 2010 version of \u00a7 515B.3-115 and from \u00a7 515B.3-1151 snippets, and I did not open the full current page. The statute sets no general owner-vote threshold for special assessments. The only vote requirements in the snippets are the \u00a7 515B.3-114(a)(5) approval and the unit-owner vote on declarant operating-deficit funding. Any other vote triggers would come from the declaration or bylaws. The revisor page notes that \u00a7 515B.3-115 was amended by 2026 c 82 s 7, so the current wording may differ from what I saw. For common interest communities created before August 1, 2010, the parallel section is \u00a7 515B.3-115. Section 515B.3-1151 applies only to communities created on or after August 1, 2010.",
@@ -330,8 +330,8 @@
         {
             "citation": "Minn. Stat. \u00a7 515B.3-101 (Minnesota Common Interest Ownership Act) \u2013 Organization of Unit Owners' Association",
             "url": "https://www.revisor.mn.gov/statutes/cite/515B.3-101",
-            "last_verified": "2026-10-12T01:07:09-07:00",
-            "last_change_check": "2026-10-12T01:07:09-07:00",
+            "last_verified": "2026-10-12T11:39:19-07:00",
+            "last_change_check": "2026-10-12T11:39:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "0f5f4efc167988052a4d727a25cc95118cb838d008fb78f9bd795eec292922e5",
             "notes": "The page on the Revisor of Statutes site says the association must be incorporated by the date the common interest community is created. It must be organized as a Minnesota profit or nonprofit corporation. A cooperative may instead be organized under chapter 308A, 308B, or 308C. If this chapter conflicts with the incorporating chapter, this chapter controls. The page is headed '2025 Minnesota Statutes' and carries a note that the 2024 amendment (Laws 2024, c. 96, art. 2, s. 11) takes effect August 1, 2026. I did not retrieve a post-August 2026 version of the page, so the wording above is from the version I retrieved. The statute does not use the term 'mutual benefit corporation'. It allows either a profit or a nonprofit corporation. Chapter 515A.3-101 is the parallel section for older condominiums formed under the Uniform Condominium Act.",
@@ -368,7 +368,7 @@
                         "excerpt_opening": "515B.3-101 ORGANIZATION OF UNIT OWNERS' ASSOCIATION. A common interest community shall be administered by an association. The association shall be incorporated no later than the date the common interest community is created. The membership of the association at all times consists exclusively of all unit owners or, following termination of the common interest community, of all former unit owners en",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 515B.3-101 requires the association to be incorporated and organized as a Minnesota profit or nonprofit corporation (or a cooperative under chapters 308A-308C), which directly addresses the legal entity classification of an HOA.",
-                        "last_change_check": "2026-10-06T21:53:40-07:00"
+                        "last_change_check": "2026-10-12T11:38:06-07:00"
                     },
                     "candidates": [
                         {
@@ -383,13 +383,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T21:53:40-07:00",
+            "link_checked_at": "2026-10-12T11:38:06-07:00",
             "link_content_hash": "0f5f4efc167988052a4d727a25cc95118cb838d008fb78f9bd795eec292922e5",
             "link_url_status": {
                 "https://www.revisor.mn.gov/statutes/cite/515B.3-101": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T21:53:41-07:00"
+                    "checked_at": "2026-10-12T11:38:08-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -423,8 +423,8 @@
         {
             "citation": "Minn. Stat. \u00a7 515B.3-102 (Powers of Unit Owners' Association), Minnesota Common Interest Ownership Act",
             "url": "https://www.revisor.mn.gov/statutes/cite/515B.3-102",
-            "last_verified": "2026-10-12T01:07:09-07:00",
-            "last_change_check": "2026-10-12T01:07:09-07:00",
+            "last_verified": "2026-10-12T11:39:19-07:00",
+            "last_change_check": "2026-10-12T11:39:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "be6188ec2139ef9d98e4b1ddc6476e034e76eb51a9baa487a7ef7b6da42be820",
             "notes": "Minnesota has no single statute on the 'business plus mini-government' idea. Section 515B.3-102 is the closest provision. It gives the association rulemaking power over use of common elements and units, animals, and exterior appearance including signs. The 2024 version also lets it levy reasonable fines after notice and an opportunity to be heard before the board or a committee. It also covers reasonable procedures for meetings and director elections, and charges for furnishing association records. The 2024 PDF adds hearing protections for fines and assessments, including limits on attorney fees. The live revisor page carried a banner that the section was amended by Chapter 82, Section 3. I did not rely on that session law, and the page I retrieved shows the codified text. The excerpts I retrieved did not show every part of the section. They did not show the open-meetings or records-examination rules, which are in other sections (e.g., 515B.3-103 and 515B.3-118) that I did not retrieve. The section applies to common interest communities generally. Its application to older condominiums and planned communities depends on when they were created (see 515B.1-102).",
@@ -463,7 +463,7 @@
                         "excerpt_opening": "515B.3-102 POWERS OF UNIT OWNERS' ASSOCIATION. (a) Except as provided in subsections (b), (c), (d), (e), and (f) and subject to the provisions of the declaration or bylaws, the association shall have the power to: (1) adopt, amend and revoke rules and regulations not inconsistent with the articles of incorporation, bylaws and declaration, as follows: (i) regulating the use of the common elements; ",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 515B.3-102 sets out the association's powers, including rulemaking and regulating unit use and conduct, which are government-like powers exercised by a corporate entity. That fits the topic of an HOA being both a business and a mini-government.",
-                        "last_change_check": "2026-10-06T21:53:40-07:00"
+                        "last_change_check": "2026-10-12T11:38:06-07:00"
                     },
                     "candidates": [
                         {
@@ -502,7 +502,7 @@
                         "excerpt_opening": "515B.3-102 POWERS OF UNIT OWNERS' ASSOCIATION. (a) Except as provided in subsections (b), (c), (d), (e), and (f) and subject to the provisions of the declaration or bylaws, the association shall have the power to: (1) adopt, amend and revoke rules and regulations not inconsistent with the articles of incorporation, bylaws and declaration, as follows: (i) regulating the use of the common elements; ",
                         "topic_match": "uncertain",
                         "topic_match_reason": "",
-                        "last_change_check": "2026-10-06T21:53:40-07:00"
+                        "last_change_check": "2026-10-12T11:38:06-07:00"
                     },
                     "candidates": [
                         {
@@ -517,13 +517,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T21:53:40-07:00",
+            "link_checked_at": "2026-10-12T11:38:06-07:00",
             "link_content_hash": "be6188ec2139ef9d98e4b1ddc6476e034e76eb51a9baa487a7ef7b6da42be820",
             "link_url_status": {
                 "https://www.revisor.mn.gov/statutes/cite/515B.3-102": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T21:53:41-07:00"
+                    "checked_at": "2026-10-12T11:38:08-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -561,8 +561,8 @@
         {
             "citation": "Minn. Stat. \u00a7 515B.3-106 (Bylaws; Annual Report), Minnesota Common Interest Ownership Act",
             "url": "https://www.revisor.mn.gov/statutes/cite/515B.3-106",
-            "last_verified": "2026-10-12T01:07:09-07:00",
-            "last_change_check": "2026-10-12T01:07:09-07:00",
+            "last_verified": "2026-10-12T11:39:19-07:00",
+            "last_change_check": "2026-10-12T11:39:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "fa86ca6063d8bf464f49ad168c69e93d2dcf71f66cbf1dce82384df185ef451f",
             "notes": "The revisor page says the association must prepare an annual report and give a copy to each unit owner at or before the annual meeting. Minimum contents include: capital expenditures above the greater of 2% of the budget or $5,000; total replacement reserves and the components they fund; the prior fiscal year's statement of revenues and expenses and balance sheet; pending litigation and judgments; a description of the association's insurance coverage; and total past-due assessments. The last four items come from the 2021 version of the section, which I retrieved only as a PDF. The current page notes 2026 amendments (c. 61 s. 22; c. 82 s. 5) that I did not review, so the current text may differ. This covers only the annual disclosure. Owner requests for records are governed separately by \u00a7 515B.3-118 (https://www.revisor.mn.gov/statutes/cite/515B.3-118): records must be reasonably available for examination, and the owner can request paper or electronic copies for a capped fee. A statement of unpaid assessments on request is governed by \u00a7 515B.3-116(g), within 10 business days. Resale disclosures (\u00a7 515B.4-107) are excluded.",
@@ -652,8 +652,8 @@
         {
             "citation": "Minn. Stat. \u00a7 515B.3-110(c) (Minnesota Common Interest Ownership Act, Voting; Proxies)",
             "url": "https://www.revisor.mn.gov/statutes/cite/515B.3-110",
-            "last_verified": "2026-10-12T01:07:09-07:00",
-            "last_change_check": "2026-10-12T01:07:09-07:00",
+            "last_verified": "2026-10-12T11:39:19-07:00",
+            "last_change_check": "2026-10-12T11:39:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "4010e0e3cc15c28b0fcc4cf414b761861b87ed6f616a2c817525b10d12f7dcdb",
             "notes": "The official Revisor page (2025 Statutes) shows only fragments of \u00a7 515B.3-110 in my search results. These fragments say a vote taken under the section satisfies any meeting or in-person requirement. They also say the voting procedures cannot be combined with a vote taken at a meeting, except that electronic and mailed-ballot voting may be combined. Subsection (c) is the provision on mailed or electronic ballots in lieu of a meeting. I did not retrieve the full current text of (c). A CAI-MN article and an older copy of the statute describe (c) as allowing electronic or mailed ballots if the statute creating the association authorizes them. For most associations that statute is the Nonprofit Corporation Act, ch. 317A. The same older copy gives a voting period of 15 to 45 days. I did not find any secret-ballot or double-envelope requirement in the pages I retrieved. Those details, if they exist, may be in ch. 317A or in the association's governing documents. I did not retrieve those. Because the section covers only mailed and electronic voting procedure, I rated it partial.",
@@ -743,8 +743,8 @@
         {
             "citation": "Minn. Stat. \u00a7 515B.3-103 (Board of Directors, Officers and Declarant Control), subds. (b) and (d)(1)",
             "url": "https://www.revisor.mn.gov/statutes/cite/515B.3-103",
-            "last_verified": "2026-10-12T01:07:09-07:00",
-            "last_change_check": "2026-10-12T01:07:09-07:00",
+            "last_verified": "2026-10-12T11:39:19-07:00",
+            "last_change_check": "2026-10-12T11:39:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "3a39619fc4f18dab6415409caa4e4744460e253aa6e0ea50534de18c3f639e33",
             "notes": "Minnesota has no general statute on candidate qualification or disqualification, such as felony bars, term limits, or self-nomination rules. Section 515B.3-103 is the closest provision. Subd. (b) says the board cannot act unilaterally to set directors' qualifications or terms of office. Subd. (d)(1) says that after declarant control, a majority of directors must be unit owners, or a natural person designated by a unit owner that is not a natural person, other than the declarant or its affiliate. Remaining directors need not be owners unless the articles or bylaws require it. Qualifications are otherwise left to the declaration, bylaws and articles. The section was amended in 2026 by c. 61 s. 18 and c. 82 s. 4. The retrieved revisor page flags these amendments, and some take effect on later dates. I did not verify whether any of them add candidate-eligibility rules. Chapter 82's summary mentions board elections and conflicts of interest generally. I relied on the 2025 codified text and did not retrieve the amended text.",
@@ -904,8 +904,8 @@
         {
             "citation": "Minn. Stat. \u00a7 515B.3-109 (Minnesota Common Interest Ownership Act) \u2014 Quorums",
             "url": "https://www.revisor.mn.gov/statutes/cite/515B.3-109",
-            "last_verified": "2026-10-12T01:07:09-07:00",
-            "last_change_check": "2026-10-12T01:07:09-07:00",
+            "last_verified": "2026-10-12T11:39:19-07:00",
+            "last_change_check": "2026-10-12T11:39:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "87fdf7b2af523f0dbb97fb78ef5ac6b1280c5113da14e4cf454e1775d3989b52",
             "notes": "Subd. (a): unless the bylaws provide otherwise, an association meeting has a quorum if unit owners entitled to cast more than 20 percent of the votes are present in person or by proxy at the start of the meeting. Declarant and affiliates are deemed present for the meetings under 515B.2-121(c)(2) and 515B.3-103(d). Subd. (b): unless the bylaws provide otherwise, a board meeting has a quorum if persons entitled to cast more than 50 percent of the board's votes are present in person. The statute sets no separate quorum for director elections. Related provision: 515B.3-110(c) says a vote by mail or electronic ballot is valid only if the total votes cast at least equal the quorum votes. Section 515B.3-110 also voids any provision that affects quorum because of unpaid assessments or alleged violations. The statute applies to common interest communities under chapter 515B. Associations of other types, such as nonprofit corporations under chapter 317A, may be governed by their own quorum rules.",
@@ -994,8 +994,8 @@
         {
             "citation": "Minn. Stat. \u00a7 515B.4-116(c) (Minnesota Common Interest Ownership Act, rights of action; attorney's fees)",
             "url": "https://www.revisor.mn.gov/statutes/cite/515B.4-116",
-            "last_verified": "2026-10-12T01:07:09-07:00",
-            "last_change_check": "2026-10-12T01:07:09-07:00",
+            "last_verified": "2026-10-12T11:39:19-07:00",
+            "last_change_check": "2026-10-12T11:39:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "ec6f8f0fe65e667ffbc069b7677a84d7a1f76d9aaa679ec69c4220fa711d53b3",
             "notes": "Subdivision (c) makes mediation before a mutually agreeable neutral a condition precedent to any construction defect claim. If the parties cannot agree on a mediator from the Supreme Court roster, they may petition the district court to appoint one. The statute of limitations and statute of repose are tolled from the written demand for mediation. Mediation is not required if the parties completed home warranty dispute resolution under \u00a7 327A.051. This covers only construction defect claims, not general association-owner disputes. I found no codified general pre-suit ADR requirement. A proposed \u00a7 515B.3-124 appeared only in 2015 bills, and I found no codified version. The 2025 statute page notes \u00a7 515B.4-116 was amended by 2026 Chapter 82 \u00a713, and that session law also mentions 'requiring dispute resolution options'. I did not retrieve its text, so I did not confirm how it changes the codified section. The listed alternate URL is a FindLaw reproduction found in search results; the page text I saw does not confirm it is current.",
@@ -1033,7 +1033,7 @@
                         "excerpt_opening": "515B.4-116 RIGHTS OF ACTION; ATTORNEY'S FEES. (a) In addition to any other rights to recover damages, attorney's fees, costs or expenses, whether authorized by this chapter or otherwise, if a declarant, an association, or any other person violates any provision of this chapter, or any provision of the declaration, bylaws, or rules and regulations any person or class of persons adversely affected b",
                         "topic_match": "yes",
                         "topic_match_reason": "Subsection (c) requires parties to submit construction defect claims to mediation before a neutral third party as a condition precedent to suit. That is a pre-litigation ADR requirement. It is limited to construction defect claims, not all disputes.",
-                        "last_change_check": "2026-10-06T21:53:40-07:00"
+                        "last_change_check": "2026-10-12T11:38:06-07:00"
                     },
                     "candidates": [
                         {
@@ -1048,13 +1048,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T21:53:40-07:00",
+            "link_checked_at": "2026-10-12T11:38:06-07:00",
             "link_content_hash": "ec6f8f0fe65e667ffbc069b7677a84d7a1f76d9aaa679ec69c4220fa711d53b3",
             "link_url_status": {
                 "https://www.revisor.mn.gov/statutes/cite/515B.4-116": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T21:53:42-07:00"
+                    "checked_at": "2026-10-12T11:38:08-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1086,8 +1086,8 @@
         {
             "citation": "Minn. Stat. \u00a7 515B.3-102(a)(11) and (c) (Minnesota Common Interest Ownership Act, powers of unit owners' association)",
             "url": "https://www.revisor.mn.gov/statutes/cite/515B.3-102",
-            "last_verified": "2026-10-12T01:07:09-07:00",
-            "last_change_check": "2026-10-12T01:07:09-07:00",
+            "last_verified": "2026-10-12T11:39:19-07:00",
+            "last_change_check": "2026-10-12T11:39:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "be6188ec2139ef9d98e4b1ddc6476e034e76eb51a9baa487a7ef7b6da42be820",
             "notes": "Subsection (a)(11) allows an association to levy reasonable fines only after notice and an opportunity to be heard before the board or a board-appointed committee. Subsection (c) requires a dated written notice that states the amount and reason for the fine. It must also identify the violation, the date of the levy, and the specific declaration, bylaw or rule provision allegedly violated. It must also state that unpaid fines are liens and describe the owner's right to be heard. The pages I retrieved did not show a fixed minimum notice period (such as ten days), a right to present a defense, or a written-decision requirement. I did not see the full text of the hearing-request deadline in the codified section. 2026 Minn. Laws ch. 82 (S.F. 1750) amends this area, including a 30-day window to request a hearing and limits on fines and fees. I treated it as a session law, not the codified source, and did not confirm how the codified section now reads. The 2025 codified text may be the latest version I saw. The Revisor's page may also not yet reflect the 2026 amendments.",
@@ -1126,7 +1126,7 @@
                         "excerpt_opening": "515B.3-102 POWERS OF UNIT OWNERS' ASSOCIATION. (a) Except as provided in subsections (b), (c), (d), (e), and (f) and subject to the provisions of the declaration or bylaws, the association shall have the power to: (1) adopt, amend and revoke rules and regulations not inconsistent with the articles of incorporation, bylaws and declaration, as follows: (i) regulating the use of the common elements; ",
                         "topic_match": "uncertain",
                         "topic_match_reason": "",
-                        "last_change_check": "2026-10-06T21:53:40-07:00"
+                        "last_change_check": "2026-10-12T11:38:06-07:00"
                     },
                     "candidates": [
                         {
@@ -1165,7 +1165,7 @@
                         "excerpt_opening": "515B.3-102 POWERS OF UNIT OWNERS' ASSOCIATION. (a) Except as provided in subsections (b), (c), (d), (e), and (f) and subject to the provisions of the declaration or bylaws, the association shall have the power to: (1) adopt, amend and revoke rules and regulations not inconsistent with the articles of incorporation, bylaws and declaration, as follows: (i) regulating the use of the common elements; ",
                         "topic_match": "uncertain",
                         "topic_match_reason": "",
-                        "last_change_check": "2026-10-06T21:53:40-07:00"
+                        "last_change_check": "2026-10-12T11:38:06-07:00"
                     },
                     "candidates": [
                         {
@@ -1204,7 +1204,7 @@
                         "excerpt_opening": "515B.3-102 POWERS OF UNIT OWNERS' ASSOCIATION. (a) Except as provided in subsections (b), (c), (d), (e), and (f) and subject to the provisions of the declaration or bylaws, the association shall have the power to: (1) adopt, amend and revoke rules and regulations not inconsistent with the articles of incorporation, bylaws and declaration, as follows: (i) regulating the use of the common elements; ",
                         "topic_match": "uncertain",
                         "topic_match_reason": "The fetched text covers association powers and rulemaking under 515B.3-102(a)(1) but is cut off before (a)(11) (fines). Nothing shown addresses uniform or non-arbitrary enforcement, and the claimed fines provision cannot be confirmed from the text.",
-                        "last_change_check": "2026-10-06T21:53:40-07:00"
+                        "last_change_check": "2026-10-12T11:38:06-07:00"
                     },
                     "candidates": [
                         {
@@ -1219,13 +1219,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T21:53:40-07:00",
+            "link_checked_at": "2026-10-12T11:38:06-07:00",
             "link_content_hash": "be6188ec2139ef9d98e4b1ddc6476e034e76eb51a9baa487a7ef7b6da42be820",
             "link_url_status": {
                 "https://www.revisor.mn.gov/statutes/cite/515B.3-102": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T21:53:42-07:00"
+                    "checked_at": "2026-10-12T11:38:08-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1263,8 +1263,8 @@
         {
             "citation": "Minn. Stat. \u00a7 317A.251 (Standard of conduct), subds. 1\u20132. Section 515B.3-103(a) applies this standard to HOA directors elected by unit owners.",
             "url": "https://www.revisor.mn.gov/statutes/cite/317a.251",
-            "last_verified": "2026-10-12T01:07:09-07:00",
-            "last_change_check": "2026-10-12T01:07:09-07:00",
+            "last_verified": "2026-10-12T11:39:19-07:00",
+            "last_change_check": "2026-10-12T11:39:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "f52499038c5633e44febfb90b077944b8de4b8a46830899815df0c30842c79d7",
             "notes": "Subd. 1 requires a director to act in good faith and with the care an ordinarily prudent person in a like position would use. Subd. 2 lets a director rely on information, opinions, reports or statements from officers or employees, counsel, accountants or other experts, or a board committee. That reliance requires a reasonable belief that the source is reliable and competent. It is unavailable to a director with actual knowledge that makes reliance unwarranted. The statute has no express duty to investigate or make informed decisions. That duty comes only indirectly from the prudent-person standard and the limits on reliance, so I rated governs_topic partial. Section 515B.3-103(a) says declarant-appointed directors owe fiduciary care. It says owner-elected directors owe the care required by 302A.251, 308B.455, 308C.455 or 317A.251, as applicable. 317A.251 therefore applies to HOAs organized as nonprofit corporations. An HOA organized under another chapter would instead fall under the matching section of that chapter, such as 302A.251 for a business corporation. The page I retrieved for 515B.3-103 showed only part of the text, and the revisor site notes recent amendments to it.",
@@ -1357,8 +1357,8 @@
         {
             "citation": "Minn. Stat. \u00a7 515B.3-103(a) (Minnesota Common Interest Ownership Act), which incorporates the standard of conduct in Minn. Stat. \u00a7 317A.251, subd. 1",
             "url": "https://www.revisor.mn.gov/statutes/cite/515B.3-103",
-            "last_verified": "2026-10-12T01:07:09-07:00",
-            "last_change_check": "2026-10-12T01:07:09-07:00",
+            "last_verified": "2026-10-12T11:39:19-07:00",
+            "last_change_check": "2026-10-12T11:39:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "3a39619fc4f18dab6415409caa4e4744460e253aa6e0ea50534de18c3f639e33",
             "notes": "Section 515B.3-103(a) sets the duty of care for HOA officers and directors. Declarant-appointed directors must exercise the care required of fiduciaries of the unit owners. Directors elected by unit owners must exercise the care required of a director under \u00a7 302A.251, 308B.455, 308C.455, or 317A.251, as applicable. For a nonprofit HOA, that is \u00a7 317A.251, subd. 1 (revisor.mn.gov/statutes/cite/317a.251). It requires good faith, a reasonable belief that the director is acting in the corporation's best interests, and the care an ordinarily prudent person in a like position would exercise under similar circumstances. The \u00a7 317A.251 text is the operative wording, but \u00a7 515B.3-103 is the HOA-specific provision that applies it. Subdivision 3 (planned-community applicability) and the \u00a7 515B.1-102 applicability rules for older or small communities may limit coverage; I did not review those in full.",
@@ -1450,8 +1450,8 @@
         {
             "citation": "Minn. Stat. \u00a7 515B.3-103(g) (Minnesota Common Interest Ownership Act \u2013 Board of Directors, Officers and Declarant Control)",
             "url": "https://www.revisor.mn.gov/statutes/cite/515B.3-103",
-            "last_verified": "2026-10-12T01:07:09-07:00",
-            "last_change_check": "2026-10-12T01:07:09-07:00",
+            "last_verified": "2026-10-12T11:39:19-07:00",
+            "last_change_check": "2026-10-12T11:39:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "3a39619fc4f18dab6415409caa4e4744460e253aa6e0ea50534de18c3f639e33",
             "notes": "Subsection (g) says that, except as otherwise provided, board meetings must be open to the unit owners. It also requires reasonable notice of the date, time and place where practicable. The retrieved text of the codified section did not show a right for owners to speak or comment at meetings, so the statute covers the attend part of the topic. Related provisions: \u00a7 515B.3-108(d) lets the board adopt reasonable procedures for conducting meetings, and \u00a7 515B.3-118 refers to closed board meetings under \u00a7 515B.3-103(g). A secondary source (grihak.com) says a 2026 amendment adds an owner right to speak on agenda items. I could not verify that in the codified statute, so I did not rely on it. A 2024 bill (SF 5458) proposing a right to speak is not law of record.",
@@ -1541,8 +1541,8 @@
         {
             "citation": "Minn. Stat. \u00a7 515B.3-118 (Association Records)",
             "url": "https://www.revisor.mn.gov/statutes/cite/515B.3-118",
-            "last_verified": "2026-10-12T01:07:09-07:00",
-            "last_change_check": "2026-10-12T01:07:09-07:00",
+            "last_verified": "2026-10-12T11:39:19-07:00",
+            "last_change_check": "2026-10-12T11:39:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "72a71a59c2a6c1d12e3abea50e01149b2ad59db5a51965518c69ed0b7dfce84f",
             "notes": "Section 515B.3-118 requires the association to keep adequate records of unit owners meetings, board meetings and committee meetings. It requires those records to be made reasonably available for examination by any unit owner or the owner's authorized agent, and to be provided as paper or electronic copies on request for a capped fee. Records that were the basis for closing a board meeting under 515B.3-103(g) are excluded. The section does not use the word 'minutes'. It sets no required minutes content, such as votes cast, and no retention period or deadline for making minutes available. For that reason I marked it as partial. The search results did not show any other section in Chapter 515B that addresses minutes more directly. Section 515B.3-108 (Meetings) covers notice and annual meetings, not minutes.",
@@ -1671,8 +1671,8 @@
         {
             "citation": "Minn. Stat. \u00a7 515B.3-103(g) (Minnesota Common Interest Ownership Act \u2013 board meetings open to unit owners; reasonable notice)",
             "url": "https://www.revisor.mn.gov/statutes/cite/515B.3-103/pdf",
-            "last_verified": "2026-10-12T01:07:09-07:00",
-            "last_change_check": "2026-10-12T01:07:09-07:00",
+            "last_verified": "2026-10-12T11:39:19-07:00",
+            "last_change_check": "2026-10-12T11:39:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "806bc363f558749436fdd94b744404e1f822c325b672c07b0d4eba353562084d",
             "notes": "Subsection (g) is the Minnesota provision on notice of board meetings. It requires no fixed number of days and no specific delivery method. Board meetings must be open to unit owners. 'To the extent practicable, the board shall give reasonable notice to the unit owners of the date, time, and place of a board meeting.' Notice is not required if the date, time and place are in the declaration, articles or bylaws, were announced at a previous board meeting, or are posted in a location accessible to owners and designated by the board. Notice is also not required if an emergency requires immediate consideration. Failure to give notice does not invalidate the meeting or any action taken. FindLaw adds that 'Notice' has the meaning in section 317A.011, subd. 14. The revisor page for \u00a7 515B.3-103 carries a banner saying the section 'has been amended by Chapter 82, Section 4'. A secondary source (a law-firm article, not an official source) says the 2026 act removes 'to the extent practicable' and takes effect January 1, 2027. I did not retrieve the amended text, so the current-law wording may change after that date. The 7-day and 21-day mailed or hand-delivered notice periods in \u00a7 515B.3-108(b) apply to meetings of the association (unit owners), not board meetings. I did not confirm that the 2026 amendment leaves the statute without a fixed notice period or delivery method.",
@@ -1710,7 +1710,7 @@
                         "excerpt_opening": "515B.3-103 BOARD OF DIRECTORS, OFFICERS AND DECLARANT CONTROL.\u200b (a) An association shall be governed by a board of directors whose appointment or election shall occur\u200b no later than the date of creation of the common interest community and shall be reflected in the association's\u200b records. Except as expressly prohibited by the declaration, the articles of incorporation, bylaws, subsection\u200b (b), or ",
                         "topic_match": "uncertain",
                         "topic_match_reason": "",
-                        "last_change_check": "2026-10-06T21:53:40-07:00"
+                        "last_change_check": "2026-10-12T11:38:06-07:00"
                     },
                     "candidates": [
                         {
@@ -1725,13 +1725,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T21:53:40-07:00",
+            "link_checked_at": "2026-10-12T11:38:06-07:00",
             "link_content_hash": "806bc363f558749436fdd94b744404e1f822c325b672c07b0d4eba353562084d",
             "link_url_status": {
                 "https://www.revisor.mn.gov/statutes/cite/515B.3-103/pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T21:53:50-07:00"
+                    "checked_at": "2026-10-12T11:38:17-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1765,8 +1765,8 @@
         {
             "citation": "Minn. Stat. \u00a7 317A.450 (Remote Communications for Member Meetings), Minnesota Nonprofit Corporation Act. Applies to HOAs incorporated as nonprofit corporations. MCIOA, Minn. Stat. ch. 515B, has no virtual-meeting provision.",
             "url": "https://www.revisor.mn.gov/statutes/cite/317A.450/pdf",
-            "last_verified": "2026-10-12T01:07:09-07:00",
-            "last_change_check": "2026-10-12T01:07:09-07:00",
+            "last_verified": "2026-10-12T11:39:19-07:00",
+            "last_change_check": "2026-10-12T11:39:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "d9f67e5c26476be16d2907b2be7a8be9f92346f6a69c18d263fdc48d0a1e7639",
             "notes": "Subd. 2 allows a member meeting to be held solely by remote communication. Subd. 3 allows remote participation in a meeting held at a designated place. Both apply only to the extent the articles or bylaws authorize it and the board determines it. Participation by remote communication counts as presence in person or by proxy if the other requirements of \u00a7 317A.453 are met. Subd. 4 requires the corporation to take reasonable measures to verify that remote participants are members. The result snippets were truncated, so I did not see the rest of subd. 4, such as the opportunity to participate and vote. MCIOA \u00a7 515B.3-108 (Meetings), which I also retrieved, covers annual and special meetings, notice and board procedures. It says nothing about electronic or virtual meetings. Section 515B.3-102 allows voting by electronic means or mailed ballots only if the statute under which the association was created authorizes it. A CAI summary page says MCIOA does not expressly address electronic meetings. That page is not an official source. Section 317A.450 does not cover unincorporated associations or HOAs organized under other statutes. Board-meeting remote participation is governed by a separate section, which I did not retrieve. The 317A.450 page was retrieved as a PDF of the 2025 Minnesota Statutes on the Revisor site. I did not retrieve the HTML version.",
@@ -1806,7 +1806,7 @@
                         "excerpt_opening": "317A.450 REMOTE COMMUNICATIONS FOR MEMBER MEETINGS.\u200b Subdivision 1. Construction and application. This section shall be construed and applied to:\u200b (1) facilitate remote communication consistent with other applicable law; and\u200b (2) be consistent with reasonable practices concerning remote communication and with the continued\u200b expansion of those practices.\u200b Subd. 2. Member meetings held solely by mea",
                         "topic_match": "yes",
                         "topic_match_reason": "Minn. Stat. \u00a7 317A.450 expressly governs remote communication for member meetings, including meetings held solely by remote means and remote participation, which directly addresses virtual and hybrid meeting authority for nonprofit-corporation HOAs.",
-                        "last_change_check": "2026-10-06T21:53:40-07:00"
+                        "last_change_check": "2026-10-12T11:38:06-07:00"
                     },
                     "candidates": [
                         {
@@ -1821,13 +1821,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T21:53:40-07:00",
+            "link_checked_at": "2026-10-12T11:38:06-07:00",
             "link_content_hash": "7a3713d2a518e1c90439ad832ca0279737b7eac23424450cedebe7804add742a",
             "link_url_status": {
                 "https://www.revisor.mn.gov/statutes/cite/317A.450/pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T21:53:51-07:00"
+                    "checked_at": "2026-10-12T11:38:19-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1861,8 +1861,8 @@
         {
             "citation": "Minn. Stat. \u00a7 515B.3-1141 (Minnesota Common Interest Ownership Act, Replacement Reserves)",
             "url": "https://www.revisor.mn.gov/statutes/cite/515B.3-1141",
-            "last_verified": "2026-10-12T01:07:09-07:00",
-            "last_change_check": "2026-10-12T01:07:09-07:00",
+            "last_verified": "2026-10-12T11:39:19-07:00",
+            "last_change_check": "2026-10-12T11:39:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "d27ac8e0a7196dbe084ecd53df415a579c9f8530cb043007b927bd855dba37fd",
             "notes": "Minnesota sets a qualitative funding standard and no fixed percentage. The annual budget must include replacement reserves that the board projects to be adequate, together with past and future contributions, to replace components based on each one's estimated remaining useful life. Components with more than 30 years of remaining life, or components funded by certain special assessments or by an approved alternative method, need not be reserved for unless the declaration requires it. Reserves must be held in separate accounts and not used for operating expenses. Adequacy must be reevaluated at least every third year. The section applies only to fiscal years commencing on or after Jan 1, 2012. The predecessor \u00a7 515B.3-114 applies to earlier fiscal years. The official page notes a 2026 amendment (Laws 2026 ch. 61 s. 26), and I did not review the amended text. The page text I retrieved was partly truncated, so I did not verify the full text of clause (5) (the alternative funding and approval by 51% of votes) or subsection (b).",
@@ -1900,7 +1900,7 @@
                         "excerpt_opening": "515B.3-1141 REPLACEMENT RESERVES. (a) The association shall include in its annual budgets replacement reserves projected by the board to be adequate, together with past and future contributions to replacement reserves, to fund the replacement of those components of the common interest community which the association is obligated to replace by reason of ordinary wear and tear or obsolescence, subje",
                         "topic_match": "yes",
                         "topic_match_reason": "The fetched section is Minn. Stat. \u00a7 515B.3-1141 on replacement reserves. It sets the required funding standard: annual budgets must include reserves the board projects to be adequate, together with past and future contributions, to replace components based on their estimated remaining useful life. ",
-                        "last_change_check": "2026-10-06T21:53:40-07:00"
+                        "last_change_check": "2026-10-12T11:38:06-07:00"
                     },
                     "candidates": [
                         {
@@ -1939,7 +1939,7 @@
                         "excerpt_opening": "515B.3-1141 REPLACEMENT RESERVES. (a) The association shall include in its annual budgets replacement reserves projected by the board to be adequate, together with past and future contributions to replacement reserves, to fund the replacement of those components of the common interest community which the association is obligated to replace by reason of ordinary wear and tear or obsolescence, subje",
                         "topic_match": "uncertain",
                         "topic_match_reason": "",
-                        "last_change_check": "2026-10-06T21:53:40-07:00"
+                        "last_change_check": "2026-10-12T11:38:06-07:00"
                     },
                     "candidates": [
                         {
@@ -1954,13 +1954,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T21:53:40-07:00",
+            "link_checked_at": "2026-10-12T11:38:06-07:00",
             "link_content_hash": "d27ac8e0a7196dbe084ecd53df415a579c9f8530cb043007b927bd855dba37fd",
             "link_url_status": {
                 "https://www.revisor.mn.gov/statutes/cite/515B.3-1141": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T21:53:51-07:00"
+                    "checked_at": "2026-10-12T11:38:19-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1998,8 +1998,8 @@
         {
             "citation": "Minn. Stat. \u00a7 515B.3-102(a)(1) (Minnesota Common Interest Ownership Act, powers of unit owners' association)",
             "url": "https://www.revisor.mn.gov/statutes/cite/515B.3-102",
-            "last_verified": "2026-10-12T01:07:09-07:00",
-            "last_change_check": "2026-10-12T01:07:09-07:00",
+            "last_verified": "2026-10-12T11:39:19-07:00",
+            "last_change_check": "2026-10-12T11:39:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "be6188ec2139ef9d98e4b1ddc6476e034e76eb51a9baa487a7ef7b6da42be820",
             "notes": "The Revisor page for \u00a7 515B.3-102 (the 2025 Minnesota Statutes edition) confirms that, subject to the declaration or bylaws, the association may adopt, amend and revoke rules and regulations not inconsistent with its articles, bylaws and declaration. The retrieved text did not show any procedural requirements for rule changes (notice, comment or effective date). A secondary source, a law firm blog about SF 1750, says the 2026 amendments to \u00a7 515B.3-102(a)(1) require at least 21 days' notice to owners before a vote to adopt, amend or revoke a rule. It also says they allow temporary rules without notice in exigent circumstances. I could not confirm that language on an official page. The Revisor page says the section was amended by 2026 c 61 s 17 and 2026 c 82 s 3, and the codified text I retrieved may not yet include those changes. \u00a7 515B.3-106 covers bylaw amendments, not rules. I found no separate rule-petition or reversal procedure. Check the current text of subsection (a)(1) on the Revisor site to confirm the procedure and its effective date.",
@@ -2037,7 +2037,7 @@
                         "excerpt_opening": "515B.3-102 POWERS OF UNIT OWNERS' ASSOCIATION. (a) Except as provided in subsections (b), (c), (d), (e), and (f) and subject to the provisions of the declaration or bylaws, the association shall have the power to: (1) adopt, amend and revoke rules and regulations not inconsistent with the articles of incorporation, bylaws and declaration, as follows: (i) regulating the use of the common elements; ",
                         "topic_match": "uncertain",
                         "topic_match_reason": "The section grants the association power to adopt, amend and revoke rules and lists the permitted subject areas. The fetched text does not set out procedural requirements such as notice, voting, or comment periods, and it is truncated. It therefore only partly addresses the topic.",
-                        "last_change_check": "2026-10-06T21:53:40-07:00"
+                        "last_change_check": "2026-10-12T11:38:06-07:00"
                     },
                     "candidates": [
                         {
@@ -2052,13 +2052,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T21:53:40-07:00",
+            "link_checked_at": "2026-10-12T11:38:06-07:00",
             "link_content_hash": "be6188ec2139ef9d98e4b1ddc6476e034e76eb51a9baa487a7ef7b6da42be820",
             "link_url_status": {
                 "https://www.revisor.mn.gov/statutes/cite/515B.3-102": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T21:53:52-07:00"
+                    "checked_at": "2026-10-12T11:38:19-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -2092,8 +2092,8 @@
         {
             "citation": "Minn. Stat \u00a7 515B.3-103",
             "url": "https://www.revisor.mn.gov/statutes/cite/515B.3-103",
-            "last_verified": "2026-10-12T01:07:09-07:00",
-            "last_change_check": "2026-10-12T01:07:09-07:00",
+            "last_verified": "2026-10-12T11:39:19-07:00",
+            "last_change_check": "2026-10-12T11:39:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "3a39619fc4f18dab6415409caa4e4744460e253aa6e0ea50534de18c3f639e33",
             "notes": "Narrowed on 2026-09-30 from: Minn. Stat. \u00a7 515B.3-103 (Board of Directors, Officers and Declarant Control), subds. (b) and (d)(1) \u2014 Minnesota has no general statute on candidate qualification or disqualification, such as felony bars, term limits, or self-nomination rules. Section 515B.3-103 is the closest provision. Subd. (b) says the board cannot act unilaterally to set directors' qualifications or terms of office. Subd. (d)(1) says that after declarant control, a majority of directors must be unit owners, or a natural person designated by a unit owner that is not a natural person, other than the declarant or its affiliate. Remaining directors need not be owners unless the articles or bylaws require it. Qualifications are otherwise left to the declaration, bylaws and articles. The section was amended in 2026 by c. 61 s. 18 and c. 82 s. 4. The retrieved revisor page flags these amendments, and some take effect on later dates. I did not verify whether any of them add candidate-eligibility rules. Chapter 82's summary mentions board elections and conflicts of interest generally. I relied on the 2025 codified text and did not retrieve the amended text.",
@@ -2217,8 +2217,8 @@
         {
             "citation": "Minn. Stat. \u00a7 515B.3-102(a)(1)(v) and (a)(6) (Powers of unit owners' association)",
             "url": "https://www.revisor.mn.gov/statutes/cite/515B.3-102",
-            "last_verified": "2026-10-12T01:07:09-07:00",
-            "last_change_check": "2026-10-12T01:07:09-07:00",
+            "last_verified": "2026-10-12T11:39:19-07:00",
+            "last_change_check": "2026-10-12T11:39:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "be6188ec2139ef9d98e4b1ddc6476e034e76eb51a9baa487a7ef7b6da42be820",
             "notes": "Subject to the declaration and bylaws, \u00a7 515B.3-102 lets the association adopt rules regulating the exterior appearance of the common interest community. It also lets the association regulate the use, maintenance, repair, replacement and modification of the common elements and the units. Minnesota has no general statute that sets up an architectural review committee or a prior-approval process. The declaration and bylaws normally supply that. Two related provisions: \u00a7 515B.1-103 reserves a special declarant right to review and approve or disapprove exterior design and modifications. \u00a7 515B.2-113 covers unit alterations, and in a 2005 version the association may reasonably regulate the type, style and quality of certain alterations as they relate to health, safety and architectural standards. I saw the \u00a7 515B.3-102 text only in search-result excerpts. I did not open the full current page, and the 2026 amendments (2026 c 61) may have changed \u00a7 515B.2-113.",
@@ -2256,7 +2256,7 @@
                         "excerpt_opening": "515B.3-102 POWERS OF UNIT OWNERS' ASSOCIATION. (a) Except as provided in subsections (b), (c), (d), (e), and (f) and subject to the provisions of the declaration or bylaws, the association shall have the power to: (1) adopt, amend and revoke rules and regulations not inconsistent with the articles of incorporation, bylaws and declaration, as follows: (i) regulating the use of the common elements; ",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 515B.3-102(a)(1)(v) authorizes the association to adopt rules regulating the exterior appearance of the community, including balconies, patios, window treatments, and signs. This is a statutory basis for architectural control. The text is truncated before subsection (a)(6), so that part is u",
-                        "last_change_check": "2026-10-06T21:53:40-07:00"
+                        "last_change_check": "2026-10-12T11:38:06-07:00"
                     },
                     "candidates": [
                         {
@@ -2271,13 +2271,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T21:53:40-07:00",
+            "link_checked_at": "2026-10-12T11:38:06-07:00",
             "link_content_hash": "be6188ec2139ef9d98e4b1ddc6476e034e76eb51a9baa487a7ef7b6da42be820",
             "link_url_status": {
                 "https://www.revisor.mn.gov/statutes/cite/515B.3-102": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T21:53:52-07:00"
+                    "checked_at": "2026-10-12T11:38:19-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -2311,8 +2311,8 @@
         {
             "citation": "Minn. Stat. \u00a7 515B.3-103(g) (Minnesota Common Interest Ownership Act, board meetings open to unit owners; reasonable notice)",
             "url": "https://www.revisor.mn.gov/statutes/2008/cite/515B.3-103",
-            "last_verified": "2026-10-12T01:07:09-07:00",
-            "last_change_check": "2026-10-12T01:07:09-07:00",
+            "last_verified": "2026-10-12T11:39:19-07:00",
+            "last_change_check": "2026-10-12T11:39:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "9f4ee1cb71df5b02183886f10f923d8407a3fe403989a6b662ae68120439a66f",
             "notes": "Minnesota sets no fixed advance-notice period or delivery method for board meetings. Section 515B.3-103(g) says the board must, to the extent practicable, give unit owners reasonable notice of the date, time and place of a board meeting. It defines 'Notice' by reference to Minn. Stat. 317A.011, subd. 14. The FindLaw reproduction adds three points. Notice is not required if the date, time and place are fixed in the declaration, articles or bylaws, announced at a previous board meeting, or posted in a place the board has designated and owners can reach. Notice is also not required if an emergency needs immediate board action. Failure to give notice does not invalidate the meeting or any action taken at it. The revisor page I retrieved showed only part of subsection (g). The exceptions and the no-invalidation sentence come from the FindLaw page and the 2008 revisor version. The fixed periods in \u00a7 515B.3-108(b) apply to unit-owner association meetings, not board meetings. That section requires 21\u201330 days' notice for annual meetings and 7\u201330 days for special meetings, delivered by hand or by prepaid U.S. mail.",
@@ -2350,7 +2350,7 @@
                         "excerpt_opening": "515B.3-103 BOARD OF DIRECTORS, OFFICERS AND DECLARANT CONTROL. (a) An association shall be governed by a board of directors. Except as expressly prohibited by the declaration, the articles of incorporation, bylaws, subsection (b), or other provisions of this chapter, the board may act in all instances on behalf of the association. In the performance of their duties, the officers and directors are ",
                         "topic_match": "uncertain",
                         "topic_match_reason": "",
-                        "last_change_check": "2026-10-06T21:53:40-07:00"
+                        "last_change_check": "2026-10-12T11:38:06-07:00"
                     },
                     "candidates": [
                         {
@@ -2407,13 +2407,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T21:53:40-07:00",
+            "link_checked_at": "2026-10-12T11:38:06-07:00",
             "link_content_hash": "9f4ee1cb71df5b02183886f10f923d8407a3fe403989a6b662ae68120439a66f",
             "link_url_status": {
                 "https://www.revisor.mn.gov/statutes/2008/cite/515B.3-103": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T21:53:52-07:00"
+                    "checked_at": "2026-10-12T11:38:20-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -2447,8 +2447,8 @@
         {
             "citation": "Minn. Stat. \u00a7 317A.450 (Remote communications for member meetings), which applies through the Minnesota Nonprofit Corporation Act to HOAs incorporated under chapter 317A. The Minnesota Common Interest Ownership Act (Minn. Stat. ch. 515B) has no express remote-meeting provision.",
             "url": "https://www.revisor.mn.gov/statutes/cite/317A.450",
-            "last_verified": "2026-10-12T01:07:09-07:00",
-            "last_change_check": "2026-10-12T01:07:09-07:00",
+            "last_verified": "2026-10-12T11:39:19-07:00",
+            "last_change_check": "2026-10-12T11:39:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "c8ec4ab1da9806b730e00fbf0215bf8edf44d1ea15886fe21afe04e5fd7208d0",
             "notes": "Section 317A.450 (Minnesota Statutes 2025 PDF) lets a member meeting be held solely by remote communication. It also lets members take part remotely in a meeting held at a designated place. Both depend on authorization in the articles or bylaws and a board determination. Remote participation counts as presence in person or by proxy if the other requirements of \u00a7 317A.453 are met. Subd. 4 sets further requirements for remote meetings. I only saw the start of subd. 4 in the search snippets, so I did not verify its details such as identity verification or concurrent hearing. MCIOA \u00a7 515B.3-108 (Meetings) was retrieved and sets out annual and special meetings, notice by mail or hand delivery, and notice contents. It says the board may adopt reasonable procedures for conducting meetings and elections. It does not mention virtual or hybrid meetings. MCIOA \u00a7\u00a7 515B.3-102 and 515B.3-110 address electronic voting only to the extent the governing corporate statute authorizes it. The Minnesota CAI page says the governing documents control remote meetings and that MCIOA does not expressly address them. CAI is not an official source, so I did not rely on it. The result is partial. Remote meetings are governed by \u00a7 317A.450 only for associations incorporated under chapter 317A, and only if their articles or bylaws authorize it. Unincorporated associations and other entity types are not covered by this section, and I did not research what applies to them.",
@@ -2489,7 +2489,7 @@
                         "excerpt_opening": "317A.450 REMOTE COMMUNICATIONS FOR MEMBER MEETINGS. \u00a7 Subdivision 1.Construction and application. This section shall be construed and applied to: (1) facilitate remote communication consistent with other applicable law; and (2) be consistent with reasonable practices concerning remote communication and with the continued expansion of those practices. \u00a7 Subd. 2.Member meetings held solely by means ",
                         "topic_match": "yes",
                         "topic_match_reason": "Minn. Stat. \u00a7 317A.450 governs remote communication for member meetings, covering meetings held solely by remote means and participation by remote communication, which directly addresses virtual and hybrid HOA meetings for corporations organized under chapter 317A.",
-                        "last_change_check": "2026-10-06T21:53:40-07:00"
+                        "last_change_check": "2026-10-12T11:38:06-07:00"
                     },
                     "candidates": [
                         {
@@ -2504,13 +2504,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T21:53:40-07:00",
+            "link_checked_at": "2026-10-12T11:38:06-07:00",
             "link_content_hash": "c8ec4ab1da9806b730e00fbf0215bf8edf44d1ea15886fe21afe04e5fd7208d0",
             "link_url_status": {
                 "https://www.revisor.mn.gov/statutes/cite/317A.450": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T21:53:52-07:00"
+                    "checked_at": "2026-10-12T11:38:20-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -2544,8 +2544,8 @@
         {
             "citation": "Minn. Stat. \u00a7 317A.251, subd. 1 (Standard of Conduct; Standard; liability)",
             "url": "https://www.revisor.mn.gov/statutes/2008/2014-10-05%2003:23:16+00:00/cite/317A.251/pdf",
-            "last_verified": "2026-10-12T01:07:09-07:00",
-            "last_change_check": "2026-10-12T01:07:09-07:00",
+            "last_verified": "2026-10-12T11:39:19-07:00",
+            "last_change_check": "2026-10-12T11:39:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "e9f3e721101c833c0d5667555e281d274ac97927e2825cd12dfba648e270431d",
             "notes": "Subd. 1 says a director must act in good faith, in a manner the director reasonably believes is in the corporation's best interests, and with the care an ordinarily prudent person in a like position would exercise under similar circumstances. A director who does so is not liable for being a director. For HOAs, Minn. Stat. \u00a7 515B.3-103(a) (https://www.revisor.mn.gov/statutes/cite/515B.3-103) applies this standard. Declarant-appointed directors owe the care required of fiduciaries of the unit owners. Owner-elected directors owe the care required by section 302A.251, 308B.455, 308C.455, or 317A.251, as applicable. Nonprofit-corporation HOAs use 317A.251; HOAs organized as business corporations would use 302A.251. The retrieved 515B page shows the 2025 text, and the revisor notes 2026 session amendments to that section. I did not verify the 2026 amended wording.",
@@ -2582,7 +2582,7 @@
                         "excerpt_opening": "317A.251 STANDARDOFCONDUCT. Subdivision 1. Standard; liability. A director shall discharge the duties of the position of director in good faith, in a manner the director reasonably believes to be in the best interests of the corporation, and with the care an ordinarily prudent person in a like position would exercise under similar circumstances. A person who so performs those duties is not liable ",
                         "topic_match": "yes",
                         "topic_match_reason": "Minn. Stat. \u00a7 317A.251, subd. 1 sets the director standard of conduct: good faith, reasonable belief in the corporation's best interests, and the care of an ordinarily prudent person in a like position. This is the duty of care standard for nonprofit corporation directors, which covers HOAs organize",
-                        "last_change_check": "2026-10-06T22:13:13-07:00",
+                        "last_change_check": "2026-10-12T11:38:06-07:00",
                         "baseline_accepted_from": "e9f3e721101c833c0d5667555e281d274ac97927e2825cd12dfba648e270431d",
                         "baseline_auto_accepted": {
                             "at": "2026-10-06T22:13:13-07:00",
@@ -2610,13 +2610,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T21:53:40-07:00",
+            "link_checked_at": "2026-10-12T11:38:06-07:00",
             "link_content_hash": "3ff860b1cace0c2cd0fded667fa2003fe4020045fa8272033675911c6e3c6519",
             "link_url_status": {
                 "https://www.revisor.mn.gov/statutes/2008/2014-10-05%2003:23:16+00:00/cite/317A.251/pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T21:53:53-07:00"
+                    "checked_at": "2026-10-12T11:38:21-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -2650,8 +2650,8 @@
         {
             "citation": "Minn. Stat. \u00a7 515B.3-1151 (Assessments for common expenses; CIC created on or after August 1, 2010), Minnesota Common Interest Ownership Act",
             "url": "https://www.revisor.mn.gov/statutes/cite/515B.3-115",
-            "last_verified": "2026-10-12T01:07:09-07:00",
-            "last_change_check": "2026-10-12T01:07:09-07:00",
+            "last_verified": "2026-10-12T11:39:19-07:00",
+            "last_change_check": "2026-10-12T11:39:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "95f7d1499653fbf6b20627f3de6ea551dd4ff120918843b24afcb28212966b65",
             "notes": "515B.3-1151 is the section for common interest communities created on or after Aug 1, 2010. Subsection (a) requires the association to approve an annual budget (the budget must include operating expenses and replacement reserves), and the section covers levying assessments and special assessments. For communities created before Aug 1, 2010, the parallel section is 515B.3-115 (https://www.revisor.mn.gov/statutes/cite/515B.3-115). In the text I retrieved, I saw no cap on percentage increases and no owner-vote or ratification trigger for the regular annual budget. The revisor page carries a banner saying the section 'has been amended by Chapter 82, Section 8' (2026 session law), and the same banner appears on 515B.3-115. The codified text I could see is the 2025 version. A 2025 bill summary (SF 1750) described proposals for budget copies to owners before the annual meeting and a limit on increases. I did not confirm that the 2026 amendment contains those provisions or when it takes effect, so check the amended text and its effective date. I did not retrieve the full subsection text from the revisor page; the quoted subsection content came from search excerpts.",
@@ -2689,7 +2689,7 @@
                         "excerpt_opening": "515B.3-1151 2025 Minnesota Statutes Authenticate PDF Resources Search Minnesota Statutes About Minnesota Statutes 2025 Statutes New, Amended or Repealed 2025 Table of Chapters 2025 Statutes Topics (Index) Chapter 515B Table of Sections Full Chapter Text Version List Section 515B.3-115 Version List Recent History 2026 515B.3-115 Amended 2026 c 82 s 7 2023 515B.3-115 Amended 2023 c 57 art 5 s 13 201",
                         "topic_match": "uncertain",
                         "topic_match_reason": "",
-                        "last_change_check": "2026-10-06T21:53:40-07:00"
+                        "last_change_check": "2026-10-12T11:38:06-07:00"
                     },
                     "candidates": [
                         {
@@ -2725,13 +2725,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T21:53:40-07:00",
+            "link_checked_at": "2026-10-12T11:38:06-07:00",
             "link_content_hash": "95f7d1499653fbf6b20627f3de6ea551dd4ff120918843b24afcb28212966b65",
             "link_url_status": {
                 "https://www.revisor.mn.gov/statutes/cite/515B.3-115": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T21:53:53-07:00"
+                    "checked_at": "2026-10-12T11:38:23-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -2763,8 +2763,8 @@
         {
             "citation": "Minn. Stat. \u00a7 515B.2-103(c) (Minnesota Common Interest Ownership Act)",
             "url": "https://www.revisor.mn.gov/statutes/cite/515B/pdf",
-            "last_verified": "2026-10-12T01:07:09-07:00",
-            "last_change_check": "2026-10-12T01:07:09-07:00",
+            "last_verified": "2026-10-12T11:39:19-07:00",
+            "last_change_check": "2026-10-12T11:39:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "dae09fc99e93922449711dff5561ab4557c66e54245d9a28d4157a70452e9f94",
             "notes": "The retrieved 2025 chapter PDF on revisor.mn.gov prints 515B.2-103(c): if the declaration and bylaws conflict, the declaration prevails unless it is inconsistent with chapter 515B. The bill text in the results (HF 1268) uses the same wording and adds that the chapter prevails over a conflicting declaration or bylaws. That sentence is a proposed amendment and I did not retrieve it as codified law. The section covers statute > declaration > bylaws only. It does not address the rank of rules and regulations or articles of incorporation. I could not retrieve a standalone page for the current section at revisor.mn.gov/statutes/cite/515B.2-103. The URL given is the chapter-wide PDF, which contains the section.",
@@ -2802,7 +2802,7 @@
                         "excerpt_opening": "515B.2-103 CONSTRUCTION AND VALIDITY OF DECLARATION AND BYLAWS.\u200b (a) All provisions of the declaration and bylaws are severable.\u200b (b) The rule against perpetuities may not be applied to defeat any provision of the declaration or this\u200b chapter, or any instrument executed pursuant to the declaration or this chapter.\u200b (c) In the event of a conflict between the provisions of the declaration and the by",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 515B.2-103(c) states that if the declaration (CC&Rs) and bylaws conflict, the declaration prevails except where it is inconsistent with the chapter (statute). This directly addresses the hierarchy of statute over declaration over bylaws, though it does not mention rules.",
-                        "last_change_check": "2026-10-06T21:53:40-07:00"
+                        "last_change_check": "2026-10-12T11:38:06-07:00"
                     },
                     "candidates": [
                         {
@@ -2824,13 +2824,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T21:53:40-07:00",
+            "link_checked_at": "2026-10-12T11:38:06-07:00",
             "link_content_hash": "8f85a7b7ce343805300225a7adcb7721d1ea89abe94c713df2991e5f5a9d7f37",
             "link_url_status": {
                 "https://www.revisor.mn.gov/statutes/cite/515B/pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T21:53:57-07:00"
+                    "checked_at": "2026-10-12T11:38:30-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -2864,8 +2864,8 @@
         {
             "citation": "Minn. Stat. \u00a7 515B.3-103 (Minnesota Common Interest Ownership Act), subd. (d)(1) and (b): board of directors, officers and declarant control",
             "url": "https://www.revisor.mn.gov/statutes/cite/515B.3-103/pdf",
-            "last_verified": "2026-10-12T01:07:09-07:00",
-            "last_change_check": "2026-10-12T01:07:09-07:00",
+            "last_verified": "2026-10-12T11:39:19-07:00",
+            "last_change_check": "2026-10-12T11:39:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "806bc363f558749436fdd94b744404e1f822c325b672c07b0d4eba353562084d",
             "notes": "The retrieved text says that, unless unit owners other than the declarant approve otherwise, a majority of directors must be unit owners (or a natural person designated by an entity owner), other than the declarant or its affiliates. The remaining directors need not be unit owners unless the articles or bylaws require it. Subsection (b) says the board cannot unilaterally set director qualifications or terms of office. Qualifications therefore come from the declaration, articles or bylaws. The search snippets did not show any statutory rule on felony disqualification, term limits, or self-nomination. Those were not found in the retrieved text, so I cannot say the statute is silent on them. The pages I retrieved were PDF renderings of the revisor.mn.gov section. The non-PDF section page was not retrieved. The snippets were fragmentary, so I inferred that the quoted subsection is (d)(1). The page shows it as '(1)' under a subsection that I could not see labeled.",
@@ -2903,7 +2903,7 @@
                         "excerpt_opening": "515B.3-103 BOARD OF DIRECTORS, OFFICERS AND DECLARANT CONTROL.\u200b (a) An association shall be governed by a board of directors whose appointment or election shall occur\u200b no later than the date of creation of the common interest community and shall be reflected in the association's\u200b records. Except as expressly prohibited by the declaration, the articles of incorporation, bylaws, subsection\u200b (b), or ",
                         "topic_match": "uncertain",
                         "topic_match_reason": "",
-                        "last_change_check": "2026-10-06T21:53:40-07:00"
+                        "last_change_check": "2026-10-12T11:38:06-07:00"
                     },
                     "candidates": [
                         {
@@ -2925,13 +2925,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T21:53:40-07:00",
+            "link_checked_at": "2026-10-12T11:38:06-07:00",
             "link_content_hash": "806bc363f558749436fdd94b744404e1f822c325b672c07b0d4eba353562084d",
             "link_url_status": {
                 "https://www.revisor.mn.gov/statutes/cite/515B.3-103/pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T21:53:57-07:00"
+                    "checked_at": "2026-10-12T11:38:30-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -2965,8 +2965,8 @@
         {
             "citation": "Minn. Stat. \u00a7 515B.3-109 (Quorums), Minnesota Common Interest Ownership Act",
             "url": "https://www.revisor.leg.state.mn.us/statutes?id=515B.3-109&year=2011",
-            "last_verified": "2026-10-12T01:07:09-07:00",
-            "last_change_check": "2026-10-12T01:07:09-07:00",
+            "last_verified": "2026-10-12T11:39:19-07:00",
+            "last_change_check": "2026-10-12T11:39:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "87fdf7b2af523f0dbb97fb78ef5ac6b1280c5113da14e4cf454e1775d3989b52",
             "notes": "Subd. (a): unless the bylaws provide otherwise, an association meeting has a quorum if unit owners entitled to cast more than 20 percent of the votes are present in person or by proxy at the beginning of the meeting. Subd. (b): unless the bylaws provide otherwise, a board meeting has a quorum if persons entitled to cast more than 50 percent of the board's votes are present in person at the beginning. The declarant and its affiliates are deemed present for quorum purposes at meetings called under 515B.3-103(d) or 515B.2-121(c)(2). The statute sets a default that bylaws can change, and it has no separate quorum for director elections. Section 515B.2-121(g) applies this section to master associations. The revisor.mn.gov page is the 2025 Minnesota Statutes. The legalfix page is a 2019 version of the same section. I did not retrieve the nonprofit corporation act's 10 percent default (317A.451). I did not check whether it applies as a fallback.",
@@ -3062,8 +3062,8 @@
         {
             "citation": "Minn. Stat. \u00a7 317A.251 (Standard of Conduct), made applicable to elected HOA directors by Minn. Stat. \u00a7 515B.3-103(a)",
             "url": "https://www.revisor.mn.gov/statutes/1998/cite/515B.3-103",
-            "last_verified": "2026-10-12T01:07:09-07:00",
-            "last_change_check": "2026-10-12T01:07:09-07:00",
+            "last_verified": "2026-10-12T11:39:19-07:00",
+            "last_change_check": "2026-10-12T11:39:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "abc1841d4379bacf964c52908684d4bbb2f9139f1c23368232fe60aea1c0a84a",
             "notes": "The retrieved revisor page for 317A.251 (2025 edition) sets the standard. A director must act in good faith, in a manner the director reasonably believes is in the corporation's best interests, and with the care an ordinarily prudent person in a like position would use. A director who does so is not liable for being a director. The limits are in the same section. Reliance on officers, counsel or committees is protected only if the director reasonably believes they are reliable, and it is lost if the director has actual knowledge making reliance unwarranted. A director present at a meeting is presumed to have assented to board action unless the director dissents. The statute never uses the term 'business judgment rule'. The deference courts give is case law, not statutory text. For HOAs, the Minnesota Common Interest Ownership Act \u00a7 515B.3-103(a) points to this standard. I retrieved only the 2024 PDF of that section and the 2025 chapter index, not the current section page. Under it, declarant-appointed directors owe the care of fiduciaries, and unit-owner-elected directors owe the care required by \u00a7 317A.251 (or \u00a7 302A.251 and the other listed director-standard sections, as applicable). That cross-reference applies to nonprofit-corporation HOAs. HOAs organized under other chapters use the corresponding section.",
@@ -3102,7 +3102,7 @@
                         "excerpt_opening": "515B.3-103 Duty of board, officers during, after declarant control. (a) An association shall be governed by a board of directors. Except as expressly prohibited by the declaration, the articles of incorporation, bylaws, subsection (b), or other provisions of this chapter, the board may act in all instances on behalf of the association. In the performance of their duties, the officers and directors",
                         "topic_match": "yes",
                         "topic_match_reason": "The fetched section, Minn. Stat. \u00a7 515B.3-103(a), says elected HOA directors must exercise the care required by section 302A.251 or 317A.251, as applicable. That supports the claimed link to the standard of conduct from which business judgment protection and its limits derive. The text does not itse",
-                        "last_change_check": "2026-10-06T21:53:40-07:00"
+                        "last_change_check": "2026-10-12T11:38:06-07:00"
                     },
                     "candidates": [
                         {
@@ -3124,13 +3124,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T21:53:40-07:00",
+            "link_checked_at": "2026-10-12T11:38:06-07:00",
             "link_content_hash": "abc1841d4379bacf964c52908684d4bbb2f9139f1c23368232fe60aea1c0a84a",
             "link_url_status": {
                 "https://www.revisor.mn.gov/statutes/1998/cite/515B.3-103": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T21:53:58-07:00"
+                    "checked_at": "2026-10-12T11:38:31-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -3169,8 +3169,8 @@
         {
             "citation": "Minn. Stat. \u00a7 317A.251 (Standard of conduct), subds. 1\u20132. Minn. Stat. \u00a7 515B.3-103(a) makes this standard apply to HOA directors elected by unit owners.",
             "url": "https://www.revisor.mn.gov/statutes/cite/515B.3-103",
-            "last_verified": "2026-10-12T01:07:09-07:00",
-            "last_change_check": "2026-10-12T01:07:09-07:00",
+            "last_verified": "2026-10-12T11:39:19-07:00",
+            "last_change_check": "2026-10-12T11:39:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "3a39619fc4f18dab6415409caa4e4744460e253aa6e0ea50534de18c3f639e33",
             "notes": "Subd. 1 requires a director to act in good faith, in a manner reasonably believed to be in the corporation's best interests, and with the care an ordinarily prudent person in a like position would exercise. Subd. 2 lets a director rely on information, opinions, reports or statements from officers or employees, counsel, accountants, other experts, or board committees, but only if the director reasonably believes the source is reliable, competent or merits confidence. Reliance is not allowed when the director has actual knowledge that makes it unwarranted. The statute does not expressly require a duty of investigation or reasonable inquiry. That duty is only implied by the prudent-person standard and the reasonable-belief conditions on reliance, which is why governs_topic is 'partial'. Section 515B.3-103(a) says officers and directors elected by unit owners must exercise the care required by \u00a7 317A.251 (or \u00a7 302A.251, 308B.455 or 308C.455, as applicable). Declarant-appointed officers and directors are held to the care required of fiduciaries of the unit owners. I did not retrieve the full text of subd. 2(a)(1) from the official revisor page, but a FindLaw copy and an older revisor version include it.",
@@ -3210,7 +3210,7 @@
                         "excerpt_opening": "515B.3-103 BOARD OF DIRECTORS, OFFICERS AND DECLARANT CONTROL. (a) An association shall be governed by a board of directors whose appointment or election shall occur no later than the date of creation of the common interest community and shall be reflected in the association's records. Except as expressly prohibited by the declaration, the articles of incorporation, bylaws, subsection (b), or othe",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 515B.3-103(a) requires elected HOA directors to exercise the care required of a director under 317A.251 (among others). That is the standard of conduct, which includes acting with care and on an informed basis, so it supports the claimed due diligence topic. The fetched text does not itself ",
-                        "last_change_check": "2026-10-06T21:53:40-07:00"
+                        "last_change_check": "2026-10-12T11:38:06-07:00"
                     },
                     "candidates": [
                         {
@@ -3232,13 +3232,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T21:53:40-07:00",
+            "link_checked_at": "2026-10-12T11:38:06-07:00",
             "link_content_hash": "3a39619fc4f18dab6415409caa4e4744460e253aa6e0ea50534de18c3f639e33",
             "link_url_status": {
                 "https://www.revisor.mn.gov/statutes/cite/515B.3-103": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T21:53:58-07:00"
+                    "checked_at": "2026-10-12T11:38:31-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -3277,8 +3277,8 @@
         {
             "citation": "Minn. Stat. \u00a7 515B.2-103(c) (Minnesota Common Interest Ownership Act, Construction and Validity of Declaration and Bylaws)",
             "url": "https://www.revisor.mn.gov/statutes/cite/515B/full",
-            "last_verified": "2026-10-12T01:07:10-07:00",
-            "last_change_check": "2026-10-12T01:07:10-07:00",
+            "last_verified": "2026-10-12T11:39:19-07:00",
+            "last_change_check": "2026-10-12T11:39:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "845ff9c938c5b1d60e5fddcb1bcac421eea25be4e8ececf54f305372b8f5de0e",
             "notes": "The 2025 Revisor chapter text (retrieved) says that if the declaration and bylaws conflict, the declaration prevails unless it is inconsistent with chapter 515B. The retrieved Revisor text of chapter 515B also says the declaration and bylaws must comply with sections 500.215, 500.216 and 500.217. Statute over declaration over bylaws is covered by this section only in part. Chapter 515B prevailing over the declaration and bylaws appears in the 515B.1-103 draft amendment text, not in the current-law page I retrieved. The section does not rank rules and regulations, or articles of incorporation, against the other documents. I could not retrieve a stand-alone page for this section in the current-law version; the URLs given are chapter-wide pages that include the full section text. The stand-alone 2005 page (https://www.revisor.mn.gov/statutes/2005/cite/515B.2-103) is an outdated version, so I did not use it as a source. A commentary page from a law firm says the usual order is statute, declaration, bylaws, rules, and that articles control over bylaws. It is not an official source and is not the basis for this citation.",
@@ -3316,7 +3316,7 @@
                         "excerpt_opening": "515B.2-103 CONSTRUCTION AND VALIDITY OF DECLARATION AND BYLAWS. (a) All provisions of the declaration and bylaws are severable. (b) The rule against perpetuities may not be applied to defeat any provision of the declaration or this chapter, or any instrument executed pursuant to the declaration or this chapter. (c) In the event of a conflict between the provisions of the declaration and the bylaws",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 515B.2-103(c) states that the declaration (CC&Rs) prevails over the bylaws in a conflict, except where the declaration is inconsistent with the chapter (statute). This directly sets part of the priority hierarchy of statute, declaration, then bylaws, though it does not mention rules.",
-                        "last_change_check": "2026-10-06T21:53:40-07:00"
+                        "last_change_check": "2026-10-12T11:38:06-07:00"
                     },
                     "candidates": [
                         {
@@ -3338,13 +3338,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T21:53:40-07:00",
+            "link_checked_at": "2026-10-12T11:38:06-07:00",
             "link_content_hash": "845ff9c938c5b1d60e5fddcb1bcac421eea25be4e8ececf54f305372b8f5de0e",
             "link_url_status": {
                 "https://www.revisor.mn.gov/statutes/cite/515B/full": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T21:53:59-07:00"
+                    "checked_at": "2026-10-12T11:38:32-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -3378,8 +3378,8 @@
         {
             "citation": "Minn. Stat. \u00a7 515B.3-103(e)(1) (Minnesota Common Interest Ownership Act, board of directors, officers and declarant control)",
             "url": "https://www.revisor.mn.gov/statutes/cite/515B.3-103",
-            "last_verified": "2026-10-12T01:07:10-07:00",
-            "last_change_check": "2026-10-12T01:07:10-07:00",
+            "last_verified": "2026-10-12T11:39:19-07:00",
+            "last_change_check": "2026-10-12T11:39:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "3a39619fc4f18dab6415409caa4e4744460e253aa6e0ea50534de18c3f639e33",
             "notes": "Minnesota has no statute with general candidate-eligibility or disqualification rules for HOA directors, such as felony bars, term limits, or self-nomination rules. The closest provision is \u00a7 515B.3-103(e)(1). After declarant control ends, unless unit owners other than the declarant approve otherwise, a majority of directors must be unit owners (or a natural person designated by a non-natural-person unit owner), other than the declarant or its affiliates. The remaining directors need not be unit owners unless the articles or bylaws require it. Under subsection (b), the board cannot unilaterally set director qualifications or terms of office. Those matters therefore fall to the declaration, articles or bylaws, or to a vote of the members. The revisor page carries a note that 2026 amendments (2026 c 61 s 18 and 2026 c 82 s 4) affect this section. I did not confirm whether those amendments change the eligibility language. The citation to subsection (e)(1) rests on the PDF and revisor page text. The pages I retrieved showed the paragraph text without a clear '(e)' label in every instance.",
@@ -3417,7 +3417,7 @@
                         "excerpt_opening": "515B.3-103 BOARD OF DIRECTORS, OFFICERS AND DECLARANT CONTROL. (a) An association shall be governed by a board of directors whose appointment or election shall occur no later than the date of creation of the common interest community and shall be reflected in the association's records. Except as expressly prohibited by the declaration, the articles of incorporation, bylaws, subsection (b), or othe",
                         "topic_match": "uncertain",
                         "topic_match_reason": "",
-                        "last_change_check": "2026-10-06T21:53:40-07:00"
+                        "last_change_check": "2026-10-12T11:38:06-07:00"
                     },
                     "candidates": [
                         {
@@ -3432,13 +3432,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T21:53:40-07:00",
+            "link_checked_at": "2026-10-12T11:38:06-07:00",
             "link_content_hash": "3a39619fc4f18dab6415409caa4e4744460e253aa6e0ea50534de18c3f639e33",
             "link_url_status": {
                 "https://www.revisor.mn.gov/statutes/cite/515B.3-103": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T21:53:59-07:00"
+                    "checked_at": "2026-10-12T11:38:32-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -3472,8 +3472,8 @@
         {
             "citation": "Minn. Stat. \u00a7 317A.251, subd. 1 (Nonprofit Corporation Act, standard of conduct for directors). Minn. Stat. \u00a7 515B.3-103(a) (Minnesota Common Interest Ownership Act) makes this standard apply to HOA directors elected by unit owners.",
             "url": "https://www.revisor.mn.gov/statutes/2024/2024-11-01%2020:43:43+00:00/cite/515B.3-103/pdf",
-            "last_verified": "2026-10-12T01:07:10-07:00",
-            "last_change_check": "2026-10-12T01:07:10-07:00",
+            "last_verified": "2026-10-12T11:39:19-07:00",
+            "last_change_check": "2026-10-12T11:39:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "806bc363f558749436fdd94b744404e1f822c325b672c07b0d4eba353562084d",
             "notes": "Minnesota has no separate statute labelled the business judgment rule. Section 317A.251 subd. 1 requires a director to act in good faith, in a manner the director reasonably believes is in the corporation's best interests, and with the care an ordinarily prudent person in a like position would use. A director who does so is not liable for being a director. Subd. 2 lets directors rely on reports from officers, counsel, accountants or board committees, but not where the director has actual knowledge that makes reliance unwarranted. Subd. 4 says a director is not a trustee. HOA link: \u00a7 515B.3-103(a) (revisor.mn.gov/statutes/cite/515B.3-103) says that officers and directors elected by unit owners must exercise the care required of a director under \u00a7 302A.251, 308B.455, 308C.455 or 317A.251, as applicable. Declarant-appointed officers and directors are held to the care required of fiduciaries of the unit owners instead, which is a stricter standard. I treated \u00a7 317A.251 as the operative text because it states the protection and its limits. The CIOA section is the HOA-specific gateway to it. For an HOA incorporated under chapter 302A rather than 317A, \u00a7 302A.251 would apply, and its text is similar.",
@@ -3512,7 +3512,7 @@
                         "excerpt_opening": "515B.3-103 BOARD OF DIRECTORS, OFFICERS AND DECLARANT CONTROL.\u200b (a) An association shall be governed by a board of directors whose appointment or election shall occur\u200b no later than the date of creation of the common interest community and shall be reflected in the association's\u200b records. Except as expressly prohibited by the declaration, the articles of incorporation, bylaws, subsection\u200b (b), or ",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 515B.3-103(a) says elected HOA directors must exercise the care required by 317A.251 (among other statutes, as applicable), and declarant-appointed directors are held to fiduciary care. This supports the claimed citation linking the nonprofit standard of conduct to HOA directors. The fetched",
-                        "last_change_check": "2026-10-06T21:53:40-07:00"
+                        "last_change_check": "2026-10-12T11:38:06-07:00"
                     },
                     "candidates": [
                         {
@@ -3534,13 +3534,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T21:53:40-07:00",
+            "link_checked_at": "2026-10-12T11:38:06-07:00",
             "link_content_hash": "806bc363f558749436fdd94b744404e1f822c325b672c07b0d4eba353562084d",
             "link_url_status": {
                 "https://www.revisor.mn.gov/statutes/2024/2024-11-01%2020:43:43+00:00/cite/515B.3-103/pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T21:54:00-07:00"
+                    "checked_at": "2026-10-12T11:38:33-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -3579,8 +3579,8 @@
         {
             "citation": "Minn. Stat. \u00a7 317A.251 (Standard of Conduct), subds. 1\u20132, applied to Minnesota common interest community boards through Minn. Stat. \u00a7 515B.3-103(a)",
             "url": "https://www.revisor.mn.gov/statutes/2025/2025-10-19%2012:54:49+00:00/cite/317A.251/pdf",
-            "last_verified": "2026-10-12T01:07:10-07:00",
-            "last_change_check": "2026-10-12T01:07:10-07:00",
+            "last_verified": "2026-10-12T11:39:19-07:00",
+            "last_change_check": "2026-10-12T11:39:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "77b8dcda5fd6fa01044e325714c7c165b37dde2833aa13d353e4bf33dba88f24",
             "notes": "Subd. 1 requires a director to act in good faith, in the corporation's best interests, and with the care an ordinarily prudent person in a like position would use. Subd. 2 lets a director rely on information, opinions, reports or statements from officers or employees, from counsel, accountants or other experts, and from board committees. Reliance is allowed only if the director reasonably believes the source is reliable or competent. It is not allowed if the director has actual knowledge that makes reliance unwarranted. The statute has no explicit duty to investigate or make informed decisions. That duty is implied by the prudent-person standard and the reliance conditions, so I marked it partial. For HOAs, \u00a7 515B.3-103(a) (revisor.mn.gov/statutes/cite/515B.3-103) says elected officers and directors must use the care required by \u00a7 302A.251, 308B.455, 308C.455 or 317A.251, as applicable. Declarant-appointed directors are held to fiduciary care instead. Which of those sections applies depends on whether the association is incorporated under chapter 317A (nonprofit), 302A (business), or one of the cooperative chapters. 317A is the usual choice for HOAs. Chapter 302A has a parallel provision, \u00a7 302A.251. I did not retrieve the text of that section for the current statutes, only a 2006 version.",
@@ -3620,7 +3620,7 @@
                         "excerpt_opening": "317A.251 STANDARD OF CONDUCT.\u200b Subdivision 1. Standard; liability. A director shall discharge the duties of the position of director in\u200b good faith, in a manner the director reasonably believes to be in the best interests of the corporation, and\u200b with the care an ordinarily prudent person in a like position would exercise under similar circumstances. A\u200b person who so performs those duties is not l",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 317A.251 sets the director standard of care (ordinarily prudent person, good faith) and, in subd. 2, governs reliance on information, reports, and experts. This addresses informed decision-making and reasonable investigation, which fits the due diligence topic. The truncated text does not sh",
-                        "last_change_check": "2026-10-06T21:53:40-07:00"
+                        "last_change_check": "2026-10-12T11:38:06-07:00"
                     },
                     "candidates": [
                         {
@@ -3642,13 +3642,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T21:53:40-07:00",
+            "link_checked_at": "2026-10-12T11:38:06-07:00",
             "link_content_hash": "77b8dcda5fd6fa01044e325714c7c165b37dde2833aa13d353e4bf33dba88f24",
             "link_url_status": {
                 "https://www.revisor.mn.gov/statutes/2025/2025-10-19%2012:54:49+00:00/cite/317A.251/pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T21:54:01-07:00"
+                    "checked_at": "2026-10-12T11:38:34-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -3687,8 +3687,8 @@
         {
             "citation": "Minn. Stat. \u00a7 515B.3-108(b)-(c) (Meetings; notice of annual meeting)",
             "url": "https://www.revisor.mn.gov/statutes/cite/515B.3-108/pdf",
-            "last_verified": "2026-10-12T01:07:10-07:00",
-            "last_change_check": "2026-10-12T01:07:10-07:00",
+            "last_verified": "2026-10-12T11:39:19-07:00",
+            "last_change_check": "2026-10-12T11:39:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "23e6e03ed4c00c1755923a3d46ce8e4f11d77c496e20ad276fc38da0e6d63766",
             "notes": "Subd. (b) requires notice of an annual meeting (where directors are elected) to be hand delivered or mailed not less than 21 nor more than 30 days beforehand. Subd. (c) requires the notice to state the date, time and place and the purposes of the meeting, and the proxy procedures if proxies are permitted. Subd. (d) lets the board adopt reasonable procedures for conducting meetings and elections. The section does not set a two-notice process, a candidate nomination period, a ballot-receipt deadline or a candidate-list mailing. Those details are left to the bylaws and the board's procedures. Applies to common interest communities under MCIOA. Associations not covered by MCIOA are governed by chapter 317A or their own documents.",
@@ -3726,7 +3726,7 @@
                         "excerpt_opening": "515B.3-108 MEETINGS.\u200b (a) A meeting of the association shall be held at least once each year. At each annual meeting, there\u200b shall be, at a minimum, (i) an election of successor directors for those directors whose terms have expired,\u200b (ii) a report on the activities and financial condition of the association, and (iii) consideration of and action\u200b on any other matters included in the notice of mee",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 515B.3-108(a)-(b) requires an annual meeting with election of directors and sets notice timing (21-30 days before an annual meeting, 7-30 days for special meetings), which is the required election notice timeline.",
-                        "last_change_check": "2026-10-06T21:53:40-07:00"
+                        "last_change_check": "2026-10-12T11:38:06-07:00"
                     },
                     "candidates": [
                         {
@@ -3748,13 +3748,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T21:53:40-07:00",
+            "link_checked_at": "2026-10-12T11:38:06-07:00",
             "link_content_hash": "23e6e03ed4c00c1755923a3d46ce8e4f11d77c496e20ad276fc38da0e6d63766",
             "link_url_status": {
                 "https://www.revisor.mn.gov/statutes/cite/515B.3-108/pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T21:54:01-07:00"
+                    "checked_at": "2026-10-12T11:38:35-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -3788,8 +3788,8 @@
         {
             "citation": "Minn. Stat. \u00a7 515B.3-108(a)-(c) (Minnesota Common Interest Ownership Act \u2013 Meetings)",
             "url": "https://www.revisor.mn.gov/statutes/cite/515B.3-108",
-            "last_verified": "2026-10-12T01:07:10-07:00",
-            "last_change_check": "2026-10-12T01:07:10-07:00",
+            "last_verified": "2026-10-12T11:39:19-07:00",
+            "last_change_check": "2026-10-12T11:39:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "0b50f9abef7bdbf32211c72be0cb64d6e8d4acb7f4ce39a96a18ef49a4f00dfd",
             "notes": "Section 515B.3-108 requires an annual meeting at which successor directors are elected. Notice must go out not less than 21 and not more than 30 days before the annual meeting. It must be hand delivered or mailed to each unit or to the owner's designated address. It must state the date, time and place, the purposes of the meeting, and any proxy procedures. Subsection (d) lets the board set reasonable procedures for meetings and elections. Minnesota has no statutory two-notice election process. It also has no candidate-nomination period, no ballot-receipt deadline and no requirement to deliver a candidate list. Those matters are left to the bylaws and board procedures. Mailed or electronic ballots are covered separately in 515B.3-110(c), which sets a 15-45 day voting period after notice. I saw that period only in a VoteHOANow reproduction and in a bill text, not in the official codified section, so I have not relied on it here.",
@@ -3827,7 +3827,7 @@
                         "excerpt_opening": "515B.3-108 MEETINGS. (a) A meeting of the association shall be held at least once each year. At each annual meeting, there shall be, at a minimum, (i) an election of successor directors for those directors whose terms have expired, (ii) a report on the activities and financial condition of the association, and (iii) consideration of and action on any other matters included in the notice of meeting",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 515B.3-108 requires annual meetings with election of directors and sets notice windows (21-30 days for annual meetings, 7-30 days for special meetings) with delivery methods, which covers required election notice and timeline.",
-                        "last_change_check": "2026-10-06T21:53:40-07:00"
+                        "last_change_check": "2026-10-12T11:38:06-07:00"
                     },
                     "candidates": [
                         {
@@ -3842,13 +3842,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T21:53:40-07:00",
+            "link_checked_at": "2026-10-12T11:38:06-07:00",
             "link_content_hash": "0b50f9abef7bdbf32211c72be0cb64d6e8d4acb7f4ce39a96a18ef49a4f00dfd",
             "link_url_status": {
                 "https://www.revisor.mn.gov/statutes/cite/515B.3-108": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T21:54:02-07:00"
+                    "checked_at": "2026-10-12T11:38:36-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -3882,8 +3882,8 @@
         {
             "citation": "Minn. Stat. \u00a7 317A.251",
             "url": "https://www.revisor.mn.gov/statutes/cite/317A/full",
-            "last_verified": "2026-10-12T01:07:10-07:00",
-            "last_change_check": "2026-10-12T01:07:10-07:00",
+            "last_verified": "2026-10-12T11:39:19-07:00",
+            "last_change_check": "2026-10-12T11:39:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "4c9bb5b4c592fd82d9e830884e3562cea8ae65b495c46d7028e7e80e982c80da",
             "notes": "Found by reading the whole document at www.revisor.mn.gov.",
@@ -3920,20 +3920,20 @@
                         "excerpt_opening": "317A.251 STANDARD OF CONDUCT. \u00a7 Subdivision 1.Standard; liability. A director shall discharge the duties of the position of director in good faith, in a manner the director reasonably believes to be in the best interests of the corporation, and with the care an ordinarily prudent person in a like position would exercise under similar circumstances. A person who so performs those duties is not liab",
                         "topic_match": "yes",
                         "topic_match_reason": "Minn. Stat. \u00a7 317A.251 sets the director standard of conduct and states that a director who meets it is not liable by reason of being a director. It also covers reliance defenses and presumed assent. These provisions bear directly on directors' personal liability exposure, though the section does no",
-                        "last_change_check": "2026-10-06T21:53:40-07:00"
+                        "last_change_check": "2026-10-12T11:38:06-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T21:53:40-07:00",
+            "link_checked_at": "2026-10-12T11:38:06-07:00",
             "link_content_hash": "4c9bb5b4c592fd82d9e830884e3562cea8ae65b495c46d7028e7e80e982c80da",
             "link_url_status": {
                 "https://www.revisor.mn.gov/statutes/cite/317A/full": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T21:54:02-07:00"
+                    "checked_at": "2026-10-12T11:38:37-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -3961,8 +3961,8 @@
         {
             "citation": "Minn. Stat. \u00a7 317A.257",
             "url": "https://www.revisor.mn.gov/statutes/cite/317A/full",
-            "last_verified": "2026-10-12T01:07:10-07:00",
-            "last_change_check": "2026-10-12T01:07:10-07:00",
+            "last_verified": "2026-10-12T11:39:19-07:00",
+            "last_change_check": "2026-10-12T11:39:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "208b9d4cb6180476808db76b71bed791dc36ece299a9a3030ac4c4e82aa11fb5",
             "notes": "Found by reading the whole document at www.revisor.mn.gov.",
@@ -3999,20 +3999,20 @@
                         "excerpt_opening": "317A.257 UNPAID DIRECTORS; LIABILITY FOR DAMAGES. \u00a7 Subdivision 1.Generally. Except as provided in subdivision 2, a person who serves without compensation as a director, officer, trustee, member, or agent of an organization exempt from state income taxation under section 290.05, subdivision 2, or who serves without compensation as a fire chief of a nonprofit fire-fighting corporation or municipal ",
                         "topic_match": "yes",
                         "topic_match_reason": "Minn. Stat. \u00a7 317A.257 limits the personal civil liability of unpaid directors and officers of nonprofit organizations, with exceptions, and addresses insurance premium payments in its definition of compensation. This directly concerns personal liability exposure and D&O insurance context for HOA bo",
-                        "last_change_check": "2026-10-06T21:53:40-07:00"
+                        "last_change_check": "2026-10-12T11:38:06-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T21:53:40-07:00",
+            "link_checked_at": "2026-10-12T11:38:06-07:00",
             "link_content_hash": "208b9d4cb6180476808db76b71bed791dc36ece299a9a3030ac4c4e82aa11fb5",
             "link_url_status": {
                 "https://www.revisor.mn.gov/statutes/cite/317A/full": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T21:54:03-07:00"
+                    "checked_at": "2026-10-12T11:38:37-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -4040,8 +4040,8 @@
         {
             "citation": "Minn. Stat. \u00a7 317A.521",
             "url": "https://www.revisor.mn.gov/statutes/cite/317A/full",
-            "last_verified": "2026-10-12T01:07:10-07:00",
-            "last_change_check": "2026-10-12T01:07:10-07:00",
+            "last_verified": "2026-10-12T11:39:19-07:00",
+            "last_change_check": "2026-10-12T11:39:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "1133794c3cf9c1db43437ec029fec553128ab2d9c535725d25177ca70d54d761",
             "notes": "Found by reading the whole document at www.revisor.mn.gov.",
@@ -4078,20 +4078,20 @@
                         "excerpt_opening": "317A.521 INDEMNIFICATION. \u00a7 Subdivision 1.Definitions. (a) For purposes of this section, the terms defined in this subdivision have the meanings given them. (b) \"Corporation\" includes a domestic or foreign corporation that was the predecessor of the corporation referred to in this section in a merger, consolidation, or other transaction in which the predecessor's existence ended upon completion of",
                         "topic_match": "yes",
                         "topic_match_reason": "Minn. Stat. \u00a7 317A.521 governs mandatory indemnification of directors and officers for liabilities and expenses from proceedings, including advances. This directly addresses personal liability exposure and the protections that go with it, which is the context for D&O insurance.",
-                        "last_change_check": "2026-10-06T21:53:40-07:00"
+                        "last_change_check": "2026-10-12T11:38:06-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T21:53:40-07:00",
+            "link_checked_at": "2026-10-12T11:38:06-07:00",
             "link_content_hash": "1133794c3cf9c1db43437ec029fec553128ab2d9c535725d25177ca70d54d761",
             "link_url_status": {
                 "https://www.revisor.mn.gov/statutes/cite/317A/full": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T21:54:03-07:00"
+                    "checked_at": "2026-10-12T11:38:37-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -4119,8 +4119,8 @@
         {
             "citation": "Minn. Stat. \u00a7 317A.255",
             "url": "https://www.revisor.mn.gov/statutes/cite/317A/full",
-            "last_verified": "2026-10-12T01:07:10-07:00",
-            "last_change_check": "2026-10-12T01:07:10-07:00",
+            "last_verified": "2026-10-12T11:39:19-07:00",
+            "last_change_check": "2026-10-12T11:39:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "9cd5e33abd8f90d317094b5b1049b869a96010701c78ea2551ef66438752d6ad",
             "notes": "Found by reading the whole document at www.revisor.mn.gov.",
@@ -4157,20 +4157,20 @@
                         "excerpt_opening": "317A.255 DIRECTOR CONFLICTS OF INTEREST. \u00a7 Subdivision 1.Conflict; procedure when conflict arises. (a) A contract or other transaction between a corporation and: (1) its director or a member of the family of its director; (2) a director of a related organization, or a member of the family of a director of a related organization; or (3) an organization in or of which the corporation's director, or ",
                         "topic_match": "yes",
                         "topic_match_reason": "Minn. Stat. \u00a7 317A.255 governs director conflicts of interest and self-dealing in nonprofit corporations. It sets the conditions under which transactions between the corporation and its directors or their related entities are valid, namely disclosure, disinterested approval, and fairness. This direc",
-                        "last_change_check": "2026-10-06T21:53:40-07:00"
+                        "last_change_check": "2026-10-12T11:38:06-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T21:53:40-07:00",
+            "link_checked_at": "2026-10-12T11:38:06-07:00",
             "link_content_hash": "9cd5e33abd8f90d317094b5b1049b869a96010701c78ea2551ef66438752d6ad",
             "link_url_status": {
                 "https://www.revisor.mn.gov/statutes/cite/317A/full": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T21:54:03-07:00"
+                    "checked_at": "2026-10-12T11:38:37-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -4198,8 +4198,8 @@
         {
             "citation": "Minn. Stat. \u00a7 317A.443",
             "url": "https://www.revisor.mn.gov/statutes/cite/317A/full",
-            "last_verified": "2026-10-12T01:07:10-07:00",
-            "last_change_check": "2026-10-12T01:07:10-07:00",
+            "last_verified": "2026-10-12T11:39:19-07:00",
+            "last_change_check": "2026-10-12T11:39:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "660254a89286f1da9c68b02dfc4c37f2d404842304b8eb05eb15c96999aff3d1",
             "notes": "Found by reading the whole document at www.revisor.mn.gov.",
@@ -4236,20 +4236,20 @@
                         "excerpt_opening": "317A.443 ACT OF THE MEMBERS. \u00a7 Subdivision 1.General. Except for the election of directors, which is governed by section 317A.205, unless this chapter or the articles or bylaws require a greater vote or voting by class, if a quorum is present, or if a quorum has been present at a meeting, the affirmative vote of the majority of the members with voting rights present and entitled to vote, which mus",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 317A.443 sets the vote required for member action when a quorum is present (majority of members present, which must also be a majority of the required quorum) and carves out director elections to section 317A.205. This directly addresses quorum-based owner voting thresholds, though director ",
-                        "last_change_check": "2026-10-06T21:53:40-07:00"
+                        "last_change_check": "2026-10-12T11:38:06-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T21:53:40-07:00",
+            "link_checked_at": "2026-10-12T11:38:06-07:00",
             "link_content_hash": "660254a89286f1da9c68b02dfc4c37f2d404842304b8eb05eb15c96999aff3d1",
             "link_url_status": {
                 "https://www.revisor.mn.gov/statutes/cite/317A/full": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T21:54:03-07:00"
+                    "checked_at": "2026-10-12T11:38:37-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -4277,8 +4277,8 @@
         {
             "citation": "Minn. Stat. \u00a7 317A.447",
             "url": "https://www.revisor.mn.gov/statutes/cite/317A/full",
-            "last_verified": "2026-10-12T01:07:10-07:00",
-            "last_change_check": "2026-10-12T01:07:10-07:00",
+            "last_verified": "2026-10-12T11:39:19-07:00",
+            "last_change_check": "2026-10-12T11:39:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "9b158247c8a19e641c06bc02fc577bb1c8d11a1d71dc50fe2c38a981a831a730",
             "notes": "Found by reading the whole document at www.revisor.mn.gov.",
@@ -4316,7 +4316,7 @@
                         "excerpt_opening": "317A.447 ACTION BY BALLOT. (a) Except as provided in paragraph (e) and unless prohibited or limited by the articles or bylaws, an action that may be taken at a regular or special meeting of members may be taken without a meeting if the corporation mails or otherwise delivers a ballot to every member entitled to vote on the matter. A corporation may deliver a ballot by electronic communication only",
                         "topic_match": "yes",
                         "topic_match_reason": "Minn. Stat. \u00a7 317A.447 governs action by written ballot and expressly ties validity to quorum: votes cast must equal or exceed the quorum required at a meeting, and solicitations must state the responses needed to meet quorum. This addresses quorum for owner votes and director elections by ballot.",
-                        "last_change_check": "2026-10-06T21:53:40-07:00"
+                        "last_change_check": "2026-10-12T11:38:06-07:00"
                     },
                     "candidates": []
                 },
@@ -4346,20 +4346,20 @@
                         "excerpt_opening": "317A.447 ACTION BY BALLOT. (a) Except as provided in paragraph (e) and unless prohibited or limited by the articles or bylaws, an action that may be taken at a regular or special meeting of members may be taken without a meeting if the corporation mails or otherwise delivers a ballot to every member entitled to vote on the matter. A corporation may deliver a ballot by electronic communication only",
                         "topic_match": "yes",
                         "topic_match_reason": "Minn. Stat. \u00a7 317A.447 governs action by mail or electronic ballot for nonprofit corporations, including HOAs. It sets ballot content, quorum and approval thresholds, solicitation requirements, deadlines, and revocation limits, so it addresses mail ballot rules. It does not cover secret ballot or do",
-                        "last_change_check": "2026-10-06T21:53:40-07:00"
+                        "last_change_check": "2026-10-12T11:38:06-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T21:53:40-07:00",
+            "link_checked_at": "2026-10-12T11:38:06-07:00",
             "link_content_hash": "9b158247c8a19e641c06bc02fc577bb1c8d11a1d71dc50fe2c38a981a831a730",
             "link_url_status": {
                 "https://www.revisor.mn.gov/statutes/cite/317A/full": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T21:54:03-07:00"
+                    "checked_at": "2026-10-12T11:38:37-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -4391,8 +4391,8 @@
         {
             "citation": "Minn. Stat. \u00a7 317A.451",
             "url": "https://www.revisor.mn.gov/statutes/cite/317A/full",
-            "last_verified": "2026-10-12T01:07:10-07:00",
-            "last_change_check": "2026-10-12T01:07:10-07:00",
+            "last_verified": "2026-10-12T11:39:19-07:00",
+            "last_change_check": "2026-10-12T11:39:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "06085da66dbe97f5a6d988f434abb55905c552dd17db4b77c05b29244cc6bd70",
             "notes": "Found by reading the whole document at www.revisor.mn.gov.",
@@ -4429,20 +4429,20 @@
                         "excerpt_opening": "317A.451 QUORUM. \u00a7 Subdivision 1.Number required. Unless otherwise provided by the articles or bylaws, a quorum for a meeting of members is ten percent of the members entitled to vote at the meeting. \u00a7 Subd. 2.Action. (a) Except as provided in paragraph (b), a quorum is necessary for the transaction of business at a meeting of members. If a quorum is not present, a meeting may be adjourned from ti",
                         "topic_match": "yes",
                         "topic_match_reason": "Minn. Stat. \u00a7 317A.451 sets the default quorum for member meetings (ten percent of members entitled to vote, unless articles or bylaws provide otherwise) and governs transacting business, including votes, at those meetings. This directly addresses quorum thresholds for director elections and owner v",
-                        "last_change_check": "2026-10-06T21:53:40-07:00"
+                        "last_change_check": "2026-10-12T11:38:06-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T21:53:40-07:00",
+            "link_checked_at": "2026-10-12T11:38:06-07:00",
             "link_content_hash": "06085da66dbe97f5a6d988f434abb55905c552dd17db4b77c05b29244cc6bd70",
             "link_url_status": {
                 "https://www.revisor.mn.gov/statutes/cite/317A/full": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T21:54:03-07:00"
+                    "checked_at": "2026-10-12T11:38:37-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -4470,8 +4470,8 @@
         {
             "citation": "Minn. Stat. \u00a7 317A.450",
             "url": "https://www.revisor.mn.gov/statutes/cite/317A/full",
-            "last_verified": "2026-10-12T01:07:10-07:00",
-            "last_change_check": "2026-10-12T01:07:10-07:00",
+            "last_verified": "2026-10-12T11:39:19-07:00",
+            "last_change_check": "2026-10-12T11:39:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "c8ec4ab1da9806b730e00fbf0215bf8edf44d1ea15886fe21afe04e5fd7208d0",
             "notes": "Found by reading the whole document at www.revisor.mn.gov.",
@@ -4508,20 +4508,20 @@
                         "excerpt_opening": "317A.450 REMOTE COMMUNICATIONS FOR MEMBER MEETINGS. \u00a7 Subdivision 1.Construction and application. This section shall be construed and applied to: (1) facilitate remote communication consistent with other applicable law; and (2) be consistent with reasonable practices concerning remote communication and with the continued expansion of those practices. \u00a7 Subd. 2.Member meetings held solely by means ",
                         "topic_match": "yes",
                         "topic_match_reason": "The section governs member participation in member meetings by remote communication, including the right to a reasonable opportunity to hear, read, and have remarks heard. This is relevant to member attendance and speaking, though it covers remote participation specifically and does not address open",
-                        "last_change_check": "2026-10-06T21:53:40-07:00"
+                        "last_change_check": "2026-10-12T11:38:06-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T21:53:40-07:00",
+            "link_checked_at": "2026-10-12T11:38:06-07:00",
             "link_content_hash": "c8ec4ab1da9806b730e00fbf0215bf8edf44d1ea15886fe21afe04e5fd7208d0",
             "link_url_status": {
                 "https://www.revisor.mn.gov/statutes/cite/317A/full": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T21:54:03-07:00"
+                    "checked_at": "2026-10-12T11:38:37-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -4549,8 +4549,8 @@
         {
             "citation": "Minn. Stat. \u00a7 317A.461",
             "url": "https://www.revisor.mn.gov/statutes/cite/317A/full",
-            "last_verified": "2026-10-12T01:07:10-07:00",
-            "last_change_check": "2026-10-12T01:07:10-07:00",
+            "last_verified": "2026-10-12T11:39:19-07:00",
+            "last_change_check": "2026-10-12T11:39:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "0a06fe6f1da5a0ceeafe26f870e521614240559e14cf0408bfe167ce30c35e22",
             "notes": "Found by reading the whole document at www.revisor.mn.gov.",
@@ -4588,7 +4588,7 @@
                         "excerpt_opening": "317A.461 BOOKS AND RECORDS; FINANCIAL STATEMENT. \u00a7 Subdivision 1.Articles and bylaws; minutes. A corporation shall keep at its registered office correct and complete copies of its articles and bylaws, accounting records, voting agreements, and minutes of meetings of members, board of directors, and committees having any of the authority of the board of directors for the last six years. \u00a7 Subd. 2.I",
                         "topic_match": "yes",
                         "topic_match_reason": "Minn. Stat. \u00a7 317A.461 requires nonprofit corporations (including HOAs) to keep records and, on member request, provide a financial statement and allow inspection of records. This is a member-requested disclosure, which falls within the topic of general disclosures.",
-                        "last_change_check": "2026-10-06T21:53:40-07:00"
+                        "last_change_check": "2026-10-12T11:38:06-07:00"
                     },
                     "candidates": []
                 },
@@ -4618,20 +4618,20 @@
                         "excerpt_opening": "317A.461 BOOKS AND RECORDS; FINANCIAL STATEMENT. \u00a7 Subdivision 1.Articles and bylaws; minutes. A corporation shall keep at its registered office correct and complete copies of its articles and bylaws, accounting records, voting agreements, and minutes of meetings of members, board of directors, and committees having any of the authority of the board of directors for the last six years. \u00a7 Subd. 2.I",
                         "topic_match": "yes",
                         "topic_match_reason": "Subd. 1 requires the corporation to keep minutes of member, board, and committee meetings for six years, and subd. 2 gives members and directors inspection rights. This covers both the recording and availability of minutes.",
-                        "last_change_check": "2026-10-06T21:53:40-07:00"
+                        "last_change_check": "2026-10-12T11:38:06-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T21:53:40-07:00",
+            "link_checked_at": "2026-10-12T11:38:06-07:00",
             "link_content_hash": "0a06fe6f1da5a0ceeafe26f870e521614240559e14cf0408bfe167ce30c35e22",
             "link_url_status": {
                 "https://www.revisor.mn.gov/statutes/cite/317A/full": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T21:54:03-07:00"
+                    "checked_at": "2026-10-12T11:38:38-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -4663,8 +4663,8 @@
         {
             "citation": "Minn. Stat. \u00a7 515B.3-106",
             "url": "https://www.revisor.mn.gov/statutes/cite/515B/full",
-            "last_verified": "2026-10-12T01:07:10-07:00",
-            "last_change_check": "2026-10-12T01:07:10-07:00",
+            "last_verified": "2026-10-12T11:39:19-07:00",
+            "last_change_check": "2026-10-12T11:39:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "6547d57d39a00ebb91c5489ad2ba7aa141ddd6fdb80782b3a68f473a0d8ddcab",
             "notes": "Found by reading the whole document at www.revisor.mn.gov.",
@@ -4700,20 +4700,21 @@
                         "excerpt_chars": 1853,
                         "excerpt_opening": "515B.3-106 BYLAWS; ANNUAL REPORT. (a) A common interest community shall have bylaws which comply with this chapter and the statute under which the association is incorporated. The bylaws and any amendments may be recorded, but need not be recorded to be effective unless so provided in the bylaws. (b) The bylaws shall provide that, in addition to any statutory requirements: (1) A meeting of the mem",
                         "topic_match": "yes",
-                        "topic_match_reason": "Section 515B.3-106(c)(2) requires the annual report given to each unit owner to state the association's total replacement reserves, the components they cover, and the amounts allocated to each. This is a reserve disclosure to members. The section does not cover disclosure to prospective buyers, so i"
+                        "topic_match_reason": "Section 515B.3-106(c)(2) requires the annual report given to each unit owner to state the association's total replacement reserves, the components they cover, and the amounts allocated to each. This is a reserve disclosure to members. The section does not cover disclosure to prospective buyers, so i",
+                        "last_change_check": "2026-10-12T11:38:06-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-11T21:32:21-07:00",
+            "link_checked_at": "2026-10-12T11:38:06-07:00",
             "link_content_hash": "6547d57d39a00ebb91c5489ad2ba7aa141ddd6fdb80782b3a68f473a0d8ddcab",
             "link_url_status": {
                 "https://www.revisor.mn.gov/statutes/cite/515B/full": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-11T21:32:21-07:00"
+                    "checked_at": "2026-10-12T11:38:38-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -4741,8 +4742,8 @@
         {
             "citation": "Minn. Stat. \u00a7 515B.4-107",
             "url": "https://www.revisor.mn.gov/statutes/cite/515B/full",
-            "last_verified": "2026-10-12T01:07:10-07:00",
-            "last_change_check": "2026-10-12T01:07:10-07:00",
+            "last_verified": "2026-10-12T11:39:19-07:00",
+            "last_change_check": "2026-10-12T11:39:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "eae12741513f64e7c0a578fba829e193f7bca652e2e4e594367fb0f5e46afc1a",
             "notes": "Found by reading the whole document at www.revisor.mn.gov.",
@@ -4779,7 +4780,8 @@
                         "excerpt_chars": 4000,
                         "excerpt_opening": "515B.4-107 RESALE OF UNITS. (a) In the event of a resale of a unit by a unit owner other than a declarant, unless exempt under section 515B.4-101(c), the unit owner shall furnish to a purchaser, before execution of any purchase agreement for a unit or otherwise before conveyance, the following documents relating to the association or to the master association, if applicable: (1) copies of the decl",
                         "topic_match": "yes",
-                        "topic_match_reason": "Minn. Stat. \u00a7 515B.4-107 requires a resale disclosure certificate given to purchasers, which includes disclosure of reserve amounts for replacing association components and extraordinary expenditures, so it addresses reserve disclosure to prospective buyers."
+                        "topic_match_reason": "Minn. Stat. \u00a7 515B.4-107 requires a resale disclosure certificate given to purchasers, which includes disclosure of reserve amounts for replacing association components and extraordinary expenditures, so it addresses reserve disclosure to prospective buyers.",
+                        "last_change_check": "2026-10-12T11:38:06-07:00"
                     },
                     "candidates": []
                 },
@@ -4808,20 +4810,21 @@
                         "excerpt_chars": 4000,
                         "excerpt_opening": "515B.4-107 RESALE OF UNITS. (a) In the event of a resale of a unit by a unit owner other than a declarant, unless exempt under section 515B.4-101(c), the unit owner shall furnish to a purchaser, before execution of any purchase agreement for a unit or otherwise before conveyance, the following documents relating to the association or to the master association, if applicable: (1) copies of the decl",
                         "topic_match": "yes",
-                        "topic_match_reason": "Minn. Stat. \u00a7 515B.4-107 governs resale of units and requires the owner to give the purchaser the governing documents and an association resale disclosure certificate, which is the resale disclosure topic."
+                        "topic_match_reason": "Minn. Stat. \u00a7 515B.4-107 governs resale of units and requires the owner to give the purchaser the governing documents and an association resale disclosure certificate, which is the resale disclosure topic.",
+                        "last_change_check": "2026-10-12T11:38:06-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-11T21:32:22-07:00",
+            "link_checked_at": "2026-10-12T11:38:06-07:00",
             "link_content_hash": "eae12741513f64e7c0a578fba829e193f7bca652e2e4e594367fb0f5e46afc1a",
             "link_url_status": {
                 "https://www.revisor.mn.gov/statutes/cite/515B/full": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-11T21:32:22-07:00"
+                    "checked_at": "2026-10-12T11:38:38-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -4853,8 +4856,8 @@
         {
             "citation": "Minn. Stat. \u00a7 515B.4-101",
             "url": "https://www.revisor.mn.gov/statutes/cite/515B/full",
-            "last_verified": "2026-10-12T01:07:10-07:00",
-            "last_change_check": "2026-10-12T01:07:10-07:00",
+            "last_verified": "2026-10-12T11:39:19-07:00",
+            "last_change_check": "2026-10-12T11:39:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "62df451ef63c0a264600ceb30f01fd9d638937af475c26f9dcb453a6370f3127",
             "notes": "Found by reading the whole document at www.revisor.mn.gov.",
@@ -4890,20 +4893,21 @@
                         "excerpt_chars": 3512,
                         "excerpt_opening": "515B.4-101 APPLICABILITY; DELIVERY OF DISCLOSURE STATEMENT. (a) Sections 515B.4-101 through 515B.4-118 apply to all units subject to this chapter, except as provided in subsection (c) or as modified or waived by written agreement of purchasers of a unit which is restricted to nonresidential use. (b) Subject to subsections (a) and (c), a declarant who offers a unit to a purchaser shall deliver to t",
                         "topic_match": "yes",
-                        "topic_match_reason": "Section 515B.4-101 covers applicability and delivery of the disclosure statement and refers to the resale disclosure certificate. It sets the exemptions from delivery and requires purchase agreements to carry a notice about the purchaser's right to receive a disclosure statement or resale disclosure"
+                        "topic_match_reason": "Section 515B.4-101 covers applicability and delivery of the disclosure statement and refers to the resale disclosure certificate. It sets the exemptions from delivery and requires purchase agreements to carry a notice about the purchaser's right to receive a disclosure statement or resale disclosure",
+                        "last_change_check": "2026-10-12T11:38:06-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-11T21:32:22-07:00",
+            "link_checked_at": "2026-10-12T11:38:06-07:00",
             "link_content_hash": "62df451ef63c0a264600ceb30f01fd9d638937af475c26f9dcb453a6370f3127",
             "link_url_status": {
                 "https://www.revisor.mn.gov/statutes/cite/515B/full": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-11T21:32:22-07:00"
+                    "checked_at": "2026-10-12T11:38:38-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -4931,8 +4935,8 @@
         {
             "citation": "Minn. Stat. \u00a7 515B.4-108",
             "url": "https://www.revisor.mn.gov/statutes/cite/515B/full",
-            "last_verified": "2026-10-12T01:07:10-07:00",
-            "last_change_check": "2026-10-12T01:07:10-07:00",
+            "last_verified": "2026-10-12T11:39:19-07:00",
+            "last_change_check": "2026-10-12T11:39:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "b046f37b295247841472872a9490e3ed5363e240836e47b4610b2f96b5966440",
             "notes": "Found by reading the whole document at www.revisor.mn.gov.",
@@ -4968,20 +4972,21 @@
                         "excerpt_chars": 1852,
                         "excerpt_opening": "515B.4-108 PURCHASER'S RIGHT TO CANCEL RESALE. (a) Unless a purchaser is given the information required to be delivered by section 515B.4-107, more than ten days prior to the execution of the purchase agreement for the unit the purchaser may, prior to the conveyance, cancel the purchase agreement within ten days after receiving the information. The ten-day rescission period may be modified or waiv",
                         "topic_match": "yes",
-                        "topic_match_reason": "Section 515B.4-108 governs the purchaser's right to cancel a resale and is tied to delivery of the resale disclosure information under 515B.4-107, so it directly addresses documents required at unit resale (timing, delivery, and rescission rights)."
+                        "topic_match_reason": "Section 515B.4-108 governs the purchaser's right to cancel a resale and is tied to delivery of the resale disclosure information under 515B.4-107, so it directly addresses documents required at unit resale (timing, delivery, and rescission rights).",
+                        "last_change_check": "2026-10-12T11:38:06-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-11T21:32:22-07:00",
+            "link_checked_at": "2026-10-12T11:38:06-07:00",
             "link_content_hash": "b046f37b295247841472872a9490e3ed5363e240836e47b4610b2f96b5966440",
             "link_url_status": {
                 "https://www.revisor.mn.gov/statutes/cite/515B/full": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-11T21:32:22-07:00"
+                    "checked_at": "2026-10-12T11:38:38-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -5500,7 +5505,7 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-10-12T01:07:18-07:00",
+        "checked_at": "2026-10-12T15:41:03-07:00",
         "healthy": true
     },
     "source_discovery": {
@@ -5513,112 +5518,120 @@
     },
     "topic_basis": {
         "architectural/approval_authority": {
-            "sources_signature": "59ddb73f252d6f8cf90fe7eb1f22f291f125f0a9aada40d725f0967c2305e67e",
-            "recorded_at": "2026-10-06T22:13:20-07:00"
+            "sources_signature": "v2:17c0c1371db352b00958ad8993126a5bea5e17530fa7210ba16fc92ad9dff14f",
+            "recorded_at": "2026-10-12T11:39:19-07:00"
         },
         "corp_structure/entity_type": {
-            "sources_signature": "2cc0b711d87af5af4b27020937961ac2b2395b47e15cb4ec5887870bbbb71da3",
-            "recorded_at": "2026-10-06T22:13:20-07:00"
+            "sources_signature": "v2:a0ff7e640ecfff1ebad1a70abe88b07f55f634e99a82822147801e8ad6054801",
+            "recorded_at": "2026-10-12T11:39:19-07:00"
         },
         "corp_structure/governing_hierarchy": {
-            "sources_signature": "390f8de70d2538e5539289613912a5bf32d081354d2f89402a755e2dcfd83adf",
-            "recorded_at": "2026-10-06T22:13:20-07:00"
+            "sources_signature": "v2:e14b9fc44ff3dc27597fe1c26db395516d9edd806e32522d96df9b891a7e08ed",
+            "recorded_at": "2026-10-12T11:39:19-07:00"
         },
         "corp_structure/quasi_government": {
-            "sources_signature": "4baff0507f34674165d5568623a43b63048c204b8193309d1731f0ba728f0d49",
-            "recorded_at": "2026-10-06T22:13:20-07:00"
+            "sources_signature": "v2:b16b87a48f9b1e0d1392f353cabae6cebaa9efb85d6d7a09fbf6aa0c06395f8f",
+            "recorded_at": "2026-10-12T11:39:19-07:00"
         },
         "election/candidate_eligibility": {
-            "sources_signature": "44e81b8bf24ca7b9eab8efb9115e31ebbc591a49698718989a84875b45a78a96",
-            "recorded_at": "2026-10-06T22:13:20-07:00"
+            "sources_signature": "v2:900282e4b2d353fbba92581b5ada6ea9f2e3266b74c6015a9918f097dc67792e",
+            "recorded_at": "2026-10-12T11:39:19-07:00"
         },
         "election/timeline": {
-            "sources_signature": "53b44f8cdeb45fec5b50dc1dafb2289f9cb920fe5a1bc710dcedafb5526f2256",
-            "recorded_at": "2026-10-06T22:13:20-07:00"
+            "sources_signature": "v2:39da61dd76b457f6e6217e252d90984e3b128dacbae81fd4d1372e7cfcf10f27",
+            "recorded_at": "2026-10-12T11:39:19-07:00"
         },
         "enforcement/due_process": {
-            "sources_signature": "5752ae2b2a83c7df40940d9d2a47d7660903a1bc526cf64254541374f791c9a4",
-            "recorded_at": "2026-10-06T22:13:20-07:00"
+            "sources_signature": "v2:c958aa07f9bef596c9554132119e1632062f8a93dbbea1e4124d5ce9a920d24e",
+            "recorded_at": "2026-10-12T11:39:19-07:00"
         },
         "enforcement/fine_schedule": {
-            "sources_signature": "5752ae2b2a83c7df40940d9d2a47d7660903a1bc526cf64254541374f791c9a4",
-            "recorded_at": "2026-10-06T22:13:20-07:00"
+            "sources_signature": "v2:c958aa07f9bef596c9554132119e1632062f8a93dbbea1e4124d5ce9a920d24e",
+            "recorded_at": "2026-10-12T11:39:19-07:00"
         },
         "enforcement/idrs": {
-            "sources_signature": "4baff0507f34674165d5568623a43b63048c204b8193309d1731f0ba728f0d49",
-            "recorded_at": "2026-10-06T22:13:20-07:00"
+            "sources_signature": "v2:b16b87a48f9b1e0d1392f353cabae6cebaa9efb85d6d7a09fbf6aa0c06395f8f",
+            "recorded_at": "2026-10-12T11:39:19-07:00"
         },
         "fiduciary/business_judgment": {
-            "sources_signature": "db1927c7490b273b53a8a8301185143a65014fa475b898885355d8dd337066ce",
-            "recorded_at": "2026-10-06T22:13:20-07:00"
+            "sources_signature": "v2:813fd606550481110e412ec591b3530e0dfc2cd94db7d41782aeebb289629e30",
+            "recorded_at": "2026-10-12T11:39:19-07:00"
         },
         "fiduciary/due_diligence": {
-            "sources_signature": "e97211b57ee1ff9539cf4147e5ab4bd9f960e8436840224a9a4c4b3c37de4796",
-            "recorded_at": "2026-10-06T22:13:20-07:00"
+            "sources_signature": "v2:813fd606550481110e412ec591b3530e0dfc2cd94db7d41782aeebb289629e30",
+            "recorded_at": "2026-10-12T11:39:19-07:00"
         },
         "fiduciary/standard_of_care": {
-            "sources_signature": "9f607871e0c625a98e58b6a430e72c68f642d2f71f0aa969d080ff34b90aa612",
-            "recorded_at": "2026-10-06T22:13:20-07:00"
+            "sources_signature": "v2:813fd606550481110e412ec591b3530e0dfc2cd94db7d41782aeebb289629e30",
+            "recorded_at": "2026-10-12T11:39:19-07:00"
         },
         "meetings/notice_requirement": {
-            "sources_signature": "4025bed45f2c1486bd5ef503f10dea082bed3f748ca436e00b29e7f648a5fe55",
-            "recorded_at": "2026-10-06T22:13:20-07:00"
+            "sources_signature": "v2:327d8259367c2f66ab964ecf9e89710db2779c1a73bbbfdd9969bc12d05df6cf",
+            "recorded_at": "2026-10-12T11:39:19-07:00"
         },
         "meetings/virtual_meetings": {
-            "sources_signature": "5be88718351b35f615f13c31f4145119be73301447ade4a9ca011ef7a947e13a",
-            "recorded_at": "2026-10-06T22:13:20-07:00"
+            "sources_signature": "v2:ad2b54069b9ac3aa3b34c52862c1c39a1fb1da76b77e73ec077f845fcddeae14",
+            "recorded_at": "2026-10-12T11:39:19-07:00"
         },
         "reserves/funding_standard": {
-            "sources_signature": "08fb002822ecad2f0dab743357e990bc81fdf4f4d8f068f505f7c7b4af46fb65",
-            "recorded_at": "2026-10-06T22:13:20-07:00"
+            "sources_signature": "v2:44f2f8f1c0c9bf7b83f0030d9a1515647d2ab1fa35795e84473ee654bcfa454e",
+            "recorded_at": "2026-10-12T11:39:19-07:00"
         },
         "reserves/study_requirement": {
-            "sources_signature": "08fb002822ecad2f0dab743357e990bc81fdf4f4d8f068f505f7c7b4af46fb65",
-            "recorded_at": "2026-10-06T22:13:20-07:00"
+            "sources_signature": "v2:44f2f8f1c0c9bf7b83f0030d9a1515647d2ab1fa35795e84473ee654bcfa454e",
+            "recorded_at": "2026-10-12T11:39:19-07:00"
         },
         "rules/amendment_procedures": {
-            "sources_signature": "f6c58b9fcc9aa383a96464da04f654f5641f72cb4699e2b4f6304f22c6ee6e50",
-            "recorded_at": "2026-10-06T22:13:20-07:00"
+            "sources_signature": "v2:644460cb9b87eb33ca2aa62195953229c7080fdd53650c772b5431e223996d4b",
+            "recorded_at": "2026-10-12T11:39:19-07:00"
         },
         "rules/enforcement_consistency": {
-            "sources_signature": "5752ae2b2a83c7df40940d9d2a47d7660903a1bc526cf64254541374f791c9a4",
-            "recorded_at": "2026-10-06T22:13:20-07:00"
+            "sources_signature": "v2:c958aa07f9bef596c9554132119e1632062f8a93dbbea1e4124d5ce9a920d24e",
+            "recorded_at": "2026-10-12T11:39:19-07:00"
         },
         "assessments/regular_assessment_procedures": {
-            "sources_signature": "77cc8d11990bbf90f958fc6fec89b347b1b0b21d0f2f90863dc7363a5335ed79",
-            "recorded_at": "2026-10-06T22:13:20-07:00"
+            "sources_signature": "v2:e348277e3deda3f1fcd38fe2d5786f48fa0b34f66fd0d1841aeddec8758cca9c",
+            "recorded_at": "2026-10-12T11:39:19-07:00"
         },
         "disclosures/general_disclosures": {
-            "sources_signature": "ab93aae2ddadc8ae2d558313fa79b0336fe94881968f1fcb40a7bdb384eaab6e",
-            "recorded_at": "2026-10-06T22:13:20-07:00"
+            "sources_signature": "v2:b5d961f672f7ccc94c5070d77f4130483c42ae49b57c926f78e85d3c0ceef4aa",
+            "recorded_at": "2026-10-12T11:39:19-07:00"
         },
         "election/ballot_requirements": {
-            "sources_signature": "3ad2ddbbc53ff8f80d550c1f6151745db7ed807c30ba5ee9eac42c43a9d54a83",
-            "recorded_at": "2026-10-06T22:13:20-07:00"
+            "sources_signature": "v2:7c30b307431a6952c608c78aa80498ead73541b7d7198622c01c00ced07f010b",
+            "recorded_at": "2026-10-12T11:39:19-07:00"
         },
         "election/quorum": {
-            "sources_signature": "bfc949b1cf0992cec34af10b368b7085f21b3eb25e40b456336f6f70112cfc61",
-            "recorded_at": "2026-10-06T22:13:20-07:00"
+            "sources_signature": "v2:9a433308aa1c768aa08364375f3227682fb0fdb9efcd7399f124f77646dd741a",
+            "recorded_at": "2026-10-12T11:39:19-07:00"
         },
         "enforcement/adrs": {
-            "sources_signature": "17a677a1c07414c15aac92e3ac2c5edaf568c65d6f64d4379bac84408a8ec308",
-            "recorded_at": "2026-10-06T22:13:20-07:00"
+            "sources_signature": "v2:c6e45f806feeb03937ff95cb0af72a4dc5ce0bb5067bc4d0c6083f965a138312",
+            "recorded_at": "2026-10-12T11:39:19-07:00"
         },
         "fiduciary/duty_of_loyalty": {
-            "sources_signature": "8a9f8865f37bfbdc058a365356680bd3bf069cb9cd45cbf186754e95cf4d7edc",
-            "recorded_at": "2026-10-06T22:13:20-07:00"
+            "sources_signature": "v2:f67da5974ceaa9176f5109db1dd73cbf3becb7fef8802bde49ef3cc2a2a7f13d",
+            "recorded_at": "2026-10-12T11:39:19-07:00"
         },
         "fiduciary/liability_exposure": {
-            "sources_signature": "e47b26e3db9eeeca3370ce26c92e60e1ada4d8449004323de50d7b300343aad0",
-            "recorded_at": "2026-10-06T22:13:20-07:00"
+            "sources_signature": "v2:4b031bb93d39926642e830b62141ed3b20af64968325688b8e682de6848c94c4",
+            "recorded_at": "2026-10-12T11:39:19-07:00"
         },
         "meetings/member_participation": {
-            "sources_signature": "f0242d3f860ae1990780587d8a9865879726a2956e01c919ba7aae3af473cadf",
-            "recorded_at": "2026-10-06T22:13:20-07:00"
+            "sources_signature": "v2:ad2b54069b9ac3aa3b34c52862c1c39a1fb1da76b77e73ec077f845fcddeae14",
+            "recorded_at": "2026-10-12T11:39:19-07:00"
         },
         "meetings/minutes_requirement": {
-            "sources_signature": "ab93aae2ddadc8ae2d558313fa79b0336fe94881968f1fcb40a7bdb384eaab6e",
-            "recorded_at": "2026-10-06T22:13:20-07:00"
+            "sources_signature": "v2:b5d961f672f7ccc94c5070d77f4130483c42ae49b57c926f78e85d3c0ceef4aa",
+            "recorded_at": "2026-10-12T11:39:19-07:00"
+        },
+        "disclosures/resale_disclosure": {
+            "sources_signature": "v2:f79fba9150d54c9fd596d34b021966df309d04c7f94f19bda09d121ea078fbee",
+            "recorded_at": "2026-10-12T11:39:19-07:00"
+        },
+        "reserves/disclosures": {
+            "sources_signature": "v2:94c2825b4bfb69c77e9403634b31d49aef9df986322880faf0c7f351f0d3880d",
+            "recorded_at": "2026-10-12T11:39:19-07:00"
         }
     }
 }

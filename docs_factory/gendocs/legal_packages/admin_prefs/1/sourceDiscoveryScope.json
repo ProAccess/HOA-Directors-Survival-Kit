@@ -1,11 +1,12 @@
 {
     "value": {
         "jurisdictions": [
+            "us/al",
             "us/de",
-            "us/il",
-            "us/me"
+            "us/me",
+            "us/mn"
         ],
         "topics": []
     },
-    "updated_at": "2026-10-12T07:58:48-07:00"
+    "updated_at": "2026-10-12T11:17:38-07:00"
 }

@@ -4,13 +4,13 @@ Reserve disclosure lets members and prospective buyers judge whether we are fund
 
 The § 1604-108 certificate covers several items that bear directly on reserves:
 
-- The monthly common expense assessment and any unpaid or special assessment currently due from the seller
+- The monthly common expense assessment and any unpaid common expense or special assessment currently due from the seller
 - Any capital expenditures the association anticipates
 - The amount of reserves for capital expenditures, and any portion designated for specific projects
 - The most recent regularly prepared balance sheet and income and expense statement
 - The current operating budget
 
-{ifThen(hasText(lowerCase(assn_type), "condo"), "Accuracy and timeliness carry real consequences. A buyer is not liable for any unpaid assessment or fee greater than the amount stated in our certificate. The buyer may void the purchase contract until the certificate is delivered and for 5 days afterward, or until conveyance, whichever comes first. The selling owner is also not liable to the buyer for erroneous information we supply. A late or inaccurate certificate can therefore cost us revenue and put a neighbor's sale at risk. Assign responsibility, track every request date, and treat the 10-day deadline as firm.")}
+{ifThen(hasText(lowerCase(assn_type), "condo"), "Accuracy and timeliness carry real consequences. A buyer is not liable for any unpaid assessment or fee greater than the amount stated in our certificate. The selling owner is not liable to the buyer for erroneous information we supply. The buyer may void the purchase contract until the certificate is delivered and for 5 days afterward, or until conveyance, whichever comes first. An understated balance can therefore cost us revenue, and a late certificate can put a neighbor's sale at risk. Assign responsibility, track every request date, and treat the 10-day deadline as firm.")}
 
 Treat the statute as the floor, not the goal. As best practice, a useful disclosure also identifies the major components, their estimated remaining useful life and replacement cost, the percentage funded, and our plan for closing any gap.
 

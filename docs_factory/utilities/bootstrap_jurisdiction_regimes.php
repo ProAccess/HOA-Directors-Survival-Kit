@@ -262,7 +262,7 @@ function bootstrapNonprofitOverlay(array $findings): ?array
         }
         return [
             'key' => 'nonprofit_corp',
-            'label' => (string)($f['act_name'] ?: 'Nonprofit corporation act'),
+            'label' => regimeCleanActLabel((string)($f['act_name'] ?: 'Nonprofit corporation act'))['label'],
             'citation_prefix' => (string)($f['citation_range'] ?? ''),
             'match' => $match,
             'applies_when' => 'PROPOSED BY BOOTSTRAP — requires review. Association is incorporated as a nonprofit corporation.',
@@ -787,7 +787,7 @@ foreach ($byAct as $group) {
 
     $regime = [
         'key' => count($types) > 1 ? 'common_interest' : (string)$types[0],
-        'label' => (string)($f['act_name'] ?: ($probes[$types[0]]['label'] ?? $types[0])),
+        'label' => regimeCleanActLabel((string)($f['act_name'] ?: ($probes[$types[0]]['label'] ?? $types[0])))['label'],
         'citation_prefix' => (string)$f['citation_range'],
         'match' => $match,
         'covers_association_types' => $types,

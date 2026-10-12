@@ -23,6 +23,9 @@
 
 require_once __DIR__ . '/legal_maint.php';
 require_once __DIR__ . '/url_pattern_learning.php';
+// The free pass reads the state's section index (sectionIndexLoad); the web app had loaded it elsewhere, so only the
+// command line failed without it.
+require_once __DIR__ . '/section_index.php';
 
 const OFFICIAL_UPGRADE_RECHECK_DAYS = 365;
 const OFFICIAL_UPGRADE_PROBES_PER_RUN = 8;
@@ -216,7 +219,11 @@ function officialUpgradeJurisdiction($client, string $jKey, string $layer, bool 
         if ($progress) $progress($text);
     };
 
+    // Lifted only on a real run; a dry run reports as if it were lifted and writes nothing.
+    $lift = sourceDiscoveryRevisitLearnedGate($jKey, $layer, !$apply);
     $rules = loadRulesJson($jKey, $layer);
+    if ($lift !== '' && !$apply) $rules['source_discovery']['authority_preference'] = 'official_first';
+    if ($lift !== '') $note('Official pages first again: ' . $lift);
     if (jurisdictionAuthorityPreference($jKey, $rules) === 'secondary_only') {
         $report['gated'] = true;
         $report['message'] = 'This state\'s official site cannot be read by software, so its sources stay on a code publisher on purpose.';

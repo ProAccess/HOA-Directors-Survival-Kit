@@ -8,6 +8,7 @@
  *   php docs_factory/utilities/reader_doctor_cli.php --url="https://…" --citation="Ala. Code § 35-20-11" [--jurisdiction=us/al]
  *   php docs_factory/utilities/reader_doctor_cli.php --incident=<id>
  *   php docs_factory/utilities/reader_doctor_cli.php --list
+ *   php docs_factory/utilities/reader_doctor_cli.php --scan [--jurisdiction=us/dc]    (free: slow decay and contradicting settings, from the rules on file)
  * Options:
  *   --har=path   a HAR file saved from the browser's Network tab, for pages built in the browser
  *   --json       print the whole packet (or diagnosis) as JSON
@@ -17,7 +18,7 @@
 require_once __DIR__ . '/legal_maint.php';
 
 $opts = ['url' => '', 'citation' => '', 'jurisdiction' => '', 'incident' => '', 'har' => ''];
-$flags = ['json' => false, 'diagnose' => false, 'list' => false];
+$flags = ['json' => false, 'diagnose' => false, 'list' => false, 'scan' => false];
 foreach (array_slice($argv, 1) as $arg) {
     foreach (array_keys($opts) as $k) {
         if (str_starts_with($arg, "--$k=")) $opts[$k] = substr($arg, strlen($k) + 3);
@@ -25,6 +26,22 @@ foreach (array_slice($argv, 1) as $arg) {
     foreach (array_keys($flags) as $f) {
         if ($arg === "--$f") $flags[$f] = true;
     }
+}
+
+if ($flags['scan']) {
+    $keys = $opts['jurisdiction'] !== '' ? [$opts['jurisdiction']] : array_map(
+        static fn($f) => substr(dirname($f), strlen(systemBase() . '/jurisdictions/')),
+        glob(systemBase() . '/jurisdictions/*/*/rules.json') ?: []
+    );
+    $total = 0;
+    foreach ($keys as $jKey) {
+        foreach (readerAdvisoryFindings($jKey, loadRulesJson($jKey, 'system')) as $f) {
+            $total++;
+            echo str_pad($jKey, 7), ' ', str_pad($f['signature'] . '/' . $f['kind'], 44), ' ', $f['host'], ' ', json_encode($f['counts']), "\n";
+        }
+    }
+    echo $total . " finding(s) in " . count($keys) . " jurisdiction(s). Nothing was written.\n";
+    exit(0);
 }
 
 if ($flags['list']) {

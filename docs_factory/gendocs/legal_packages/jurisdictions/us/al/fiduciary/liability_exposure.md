@@ -1,17 +1,10 @@
-Volunteer service carries real protection, but it has limits, and knowing them is part of the job.
+Volunteer service offers real protection, but it has limits, and knowing them is part of the job.
 
-{ifThenElse(hasText(assn_type, "ondo"), "Under Ala. Code § 35-8A-311, an action alleging a wrong by our association must be brought against the association, not individual unit owners, so those claims fall on our budget and insurance. The statute does not address claims against a director for his or her own conduct. If a wrong occurred during declarant control and we give the declarant reasonable notice and an opportunity to defend, the declarant is liable for uninsured tort losses, costs caused by its wrongful acts, and reasonable attorneys' fees. Limitation periods for those claims are tolled (paused) until declarant control ends.", "Ala. Code § 35-20-5 requires a homeowners' association created under a declaration to be organized and governed as a nonprofit corporation under Chapter 3 of Title 10A. Our directors carry that chapter's duties, rights, and benefits. Our organizational documents may provide indemnification and insurance for the association, its officers, and directors. Indemnification means the association covers a director's legal costs and losses. The documents may also provide fidelity bonds for anyone handling association funds.")}
+{ifThenElse(hasText(assn_type, "ondo"), "Under Ala. Code § 35-8A-303(a), owner-elected directors and officers must exercise ordinary and reasonable care. Under § 35-8A-311, an action alleging a wrong by our association must be brought against the association, not individual unit owners, so those claims fall on our budget and insurance. That section does not shield a director from claims about his or her own conduct.", "Ala. Code § 35-20-5 requires our association to be organized and governed as a nonprofit corporation under Chapter 3 of Title 10A, so our directors carry that chapter's duties, rights, and benefits. Our organizational documents may provide for indemnification (the association covering a director's legal costs), insurance, and fidelity bonds for anyone handling association funds. Under § 10A-3-2.43, we may indemnify a director's defense expenses, except where the director is adjudged liable for negligence or misconduct in performing his or her duty. We may indemnify more broadly if our governing documents, a board vote, or a member resolution authorizes it.")}{ifThen(hasText(assn_type, "ondo"), ifThenElse(yearsSince(yr_assn) > 2, "", " If a wrong occurred during declarant control and we give the declarant reasonable notice and an opportunity to defend, the declarant is liable for uninsured tort losses, costs caused by its wrongful acts, and reasonable attorneys' fees. Limitation periods for those claims are tolled (paused) until declarant control ends."))}
 
-We should ask counsel whether Alabama's Volunteer Service Act (Ala. Code § 6-5-336) protects our unpaid directors and on what conditions. That includes whether our tax status or any director compensation affects the protection.
+We should ask counsel whether Alabama's Volunteer Service Act (Ala. Code § 6-5-336) protects our unpaid directors, and whether our tax status or any director compensation affects that protection.
 
-Exposure rarely comes from an honest judgment call. It usually comes from:
-
-- Acting outside our authority
-- Ignoring our {docs_abbrev} or a statute
-- Deciding under an undisclosed conflict
-- Ignoring a known safety hazard
-- Letting insurance lapse
-- Enforcing rules selectively
+Exposure rarely comes from an honest judgment call. It usually comes from acting outside our authority, ignoring our {docs_abbrev} or a statute, deciding under an undisclosed conflict, ignoring a known safety hazard, letting insurance lapse, or enforcing rules selectively.
 
 Practical steps:
 

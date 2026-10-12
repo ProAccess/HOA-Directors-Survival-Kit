@@ -118,7 +118,7 @@ echo "\nD: a built URL is a proposal, not proof\n";
 // verifyCandidateContainsSection() still has to find the section on the page.
 $check(
     'builders are consulted per jurisdiction, not globally',
-    array_keys(sourceOfficialUrlBuilders()) === ['us/ca', 'us/co', 'us/nv', 'us/nc', 'us/ok', 'us/ma', 'us/nh', 'us/oh', 'us/tx', 'us/va'],
+    array_keys(sourceOfficialUrlBuilders()) === ['us/ca', 'us/co', 'us/nv', 'us/dc', 'us/nc', 'us/ok', 'us/ma', 'us/nh', 'us/oh', 'us/tx', 'us/va'],
     implode(',', array_keys(sourceOfficialUrlBuilders()))
 );
 $check(

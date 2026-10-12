@@ -25,6 +25,111 @@ function regimeRegistryPath(): string
     return systemBase() . '/jurisdiction_regimes.json';
 }
 
+/** Words that mark a remark about the retrieval or the name, not part of an act's name. */
+const REGIME_LABEL_COMMENTARY = '/\b(?:no (?:formal )?short title|short title|no formal|retrieved|chapter (?:heading|description|title|index)|publisher (?:gives|gave|shows|states)|secondary sources|label used|not (?:directly )?(?:found|shown|seen|retrieved|confirmed|visible|verified)|un(?:confirmed|verified)|\\bconfirmed\\b|was not|\\bI\\s+(?:did|saw|only|could|retrieved)|(?:pages?|code page)\b[^;,.]*\b(?:give|gives|gave|show|shows|did not))\b/i';
+
+/**
+ * An act's name without the model's remarks about how it found it.
+ *
+ * The bootstrap asks for the act's name as the statute states it, and the model sometimes adds what it could not find:
+ * "Cooperative affordable housing corporations (Title 13, Chapter 85, Subchapter 2). The retrieved pages give no formal
+ * short title." Twenty names in fourteen states carried such remarks (2026-10-12). The name is shown to administrators,
+ * woven into sentences of the reports, and joined into the statutory framing of the AI search prompts, where a remark
+ * about retrieval is noise at best. What is removed is returned as a note, so nothing is lost.
+ *
+ * Three shapes are removed: a sentence of remark after the name's closing parenthesis; a trailing ", which is …" or
+ * "; …" clause outside parentheses; and a remark clause inside parentheses ("(D.C. Code Title 42, Chapter 19; the
+ * chapter heading, no formal short title retrieved)" keeps "(D.C. Code Title 42, Chapter 19)"). A name with no remark
+ * is returned exactly as given: "D.C. Code" and "Pa.C.S." contain periods that are not sentence ends.
+ *
+ * @return array{label:string,note:string}
+ */
+function regimeCleanActLabel(string $raw): array
+{
+    return regimeStripRemarks($raw, false);
+}
+
+/**
+ * The shared work of regimeCleanActLabel() and regimeCleanCitationPrefix(). $sentenceAfterWord also accepts a remark
+ * sentence that follows a word ("…is confirmed as part of the act. The first and last section numbers were not
+ * retrieved."), which a citation range has and an act name does not: a name's periods are abbreviations ("D.C. Code").
+ *
+ * @return array{label:string,note:string}
+ */
+function regimeStripRemarks(string $raw, bool $sentenceAfterWord): array
+{
+    $original = trim((string)preg_replace('/\s+/', ' ', $raw));
+    $label = $original;
+    $notes = [];
+    $isRemark = static fn(string $s): bool => preg_match(REGIME_LABEL_COMMENTARY, $s) === 1;
+
+    // A sentence of remark after the closing parenthesis.
+    $sentenceEnd = $sentenceAfterWord ? '(?:\)|[a-z]{3,})' : '\)';
+    if (preg_match('/^(.*?' . $sentenceEnd . ')\.\s+((?:The|This|It|I|No|Nothing|Secondary|Not|Only)\b.*)$/s', $label, $m) && $isRemark($m[2])) {
+        $notes[] = trim($m[2]);
+        $label = $m[1];
+    }
+
+    // A trailing clause outside parentheses, cut from the right so that a clause which is itself part of the name survives.
+    for ($guard = 0; $guard < 4; $guard++) {
+        $cut = -1;
+        $depth = 0;
+        for ($i = 0, $n = strlen($label); $i < $n; $i++) {
+            $c = $label[$i];
+            if ($c === '(') $depth++;
+            elseif ($c === ')') $depth = max(0, $depth - 1);
+            elseif ($depth === 0 && ($c === ';' || strncasecmp(substr($label, $i), ', which ', 8) === 0)) $cut = $i;
+        }
+        if ($cut < 0 || !$isRemark(substr($label, $cut))) break;
+        $notes[] = trim(ltrim(substr($label, $cut), ';, '));
+        $label = rtrim(substr($label, 0, $cut));
+    }
+
+    // Remark clauses inside a parenthesis.
+    $label = (string)preg_replace_callback('/\(([^()]*)\)/', static function (array $m) use ($isRemark, &$notes): string {
+        $kept = [];
+        foreach (explode(';', $m[1]) as $clause) {
+            if ($isRemark($clause)) $notes[] = trim($clause);
+            else $kept[] = trim($clause);
+        }
+        $kept = array_values(array_filter($kept, static fn($c) => $c !== ''));
+        return $kept ? '(' . implode('; ', $kept) . ')' : '';
+    }, $label);
+
+    if (!$notes) return ['label' => $original, 'note' => ''];
+    $label = trim((string)preg_replace('/\s+/', ' ', rtrim($label, " .;,")));
+    // "et seq." ends with a period that belongs to it.
+    if (preg_match('/\bet seq$/i', $label)) $label .= '.';
+    if (mb_strlen($label) < 3) return ['label' => $original, 'note' => ''];
+    return ['label' => $label, 'note' => mb_substr(implode(' ', $notes), 0, 500)];
+}
+
+/**
+ * A citation range as people and AI prompts should see it, without the model's notes on what it could not retrieve:
+ * "Title 13, §1742 to §1764 (Chapter 85, Subchapter 2). I did not retrieve the subchapter's first section, so the start
+ * of the range is unconfirmed." shows as "Title 13, §1742 to §1764 (Chapter 85, Subchapter 2)". Display only: the stored
+ * range is parsed to build matching rules (regimeParseCitationRange, regimeRuleFromSpan), so it is never rewritten.
+ *
+ * @return array{text:string,note:string}
+ */
+function regimeCleanCitationPrefix(string $raw): array
+{
+    $text = trim((string)preg_replace('/\s+/', ' ', $raw));
+    $notes = [];
+    // "47-04.1-01 to 47-04.1-[last section not retrieved]" is an open-ended range.
+    if (preg_match('/\s+to\s+\S*?\[([^\]]*)\]/', $text, $m) && preg_match(REGIME_LABEL_COMMENTARY, $m[1])) {
+        $notes[] = trim($m[1]);
+        $text = (string)preg_replace('/\s+to\s+\S*?\[[^\]]*\]/', ' et seq.', $text, 1);
+    }
+    $stripped = regimeStripRemarks($text, true);
+    if ($stripped['note'] !== '') {
+        $notes[] = $stripped['note'];
+        $text = $stripped['label'];
+    }
+    if (!$notes) return ['text' => trim((string)preg_replace('/\s+/', ' ', $raw)), 'note' => ''];
+    return ['text' => $text, 'note' => mb_substr(implode(' ', $notes), 0, 500)];
+}
+
 function loadRegimeRegistry(): array
 {
     // Decoding the registry (~870 KB) costs ~4 ms, and act matching calls this once per citation: a health check of
@@ -149,7 +254,7 @@ function regimeActsSummary(string $jKey): array
                 'key' => $key,
                 'kind' => $kind,
                 'label' => (string)($node['label'] ?? $key),
-                'citation' => (string)($node['citation_prefix'] ?? ''),
+                'citation' => regimeCleanCitationPrefix((string)($node['citation_prefix'] ?? ''))['text'],
                 'applies_when' => (string)($node['applies_when'] ?? ''),
                 'confidence' => array_key_exists('bootstrap_confidence', $node) ? (float)$node['bootstrap_confidence'] : null,
                 'sources' => (int)($citing[$key]['any'] ?? 0),
@@ -1943,8 +2048,9 @@ function regimeFindingMatchesNode(array $finding, array $node, string $bucket): 
 
     if ($type !== '' && $type === strtolower(trim((string)($node['key'] ?? '')))) return true;
 
-    $actName = regimeNormalizeForQuote((string)($finding['act_name'] ?? ''));
-    return $actName !== '' && $actName === regimeNormalizeForQuote((string)($node['label'] ?? ''));
+    // Cleaned both sides: a name the model padded with remarks and the same name without them are one act.
+    $actName = regimeNormalizeForQuote(regimeCleanActLabel((string)($finding['act_name'] ?? ''))['label']);
+    return $actName !== '' && $actName === regimeNormalizeForQuote(regimeCleanActLabel((string)($node['label'] ?? ''))['label']);
 }
 
 /**

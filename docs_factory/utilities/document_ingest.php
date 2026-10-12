@@ -1547,7 +1547,7 @@ function documentIngestDiscoverTextPages(string $jKey, string $layer, ?callable 
             $probed = false;
             if ($pages === [] && $probeDue) {
                 if ($onProgress) $onProgress('Searching for the page that lists ' . $actLabel . '\'s sections…');
-                $probe = documentIngestTextPageProbe($client, $stateLabel, $actLabel, (string)($node['citation_prefix'] ?? ''), (string)array_key_first($seeds));
+                $probe = documentIngestTextPageProbe($client, $stateLabel, $actLabel, regimeCleanCitationPrefix((string)($node['citation_prefix'] ?? ''))['text'], (string)array_key_first($seeds));
                 foreach ($probe['usage'] as $k => $v) $report['usage'][$k] += $v;
                 if ($probe['error'] !== '') break 2;
                 $probed = true;
