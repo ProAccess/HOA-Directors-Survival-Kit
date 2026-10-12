@@ -1550,6 +1550,19 @@ function sourceReadinessSummary(string $jKey, string $layer = 'system'): array
 
     // In the order the work has to happen; a step waits while an earlier one can still change its answer.
     $steps = [];
+    // A site whose reading broke comes first: its sources hold their last good results until it is repaired, so
+    // nothing built on them should move (reader_doctor.php).
+    foreach (readerIncidentsOpen($jKey, $layer) as $incident) {
+        $state = (string)($incident['status'] ?? '');
+        $steps[] = [
+            'key' => 'reader',
+            'text' => $state === 'rule_proven' ? 'Approve a reading repair for ' . $incident['host'] : 'Look at a reading problem on ' . $incident['host'],
+            'why' => (string)($incident['counts']['flipped'] ?? 0) . ' sources on ' . $incident['host'] . ' stopped reading at once, which points to how the site is read rather than to the law. Their last good results are kept meanwhile. ' . ($state === 'rule_proven' ? 'A repair was proved on live pages and waits for your approval.' : 'Open Reader problems for the diagnosis.'),
+            'needs_person' => in_array($state, ['rule_proven', 'developer_report', 'needs_person'], true),
+            'optional' => false,
+            'incident' => (string)$incident['id'],
+        ];
+    }
     $checkWhy = [];
     // Repairs search one act at a time, so they wait for confirmed acts; offering them earlier looped forever.
     $repairTopics = $actsConfirmed === true ? $repairTopics : [];

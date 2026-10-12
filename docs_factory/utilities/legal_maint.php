@@ -70,6 +70,8 @@ require_once __DIR__ . '/../../vendor/autoload.php';
 require_once __DIR__ . '/../src/LegalPackageResolver.php';
 require_once __DIR__ . '/ai_json.php';
 require_once __DIR__ . '/citation_regimes.php';
+require_once __DIR__ . '/reader_doctor.php';
+require_once __DIR__ . '/site_rules.php';
 
 use HOAKit\LegalPackageResolver;
 use HOAKit\Jurisdictions;
@@ -3384,6 +3386,9 @@ function applySourceLinkVerdict(array &$source, array $verdict, string $checkedA
     }
     unset($source['link_unanswered_count'], $source['link_unanswered_at']);
 
+    // Kept so the reader guard can put this source back if the failure proves to be one of many on its site.
+    readerSnapshotBeforeFlip($source, $verdict, $checkedAt);
+
     $source['link_status'] = $verdict['status'];
     $source['link_status_detail'] = $verdict['detail'];
     $source['link_checked_at'] = $checkedAt;
@@ -5682,6 +5687,9 @@ function saveRulesJson(string $jKey, string $layer, array $rules): bool
 {
     $path = rulesJsonPath($jKey, $layer);
     if ($path === '') return false;
+    // Many sources on one site failing the same way at once is a reading fault, not the law: keep their last good
+    // results (reader_doctor.php). Every write passes through here, so no path can skip the check.
+    readerIncidentGuardRules($jKey, $layer, $rules);
     return (bool)withRulesJsonLock($jKey, $layer, static function () use ($path, $rules): bool {
         $json = json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
         if ($json === false) return false;
@@ -8493,6 +8501,9 @@ function sourceContentFetchers(): array
  */
 function sourceUrlUsesSpecializedContentFetcher(string $url, bool $perSectionOnly = false): bool
 {
+    $rule = siteRuleFor($url);
+    if ($rule !== null && ($perSectionOnly ? !empty($rule['per_section']) : (string)($rule['fetch']['url'] ?? '{url_raw}') !== '{url_raw}')) return true;
+
     $parsed = parse_url(trim($url));
     if (!is_array($parsed)) return false;
     $host = strtolower((string)($parsed['host'] ?? ''));
@@ -8518,6 +8529,14 @@ function sourceUrlUsesSpecializedContentFetcher(string $url, bool $perSectionOnl
 /** Applies the first matching content fetcher for $url, or '' if none matches/succeeds. */
 function fetchSpecializedSourceContent(string $url, string $citation): string
 {
+    // A site reading rule (site_rules.php) comes first: it is how a reader that broke is repaired without code.
+    $rule = siteRuleFor($url);
+    if ($rule !== null) {
+        $text = siteRuleFetchText($rule, $url, $citation);
+        // A rule under trial is proved alone: falling back to another reader would let a broken rule pass.
+        if ($text !== '' || siteRuleTrial() !== null) return $text;
+    }
+
     $parsed = parse_url(trim($url));
     if (!is_array($parsed)) return '';
 
@@ -9264,7 +9283,7 @@ function fetchSourceExcerptForRecommendation(array $source, int $maxCharsPerUrl 
         // already exactly and reliably anchored to the cited section, so the heading-
         // search heuristic that follows is unnecessary (and, for a client-rendered SPA
         // like Alabama's, would never find anything anyway).
-        $specializedCacheKey = $url . '|' . (string)($source['citation'] ?? '');
+        $specializedCacheKey = siteRulesGeneration() . '|' . $url . '|' . (string)($source['citation'] ?? '');
         if (!array_key_exists($specializedCacheKey, $specializedTextCache)) {
             $specializedTextCache[$specializedCacheKey] = fetchSpecializedSourceContent($url, (string)($source['citation'] ?? ''));
         }
@@ -9287,7 +9306,7 @@ function fetchSourceExcerptForRecommendation(array $source, int $maxCharsPerUrl 
                 $pending = array_values(array_filter($sectionTokens, static fn($t): bool => !isset($foundTokens[$t])));
                 foreach ($pending as $n => $token) {
                     if ($usedChars >= $maxTotalChars) break;
-                    $sectionKey = strtolower((string)parse_url($url, PHP_URL_HOST)) . '|' . $token;
+                    $sectionKey = siteRulesGeneration() . '|' . strtolower((string)parse_url($url, PHP_URL_HOST)) . '|' . $token;
                     if (!array_key_exists($sectionKey, $specializedTextCache)) {
                         $specializedTextCache[$sectionKey] = fetchSpecializedSourceContent($url, '§ ' . $token);
                     }
@@ -9305,7 +9324,8 @@ function fetchSourceExcerptForRecommendation(array $source, int $maxCharsPerUrl 
 
         // A section-keyed reader that got no answer means the site did not respond. Scraping the
         // viewer shell instead can only report "section not shown" about a correct link (us/ak).
-        if (sourceUrlUsesSpecializedContentFetcher($url, true)) {
+        // A rule under trial that read nothing has failed its proof; the page is not read another way.
+        if (sourceUrlUsesSpecializedContentFetcher($url, true) || (siteRuleTrial() !== null && siteRuleFor($url) !== null)) {
             if ($unreachableUrls !== null) $unreachableUrls[] = $url;
             continue;
         }
@@ -11926,6 +11946,70 @@ if ($action !== 'listJurisdictions' && session_status() === PHP_SESSION_ACTIVE) 
 }
 
 switch ($action) {
+
+    // ── READER DOCTOR (reader_doctor.php, site_rules.php) ────────────────────
+    // Reading problems the guard noticed, their diagnosis, and the site reading rules that repair them.
+
+    case 'readerIncidents': {
+            requireLegalMaint();
+            $jKey = preg_replace('/[^a-z0-9_\-\/]/', '', (string)($params['jurisdiction'] ?? ''));
+            $incidents = array_values(array_filter(readerIncidentsLoad(), static fn($i) => is_array($i) && ($jKey === '' || (string)($i['jurisdiction'] ?? '') === $jKey)));
+            usort($incidents, static function (array $a, array $b): int {
+                $openA = in_array((string)($a['status'] ?? ''), READER_INCIDENT_OPEN_STATES, true);
+                $openB = in_array((string)($b['status'] ?? ''), READER_INCIDENT_OPEN_STATES, true);
+                return $openA !== $openB ? ($openA ? -1 : 1) : strcmp((string)($b['opened_at'] ?? ''), (string)($a['opened_at'] ?? ''));
+            });
+            $rules = array_values(array_filter(siteRulesLoad(), static fn($r) => is_array($r) && ($jKey === '' || (string)($r['jurisdiction'] ?? '') === $jKey)));
+            jsonExit(['ok' => true, 'incidents' => array_slice($incidents, 0, 40), 'rules' => $rules, 'open_states' => READER_INCIDENT_OPEN_STATES, 'github_configured' => readerGithubConfigured()]);
+        }
+
+    case 'readerDiagnose': {
+            requireLegalMaint();
+            requireSystemLegalMaint();
+            @set_time_limit(900);
+            $id = preg_replace('/[^a-f0-9]/', '', (string)($params['id'] ?? ''));
+            $har = (string)($params['har'] ?? '');
+            if (strlen($har) > 30000000) jsonExit(['ok' => false, 'error' => 'That HAR file is too large (30 MB at most).'], 400);
+            $result = readerDiagnoseIncident($id, $har);
+            jsonExit($result + ['incident' => readerIncidentsLoad()[$id] ?? null]);
+        }
+
+    case 'readerApproveRule': {
+            requireLegalMaint();
+            requireSystemLegalMaint();
+            @set_time_limit(900);
+            $ruleId = preg_replace('/[^a-z0-9]/', '', (string)($params['rule_id'] ?? ''));
+            jsonExit(readerApproveRule($ruleId, (string)($_SESSION['user_email'] ?? 'admin')));
+        }
+
+    case 'readerDisableRule': {
+            requireLegalMaint();
+            requireSystemLegalMaint();
+            $ruleId = preg_replace('/[^a-z0-9]/', '', (string)($params['rule_id'] ?? ''));
+            jsonExit(readerDisableRule($ruleId, (string)($_SESSION['user_email'] ?? 'admin')));
+        }
+
+    case 'readerReleaseHeld': {
+            requireLegalMaint();
+            requireSystemLegalMaint();
+            $id = preg_replace('/[^a-f0-9]/', '', (string)($params['id'] ?? ''));
+            jsonExit(readerReleaseHeld($id, (string)($_SESSION['user_email'] ?? 'admin')));
+        }
+
+    case 'readerReport': {
+            requireLegalMaint();
+            $id = preg_replace('/[^a-f0-9]/', '', (string)($params['id'] ?? ''));
+            $incident = readerIncidentsLoad()[$id] ?? null;
+            if (!is_array($incident)) jsonExit(['ok' => false, 'error' => 'No such incident.'], 404);
+            jsonExit(['ok' => true, 'markdown' => readerDeveloperReportMarkdown($incident), 'filename' => 'reader-problem-' . str_replace('/', '-', (string)$incident['jurisdiction']) . '-' . $incident['host'] . '.md']);
+        }
+
+    case 'readerOpenIssue': {
+            requireLegalMaint();
+            requireSystemLegalMaint();
+            $id = preg_replace('/[^a-f0-9]/', '', (string)($params['id'] ?? ''));
+            jsonExit(readerOpenGithubIssue($id));
+        }
 
     // ── BATCH SPENDING LIMIT ($max_batch_dollar_limit, config.php) ──────────
 

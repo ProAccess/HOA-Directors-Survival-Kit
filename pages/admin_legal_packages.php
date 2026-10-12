@@ -1673,6 +1673,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     </p>
                 </div>
                 <div id="estateCheckPanel" class="mb-2"></div>
+                <div id="readerProblemsPanel" class="mb-2"></div>
                 <div id="runStrip" role="status" aria-live="polite" style="display:none;position:fixed;top:0;left:0;right:0;z-index:1060;background:#fffdf8;border-bottom:3px solid #8a5a1e;box-shadow:0 3px 10px rgba(0,0,0,0.25);padding:6px 16px">
                     <div class="d-flex align-items-start" style="gap:14px;max-width:1500px;margin:0 auto">
                         <div id="runStripBody" style="flex:1;min-width:0;font-size:0.9em"></div>
@@ -4180,6 +4181,18 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 }
                 return;
             }
+            if (key === 'reader') {
+                if (!document.getElementById('tab-review')?.classList.contains('active')) {
+                    document.querySelector('#lpTabs a[data-toggle="tab"][href="#tab-review"]')?.click();
+                    await new Promise(r => setTimeout(r, 300));
+                }
+                await _readerDoctorLoad();
+                document.getElementById('readerProblemsPanel')?.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+                return;
+            }
             if (key === 'look') {
                 await openState();
                 if (!(_srcAccordionState[jKey] || {}).integrityResult) await _srcReopenIntegrityReport(jKey, null);
@@ -4521,6 +4534,280 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
         }
 
+        // ── Reader problems (reader_doctor.php) ──────────────────────────────────────────────────────────
+        // A site whose reading broke: what was noticed, the AI's diagnosis, a repair proved on live pages for a person
+        // to approve, or a report for a developer. The sources involved keep their last good results meanwhile.
+        let _readerDoctorData = {
+            incidents: [],
+            rules: [],
+            open_states: [],
+            github_configured: false
+        };
+        const _readerDoctorBusy = new Set();
+
+        const _READER_STATUS_LABELS = {
+            open: ['Waiting for diagnosis', 'badge-warning'],
+            diagnosing: ['Diagnosing…', 'badge-info'],
+            rule_proven: ['Repair ready for your approval', 'badge-success'],
+            developer_report: ['Needs a developer', 'badge-danger'],
+            needs_person: ['Needs your decision', 'badge-warning'],
+            resolved: ['Resolved', 'badge-secondary'],
+            dismissed: ['Closed: new readings accepted', 'badge-secondary']
+        };
+
+        async function _readerDoctorLoad() {
+            const panel = document.getElementById('readerProblemsPanel');
+            if (!panel) return;
+            try {
+                _readerDoctorData = await call('readerIncidents', {});
+            } catch (_) {
+                return;
+            }
+            _readerDoctorRender();
+        }
+
+        function _readerDoctorIsOpen(incident) {
+            return (_readerDoctorData.open_states || []).includes(String(incident.status || ''));
+        }
+
+        function _readerDoctorRender() {
+            const panel = document.getElementById('readerProblemsPanel');
+            if (!panel) return;
+            const incidents = _readerDoctorData.incidents || [];
+            const open = incidents.filter(_readerDoctorIsOpen);
+            const closed = incidents.filter(i => !_readerDoctorIsOpen(i)).slice(0, 8);
+            const active = (_readerDoctorData.rules || []).filter(r => r.status === 'active');
+            if (!open.length && !closed.length && !active.length) {
+                panel.innerHTML = '';
+                return;
+            }
+            const card = incident => {
+                const id = String(incident.id || '');
+                const d = incident.diagnosis || {};
+                const [label, badge] = _READER_STATUS_LABELS[incident.status] || [incident.status, 'badge-light'];
+                const busy = _readerDoctorBusy.has(id) || incident.status === 'diagnosing';
+                const isOpen = _readerDoctorIsOpen(incident);
+                const what = d.explanation || (((incident.history || [])[0] || {}).detail) || '';
+                let body = '<p class="mb-2">' + escapeHtml(what) + '</p>';
+                if (d.at) {
+                    body += '<div class="text-muted mb-2" style="font-size:0.85em">Diagnosed ' + escapeHtml(fmtDateText(d.at)) + ' as <strong>' + escapeHtml(String(d.classification || '').replace(/_/g, ' ')) + '</strong> · ' +
+                        Number(d.attempts || 0) + ' attempt(s) · about $' + _fmtDollars(Number(d.cost_usd || 0)) + (d.error ? ' · ' + escapeHtml(d.error) : '') + '</div>';
+                }
+                const rule = (_readerDoctorData.rules || []).find(r => r.id === d.rule_id);
+                if (incident.status === 'rule_proven' && rule) {
+                    const samples = ((rule.proof || {}).samples || []).slice(0, 4);
+                    body += '<div class="border rounded p-2 mb-2" style="background:#fff">' +
+                        '<strong>The repair was tried on live pages.</strong> ' + escapeHtml(rule.note || '') +
+                        ' Here is what it reads. <strong>Does each one read like the statute itself?</strong>' +
+                        samples.map(s => '<div class="mt-2"><div style="font-size:0.88em"><strong>' + escapeHtml(s.citation) + '</strong>' +
+                            (s.judge_note ? ' <span class="text-muted">— ' + escapeHtml(s.judge_note) + '</span>' : '') + '</div>' +
+                            '<pre class="mb-0 p-2" style="white-space:pre-wrap;max-height:160px;overflow:auto;background:#f8f9fa;font-size:0.82em">' + escapeHtml(String(s.excerpt || '').slice(0, 900)) + '</pre></div>').join('') +
+                        '<div class="mt-2 d-flex flex-wrap" style="gap:8px">' +
+                        '<button type="button" class="btn btn-sm btn-success" ' + (busy ? 'disabled ' : '') + 'onclick="_readerDoctorApprove(\'' + id + '\',\'' + escapeHtml(rule.id) + '\')">Yes — approve the repair</button>' +
+                        '<button type="button" class="btn btn-sm btn-outline-danger" ' + (busy ? 'disabled ' : '') + 'onclick="_readerDoctorReject(\'' + escapeHtml(rule.id) + '\')">No — these are not the statute</button>' +
+                        '</div><div class="text-muted mt-1" style="font-size:0.8em">Approving makes this rule the way ' + escapeHtml(incident.host) + ' is read, then screens the held sources again (free). You can turn it off at any time below.</div></div>';
+                }
+                if (isOpen) {
+                    const harHelp = '<details class="mt-1" style="font-size:0.84em"><summary style="cursor:pointer">When the diagnosis needs what your browser sees (a HAR file)</summary>' +
+                        '<ol class="mb-1 mt-1 pl-3"><li>Open one of the source pages in Chrome, Edge or Firefox.</li>' +
+                        '<li>Press <kbd>F12</kbd> (on a Mac, <kbd>⌥ Option</kbd>+<kbd>⌘ Cmd</kbd>+<kbd>I</kbd>) and choose the <strong>Network</strong> tab.</li>' +
+                        '<li>Reload the page and wait until the statute text appears.</li>' +
+                        '<li>Right-click any line in the Network list and choose <strong>Save all as HAR</strong> (Firefox: the gear, <strong>Save All As HAR</strong>).</li>' +
+                        '<li>Click <strong>Diagnose with a HAR file</strong> here and choose that file.</li></ol>' +
+                        'Only the site\'s own data requests are used; cookies and sign-in details are removed before anything is sent.</details>';
+                    body += '<div class="d-flex flex-wrap align-items-center" style="gap:8px">' +
+                        '<button type="button" class="btn btn-sm btn-primary" ' + (busy ? 'disabled ' : '') + 'onclick="_readerDoctorDiagnose(\'' + id + '\')" title="Gathers the evidence (free), then asks the AI what went wrong and, for a site problem, writes and proves a repair. Uses AI, within the spending limit set under Scope.">' +
+                        (busy ? '<i class="fa fa-spinner fa-spin"></i> Diagnosing…' : (d.at ? 'Diagnose again' : 'Diagnose') + ' <span class="badge badge-light">uses AI</span>') + '</button>' +
+                        '<button type="button" class="btn btn-sm btn-outline-primary" ' + (busy ? 'disabled ' : '') + 'onclick="_readerDoctorPickHar(\'' + id + '\')">Diagnose with a HAR file</button>' +
+                        '<button type="button" class="btn btn-sm btn-outline-secondary" onclick="_readerDoctorDownload(\'' + id + '\')" title="A report for a developer or a coding agent: what happened, the evidence, how to reproduce it, and the AI\'s analysis.">Download report</button>' +
+                        (_readerDoctorData.github_configured && d.at ? (incident.github_issue ?
+                            '<a class="btn btn-sm btn-outline-dark" href="' + escapeHtml(incident.github_issue) + '" target="_blank" rel="noopener">View GitHub issue</a>' :
+                            '<button type="button" class="btn btn-sm btn-outline-dark" onclick="_readerDoctorIssue(\'' + id + '\')" title="Opens an issue holding the report, labelled reader-bug. On GitHub it can be assigned to Copilot to write the fix.">Open a GitHub issue</button>') : '') +
+                        '<button type="button" class="btn btn-sm btn-link text-danger" onclick="_readerDoctorRelease(\'' + id + '\')" title="Use when the law or the sources really changed: every held source takes its new, failing reading, and this problem is closed.">The law really changed — accept the new readings</button>' +
+                        '</div>' + harHelp;
+                }
+                const history = (incident.history || []).map(h => '<li>' + escapeHtml(fmtDateText(h.at)) + ' — ' + escapeHtml(h.event.replace(/_/g, ' ')) + (h.detail ? ': ' + escapeHtml(h.detail) : '') + '</li>').join('');
+                body += '<details class="mt-1" style="font-size:0.84em"><summary style="cursor:pointer">History</summary><ul class="mb-0 pl-3">' + history + '</ul></details>';
+                return '<div class="border rounded p-2 mb-2" style="background:' + (isOpen ? '#fffaf3' : '#f8f9fa') + '">' +
+                    '<div class="d-flex flex-wrap align-items-center mb-1" style="gap:8px"><strong>' + escapeHtml(String(incident.jurisdiction || '').toUpperCase().replace('US/', '')) + ': ' + escapeHtml(incident.host || '') + '</strong>' +
+                    '<span class="badge ' + badge + '">' + escapeHtml(label) + '</span>' +
+                    '<span class="text-muted" style="font-size:0.84em">' + escapeHtml(String((incident.counts || {}).flipped || 0)) + ' source(s) held since ' + escapeHtml(fmtDateText(incident.opened_at || '')) + '</span></div>' +
+                    body + '</div>';
+            };
+            const ruleRow = r => '<li>' + escapeHtml(String(r.jurisdiction || '').toUpperCase().replace('US/', '')) + ': <strong>' + escapeHtml(r.host) + '</strong>' +
+                (r.note ? ' — ' + escapeHtml(r.note) : '') + ' <span class="text-muted">(approved ' + escapeHtml(fmtDateText(r.approved_at || '')) + (r.approved_by ? ' by ' + escapeHtml(r.approved_by) : '') + ')</span> ' +
+                '<button type="button" class="btn btn-sm btn-link p-0 text-danger" onclick="_readerDoctorReject(\'' + escapeHtml(r.id) + '\', true)">Turn off</button></li>';
+            panel.innerHTML = '<div class="alert ' + (open.length ? 'alert-warning' : 'alert-light border') + ' py-2 px-3 mb-0" style="font-size:0.92em">' +
+                '<strong><i class="fas fa-stethoscope"></i> Reader problems</strong>' +
+                (open.length ? ': ' + open.length + ' site(s) cannot be read correctly right now. Their sources keep their last good results until this is fixed, and nothing built on them moves meanwhile.' : ': none open.') +
+                '<div class="mt-2">' + open.map(card).join('') + '</div>' +
+                (closed.length ? '<details class="mt-1"><summary style="cursor:pointer">Earlier problems (' + closed.length + ')</summary><div class="mt-1">' + closed.map(card).join('') + '</div></details>' : '') +
+                (active.length ? '<details class="mt-1"><summary style="cursor:pointer">Site reading rules in use (' + active.length + ')</summary><ul class="mb-0 mt-1 pl-3">' + active.map(ruleRow).join('') + '</ul></details>' : '') +
+                '</div>';
+        }
+
+        // Runs a diagnosis inside its own spending record, so it stops at the limit set under Scope like any other run.
+        async function _readerDoctorDiagnose(id, har = '') {
+            if (_readerDoctorBusy.has(id)) return;
+            _readerDoctorBusy.add(id);
+            _readerDoctorRender();
+            const previousScope = _spendScope;
+            try {
+                const opened = await call('openSpendLedger', {
+                    label: 'Reader Doctor diagnosis',
+                    limit_usd: _runSpendLimitRequested()
+                });
+                _spendScope = String((opened && opened.ledger && opened.ledger.scope) || '');
+                const r = await call('readerDiagnose', {
+                    id,
+                    har
+                });
+                if (!r.ok) alert('The diagnosis did not finish: ' + (r.error || 'no answer') + '. You can try again.');
+            } catch (e) {
+                alert('The diagnosis could not run: ' + (e && e.message ? e.message : String(e)));
+            } finally {
+                _spendScope = previousScope;
+                _readerDoctorBusy.delete(id);
+                await _readerDoctorLoad();
+            }
+        }
+
+        function _readerDoctorPickHar(id) {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.har,application/json';
+            input.onchange = () => {
+                const file = input.files && input.files[0];
+                if (!file) return;
+                if (file.size > 30 * 1024 * 1024) {
+                    alert('That file is larger than 30 MB. Save the HAR again from a fresh page load with only the source page open.');
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = () => _readerDoctorDiagnose(id, String(reader.result || ''));
+                reader.readAsText(file);
+            };
+            input.click();
+        }
+
+        async function _readerDoctorApprove(id, ruleId) {
+            _readerDoctorBusy.add(id);
+            _readerDoctorRender();
+            try {
+                const r = await call('readerApproveRule', {
+                    rule_id: ruleId
+                });
+                if (!r.ok) alert(r.error || 'The repair could not be approved.');
+                else if (r.incident === 'resolved') alert('The repair is in use and every held source reads correctly again.\n\nIt is saved in site_rules.json. Commit that file with the other legal-package data so the repair ships with the code.');
+                else alert('The repair is in use. Screening the held sources again gave: ' + Object.entries(r.rescreened || {}).map(([k, v]) => v + ' ' + k).join(', ') + '.');
+            } catch (e) {
+                alert('The repair could not be approved: ' + (e && e.message ? e.message : String(e)));
+            } finally {
+                _readerDoctorBusy.delete(id);
+                await _readerDoctorLoad();
+                loadReviewStatus();
+            }
+        }
+
+        async function _readerDoctorReject(ruleId, isActive = false) {
+            if (isActive && !confirm('Turn this reading rule off? The site goes back to being read the built-in way.')) return;
+            try {
+                await call('readerDisableRule', {
+                    rule_id: ruleId
+                });
+            } catch (e) {
+                alert('The rule could not be turned off: ' + (e && e.message ? e.message : String(e)));
+            }
+            await _readerDoctorLoad();
+        }
+
+        async function _readerDoctorRelease(id) {
+            if (!confirm('Accept the new readings as real?\n\nUse this only when the law or the sources truly changed (for example sections were repealed or moved). Every held source will show its new, failing result and lose its verified status, and this problem will be closed.')) return;
+            try {
+                const r = await call('readerReleaseHeld', {
+                    id
+                });
+                alert(r.ok ? r.released + ' source(s) now show their new readings.' : (r.error || 'Nothing was changed.'));
+            } catch (e) {
+                alert('Nothing was changed: ' + (e && e.message ? e.message : String(e)));
+            }
+            await _readerDoctorLoad();
+            loadReviewStatus();
+        }
+
+        async function _readerDoctorDownload(id) {
+            try {
+                const r = await call('readerReport', {
+                    id
+                });
+                const blob = new Blob([r.markdown || ''], {
+                    type: 'text/markdown'
+                });
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = r.filename || 'reader-problem.md';
+                document.body.appendChild(a);
+                a.click();
+                setTimeout(() => {
+                    URL.revokeObjectURL(a.href);
+                    a.remove();
+                }, 1000);
+            } catch (e) {
+                alert('The report could not be prepared: ' + (e && e.message ? e.message : String(e)));
+            }
+        }
+
+        async function _readerDoctorIssue(id) {
+            if (!confirm('Open a GitHub issue with this report? It goes to the repository named in GITHUB_ISSUE_REPO.')) return;
+            try {
+                const r = await call('readerOpenIssue', {
+                    id
+                });
+                if (r.ok && r.url) window.open(r.url, '_blank', 'noopener');
+                else alert(r.error || 'The issue was not opened.');
+            } catch (e) {
+                alert('The issue was not opened: ' + (e && e.message ? e.message : String(e)));
+            }
+            await _readerDoctorLoad();
+        }
+
+        // Called by Process Selected Jurisdictions after each state's steps. Returns log parts.
+        async function _readerDoctorForRun(run, jKey, checks, statusEl, i, total) {
+            let data;
+            try {
+                data = await call('readerIncidents', {
+                    jurisdiction: jKey
+                });
+            } catch (_) {
+                return [];
+            }
+            const waiting = (data.incidents || []).filter(x => x.status === 'open' && !(x.diagnosis || {}).at);
+            if (!waiting.length) return [];
+            const allowsAi = !!(checks.searchFirst || checks.autoFixes || checks.generateTopics);
+            const out = [];
+            for (const incident of waiting) {
+                if (!allowsAi || _aiAccountBlocked || run.pauseRequested) {
+                    out.push('a reading problem on ' + incident.host + ' was found and its sources kept their last good results; diagnose it under Reader problems (uses AI)');
+                    continue;
+                }
+                if (statusEl) statusEl.innerHTML = _estateHealthStatusHtml('Diagnosing a reading problem on ' + escapeHtml(incident.host) + '\u2026', i / total);
+                try {
+                    const r = await call('readerDiagnose', {
+                        id: incident.id
+                    }, {
+                        signal: run.controller.signal
+                    });
+                    const label = (_READER_STATUS_LABELS[r.status] || [r.status])[0];
+                    out.push('reading problem on ' + incident.host + ': ' + (r.ok ? String(label).toLowerCase() : 'diagnosis did not finish (' + (r.error || 'no answer') + ')'));
+                } catch (e) {
+                    if (String(e && e.name || '') === 'AbortError') throw e;
+                    out.push('reading problem on ' + incident.host + ': diagnosis failed (' + (e && e.message ? e.message : String(e)) + ')');
+                }
+            }
+            _readerDoctorLoad();
+            return out;
+        }
+
         async function loadReviewStatus() {
             const refreshStatus = document.getElementById('reviewRefreshStatus');
             if (refreshStatus) {
@@ -4540,6 +4827,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 _loadJurisdictionHealth(data.rows);
                 _loadSourceReadinessInBatches(data.rows);
                 _loadEstateCheck();
+                _readerDoctorLoad();
                 if (refreshStatus) {
                     const stamp = new Date().toLocaleTimeString([], {
                         hour: '2-digit',
@@ -15536,6 +15824,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     // read again and the app's own steps are repeated, a few rounds at most, stopping when nothing the ticked
                     // options allow is left or a round changes nothing.
                     parts.push(...await _estateSettle(run, jKey, i, total, statusEl));
+
+                    // A site whose reading broke during this state's steps is diagnosed here, within this run's spending
+                    // limit, but only in a run that already allows AI: a run of free checks never spends.
+                    parts.push(...await _readerDoctorForRun(run, jKey, checks, statusEl, i, total));
                 } catch (e) {
                     // A lost sign-in fails every later call too, so stop here and let 'Resume' continue this state.
                     if (String(e && e.name || '') === 'AbortError' || String(e && e.name || '') === 'SessionExpired') {
