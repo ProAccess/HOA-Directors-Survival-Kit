@@ -116,6 +116,22 @@ AiSpendLedger::useScope($open['scope']);
 AiSpendLedger::record('claude-sonnet-5', $usage(10000000, 0));
 $check('a limit of 0 counts but never stops', !AiSpendLedger::exhausted() && (float)AiSpendLedger::get($open['scope'])['spent_usd'] > 0);
 
+echo "\nH: a limit for one run\n";
+$check('nothing asked for gives the configured limit', AiSpendLedger::limitForRun(200.0, null) === 200.0);
+$check('a blank, zero, negative or non-numeric field gives the configured limit', AiSpendLedger::limitForRun(200.0, '') === 200.0 && AiSpendLedger::limitForRun(200.0, 0) === 200.0 && AiSpendLedger::limitForRun(200.0, -5) === 200.0 && AiSpendLedger::limitForRun(200.0, 'lots') === 200.0);
+$check('a lower figure is used', AiSpendLedger::limitForRun(200.0, 6) === 6.0);
+$check('a number typed into the page arrives as text and is accepted', AiSpendLedger::limitForRun(200.0, '3.5') === 3.5);
+$check('a higher figure is held to the configured ceiling', AiSpendLedger::limitForRun(200.0, 5000) === 200.0);
+$check('infinity and NaN are ignored', AiSpendLedger::limitForRun(200.0, INF) === 200.0 && AiSpendLedger::limitForRun(200.0, NAN) === 200.0);
+$check('with no configured ceiling the figure asked for stands', AiSpendLedger::limitForRun(0.0, 12) === 12.0);
+$check('with neither, there is no limit', AiSpendLedger::limitForRun(0.0, null) === 0.0);
+$mine = AiSpendLedger::open(6.0, 'one run');
+$cleanup[] = AiSpendLedger::path($mine['scope']);
+$check('a run remembers the limit it opened with', (float)$mine['first_limit_usd'] === 6.0);
+AiSpendLedger::raise($mine['scope'], 4.0);
+$kept = AiSpendLedger::get($mine['scope']);
+$check('raising changes the limit but not what it opened with, which is what the next raise is offered', (float)$kept['limit_usd'] === 10.0 && (float)$kept['first_limit_usd'] === 6.0, json_encode($kept));
+
 AiSpendLedger::useScope('');
 foreach ($cleanup as $path) @unlink($path);
 echo "\n$pass passed, $fail failed\n";

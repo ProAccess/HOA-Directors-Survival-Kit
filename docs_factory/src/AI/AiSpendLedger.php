@@ -61,6 +61,19 @@ final class AiSpendLedger
     }
 
     /** A new ledger with the given limit (0 = no limit, counted only). Returns it, scope included. */
+    /**
+     * The limit a run opens with: what the admin asked for, but never more than the configured value (config.php is the
+     * ceiling, so a mistyped field cannot authorise a larger spend than the administrator allowed). Nothing valid asked
+     * for means the configured value; a configured 0 means no ceiling.
+     */
+    public static function limitForRun(float $configured, mixed $requested): float
+    {
+        $configured = max(0.0, $configured);
+        $asked = is_numeric($requested) ? (float)$requested : 0.0;
+        if (!is_finite($asked) || $asked <= 0) return $configured;
+        return $configured > 0 ? min($asked, $configured) : $asked;
+    }
+
     public static function open(float $limitUsd, string $label = ''): array
     {
         $dir = self::dir();
@@ -72,6 +85,8 @@ final class AiSpendLedger
             'scope' => 'sl_' . bin2hex(random_bytes(8)),
             'label' => mb_substr($label, 0, 200),
             'limit_usd' => max(0.0, $limitUsd),
+            // What the run opened with, offered as the amount to add when it pauses at its limit.
+            'first_limit_usd' => max(0.0, $limitUsd),
             'spent_usd' => 0.0,
             'calls' => 0,
             'opened_at' => date('c'),

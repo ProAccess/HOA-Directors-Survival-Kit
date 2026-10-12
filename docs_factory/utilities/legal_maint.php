@@ -11919,28 +11919,39 @@ switch ($action) {
 
     case 'openSpendLedger': {
             requireLegalMaint();
-            $ledger = \HOAKit\AI\AiSpendLedger::open((float)($GLOBALS['max_batch_dollar_limit'] ?? 0), mb_substr(trim((string)($params['label'] ?? '')), 0, 200));
-            jsonExit(['ok' => true, 'ledger' => $ledger, 'step_usd' => (float)($GLOBALS['max_batch_dollar_limit'] ?? 0)]);
+            // The limit field on the page asks for a lower figure for this run; config.php stays the ceiling.
+            $default = (float)($GLOBALS['max_batch_dollar_limit'] ?? 0);
+            $limit = round(\HOAKit\AI\AiSpendLedger::limitForRun($default, $params['limit_usd'] ?? null), 2);
+            $ledger = \HOAKit\AI\AiSpendLedger::open($limit, mb_substr(trim((string)($params['label'] ?? '')), 0, 200));
+            jsonExit([
+                'ok' => true,
+                'ledger' => $ledger,
+                'step_usd' => $limit > 0 ? $limit : $default,
+                'default_limit_usd' => $default,
+                'limit_capped' => $default > 0 && is_numeric($params['limit_usd'] ?? null) && (float)$params['limit_usd'] > $default,
+            ]);
         }
 
     case 'getSpendLedger': {
             requireLegalMaint();
             $ledger = \HOAKit\AI\AiSpendLedger::get((string)($params['scope'] ?? ''));
-            jsonExit(['ok' => $ledger !== null, 'ledger' => $ledger, 'step_usd' => (float)($GLOBALS['max_batch_dollar_limit'] ?? 0)]);
+            jsonExit(['ok' => $ledger !== null, 'ledger' => $ledger, 'step_usd' => (float)(($ledger['first_limit_usd'] ?? 0) > 0 ? $ledger['first_limit_usd'] : ($GLOBALS['max_batch_dollar_limit'] ?? 0))]);
         }
 
-    // Continuing past the limit adds the amount the admin entered (the page offers the configured step as the default).
+    // Continuing past the limit adds the amount the admin entered (the page offers the run's own limit as the default).
     // A typo must not authorise a fortune, so one step is capped at BATCH_SPEND_STEP_MAX_USD.
     case 'raiseSpendLedger': {
             requireLegalMaint();
             $scope = (string)($params['scope'] ?? '');
-            $add = (float)($params['add_usd'] ?? ($GLOBALS['max_batch_dollar_limit'] ?? 0));
+            $held = \HOAKit\AI\AiSpendLedger::get($scope);
+            $step = (float)(($held['first_limit_usd'] ?? 0) > 0 ? $held['first_limit_usd'] : ($GLOBALS['max_batch_dollar_limit'] ?? 0));
+            $add = (float)($params['add_usd'] ?? $step);
             if (!is_finite($add) || $add <= 0) jsonExit(['error' => 'Enter a dollar amount above zero.'], 400);
             if ($add > BATCH_SPEND_STEP_MAX_USD) jsonExit(['error' => 'At most $' . number_format(BATCH_SPEND_STEP_MAX_USD) . ' can be added at a time. Enter a smaller amount; you will be asked again if the run reaches the new limit.'], 400);
             $ledger = \HOAKit\AI\AiSpendLedger::raise($scope, round($add, 2));
             if ($ledger === null) jsonExit(['error' => 'That run\'s spending record was not found.'], 404);
             appendAuditLog('batchSpendLimitRaised', ['scope' => $scope, 'added_usd' => round($add, 2), 'limit_usd' => $ledger['limit_usd'], 'spent_usd' => $ledger['spent_usd']]);
-            jsonExit(['ok' => true, 'ledger' => $ledger, 'step_usd' => (float)($GLOBALS['max_batch_dollar_limit'] ?? 0)]);
+            jsonExit(['ok' => true, 'ledger' => $ledger, 'step_usd' => $step]);
         }
     // ── READ ACTIONS (require legal_maint) ───────────────────────────────────
 

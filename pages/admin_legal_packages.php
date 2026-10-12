@@ -1673,6 +1673,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     </p>
                 </div>
                 <div id="estateCheckPanel" class="mb-2"></div>
+                <div id="runStrip" role="status" aria-live="polite" style="display:none;position:fixed;top:0;left:0;right:0;z-index:1060;background:#fffdf8;border-bottom:3px solid #8a5a1e;box-shadow:0 3px 10px rgba(0,0,0,0.25);padding:6px 16px">
+                    <div class="d-flex align-items-start" style="gap:14px;max-width:1500px;margin:0 auto">
+                        <div id="runStripBody" style="flex:1;min-width:0;font-size:0.9em"></div>
+                        <div id="runStripSide" class="text-right" style="white-space:nowrap;font-size:0.85em"></div>
+                    </div>
+                </div>
                 <div id="sourcesSetupSection" class="border rounded mb-3" style="background:#f8fbff;border:3px solid #2f4f71;box-shadow:inset 0 0 0 1px #7f9fbe;margin-top:20px">
                     <div class="d-flex align-items-center px-3 py-2" style="cursor:pointer;border-bottom:2px solid #6f90b2;gap:10px" onclick="_toggleSourcesSetupSection()">
                         <i class="fa fa-caret-down" id="sourcesSetupCaret" style="font-size:1.35em;color:#1f5d8f;background:#e7f1fb;border:1px solid #9fc3e6;border-radius:4px;padding:2px 8px;line-height:1"></i>
@@ -1687,19 +1693,83 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     </div>
                     <div id="sourcesSetupBody" style="padding:10px 10px 0 10px;display:block">
                         <div id="sourcesManagementSections" style="display:block">
-                            <div class="border rounded p-2 mb-3" style="background:#ffffff;border-color:#c7d8ea">
+                            <div id="scopeBlock" class="border rounded p-2 mb-3" style="background:#f4fbf7;border-color:#b8dbc8">
+                                <div class="d-flex align-items-center" style="gap:8px">
+                                    <i class="fa fa-crosshairs" style="color:#1f6d45"></i>
+                                    <strong id="scopeBlockHeading" title="What the tools below work on. Search for Official Sources and Process Selected Jurisdictions both use this selection, as do the ticks in the table.">Scope — what to work on</strong>
+                                </div>
+                                <small class="text-muted d-block mt-1"><strong>Jurisdictions</strong> apply to everything below, including the checks. <strong>Topic/Subtopics</strong> narrow searching only. A manual research list has its own scope.</small>
+                                <div class="d-flex flex-wrap align-items-start mt-2" style="gap:8px">
+                                    <div style="min-width:0;flex:0 1 auto">
+                                        <label class="mb-1"><strong>Jurisdictions:</strong></label>
+                                        <div>
+                                            <button type="button" class="btn btn-sm btn-outline-primary" id="btnSelectDiscoveryJurisdictions" title="Choose jurisdictions from a checklist grouped by country.">
+                                                <i class="fa fa-globe"></i> Select Jurisdictions…
+                                            </button>
+                                        </div>
+                                        <div id="discoveryJurisdictionSummary" class="mt-1" style="font-size:0.85em"></div>
+                                    </div>
+                                    <div style="min-width:0;flex:0 1 auto">
+                                        <label class="mb-1"><strong>Topic/Subtopics</strong> <span class="text-muted" style="font-size:0.85em">(searching only)</span><strong>:</strong></label>
+                                        <div>
+                                            <button type="button" class="btn btn-sm btn-outline-primary" id="btnSelectDiscoveryTopics" title="Choose Topic/Subtopics from a checklist grouped by topic. This narrows searching only; the checks always cover a jurisdiction's whole source library.">
+                                                <i class="fa fa-list-ul"></i> Select Topic/Subtopics…
+                                            </button>
+                                        </div>
+                                        <div id="discoveryTopicSummary" class="mt-1" style="font-size:0.85em"></div>
+                                    </div>
+                                </div>
+                                <div id="discoveryScopeEstimate" class="mt-2" style="font-size:0.85em"></div>
+                                <div class="d-flex flex-wrap align-items-center mt-2" style="gap:6px">
+                                    <span class="text-muted" style="font-size:0.85em">Quick picks:</span>
+                                    <span id="discoveryPresetButtons" style="font-size:0.85em"></span>
+                                </div>
+                                <div class="d-flex flex-wrap align-items-center mt-2" style="gap:6px">
+                                    <span class="text-muted" style="font-size:0.85em">Saved scopes:</span>
+                                    <select id="discoveryScopeSelect" class="form-control form-control-sm" style="max-width:280px">
+                                        <option value="">— none —</option>
+                                    </select>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary" id="btnLoadDiscoveryScope" title="Replace the current selection with this saved scope.">Load</button>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary" id="btnSaveDiscoveryScope" title="Save the current selection on the server so other admins can use it.">Save as…</button>
+                                    <button type="button" class="btn btn-sm btn-outline-danger" id="btnDeleteDiscoveryScope" title="Delete the selected saved scope.">Delete</button>
+                                    <span id="discoveryScopeMeta" class="text-muted" style="font-size:0.8em"></span>
+                                </div>
+                                <details class="mt-2">
+                                    <summary style="font-size:0.85em;cursor:pointer">Advanced: type keys manually</summary>
+                                    <div class="d-flex flex-wrap align-items-end mt-2" style="gap:12px">
+                                        <div style="min-width:320px;flex:1">
+                                            <label for="sourceDiscoveryJurisdictions" class="mb-1">Jurisdiction keys</label>
+                                            <textarea id="sourceDiscoveryJurisdictions" class="form-control form-control-sm" rows="2" placeholder="For example: us/ca, us/nv, us/tx"></textarea>
+                                            <small class="text-muted">Use commas, spaces, or new lines between jurisdiction keys.</small>
+                                        </div>
+                                        <div style="min-width:280px;flex:1">
+                                            <label for="sourceDiscoveryTopics" class="mb-1">Topic/Subtopic keys <span class="text-muted">(blank = all topics)</span></label>
+                                            <textarea id="sourceDiscoveryTopics" class="form-control form-control-sm" rows="2" placeholder="For example: election/quorum. Leave blank for all topics"></textarea>
+                                            <small class="text-muted">Use topic/subtopic names, such as meetings/notice_requirement.</small>
+                                        </div>
+                                    </div>
+                                </details>
+                                <div class="d-flex flex-wrap align-items-center mt-2" style="gap:8px">
+                                    <label for="runSpendLimitField" class="mb-0 text-muted" style="font-size:0.85em" title="The most one run may spend before it pauses and asks how much more to allow. Applies to New Search for Official Sources and to Process Selected Jurisdictions. Blank uses the default from config.php, which is also the most you can set.">Spending limit per run:</label>
+                                    <div class="input-group input-group-sm" style="width:128px">
+                                        <div class="input-group-prepend"><span class="input-group-text">$</span></div>
+                                        <input type="number" id="runSpendLimitField" class="form-control" min="0" step="0.5" placeholder="default" oninput="_runSpendLimitChanged()">
+                                    </div>
+                                    <span id="runSpendLimitNote" class="text-muted" style="font-size:0.8em"></span>
+                                </div>
+                            </div>
+
+                            <div class="border rounded px-2 py-1 mb-3" style="background:#ffffff;border-color:#c7d8ea">
                                 <div style="font-size:0.9em;line-height:1.45">
-                                    <strong>Choose a source-research path:</strong>
-                                    <div class="mt-2" style="gap:10px" id="sourceResearchPathChooser">
-                                        <label class="d-block mb-2" style="cursor:pointer">
+                                    <div class="d-flex flex-wrap align-items-baseline" style="gap:4px 18px" id="sourceResearchPathChooser">
+                                        <label class="mb-0" style="cursor:pointer" title="Asks AI to locate likely statutes, regulations, court decisions or official guidance. Qualified results are saved automatically; reviewable results open a prefilled source form for your decision.">
                                             <input type="radio" name="sourceResearchPath" value="search" id="pathRadioSearch" checked>
-                                            <strong>Search for Official Sources</strong>
-                                            <span class="text-muted"> — what you will normally use. Asks AI to locate likely statutes, regulations, court decisions, or official guidance. Qualified results are saved automatically; reviewable results open a prefilled source form for your decision.</span>
+                                            <strong>Search for official sources</strong>
+                                            <span class="text-muted">(normal path)</span>
                                         </label>
-                                        <label class="d-block mb-0" style="cursor:pointer">
+                                        <label class="mb-0 text-muted" style="cursor:pointer;font-size:0.88em" title="Creates blank jurisdiction/topic tasks for research done outside this page, then imported with Import Worksheet Sources.">
                                             <input type="radio" name="sourceResearchPath" value="manual" id="pathRadioManual">
-                                            <strong>Create Manual Research List</strong>
-                                            <span class="text-muted"> — optional. Creates blank jurisdiction/topic tasks for research done outside this page, then imported with Import Worksheet Sources.</span>
+                                            Researching outside this page instead? Create a manual research list
                                         </label>
                                     </div>
                                 </div>
@@ -1713,56 +1783,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                                         <strong id="findSourcesHeading" title="Ask AI to locate likely official legal sources for selected jurisdictions and topics. Qualified results are saved automatically; reviewable results need your decision.">Search for Official Sources</strong>
                                     </div>
                                     <small class="text-muted d-block mt-1">Use this to find jurisdiction statutes, regulations, court decisions, or official guidance for topics, enabling jurisdiction-aligned customization.</small>
-                                    <div class="d-flex flex-wrap align-items-start mt-2" style="gap:8px">
-                                        <div style="min-width:0;flex:0 1 auto">
-                                            <label class="mb-1"><strong>Jurisdictions:</strong></label>
-                                            <div>
-                                                <button type="button" class="btn btn-sm btn-outline-primary" id="btnSelectDiscoveryJurisdictions" title="Choose jurisdictions from a checklist grouped by country.">
-                                                    <i class="fa fa-globe"></i> Select Jurisdictions…
-                                                </button>
-                                            </div>
-                                            <div id="discoveryJurisdictionSummary" class="mt-1" style="font-size:0.85em"></div>
-                                        </div>
-                                        <div style="min-width:0;flex:0 1 auto">
-                                            <label class="mb-1"><strong>Topic/Subtopics:</strong></label>
-                                            <div>
-                                                <button type="button" class="btn btn-sm btn-outline-primary" id="btnSelectDiscoveryTopics" title="Choose Topic/Subtopics from a checklist grouped by topic.">
-                                                    <i class="fa fa-list-ul"></i> Select Topic/Subtopics…
-                                                </button>
-                                            </div>
-                                            <div id="discoveryTopicSummary" class="mt-1" style="font-size:0.85em"></div>
-                                        </div>
-                                    </div>
-                                    <div id="discoveryScopeEstimate" class="mt-2" style="font-size:0.85em"></div>
-                                    <div class="d-flex flex-wrap align-items-center mt-2" style="gap:6px">
-                                        <span class="text-muted" style="font-size:0.85em">Quick picks:</span>
-                                        <span id="discoveryPresetButtons" style="font-size:0.85em"></span>
-                                    </div>
-                                    <div class="d-flex flex-wrap align-items-center mt-2" style="gap:6px">
-                                        <span class="text-muted" style="font-size:0.85em">Saved scopes:</span>
-                                        <select id="discoveryScopeSelect" class="form-control form-control-sm" style="max-width:280px">
-                                            <option value="">— none —</option>
-                                        </select>
-                                        <button type="button" class="btn btn-sm btn-outline-secondary" id="btnLoadDiscoveryScope" title="Replace the current selection with this saved scope.">Load</button>
-                                        <button type="button" class="btn btn-sm btn-outline-secondary" id="btnSaveDiscoveryScope" title="Save the current selection on the server so other admins can use it.">Save as…</button>
-                                        <button type="button" class="btn btn-sm btn-outline-danger" id="btnDeleteDiscoveryScope" title="Delete the selected saved scope.">Delete</button>
-                                        <span id="discoveryScopeMeta" class="text-muted" style="font-size:0.8em"></span>
-                                    </div>
-                                    <details class="mt-2">
-                                        <summary style="font-size:0.85em;cursor:pointer">Advanced: type keys manually</summary>
-                                        <div class="d-flex flex-wrap align-items-end mt-2" style="gap:12px">
-                                            <div style="min-width:320px;flex:1">
-                                                <label for="sourceDiscoveryJurisdictions" class="mb-1">Jurisdiction keys</label>
-                                                <textarea id="sourceDiscoveryJurisdictions" class="form-control form-control-sm" rows="2" placeholder="For example: us/ca, us/nv, us/tx"></textarea>
-                                                <small class="text-muted">Use commas, spaces, or new lines between jurisdiction keys.</small>
-                                            </div>
-                                            <div style="min-width:280px;flex:1">
-                                                <label for="sourceDiscoveryTopics" class="mb-1">Topic/Subtopic keys <span class="text-muted">(blank = all topics)</span></label>
-                                                <textarea id="sourceDiscoveryTopics" class="form-control form-control-sm" rows="2" placeholder="For example: election/quorum. Leave blank for all topics"></textarea>
-                                                <small class="text-muted">Use topic/subtopic names, such as meetings/notice_requirement.</small>
-                                            </div>
-                                        </div>
-                                    </details>
                                     <label class="d-flex align-items-center mt-2 mb-0" style="gap:6px;font-size:0.85em;cursor:pointer">
                                         <input type="checkbox" id="sourceDiscoveryForceResearch" onchange="_discoveryRefreshPreview()">
                                         <span class="text-muted">Also search subjects that already have a source, or that were searched in the last 30 days (normally skipped to save cost). Tick this after deleting sources and wanting replacements. A source found before the origin-checking methods now in use existed does not count as covering a subject, and is always re-searched.</span>
@@ -1791,7 +1811,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                                     <strong id="estateHealthHeading" title="Runs the checks, automatic fixes, searches and topic steps you tick below for every jurisdiction selected above, one after another, instead of opening each one in turn.">Process Selected Jurisdictions</strong>
                                 </div>
                                 <small class="text-muted d-block mt-1">Uses the <strong>Jurisdictions</strong> selected above. Each check always covers a jurisdiction's whole source library — the <strong>Topic/Subtopics</strong> selection above does not narrow these checks (it only scopes Search for Official Sources); narrowing would let a jurisdiction with real problems outside the selected topics look clean.</small>
+                                <div class="d-flex flex-wrap align-items-center mt-2" style="gap:6px;font-size:0.85em">
+                                    <span class="text-muted">Quick picks:</span>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary py-0" onclick="_estateApplyPreset('free')" title="Structural check and Screen source pages only. No AI cost.">Free checks only</button>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary py-0" onclick="_estateApplyPreset('search')" title="The free checks, then Search for official sources (reads documents on file, compares sibling acts, searches what is still uncovered).">Free checks + search</button>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary py-0" onclick="_estateApplyPreset('none')" title="Untick every option.">Clear all</button>
+                                </div>
                                 <div class="mt-2" style="font-size:0.9em">
+                                    <div class="text-uppercase font-weight-bold mb-1" style="font-size:0.78em;letter-spacing:0.04em;color:#6b5a3e">Checks <span class="badge badge-success align-middle">free</span></div>
                                     <label class="d-block mb-1" style="cursor:pointer">
                                         <input type="checkbox" id="estateCheckIntegrity" checked>
                                         <strong>Structural check</strong>
@@ -1807,6 +1834,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                                         <strong>Verify All Source Relevance</strong>
                                         <span class="text-muted"> — free, no AI, but the slowest of the three (roughly 30 seconds to 2 minutes per jurisdiction).</span>
                                     </label>
+                                    <div class="text-uppercase font-weight-bold mt-3 mb-1" style="font-size:0.78em;letter-spacing:0.04em;color:#6b5a3e;border-top:1px solid #ddc9ae;padding-top:8px">Searching and repair <span class="badge badge-warning align-middle">uses AI · paid</span></div>
                                     <label class="d-block mb-0" style="cursor:pointer">
                                         <input type="checkbox" id="estateCheckSearchFirst">
                                         <strong>Search for official sources</strong>
@@ -1839,6 +1867,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                                         <strong>Also search each act with no source yet</strong>
                                         <span class="text-muted"> — the same option as in the search setup: for a subject one act already covers, also look in the others.</span>
                                     </label>
+                                    <details id="estateDraftingGroup" class="mt-3" style="border-top:1px solid #ddc9ae;padding-top:8px">
+                                    <summary class="text-uppercase font-weight-bold mb-1" style="font-size:0.78em;letter-spacing:0.04em;color:#6b5a3e;cursor:pointer">Adaptive Topic drafting <span class="badge badge-warning align-middle">uses AI · paid</span> <span class="text-muted text-lowercase font-weight-normal">— three steps, normally run after sources are settled; click to show</span></summary>
                                     <label class="d-block mb-0 mt-1" style="cursor:pointer">
                                         <input type="checkbox" id="estateCheckGenerateTopics">
                                         <strong>Then generate Adaptive Topics</strong>
@@ -1870,6 +1900,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                                         <strong>Then write accepted topics to file</strong>
                                         <span class="text-muted"> — puts each jurisdiction's accepted drafts into their Adaptive Topic files, the same as 'Apply accepted' in the Topics tab but without asking about each file: overwrites the file and bumps the version in rules.json. Free. Accepted drafts do nothing until written.</span>
                                     </label>
+                                    </details>
                                 </div>
                                 <div id="estateHealthEstimate" class="mt-2" style="font-size:0.85em"></div>
                                 <div id="estateHealthResumeWrap" class="mt-2" style="font-size:0.85em;display:none"></div>
@@ -3177,6 +3208,18 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         function _fmtDollars(n) {
             n = Number(n) || 0;
             return n >= 10 ? n.toFixed(0) : n.toFixed(2);
+        }
+        // The spending limit the admin typed for the next run; 0 when the field is blank or not a positive number, which
+        // means "the configured default". The server holds config.php as the ceiling, so asking for more changes nothing.
+        function _runSpendLimitRequested() {
+            const el = document.getElementById('runSpendLimitField');
+            const v = el ? parseFloat(el.value) : NaN;
+            return Number.isFinite(v) && v > 0 ? v : 0;
+        }
+        // What a run would actually be capped at, for the estimate text.
+        function _runSpendLimitEffective() {
+            const asked = _runSpendLimitRequested();
+            return asked > 0 ? (MAX_BATCH_DOLLAR_LIMIT > 0 ? Math.min(asked, MAX_BATCH_DOLLAR_LIMIT) : asked) : MAX_BATCH_DOLLAR_LIMIT;
         }
         const LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_DEFAULT = <?php echo json_encode((int)($legal_check_auto_apply['max_change_chars_default'] ?? 2000)); ?>;
         const LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_LIMIT = <?php echo json_encode((int)($legal_check_auto_apply['max_change_chars_limit'] ?? 5000)); ?>;
@@ -13206,6 +13249,95 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (manualPanel) manualPanel.style.display = path === 'manual' ? 'block' : 'none';
         })();
 
+        // The note beside the spending-limit field, and the saved value. The estimate is redrawn so the figure it quotes is
+        // the one the next run will use.
+        function _runSpendLimitChanged(isRestore = false) {
+            const el = document.getElementById('runSpendLimitField');
+            const note = document.getElementById('runSpendLimitNote');
+            const asked = _runSpendLimitRequested();
+            if (!isRestore) _setAdminPref('runSpendLimit', el ? String(el.value || '') : '');
+            if (note) {
+                if (asked > 0 && MAX_BATCH_DOLLAR_LIMIT > 0 && asked > MAX_BATCH_DOLLAR_LIMIT) {
+                    note.textContent = 'Held to the configured maximum, $' + _fmtDollars(MAX_BATCH_DOLLAR_LIMIT) + '.';
+                } else if (asked > 0) {
+                    note.textContent = 'A run pauses and asks at $' + _fmtDollars(asked) + '.';
+                } else {
+                    note.textContent = MAX_BATCH_DOLLAR_LIMIT > 0 ?
+                        'Blank uses the default, $' + _fmtDollars(MAX_BATCH_DOLLAR_LIMIT) + ' (config.php), which is also the most you can set.' :
+                        'No limit is configured; enter one to cap a run.';
+                }
+            }
+            // Not at load: the estimate reads state this script has not set up yet; it draws itself once that is ready.
+            if (!isRestore) _estateHealthRenderEstimate();
+        }
+        (function _restoreRunSpendLimit() {
+            const el = document.getElementById('runSpendLimitField');
+            const stored = _getAdminPref('runSpendLimit', '');
+            if (el && stored !== null && stored !== '') el.value = String(stored);
+            _runSpendLimitChanged(true);
+        })();
+
+        // A run's progress is drawn where it was started, which can be a screen or two from where the admin is reading
+        // (the search button is near the top; Process Selected Jurisdictions' progress is below the options). While a
+        // run is going and that place is off-screen, the same progress is repeated in a strip pinned to the top, with
+        // Pause and Stop. It copies the run's own status rather than driving the run, so the run code is unchanged.
+        function _runStripSync() {
+            const strip = document.getElementById('runStrip');
+            if (!strip) return;
+            let batch = false;
+            let source = null;
+            let spend = null;
+            try {
+                batch = !!(_estateHealthRun && _estateHealthRun.running);
+                const panelRun = !batch && !!_sourceDiscoveryActiveProgressId;
+                source = document.getElementById(batch ? 'estateHealthStatus' : (panelRun ? 'sourceDiscoveryStatus' : '__none__'));
+                spend = batch ? _estateHealthRun.spend : null;
+            } catch (_) {
+                source = null;
+            }
+            if (!source || !source.innerHTML.trim()) {
+                strip.style.display = 'none';
+                return;
+            }
+            const box = source.getBoundingClientRect();
+            if (box.bottom > 0 && box.top < window.innerHeight) {
+                strip.style.display = 'none';
+                return;
+            }
+            document.getElementById('runStripBody').innerHTML = source.innerHTML.replace(/\sid="[^"]*"/g, '');
+            const proxy = (id, cls) => {
+                const b = document.getElementById(id);
+                if (!b || b.style.display === 'none') return '';
+                return '<button type="button" class="btn btn-sm ' + cls + ' ml-1" ' + (b.disabled ? 'disabled ' : '') +
+                    'onclick="document.getElementById(\'' + id + '\').click()">' + b.innerHTML + '</button>';
+            };
+            document.getElementById('runStripSide').innerHTML =
+                (spend && Number(spend.limit_usd) > 0 ? '<div class="text-muted">Spent about $' + Number(spend.spent_usd || 0).toFixed(2) + ' of $' + _fmtDollars(spend.limit_usd) + '</div>' : '') +
+                '<div class="mt-1">' + (batch ? proxy('btnEstateHealthPause', 'btn-outline-secondary') + proxy('btnEstateHealthStop', 'btn-outline-danger') : '') + '</div>' +
+                '<a href="#" class="d-block mt-1" onclick="document.getElementById(\'' + source.id + '\').scrollIntoView({block:\'center\',behavior:\'smooth\'});return false">Show where it started ↓</a>';
+            strip.style.display = 'block';
+        }
+        setInterval(_runStripSync, 1000);
+
+        // Quick picks for the Process panel's options. Values are set first and each box's own change handler is then run,
+        // so the rules that tie boxes together (a search option enabling only with its search, and so on) apply as usual.
+        function _estateApplyPreset(name) {
+            const presets = {
+                none: [],
+                free: ['estateCheckIntegrity', 'estateCheckLinks'],
+                search: ['estateCheckIntegrity', 'estateCheckLinks', 'estateCheckSearchFirst']
+            };
+            const on = new Set(presets[name] || []);
+            const ids = ['estateCheckIntegrity', 'estateCheckLinks', 'estateCheckRelevance', 'estateCheckSearchFirst',
+                'estateSearchFirstFillActs', 'estateSearchFirstForce', 'estateCheckAutoFixes', 'estateCheckSearchMissing',
+                'estateCheckSearchFillActs', 'estateCheckGenerateTopics', 'estateCheckAcceptDrafts', 'estateCheckWriteAccepted'];
+            ids.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.checked = on.has(id);
+            });
+            ids.forEach(id => document.getElementById(id)?.dispatchEvent(new Event('change')));
+        }
+
         function _sourceBootstrapScopePayload() {
             const scopeMode = String(document.getElementById('srcBootstrapScopeMode')?.value || 'all').trim();
             const countryCode = String(document.getElementById('srcBootstrapCountry')?.value || '').trim().toLowerCase();
@@ -14306,18 +14438,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 if (jCount === 0 || topicsPerRun === 0) {
                     estWrap.innerHTML = '';
                 } else {
-                    const searches = jCount * topicsPerRun;
-                    // Rough planning figure only; actual pace depends on provider latency.
-                    const mins = Math.max(1, Math.round(searches * 8 / 60));
-                    const heavy = searches > 200;
-                    // Bootstrap's .text-warning is too light to read as body text; use the
-                    // same darker amber already used elsewhere on this page for warnings.
-                    estWrap.innerHTML = '<span style="' + (heavy ? 'color:#725b00;font-weight:600' : 'color:#6c757d') + '">' +
-                        '<i class="fa fa-calculator"></i> ' + jCount + ' jurisdiction' + (jCount === 1 ? '' : 's') +
-                        ' × ' + topicsPerRun + ' topic' + (topicsPerRun === 1 ? '' : 's') +
-                        ' = <strong>' + searches + '</strong> searches (roughly ' + mins + ' min)' +
-                        (heavy ? '. That is a long run — you can safely stop it partway and keep what was found.' : '') +
-                        '</span>';
+                    // Only the size of the scope. A count of searches here was jurisdictions x topics with nothing skipped,
+                    // so it read "1050 searches (roughly 140 min)" beside a plan that said "No new searches needed"; the cost
+                    // and time of a search or a run are estimated below, after what is already covered is left out.
+                    estWrap.innerHTML = '<span style="color:#6c757d"><i class="fa fa-calculator"></i> ' +
+                        jCount + ' jurisdiction' + (jCount === 1 ? '' : 's') + ' × ' + topicsPerRun + ' topic' + (topicsPerRun === 1 ? '' : 's') + ' in scope. ' +
+                        'What a search or a run would cost is estimated below, after subjects that are already covered are left out.</span>';
                 }
             }
             _estateHealthRenderEstimate();
@@ -14465,18 +14591,28 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     ' <span class="text-muted">Ticking "Also re-search" would raise it to about ' + Number(t.searches_if_forced) + '.</span>' : '') +
                 (Number(t.searches_if_fill || 0) > 0 ?
                     ' <span class="text-muted">Ticking \'Also search each act with no source yet\' would add about ' + Number(t.searches_if_fill) + '.</span>' : '') + '</div>';
+            let perState = '';
             rows.forEach(function(row) {
                 const parts = [row.subjects + ' subject(s) selected'];
                 if ((row.covered || []).length) parts.push(row.covered.length + ' already have a verified source and will be skipped');
                 if ((row.answered || []).length) parts.push(row.answered.length + ' were already answered recently and will be skipped');
                 parts.push((row.to_search || []).length + ' will be searched' + (Number(row.passes) > 1 ? ', once for each of its ' + row.passes + ' acts' : ''));
-                html += '<div class="mt-1"><strong>' + escapeHtml(String(row.jurisdiction)) + ':</strong> ' + escapeHtml(parts.join('; ')) + '.';
+                perState += '<div class="mt-1"><strong>' + escapeHtml(String(row.jurisdiction)) + ':</strong> ' + escapeHtml(parts.join('; ')) + '.';
                 if ((row.to_search || []).length) {
-                    html += ' <details style="display:inline"><summary style="cursor:pointer;display:inline" class="text-primary">Which subjects</summary>' +
+                    perState += ' <details style="display:inline"><summary style="cursor:pointer;display:inline" class="text-primary">Which subjects</summary>' +
                         '<div class="text-muted pl-2">' + row.to_search.map(k => escapeHtml(String(k))).join(', ') + '</div></details>';
                 }
-                html += '</div>';
+                perState += '</div>';
             });
+            // A long run would otherwise list every state; the totals above are what decides whether to start.
+            if (rows.length > 3) {
+                const toSearch = rows.reduce((n, row) => n + (row.to_search || []).length, 0);
+                const skipped = rows.reduce((n, row) => n + (row.covered || []).length + (row.answered || []).length, 0);
+                html += '<details class="mt-1"><summary class="text-primary" style="cursor:pointer">Per-state detail · ' + rows.length + ' states · ' +
+                    skipped + ' subject(s) skipped as covered or recently answered · ' + toSearch + ' to search</summary>' + perState + '</details>';
+            } else {
+                html += perState;
+            }
             return html + '</div>';
         }
 
@@ -14790,8 +14926,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const t = _estateTopicsToGenerate();
                 costText += ' <i class="fa fa-coins ml-1"></i> Then drafting up to <strong>' + t + '</strong> Adaptive Topic' + (t === 1 ? '' : 's') + ' with AI, only in jurisdictions whose sources are settled.';
             }
-            if (costText.includes('fa-coins') && MAX_BATCH_DOLLAR_LIMIT > 0) {
-                costText += ' Spending limit for the run: about <strong>$' + _fmtDollars(MAX_BATCH_DOLLAR_LIMIT) + '</strong> (config.php); at the limit it pauses and asks how much more to allow.';
+            const runLimit = _runSpendLimitEffective();
+            if (costText.includes('fa-coins') && runLimit > 0) {
+                costText += ' Spending limit for the run: <strong>$' + _fmtDollars(runLimit) + '</strong> (' +
+                    (_runSpendLimitRequested() > 0 ? 'set under Scope' : 'the default, config.php') + '); at the limit it pauses and asks how much more to allow.';
             }
             wrap.innerHTML = '<span style="' + (heavy ? 'color:#725b00;font-weight:600' : 'color:#6c757d') + '">' +
                 '<i class="fa fa-calculator"></i> ' + jCount + ' jurisdiction' + (jCount === 1 ? '' : 's') +
@@ -15115,7 +15253,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 } else {
                     try {
                         spendScope = String(((await call('openSpendLedger', {
-                            label: (options.origin || 'Process Selected Jurisdictions') + ': ' + jurisdictions.join(', ')
+                            label: (options.origin || 'Process Selected Jurisdictions') + ': ' + jurisdictions.join(', '),
+                            limit_usd: _runSpendLimitRequested()
                         })) || {}).ledger?.scope || '');
                     } catch (e) {
                         alert('The run could not start its spending record, so it was not started: ' + (e && e.message ? e.message : String(e)));
@@ -15493,7 +15632,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             // spending record, with its limit raised by the amount entered.
             if (run.spendLimitHit && !run.stopped && run.spend) {
                 const saved = _estateHealthLoadSavedProgress(jurisdictions, layer);
-                if (saved && await _askSpendExtension(run.spendScope, run.spend.spent_usd, run.spend.limit_usd, MAX_BATCH_DOLLAR_LIMIT,
+                if (saved && await _askSpendExtension(run.spendScope, run.spend.spent_usd, run.spend.limit_usd, Number(run.spend.first_limit_usd) || MAX_BATCH_DOLLAR_LIMIT,
                         'It paused at jurisdiction ' + (run.index + 1) + ' of ' + total + ' (' + jurisdictions[run.index] + '), which it will start again.')) {
                     await _runEstateSourceChecks({
                         origin: 'Continue after the spending limit',
@@ -15964,6 +16103,20 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     'a search started from the search setup is still running';
                 return out;
             }
+            // The batch holds one spending record for its whole run. A search started from the setup's own button opens
+            // its own, so it too stops at a limit and does not run uncapped.
+            let ownSpendScope = '';
+            if (spec.owner !== 'batch') {
+                try {
+                    ownSpendScope = String(((await call('openSpendLedger', {
+                        label: 'New Search for Official Sources: ' + (spec.jurisdictions || []).join(', '),
+                        limit_usd: _runSpendLimitRequested()
+                    })) || {}).ledger?.scope || '');
+                } catch (e) {
+                    throw new Error('The search could not start its spending record, so it was not started: ' + (e && e.message ? e.message : String(e)));
+                }
+                _spendScope = ownSpendScope;
+            }
             const progressId = (spec.owner === 'batch' ? 'bs_' : 'sd_') + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
             _sourceDiscoveryActiveProgressId = progressId;
             _sourceSearchOwner = spec.owner || 'panel';
@@ -16001,6 +16154,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     clearInterval(poll);
                 }
                 out.data = data;
+                // A search from the setup's button has its own record; a run that spent up to it stopped at the limit.
+                const ledgerNow = data && data.spend_ledger;
+                out.limitReached = !!ownSpendScope && !!ledgerNow && Number(ledgerNow.limit_usd) > 0 && Number(ledgerNow.spent_usd) >= Number(ledgerNow.limit_usd);
+                out.spend = ledgerNow || null;
                 out.saved = Number(data.sources_saved || 0);
                 const admitted = Number((data.summary || {}).admitted || 0);
                 // Reading documents on file and comparing sections can save sources with no subject searched at all.
@@ -16035,6 +16192,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 if (out.results) await _screenSourceDiscoveryDuplicates(resultJurisdictions, data.layer || spec.layer || 'system');
                 return out;
             } finally {
+                if (ownSpendScope) _spendScope = '';
                 _sourceDiscoveryActiveProgressId = '';
                 _sourceSearchOwner = '';
                 _sourceDiscoveryStopRequested = false;
@@ -16153,6 +16311,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     let msg = wasCanceled ?
                         'Source search stopped after ' + Number(data.processed || 0) + ' of ' + Number(data.total_requested || 0) + ' searches. Sources found so far were saved.' :
                         'Source search complete.';
+                    if (outcome.limitReached && outcome.spend) {
+                        msg += ' It stopped at its spending limit of $' + _fmtDollars(outcome.spend.limit_usd) + ' (about $' + Number(outcome.spend.spent_usd).toFixed(2) +
+                            ' spent, an estimate). Raise "Spending limit per run" under Scope and search again; what was already read and judged is not paid for twice.';
+                    }
                     if (truncated > 0) {
                         msg += ' Note: ' + truncated + ' of ' + Number(data.topics_available || 0) +
                             ' Topic/Subtopics were not searched because of the per-run topic limit.';
