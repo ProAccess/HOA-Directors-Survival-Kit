@@ -3,7 +3,7 @@
     "jurisdiction_label": "United States \u2014 Idaho",
     "version": "0.2",
     "effective_date": "",
-    "last_verified": "2026-10-05T14:57:47-07:00",
+    "last_verified": "2026-10-11T21:16:04-07:00",
     "next_review_due": "2028-01-01",
     "sources": [
         {
@@ -2285,6 +2285,162 @@
             "admission_replaced": null,
             "folded_into": null,
             "authority_tier": "official"
+        },
+        {
+            "citation": "Idaho Code \u00a7 30-30-708",
+            "url": "https://legislature.idaho.gov/wp-content/uploads/statutesrules/idstat/Title30/T30CH30.pdf",
+            "last_verified": "2026-10-11T21:16:03-07:00",
+            "last_change_check": "2026-10-11T21:16:03-07:00",
+            "last_verified_method": "",
+            "content_hash": "9766cedd42b578e97afe3286fcf126e28d5fa1264ea14035cb277ab8cc7cc440",
+            "notes": "Found by reading the whole document at legislature.idaho.gov.",
+            "topic_keys": [
+                "rules/amendment_procedures"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-11T21:16:03-07:00",
+            "topic_discovery": {
+                "rules/amendment_procedures": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: The section sets procedural requirements (board notice of the meeting, a copy or summary of the amendment, and majority director approval) for amending bylaws in a nonprofit corporation without members. This is relevant to procedures for amending operating rules, though it covers only bylaws of memberless corporations."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-11T21:16:03-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-11T21:16:03-07:00",
+                        "verified_url": "https://legislature.idaho.gov/wp-content/uploads/statutesrules/idstat/Title30/T30CH30.pdf",
+                        "content_hash": "9766cedd42b578e97afe3286fcf126e28d5fa1264ea14035cb277ab8cc7cc440",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "Idaho Code \u00a7 30-30-708",
+                        "sections_observed": [
+                            "30-30-708"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "30-30-708. AMENDMENT OF BYLAWS BY DIRECTORS. If a corporation has no members, its incorporators, until directors have been chosen, and thereafter its board of directors, may adopt one (1) or more amendments to the corporation's bylaws subject to any approval required pursuant to section 30-30-801, Idaho Code. The corporation shall provide notice of any meeting of directors at which an amendment is",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section sets procedural requirements (board notice of the meeting, a copy or summary of the amendment, and majority director approval) for amending bylaws in a nonprofit corporation without members. This is relevant to procedures for amending operating rules, though it covers only bylaws of memb"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-11T21:16:03-07:00",
+            "link_content_hash": "9766cedd42b578e97afe3286fcf126e28d5fa1264ea14035cb277ab8cc7cc440",
+            "link_url_status": {
+                "https://legislature.idaho.gov/wp-content/uploads/statutesrules/idstat/Title30/T30CH30.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-11T21:16:03-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "Idaho Code \u00a7 30-30-709",
+            "url": "https://legislature.idaho.gov/wp-content/uploads/statutesrules/idstat/Title30/T30CH30.pdf",
+            "last_verified": "2026-10-11T21:16:04-07:00",
+            "last_change_check": "2026-10-11T21:16:04-07:00",
+            "last_verified_method": "",
+            "content_hash": "a09e70268cfe21a007ee9b768a3f74d06fdf7aa886c803f8b12732cab2742ad8",
+            "notes": "Found by reading the whole document at legislature.idaho.gov.",
+            "topic_keys": [
+                "rules/amendment_procedures"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-11T21:16:04-07:00",
+            "topic_discovery": {
+                "rules/amendment_procedures": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: The section sets out procedural requirements for amending a nonprofit corporation's bylaws, including board and member approval thresholds, notice, and disclosure of the amendment. Bylaws are the corporation's operating rules, so it addresses amendment procedures."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-11T21:16:04-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-11T21:16:04-07:00",
+                        "verified_url": "https://legislature.idaho.gov/wp-content/uploads/statutesrules/idstat/Title30/T30CH30.pdf",
+                        "content_hash": "a09e70268cfe21a007ee9b768a3f74d06fdf7aa886c803f8b12732cab2742ad8",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "Idaho Code \u00a7 30-30-709",
+                        "sections_observed": [
+                            "30-30-709"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "30-30-709. AMENDMENT OF BYLAWS BY DIRECTORS AND MEMBERS. (1) Unless the articles or bylaws provide otherwise, an amendment to a corporation's bylaws to be adopted must be approved: (a) By a simple majority of the board; (b) By the members by a simple majority of the votes cast or a majority of the voting power, whichever is less; and (c) In writing by any person or persons whose approval is requir",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section sets out procedural requirements for amending a nonprofit corporation's bylaws, including board and member approval thresholds, notice, and disclosure of the amendment. Bylaws are the corporation's operating rules, so it addresses amendment procedures."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-11T21:16:04-07:00",
+            "link_content_hash": "a09e70268cfe21a007ee9b768a3f74d06fdf7aa886c803f8b12732cab2742ad8",
+            "link_url_status": {
+                "https://legislature.idaho.gov/wp-content/uploads/statutesrules/idstat/Title30/T30CH30.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-11T21:16:04-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
         }
     ],
     "topic_status": {
@@ -2751,18 +2907,18 @@
             "attempts": 1
         },
         "rules/amendment_procedures": {
-            "status": "no_authority_found",
-            "reason_code": "no_authority_found",
-            "detail": "I found no Idaho statute that sets procedures for adopting or amending HOA operating rules. Examples would be advance notice of a proposed rule, an open-meeting requirement for rule changes, or a member petition to reverse a rule. The Homeowner's Association Act (Idaho Code Title 55, Ch. 32) is a limited act. The closest provision is Idaho Code 55-3204(5), at https://legislature.idaho.gov/statutesrules/idstat/Title55/T55CH32/SECT55-3204/. It says a board may not use its power to adopt rules governing common property to expand the restrictive covenants as they apply to a member's property. That is a substantive limit on board rulemaking, not a procedure. 55-3204(1) requires board meetings to be open to members, but it does not mention rule changes specifically. Rule-adoption procedure is therefore left to each association's governing documents and to general nonprofit corporation law (Title 30, Ch. 30). I did not check the Idaho Condominium Property Act (Title 55, Ch. 15) for a rule-amendment procedure, so condominium associations may be treated differently.",
-            "citation_proposed": "",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at legislature.idaho.gov.",
+            "citation_proposed": "Idaho Code \u00a7 30-30-709",
+            "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-30T13:40:58-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00",
-            "attempts": 1
+            "checked_at": "2026-10-11T21:16:04-07:00",
+            "recheck_after": "2026-11-10T20:16:04-08:00",
+            "attempts": 3
         },
         "rules/enforcement_consistency": {
             "status": "no_authority_found",
@@ -2788,7 +2944,7 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-10-05T14:56:39-07:00",
+        "checked_at": "2026-10-11T21:17:11-07:00",
         "healthy": true
     },
     "topic_basis": {

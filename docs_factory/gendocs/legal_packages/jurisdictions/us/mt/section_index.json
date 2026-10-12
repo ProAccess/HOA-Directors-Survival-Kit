@@ -2,8 +2,8 @@
     "version": 1,
     "documents": {
         "https://esign.com/wp-content/uploads/Montana-Unit-Ownership-Act.pdf": {
-            "designation": "Mont. Code Ann",
-            "read_at": "2026-10-02T11:19:58-07:00",
+            "designation": "Mont. Code Ann.",
+            "read_at": "2026-10-11T18:50:55-07:00",
             "sections": {
                 "70-23-101": {
                     "heading": "70-23-101. Short title. This chapter may be cited as the \"Unit Ownership Act\".",
@@ -100,8 +100,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:20:00-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:50:55-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "70-23-103": {
                     "heading": "70-23-103. Applicability -- submission by declaration required. In order to submit any property to the provisions of this chapter, the sole ",
@@ -211,8 +213,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:20:02-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:50:57-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "70-23-302": {
                     "heading": "70-23-302. Preliminary declaration. A preliminary declaration, setting forth as many of the particulars required by 70-23-301 as may then be",
@@ -407,8 +411,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:20:08-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:50:59-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "70-23-306": {
                     "heading": "70-23-306. Floor plans recorded with declaration -- certification. (1) Floor plans of the building described in a declaration shall be recor",
@@ -456,8 +462,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:20:09-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:51:00-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "70-23-307": {
                     "heading": "70-23-307. Bylaws -- adoption, recording, and amendment. (1) The unit owners of each property shall adopt bylaws to govern the administratio",
@@ -717,8 +725,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:20:19-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:51:01-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "70-23-404": {
                     "heading": "70-23-404. Common elements -- undivided interest to remain attached to unit. The undivided interest in the common elements shall not be sepa",
@@ -1311,8 +1321,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:20:40-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:51:03-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "70-23-605": {
                     "heading": "70-23-605. Lien effective against two or more units -- release from. If a lien becomes effective against two or more units, the owner of eac",
@@ -1360,8 +1372,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:20:43-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:51:04-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "70-23-606": {
                     "heading": "70-23-606. Records of receipts and expenditures affecting common elements -- inspection. (1) The manager shall keep detailed accurate record",
@@ -1464,8 +1478,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:20:47-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:51:06-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "70-23-608": {
                     "heading": "70-23-608. Foreclosure of lien under claim for common expenses -- action without foreclosure. (1) The proceedings to foreclose liens created",
@@ -1979,8 +1995,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:21:05-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:51:08-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "70-23-805": {
                     "heading": "70-23-805. Effect of removal -- subject to partition -- sale. If the property is removed from the provisions of this chapter, as provided in",
@@ -2028,8 +2046,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:21:06-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:51:10-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "70-23-806": {
                     "heading": "70-23-806. Removal no bar to resubmission. The removal of the property from the provisions of this chapter shall in no way bar its resubmiss",
@@ -2126,8 +2146,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:21:09-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:51:11-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "70-23-902": {
                     "heading": "70-23-902. Change of agent for service of process. If the association of unit owners wishes to designate a person other than the one named i",
@@ -2175,14 +2197,16 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:21:11-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:51:13-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 }
             }
         },
         "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2": {
             "designation": "Mont. Code Ann.",
-            "read_at": "2026-10-09T15:32:08-07:00",
+            "read_at": "2026-10-11T18:48:09-07:00",
             "sections": {
                 "35-2-123": {
                     "heading": "§ 35-2-123 Penalty for signing false documents (1) The execution of any document that must be filed with the secretary of state under 35-2-1",
@@ -2230,8 +2254,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:32:08-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:48:09-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-133": {
                     "heading": "§ 35-2-133 Terminated Sec. 181, Ch. 411, L. 1991. History: En. Sec. 173, Ch. 411, L. 1991. Part 2Formation -- Articles of Incorporation Byla",
@@ -2383,8 +2409,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:32:17-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:48:11-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-307": {
                     "heading": "§ 35-2-307 Registered name of foreign corporation (1) A foreign corporation may register its corporate name, or its corporate name with any ",
@@ -2432,8 +2460,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:32:19-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:48:13-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-436": {
                     "heading": "§ 35-2-436 Liability for unlawful distributions (1) Unless a director complies with the applicable standards of conduct described in 35-2-41",
@@ -2541,8 +2571,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:32:24-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:48:15-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-532": {
                     "heading": "§ 35-2-532 Record date -- determining members entitled to notice and vote (1) The bylaws of a corporation may fix or provide the manner of f",
@@ -2590,8 +2622,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:32:26-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:48:17-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-543": {
                     "heading": "§ 35-2-543 Voting agreements (1) Two or more members may provide for the manner in which they will vote by signing an agreement for that pur",
@@ -2748,8 +2782,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:32:34-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:48:18-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-610": {
                     "heading": "§ 35-2-610 Action on plan by board, members, and third persons (1) Unless this chapter, the articles, the bylaws, or the board of directors ",
@@ -2797,8 +2833,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:32:36-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:48:20-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-616": {
                     "heading": "§ 35-2-616 Sale of assets in regular course of activities -- mortgage of assets (1) A corporation may on the terms and conditions and for th",
@@ -2846,8 +2884,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:32:38-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:48:22-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-617": {
                     "heading": "§ 35-2-617 Sale of assets other than in regular course of activities (1) A corporation may sell, lease, exchange, or otherwise dispose of al",
@@ -2895,8 +2935,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:32:39-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:48:23-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-824": {
                     "heading": "§ 35-2-824 Effect of certificate of authority (1) A certificate of authority authorizes the foreign corporation to which it is issued the ri",
@@ -2944,8 +2986,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:32:41-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:48:25-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-834": {
                     "heading": "§ 35-2-834 Appeal from revocation (1) A foreign corporation may appeal the secretary of state’s revocation of its certificate of authority t",
@@ -2993,8 +3037,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:32:43-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:48:27-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-904": {
                     "heading": "§ 35-2-904 Annual report for secretary of state (1) Each domestic corporation and each foreign corporation authorized to transact business i",
@@ -3042,8 +3088,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:32:44-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:48:28-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-912": {
                     "heading": "§ 35-2-912 Report of indemnification to members If a corporation indemnifies or advances expenses to a director under 35-2-447 through 35-2-",
@@ -3195,8 +3243,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:32:52-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:48:31-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-1402": {
                     "heading": "§ 35-2-1402 Authorized distributions (1) A mutual benefit corporation may purchase its memberships if after the purchase is completed: (a) t",
@@ -3244,8 +3294,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:32:53-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:48:32-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-102": {
                     "heading": "§ 35-2-102 Repealed Sec. 174, Ch. 411, L. 1991. History: En. Sec. 2, Ch. 198, L. 1967; R.C.M. 1947, 15-2302; amd. Sec. 3, Ch. 273, L. 1989.",
@@ -3485,8 +3537,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:32:58-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:48:35-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-115": {
                     "heading": "§ 35-2-115 Notice (1) Notice under this chapter must be in writing unless oral notice is reasonable under the circumstances. (2) (a) Notice ",
@@ -3534,8 +3588,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:33:00-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:48:36-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-116": {
                     "heading": "§ 35-2-116 Reservation of power to amend or repeal The legislature has power to amend or repeal all or part of this chapter at any time, and",
@@ -3741,8 +3797,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:33:13-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:48:39-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-120": {
                     "heading": "§ 35-2-120 Facsimile filing (1) The secretary of state shall treat a facsimile copy of a document that is required or permitted to be filed ",
@@ -3790,8 +3848,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:33:15-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:48:41-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-121": {
                     "heading": "§ 35-2-121 Effective date of document (1) Except as provided in subsection (2), a document is effective: (a) at the time of filing on the da",
@@ -3839,8 +3899,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:33:17-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:48:43-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-122": {
                     "heading": "§ 35-2-122 Correcting filed document (1) A domestic or foreign corporation may correct a document filed by the secretary of state if the doc",
@@ -3888,8 +3950,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:33:18-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:48:44-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-126": {
                     "heading": "§ 35-2-126 Designation of status of nonprofit corporations (1) A domestic corporation must be designated as either a public benefit, mutual ",
@@ -3997,8 +4061,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:33:24-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:48:46-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-128": {
                     "heading": "§ 35-2-128 Religious corporations -- constitutional protections If the religious doctrine governing the affairs of a religious corporation i",
@@ -4204,8 +4270,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:33:34-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:48:48-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-132": {
                     "heading": "§ 35-2-132 Ultra vires (1) Except as provided in subsection (2), the validity of corporate action may not be challenged on the ground that t",
@@ -4253,8 +4321,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:33:36-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:48:50-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-201": {
                     "heading": "§ 35-2-201 Repealed Sec. 174, Ch. 411, L. 1991. History: En. Sec. 28, Ch. 198, L. 1967; R.C.M. 1947, 15-2328; amd. Sec. 36, Ch. 131, L. 1983",
@@ -4662,8 +4732,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:33:52-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:48:51-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-217": {
                     "heading": "§ 35-2-217 Bylaws (1) The incorporators or board of directors of a corporation shall adopt bylaws for the corporation. (2) The bylaws may co",
@@ -4815,8 +4887,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:34:00-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:48:53-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-223": {
                     "heading": "§ 35-2-223 Amendment by directors and members (1) Unless this chapter, the articles, the bylaws, the members acting pursuant to subsection (",
@@ -4864,8 +4938,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:34:02-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:48:54-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-224": {
                     "heading": "§ 35-2-224 Class voting by members on amendments (1) The members of a class in a public benefit corporation are entitled to vote as a class ",
@@ -4913,8 +4989,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:34:03-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:48:56-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-225": {
                     "heading": "§ 35-2-225 Articles of amendment A corporation that amends its articles shall deliver to the secretary of state, for filing, articles of ame",
@@ -4962,8 +5040,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:34:05-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:48:58-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-226": {
                     "heading": "§ 35-2-226 Restated articles of incorporation (1) A corporation’s board of directors may restate its articles of incorporation at any time, ",
@@ -5011,8 +5091,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:34:07-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:49:00-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-227": {
                     "heading": "§ 35-2-227 Amendment pursuant to judicial reorganization (1) A corporation’s articles may be amended without board approval, approval by the",
@@ -5060,8 +5142,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:34:09-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:49:02-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-228": {
                     "heading": "§ 35-2-228 Effect of amendment and restatement An amendment to articles of incorporation does not affect a cause of action existing against ",
@@ -5109,8 +5193,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:34:11-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:49:05-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-229": {
                     "heading": "§ 35-2-229 Amendment by directors If a corporation does not have members, its incorporators, until directors have been chosen, and later its",
@@ -5154,12 +5240,25 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "meetings/notice_requirement": {
+                            "verdict": "proposed",
+                            "reason": "Requires notice of a directors' meeting at which a bylaw amendment will be approved, stating the purpose and including a copy, summary or general nature of the amendment.",
+                            "at": "2026-10-11T18:49:10-07:00"
+                        },
+                        "rules/amendment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Sets the procedure for amending bylaws by the board: notice, content of the notice, and approval by a majority of directors in office.",
+                            "at": "2026-10-11T18:49:10-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:34:12-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:49:06-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-230": {
                     "heading": "§ 35-2-230 Amendment by directors and members (1) Unless this chapter, the articles, the bylaws, the members acting pursuant to subsection (",
@@ -5203,12 +5302,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "rules/amendment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Sets approval votes, notice of the meeting and a copy or summary requirement for amending a corporation's bylaws.",
+                            "at": "2026-10-11T18:49:14-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:34:16-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:49:11-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-231": {
                     "heading": "§ 35-2-231 Class voting by members on amendments (1) The members of a class in a public benefit corporation are entitled to vote as a class ",
@@ -5256,8 +5363,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:34:18-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:49:14-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-232": {
                     "heading": "§ 35-2-232 Approval by third persons The articles may require an amendment to the articles or bylaws to be approved in writing by a specifie",
@@ -5406,8 +5515,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:34:24-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:49:17-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-306": {
                     "heading": "§ 35-2-306 Reserved name (1) A person may reserve the exclusive use of a corporate name, including a fictitious name for a foreign corporati",
@@ -5455,8 +5566,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:34:26-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:49:19-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-309": {
                     "heading": "§ 35-2-309 Repealed Secs. 68, 70, Ch. 240, L. 2007. History: En. Sec. 34, Ch. 411, L. 1991; amd. Sec. 15, Ch. 229, L. 1999.",
@@ -5738,8 +5851,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:34:30-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:49:21-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-415": {
                     "heading": "§ 35-2-415 Qualifications and numbers of directors (1) All directors must be individuals. The articles or bylaws may prescribe other qualifi",
@@ -6057,8 +6172,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:34:57-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:49:23-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-420": {
                     "heading": "§ 35-2-420 Resignation of directors (1) (a) A director may resign at any time by delivering written notice to the board of directors, its pr",
@@ -6106,8 +6223,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:34:58-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:49:25-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-421": {
                     "heading": "§ 35-2-421 Removal of directors elected by members or directors (1) The members may remove one or more directors elected by them without cau",
@@ -6155,8 +6274,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:35:00-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:49:26-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-422": {
                     "heading": "§ 35-2-422 Removal of designated or appointed directors (1) A designated director may be removed by an amendment to the articles or bylaws d",
@@ -6204,8 +6325,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:35:03-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:49:29-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-423": {
                     "heading": "§ 35-2-423 Removal of directors by judicial proceeding (1) The district court for the judicial district of the county where a corporation’s ",
@@ -6249,12 +6372,25 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "election/candidate_eligibility": {
+                            "verdict": "proposed",
+                            "reason": "A court that removes a director may bar that person from serving on the board for a period it sets, which is a disqualification rule.",
+                            "at": "2026-10-11T18:49:34-07:00"
+                        },
+                        "fiduciary/liability_exposure": {
+                            "verdict": "proposed",
+                            "reason": "Directors can be judicially removed for fraud, gross abuse of authority, or a final judgment finding they breached specified statutory duties.",
+                            "at": "2026-10-11T18:49:34-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:35:05-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:49:31-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-424": {
                     "heading": "§ 35-2-424 Vacancy on board (1) Unless the articles or bylaws provide otherwise and except as provided in subsections (2) and (3), if a vaca",
@@ -6302,8 +6438,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:35:09-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:49:35-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-425": {
                     "heading": "§ 35-2-425 Compensation of directors Unless the articles or bylaws provide otherwise, the board of directors may fix the compensation of dir",
@@ -6630,8 +6768,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:35:30-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:49:36-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-433": {
                     "heading": "§ 35-2-433 Committees of the board (1) Unless prohibited or limited by the articles or bylaws, a board of directors may create one or more c",
@@ -6978,8 +7118,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:36:01-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:49:38-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-443": {
                     "heading": "§ 35-2-443 Contract rights of officers (1) The appointment of an officer does not of itself create contract rights. (2) An officer’s removal",
@@ -7076,8 +7218,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:36:04-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:49:40-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-447": {
                     "heading": "§ 35-2-447 Authority to indemnify (1) Except as provided in subsection (4), an individual made a party to a proceeding because the individua",
@@ -7926,8 +8070,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:36:51-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:49:41-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-516": {
                     "heading": "§ 35-2-516 Member’s liability to third parties A member of a corporation is not, as a member, personally liable for the acts, debts, liabili",
@@ -8085,8 +8231,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:37:00-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:49:43-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-519": {
                     "heading": "§ 35-2-519 Resignation (1) A member may resign at any time. (2) The resignation of a member does not relieve the member from any obligations",
@@ -8456,8 +8604,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:37:20-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:49:45-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-528": {
                     "heading": "§ 35-2-528 Court-ordered meeting (1) The district court for the judicial district of the county where a corporation’s principal office is lo",
@@ -8560,8 +8710,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:37:25-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:49:47-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-530": {
                     "heading": "§ 35-2-530 Notice of meeting (1) A corporation shall give notice consistent with its bylaws of meetings of members in a fair and reasonable ",
@@ -8664,8 +8816,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:37:33-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:49:51-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-533": {
                     "heading": "§ 35-2-533 Action by written ballot (1) Unless prohibited or limited by the articles or bylaws, any action that may be taken at any annual, ",
@@ -8992,8 +9146,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:37:50-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:49:53-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-540": {
                     "heading": "§ 35-2-540 Cumulative voting for directors -- exception (1) If the articles or bylaws provide for cumulative voting by members, members may ",
@@ -9291,8 +9447,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:38:08-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:49:55-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-611": {
                     "heading": "§ 35-2-611 Articles of merger After a plan of merger is approved by the board of directors and, if required by 35-2-610, by the members and ",
@@ -9340,8 +9498,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:38:10-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:49:57-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-612": {
                     "heading": "§ 35-2-612 Effect of merger When a merger takes effect: (1) every other corporation party to the merger merges into the surviving corporatio",
@@ -9389,8 +9549,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:38:11-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:49:59-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-613": {
                     "heading": "§ 35-2-613 Merger with foreign corporation (1) Except as provided in 35-2-609, one or more foreign business or nonprofit corporations may me",
@@ -9438,8 +9600,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:38:13-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:50:01-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-614": {
                     "heading": "§ 35-2-614 Bequests, devises, and gifts A bequest, devise, gift, grant, or promise contained in a will or other instrument of donation, subs",
@@ -9731,8 +9895,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:38:18-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:50:02-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-721": {
                     "heading": "§ 35-2-721 Dissolution by directors, members, and third persons (1) Unless this chapter, the articles, bylaws, or the board of directors or ",
@@ -9780,8 +9946,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:38:21-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:50:04-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-722": {
                     "heading": "§ 35-2-722 Notices to attorney general (1) Except as provided in subsection (4), a public benefit corporation or religious corporation shall",
@@ -9829,8 +9997,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:38:23-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:50:06-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-723": {
                     "heading": "§ 35-2-723 Articles of dissolution (1) At any time after dissolution is authorized, the corporation may dissolve by delivering to the secret",
@@ -9878,8 +10048,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:38:25-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:50:09-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-724": {
                     "heading": "§ 35-2-724 Revocation of dissolution (1) A corporation may revoke its dissolution within 120 days of its effective date. (2) Revocation of d",
@@ -9927,8 +10099,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:38:27-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:50:10-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-725": {
                     "heading": "§ 35-2-725 Effect of dissolution (1) A dissolved corporation continues its corporate existence but may not carry on any activities except th",
@@ -9976,8 +10150,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:38:28-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:50:12-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-726": {
                     "heading": "§ 35-2-726 Known claims against dissolved corporation (1) A dissolved corporation shall dispose of the known claims against it by following ",
@@ -10025,8 +10201,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:38:30-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:50:14-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-727": {
                     "heading": "§ 35-2-727 Unknown claims against dissolved corporations (1) The dissolution of a corporation, including by the expiration of its term, does",
@@ -10074,8 +10252,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:38:32-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:50:15-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-728": {
                     "heading": "§ 35-2-728 Grounds for judicial dissolution (1) The district court may dissolve a corporation: (a) in a proceeding by the attorney general i",
@@ -10123,8 +10303,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:38:34-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:50:17-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-729": {
                     "heading": "§ 35-2-729 Procedure for judicial dissolution (1) Venue for a proceeding by the attorney general to dissolve a corporation lies in the distr",
@@ -10172,8 +10354,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:38:35-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:50:19-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-730": {
                     "heading": "§ 35-2-730 Receivership or custodianship (1) A court in a judicial proceeding brought to dissolve a public benefit corporation or mutual ben",
@@ -10221,8 +10405,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:38:37-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:50:21-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-731": {
                     "heading": "§ 35-2-731 Decree of dissolution (1) If after a hearing the court determines that one or more grounds for judicial dissolution described in ",
@@ -10270,8 +10456,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:38:39-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:50:22-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-732": {
                     "heading": "§ 35-2-732 Deposit with state treasurer Assets of a dissolved corporation that should be transferred to a creditor, claimant, or member of t",
@@ -10319,8 +10507,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:38:40-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:50:24-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-801": {
                     "heading": "§ 35-2-801 Repealed Sec. 174, Ch. 411, L. 1991. History: En. Sec. 63, Ch. 198, L. 1967; R.C.M. 1947, 15-2363(part).",
@@ -10615,8 +10805,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:38:44-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:50:25-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-821": {
                     "heading": "§ 35-2-821 Consequences of transacting business without authority (1) A foreign corporation transacting business in this state without a cer",
@@ -10664,8 +10856,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:38:46-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:50:27-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-822": {
                     "heading": "§ 35-2-822 Application for certificate of authority A foreign corporation may apply for a certificate of authority to transact business in t",
@@ -10713,8 +10907,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:38:47-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:50:28-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-823": {
                     "heading": "§ 35-2-823 Amended certificate of authority (1) A foreign corporation authorized to transact business in this state shall obtain an amended ",
@@ -10762,8 +10958,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:38:50-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:50:31-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-826": {
                     "heading": "§ 35-2-826 Corporate name of foreign corporation (1) If the corporate name of a foreign corporation does not satisfy the requirements of 35-",
@@ -10811,8 +11009,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:38:52-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:50:33-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-827": {
                     "heading": "§ 35-2-827 Repealed Secs. 68, 70, Ch. 240, L. 2007. History: En. Sec. 153, Ch. 411, L. 1991.",
@@ -10948,8 +11148,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:38:56-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:50:35-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-832": {
                     "heading": "§ 35-2-832 Grounds for revocation (1) The secretary of state may commence a proceeding under 35-2-833 to revoke the certificate of authority",
@@ -10997,8 +11199,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:38:58-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:50:37-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-833": {
                     "heading": "§ 35-2-833 Procedure for and effect of revocation (1) The secretary of state, upon determining that one or more grounds exist under 35-2-832",
@@ -11046,8 +11250,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:38:59-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:50:39-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-901": {
                     "heading": "§ 35-2-901 Repealed Sec. 174, Ch. 411, L. 1991. History: En. Sec. 81, Ch. 198, L. 1967; R.C.M. 1947, 15-2381; amd. Sec. 2, Ch. 153, L. 1989.",
@@ -11359,8 +11565,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:39:16-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:50:40-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-911": {
                     "heading": "§ 35-2-911 Financial statements for members Upon the written request of any member of the corporation, the corporation shall deliver to the ",
@@ -11616,8 +11824,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:39:22-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:50:42-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-1109": {
                     "heading": "§ 35-2-1109 Filing duty of secretary of state (1) If a document delivered to the office of the secretary of state for filing satisfies the a",
@@ -11665,8 +11875,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:39:24-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:50:44-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-1111": {
                     "heading": "§ 35-2-1111 Evidentiary effect of copy of filed document A certificate attached to a copy of a document, bearing the secretary of state’s si",
@@ -11763,8 +11975,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:39:27-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:50:46-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-1201": {
                     "heading": "§ 35-2-1201 Repealed Sec. 174, Ch. 411, L. 1991. History: En. Sec. 2, Ch. 256, L. 1981; amd. Sec. 50, Ch. 131, L. 1983; amd. Sec. 29, Ch. 17",
@@ -11851,8 +12065,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:39:29-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:50:47-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-1302": {
                     "heading": "§ 35-2-1302 Demand A complainant may not commence a derivative proceeding until: (1) a written demand has been made upon the corporation to ",
@@ -11900,8 +12116,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:39:31-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:50:50-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-1303": {
                     "heading": "§ 35-2-1303 Stay of proceedings If the corporation commences an inquiry into the allegations made in the demand or complaint, the court may ",
@@ -11998,8 +12216,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:39:35-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:50:51-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "35-2-1305": {
                     "heading": "§ 35-2-1305 Discontinuance or settlement -- notice A derivative proceeding may not be discontinued or settled without the court’s approval. ",
@@ -12194,8 +12414,431 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:39:42-07:00"
+                        "checked_at": "2026-10-11T18:50:53-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                }
+            }
+        },
+        "https://www.hopb.co/montana-unit-ownership-act-condominiums-title-70-chapter-23": {
+            "designation": "Mont. Code Ann.",
+            "read_at": "2026-10-11T18:51:15-07:00",
+            "sections": {
+                "70-23-309": {
+                    "heading": "§ 70-23-309 Association of unit owners -- remote meetings (1) Unless the terms of the declaration or the bylaws provide otherwise, an associ",
+                    "text_hash": "148fad955737870e5b396c6bb68495fc58032130",
+                    "words": 59,
+                    "first_seen": "2026-10-11T18:51:15-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "meetings/virtual_meetings": {
+                            "verdict": "proposed",
+                            "reason": "Authorizes an association of unit owners to hold meetings by remote means (telephone, teleconference, videoconference) unless the declaration or bylaws provide otherwise.",
+                            "at": "2026-10-11T18:51:17-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T18:51:15-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "70-23-507": {
+                    "heading": "§ 70-23-507 Restriction on covenants by association of unit owners An association of unit owners shall abide by the provisions of 70-17-901.",
+                    "text_hash": "1a9b65fab876170a8aa3e524d04c62177f672372",
+                    "words": 35,
+                    "first_seen": "2026-10-11T18:51:15-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T18:51:17-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "70-23-703": {
+                    "heading": "§ 70-23-703 Repealed Sec. 4, Ch. 452, L. 1985. History: En. Sec. 42, Ch. 120, L. 1965; amd. Sec. 43, Ch. 391, L. 1973; R.C.M. 1947, 67-2342.",
+                    "text_hash": "bb4858dea4cd9f88efccc3b52832d20a745f823e",
+                    "words": 28,
+                    "first_seen": "2026-10-11T18:51:15-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "The official page shows this section as repealed, so it is no longer the law (70-23-703).",
+                        "checked_at": "2026-10-11T18:51:19-07:00",
+                        "v": 2
                     }
+                },
+                "70-23-1103": {
+                    "heading": "§ 70-23-1103 Consent by unit owner on behalf of lienholder The instrument reflecting a unit owner’s consent on behalf of the lienholder to c",
+                    "text_hash": "a44be17e99901330a445ebad8e276f7be1088275",
+                    "words": 890,
+                    "first_seen": "2026-10-11T18:51:15-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T18:51:19-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "70-23-201": {
+                    "heading": "§ 70-23-201 Repealed Sec. 3, Ch. 12, L. 1999. History: En. 67-2303.1 by Sec. 3, Ch. 150, L. 1973; R.C.M. 1947, 67-2303.1.",
+                    "text_hash": "05a1bd5b8fc1adc42a46a1a8136a1ea852a50e15",
+                    "words": 18,
+                    "first_seen": "2026-10-11T18:51:15-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "The official page shows this section as repealed, so it is no longer the law (70-23-201).",
+                        "checked_at": "2026-10-11T18:51:20-07:00",
+                        "v": 2
+                    }
+                },
+                "70-23-202": {
+                    "heading": "§ 70-23-202 Repealed Sec. 3, Ch. 12, L. 1999. History: En. 67-2303.2 by Sec. 4, Ch. 150, L. 1973; R.C.M. 1947, 67-2303.2.",
+                    "text_hash": "b01c774c97ad9a8407a7276af8d31bc897279ea9",
+                    "words": 18,
+                    "first_seen": "2026-10-11T18:51:15-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "The official page shows this section as repealed, so it is no longer the law (70-23-202).",
+                        "checked_at": "2026-10-11T18:51:20-07:00",
+                        "v": 2
+                    }
+                },
+                "70-23-203": {
+                    "heading": "§ 70-23-203 Repealed Sec. 3, Ch. 12, L. 1999. History: En. 67-2303.3 by Sec. 5, Ch. 150, L. 1973; R.C.M. 1947, 67-2303.3.",
+                    "text_hash": "8b5aecc4e419010456f411a15b8ff02ca26d3a8a",
+                    "words": 18,
+                    "first_seen": "2026-10-11T18:51:15-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "The official page shows this section as repealed, so it is no longer the law (70-23-203).",
+                        "checked_at": "2026-10-11T18:51:20-07:00",
+                        "v": 2
+                    }
+                },
+                "70-23-204": {
+                    "heading": "§ 70-23-204 Repealed Sec. 3, Ch. 12, L. 1999. History: En. 67-2303.4 by Sec. 6, Ch. 150, L. 1973; R.C.M. 1947, 67-2303.4; amd. Sec. 11, Ch. ",
+                    "text_hash": "27adbb07172b84c1f332e86f0456b45d0cd344f0",
+                    "words": 22,
+                    "first_seen": "2026-10-11T18:51:15-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "The official page shows this section as repealed, so it is no longer the law (70-23-204).",
+                        "checked_at": "2026-10-11T18:51:20-07:00",
+                        "v": 2
+                    }
+                },
+                "70-23-205": {
+                    "heading": "§ 70-23-205 Repealed Sec. 3, Ch. 12, L. 1999. History: En. 67-2303.5 by Sec. 7, Ch. 150, L. 1973; R.C.M. 1947, 67-2303.5.",
+                    "text_hash": "93cde25b0b00459f06ab5b96aca123f07d95d2f6",
+                    "words": 18,
+                    "first_seen": "2026-10-11T18:51:15-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "The official page shows this section as repealed, so it is no longer the law (70-23-205).",
+                        "checked_at": "2026-10-11T18:51:20-07:00",
+                        "v": 2
+                    }
+                },
+                "70-23-206": {
+                    "heading": "§ 70-23-206 Repealed Sec. 3, Ch. 12, L. 1999. History: En. 67-2303.6 by Sec. 8, Ch. 150, L. 1973; R.C.M. 1947, 67-2303.6. Part 3Creation -- ",
+                    "text_hash": "e13cbb7aec46a7dc4299f41360b72b2c3b98e21b",
+                    "words": 24,
+                    "first_seen": "2026-10-11T18:51:15-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "The official page shows this section as repealed, so it is no longer the law (70-23-206).",
+                        "checked_at": "2026-10-11T18:51:20-07:00",
+                        "v": 2
+                    }
+                },
+                "70-23-701": {
+                    "heading": "§ 70-23-701 Repealed Sec. 4, Ch. 452, L. 1985. History: En. Sec. 40, Ch. 120, L. 1965; amd. Sec. 42, Ch. 391, L. 1973; R.C.M. 1947, 67-2340.",
+                    "text_hash": "abb20196e2cf0b53f9e8dc1255f3e77b344160d5",
+                    "words": 20,
+                    "first_seen": "2026-10-11T18:51:15-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "The official page shows this section as repealed, so it is no longer the law (70-23-701).",
+                        "checked_at": "2026-10-11T18:51:20-07:00",
+                        "v": 2
+                    }
+                },
+                "70-23-702": {
+                    "heading": "§ 70-23-702 Repealed Sec. 4, Ch. 452, L. 1985. History: En. Sec. 41, Ch. 120, L. 1965; R.C.M. 1947, 67-2341.",
+                    "text_hash": "c7f11131bdc9f4ae2287924e090f93de6c92e826",
+                    "words": 16,
+                    "first_seen": "2026-10-11T18:51:15-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "The official page shows this section as repealed, so it is no longer the law (70-23-702).",
+                        "checked_at": "2026-10-11T18:51:21-07:00",
+                        "v": 2
+                    }
+                },
+                "70-23-1001": {
+                    "heading": "§ 70-23-1001 Repealed Sec. 3, Ch. 12, L. 1999. History: En. Sec. 15, Ch. 150, L. 1973; R.C.M. 1947, 67-2343.",
+                    "text_hash": "3c390d120ccfc443b8bda1e51a5078e8d15b2ee9",
+                    "words": 16,
+                    "first_seen": "2026-10-11T18:51:15-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "The official page shows this section as repealed, so it is no longer the law (70-23-1001).",
+                        "checked_at": "2026-10-11T18:51:21-07:00",
+                        "v": 2
+                    }
+                },
+                "70-23-1002": {
+                    "heading": "§ 70-23-1002 Repealed Sec. 3, Ch. 12, L. 1999. History: En. Sec. 16, Ch. 150, L. 1973; R.C.M. 1947, 67-2344. Part 11Conversion of Condominiu",
+                    "text_hash": "7dbe1cf170778d2cdc3085737720259f08402c0c",
+                    "words": 22,
+                    "first_seen": "2026-10-11T18:51:15-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "The official page shows this section as repealed, so it is no longer the law (70-23-1002).",
+                        "checked_at": "2026-10-11T18:51:21-07:00",
+                        "v": 2
+                    }
+                },
+                "70-23-1101": {
+                    "heading": "§ 70-23-1101 Conversion of condominium to townhouse (1) A condominium may be converted to a townhome or townhouse only if: (a) no other stru",
+                    "text_hash": "2200e29926bb79858c2ca66cbfa623705947e5ac",
+                    "words": 793,
+                    "first_seen": "2026-10-11T18:51:15-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T18:51:21-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "70-23-1102": {
+                    "heading": "§ 70-23-1102 Notice of intent (1) In addition to the documents required under 70-23-1101(2)(a), the notice of intent by a unit owner to a li",
+                    "text_hash": "1e7a2fd97daaf11fbfc6950e7cc93714b01f2ba4",
+                    "words": 323,
+                    "first_seen": "2026-10-11T18:51:15-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T18:51:22-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 }
             }
         }

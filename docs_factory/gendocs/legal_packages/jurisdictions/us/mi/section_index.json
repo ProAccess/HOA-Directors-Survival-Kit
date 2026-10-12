@@ -41,7 +41,7 @@
         },
         "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-Act-162-of-1982.pdf": {
             "designation": "MCL",
-            "read_at": "2026-10-09T14:29:25-07:00",
+            "read_at": "2026-10-11T16:53:49-07:00",
             "sections": {
                 "450.2101": {
                     "heading": "450.2101 Short title. Sec. 101. This act shall be known and may be cited as the \"nonprofit corporation act\". History: 1982, Act 162, Eff. Ja",
@@ -236,8 +236,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:57:07-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:53:50-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2106": {
                     "heading": "450.2106 Definitions; C to E. Sec. 106. (1) \"Charitable purpose corporation\" means a domestic corporation that meets any of the following: (",
@@ -285,8 +287,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:57:08-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:53:51-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2107": {
                     "heading": "450.2107 Definitions; F. Sec. 107. (1) \"Foreign business corporation\" means a corporation for profit that is formed under laws other than th",
@@ -383,8 +387,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:57:10-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:53:53-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2109": {
                     "heading": "450.2109 Definitions; S. Sec. 109. (1) \"Shareholder\" means a person that holds shares of a domestic corporation, foreign corporation, domest",
@@ -432,8 +438,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:57:12-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:53:54-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2110": {
                     "heading": "450.2110 Definitions; V. Sec. 110. (1) \"Volunteer\" means an individual who performs services for a corporation, other than services as a vol",
@@ -481,8 +489,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:57:14-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:53:56-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2121": {
                     "heading": "450.2121 Corporations to which act applicable; corporation formed under predecessor act. Sec. 121. (1) Except as otherwise provided in this ",
@@ -585,8 +595,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:57:18-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:53:57-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2123": {
                     "heading": "450.2123 Applicability to corporation formed under other act not repealed by this act; organizations to which act inapplicable. Sec. 123. (1",
@@ -634,8 +646,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:57:19-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:53:59-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2124": {
                     "heading": "450.2124 Requirements of other acts not modified; compliance; inconsistency between acts. Sec. 124. (1) This act does not modify the require",
@@ -683,8 +697,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:57:20-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:54:01-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2125": {
                     "heading": "450.2125 Applicability to commerce with foreign nations and among several states, and to corporations formed by act of congress. Sec. 125. T",
@@ -781,8 +797,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:57:24-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:54:03-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2129": {
                     "heading": "450.2129 Supplementation, alteration, amendment, or repeal of act by legislature. Sec. 129. This act may be supplemented, altered, amended, ",
@@ -879,8 +897,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:57:26-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:54:05-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2132": {
                     "heading": "450.2132 English language; signatures; contents of documents. Sec. 132. (1) A document filed with the administrator shall be in the English ",
@@ -928,8 +948,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:57:28-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:54:06-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2133": {
                     "heading": "450.2133 Correction of document; certificate; effective date of corrected document. Sec. 133. If a document relating to a domestic or foreig",
@@ -977,8 +999,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:57:29-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:54:08-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2141": {
                     "heading": "450.2141 Taking action without notice and without lapse of prescribed period of time; waiver. Sec. 141. If, under this act or the articles o",
@@ -1026,8 +1050,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:57:30-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:54:10-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2142": {
                     "heading": "450.2142 Dispensing with notice or communication to person with whom communication unlawful; affidavit, certificate, or other instrument. Se",
@@ -1075,8 +1101,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:57:33-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:54:11-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2143": {
                     "heading": "450.2143 Giving notice or communication by mail; electronic transmission as written notice; delivery of notice or documents to common addres",
@@ -1124,8 +1152,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:57:34-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:54:14-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2151": {
                     "heading": "450.2151 Failure of administrator to file document promptly; notice of failure to file; posting notice on website or sending by mail or elec",
@@ -1173,8 +1203,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:57:36-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:54:16-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2201": {
                     "heading": "450.2201 Incorporators; signing and filing articles of incorporation. Sec. 201. (1) One or more persons may be the incorporators of a corpor",
@@ -1222,8 +1254,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:57:37-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:54:18-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2202": {
                     "heading": "450.2202 Articles of incorporation; contents. Sec. 202. The articles of incorporation shall contain all of the following: (a) The name of th",
@@ -1326,8 +1360,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:57:43-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:54:19-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2205": {
                     "heading": "450.2205 Articles of incorporation; including provision of MCL 450.2204; effect on creditors, shareholders, or members of corporation; admin",
@@ -1375,8 +1411,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:57:45-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:54:21-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2209": {
                     "heading": "450.2209 Articles of incorporation; additional provisions; liability of director or volunteer officer. Sec. 209. (1) The articles of incorpo",
@@ -1484,8 +1522,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:57:48-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:54:22-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2213": {
                     "heading": "450.2213 Assuming name that implies corporation is banking corporation, insurance or surety company, or trust company prohibited. Sec. 213. ",
@@ -1582,8 +1622,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:57:51-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:54:24-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2217": {
                     "heading": "450.2217 Conduct of affairs under assumed name or names other than corporate name; certificate of assumed name; duration; extensions; notifi",
@@ -1631,8 +1673,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:57:52-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:54:25-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2221": {
                     "heading": "450.2221 Corporate existence to begin on effective date of articles of incorporation; filing as conclusive evidence that conditions preceden",
@@ -1680,8 +1724,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:57:54-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:54:27-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2223": {
                     "heading": "450.2223 Selection of board and adoption of bylaws; first meeting; notice; quorum; transaction of business. Sec. 223. Before or after filing",
@@ -1785,12 +1831,25 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "corp_structure/governing_hierarchy": {
+                            "verdict": "proposed",
+                            "reason": "Bylaws may contain management provisions only if not inconsistent with law or the articles of incorporation, which places bylaws below both.",
+                            "at": "2026-10-11T16:54:33-07:00"
+                        },
+                        "rules/amendment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Says who may adopt, amend or repeal bylaws (incorporators, shareholders, members or board) and lets members bar board changes to bylaws they adopted.",
+                            "at": "2026-10-11T16:54:33-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:57:57-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:54:29-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2241": {
                     "heading": "450.2241 Registered office; resident agent. Sec. 241. Each domestic corporation and each foreign corporation authorized to conduct affairs i",
@@ -1838,8 +1897,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:58:00-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:54:33-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2242": {
                     "heading": "450.2242 Change of registered office or resident agent; statement. Sec. 242. (1) A domestic corporation or a foreign corporation authorized ",
@@ -1887,8 +1948,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:58:01-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:54:34-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2243": {
                     "heading": "450.2243 Resident agent; resignation; notice; appointment of successor; termination of appointment of resigning resident agent; registered o",
@@ -1936,8 +1999,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:58:02-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:54:36-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2246": {
                     "heading": "450.2246 Resident agent; service of process, notice, or demand; resident agent as agent of director or officer in certain action; forwarding",
@@ -1985,8 +2050,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:58:04-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:54:37-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2251": {
                     "heading": "450.2251 Corporate purposes; conduct of lawful activities during war or national emergency. Sec. 251. (1) A corporation may be formed under ",
@@ -2030,12 +2097,25 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "corp_structure/entity_type": {
+                            "verdict": "yes",
+                            "reason": "MCL 450.2251 is part of Michigan's Nonprofit Corporation Act and says a corporation may be formed for lawful purposes not involving pecuniary gain for its officers, directors, or members. That addresses the entity type and classification of nonprofit corporations, which is how HOAs are commonly organized. It does not mention HOAs or mutual benefit corporations by name.",
+                            "at": "2026-10-11T16:54:43-07:00",
+                            "admission": {
+                                "ok": true,
+                                "at": "2026-10-11T16:57:59-07:00",
+                                "reason": ""
+                            }
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:58:06-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:54:39-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2261": {
                     "heading": "450.2261 Corporate powers; inconsistency between certain acts; corporate existence in perpetuity; fixed limitation or term; waiver of right ",
@@ -2083,8 +2163,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:58:07-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:54:43-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2262": {
                     "heading": "450.2262 Existing incorporated association or society operating as corporation subject to act; payment of death or sick benefits; reserves; ",
@@ -2132,8 +2214,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:58:09-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:54:45-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2271": {
                     "heading": "450.2271 Act of corporation and transfer of property to or by corporation not invalid where corporation without capacity or power; assertion",
@@ -2177,12 +2261,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "fiduciary/liability_exposure": {
+                            "verdict": "proposed",
+                            "reason": "Allows the corporation to sue current or former officers and directors for loss or damage caused by their unauthorized acts, which exposes them to personal liability.",
+                            "at": "2026-10-11T16:54:49-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:58:10-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:54:46-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2275": {
                     "heading": "450.2275 Agreement to pay rate of interest in excess of legal rate; defense of usury prohibited. Sec. 275. A domestic corporation or foreign",
@@ -2487,8 +2579,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:58:24-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:54:49-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2303c": {
                     "heading": "450.2303c Issuance of bonds convertible into shares or shares convertible into other shares of corporation; condition; cancellation of conve",
@@ -2536,8 +2630,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:58:25-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:54:51-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2303d": {
                     "heading": "450.2303d Shares redeemable in cash, bonds, securities, or other property; prices and conditions. Sec. 303d. The articles of incorporation m",
@@ -2754,8 +2850,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:58:36-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:54:52-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2308": {
                     "heading": "450.2308 Subscription for shares or membership; payment; installments; call for payment ratable; retention of security interest as security ",
@@ -2803,8 +2901,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:58:37-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:54:54-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2309": {
                     "heading": "450.2309 Default in payment of amount due under subscription agreement; rights and duties of corporation; limiting and adding to rights and ",
@@ -2852,8 +2952,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:58:38-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:54:56-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2310": {
                     "heading": "450.2310 Rescission of subscription under which part of shares issued and in which security interest retained as cancellation of shares. Sec",
@@ -3018,8 +3120,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:58:42-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:54:58-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2314": {
                     "heading": "450.2314 Corporation organized on stock basis; issuance of shares; powers. Sec. 314. (1) All of the following apply to the issuance of share",
@@ -3067,8 +3171,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:58:44-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:54:59-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2315": {
                     "heading": "450.2315 Repealed. 2014, Act 557, Imd. Eff. Jan. 15, 2015. Compiler's Notes: The repealed section pertained to consideration for issuance of",
@@ -3125,12 +3231,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "fiduciary/liability_exposure": {
+                            "verdict": "proposed",
+                            "reason": "States that shareholders and members are not personally liable for corporate acts or debts except through their own acts or conduct, and limits liability of fiduciary holders and transferees.",
+                            "at": "2026-10-11T16:55:04-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:58:46-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:55:01-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2327": {
                     "heading": "450.2327 Charges and expenses of organization or reorganization; sale or underwriting expenses and compensation; payment or allowance. Sec. ",
@@ -3227,8 +3341,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:58:51-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:55:04-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2332": {
                     "heading": "450.2332 Certificate representing shares; required statements. Sec. 332. (1) A certificate that represents shares issued by a corporation sh",
@@ -3276,8 +3392,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:58:52-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:55:06-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2334": {
                     "heading": "450.2334 Lost or destroyed certificate; issuance of new certificate; bond. Sec. 334. A corporation may issue a new certificate for shares or",
@@ -3374,8 +3492,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:58:54-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:55:08-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2338": {
                     "heading": "450.2338 Issuing fractions of shares; powers of corporation; providing opportunity to purchase additional fractions of share or scrip. Sec. ",
@@ -3423,8 +3543,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:58:56-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:55:09-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2341a": {
                     "heading": "450.2341a Issuance of shares pro rata and without consideration; issuance of shares as share dividend; \"share dividend\" defined. Sec. 341a. ",
@@ -3472,8 +3594,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:58:57-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:55:10-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2343": {
                     "heading": "450.2343 Preemptive right of shareholder of corporation organized on stock basis to acquire unissued shares; extent; statement; principles; ",
@@ -3521,8 +3645,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:58:59-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:55:12-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2344": {
                     "heading": "450.2344 Acquisition of own shares or memberships; amendment of articles of incorporation. Sec. 344. (1) Subject to restrictions imposed und",
@@ -3570,8 +3696,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:59:00-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:55:13-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2345": {
                     "heading": "450.2345 Distributions to shareholders or members. Sec. 345. (1) A board may authorize and the corporation may make distributions to its sha",
@@ -3619,8 +3747,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:59:01-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:55:15-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2361": {
                     "heading": "450.2361 Repealed. 2014, Act 557, Imd. Eff. Jan. 15, 2015. Compiler's Notes: The repealed section pertained to shares redeemable upon occurr",
@@ -3720,8 +3850,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:59:03-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:55:16-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2392": {
                     "heading": "450.2392 Applicability of chapter to distributions made in dissolution under chapter 8. Sec. 392. This chapter does not apply to distributio",
@@ -4088,12 +4220,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "election/ballot_requirements": {
+                            "verdict": "proposed",
+                            "reason": "The chairperson must announce when the polls close for each vote, and after that no ballots, proxies or votes, or changes to them, are accepted.",
+                            "at": "2026-10-11T16:55:21-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:59:17-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:55:18-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2406a": {
                     "heading": "450.2406a Notice by electronic transmission. Sec. 406a. In addition to any other form of notice to a shareholder or member permitted by the ",
@@ -4190,8 +4330,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:59:21-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:55:21-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2408": {
                     "heading": "450.2408 Taking corporate action without meeting; shareholder or member action by ballot; requirements; revocation of ballot; inclusion of p",
@@ -4557,8 +4699,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:59:40-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:55:23-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2422": {
                     "heading": "450.2422 Irrevocable proxy. Sec. 422. A proxy that is entitled \"irrevocable proxy\", and that states that it is irrevocable, is irrevocable w",
@@ -4606,8 +4750,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:59:41-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:55:26-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2423": {
                     "heading": "450.2423 Revocability of proxy. Sec. 423. (1) A proxy described in section 422 becomes revocable, notwithstanding a provision that makes it ",
@@ -4655,8 +4801,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:59:43-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:55:27-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2431": {
                     "heading": "450.2431 Inspectors at shareholders' or members' meeting; waiver; appointment and duties; failure to appoint; vacancy; report; evidence. Sec",
@@ -4764,8 +4912,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:59:46-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:55:29-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2441": {
                     "heading": "450.2441 Voting generally. Sec. 441. (1) Each outstanding share or member is entitled to 1 vote on each matter submitted to a vote, unless o",
@@ -4809,12 +4959,25 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "election/quorum": {
+                            "verdict": "proposed",
+                            "reason": "Sets the vote needed to approve member actions (majority of votes cast) and to elect directors (plurality), and says abstentions are not votes cast.",
+                            "at": "2026-10-11T16:55:35-07:00"
+                        },
+                        "election/ballot_requirements": {
+                            "verdict": "proposed",
+                            "reason": "Gives each member one vote and allows votes to be cast orally or in writing unless the bylaws say otherwise.",
+                            "at": "2026-10-11T16:55:35-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:59:48-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:55:31-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2442": {
                     "heading": "450.2442 Voting as class. Sec. 442. (1) The articles of incorporation or bylaws may provide that a class of shares or members shall vote as ",
@@ -4917,8 +5080,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:59:53-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:55:35-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2444": {
                     "heading": "450.2444 Voting by corporation or business corporation; voting of pledged shares. Sec. 444. (1) Shares or memberships that are held by anoth",
@@ -4966,8 +5131,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:59:54-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:55:37-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2445": {
                     "heading": "450.2445 Voting of shares or membership held by person in representative or fiduciary capacity or held jointly by fiduciaries. Sec. 445. Ren",
@@ -5015,8 +5182,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:59:56-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:55:39-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2446": {
                     "heading": "450.2446 Voting of shares or membership held by joint tenants or tenants in common. Sec. 446. Shares or a membership that are held by 2 or m",
@@ -5064,8 +5233,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:59:58-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:55:41-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2447": {
                     "heading": "450.2447 Repealed. 2014, Act 557, Imd. Eff. Jan. 15, 2015. Compiler's Notes: The repealed section pertained to prohibition against voting on",
@@ -5126,8 +5297,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:59:59-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:55:43-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2448": {
                     "heading": "450.2448 Redemption of shares; voting. Sec. 448. After written notice of redemption of redeemable shares has been mailed to the holders ther",
@@ -5220,12 +5393,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "election/ballot_requirements": {
+                            "verdict": "proposed",
+                            "reason": "Allows the articles to provide that members vote for directors in person, by proxy, or by ballot, and to permit cumulative voting.",
+                            "at": "2026-10-11T16:55:48-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:00:02-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:55:46-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2455": {
                     "heading": "450.2455 Action requiring vote or concurrence of greater proportion of shares, members, or class than required by act; amendment of articles",
@@ -5377,8 +5558,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:00:06-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:55:48-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2467": {
                     "heading": "450.2467 Shares or memberships subject to voting trust; liability of trustee; designation of 2 or more persons as voting trustees. Sec. 467.",
@@ -5426,8 +5609,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:00:07-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:55:50-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2468": {
                     "heading": "450.2468 Extension of voting trust agreement. Sec. 468. (1) At any time within the 12-month period before the expiration of the original ter",
@@ -5475,8 +5660,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:00:08-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:55:51-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2471": {
                     "heading": "450.2471 Shares as personal property; transfer; applicability of MCL 440.8101 to 440.8601. Sec. 471. The shares of a corporation are persona",
@@ -5573,8 +5760,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:00:11-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:55:53-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2473": {
                     "heading": "450.2473 Transfer or registration of bond, share, or membership; imposition of restrictions; conditions. Sec. 473. Without limiting the gene",
@@ -5622,8 +5811,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:00:13-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:55:54-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2481": {
                     "heading": "450.2481 Repealed. 2014, Act 557, Imd. Eff. Jan. 15, 2015. Compiler's Notes: The repealed section pertained to issuing or delivering unissue",
@@ -5790,12 +5981,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "corp_structure/governing_hierarchy": {
+                            "verdict": "proposed",
+                            "reason": "Allows an agreement in the articles, bylaws or a signed writing to be effective even when it is inconsistent with the act, and sets approval and amendment requirements for it.",
+                            "at": "2026-10-11T16:56:00-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:00:19-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:55:56-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2489": {
                     "heading": "450.2489 Court action that certain acts illegal, fraudulent, or willfully unfair and oppressive; order or relief; \"willfully unfair and oppr",
@@ -5839,12 +6038,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "fiduciary/liability_exposure": {
+                            "verdict": "proposed",
+                            "reason": "Lets a director or member sue in circuit court over illegal, fraudulent, or willfully unfair and oppressive acts, with remedies including damages and buyout of a membership by the responsible officers or directors, and sets a limitation period for damages claims.",
+                            "at": "2026-10-11T16:56:03-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:00:20-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:56:00-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2491": {
                     "heading": "450.2491 Repealed. 2014, Act 557, Imd. Eff. Jan. 15, 2015. Compiler's Notes: The repealed section pertained to action by shareholder or memb",
@@ -5905,8 +6112,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:00:22-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:56:03-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2492": {
                     "heading": "450.2492 Repealed. 2014, Act 557, Imd. Eff. Jan. 15, 2015. Compiler's Notes: The repealed section pertained to discontinuing, compromising, ",
@@ -5967,8 +6176,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:00:23-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:56:05-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2493": {
                     "heading": "450.2493 Repealed. 2014, Act 557, Imd. Eff. Jan. 15, 2015. Compiler's Notes: The repealed section pertained to award of expenses in action b",
@@ -6029,8 +6240,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:00:24-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:56:06-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2494": {
                     "heading": "450.2494 Derivative proceeding; investigation; issuance of stay. Sec. 494. If the corporation commences an investigation of the allegations ",
@@ -6182,8 +6395,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:00:30-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:56:08-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2497": {
                     "heading": "450.2497 Derivative proceeding; termination. Sec. 497. If a derivative proceeding is terminated, the court may order 1 of the following: (a)",
@@ -6231,8 +6446,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:00:32-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:56:10-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2501": {
                     "heading": "450.2501 Board of directors; management of business and affairs of corporation; qualifications; powers. Sec. 501. (1) The business and affai",
@@ -6335,8 +6552,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:00:35-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:56:11-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2505": {
                     "heading": "450.2505 Board; number, term, election or appointment, and resignation of directors. Sec. 505. (1) The bylaws shall fix the number of direct",
@@ -6384,8 +6603,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:00:37-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:56:14-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2506": {
                     "heading": "450.2506 Dividing directors up to 5 classes; election or appointment; term; expiration. Sec. 506. (1) The articles of incorporation or a byl",
@@ -6433,8 +6654,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:00:39-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:56:17-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2511": {
                     "heading": "450.2511 Removal of director; vote. Sec. 511. (1) The shareholders or members of a corporation that is organized on a stock or membership ba",
@@ -6482,8 +6705,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:00:41-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:56:19-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2514": {
                     "heading": "450.2514 Removal of director by circuit court. Sec. 514. (1) The circuit court for the county in which the principal place of business or re",
@@ -6527,12 +6752,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "election/candidate_eligibility": {
+                            "verdict": "proposed",
+                            "reason": "A court that removes a director may bar that person from serving as a director of the corporation for a period it sets, which is a disqualification rule.",
+                            "at": "2026-10-11T16:56:23-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:00:42-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:56:21-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2515": {
                     "heading": "450.2515 Repealed. 2014, Act 557, Imd. Eff. Jan. 15, 2015. Compiler's Notes: The repealed section pertained to filling of vacancies on board",
@@ -6593,8 +6826,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:00:44-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:56:23-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2521": {
                     "heading": "450.2521 Regular or special meetings of board; location; notice; attendance or participation as waiver of notice; participation by means of ",
@@ -6702,8 +6937,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:00:47-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:56:25-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2525": {
                     "heading": "450.2525 Taking action without meeting; consent. Sec. 525. Rendered Thursday, September 24, 2026 Page 69 of 141 Michigan Compiled Laws Compl",
@@ -6806,8 +7043,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:00:53-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:56:28-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2528": {
                     "heading": "450.2528 Executive committee designated under MCL 450.2527(1) or (3); powers and authority; subcommittees. Sec. 528. (1) An executive commit",
@@ -6855,8 +7094,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:00:54-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:56:29-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2529": {
                     "heading": "450.2529 Submitting matter to vote. Sec. 529. A corporation may agree to submit a matter to a vote of its shareholders or members even if, a",
@@ -6953,8 +7194,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:00:57-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:56:31-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2535": {
                     "heading": "450.2535 Removal of officer; suspension of authority to act; contract rights; resignation of officer; notice. Sec. 535. (1) An officer elect",
@@ -7002,8 +7245,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:00:59-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:56:32-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2541": {
                     "heading": "450.2541 Director or officer; discharge of duties; manner; reliance on certain information; compliance; liability; claim for monetary damage",
@@ -7229,12 +7474,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "fiduciary/duty_of_loyalty": {
+                            "verdict": "proposed",
+                            "reason": "Allows loans, guaranties or assistance to officers and employees, including directors, only if the board judges they will benefit the corporation or they are made under a plan the board reasonably determined will benefit it.",
+                            "at": "2026-10-11T16:56:37-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:01:07-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:56:34-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2551": {
                     "heading": "450.2551. Sec. 552. (1) A director against whom a claim is successfully asserted under section 551 is entitled to contribution from the othe",
@@ -7725,12 +7978,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "fiduciary/liability_exposure": {
+                            "verdict": "proposed",
+                            "reason": "Lets a corporation advance defense expenses to directors and officers if they sign a written repayment undertaking, and makes advancement mandatory wherever indemnification is mandatory, which limits their personal financial exposure.",
+                            "at": "2026-10-11T16:56:40-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:01:28-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:56:37-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2564c": {
                     "heading": "450.2564c Indemnification of director, officer, employee, nondirector volunteer, or agent; application to court; determination. Sec. 564c. A",
@@ -7943,8 +8204,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:01:39-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:56:40-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2571": {
                     "heading": "450.2571 Definitions. Sec. 571. As used in sections 561 to 567: (a) \"Fines\" includes any excise taxes assessed on a person with respect to a",
@@ -7992,8 +8255,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:01:40-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:56:42-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2601": {
                     "heading": "450.2601 Amendment of articles of incorporation; contents. Sec. 601. Rendered Thursday, September 24, 2026 Page 82 of 141 Michigan Compiled ",
@@ -8041,8 +8306,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:01:41-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:56:43-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2602": {
                     "heading": "450.2602 Amendment of articles of incorporation; purposes. Sec. 602. Without limiting the general power of amendment under section 601, a co",
@@ -8090,8 +8357,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:01:44-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:56:46-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2611": {
                     "heading": "450.2611 Amendment of articles by incorporation; amendment without shareholder or member action; manner of adoption; notice of meeting; vote",
@@ -8139,8 +8408,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:01:46-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:56:47-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2615": {
                     "heading": "450.2615 Voting as class on proposed amendment. Sec. 615. (1) The holders of a class of outstanding shares of a corporation that is organize",
@@ -8188,8 +8459,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:01:47-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:56:50-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2631": {
                     "heading": "450.2631 Certificate of amendment; signing and execution; filing; contents. Sec. 631. (1) If an amendment to the articles of incorporation i",
@@ -8237,8 +8510,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:01:49-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:56:51-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2641": {
                     "heading": "450.2641 Integrating provisions of articles into single instrument; adoption of restated articles of incorporation; adoption before first me",
@@ -8286,8 +8561,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:01:50-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:56:53-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2642": {
                     "heading": "450.2642 Restated articles of incorporation; heading or introductory paragraph; designation; required statements; omitted provisions. Sec. 6",
@@ -8335,8 +8612,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:01:51-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:56:54-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2643": {
                     "heading": "450.2643 Restated articles of incorporation; signing, filing, and executing; effect. Sec. 643. (1) A majority of incorporators shall sign an",
@@ -8384,8 +8663,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:01:52-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:56:56-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2651": {
                     "heading": "450.2651 Abandonment of amendment; certificate. Rendered Thursday, September 24, 2026 Page 87 of 141 Michigan Compiled Laws Complete Through",
@@ -8433,8 +8714,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:01:54-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:56:58-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2701": {
                     "heading": "450.2701 Merger of domestic corporations; plan; contents; distributions. Sec. 701. (1) Two or more domestic corporations may merge into 1 of",
@@ -8482,8 +8765,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:01:55-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:57:00-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2703": {
                     "heading": "450.2703 Repealed. 2014, Act 557, Imd. Eff. Jan. 15, 2015 Rendered Thursday, September 24, 2026 Page 88 of 141 Michigan Compiled Laws Comple",
@@ -8544,8 +8829,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:01:56-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:57:01-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2706": {
                     "heading": "450.2706 Merger of domestic corporation with domestic or foreign corporation; conditions; consent; execution of certificate of merger; parti",
@@ -8593,8 +8880,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:01:58-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:57:03-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2707": {
                     "heading": "450.2707 Certificate of merger; signing and filing; contents; determining effectiveness. Sec. 707. (1) After a plan of merger is approved un",
@@ -8642,8 +8931,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:01:59-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:57:04-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2711": {
                     "heading": "450.2711 Merger of domestic corporation with subsidiary corporation; approval of plan of merger; mailing copy of plan to minority shareholde",
@@ -8691,8 +8982,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:02:00-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:57:06-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2712": {
                     "heading": "450.2712 Certificate of merger; execution and filing of certificate of merger by parent company; determination of effective date. Sec. 712. ",
@@ -8740,8 +9033,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:02:02-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:57:07-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2713": {
                     "heading": "450.2713 Subsidiary corporation as constituent corporation in merger; approval of shareholders or members. Sec. 713. (1) A subsidiary corpor",
@@ -8789,8 +9084,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:02:04-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:57:09-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2721": {
                     "heading": "450.2721 Repealed. 2014, Act 557, Imd. Eff. Jan. 15, 2015. Compiler's Notes: The repealed section pertained to effect of merger or consolida",
@@ -8877,8 +9174,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:02:05-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:57:10-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2731": {
                     "heading": "450.2731 Repealed. 2014, Act 557, Imd. Eff. Jan. 15, 2015. Compiler's Notes: The repealed section pertained to merger or consolidation of fo",
@@ -8988,8 +9287,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:02:09-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:57:12-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2736": {
                     "heading": "450.2736 Repealed. 2014, Act 557, Imd. Eff. Jan. 15, 2015. Compiler's Notes: The repealed section pertained to merger or consolidation of do",
@@ -9050,8 +9351,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:02:10-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:57:13-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2737": {
                     "heading": "450.2737 Repealed. 2014, Act 557, Imd. Eff. Jan. 15, 2015. Compiler's Notes: The repealed section pertained to effect of merger or consolida",
@@ -9112,8 +9415,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:02:11-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:57:15-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2745": {
                     "heading": "450.2745 Conversion of domestic corporation into business organization; requirements; effect; surviving business organization; liability for",
@@ -9161,8 +9466,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:02:13-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:57:16-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2746": {
                     "heading": "450.2746 Conversion of business organization into domestic corporation; requirements; effectiveness of certificate of conversion; surviving ",
@@ -9210,8 +9517,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:02:14-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:57:18-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2751": {
                     "heading": "450.2751 Actions by corporation; terms and conditions; consideration; \"consideration\" defined. Sec. 751. (1) A corporation may take any of t",
@@ -9259,8 +9568,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:02:15-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:57:20-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2753": {
                     "heading": "450.2753 Disposition of property and assets of corporation; disposal of all or substantially all of property; presumption that corporation r",
@@ -9363,8 +9674,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:02:19-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:57:22-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2801": {
                     "heading": "450.2801 Dissolution of corporation; methods; summary dissolution of corporation whose assets disposed of under court order in receivership ",
@@ -9412,8 +9725,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:02:20-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:57:23-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2803": {
                     "heading": "450.2803 Dissolution of corporation by action of incorporators or directors; conditions; certificate of dissolution. Sec. 803. (1) A corpora",
@@ -9461,8 +9776,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:02:22-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:57:25-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2804": {
                     "heading": "450.2804 Dissolution of corporation by action of shareholders or members; recommendation; exceptions; approval or authorization; notice; vot",
@@ -9510,8 +9827,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:02:23-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:57:27-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2805": {
                     "heading": "450.2805 Dissolution under agreement under MCL 450.2488; effectiveness. Sec. 805. Dissolution under an agreement under section 488 becomes e",
@@ -9608,8 +9927,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:02:25-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:57:30-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2815": {
                     "heading": "450.2815 Renewal of corporate existence. Sec. 815. A corporation whose term has expired may renew its corporate existence, if a proceeding u",
@@ -9657,8 +9978,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:02:27-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:57:31-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2817": {
                     "heading": "450.2817 Effect of filing certificate of revocation of dissolution or renewal of corporate existence; accrued penalty or liability; adoption",
@@ -9706,8 +10029,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:02:28-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:57:33-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2821": {
                     "heading": "450.2821 Action by attorney general for dissolution of corporation; grounds; other actions. Sec. 821. (1) The attorney general may bring an ",
@@ -9755,8 +10080,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:02:30-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:57:35-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2823": {
                     "heading": "450.2823 Dissolution of corporation by judgment in action brought in court; proof; action for dissolution of charitable purpose corporation.",
@@ -9804,8 +10131,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:02:31-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:57:36-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2825": {
                     "heading": "450.2825 Repealed. 2014, Act 557, Imd. Eff. Jan. 15, 2015. Compiler's Notes: The repealed section pertained to adjudging dissolution and liq",
@@ -9866,8 +10195,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:02:32-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:57:37-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2833": {
                     "heading": "450.2833 Dissolved corporation; continuation of corporate existence; conduct of affairs. Sec. 833. Except as a court may otherwise direct, a",
@@ -10037,8 +10368,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:02:37-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:57:39-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2842": {
                     "heading": "450.2842 Repealed. 2014, Act 557, Imd. Eff. Jan. 15, 2015. Compiler's Notes: The repealed section pertained to mailing notice to creditor of",
@@ -10099,8 +10432,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:02:39-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:57:40-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2843": {
                     "heading": "450.2843 Repealed. 2014, Act 557, Imd. Eff. Jan. 15, 2015. Compiler's Notes: The repealed section pertained to rejection of claim filed by c",
@@ -10161,8 +10496,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:02:40-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:57:42-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2855": {
                     "heading": "450.2855 Dissolution of corporation; applicable provisions. Sec. 855. (1) All of the following apply if a corporation is dissolved: (a) The ",
@@ -10210,8 +10547,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:02:42-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:57:43-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2861": {
                     "heading": "450.2861 Plan of reorganization; action by directors, shareholders, or members not required to put plan into effect. Sec. 861. A corporation",
@@ -10259,8 +10598,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:02:43-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:57:45-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2862": {
                     "heading": "450.2862 Powers of corporation under reorganization; issuing shares of capital stock and bonds for consideration specified in plan of reorga",
@@ -10308,8 +10649,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:02:45-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:57:46-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2863": {
                     "heading": "450.2863 Document filed or recorded to accomplish corporate purpose pursuant to plan of reorganization; making, execution, and acknowledgmen",
@@ -10357,8 +10700,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:02:46-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:57:47-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2864": {
                     "heading": "450.2864 Reversal or vacation of reorganization plan; filing of other or further certificates or documents; effect; fees. Sec. 864. (1) If a",
@@ -10406,8 +10751,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:02:48-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:57:49-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2901": {
                     "heading": "450.2901 Report of domestic corporation; contents; electronic transmission; distribution to shareholder, member, or director. Sec. 901. (1) ",
@@ -10510,8 +10857,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:02:51-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:57:51-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2913": {
                     "heading": "450.2913 Destruction or disposal of certain records. Sec. 913. A county clerk may destroy the copies of any corporate documents of a domesti",
@@ -10621,8 +10970,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:02:54-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:57:53-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2923": {
                     "heading": "450.2923 Extension of time for filing report; reporting failure or neglect under MCL 450.2922, 450.2931, or 450.2932; action by attorney gen",
@@ -10670,8 +11021,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:02:56-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:57:54-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2924": {
                     "heading": "450.2924 Annual reports due or deficient prior to date of act; penalties. Sec. 924. Annual reports due or deficient prior to the date of thi",
@@ -10768,8 +11121,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:02:58-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:57:56-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2931": {
                     "heading": "450.2931 Wilful false statement in report; additional penalty. Sec. 931. If a domestic or foreign corporation which is required to file a re",
@@ -10866,8 +11221,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:03:01-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:57:57-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "450.2935": {
                     "heading": "450.2935 Repealed. 2014, Act 557, Imd. Eff. Jan. 15, 2015. Compiler's Notes: The repealed section pertained to authorizing, signing, or maki",
@@ -13717,7 +14074,7 @@
         },
         "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-Act-59-of-1978.pdf": {
             "designation": "MCL",
-            "read_at": "2026-10-02T13:05:11-07:00",
+            "read_at": "2026-10-11T16:51:43-07:00",
             "sections": {
                 "559.101": {
                     "heading": "559.101 Short title. Sec. 1. This act shall be known and may be cited as the \"condominium act\". History: 1978, Act 59, Eff. July 1, 1978",
@@ -13863,8 +14220,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:05:14-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:51:44-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.104": {
                     "heading": "559.104 Definitions; C. Sec. 4. (1) \"Condominium project\" or \"project\" means a plan or project consisting of not less than 2 condominium uni",
@@ -13912,8 +14271,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:05:16-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:51:45-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.105": {
                     "heading": "559.105 Definitions; C. Sec. 5. (1) \"Contractable condominium\" means a condominium project from which any portion of the submitted land or b",
@@ -13961,8 +14322,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:05:17-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:51:47-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.106": {
                     "heading": "559.106 Definitions; C to G. Sec. 6. Rendered Friday, September 25, 2026 Page 2 of 61 Michigan Compiled Laws Complete Through PA 103 of 2026",
@@ -14010,8 +14373,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:05:18-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:51:48-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.107": {
                     "heading": "559.107 Definitions; L to M. Sec. 7. (1) \"Leasehold condominium\" means a condominium project in which each co-owner owns an estate for years",
@@ -14059,8 +14424,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:05:21-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:51:50-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.109": {
                     "heading": "559.109 Definitions; P. Sec. 9. (1) \"Percentage of value\" means the percentage assigned to each condominium unit in the condominium master d",
@@ -14108,8 +14475,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:05:22-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:51:51-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.110": {
                     "heading": "559.110 Definitions; R to T. Sec. 10. (1) \"Record\" means to record pursuant to the laws of this state relating to the recording of deeds exc",
@@ -14157,8 +14526,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:05:23-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:51:53-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.111": {
                     "heading": "559.111 Offering residential condominium for sale; compliance with occupational code required. Sec. 11. A residential condominium in this st",
@@ -14304,8 +14675,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:05:28-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:51:55-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.131": {
                     "heading": "559.131 Condominium project containing convertible area; contents of master deed. Sec. 31. If the condominium project contains any convertib",
@@ -14353,8 +14726,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:05:29-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:51:57-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.132": {
                     "heading": "559.132 Expandable condominium project; contents of master deed. Sec. 32. If the condominium project is an expandable condominium project, t",
@@ -14402,8 +14777,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:05:30-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:51:58-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.133": {
                     "heading": "559.133 Contractable condominium project; contents of master deed. Sec. 33. If the condominium project is a contractable condominium project",
@@ -14451,8 +14828,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:05:31-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:52:00-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.134": {
                     "heading": "559.134 Leasehold condominium project; lease terms; required contents of master deed; termination of co-owner's leasehold interest by lessor",
@@ -14500,8 +14879,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:05:33-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:52:01-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.135": {
                     "heading": "559.135 Easements; creation; description; contents. Sec. 35. Where fulfillment of the purposes of sections 31, 32, 33 or any other sections ",
@@ -14549,8 +14930,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:05:34-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:52:03-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.136": {
                     "heading": "559.136 Addition of undivided interests in land as common elements; tenancy of coowners; condominium unit on lands prohibited; description i",
@@ -14598,8 +14981,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:05:35-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:52:05-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.137": {
                     "heading": "559.137 Allocation to condominium unit of undivided interest in common elements proportionate to percentage of value assigned; statement, ta",
@@ -14647,8 +15032,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:05:37-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:52:06-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.138": {
                     "heading": "559.138 Creation of condominium units within convertible or additional lands; allocation of interests in common elements; amended master dee",
@@ -14696,8 +15083,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:05:38-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:52:08-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.139": {
                     "heading": "559.139 Assignment and reassignment of limited common elements; application; amendment to master deed. Sec. 39. (1) Assignments and reassign",
@@ -14745,8 +15134,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:05:39-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:52:09-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.140": {
                     "heading": "559.140 Easement for encroachment. Sec. 40. To the extent that a condominium unit or common element encroaches on any other condominium unit",
@@ -14794,8 +15185,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:05:41-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:52:11-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.141": {
                     "heading": "559.141 Conversion of convertible area into condominium units or common elements; amendment; identifying number; allocating portion of undiv",
@@ -14843,8 +15236,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:05:42-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:52:12-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.143": {
                     "heading": "559.143 Expansion, contraction, or conversion of land or space; time of occurrence; consolidating master deed. Sec. 43. An expansion, contra",
@@ -14892,8 +15287,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:05:44-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:52:14-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.144": {
                     "heading": "559.144 Transferable easement as to common elements for purpose of making improvements. Sec. 44. Subject to any restrictions the condominium",
@@ -14990,8 +15387,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:05:46-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:52:15-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.146": {
                     "heading": "559.146 Restrictions and covenants. Sec. 46. The developer or a co-owner may impose reasonable restrictions or covenants running with the la",
@@ -15035,12 +15434,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "corp_structure/governing_hierarchy": {
+                            "verdict": "proposed",
+                            "reason": "Additional restrictions and covenants imposed by the developer or a co-owner must be consistent with the condominium documents and not prohibited by law, which ranks them below both.",
+                            "at": "2026-10-11T16:52:20-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:05:48-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:52:17-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.147": {
                     "heading": "559.147 Improvements or alterations by co-owners. Sec. 47. (1) Subject to the prohibitions and restrictions in the condominium documents, a ",
@@ -15139,12 +15546,25 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "architectural/approval_authority": {
+                            "verdict": "proposed",
+                            "reason": "Lets co-owners make disability-access modifications despite condominium document restrictions, conditioned on code compliance, safety and aesthetic conformity, and lets the association require removal in stated cases.",
+                            "at": "2026-10-11T16:52:24-07:00"
+                        },
+                        "corp_structure/governing_hierarchy": {
+                            "verdict": "proposed",
+                            "reason": "Provides that the statutory right to make disability-related modifications applies notwithstanding prohibitions and restrictions in the condominium documents.",
+                            "at": "2026-10-11T16:52:24-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:05:53-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:52:20-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.148": {
                     "heading": "559.148 Relocation of boundaries between adjoining condominium units. Sec. 48. (1) If the condominium documents expressly permit the relocat",
@@ -15192,8 +15612,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:05:55-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:52:24-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.149": {
                     "heading": "559.149 Subdivision of condominium units. Sec. 49. (1) If the condominium documents expressly permit the subdivision of any condominium unit",
@@ -15241,8 +15663,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:05:57-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:52:26-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.150": {
                     "heading": "559.150 Termination of condominium project or amendment of master deed by developer. Sec. 50. If there is no co-owner other than the develop",
@@ -15339,8 +15763,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:05:59-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:52:28-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.152": {
                     "heading": "559.152 Advisory committee of nondeveloper co-owners; establishment; meeting with condominium project board of directors; cessation; right t",
@@ -15388,8 +15814,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:06:00-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:52:29-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.153": {
                     "heading": "559.153 Bylaws governing administration of condominium project; amendments; recording. Sec. 53. The administration of a condominium project ",
@@ -15556,8 +15984,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:06:09-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:52:31-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.156": {
                     "heading": "559.156 Bylaws; permissible provisions. Sec. 56. Rendered Friday, September 25, 2026 Page 19 of 61 Michigan Compiled Laws Complete Through P",
@@ -15605,8 +16035,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:06:11-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:52:33-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.156a": {
                     "heading": "559.156a Displaying United States flag on condominium unit; applicability of section. Sec. 56a. A developer or association of co-owners shal",
@@ -15758,8 +16190,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:06:15-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:52:34-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.159": {
                     "heading": "559.159 Submission of property with mortgage of record. Sec. 59. Property upon which there is a mortgage of record shall not be submitted to",
@@ -16150,8 +16584,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:06:29-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:52:37-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.167": {
                     "heading": "559.167 Change in condominium project; amendment; replat of condominium subdivision plan; right of withdrawal; reversion of undeveloped land",
@@ -16199,8 +16635,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:06:31-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:52:38-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.168": {
                     "heading": "559.168 Availability of condominium documents. Sec. 68. An association of co-owners shall keep current copies of the master deed, all amendm",
@@ -16371,8 +16809,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:06:36-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:52:40-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.171a": {
                     "heading": "559.171a Rules applicable to condominium project not served by public water and public sewers; submission of plan to department of public he",
@@ -16420,8 +16860,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:06:37-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:52:41-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.172": {
                     "heading": "559.172 Establishment of condominium project; sale of condominium unit before master deed recorded prohibited; exception; substantial failur",
@@ -16469,8 +16911,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:06:39-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:52:43-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.172a": {
                     "heading": "559.172a Recordation of master deed; creation of time-share unit; amendment of documents as material alteration. Sec. 72a. If the master dee",
@@ -16518,8 +16962,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:06:40-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:52:44-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.172b": {
                     "heading": "559.172b Air space over fee. Sec. 72b. (1) A condominium project may be established for property consisting of a separate legal parcel in sp",
@@ -16567,8 +17013,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:06:42-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:52:47-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.173": {
                     "heading": "559.173 Recordation of master deed and amendment; certification by treasurer; filing copy of master deed with local supervisor or assessing ",
@@ -16616,8 +17064,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:06:43-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:52:48-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.174": {
                     "heading": "559.174 Delivery and retention of condominium subdivision plan; recordation of consolidating master deed. Sec. 74. (1) The condominium subdi",
@@ -16714,8 +17164,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:06:46-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:52:50-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.181a": {
                     "heading": "559.181a Promotional material; labeling structure or improvement “need not be built.” Sec. 81a. If any structure or improvement proposed in ",
@@ -16763,8 +17215,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:06:47-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:52:51-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.182": {
                     "heading": "559.182 Repealed. 1982, Act 538, Imd. Eff. Jan. 17, 1983. Compiler's Notes: The repealed section pertained to escrow account and escrow agen",
@@ -16825,8 +17279,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:06:49-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:52:52-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.184": {
                     "heading": "559.184 Section inapplicable to business condominium unit; withdrawal from signed purchase agreement; depositing and retaining funds in escr",
@@ -16874,8 +17330,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:06:50-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:52:55-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.184a": {
                     "heading": "559.184a Providing copies of listed documents to prospective purchaser of condominium unit; amendment to purchase agreement and condominium ",
@@ -16978,8 +17436,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:06:54-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:52:58-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.188": {
                     "heading": "559.188 Offering for sale and entering into purchase agreement with respect to condominium unit proposed to be included within additional la",
@@ -17027,8 +17487,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:06:55-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:53:03-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.189": {
                     "heading": "559.189 Repealed. 1982, Act 538, Imd. Eff. Jan. 17, 1983. Compiler's Notes: The repealed section pertained to documents to be provided prosp",
@@ -17302,8 +17764,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:07:07-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:53:04-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.203a": {
                     "heading": "559.203a Repealed. 1983, Act 113, Imd. Eff. July 12, 1983. Compiler's Notes: The repealed section pertained to the release of escrow funds.",
@@ -17364,8 +17828,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:07:09-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:53:06-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.204": {
                     "heading": "559.204 Conversion condominium project; notice; termination of tenancy. Sec. 104. (1) Except for the requirements of subsection (2), this se",
@@ -17413,8 +17879,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:07:10-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:53:07-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.204a": {
                     "heading": "559.204a Terminating tenancy of certain persons without cause prohibited; criteria; notice. Sec. 104a. The tenancy of a person who meets all",
@@ -17462,8 +17930,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:07:11-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:53:09-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.204b": {
                     "heading": "559.204b Definitions; applicability of section; notice of right to elect extended lease arrangement; election; extended lease arrangement pr",
@@ -17511,8 +17981,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:07:13-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:53:11-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.204c": {
                     "heading": "559.204c Repealed. 1985, Act 183, Imd. Eff. Dec. 18, 1985. Compiler's Notes: The repealed section pertained to loans to developers of qualif",
@@ -17573,8 +18045,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:07:14-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:53:13-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.204e": {
                     "heading": "559.204e Legislative intent; examination of relevant information; recommendation. Sec. 104e. It is the intent of the legislature to enable c",
@@ -17622,8 +18096,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:07:15-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:53:14-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.205": {
                     "heading": "559.205 Reserve fund. Sec. 105. A reserve fund for major repairs and replacement of common elements shall be maintained by the associations ",
@@ -17791,8 +18267,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:07:26-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:53:16-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.208": {
                     "heading": "559.208 Assessment lien; priority; foreclosure; bid; actions; receiver. Sec. 108. (1) Sums assessed to a co-owner by the association of co-o",
@@ -17836,12 +18314,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "assessments/general_and_notices": {
+                            "verdict": "proposed",
+                            "reason": "Sets out that unpaid assessments, interest, late charges, fees and fines form a lien with stated priority, and requires a recorded notice of lien served by first-class mail at least 10 days before foreclosure.",
+                            "at": "2026-10-11T16:53:20-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:07:27-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:53:18-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.209": {
                     "heading": "559.209 Liability for torts. Sec. 109. Neither the association of co-owners nor the co-owners, other than the developer, shall be liable for",
@@ -18175,8 +18661,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:07:40-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:53:20-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.221": {
                     "heading": "559.221 Mobile home condominium project; establishment, operation, and regulation; compliance. Sec. 121. Rendered Friday, September 25, 2026",
@@ -18224,8 +18712,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:07:43-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:53:21-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.222": {
                     "heading": "559.222 Mobile home condominium project; disclosure. Sec. 122. The developer of a mobile home condominium project shall disclose to a prospe",
@@ -18328,8 +18818,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:07:48-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:53:23-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.222b": {
                     "heading": "559.222b Extended lease arrangement. Sec. 122b. (1) A developer shall notify each existing qualified senior citizen, at the same time notice",
@@ -18377,8 +18869,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:07:49-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:53:24-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.223": {
                     "heading": "559.223 Mobile home condominium project; leasing agreements. Sec. 123. A developer or an affiliate of a developer shall not develop a mobile",
@@ -18475,8 +18969,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:07:52-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:53:26-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.227": {
                     "heading": "559.227 Compliance by developer of mobile home condominium; prohibited requirements. Sec. 127. A developer of a mobile home condominium shal",
@@ -18573,8 +19069,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:07:55-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:53:27-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.232": {
                     "heading": "559.232 Construction lien; limitations. Sec. 132. A construction lien otherwise arising under the construction lien act, 1980 PA 497, MCL 57",
@@ -18622,8 +19120,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:07:57-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:53:29-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.233": {
                     "heading": "559.233 Eminent domain. Sec. 133. (1) If any portion of the common elements is taken by eminent domain, the award therefor shall be allocate",
@@ -18671,8 +19171,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:07:59-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:53:31-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.234": {
                     "heading": "559.234 Recreational facilities and other amenities; compliance. Sec. 134. Recreational facilities and other amenities, whether on condomini",
@@ -18769,8 +19271,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:08:01-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:53:32-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.236": {
                     "heading": "559.236 Repealed. 1982, Act 538, Imd. Eff. Jan. 17, 1983. Compiler's Notes: The repealed section pertained to assumption of written contract",
@@ -18942,8 +19446,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:08:07-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:53:34-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.241": {
                     "heading": "559.241 Law, ordinance, or regulation of local unit of government; limitations. Sec. 141. (1) A condominium project shall comply with applic",
@@ -18991,8 +19497,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:08:08-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:53:36-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.242": {
                     "heading": "559.242 Promulgation of rules, forms, and orders; definition of terms. Sec. 142. The administrator may promulgate rules, forms, and orders a",
@@ -19149,8 +19657,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:08:14-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:53:37-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.250": {
                     "heading": "559.250 Discretionary powers of administrator; exercise. Sec. 150. The discretionary powers granted to the administrator under sections 151 ",
@@ -19309,8 +19819,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:08:19-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:53:40-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.259": {
                     "heading": "559.259 Injunction. Sec. 159. In addition to any other penalty or remedy, the prosecuting attorney of the county in which the property is lo",
@@ -19420,8 +19932,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:08:23-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:53:41-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.271": {
                     "heading": "559.271 Repeal of MCL 559.1 to 559.31. Sec. 171. Act No. 229 of the Public Acts of 1963, as amended, being sections 559.1 to 559.31 of the C",
@@ -19567,8 +20081,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:08:27-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:53:42-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.274": {
                     "heading": "559.274 Repealed. 2002, Act 283, Imd. Eff. May 9, 2002. Compiler's Notes: The repealed section pertained to request to administrator to act ",
@@ -19629,8 +20145,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:08:29-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:53:44-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "559.276": {
                     "heading": "559.276 Statute of limitations. Sec. 176. (1) The following limitations apply in a cause of action arising out of the development or constru",
@@ -19678,8 +20196,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:08:30-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:53:46-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 }
             }
         },
@@ -19879,8 +20399,498 @@
             "sections": []
         },
         "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-Act-327-of-1931": {
+            "kind": "contents",
             "designation": "MCL",
-            "read_at": "2026-10-06T18:02:46-07:00",
+            "read_at": "2026-10-11T16:58:02-07:00",
+            "contents": {
+                "450.99": {
+                    "title": "Section Cooperative plan; definition; allocation of reserved earnings; cooperative corporations; use of term “cooperative,”“co-op,” or variation thereof",
+                    "title_hash": "6e4ef74b217c04ec9580316b1a3e71f59879b13d",
+                    "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-450-99",
+                    "screened": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "candidates": [
+                        "corp_structure/entity_type"
+                    ]
+                },
+                "450.100": {
+                    "title": "Section Cooperative corporations; shares of stock, contents",
+                    "title_hash": "f596295997a8ae7479659d4739426c048d33ed82",
+                    "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-450-100",
+                    "screened": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "candidates": []
+                },
+                "450.101": {
+                    "title": "Section Cooperative corporations; shareholders' powers; directors, election, term, number; voting",
+                    "title_hash": "7cf3298db81d814e9d471818ae3cbd3f843889fe",
+                    "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-450-101",
+                    "screened": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "candidates": [
+                        "election/quorum",
+                        "election/candidate_eligibility"
+                    ]
+                },
+                "450.102": {
+                    "title": "Section Cooperative corporations; membership, regulations",
+                    "title_hash": "f456ad7770c9abc496eb4f19c014c129639f9993",
+                    "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-450-102",
+                    "screened": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "candidates": [
+                        "rules/amendment_procedures"
+                    ]
+                },
+                "450.103": {
+                    "title": "Section Cooperative corporations; amendments to articles",
+                    "title_hash": "14cce12e4d7106a33e28c1bc8a18107791e6c0f4",
+                    "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-450-103",
+                    "screened": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "candidates": [
+                        "corp_structure/governing_hierarchy"
+                    ]
+                },
+                "450.104": {
+                    "title": "Section Cooperative corporations; reserve funds, investment; shareholders, vote",
+                    "title_hash": "6fb5015f5e0b56221ba086917ed49e57b0eb588b",
+                    "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-450-104",
+                    "screened": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "candidates": [
+                        "reserves/funding_standard"
+                    ]
+                },
+                "450.105": {
+                    "title": "Section Cooperative corporations; purchase of business; payment, methods",
+                    "title_hash": "455a5914062c604a36c785cc12773460d1208f48",
+                    "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-450-105",
+                    "screened": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "candidates": []
+                },
+                "450.106": {
+                    "title": "Section Cooperative corporations; distribution of dividends; reserves; distribution of cooperative dividends; determining annual privilege fee",
+                    "title_hash": "267967032bb783b386d180368577abd50cdb2208",
+                    "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-450-106",
+                    "screened": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "candidates": [
+                        "reserves/funding_standard",
+                        "assessments/regular_assessment_procedures"
+                    ]
+                },
+                "450.107": {
+                    "title": "Section Cooperative corporations; surplus earnings, distribution; failure, penalty",
+                    "title_hash": "0ef4920de5e0fa4a3156e976d5ff64e506cfddc8",
+                    "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-450-107",
+                    "screened": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "candidates": []
+                },
+                "450.108": {
+                    "title": "Section Cooperative corporations; dealing in commodities; contracts, agreements",
+                    "title_hash": "6f01e04a2c0bf9a3938efb1dd532349f326bf0cc",
+                    "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-450-108",
+                    "screened": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "candidates": []
+                },
+                "450.109": {
+                    "title": "Section Cooperative corporations; breach of contract; encouragement prohibited; penalty",
+                    "title_hash": "30021e6ca258869379417bded8d223edad3c81eb",
+                    "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-450-109",
+                    "screened": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "candidates": []
+                }
+            },
             "sections": {
                 "450.1-450.61": {
                     "heading": "Section 450.1-450.61 Section Repealed. 1951, Act 239, Eff. Sept. 28, 1951;-1962, Act 174, Eff. Jan. 1, 1964;-1967, Act 67, Eff. Nov. 2, 1967",

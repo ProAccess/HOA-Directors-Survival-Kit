@@ -3,7 +3,7 @@
     "documents": {
         "https://ndlegis.gov/cencode/t10c33.pdf": {
             "designation": "N.D. Cent. Code",
-            "read_at": "2026-10-02T12:07:13-07:00",
+            "read_at": "2026-10-11T18:51:34-07:00",
             "sections": {
                 "10-33-01": {
                     "heading": "10-33-01. Definitions. For the purposes of this chapter, unless the context otherwise requires: 1. \"Activity\" or \"activities\" means, in a co",
@@ -51,8 +51,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:07:13-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:51:35-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-01.1": {
                     "heading": "10-33-01.1. Legal recognition of electronic records and electronic signatures. For purposes of this chapter: 1. A record or signature may no",
@@ -149,8 +151,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:07:17-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:51:36-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-01.3": {
                     "heading": "10-33-01.3. Reservation of legislative right. The legislative assembly reserves the right to amend or repeal the provisions of this chapter.",
@@ -466,12 +470,25 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "corp_structure/entity_type": {
+                            "verdict": "proposed",
+                            "reason": "Requires articles to state the corporation is incorporated under the nonprofit corporation chapter and sets a default general purpose of lawful nonprofit activity.",
+                            "at": "2026-10-11T18:51:43-07:00"
+                        },
+                        "corp_structure/governing_hierarchy": {
+                            "verdict": "proposed",
+                            "reason": "Sets which statutory default provisions govern unless modified by the articles alone, or by the articles or bylaws.",
+                            "at": "2026-10-11T18:51:43-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:07:39-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:51:38-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-07": {
                     "heading": "10-33-07. Private foundations - Provisions considered contained in articles. 1. The articles of incorporation of a corporation that is a pri",
@@ -519,8 +536,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:07:40-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:51:43-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-08": {
                     "heading": "10-33-08. Filing of articles of incorporation. An original of the articles of incorporation must be filed with the secretary of state. If th",
@@ -666,8 +685,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:07:45-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:51:45-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-11": {
                     "heading": "10-33-11. Reserved name. 1. The exclusive right to the use of a corporate name otherwise permitted by section 10-33-10 may be reserved by an",
@@ -715,8 +736,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:07:47-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:51:47-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-12": {
                     "heading": "10-33-12. Registered office - Registered agent. A corporation shall continuously maintain a registered agent in this state as provided by ch",
@@ -862,8 +885,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:07:52-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:51:48-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-15": {
                     "heading": "10-33-15. Procedure for amendment of articles. 1. A majority of incorporators may amend the articles by written action if no directors are n",
@@ -911,8 +936,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:07:53-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:51:50-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-16": {
                     "heading": "10-33-16. Articles of amendment. When an amendment has been adopted, articles of amendment must be prepared that contain: 1. The name of the",
@@ -1009,8 +1036,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:07:59-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:51:52-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-18": {
                     "heading": "10-33-18. Filing articles of amendment. An original of the articles of amendment must be filed with the secretary of state. If the secretary",
@@ -1058,8 +1087,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:08:00-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:51:53-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-19": {
                     "heading": "10-33-19. Effective date of articles of amendment. The articles of amendment are effective upon acceptance by the secretary of state or at a",
@@ -1156,8 +1187,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:08:03-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:51:55-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-21": {
                     "heading": "10-33-21. General powers. 1. A corporation has the powers set forth in this section, subject to any limitations provided in any other statut",
@@ -1205,8 +1238,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:08:05-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:51:56-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-26": {
                     "heading": "10-33-26. A corporation may establish committees of the board of directors, elect or appoint persons to the committees, and define their dut",
@@ -1254,8 +1289,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:08:06-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:51:58-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-22": {
                     "heading": "10-33-22. Corporate seal. A corporation may, but need not, have a corporate seal. The use or nonuse of a corporate seal does not affect the ",
@@ -1352,8 +1389,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:08:09-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:51:59-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-24": {
                     "heading": "10-33-24. Unauthorized assumption of corporate powers - Liability. All persons who assume to act as a corporation without authority are join",
@@ -1450,8 +1489,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:08:12-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:52:01-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-27": {
                     "heading": "10-33-27. Board. 1. The activities and affairs of a corporation must be managed by or under the direction of a board. a. All directors are e",
@@ -1548,8 +1589,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:08:16-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:52:04-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-29": {
                     "heading": "10-33-29. Qualifications and election of directors. Directors must be individuals. The method of election and any additional qualifications ",
@@ -1657,8 +1700,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:08:23-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:52:05-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-31": {
                     "heading": "10-33-31. Acts not void or voidable. The expiration of a director's term with or without the election of a qualified successor does not make",
@@ -1951,8 +1996,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:08:32-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:52:07-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-37": {
                     "heading": "10-33-37. Removal of directors by judicial proceeding. 1. The district court of the county in which the principal executive office of a corp",
@@ -2000,8 +2047,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:08:34-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:52:08-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-45": {
                     "heading": "10-33-45. Standard of conduct for directors. 1. A director shall discharge the duties of the position of director in good faith, in a manner",
@@ -2119,8 +2168,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:08:40-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:52:11-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-39": {
                     "heading": "10-33-39. Board meetings. 1. Meetings of the board may be held from time to time as provided in the articles or bylaws at any place within o",
@@ -2298,8 +2349,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:08:50-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:52:14-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-42": {
                     "heading": "10-33-42. Act of the board. The board shall take action by the affirmative vote of a majority of directors with voting rights present and en",
@@ -2392,12 +2445,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "fiduciary/liability_exposure": {
+                            "verdict": "proposed",
+                            "reason": "States that a director who does not sign or consent to a written board action has no liability for the action taken.",
+                            "at": "2026-10-11T18:52:19-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:08:54-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:52:16-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-44": {
                     "heading": "10-33-44. Board committees. 1. A resolution approved by the affirmative vote of a majority of the directors currently holding office may est",
@@ -2745,8 +2806,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:09:16-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:52:19-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-50": {
                     "heading": "10-33-50. Duties of officers and agents. Unless the articles, bylaws, or a resolution adopted by the board, which is not inconsistent with t",
@@ -3001,8 +3064,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:09:25-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:52:21-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-55": {
                     "heading": "10-33-55. Delegation by officers. Unless prohibited by the articles or bylaws or by a resolution adopted by the board, an officer elected or",
@@ -3154,8 +3219,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:09:32-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:52:22-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-58": {
                     "heading": "10-33-58. Membership certificates. A corporation may issue certificates showing membership in the corporation. In lieu of a membership certi",
@@ -3744,12 +3811,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "meetings/notice_requirement": {
+                            "verdict": "proposed",
+                            "reason": "Requires notice to voting members at least five days (unless otherwise fixed) and not more than fifty days before a member meeting, specifying required contents, waiver, and exceptions.",
+                            "at": "2026-10-11T18:52:27-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:10:07-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:52:24-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-69": {
                     "heading": "10-33-69. Record date - Determining members entitled to notice and vote. 1. The board may fix a date not more than fifty days, or a shorter ",
@@ -3797,8 +3872,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:10:10-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:52:27-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-70": {
                     "heading": "10-33-70. Members' list for meeting. 1. After fixing a record date for notice of and voting at a meeting, a corporation shall prepare an alp",
@@ -3842,12 +3919,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "Requires the corporation to prepare a members' list for each meeting and make it available for member inspection and copying on written demand, with court remedies if refused.",
+                            "at": "2026-10-11T18:52:31-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:10:12-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:52:30-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-71": {
                     "heading": "10-33-71. Right to vote. Unless the articles or bylaws provide otherwise, each member with voting rights is entitled to one vote on each mat",
@@ -3940,12 +4025,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "corp_structure/governing_hierarchy": {
+                            "verdict": "proposed",
+                            "reason": "States that articles or bylaws requiring a larger vote than the chapter control over the statutory default member-vote threshold.",
+                            "at": "2026-10-11T18:52:36-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:10:15-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:52:31-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-72.1": {
                     "heading": "10-33-72.1. Contractual requirement to submit a matter to the members. A corporation may agree to submit a matter to its members whether or ",
@@ -4042,8 +4135,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:10:18-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:52:36-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-74": {
                     "heading": "10-33-74. Member action by ballot. 1. Except as provided in subsection 5 and unless prohibited or limited by the articles or bylaws, an acti",
@@ -4271,8 +4366,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:10:27-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:52:37-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-78": {
                     "heading": "10-33-78. Acceptance of member act by the corporation. 1. If the name signed on a vote, consent, waiver, or proxy appointment corresponds to",
@@ -4316,12 +4413,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "election/ballot_requirements": {
+                            "verdict": "proposed",
+                            "reason": "Sets when the corporation may accept or reject a member's signed vote or proxy based on signature and signatory authority, and makes good-faith tabulation decisions valid.",
+                            "at": "2026-10-11T18:52:42-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:10:29-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:52:38-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-79": {
                     "heading": "10-33-79. Voting agreements. 1. To the extent permitted in the articles or bylaws, two or more members may provide for how they will vote by",
@@ -4478,8 +4583,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:10:35-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:52:43-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-82": {
                     "heading": "10-33-82. Loans - Guarantees - Suretyship. 1. Except as provided in subsection 2, a corporation may lend money to, guarantee or pledge its a",
@@ -4701,8 +4808,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:10:49-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:52:44-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-87": {
                     "heading": "10-33-87. Plan approval. 1. A plan of merger or consolidation must be approved and adopted by each constituent corporation as provided in th",
@@ -4750,8 +4859,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:10:51-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:52:46-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-88": {
                     "heading": "10-33-88. Articles of merger or consolidation - Certificate. 1. Upon receiving the approval required by section 10-33-87 and after complianc",
@@ -4799,8 +4910,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:10:52-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:52:47-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-89": {
                     "heading": "10-33-89. Abandonment. 1. After a plan of merger or consolidation has been approved by each constituent corporation under section 10-33-87 a",
@@ -4848,8 +4961,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:10:53-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:52:49-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-90": {
                     "heading": "10-33-90. Effective date of merger or consolidation - Effect. 1. A merger or consolidation is effective when the articles of merger or conso",
@@ -4897,8 +5012,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:10:55-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:52:50-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-91": {
                     "heading": "10-33-91. Continuance of corporate authority. When an act or instrument is considered necessary or appropriate to evidence the vesting of pr",
@@ -4995,8 +5112,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:10:57-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:52:52-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-93": {
                     "heading": "10-33-93. Merger of corporation conducting activities as a hospital with a corporation organized for profit - Retention of property tax stat",
@@ -5044,8 +5163,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:10:59-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:52:53-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-94": {
                     "heading": "10-33-94. Transfer of assets - When permitted. 1. A corporation may sell, lease, transfer, dispose of, or grant a security interest in all o",
@@ -5093,8 +5214,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:11:00-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:52:55-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-95": {
                     "heading": "10-33-95. Certain assets not to be diverted. If a corporation dissolves, merges, substantially changes the use or purposes for which the cor",
@@ -5240,8 +5363,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:11:04-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:52:56-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-98": {
                     "heading": "10-33-98. Voluntary dissolution by board and members with voting rights. 1. A corporation may be dissolved by the board and members with vot",
@@ -5289,8 +5414,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:11:06-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:52:58-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-99": {
                     "heading": "10-33-99. Filing notice of intent to dissolve - Effect. 1. If dissolution of the corporation is approved under section 10-33-98, the corpora",
@@ -5338,8 +5465,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:11:07-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:53:00-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-100": {
                     "heading": "10-33-100. Procedure in dissolution. 1. When a notice of intent to dissolve has been filed with the secretary of state, the board, or the of",
@@ -5387,8 +5516,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:11:08-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:53:01-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-101": {
                     "heading": "10-33-101. Dissolution procedure for corporations that give notice to creditors and claimants. When a notice of intent to dissolve has been ",
@@ -5436,8 +5567,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:11:10-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:53:03-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-102": {
                     "heading": "10-33-102. Dissolution procedure for corporations that do not give notice to creditors and claimants. When a notice of intent to dissolve ha",
@@ -5485,8 +5618,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:11:12-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:53:05-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-103": {
                     "heading": "10-33-103. Filing of articles of dissolution - Effective date of dissolution - Certificate of dissolution. 1. An original of the articles of",
@@ -5534,8 +5669,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:11:13-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:53:06-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-104": {
                     "heading": "10-33-104. Revocation of dissolution proceedings. 1. As provided in this section, dissolution proceedings begun under section 10-33-98 may b",
@@ -5583,8 +5720,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:11:15-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:53:08-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-105": {
                     "heading": "10-33-105. Distribution of assets. 1. In performing the duties under section 10-33-100, the board, or the officers acting under the directio",
@@ -5632,8 +5771,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:11:16-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:53:09-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-106": {
                     "heading": "10-33-106. Supervised voluntary dissolution. After the notice of intent to dissolve has been filed with the secretary of state and before a ",
@@ -5730,8 +5871,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:11:20-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:53:11-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-108": {
                     "heading": "10-33-108. Procedure in involuntary or supervised voluntary dissolution. 1. In dissolution proceedings the court may issue injunctions, appo",
@@ -5779,8 +5922,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:11:21-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:53:12-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-109": {
                     "heading": "10-33-109. Qualifications of receivers - Powers. 1. A receiver must be an individual or organization authorized to transact business or cond",
@@ -5877,8 +6022,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:11:24-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:53:14-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-111": {
                     "heading": "10-33-111. Discontinuance of dissolution proceedings. The involuntary or supervised voluntary dissolution of a corporation must be discontin",
@@ -6122,8 +6269,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:11:31-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:53:15-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-116": {
                     "heading": "10-33-116. Right to sue or defend after dissolution. After a corporation has been dissolved, any of its former officers, directors, or membe",
@@ -6269,8 +6418,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:11:35-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:53:17-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-119": {
                     "heading": "10-33-119. Effect of extension. Filing with the secretary of state of articles of amendment extending the period of duration of a corporatio",
@@ -6318,8 +6469,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:11:37-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:53:18-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-120": {
                     "heading": "10-33-120. Service of process on corporation, foreign corporation, and nonresident directors. Any process, notice, or demand required or per",
@@ -6416,8 +6569,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:11:39-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:53:20-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-122": {
                     "heading": "10-33-122. Attorney general - Notice to - Waiting period. 1. Except as provided in subsection 7, the following corporations shall notify the",
@@ -6465,8 +6620,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:11:41-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:53:21-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-123": {
                     "heading": "10-33-123. Powers of attorney general. 1. When it appears to the attorney general it is in the public interest that an investigation should ",
@@ -6514,8 +6671,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:11:43-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:53:23-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-124": {
                     "heading": "10-33-124. Certified nonprofit development corporation - Application. 1. For the purposes of this section: a. \"Certified nonprofit developme",
@@ -6563,8 +6722,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:11:44-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:53:24-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-125": {
                     "heading": "10-33-125. Foreign corporation - Governing law. 1. Subject to the constitution of this state, the laws of the jurisdiction under which a for",
@@ -6612,8 +6773,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:11:45-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:53:26-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-126": {
                     "heading": "10-33-126. Foreign corporation - Name. A foreign corporation may apply for a certificate of authority under any name that would be available",
@@ -6759,8 +6922,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:11:50-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:53:28-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-129": {
                     "heading": "10-33-129. Foreign corporation - Issuance of certificate of authority. If the secretary of state finds that an application for a certificate",
@@ -6857,8 +7022,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:11:52-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:53:29-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-131": {
                     "heading": "10-33-131. Foreign corporation - Registered agent - Registered office. A foreign corporation authorized to conduct activities in this state ",
@@ -6955,8 +7122,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:11:55-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:53:31-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-133": {
                     "heading": "10-33-133. Foreign corporation - Certificate of withdrawal. 1. A foreign corporation authorized to conduct activities in this state may with",
@@ -7004,8 +7173,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:11:58-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:53:32-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-134": {
                     "heading": "10-33-134. Foreign corporation - Revocation of certificate of authority. Repealed by S.L. 2015, ch. 86, § 24.",
@@ -7102,8 +7273,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:12:01-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:53:34-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-136": {
                     "heading": "10-33-136. Foreign corporation - Conduct not constituting conducting activities. 1. The following activities of a foreign corporation, among",
@@ -7151,8 +7324,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:12:02-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:53:35-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-137": {
                     "heading": "10-33-137. Foreign corporation - Action by attorney general. The attorney general may bring an action to restrain a foreign corporation from",
@@ -7298,8 +7473,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:12:06-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:53:37-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-140": {
                     "heading": "10-33-140. Secretary of state - Fees and charges. 1. The secretary of state shall charge and collect for: a. Filing articles of incorporatio",
@@ -7347,8 +7524,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:12:07-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:53:38-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-141": {
                     "heading": "10-33-141. Secretary of state - Enforcement - Penalty - Appeal. 1. The secretary of state may administer this chapter. 2. The secretary of s",
@@ -7396,8 +7575,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:12:08-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:53:40-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-141.1": {
                     "heading": "10-33-141.1. Delivery to and filing of records by secretary of state and effective date. 1. A record authorized or required to be delivered ",
@@ -7445,8 +7626,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:12:10-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:53:42-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-141.2": {
                     "heading": "10-33-141.2. Correcting a filed record. With respect to correction of a filed record: 1. Whenever a record authorized by this chapter to be ",
@@ -7494,8 +7677,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:12:12-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:53:43-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-141.3": {
                     "heading": "10-33-141.3. Secretary of state - Involuntary dissolution - Revocation of certificate of authority. 1. With respect to involuntary dissoluti",
@@ -7543,8 +7728,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:12:13-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:53:45-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-142": {
                     "heading": "10-33-142. Secretary of state - Evidence. 1. All certificates issued by the secretary of state and all copies of records filed in accordance",
@@ -7592,8 +7779,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:12:15-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:53:46-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-142.1": {
                     "heading": "10-33-142.1. Secretary of state - Confidential records. Any social security number or federal tax identification number disclosed or contain",
@@ -7739,8 +7928,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:12:20-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:53:48-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-145": {
                     "heading": "10-33-145. Transaction by a nonprofit corporation or entity operating or controlling a hospital or nursing home - Attorney general's powers ",
@@ -7788,8 +7979,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:12:22-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:53:49-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-146": {
                     "heading": "10-33-146. Transaction by a nonprofit corporation or entity operating or controlling a hospital or nursing home - Notice of decision - Publi",
@@ -7837,8 +8030,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:12:23-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:53:51-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-147": {
                     "heading": "10-33-147. Transaction by a nonprofit corporation or entity operating or controlling a hospital or nursing home - Attorney general decision.",
@@ -7886,8 +8081,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:12:24-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:53:53-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-33-148": {
                     "heading": "10-33-148. Investigation - Subpoena - Hearing - Powers of the attorney general. In discharging the attorney general's responsibilities under",
@@ -7991,7 +8188,7 @@
         },
         "https://ndlegis.gov/cencode/t47c04-1.pdf": {
             "designation": "N.D. Cent. Code",
-            "read_at": "2026-10-02T12:12:29-07:00",
+            "read_at": "2026-10-11T18:53:54-07:00",
             "sections": {
                 "47-04.1-01": {
                     "heading": "47-04.1-01. Definitions. In this chapter, unless context otherwise requires: 1. \"Common areas\" means the entire project excepting all units ",
@@ -8039,8 +8236,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:12:29-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:53:55-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-04.1-02": {
                     "heading": "47-04.1-02. Recording of declaration to submit property to a project. When the sole owner or all the owners, or the sole lessee or all of th",
@@ -8284,8 +8483,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:12:37-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:53:57-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-04.1-07": {
                     "heading": "47-04.1-07. Administration - Bylaws - Rules and regulations. 1. The unit owners of each project shall provide for the administration of each",
@@ -8448,8 +8649,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:12:42-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:53:58-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-04.1-10": {
                     "heading": "47-04.1-10. Withdrawal of property from project - Recording - Subsequent project. Any property so constituted as a condominium project may b",
@@ -8497,8 +8700,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:12:43-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:53:59-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-04.1-11": {
                     "heading": "47-04.1-11. Liens against units for common expenses - Removal from lien - Effect of part payment. A reasonable assessment for common expense",
@@ -8601,8 +8806,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:12:47-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:54:01-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-04.1-13": {
                     "heading": "47-04.1-13. Real property tax and special assessments - Levy on each unit. All real property taxes and special assessments shall be levied o",
@@ -8814,14 +9021,16 @@
             }
         },
         "https://ndlegis.gov/cencode/t47c10.pdf": {
-            "read_at": "2026-10-02T12:12:58-07:00",
+            "read_at": "2026-10-11T18:54:03-07:00",
             "designation": "N.D. Cent. Code",
             "sections": [],
-            "too_few": 0
+            "too_few": 4,
+            "contents_checked": true,
+            "reader": 2
         },
         "https://ndlegis.gov/cencode/t10c15.pdf": {
             "designation": "N.D. Cent. Code",
-            "read_at": "2026-10-06T18:37:09-07:00",
+            "read_at": "2026-10-11T18:54:04-07:00",
             "sections": {
                 "10-15-01": {
                     "heading": "10-15-01. Definitions. As used in this chapter, unless the context requires otherwise, the term: 1. \"Association\" includes both cooperatives",
@@ -8869,8 +9078,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:38:33-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:54:04-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-15-01.1": {
                     "heading": "10-15-01.1. Legal recognition of electronic records and electronic signatures. 1. For purposes of this chapter: a. A record or signature may",
@@ -8918,8 +9129,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:38:35-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:54:06-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-15-02": {
                     "heading": "10-15-02. Purposes. Cooperatives may be organized under this chapter for any lawful purpose except banking and insurance, but subject to sta",
@@ -9016,8 +9229,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:38:40-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:54:07-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-15-04": {
                     "heading": "10-15-04. Incorporators. Five or more adults, one of whom must be a resident, may form a cooperative by signing, acknowledging, and filing a",
@@ -9114,8 +9329,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:38:45-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:54:10-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-15-06": {
                     "heading": "10-15-06. Articles - Scope. It is not necessary to set forth in the articles of association any of the powers granted by this chapter. The a",
@@ -9316,8 +9533,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:38:53-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:54:11-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-15-08.2": {
                     "heading": "10-15-08.2. Reserved name. 1. The exclusive right to the use of a name otherwise permitted by section 10-15-08.1 may be reserved by any pers",
@@ -9365,8 +9584,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:38:55-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:54:13-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-15-54": {
                     "heading": "10-15-54. Fees. No document may be filed or recorded nor any certificate issued until all fees therefor have been paid. Any fee or penalty d",
@@ -9414,8 +9635,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:38:57-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:54:14-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-15-09": {
                     "heading": "10-15-09. Organization meetings - Temporary board. After articles have been filed, an organization meeting of the temporary board shall be h",
@@ -9557,12 +9780,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "election/quorum": {
+                            "verdict": "proposed",
+                            "reason": "Bylaws may be adopted, amended or repealed by a majority of members present, provided the members voting are enough to constitute a quorum.",
+                            "at": "2026-10-11T18:54:19-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:39:04-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:54:15-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-15-12": {
                     "heading": "10-15-12. Principal office - Registered agent. 1. A cooperative shall maintain in this state either: a. Its principal office; or b. A regist",
@@ -9610,8 +9841,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:39:08-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:54:19-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-15-12.1": {
                     "heading": "10-15-12.1. Change of registered office or registered agent - Change of name of registered agent. Repealed by S.L. 2007, ch. 99, § 85.",
@@ -9855,8 +10088,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:39:16-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:54:20-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-15-17": {
                     "heading": "10-15-17. Member meetings. 1. Unless the bylaws provide otherwise, member meetings shall be held at the principal office or such other place",
@@ -10063,8 +10298,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:39:26-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:54:23-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-15-21": {
                     "heading": "10-15-21. Stock certificates. No stock certificate may be issued except upon payment of at least the par value of the stock it represents. N",
@@ -10112,8 +10349,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:39:28-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:54:25-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-15-22": {
                     "heading": "10-15-22. Stock subscriptions - Liability. A subscription for stock of a cooperative is irrevocable for six months unless otherwise provided",
@@ -10210,8 +10449,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:39:31-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:54:26-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-15-24": {
                     "heading": "10-15-24. Liability of cooperative for wrongful transfers of its securities. 1. A cooperative is not liable for acting upon wrongful transfe",
@@ -10259,8 +10500,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:39:32-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:54:28-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-15-25": {
                     "heading": "10-15-25. Directors - Number, election, removal, and vacancies. 1. The business and affairs of a cooperative shall be managed by a board of ",
@@ -10467,8 +10710,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:40:38-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:54:30-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-15-29": {
                     "heading": "10-15-29. Officers. 1. The principal officers of a cooperative are a president, one or more vice presidents and a treasurer as prescribed in",
@@ -10516,8 +10761,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:40:39-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:54:32-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-15-30": {
                     "heading": "10-15-30. Compensation and benefits to directors, officers, and employees. 1. Unless the bylaws provide otherwise, only the members may esta",
@@ -10675,8 +10922,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:40:45-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:54:34-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-15-33": {
                     "heading": "10-15-33. Apportionment and distribution of proceeds. At least once annually the directors shall determine and distribute net proceeds as fo",
@@ -10724,8 +10973,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:40:46-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:54:35-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-15-34": {
                     "heading": "10-15-34. Unclaimed distributions, redemptions, or payments. Repealed by S.L. 1977, ch. 75, § 4.",
@@ -10822,8 +11073,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:40:51-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:54:37-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-15-35": {
                     "heading": "10-15-35. Books and records - Penalty for refusal to produce. 1. A cooperative shall keep correct and complete books and records of account ",
@@ -11029,8 +11282,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:41:00-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:54:39-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-15-39": {
                     "heading": "10-15-39. Restated articles. A cooperative may, by action taken in the manner required for an amendment, adopt restated articles which shall",
@@ -11078,8 +11333,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:41:01-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:54:40-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-15-40": {
                     "heading": "10-15-40. Amendments by bankruptcy court. Certified copies of any order of a court of the United States, in proceedings under the bankruptcy",
@@ -11176,8 +11433,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:41:04-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:54:43-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-15-42": {
                     "heading": "10-15-42. Articles of merger or consolidation - Effect. 1. Articles of merger or consolidation shall set forth the approved plan and such ot",
@@ -11225,8 +11484,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:41:06-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:54:45-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-15-43": {
                     "heading": "10-15-43. Division of a cooperative. 1. Any cooperative may divide itself into two or more cooperatives under this chapter. A written plan o",
@@ -11274,8 +11535,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:41:08-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:54:46-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-15-44": {
                     "heading": "10-15-44. Conversion of corporation. A corporation may convert itself into a cooperative by adopting an amendment to its articles by which i",
@@ -11427,8 +11690,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:41:15-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:54:48-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-15-47": {
                     "heading": "10-15-47. Liquidation under court supervision. 1. The district court of the county where the principal office or registered agent of the coo",
@@ -11476,8 +11741,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:41:16-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:54:49-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-15-48": {
                     "heading": "10-15-48. Property omitted from final distribution. 1. Upon filing the articles or decree of dissolution, title to any property omitted from",
@@ -11525,8 +11792,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:41:19-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:54:51-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-15-49": {
                     "heading": "10-15-49. Amounts due unknown persons. Upon liquidation of a cooperative, the assets distributable to persons who are unknown or cannot be f",
@@ -11672,8 +11941,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:41:24-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:54:52-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-15-51.1": {
                     "heading": "10-15-51.1. Foreign cooperative - Name. A foreign cooperative may apply for a certificate of authority under any name that would be availabl",
@@ -11819,8 +12090,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:41:28-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:54:54-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-15-52.2": {
                     "heading": "10-15-52.2. Amendment to articles of association of foreign cooperatives. Repealed by S.L. 1993, ch. 88, § 10.",
@@ -11917,8 +12190,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:41:31-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:54:56-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-15-52.4": {
                     "heading": "10-15-52.4. Withdrawal of foreign cooperative. A foreign cooperative authorized to transact business in this state may withdraw from this st",
@@ -11966,8 +12241,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:41:37-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:54:57-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-15-52.5": {
                     "heading": "10-15-52.5. Filing of application for withdrawal for foreign cooperatives. An application by a foreign cooperative for withdrawal must be de",
@@ -12015,8 +12292,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:41:38-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:54:59-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-15-52.6": {
                     "heading": "10-15-52.6. Change of registered office or registered agent of foreign cooperative. As provided in section 10-01.1-11: 1. A foreign cooperat",
@@ -12113,8 +12392,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:41:43-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:55:00-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-15-53": {
                     "heading": "10-15-53. Secretary of state - Filing documents - Effective date. 1. A record authorized or required to be filed with the secretary of state",
@@ -12162,8 +12443,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:41:45-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:55:02-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-15-53.1": {
                     "heading": "10-15-53.1. Secretary of state - Annual report to the secretary of state. 1. A cooperative and a foreign cooperative shall file an annual re",
@@ -12211,8 +12494,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:41:46-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:55:03-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-15-53.2": {
                     "heading": "10-15-53.2. Secretary of state - Involuntary dissolution - Revocation of certificate of authority. 1. With respect to involuntary dissolutio",
@@ -12260,8 +12545,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:41:48-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:55:05-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "10-15-53.3": {
                     "heading": "10-15-53.3. Secretary of state - Reinstatement following an involuntary dissolution or revocation of authority - Appeals. 1. With respect to",
@@ -12309,8 +12596,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:41:50-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:55:06-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 }
             }
         }

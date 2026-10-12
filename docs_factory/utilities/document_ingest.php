@@ -162,6 +162,22 @@ function documentIngestCitation(string $designation, string $token): string
 }
 
 /**
+ * Whether a heading line names a version of its section that is in force today: Virginia prints a section changing on
+ * 1 January 2027 twice, "§ 13.1-870. (Effective until January 1, 2027) …" and "§ 13.1-870. (Effective January 1,
+ * 2027) …". 'current' for an undated heading, an "Effective until" date still ahead, or an "Effective" date reached;
+ * 'future' for an "Effective" date ahead; 'expired' for an "Effective until" date passed. '' when the heading is undated.
+ */
+function documentIngestHeadingVersion(string $line, ?int $today = null): string
+{
+    if (!preg_match('/\(Effective\s+(until\s+)?([A-Z][a-z]+\.?\s+\d{1,2},?\s+\d{4})[^)]*\)/', $line, $m)) return '';
+    $date = strtotime($m[2]);
+    if ($date === false) return '';
+    $today ??= time();
+    if ($m[1] !== '') return $date > $today ? 'current' : 'expired';
+    return $date <= $today ? 'current' : 'future';
+}
+
+/**
  * Sections the document heads, in order, each with its own text up to the next heading.
  *
  * A section number appears several times in a statute document: in the contents list, as a
@@ -169,6 +185,8 @@ function documentIngestCitation(string $designation, string $token): string
  * longest body: a contents entry has none, and a cross-reference wrapped onto its own line
  * ("IC 32-25.5-3-10. (4) A violation of...") is a fragment. Bodies under 12 words are not sections. Only sections under one
  * of the state's recorded acts are returned; cross-references to other law are not sections here.
+ * A section printed in two dated versions is read as the version in force today, and each version's text ends where
+ * the next dated heading of the same number begins, so the two are never joined.
  *
  * @return array<string,string> section number => section text
  */
@@ -180,22 +198,31 @@ function documentIngestSegment(string $jKey, string $text, string $designation):
         $token = sectionHeadingTokenAt(trim($line), $jKey);
         if ($token === '') continue;
         if (!matchDeclaredRegimes($jKey, documentIngestCitation($designation, $token))) continue;
-        $headings[] = ['line' => $i, 'token' => $token];
+        $headings[] = ['line' => $i, 'token' => $token, 'version' => documentIngestHeadingVersion($line)];
     }
 
     $sections = [];
+    $versionOf = [];
     foreach ($headings as $n => $heading) {
         $end = count($lines);
         for ($k = $n + 1; $k < count($headings); $k++) {
-            if ($headings[$k]['token'] !== $heading['token']) {
+            if ($headings[$k]['token'] !== $heading['token'] || ($heading['version'] !== '' && $headings[$k]['version'] !== '')) {
                 $end = $headings[$k]['line'];
                 break;
             }
         }
         $body = trim(implode("\n", array_slice($lines, $heading['line'], $end - $heading['line'])));
         $words = str_word_count($body);
-        if ($words < 12 || $words <= str_word_count($sections[$heading['token']] ?? '')) continue;
-        $sections[$heading['token']] = $body;
+        if ($words < 12) continue;
+        $token = $heading['token'];
+        $kept = isset($sections[$token]);
+        // The version in force today wins over an expired or a coming one, whatever their lengths; otherwise the longest body.
+        $isCurrent = $heading['version'] === '' || $heading['version'] === 'current';
+        $keptCurrent = !$kept || ($versionOf[$token] === '' || $versionOf[$token] === 'current');
+        if ($kept && $isCurrent === $keptCurrent && $words <= str_word_count($sections[$token])) continue;
+        if ($kept && !$isCurrent && $keptCurrent) continue;
+        $sections[$token] = $body;
+        $versionOf[$token] = $heading['version'];
     }
     return $sections;
 }
@@ -673,7 +700,7 @@ function documentIngestJudge(array $doc, array $sections, array $definitions, ar
                 continue;
             }
             $check = $contains($citation);
-            $record['page'] = ['contains' => !empty($check['contains']), 'reason' => (string)($check['reason'] ?? ''), 'checked_at' => date('c')];
+            $record['page'] = ['contains' => !empty($check['contains']), 'reason' => (string)($check['reason'] ?? ''), 'checked_at' => date('c'), 'v' => SECTION_INDEX_PAGE_CHECK_VERSION];
             if (empty($check['contains'])) {
                 $out['not_on_page'][] = $citation . ': ' . (string)($check['reason'] ?? '');
                 $out['doc']['sections'][$token] = $record;
@@ -1582,11 +1609,32 @@ function documentIngestReadPending($client, string $jKey, string $layer, ?callab
         $resume = documentIngestResumeNote($index, $pending, $topicKeys, $wanted);
         if ($resume !== '') $onProgress($resume);
     }
-    foreach ($pending as $position => $candidate) {
+    // Reading one document can settle another (the same chapter under two addresses shares its judged sections), so each
+    // is checked again before it is read, and the count shown falls with the documents that no longer need reading.
+    // A bar weighs each document by the sections it owes, so a one-section page and a 183-section chapter are not each half.
+    $weights = [];
+    $totalWeight = 0;
+    foreach ($pending as $candidate) {
+        $weights[$candidate['url']] = max(1, count(sectionIndexOwedSections((array)($index['documents'][$candidate['url']] ?? []), $topicKeys, $wanted)));
+        $totalWeight += $weights[$candidate['url']];
+    }
+    $total = count($pending);
+    $number = 0;
+    $before = 0;
+    foreach ($pending as $candidate) {
         if (documentIngestStopRequested()) break;
+        $meta = ['before' => $before, 'weight' => $weights[$candidate['url']], 'total' => $totalWeight];
+        $before += $weights[$candidate['url']];
+        $current = (array)(sectionIndexLoad($jKey, $layer)['documents'][$candidate['url']] ?? []);
+        if (!sectionIndexOwesWork($current, $topicKeys, $wanted)) {
+            $total--;
+            continue;
+        }
+        $number++;
+        $position = $number;
         // Names the document as well as the section, since the section count restarts with each document.
-        $docProgress = ($onProgress && count($pending) > 1)
-            ? static fn(string $activity) => $onProgress('Document ' . ($position + 1) . ' of ' . count($pending) . ' · ' . $activity)
+        $docProgress = ($onProgress && $total > 1)
+            ? static fn(string $activity) => $onProgress('Document ' . $position . ' of ' . $total . ' · ' . $activity, $meta)
             : $onProgress;
         $report = documentIngestRead($client, $jKey, $layer, $candidate['url'], true, false, $docProgress, null, null, $budget);
         $reports[] = $report;
@@ -1618,8 +1666,9 @@ function documentIngestResumeNote(array $index, array $pending, array $topicKeys
         $owed += count($need);
     }
     if ($judged <= 0) return '';
+    $documents = count($pending);
     return 'Continuing: ' . $judged . ' section' . ($judged === 1 ? '' : 's') . ' already judged ' . ($judged === 1 ? 'is' : 'are') . ' skipped; '
-        . $owed . ' left to read.';
+        . $owed . ' left to read in ' . $documents . ' document' . ($documents === 1 ? '' : 's') . '.';
 }
 
 /**

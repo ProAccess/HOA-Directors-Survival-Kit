@@ -25,6 +25,9 @@ require_once __DIR__ . '/legal_maint.php';
 const SECTION_INDEX_VERSION = 1;
 // Bumped when document reading learns a page shape it could not read, so "too few sections" verdicts are revisited once.
 const SECTION_INDEX_READER_VERSION = 2;
+// Stamped on each section's page-check verdict. Bumped when the check learns to find sections it reported as not on
+// the page (Virginia's "(Effective until January 1, 2027)" headings, 2026-10-11), so those refusals are made again once.
+const SECTION_INDEX_PAGE_CHECK_VERSION = 2;
 // Stamped on each section reading. Below 2, a reply cut short by its token limit was filed as "addresses nothing"
 // (Pennsylvania's 68 Pa.C.S. § 5303, 2026-10-04), so such an empty reading of a section of any length is not trusted.
 const SECTION_INDEX_JUDGE_VERSION = 2;
@@ -141,6 +144,9 @@ function sectionIndexMergeDocument(array $doc, array $sections, string $designat
     $doc['designation'] = $designation;
     $doc['read_at'] = $now;
     $doc['sections'] = $merged;
+    // Reading is what the flag asked for; what it turned up and still owes shows in the sections themselves.
+    // A page that now yields sections is no longer one that read as too few (Wyoming's PDF, found by a later reader).
+    unset($doc['reread'], $doc['too_few']);
     return $doc;
 }
 
@@ -148,6 +154,19 @@ function sectionIndexMergeDocument(array $doc, array $sections, string $designat
 function sectionIndexLiveSections(array $doc): array
 {
     return array_filter((array)($doc['sections'] ?? []), static fn($s): bool => is_array($s) && empty($s['missing_since']));
+}
+
+/**
+ * Whether the page check's refusal of a section still stands, so the section is not fetched and checked again: it
+ * refused it recently, and, for a section it could not locate, did so with the current check. A section reported as not
+ * on the page by an older check (before it knew a heading shape) is looked for again once.
+ */
+function sectionIndexRefusalStands(array $section): bool
+{
+    $page = (array)($section['page'] ?? []);
+    if (($page['contains'] ?? null) !== false || !sectionIndexRecently((string)($page['checked_at'] ?? ''))) return false;
+    if (!str_contains((string)($page['reason'] ?? ''), 'locatable section heading')) return true;
+    return (int)($page['v'] ?? 0) >= SECTION_INDEX_PAGE_CHECK_VERSION;
 }
 
 /** Subjects a section has been judged against, less an empty reading by an older reader that may have been cut short. */
@@ -169,7 +188,7 @@ function sectionIndexUnexamined(array $doc, array $topicKeys): array
     $out = [];
     foreach (sectionIndexLiveSections($doc) as $token => $section) {
         // Refused by the page check (repealed, heading only, not locatable): nothing to judge until the text changes or the refusal ages.
-        if (($section['page']['contains'] ?? null) === false && sectionIndexRecently((string)($section['page']['checked_at'] ?? ''))) continue;
+        if (sectionIndexRefusalStands($section)) continue;
         $need = array_values(array_diff($topicKeys, sectionIndexExamined($section)));
         if ($need) $out[(string)$token] = $need;
     }
@@ -258,10 +277,15 @@ function sectionIndexOwesWork(array $doc, array $topicKeys, array $wantedKeys): 
     // Set when a record is known to need reading again whatever it holds (a list of headings whose section links lead to the text).
     if (!empty($doc['reread'])) return true;
     // A page judged too small by an older reader is read again once: Massachusetts's chapter pages (bare section numbers) were.
-    if (!empty($doc['too_few']) && (int)($doc['reader'] ?? 0) < SECTION_INDEX_READER_VERSION) return true;
+    // The record holds the count it found, and 0 is the commonest: a PDF that read as no text (Wyoming's, South Dakota's),
+    // so the key's presence is what marks it, not a nonzero value.
+    // A heading list keeps the judgments made of its real sections, so it is recognised by its flag; any other record
+    // that holds sections was read successfully, whatever count an earlier reading left in it.
+    $tooFew = array_key_exists('too_few', $doc) && (empty($doc['sections']) || !empty($doc['heading_only']));
+    if ($tooFew && (int)($doc['reader'] ?? 0) < SECTION_INDEX_READER_VERSION) return true;
     // A page with too few sections to read whole is looked at again only after a while. One recorded before contents
     // lists could be read (no contents_checked) is looked at once more, since it may be one.
-    if (!empty($doc['too_few'])) return empty($doc['contents_checked']) || !sectionIndexRecently((string)($doc['read_at'] ?? ''), 365);
+    if ($tooFew) return empty($doc['contents_checked']) || !sectionIndexRecently((string)($doc['read_at'] ?? ''), 365);
     $unexamined = sectionIndexOwedSections($doc, $topicKeys, $wantedKeys);
     if (($doc['kind'] ?? '') === 'contents' && sectionIndexContentsOwes($doc, $topicKeys, $wantedKeys)) return true;
     return $doc === []
@@ -283,7 +307,7 @@ function sectionIndexContentsOwes(array $doc, array $topicKeys, array $wantedKey
         $record = $sections[$token] ?? null;
         if (!is_array($record)) return true;
         // Refused by the page check recently: waits, as in sectionIndexUnexamined().
-        if (($record['page']['contains'] ?? null) === false && sectionIndexRecently((string)($record['page']['checked_at'] ?? ''))) continue;
+        if (sectionIndexRefusalStands($record)) continue;
     }
     return false;
 }

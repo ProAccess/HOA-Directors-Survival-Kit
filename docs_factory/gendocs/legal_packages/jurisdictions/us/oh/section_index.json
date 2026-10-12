@@ -2,15 +2,17 @@
     "version": 1,
     "documents": {
         "https://www.hopb.co/ohio-planned-community-law-chapter-5312": {
-            "read_at": "2026-10-03T11:02:05-07:00",
+            "read_at": "2026-10-11T21:51:37-07:00",
             "designation": "Ohio Rev. Code",
             "sections": [],
-            "too_few": 0
+            "too_few": 0,
+            "contents_checked": true,
+            "reader": 2
         },
         "https://codes.ohio.gov/ohio-revised-code/chapter-5311": {
             "kind": "contents",
             "designation": "Ohio Rev. Code",
-            "read_at": "2026-10-03T14:37:25-07:00",
+            "read_at": "2026-10-11T21:50:41-07:00",
             "contents": {
                 "5311.01": {
                     "title": "Condominium property definitions",
@@ -1668,8 +1670,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T14:37:26-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:50:42-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "5311.02": {
                     "heading": "Section 5311.02 | Chapter applicable to condominium property. Effective: October 1, 1978 Latest Legislation: House Bill 404 - 112th General ",
@@ -1717,8 +1721,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T14:37:27-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:50:44-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "5311.03": {
                     "heading": "Section 5311.03 | Condominium units deemed real property. Effective: July 20, 2004 Latest Legislation: House Bill 135 - 125th General Assemb",
@@ -1766,8 +1772,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T14:37:29-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:50:45-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "5311.031": {
                     "heading": "Section 5311.031 | Relocation and reallocation of boundaries. Effective: July 20, 2004 Latest Legislation: House Bill 135 - 125th General As",
@@ -1815,8 +1823,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T14:37:31-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:50:49-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "5311.032": {
                     "heading": "Section 5311.032 | Reallocation of rights to use of limited common elements. Effective: July 20, 2004 Latest Legislation: House Bill 135 - 1",
@@ -1864,8 +1874,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T14:37:32-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:50:51-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "5311.033": {
                     "heading": "Section 5311.033 | Conversion of convertible units. Effective: July 20, 2004 Latest Legislation: House Bill 135 - 125th General Assembly PDF",
@@ -1913,8 +1925,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T14:37:34-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:50:52-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "5311.04": {
                     "heading": "Section 5311.04 | Common areas and facilities. Effective: July 20, 2004 Latest Legislation: House Bill 135 - 125th General Assembly PDF: Dow",
@@ -2013,14 +2027,22 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "assessments/general_and_notices": {
+                            "verdict": "proposed",
+                            "reason": "Defines common expenses as the costs of administering, operating, maintaining, repairing and replacing common elements, and sets how they are allocated (equal per unit or by undivided interest).",
+                            "at": "2026-10-11T21:50:58-07:00"
+                        }
+                    },
                     "changed_at": "2026-10-03T14:37:25-07:00",
                     "previous_hash": "be5e47d0b9023b682b86213f84c215d463535aa1",
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T14:37:41-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:50:54-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "5311.05": {
                     "heading": "Section 5311.05 | Condominium declaration. Effective: September 13, 2022 Latest Legislation: Senate Bill 61 - 134th General Assembly PDF: Do",
@@ -2070,8 +2092,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T14:37:44-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:50:58-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "5311.051": {
                     "heading": "Section 5311.051 | Expandable condominium property. Effective: July 20, 2004 Latest Legislation: House Bill 135 - 125th General Assembly PDF",
@@ -2119,8 +2143,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T14:37:46-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:51:01-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "5311.052": {
                     "heading": "Section 5311.052 | Action to contest change in percentage interests in common areas and facilities of unit owners. Effective: July 20, 2004 ",
@@ -2168,8 +2194,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T14:37:48-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:51:03-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "5311.06": {
                     "heading": "Section 5311.06 | Declaration of condominium property filed and recorded. Effective: July 20, 2004 Latest Legislation: House Bill 135 - 125t",
@@ -2217,8 +2245,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T14:37:50-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:51:05-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "5311.07": {
                     "heading": "Section 5311.07 | Condominium drawings. Effective: July 20, 2004 Latest Legislation: House Bill 135 - 125th General Assembly PDF: Download A",
@@ -2266,8 +2296,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T14:37:51-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:51:09-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "5311.08": {
                     "heading": "Section 5311.08 | Unit owners association. Effective: September 13, 2022 Latest Legislation: Senate Bill 61 - 134th General Assembly PDF: Do",
@@ -2311,14 +2343,62 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "meetings/virtual_meetings": {
+                            "verdict": "proposed",
+                            "reason": "Allows board meetings by electronic or telephonic communication if every director can hear, participate and respond to the others.",
+                            "at": "2026-10-11T21:51:15-07:00"
+                        },
+                        "meetings/member_participation": {
+                            "verdict": "proposed",
+                            "reason": "Provides that all unit owners association meetings are open to unit owners unless the declaration or bylaws say otherwise.",
+                            "at": "2026-10-11T21:51:15-07:00"
+                        },
+                        "election/quorum": {
+                            "verdict": "proposed",
+                            "reason": "Sets quorum as those present in person or by proxy when action is taken, and requires bylaws to state the quorum in undivided interests.",
+                            "at": "2026-10-11T21:51:15-07:00"
+                        },
+                        "election/candidate_eligibility": {
+                            "verdict": "proposed",
+                            "reason": "Limits board members to unit owners or their spouses, allows nominees from non-individual owners, and restricts a board majority from one unit.",
+                            "at": "2026-10-11T21:51:15-07:00"
+                        },
+                        "rules/amendment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Requires bylaws to state who may adopt and amend administrative rules and by what procedure, and requires bylaw amendments to be recorded as declaration amendments.",
+                            "at": "2026-10-11T21:51:15-07:00"
+                        },
+                        "corp_structure/governing_hierarchy": {
+                            "verdict": "proposed",
+                            "reason": "Provides that the association is governed by bylaws, which can be changed only through a recorded declaration amendment, and that the declaration can override default bylaw provisions.",
+                            "at": "2026-10-11T21:51:15-07:00"
+                        },
+                        "meetings/minutes_requirement": {
+                            "verdict": "proposed",
+                            "reason": "Requires the board's unanimous written consents to be filed with the board meeting minutes.",
+                            "at": "2026-10-11T21:51:15-07:00"
+                        },
+                        "meetings/notice_requirement": {
+                            "verdict": "proposed",
+                            "reason": "Requires bylaws to provide for the manner of and authority for calling and giving notice of meetings.",
+                            "at": "2026-10-11T21:51:15-07:00"
+                        },
+                        "assessments/general_and_notices": {
+                            "verdict": "proposed",
+                            "reason": "Requires bylaws to identify the common expenses for which assessments may be made and how they are collected.",
+                            "at": "2026-10-11T21:51:15-07:00"
+                        }
+                    },
                     "changed_at": "2026-10-03T14:37:25-07:00",
                     "previous_hash": "a8d53a6477b4539a99ee330d3790443ad4b21e21",
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T14:37:53-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:51:11-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "5311.081": {
                     "heading": "Section 5311.081 | Powers and duties of board of directors. Effective: September 13, 2022 Latest Legislation: Senate Bill 61 - 134th General",
@@ -2572,8 +2652,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T14:38:15-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:51:15-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "5311.11": {
                     "heading": "Section 5311.11 | Each unit is separate parcel for taxation and assessment purposes. Effective: July 20, 2004 Latest Legislation: House Bill",
@@ -2719,8 +2801,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T14:38:21-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:51:18-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "5311.14": {
                     "heading": "Section 5311.14 | Repair or restoration of damages - sale. Effective: July 20, 2004 Latest Legislation: House Bill 135 - 125th General Assem",
@@ -2768,8 +2852,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T14:38:23-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:51:21-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "5311.16": {
                     "heading": "Section 5311.16 | Condominium insurance. Effective: September 13, 2022 Latest Legislation: Senate Bill 61 - 134th General Assembly PDF: Down",
@@ -2819,8 +2905,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T14:38:24-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:51:23-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "5311.17": {
                     "heading": "Section 5311.17 | Removing condominium property from provisions of condominium law. Effective: July 20, 2004 Latest Legislation: House Bill ",
@@ -2868,8 +2956,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T14:38:28-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:51:26-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "5311.18": {
                     "heading": "Section 5311.18 | Lien for common expenses. Effective: September 13, 2022 Latest Legislation: Senate Bill 61 - 134th General Assembly PDF: D",
@@ -3256,8 +3346,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T14:38:59-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:51:27-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "5311.23": {
                     "heading": "Section 5311.23 | Failure to comply with lawful provision of condominium instruments. Effective: July 20, 2004 Latest Legislation: House Bil",
@@ -3307,8 +3399,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T14:39:01-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:51:30-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "5311.24": {
                     "heading": "Section 5311.24 | Exceptions to requirements for written instruments. Effective: July 20, 2004 Latest Legislation: House Bill 135 - 125th Ge",
@@ -3356,8 +3450,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T14:39:03-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:51:32-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "5311.25": {
                     "heading": "Section 5311.25 | Required provisions for condominium instruments. Effective: July 20, 2004 Latest Legislation: House Bill 135 - 125th Gener",
@@ -3407,8 +3503,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T14:39:06-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:51:34-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "5311.26": {
                     "heading": "Section 5311.26 | Written statement of material circumstances or features affecting condominium development. Effective: July 20, 2004 Latest",
@@ -3526,7 +3624,7 @@
         },
         "https://codes.ohio.gov/ohio-revised-code/chapter-5312": {
             "designation": "Ohio Rev. Code",
-            "read_at": "2026-10-03T14:39:23-07:00",
+            "read_at": "2026-10-11T21:49:11-07:00",
             "sections": {
                 "5312.01": {
                     "heading": "Section 5312.01 | Definitions. Effective: September 10, 2010 Latest Legislation: Senate Bill 187 - 128th General Assembly PDF: Download Auth",
@@ -3574,8 +3672,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T14:39:24-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:49:12-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "5312.02": {
                     "heading": "Section 5312.02 | Applicability of chapter; establishment of planned community. Effective: September 13, 2022 Latest Legislation: Senate Bil",
@@ -3823,8 +3923,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T14:39:44-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:49:14-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "5312.06": {
                     "heading": "Section 5312.06 | Powers and duties of owner's association. Effective: September 13, 2022 Latest Legislation: Senate Bill 61 - 134th General",
@@ -4002,8 +4104,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T14:39:53-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:49:16-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "5312.09": {
                     "heading": "Section 5312.09 | Assignment or conveyance of rights or interest in common elements. Effective: September 10, 2010 Latest Legislation: Senat",
@@ -4051,8 +4155,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T14:39:55-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:49:17-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "5312.10": {
                     "heading": "Section 5312.10 | Common expense liability. Effective: September 10, 2010 Latest Legislation: Senate Bill 187 - 128th General Assembly PDF: ",
@@ -4290,8 +4396,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T14:40:16-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:49:20-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "5312.14": {
                     "heading": "Section 5312.14 | Service of process. Effective: September 10, 2010 Latest Legislation: Senate Bill 187 - 128th General Assembly PDF: Downlo",
@@ -4416,15 +4524,16 @@
             }
         },
         "https://codes.ohio.gov/ohio-revised-code/section-5312.06": {
-            "read_at": "2026-10-06T19:13:58-07:00",
+            "read_at": "2026-10-11T21:51:36-07:00",
             "designation": "Ohio Rev. Code",
             "sections": [],
             "too_few": 1,
-            "contents_checked": true
+            "contents_checked": true,
+            "reader": 2
         },
         "https://codes.ohio.gov/ohio-revised-code/chapter-1702": {
             "designation": "Ohio Revised Code",
-            "read_at": "2026-10-06T19:13:59-07:00",
+            "read_at": "2026-10-11T21:49:23-07:00",
             "sections": {
                 "1702.01": {
                     "heading": "Section 1702.01 | Nonprofit corporation law definitions. Effective: May 22, 2012 Latest Legislation: House Bill 267 - 129th General Assembly",
@@ -4527,8 +4636,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T19:14:02-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:49:24-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1702.03": {
                     "heading": "Section 1702.03 | Purposes of corporation. Effective: April 10, 2001 Latest Legislation: House Bill 597 - 123rd General Assembly PDF: Downlo",
@@ -4680,8 +4791,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T19:14:10-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:49:28-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1702.06": {
                     "heading": "Section 1702.06 | Statutory agent - cancellation and reinstatement of articles. Effective: October 24, 2024 Latest Legislation: Senate Bill ",
@@ -4729,8 +4842,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T19:14:12-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:49:30-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1702.07": {
                     "heading": "Section 1702.07 | Acceptance of articles of incorporation and other certificates - filing not constructive notice of contents. Effective: Ap",
@@ -4778,8 +4893,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T19:14:14-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:49:33-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1702.08": {
                     "heading": "Section 1702.08 | Incorporation of such society or association. Effective: March 29, 2007 Latest Legislation: House Bill 699 - 126th General",
@@ -4827,8 +4944,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T19:14:15-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:49:34-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1702.09": {
                     "heading": "Section 1702.09 | Religious society. Effective: October 11, 1955 Latest Legislation: House Bill 70 - 101st General Assembly PDF: Download Au",
@@ -5110,8 +5229,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T19:14:35-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:49:36-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1702.14": {
                     "heading": "Section 1702.14 | Absence of provision for members. Effective: April 10, 2001 Latest Legislation: House Bill 597 - 123rd General Assembly PD",
@@ -5159,8 +5280,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T19:14:39-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:49:38-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1702.15": {
                     "heading": "Section 1702.15 | Corporation to keep books and records of account and minutes of proceedings. Effective: April 10, 2001 Latest Legislation:",
@@ -5553,8 +5676,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T19:15:05-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:49:40-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1702.22": {
                     "heading": "Section 1702.22 | Quorum of voting members. Effective: March 29, 2007 Latest Legislation: House Bill 699 - 126th General Assembly PDF: Downl",
@@ -5766,8 +5891,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T19:15:18-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:49:44-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1702.26": {
                     "heading": "Section 1702.26 | Election of directors. Effective: April 10, 2001 Latest Legislation: House Bill 597 - 123rd General Assembly PDF: Download",
@@ -5979,8 +6106,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T19:15:31-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:49:47-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1702.30": {
                     "heading": "Section 1702.30 | Authority of directors. Effective: October 24, 2024 Latest Legislation: House Bill 301 - 135th General Assembly PDF: Downl",
@@ -6233,8 +6362,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T19:15:51-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:49:50-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1702.33": {
                     "heading": "Section 1702.33 | Executive and other committees of directors. Effective: October 24, 2024 Latest Legislation: House Bill 301 - 135th Genera",
@@ -6337,8 +6468,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T19:15:56-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:49:53-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1702.341": {
                     "heading": "Section 1702.341 | Officers - fiduciary duties. Effective: October 24, 2024 Latest Legislation: House Bill 301 - 135th General Assembly PDF:",
@@ -6515,8 +6648,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T19:16:08-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:49:54-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1702.37": {
                     "heading": "Section 1702.37 | Usury. Effective: October 11, 1955 Latest Legislation: House Bill 70 - 101st General Assembly PDF: Download Authenticated ",
@@ -6613,8 +6748,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T19:16:12-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:49:56-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1702.39": {
                     "heading": "Section 1702.39 | Mutual benefit corporation - disposition of assets. Effective: March 29, 2007 Latest Legislation: House Bill 699 - 126th G",
@@ -6717,8 +6854,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T19:16:23-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:49:58-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1702.41": {
                     "heading": "Section 1702.41 | Merger or consolidation into domestic corporation. Effective: May 22, 2012 Latest Legislation: House Bill 267 - 129th Gene",
@@ -6766,8 +6905,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T19:16:25-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:50:00-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1702.411": {
                     "heading": "Section 1702.411 | Merger or consolidation into entity other than domestic corporation. Effective: April 12, 2021 Latest Legislation: Senate",
@@ -6815,8 +6956,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T19:16:26-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:50:03-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1702.42": {
                     "heading": "Section 1702.42 | Agreement of merger or consolidation - vote by members. Effective: May 22, 2012 Latest Legislation: House Bill 267 - 129th",
@@ -6924,8 +7067,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T19:16:35-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:50:05-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1702.44": {
                     "heading": "Section 1702.44 | Effect of merger or consolidation. Effective: May 22, 2012 Latest Legislation: House Bill 267 - 129th General Assembly PDF",
@@ -6973,8 +7118,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T19:16:37-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:50:06-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1702.46": {
                     "heading": "Section 1702.46 | Effective date of merger or consolidation. Effective: May 22, 2012 Latest Legislation: House Bill 267 - 129th General Asse",
@@ -7071,8 +7218,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T19:16:40-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:50:08-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1702.462": {
                     "heading": "Section 1702.462 | Form of certificate of conversion. Effective: January 30, 2014 Latest Legislation: House Bill 72 - 130th General Assembly",
@@ -7120,8 +7269,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T19:16:42-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:50:10-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1702.47": {
                     "heading": "Section 1702.47 | Voluntary dissolution. Effective: September 6, 2012 Latest Legislation: House Bill 508 - 129th General Assembly PDF: Downl",
@@ -7165,12 +7316,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "election/quorum": {
+                            "verdict": "proposed",
+                            "reason": "Dissolution resolution needs a majority of voting members present when a quorum exists, and remote participation counts as presence for quorum.",
+                            "at": "2026-10-11T21:50:15-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T19:16:44-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:50:12-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1702.48": {
                     "heading": "Section 1702.48 | Public notice of voluntary dissolution. Effective: April 10, 2001 Latest Legislation: House Bill 597 - 123rd General Assem",
@@ -7218,8 +7377,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T19:16:45-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:50:16-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1702.49": {
                     "heading": "Section 1702.49 | Winding up or obtaining reinstatement - powers and duties of directors. Effective: April 10, 2001 Latest Legislation: Hous",
@@ -7267,8 +7428,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T19:16:47-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:50:17-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1702.50": {
                     "heading": "Section 1702.50 | Jurisdiction of court over winding up of affairs of voluntarily dissolved corporation. Effective: April 10, 2001 Latest Le",
@@ -7316,8 +7479,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T19:16:49-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:50:19-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1702.51": {
                     "heading": "Section 1702.51 | Receiver for winding up affairs of corporation. Effective: April 10, 2001 Latest Legislation: House Bill 597 - 123rd Gener",
@@ -7365,8 +7530,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T19:16:51-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:50:21-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1702.52": {
                     "heading": "Section 1702.52 | Judicial dissolution. Effective: April 10, 2001 Latest Legislation: House Bill 597 - 123rd General Assembly PDF: Download ",
@@ -7414,8 +7581,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T19:16:53-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:50:23-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1702.521": {
                     "heading": "Section 1702.521 | Provisional director - appointment, duties, qualifications. Effective: October 24, 2024 Latest Legislation: House Bill 30",
@@ -7463,8 +7632,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T19:16:54-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:50:25-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1702.53": {
                     "heading": "Section 1702.53 | Certified copies as evidence. Effective: October 24, 2024 Latest Legislation: House Bill 301 - 135th General Assembly PDF:",
@@ -7512,8 +7683,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T19:16:56-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:50:27-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1702.531": {
                     "heading": "Section 1702.531 | Liabilities of providers of goods and services. Effective: October 24, 2024 Latest Legislation: House Bill 301 - 135th Ge",
@@ -7561,8 +7734,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T19:16:57-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:50:28-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1702.54": {
                     "heading": "Section 1702.54 | False statement or entry. Effective: April 10, 2001 Latest Legislation: House Bill 597 - 123rd General Assembly PDF: Downl",
@@ -7730,8 +7905,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T19:17:09-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:50:30-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1702.58": {
                     "heading": "Section 1702.58 | Applicability of chapter. Effective: March 29, 2007 Latest Legislation: House Bill 699 - 126th General Assembly PDF: Downl",
@@ -7779,8 +7956,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T19:17:11-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:50:32-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1702.59": {
                     "heading": "Section 1702.59 | Filing of verified statement of continued existence. Effective: October 24, 2024 Latest Legislation: Senate Bill 98 - 135t",
@@ -7828,8 +8007,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T19:17:14-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:50:34-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1702.60": {
                     "heading": "Section 1702.60 | Restoring rights, privileges, and franchises upon reinstatement. Effective: July 29, 1998 Latest Legislation: House Bill 5",
@@ -7877,8 +8058,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T19:17:16-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:50:36-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1702.80": {
                     "heading": "Section 1702.80 | Qualified nonprofit corporation may establish police department. Effective: January 1, 2004 Latest Legislation: House Bill",
@@ -7926,8 +8109,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T19:17:18-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:50:38-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1702.99": {
                     "heading": "Section 1702.99 | Penalty. Effective: January 1, 1974 Latest Legislation: House Bill 511 - 109th General Assembly PDF: Download Authenticate",
@@ -7981,11 +8166,12 @@
             }
         },
         "https://codes.ohio.gov/ohio-revised-code/section-1702.30": {
-            "read_at": "2026-10-06T22:20:01-07:00",
+            "read_at": "2026-10-11T21:51:37-07:00",
             "designation": "Ohio Revised Code",
             "sections": [],
             "too_few": 1,
-            "contents_checked": true
+            "contents_checked": true,
+            "reader": 2
         }
     }
 }

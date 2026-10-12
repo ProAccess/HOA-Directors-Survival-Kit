@@ -8907,6 +8907,17 @@ function fetchUrlDocument(string $url, int $timeoutSecs = 0): array
 }
 
 /**
+ * What may follow a section number for the line to open that section: a capitalised title, a pipe and title, a short
+ * subdivision marker "(a)", an effective-date note ("(Effective until January 1, 2027)", Virginia prints a changing
+ * section twice), or the end of the line. The one definition, for finding the cited section's heading and for telling
+ * which section a heading opens; they drifted apart once and a section printed with a date note read as absent.
+ */
+function sectionHeadingTailPattern(): string
+{
+    return '(?:\s+[A-Z]|\s*\|\s*[A-Z]|\s*\([a-z0-9]{1,3}\)|\s*\(Effective\b[^)]{0,80}\)|\s*(?:\r?\n|$))';
+}
+
+/**
  * Matches a line/element that opens the cited section.
  *
  * Three shapes of section opening occur across publishers, and all three must be
@@ -8931,7 +8942,7 @@ function citedSectionHeadingRegex(string $token, bool $lineAnchored, string $jKe
     // to match anywhere in a subject containing any invalid UTF-8 byte.
     // The code prefixes a state's pages print (IC, NRS, ...) come from its citation profile.
     return '/' . $prefix . '(?:(?:' . citationHeadingPrefixAlternation($jKey) . '(?i:Sec(?:tion)?)\.?|§)\s*)?'
-        . $escaped . '[.:]?(?:\s+[A-Z]|\s*\|\s*[A-Z]|\s*\([a-z0-9]{1,3}\)|\s*(?:\r?\n|$))/';
+        . $escaped . '[.:]?' . sectionHeadingTailPattern() . '/';
 }
 
 /**
@@ -8953,7 +8964,7 @@ function sectionHeadingTokenAt(string $text, string $jKey = ''): string
 {
     $probe = ltrim($text);
     if ($probe === '') return '';
-    if (!preg_match('/^(?:(?:' . citationHeadingPrefixAlternation($jKey) . 'Sec(?:tion)?\.?|§)\s*)?(\d+[A-Za-z]?(?:[.\-]\d+[A-Za-z]?)+|\d{3,6}[A-Za-z]?)[.:]?(?:\s+[A-Z]|\s*\|\s*[A-Z]|\s*\([a-z0-9]{1,3}\)|\s*(?:\r?\n|$))/', $probe, $m)) {
+    if (!preg_match('/^(?:(?:' . citationHeadingPrefixAlternation($jKey) . 'Sec(?:tion)?\.?|§)\s*)?(\d+[A-Za-z]?(?:[.\-]\d+[A-Za-z]?)+|\d{3,6}[A-Za-z]?)[.:]?' . sectionHeadingTailPattern() . '/', $probe, $m)) {
         return '';
     }
     // A page footer like "Generated 10.20.2025" is a date, not the next section. poppler reads it
@@ -15915,7 +15926,8 @@ switch ($action) {
             // the new persistent "last significant event" line - callers that just want to
             // refresh processed/jurisdiction/topic (e.g. at the top of each iteration) pass none,
             // so the previous topic's outcome stays visible until something new happens.
-            $reportDiscoveryProgress = function (?string $activity = null) use (
+            $lastReading = null;
+            $reportDiscoveryProgress = function (?string $activity = null, ?array $reading = null) use (
                 $progressId,
                 &$processed,
                 $totalRequested,
@@ -15929,12 +15941,19 @@ switch ($action) {
                 &$spentSearches,
                 &$savedSources,
                 &$lastResult,
+                &$lastReading,
                 $layer
             ): void {
                 if ($activity !== null) {
                     $lastActivity = $activity;
                 }
+                // Where the reading of documents stands, in sections weighted across them, so a bar can show real
+                // work: a one-section document and a 183-section one are not each half of the job.
+                if ($reading !== null) {
+                    $lastReading = $reading;
+                }
                 saveSourceDiscoveryProgress($progressId, [
+                    'reading' => $lastReading,
                     'status' => 'running',
                     // $processed only advances once an item finishes, so while this closure
                     // fires the item named by $topic/$jKey is always the NEXT one, not the
@@ -15972,8 +15991,8 @@ switch ($action) {
                     // Reading a large chapter takes minutes, so Stop is checked inside it, not only between subjects.
                     documentIngestStopRequested(static fn(): bool => sourceDiscoveryCancelRequested($progressId) || (function_exists('connection_aborted') && connection_aborted()) || aiSpendLimitReached());
                     foreach (
-                        documentIngestReadPending($client, $jKey, $layer, static function (string $activity) use ($reportDiscoveryProgress): void {
-                            $reportDiscoveryProgress('Reading a document already on file before searching: ' . $activity);
+                        documentIngestReadPending($client, $jKey, $layer, static function (string $activity, $meta = null) use ($reportDiscoveryProgress): void {
+                            $reportDiscoveryProgress('Reading a document already on file before searching: ' . $activity, is_array($meta) ? $meta : null);
                         }) as $docReport
                     ) {
                         $savedSources += count((array)($docReport['admitted'] ?? []));
@@ -16019,6 +16038,8 @@ switch ($action) {
                         break 2;
                     }
                     $topicLabel = (string)$topic['topic_key'];
+                    // Reading documents is over; the subjects' own count takes the bar from here.
+                    $lastReading = null;
                     $reportDiscoveryProgress();
 
                     // Retrieval-grounded discovery: search official sources, then admit only

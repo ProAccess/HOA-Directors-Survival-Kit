@@ -2,7 +2,7 @@
     "version": 1,
     "documents": {
         "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os60.pdf": {
-            "read_at": "2026-10-04T13:51:15-07:00",
+            "read_at": "2026-10-11T18:59:38-07:00",
             "designation": "Okla. Stat. tit. 60",
             "sections": {
                 "509": {
@@ -258,8 +258,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:51:29-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:59:39-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "525": {
                     "heading": "§60-525. Joint and several liability of grantor and grantee for unpaid common expenses. The grantee of a unit shall be jointly and severally",
@@ -358,12 +360,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "assessments/special_assessment_procedures": {
+                            "verdict": "no",
+                            "reason": "Section 527 covers repair or restoration after damage or destruction, including deficiency assessments to unit owners when insurance falls short, and partition and distribution of funds. It does not set out general special assessment authority, procedures, limits, or member-vote triggers; the 75% vote it mentions concerns not repairing, not approving an assessment.",
+                            "at": "2026-10-11T18:59:46-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:51:34-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:59:41-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "530": {
                     "heading": "§60-530. Persons subject to act. (a) All unit owners, tenants of such owners, employees of owners and tenants, or any other persons that may",
@@ -411,8 +421,61 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:51:38-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:59:46-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "838": {
+                    "heading": "§60-838. Exemptions from application of act. A. This act does not apply to: 1. Transfers pursuant to court order, including, but not limited",
+                    "text_hash": "e0bbf71dd62bea0074c0801d6a8c1014fdb54197",
+                    "words": 302,
+                    "first_seen": "2026-10-11T18:59:38-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T18:59:49-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "858": {
                     "heading": "§60-858. Displaying the flag of the United States. An owners association, condominium association, cooperative association or residential re",
@@ -460,8 +523,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:51:40-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:59:51-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1003": {
                     "heading": "§60-1003. Plane coordinates as supplement to Oklahoma base lines and meridians. For purposes of describing the location of any survey statio",
@@ -558,8 +623,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:51:44-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:59:53-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "502": {
                     "heading": "§60-502. Creation of unit ownership estate - Recording. A unit ownership estate may be created by an owner or the coowners of a building by ",
@@ -656,8 +723,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:51:48-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:59:55-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504": {
                     "heading": "§60-504. Status and title created. A unit ownership estate as created and defined in this act shall vest in the holder, exclusive ownership ",
@@ -705,8 +774,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:51:49-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:59:56-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "505": {
                     "heading": "§60-505. Undivided interest in common elements - Ratio. A. Each unit owner shall be entitled to an undivided interest in the common elements",
@@ -754,8 +825,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:51:51-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:59:58-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "506": {
                     "heading": "§60-506. Common elements to remain undivided - Partition actions prohibited. The common elements, both general and limited, shall remain und",
@@ -901,8 +974,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:51:56-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:59:59-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "513": {
                     "heading": "§60-513. Common profits - Distribution. The common profits of the property shall be distributed among the unit owners in the percentages com",
@@ -999,8 +1074,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:52:00-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:00:00-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "515": {
                     "heading": "§60-515. Deeds conveying estates - Recording - Contents. A. Deeds conveying unit ownership estates shall be recorded and shall contain the f",
@@ -1048,8 +1125,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:52:02-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:00:03-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "515.1": {
                     "heading": "§60-515.1. Instruments and liens - Effectiveness. Any deed, mortgage or other instrument purporting to convey, mortgage or encumber a unit o",
@@ -1097,8 +1176,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:52:03-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:00:04-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "516": {
                     "heading": "§60-516. Plans attached to declarations. There shall be attached to the declaration, at the time it is filed for record, a full and exact co",
@@ -1146,8 +1227,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:52:05-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:00:06-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "517": {
                     "heading": "§60-517. Removal of property from provisions of act. The unit owners, by unanimous action, may remove a property from the provisions of this",
@@ -1195,8 +1278,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:52:07-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:00:08-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "518": {
                     "heading": "§60-518. Resubmission of property to provisions of act. The removal provided for in the preceding section shall in no way bar the subsequent",
@@ -1293,8 +1378,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:52:10-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:00:09-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "520": {
                     "heading": "§60-520. Necessary contents of bylaws. The bylaws must necessarily provide for at least the following:(a) Form o manner of removal and, wher",
@@ -1477,8 +1564,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:52:28-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:00:11-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "526": {
                     "heading": "§60-526. Insurance. The unit owners may, upon resolution of a majority, insure the property against risks, without prejudice to the right of",
@@ -1526,8 +1615,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:52:29-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:00:13-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "528": {
                     "heading": "§60-528. Obsolete property. Ninety percent (90%) of the unit owners computed on the basis set forth in Section 503 of this title may agree t",
@@ -1575,8 +1666,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:52:32-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:00:15-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "529": {
                     "heading": "§60-529. Actions relating to common elements. Actions may be brought on behalf of two or more of the unit owners, as their respective intere",
@@ -1627,6 +1720,261 @@
                         "checked_at": "2026-10-04T13:52:34-07:00"
                     }
                 },
+                "832": {
+                    "heading": "§60-832. Definitions. As used in this act: 1. \"Offer to purchase\" means an offer to purchase property made by a purchaser pursuant to a writ",
+                    "text_hash": "6d772839434f6d4a5aaf7bbff16ab92a8fc3b6cc",
+                    "words": 331,
+                    "first_seen": "2026-10-11T18:59:38-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T19:00:17-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "833": {
+                    "heading": "§60-833. Disclaimer and disclosure statements. A. A seller of property located in this state shall deliver, or cause to be delivered, to the",
+                    "text_hash": "a4f4657071fd9cb5f92ed71aa2bfdc2e61b858fb",
+                    "words": 528,
+                    "first_seen": "2026-10-11T18:59:38-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T19:00:19-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "835": {
+                    "heading": "§60-835. Limitation of seller's liability. A. The seller shall not be liable for a defect or other condition in the property if the existenc",
+                    "text_hash": "25a903eb1c2415763c956b942788a338c2be1c92",
+                    "words": 233,
+                    "first_seen": "2026-10-11T18:59:38-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T19:00:21-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "836": {
+                    "heading": "§60-836. Duties of real estate licensee. A. A real estate licensee representing or assisting a seller has the duty to obtain from the seller",
+                    "text_hash": "b3ac28132ba03526b544359b77ab91a9d7a0a39d",
+                    "words": 297,
+                    "first_seen": "2026-10-11T18:59:38-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T19:00:24-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "837": {
+                    "heading": "§60-837. Remedies. A. The purchaser may recover in a civil action only in the event of any of the following: 1. The failure of the seller to",
+                    "text_hash": "cd3b6d3ca26b8718cf5dd99d8f58c3e934197900",
+                    "words": 372,
+                    "first_seen": "2026-10-11T18:59:38-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T19:00:26-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
                 "851": {
                     "heading": "§60-851. Nature of developments. The term \"real estate development\" shall include developments: 1. Which consist or will consist of separate",
                     "text_hash": "b16beec29d16f79d70cb7d6ac2d20938ac90ded4",
@@ -1673,8 +2021,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:52:35-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:00:28-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "852": {
                     "heading": "§60-852. Owners association. A. An \"owners association\" may be formed by the owner or owners of real estate development for the purpose of: ",
@@ -1934,8 +2284,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:52:48-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:00:30-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "857": {
                     "heading": "§60-857. Copies of recorded covenants and restrictions. A copy or a certified copy of all the recorded covenants and restrictions of a real ",
@@ -2095,15 +2447,16 @@
             "contents_checked": true
         },
         "https://www.oklegislature.gov/cf_pdf/2025-26%20int/hb/HB2800%20int.pdf": {
-            "read_at": "2026-10-04T11:26:38-07:00",
-            "designation": "",
+            "read_at": "2026-10-11T19:01:14-07:00",
+            "designation": "Okla. Stat. tit. 60",
             "sections": [],
-            "too_few": 0,
-            "contents_checked": true
+            "too_few": 1,
+            "contents_checked": true,
+            "reader": 2
         },
         "https://oklegislature.gov/cf_pdf/2001-02%20INT/sb/sb610%20int.pdf": {
             "designation": "Okla. Stat. tit. 18",
-            "read_at": "2026-10-04T13:37:43-07:00",
+            "read_at": "2026-10-11T19:00:33-07:00",
             "sections": {
                 "1006": {
                     "heading": "Section 1006. CERTIFICATE OF INCORPORATION; CONTENTS A. The certificate of incorporation shall set forth: 1. The name of the corporation whi",
@@ -2206,8 +2559,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:37:50-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:00:34-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1013": {
                     "heading": "Section 1013. BYLAWS A. The original or other bylaws of a corporation may be adopted, amended or repealed by the incorporators, by the initi",
@@ -2306,12 +2661,25 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "meetings/notice_requirement": {
+                            "verdict": "no",
+                            "reason": "Section 1014 covers emergency bylaws and emergency powers of a corporation's board. Its only notice provision (subsection F) applies to board meetings during an emergency. It sets no general advance notice period or delivery method for board meetings, and it is not specific to homeowners associations.",
+                            "at": "2026-10-11T19:00:42-07:00"
+                        },
+                        "fiduciary/liability_exposure": {
+                            "verdict": "proposed",
+                            "reason": "Officers, directors and employees acting under emergency bylaws are not liable except for willful misconduct.",
+                            "at": "2026-10-11T19:00:40-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:37:55-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:00:35-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1016": {
                     "heading": "Section 1016. SPECIFIC POWERS Every corporation created pursuant to the provisions of the Oklahoma General Corporation Act shall have power ",
@@ -2359,8 +2727,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:37:59-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:00:42-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1027": {
                     "heading": "Section 1027. BOARD OF DIRECTORS; POWERS; NUMBER; QUALIFICATIONS; TERMS AND QUORUM; COMMITTEES; CLASSES OF DIRECTORS; NOT FOR PROFIT CORPORA",
@@ -2463,8 +2833,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:38:06-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:00:44-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1055": {
                     "heading": "Section 1055. RESTRICTION ON TRANSFER OF SECURITIES A. A written restriction or restrictions on the transfer or registration of transfer of ",
@@ -2512,8 +2884,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:38:07-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:00:46-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1056": {
                     "heading": "Section 1056. MEETINGS OF SHAREHOLDERS Req. No. 713 Page 28 A. 1. Meetings of shareholders may be held at such place, either within or witho",
@@ -2622,12 +2996,25 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "Requires a voting shareholder list to be prepared at least 10 days before a meeting and opened to shareholder examination before and during the meeting.",
+                            "at": "2026-10-11T19:00:52-07:00"
+                        },
+                        "election/candidate_eligibility": {
+                            "verdict": "no",
+                            "reason": "Section 1064 covers shareholder lists, their inspection, and the stock ledger. Its only eligibility language is a penalty making directors ineligible for election at a meeting if they willfully refuse to produce the list. That is not a general rule on candidate qualification or disqualification, and the section does not address HOA candidate eligibility.",
+                            "at": "2026-10-11T19:00:54-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:38:16-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:00:47-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1067": {
                     "heading": "Section 1067. NOTICE OF MEETINGS AND ADJOURNED MEETINGS A. Whenever shareholders are required or permitted to take any action at a meeting, ",
@@ -2671,12 +3058,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "meetings/notice_requirement": {
+                            "verdict": "no",
+                            "reason": "Section 1067 of the Oklahoma General Corporation Act covers notice of shareholder meetings (10-60 days, mailed written notice) and adjourned meetings. The topic is advance notice and delivery for board meetings in an HOA context, and this section addresses neither board meetings nor HOAs.",
+                            "at": "2026-10-11T19:00:59-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:38:20-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:00:54-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1069": {
                     "heading": "Section 1069. FORM OF RECORDS Any records maintained by a corporation in the regular course of its business, including its stock ledger, boo",
@@ -2724,8 +3119,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:38:24-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:00:59-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1073": {
                     "heading": "Section 1073. CONSENT OF SHAREHOLDERS IN LIEU OF MEETING A. Except as provided in subsection B of this section or unless otherwise provided ",
@@ -2773,8 +3170,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:38:27-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:01:01-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1074": {
                     "heading": "Section 1074. WAIVER OF NOTICE Whenever notice is required to be given under any provision of the Oklahoma General Corporation Act or of the",
@@ -2932,8 +3331,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:38:41-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:01:04-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1081": {
                     "heading": "Section 1081. MERGER OR CONSOLIDATION OF DOMESTIC CORPORATIONS A. Any two or more corporations existing under the laws of this state may mer",
@@ -2981,8 +3382,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:38:43-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:01:05-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1083": {
                     "heading": "Section 1083. MERGER OF PARENT CORPORATION AND SUBSIDIARY OR SUBSIDIARIES A. In any case in which at least ninety percent (90%) of the outst",
@@ -3030,8 +3433,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:38:45-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:01:07-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1084": {
                     "heading": "Section 1084. MERGER OR CONSOLIDATION OF DOMESTIC NONSTOCK, NOT FOR PROFIT CORPORATIONS A. Any two or more nonstock corporations of this sta",
@@ -3079,8 +3484,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:38:46-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:01:08-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1090.2": {
                     "heading": "Section 1090.2 MERGER OR CONSOLIDATION OF DOMESTIC CORPORATION AND BUSINESS ENTITY A. Any one or more corporations of this state may merge o",
@@ -3128,8 +3535,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:38:48-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:01:10-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1090.3": {
                     "heading": "Section 1090.3 BUSINESS COMBINATIONS WITH INTERESTED SHAREHOLDERS A. Notwithstanding any other provisions of this title, a corporation shall",
@@ -3177,14 +3586,16 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:38:50-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:01:11-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 }
             }
         },
         "https://oklahoma.gov/content/dam/ok/en/orec/documents/contracts-and-forms-page/RPCD%20Act%20Updated%202025%20.pdf": {
-            "designation": "Okla. Stat. tit. 60",
-            "read_at": "2026-10-04T13:38:52-07:00",
+            "designation": "Okla. Stat. tit. 18",
+            "read_at": "2026-10-11T19:01:14-07:00",
             "sections": {
                 "831": {
                     "heading": "§ 831. Short title--Residential Property Condition Disclosure Act This act shall be known and may be cited as the “Residential Property Cond",
@@ -3281,8 +3692,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:38:54-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:01:14-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "833": {
                     "heading": "§ 833. Disclaimer and disclosure statements A. A seller of property located in this state shall deliver, or cause to be delivered, to the pu",
@@ -3330,8 +3743,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:38:56-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:01:16-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "834": {
                     "heading": "§ 834. Delivery of statements A. A seller should deliver either the disclaimer statement or disclosure statement to the purchaser as soon as",
@@ -3434,8 +3849,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:39:02-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:01:18-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "836": {
                     "heading": "§ 836. Duties of real estate licensee A. A real estate licensee representing or assisting a seller has the duty to obtain from the seller a ",
@@ -3483,8 +3900,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:39:06-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:01:21-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "837": {
                     "heading": "§ 837. Remedies A. The purchaser may recover in a civil action only in the event of any of the following: 1. The failure of the seller to pr",
@@ -3532,8 +3951,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:39:08-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:01:24-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "838": {
                     "heading": "§ 838. Exemptions from application of act A. This act does not apply to: 1. Transfers pursuant to court order, including, but not limited to",
@@ -3581,8 +4002,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:39:10-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:01:26-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "839": {
                     "heading": "§ 839. Notices and acknowledgments Any notices or acknowledgments required under this act need not be sworn to, verified or acknowledged. 10",
@@ -3637,7 +4060,7 @@
         },
         "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os18.pdf": {
             "designation": "Okla. Stat. tit. 18",
-            "read_at": "2026-10-04T13:45:20-07:00",
+            "read_at": "2026-10-11T18:55:18-07:00",
             "sections": {
                 "1004": {
                     "heading": "§18-1004. Reserved Power of State to Amend or Repeal - Oklahoma General Corporation Act Part of Corporation's Chapter or Certificate of Inco",
@@ -3685,8 +4108,61 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:45:22-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:55:20-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "1007": {
+                    "heading": "§18-1007. Execution, acknowledgment, filing and effective date of original certificate of incorporation and other instruments Exceptions. EX",
+                    "text_hash": "9bd76e22168dccbbf5802fdd8e410461878295cc",
+                    "words": 1927,
+                    "first_seen": "2026-10-11T18:55:18-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T18:55:23-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1012": {
                     "heading": "§18-1012. Organization meeting of incorporators or directors named in certificate of incorporation. ORGANIZATION MEETING OF INCORPORATORS OR",
@@ -3734,8 +4210,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:45:26-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:55:24-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1014.1": {
                     "heading": "§18-1014.1. Interpretation and enforcement of corporate instruments and provisions of this title. NTERPRETATION AND ENFORCEMENT OF CORPORATE",
@@ -3783,8 +4261,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:45:28-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:55:26-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1018": {
                     "heading": "§18-1018. Lack of Corporate Capacity or Power, Effect - Ultra Vires. LACK OF CORPORATE CAPACITY OR POWER, EFFECT; ULTRA VIRES No act of a co",
@@ -3887,8 +4367,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:45:36-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:55:28-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1023": {
                     "heading": "§18-1023. Change of location of registered office; change of registered agent. CHANGE OF LOCATION OF REGISTERED OFFICE; CHANGE OF REGISTERED",
@@ -3936,8 +4418,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:45:37-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:55:30-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1026": {
                     "heading": "§18-1026. Resignation of registered agent not coupled with appointment of successor; absence of registered agent. RESIGNATION OF REGISTERED ",
@@ -3985,8 +4469,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:45:39-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:55:31-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1028": {
                     "heading": "§18-1028. Officers - Titles, Duties, Selection, Term - Failure to Elect - Vacancies. OFFICERS; TITLES, DUTIES, SELECTION, TERM; FAILURE TO E",
@@ -4034,8 +4520,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:45:41-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:55:33-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1029": {
                     "heading": "§18-1029. Loans to Employees and Officers - Guaranty of Obligations of Employees and Officers. LOANS TO EMPLOYEES AND OFFICERS; GUARANTY OF ",
@@ -4079,12 +4567,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "fiduciary/duty_of_loyalty": {
+                            "verdict": "proposed",
+                            "reason": "Permits a corporation to lend to or guarantee obligations of officers and employees, including directors, only when the directors judge it reasonably expected to benefit the corporation, which is a self-dealing limit.",
+                            "at": "2026-10-11T18:55:38-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:45:43-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:55:34-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1035": {
                     "heading": "§18-1035. Determination of amount of capital - Capital, surplus and net assets defined. DETERMINATION OF AMOUNT OF CAPITAL; CAPITAL, Oklahom",
@@ -4132,8 +4628,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:45:47-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:55:38-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1041": {
                     "heading": "§18-1041. Corporation's powers respecting ownership, voting, etc. of its own stock - Rights of stock called for redemption. CORPORATION’S PO",
@@ -4181,8 +4679,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:45:48-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:55:40-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1043": {
                     "heading": "§18-1043. in Full. Liability of Shareholder or Subscriber for Stock not Paid LIABILITY OF SHAREHOLDER OR SUBSCRIBER FOR STOCK NOT PAID IN FU",
@@ -4230,8 +4730,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:45:51-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:55:42-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1047.1": {
                     "heading": "§18-1047.1. Lost, stolen, or destroyed stock certificates; Issuance of new certificate or uncertificated shares. LOST, STOLEN, OR DESTROYED ",
@@ -4279,8 +4781,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:45:52-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:55:44-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1047.2": {
                     "heading": "§18-1047.2. Judicial proceedings to compel issuance of new certificate or uncertificated shares. JUDICIAL PROCEEDINGS TO COMPEL ISSUANCE OF ",
@@ -4328,8 +4832,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:45:54-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:55:45-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1053": {
                     "heading": "§18-1053. Liability of Directors for Unlawful Payment of Dividend or Unlawful Stock Purchase or Redemption - Exoneration from Liability - Co",
@@ -4502,8 +5008,61 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:46:11-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:55:47-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "1064": {
+                    "heading": "§18-1064. List of shareholders entitled to vote - Penalty for refusal to produce stock ledger. LIST OF SHAREHOLDERS ENTITLED TO VOTE; PENALT",
+                    "text_hash": "18350b004edeb49e470a6ed573791bd65ec50679",
+                    "words": 512,
+                    "first_seen": "2026-10-11T18:55:18-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T18:55:49-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1066": {
                     "heading": "§18-1066. Voting, Inspection and Other Rights of Bondholders and Debenture Holders. VOTING, INSPECTION AND OTHER RIGHTS OF BONDHOLDERS AND D",
@@ -4551,8 +5110,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:46:14-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:55:51-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1071": {
                     "heading": "§18-1071. Appointment of custodian or receiver of corporation on deadlock or for other cause. APPOINTMENT OF CUSTODIAN OR RECEIVER OF CORPOR",
@@ -4600,8 +5161,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:46:16-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:55:54-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1076": {
                     "heading": "§18-1076. Amendment of certificate of incorporation before receipt of payment for stock. AMENDMENT OF CERTIFICATE OF INCORPORATION BEFORE RE",
@@ -4649,8 +5212,61 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:46:17-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:55:56-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "1077": {
+                    "heading": "§18-1077. Amendment of certificate of incorporation after receipt of payment for stock - Nonstock corporations. AMENDMENT OF CERTIFICATE OF ",
+                    "text_hash": "ebd1fbf6893a7831d2b158b3447e5b0fdd2a8619",
+                    "words": 1446,
+                    "first_seen": "2026-10-11T18:55:18-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T18:55:57-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1082": {
                     "heading": "§18-1082. Merger or consolidation of domestic and foreign corporations - Service of process upon surviving or resulting corporation. MERGER ",
@@ -4698,8 +5314,61 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:46:19-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:56:00-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "1084": {
+                    "heading": "§18-1084. Merger or consolidation of domestic nonstock not for profit corporations. MERGER OR CONSOLIDATION OF DOMESTIC NONSTOCK NOT FOR PRO",
+                    "text_hash": "e3eca72c36ac3d3f5f93a5a3dddbcc0e8cebbc7f",
+                    "words": 1294,
+                    "first_seen": "2026-10-11T18:55:18-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T18:56:01-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1085": {
                     "heading": "§18-1085. Merger or consolidation of domestic and foreign nonstock corporations - Service of process upon surviving or resulting corporation",
@@ -4747,8 +5416,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:46:21-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:56:03-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1087": {
                     "heading": "§18-1087. Merger or consolidation of domestic and foreign stock and nonstock corporations. MERGER OR CONSOLIDATION OF DOMESTIC AND FOREIGN S",
@@ -4796,8 +5467,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:46:23-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:56:05-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1088": {
                     "heading": "§18-1088. Status, Rights, Liabilities, etc. of Constituent and Surviving or Resulting Corporations Following Merger or Consolidation. STATUS",
@@ -4845,8 +5518,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:46:25-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:56:10-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1089": {
                     "heading": "§18-1089. Powers of Corporation Surviving or Resulting from Merger or Consolidation - Issuance of Stock, Bonds or Other Indebtedness. POWERS",
@@ -4894,8 +5569,61 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:46:27-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:56:11-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "1090.2": {
+                    "heading": "§18-1090.2. an entity. Merger or consolidation of a domestic corporation and MERGER OR CONSOLIDATION OF A DOMESTIC CORPORATION AND AN ENTITY",
+                    "text_hash": "2a8a2617d6305bad489bbc8e34daa1d2884fe244",
+                    "words": 2063,
+                    "first_seen": "2026-10-11T18:55:18-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T18:56:13-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1095": {
                     "heading": "§18-1095. Dissolution before the issuance of shares or beginning business - Procedure. DISSOLUTION BEFORE THE ISSUANCE OF SHARES OR BEGINNIN",
@@ -4943,8 +5671,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:46:28-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:56:14-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1099": {
                     "heading": "§18-1099. Continuation of corporation after dissolution for purposes of suit and winding up affairs. CONTINUATION OF CORPORATION AFTER DISSO",
@@ -4992,8 +5722,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:46:30-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:56:16-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1100.3": {
                     "heading": "§18-1100.3. Foreign corporations; definition; qualification to do business in state; procedure. LIABILITY OF SHAREHOLDERS OF DISSOLVED CORPO",
@@ -5041,8 +5773,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:46:31-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:56:17-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1105": {
                     "heading": "§18-1105. Dissolution or Forfeiture of Charter by Decree of Court Filing. DISSOLUTION OR FORFEITURE OF CHARTER BY DECREE OF COURT; FILING Wh",
@@ -5090,8 +5824,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:46:33-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:56:19-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1107": {
                     "heading": "§18-1107. Title to Property - Filing Order of Appointment Exception. TITLE TO PROPERTY; FILING ORDER OF APPOINTMENT; EXCEPTION A. Trustees o",
@@ -5139,8 +5875,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:46:35-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:56:21-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1109": {
                     "heading": "§18-1109. Receivers or Trustees - Inventory - List of Debts and Reports. RECEIVERS OR TRUSTEES; INVENTORY; LIST OF DEBTS AND REPORTS Trustee",
@@ -5188,8 +5926,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:46:37-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:56:22-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1114": {
                     "heading": "§18-1114. Substitution of Trustee or Receiver as Party - Abatement of Actions. SUBSTITUTION OF TRUSTEE OR RECEIVER AS PARTY; ABATEMENT OF AC",
@@ -5237,8 +5977,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:46:38-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:56:24-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1117": {
                     "heading": "§18-1117. Compromise or arrangement between corporation and creditors or shareholders. COMPROMISE OR ARRANGEMENT BETWEEN CORPORATION AND CRE",
@@ -5286,8 +6028,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:46:40-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:56:25-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1119": {
                     "heading": "§18-1119. Revocation of voluntary dissolution - Restoration of expired certificate of incorporation. REVOCATION OF VOLUNTARY DISSOLUTION; RE",
@@ -5335,8 +6079,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:46:42-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:56:27-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1122": {
                     "heading": "§18-1122. Failure of Corporation to Obey Order of Court Appointment of Receiver. FAILURE OF CORPORATION TO OBEY ORDER OF COURT; APPOINTMENT ",
@@ -5384,8 +6130,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:46:44-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:56:28-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1123": {
                     "heading": "§18-1123. Failure of Corporation to Obey Writ of Mandamus - Quo Warranto Proceedings for Forfeiture of Charter. FAILURE OF CORPORATION TO OB",
@@ -5433,8 +6181,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:46:45-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:56:30-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1124": {
                     "heading": "§18-1124. Actions Against Officers, Directors or Shareholders to Enforce Liability of Corporation - Unsatisfied Judgment Against Corporation",
@@ -5597,8 +6347,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:46:58-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:56:32-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1130": {
                     "heading": "§18-1130. Foreign corporations - Definition - Qualification to do business in state - Procedure FOREIGN CORPORATIONS; DEFINITION; QUALIFICAT",
@@ -5646,8 +6398,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:47:00-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:56:33-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1131": {
                     "heading": "§18-1131. Additional requirements in case of change of name, mailing address, authorized capital or business purpose, or merger, consolidati",
@@ -5695,8 +6449,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:47:02-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:56:35-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1133": {
                     "heading": "§18-1133. Change of registered agent upon whom process may be served. CHANGE OF REGISTERED AGENT UPON WHOM PROCESS MAY BE SERVED A. 1. Any f",
@@ -5744,8 +6500,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:47:03-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:56:36-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1135": {
                     "heading": "§18-1135. Withdrawal of foreign corporation from state - Procedure - Service of process on Secretary of State. WITHDRAWAL OF FOREIGN CORPORA",
@@ -5793,8 +6551,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:47:05-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:56:38-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1143": {
                     "heading": "§18-1143. Duplication of Oklahoma General Corporation Act by Secretary of State - Distribution. DUPLICATION OF OKLAHOMA GENERAL CORPORATION ",
@@ -5842,8 +6602,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:47:07-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:56:39-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1144": {
                     "heading": "§18-1144. Required filing with the county clerk following a merger or consolidation, or a change of corporate name. ........................",
@@ -5891,8 +6653,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:47:09-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:56:41-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "501": {
                     "heading": "501(c)(3) of the United States Internal Revenue Code, 26 U.S.C., Section 501(c)(3), or any successor provisions; 7. “Corporation” means a co",
@@ -5940,8 +6704,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:47:11-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:56:43-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1001": {
                     "heading": "§18-1001. Short title. SHORT TITLE Oklahoma Statutes - Title 18. Corporations Page 295 Sections 1001 through 1144 of this title and Sections",
@@ -6038,8 +6804,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:47:14-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:56:44-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1004.1": {
                     "heading": "§18-1004.1. Application of act to nonstock corporations. APPLICATION OF ACT TO NONSTOCK CORPORATIONS A. Except as otherwise provided in subs",
@@ -6087,8 +6855,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:47:17-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:56:46-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1005": {
                     "heading": "§18-1005. Incorporators - How Corporation Formed - Purposes. INCORPORATORS; HOW CORPORATION FORMED; PURPOSES A. Any person, partnership, ass",
@@ -6196,8 +6966,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:47:26-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:56:49-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1009": {
                     "heading": "§18-1009. Certificate of Incorporation and Other Certificates Evidence. CERTIFICATE OF INCORPORATION AND OTHER CERTIFICATES; EVIDENCE A copy",
@@ -6245,8 +7017,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:47:27-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:56:50-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1010": {
                     "heading": "§18-1010. Commencement of Corporate Existence. COMMENCEMENT OF CORPORATE EXISTENCE Upon the filing with the Secretary of State of the certif",
@@ -6294,8 +7068,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:47:29-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:56:52-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1011": {
                     "heading": "§18-1011. Powers of Incorporators. POWERS OF INCORPORATORS If the persons who are to serve as directors until the first annual meeting of sh",
@@ -6346,6 +7122,68 @@
                         "checked_at": "2026-10-04T13:47:31-07:00"
                     }
                 },
+                "1014": {
+                    "heading": "§18-1014. Emergency bylaws and other powers in emergency. EMERGENCY BYLAWS AND OTHER POWERS IN EMERGENCY A. The board of directors of any co",
+                    "text_hash": "b33e40e844b79352cba9260bff27a5e0b6e6a602",
+                    "words": 1087,
+                    "first_seen": "2026-10-11T18:55:18-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "meetings/notice_requirement": {
+                            "verdict": "no",
+                            "reason": "Section 1014 covers emergency bylaws and powers during emergencies. Only subsection F touches on notice, and it applies only to emergency board meetings. It does not set the general advance notice period or delivery method for board meetings, and it is not an HOA-specific provision.",
+                            "at": "2026-10-11T18:57:00-07:00"
+                        },
+                        "fiduciary/liability_exposure": {
+                            "verdict": "proposed",
+                            "reason": "Subsection D protects officers, directors and employees acting under emergency bylaws from liability except for willful misconduct.",
+                            "at": "2026-10-11T18:56:58-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T18:56:54-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
                 "1014.2": {
                     "heading": "§18-1014.2. Forum selection provisions. FORUM SELECTION PROVISIONS The certificate of incorporation or the bylaws may require, consistent wi",
                     "text_hash": "bec85c5e7fcd2d52ff3802c2ca8ae423b09df107",
@@ -6392,8 +7230,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:47:33-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:57:00-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1014.3": {
                     "heading": "§18-1014.3. Document form, signature and delivery. DOCUMENT FORM, SIGNATURE AND DELIVERY A. Except as provided in subsection B of this secti",
@@ -6441,8 +7281,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:47:36-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:57:02-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1015": {
                     "heading": "§18-1015. General Powers. GENERAL POWERS In addition to the powers enumerated in Section 16 of this act, every corporation, its officers, di",
@@ -6490,8 +7332,61 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:47:37-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:57:04-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "1016": {
+                    "heading": "§18-1016. Specific powers. SPECIFIC POWERS Every corporation created pursuant to the provisions of the Oklahoma General Corporation Act shal",
+                    "text_hash": "63684a8417bdc8b0a630a775584e406636e8642e",
+                    "words": 754,
+                    "first_seen": "2026-10-11T18:55:18-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T18:57:06-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1016.1": {
                     "heading": "§18-1016.1. Protected service area - Establishment of water district required.. Any corporation borrowing money, securing any indebtedness, ",
@@ -6539,8 +7434,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:47:39-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:57:07-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1017": {
                     "heading": "§18-1017. entities. Powers respecting securities of other corporations or POWERS RESPECTING SECURITIES OF OTHER CORPORATIONS OR ENTITIES Any",
@@ -6588,8 +7485,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:47:41-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:57:09-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1019": {
                     "heading": "§18-1019. Private foundations; powers and duties. PRIVATE FOUNDATIONS; POWERS AND DUTIES A corporation of this state which is a private foun",
@@ -6637,8 +7536,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:47:43-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:57:10-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1020": {
                     "heading": "§18-1020. Limitations Upon Real Estate Ownership. LIMITATIONS UPON REAL ESTATE OWNERSHIP A. No corporation of any sort, whether coming withi",
@@ -6686,8 +7587,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:47:45-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:57:12-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1022": {
                     "heading": "§18-1022. Registered agent in state - Resident agent. REGISTERED AGENT IN STATE; RESIDENT AGENT A. Every domestic corporation shall have and",
@@ -6735,8 +7638,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:47:47-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:57:14-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1024": {
                     "heading": "§18-1024. Change of address or name of registered agent. CHANGE OF ADDRESS OR NAME OF REGISTERED AGENT Oklahoma Statutes - Title 18. Corpora",
@@ -6784,8 +7689,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:47:48-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:57:15-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1025": {
                     "heading": "§18-1025. Resignation of registered agent coupled with appointment of successor. RESIGNATION OF REGISTERED AGENT COUPLED WITH APPOINTMENT OF",
@@ -6833,8 +7740,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:47:50-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:57:17-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1030": {
                     "heading": "§18-1030. Interested Directors - Quorum. INTERESTED DIRECTORS; QUORUM A. No contract or transaction between a corporation and one or more of",
@@ -7002,8 +7911,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:48:00-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:57:18-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1033": {
                     "heading": "§18-1033. Issuance of stock, lawful consideration - Fully paid stock. ISSUANCE OF STOCK, LAWFUL CONSIDERATION - FULLY PAID STOCK A. The cons",
@@ -7051,8 +7962,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:48:02-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:57:20-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1034": {
                     "heading": "§18-1034. Consideration for Stock. CONSIDERATION FOR STOCK A. Shares of stock with par value may be issued for such consideration, having a ",
@@ -7100,8 +8013,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:48:05-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:57:22-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1036": {
                     "heading": "§18-1036. Fractions of Shares. Oklahoma Statutes - Title 18. Corporations Page 353 FRACTIONS OF SHARES A corporation may, but shall not be r",
@@ -7149,8 +8064,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:48:06-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:57:24-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1037": {
                     "heading": "§18-1037. Partly paid shares. PARTLY PAID SHARES Any corporation may issue the whole or any part of its shares as partly paid and subject to",
@@ -7198,8 +8115,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:48:08-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:57:25-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1038": {
                     "heading": "§18-1038. Rights and options respecting stock. Oklahoma Statutes - Title 18. Corporations Page 354 RIGHTS AND OPTIONS RESPECTING STOCK A. Su",
@@ -7247,8 +8166,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:48:10-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:57:27-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1039": {
                     "heading": "§18-1039. Stock certificates - Uncertificated shares. STOCK CERTIFICATES; UNCERTIFICATED SHARES The shares of a corporation shall be represe",
@@ -7296,8 +8217,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:48:11-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:57:28-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1040": {
                     "heading": "§18-1040. Shares of Stock - Personal Property, Transfer and Taxation. SHARES OF STOCK; PERSONAL PROPERTY, TRANSFER AND TAXATION The shares o",
@@ -7443,8 +8366,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:48:17-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:57:30-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1045": {
                     "heading": "§18-1045. Failure to Pay for Stock - Remedies. FAILURE TO PAY FOR STOCK; REMEDIES When any shareholder fails to pay any installment or call ",
@@ -7492,8 +8417,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:48:18-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:57:31-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1046": {
                     "heading": "§18-1046. Revocability of Pre-Incorporation Subscriptions. REVOCABILITY OF PRE-INCORPORATION SUBSCRIPTIONS Unless otherwise provided for by ",
@@ -7642,6 +8569,57 @@
                         "checked_at": "2026-10-04T13:48:23-07:00"
                     }
                 },
+                "1049": {
+                    "heading": "§18-1049. Dividends - Payment - Wasting asset corporations. DIVIDENDS; PAYMENT; WASTING ASSET CORPORATIONS A. The directors of every corpora",
+                    "text_hash": "558f047481953b8f4dafa2a2a31361224dd60aaa",
+                    "words": 400,
+                    "first_seen": "2026-10-11T18:55:18-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T18:57:33-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
                 "1050": {
                     "heading": "§18-1050. Special Purpose Reserves. SPECIAL PURPOSE RESERVES The directors of a corporation may set apart out of any of the funds of the cor",
                     "text_hash": "4318c0b1269589a8b5b590cd5c2fb0c849088e01",
@@ -7733,12 +8711,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "fiduciary/business_judgment": {
+                            "verdict": "uncertain",
+                            "reason": "Section 1051 is the Oklahoma General Corporation Act provision protecting directors who rely in good faith on corporate records and expert reports about dividends or stock redemption. This is a narrow reliance safe harbor akin to business judgment protection, but it does not address the business judgment rule generally or its limits, and it is not specific to homeowners associations.",
+                            "at": "2026-10-11T18:57:40-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:48:27-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:57:34-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1052": {
                     "heading": "§18-1052. Declaration and Payment of Dividends. DECLARATION AND PAYMENT OF DIVIDENDS No corporation shall pay dividends except in accordance",
@@ -7786,8 +8772,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:48:31-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:57:40-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1054": {
                     "heading": "§18-1054. Transfer of Stock, Stock Certificates and Uncertificated Stock. TRANSFER OF STOCK, STOCK CERTIFICATES AND UNCERTIFICATED STOCK Exc",
@@ -7835,8 +8823,61 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:48:33-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:57:42-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "1055": {
+                    "heading": "§18-1055. Restriction on transfer of securities. RESTRICTION ON TRANSFER OF SECURITIES A. A written restriction or restrictions on the trans",
+                    "text_hash": "a06b82e90df101c06075190a25e026f2471c9475",
+                    "words": 836,
+                    "first_seen": "2026-10-11T18:55:18-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T18:57:43-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1055.1": {
                     "heading": "§18-1055.1. Ratification of defective corporate acts and stock. RATIFICATION OF DEFECTIVE CORPORATE ACTS AND STOCK A. Subject to subsection ",
@@ -7884,8 +8925,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:48:35-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:57:45-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1055.2": {
                     "heading": "§18-1055.2. Proceedings regarding validity of defective corporate acts and stock. PROCEEDINGS REGARDING VALIDITY OF DEFECTIVE CORPORATE ACTS",
@@ -7933,8 +8976,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:48:37-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:57:47-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1057": {
                     "heading": "§18-1057. Voting Rights of Shareholders - Proxies - Limitations. VOTING RIGHTS OF SHAREHOLDERS; PROXIES; LIMITATIONS Oklahoma Statutes - Tit",
@@ -7982,8 +9027,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:48:39-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:57:49-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1058": {
                     "heading": "§18-1058. Fixing date for determination of shareholders of record. FIXING DATE FOR DETERMINATION OF SHAREHOLDERS OF RECORD A. In order that ",
@@ -8031,8 +9078,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:48:42-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:57:50-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1059": {
                     "heading": "§18-1059. Cumulative Voting. CUMULATIVE VOTING The certificate of incorporation of any corporation may provide that at all elections of dire",
@@ -8080,8 +9129,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:48:44-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:57:53-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1061": {
                     "heading": "§18-1061. Quorum and required vote for stock corporations. QUORUM AND REQUIRED VOTE FOR STOCK CORPORATIONS Subject to the provisions of the ",
@@ -8189,8 +9240,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:48:52-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:57:55-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1065": {
                     "heading": "§18-1065. Inspection of books and records. INSPECTION OF BOOKS AND RECORDS A. As used in this section: 1. \"Shareholder\" means a shareholder ",
@@ -8293,8 +9346,61 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:49:00-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:57:57-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "1067": {
+                    "heading": "§18-1067. Notice of meetings and adjourned meetings. NOTICE OF MEETINGS AND ADJOURNED MEETINGS A. Whenever shareholders are required or perm",
+                    "text_hash": "5c8077ee9438fe961371b24e2d7eda1767022406",
+                    "words": 553,
+                    "first_seen": "2026-10-11T18:55:18-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T18:58:00-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1068": {
                     "heading": "§18-1068. Vacancies and newly created directorships. VACANCIES AND NEWLY CREATED DIRECTORSHIPS A. 1. Unless otherwise provided in the certif",
@@ -8342,8 +9448,61 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:49:03-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:58:03-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "1069": {
+                    "heading": "§18-1069. Form of records. FORM OF RECORDS Any records administered by or on behalf of a corporation in the regular course of its business i",
+                    "text_hash": "037b8b5fefb848b31fd765fb16b0c56cbb1135ed",
+                    "words": 262,
+                    "first_seen": "2026-10-11T18:55:18-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T18:58:05-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1070": {
                     "heading": "§18-1070. Contested election of directors - Proceedings to determine validity. CONTESTED ELECTION OF DIRECTORS; PROCEEDINGS TO DETERMINE VAL",
@@ -8391,8 +9550,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:49:07-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:58:08-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1072": {
                     "heading": "§18-1072. Powers of court in elections of directors. POWERS OF COURT IN ELECTIONS OF DIRECTORS A. The district court, in any proceeding inst",
@@ -8440,8 +9601,61 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:49:10-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:58:12-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "1073": {
+                    "heading": "§18-1073. Consent of shareholders in lieu of meeting. CONSENT OF SHAREHOLDERS IN LIEU OF MEETING A. Unless otherwise provided for in the cer",
+                    "text_hash": "46b216385dc60ac702c20b38a9b3198168e03b87",
+                    "words": 993,
+                    "first_seen": "2026-10-11T18:55:18-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T18:58:15-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1075.1": {
                     "heading": "§18-1075.1. Voting procedures and inspectors of elections. VOTING PROCEDURES AND INSPECTORS OF ELECTIONS A. The corporation shall, in advanc",
@@ -8554,8 +9768,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:49:21-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:58:17-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1075.3": {
                     "heading": "§18-1075.3. Single written notice to shareholders sharing an address. SINGLE WRITTEN NOTICE TO SHAREHOLDERS SHARING AN ADDRESS A. Without li",
@@ -8603,8 +9819,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:49:23-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:58:20-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1078": {
                     "heading": "§18-1078. Retirement of stock. RETIREMENT OF STOCK A. A corporation, by resolution of its board of directors, may retire any shares of its c",
@@ -8652,8 +9870,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:49:26-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:58:22-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1079": {
                     "heading": "§18-1079. Reduction of Capital. REDUCTION OF CAPITAL A. A corporation, by resolution of its board of directors, may reduce its capital in an",
@@ -8701,8 +9921,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:49:28-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:58:23-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1080": {
                     "heading": "§18-1080. Restated certificate of incorporation. Oklahoma Statutes - Title 18. Corporations Page 410 RESTATED CERTIFICATE OF INCORPORATION A",
@@ -8750,8 +9972,112 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:49:29-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:58:24-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "1081": {
+                    "heading": "§18-1081. Merger or consolidation of domestic corporations. MERGER OR CONSOLIDATION OF DOMESTIC CORPORATIONS A. Any two or more domestic cor",
+                    "text_hash": "805a837c7b2bcc24eca1cdff71101dd1976feaf3",
+                    "words": 4465,
+                    "first_seen": "2026-10-11T18:55:18-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T18:58:26-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "1083": {
+                    "heading": "§18-1083. Merger of parent corporation and subsidiary corporation or corporations. MERGER OF PARENT CORPORATION AND SUBSIDIARY Oklahoma Stat",
+                    "text_hash": "0ef6e98d9693fe93954ed4d38e1e8a765f3bc6d8",
+                    "words": 1088,
+                    "first_seen": "2026-10-11T18:55:18-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T18:58:28-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1083.1": {
                     "heading": "§18-1083.1. Merger of parent entity and subsidiary corporation or corporations. MERGER OF PARENT ENTITY AND SUBSIDIARY CORPORATION OR CORPOR",
@@ -8799,8 +10125,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:49:31-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:58:29-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1086": {
                     "heading": "§18-1086. Merger or consolidation of domestic stock and nonstock corporations. MERGER OR CONSOLIDATION OF DOMESTIC STOCK AND NONSTOCK CORPOR",
@@ -8848,8 +10176,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:49:32-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:58:31-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1090": {
                     "heading": "§18-1090. Effect of Merger Upon Pending Actions. EFFECT OF MERGER UPON PENDING ACTIONS Any action or proceeding, whether civil, criminal or ",
@@ -8946,8 +10276,61 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:49:36-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:58:32-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "1090.3": {
+                    "heading": "§18-1090.3. Business combinations with interested shareholders. BUSINESS COMBINATIONS WITH INTERESTED SHAREHOLDERS A. Notwithstanding any ot",
+                    "text_hash": "a1b1102914779b066899abc0e9ec5faa44c7e609",
+                    "words": 3079,
+                    "first_seen": "2026-10-11T18:55:18-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T18:58:34-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1090.4": {
                     "heading": "§18-1090.4. Conversion of an entity to a domestic corporation. CONVERSION OF AN ENTITY TO A DOMESTIC CORPORATION A. As used in this section,",
@@ -8995,8 +10378,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:49:38-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:58:35-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1090.5": {
                     "heading": "§18-1090.5. Conversion of domestic corporation to an entity. CONVERSION OF DOMESTIC CORPORATION TO AN ENTITY A. A domestic corporation may, ",
@@ -9044,8 +10429,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:49:40-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:58:37-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1091": {
                     "heading": "§18-1091. Appraisal rights. APPRAISAL RIGHTS A. Any shareholder of a corporation of this state who holds shares of stock on the date of the ",
@@ -9093,8 +10480,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:49:43-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:58:40-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1092": {
                     "heading": "§18-1092. Sale, lease or exchange of assets; consideration Procedure. SALE, LEASE OR EXCHANGE OF ASSETS; CONSIDERATION; PROCEDURE A. Every c",
@@ -9142,8 +10531,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:49:44-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:58:42-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1093": {
                     "heading": "§18-1093. Mortgage or Pledge of Assets. MORTGAGE OR PLEDGE OF ASSETS The authorization or consent of shareholders to the mortgage or pledge ",
@@ -9240,8 +10631,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:49:47-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:58:43-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1096": {
                     "heading": "§18-1096. Dissolution - Procedure. DISSOLUTION; PROCEDURE A. If it should be deemed advisable in the judgment of the board of directors of a",
@@ -9289,8 +10682,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:49:49-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:58:45-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1097": {
                     "heading": "§18-1097. Dissolution of nonstock corporation - Procedure. DISSOLUTION OF NONSTOCK CORPORATION; PROCEDURE A. Whenever it shall be desired to",
@@ -9338,8 +10733,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:49:51-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:58:46-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1100": {
                     "heading": "§18-1100. Trustees or receivers for dissolved corporations; appointment; powers; duties. TRUSTEES OR RECEIVERS FOR DISSOLVED CORPORATIONS; A",
@@ -9387,8 +10784,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:49:53-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:58:48-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1100.1": {
                     "heading": "§18-1100.1. Notice to claimants - Filing of claims. NOTICE TO CLAIMANTS; FILING OF CLAIMS A. 1. After a corporation has been dissolved in ac",
@@ -9436,8 +10835,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:49:54-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:58:49-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1100.2": {
                     "heading": "§18-1100.2. Payment and distribution to claimants and shareholders. PAYMENT AND DISTRIBUTION TO CLAIMANTS AND SHAREHOLDERS A. 1. A dissolved",
@@ -9481,12 +10882,25 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "fiduciary/liability_exposure": {
+                            "verdict": "proposed",
+                            "reason": "Directors of a dissolved corporation that complied with subsection A or B are not personally liable to claimants.",
+                            "at": "2026-10-11T18:58:54-07:00"
+                        },
+                        "fiduciary/business_judgment": {
+                            "verdict": "no",
+                            "reason": "The section covers payment and distribution to claimants and shareholders when a corporation dissolves. It touches on director judgment only narrowly, making their judgment on provision for obligations conclusive absent actual fraud, and on shielding directors from personal liability to claimants after compliance. It does not address the business judgment rule or its limits as a general fiduciary protection for HOA directors.",
+                            "at": "2026-10-11T18:58:57-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:49:56-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:58:51-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1101": {
                     "heading": "§18-1101. Jurisdiction of Court. JURISDICTION OF COURT The district court shall have jurisdiction of the application prescribed in Section 1",
@@ -9583,8 +10997,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:50:01-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:58:57-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1106": {
                     "heading": "§18-1106. Receivers for insolvent corporations - Appointment and powers. RECEIVERS FOR INSOLVENT CORPORATIONS; APPOINTMENT AND POWERS Whenev",
@@ -9632,8 +11048,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:50:02-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:58:58-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1108": {
                     "heading": "§18-1108. Notices to Shareholders and Creditors. NOTICES TO SHAREHOLDERS AND CREDITORS All notices required to be given to shareholders and ",
@@ -9730,8 +11148,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:50:06-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:59:00-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1111": {
                     "heading": "§18-1111. Adjudication of Claims - Appeal. Oklahoma Statutes - Title 18. Corporations Page 488 ADJUDICATION OF CLAIMS; APPEAL A. The distric",
@@ -9779,8 +11199,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:50:08-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:59:01-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1112": {
                     "heading": "§18-1112. Sale of Perishable or Deteriorating Property. SALE OF PERISHABLE OR DETERIORATING PROPERTY Whenever the property of a corporation ",
@@ -9828,8 +11250,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:50:10-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:59:03-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1113": {
                     "heading": "§18-1113. Compensation, Costs and Expenses of Receiver or Trustee. COMPENSATION, COSTS AND EXPENSES OF RECEIVER OR TRUSTEE The district cour",
@@ -9926,8 +11350,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:50:13-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:59:04-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1116": {
                     "heading": "§18-1116. Discontinuance of Liquidation. DISCONTINUANCE OF LIQUIDATION The liquidation of the assets and business of an insolvent corporatio",
@@ -10024,8 +11450,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:50:17-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:59:06-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1120": {
                     "heading": "§18-1120. Revival of certificate of incorporation. REVIVAL OF CERTIFICATE OF INCORPORATION A. As used in this section, “certificate of incor",
@@ -10073,8 +11501,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:50:18-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:59:07-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1121": {
                     "heading": "§18-1121. Status of corporation. STATUS OF CORPORATION Any corporation desiring to renew, extend and continue its corporate existence, upon ",
@@ -10122,8 +11552,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:50:20-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:59:09-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1127": {
                     "heading": "§18-1127. Liability of corporation, etc. - Impairment by certain transactions. LIABILITY OF CORPORATION, ETC.; IMPAIRMENT BY CERTAIN TRANSAC",
@@ -10171,8 +11603,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:50:22-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:59:11-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1128": {
                     "heading": "§18-1128. Defective Organization of Corporation as Defense. DEFECTIVE ORGANIZATION OF CORPORATION AS DEFENSE A. No corporation of this state",
@@ -10220,8 +11654,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:50:25-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:59:13-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1129": {
                     "heading": "§18-1129. Usury - Pleading by Corporation. USURY; PLEADING BY CORPORATION No corporation shall plead any statute against usury in any court ",
@@ -10318,8 +11754,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:50:28-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:59:15-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1134": {
                     "heading": "§18-1134. Violations and penalties. VIOLATIONS AND PENALTIES A. Any foreign corporation doing business of any kind in this state without fir",
@@ -10367,8 +11805,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:50:30-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:59:16-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1136": {
                     "heading": "§18-1136. Service of process on nonqualifying foreign corporations. SERVICE OF PROCESS ON NONQUALIFYING FOREIGN CORPORATIONS A. If any forei",
@@ -10416,8 +11856,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:50:32-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:59:18-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1137": {
                     "heading": "§18-1137. Actions By and Against Unqualified Foreign Corporations. ACTIONS BY AND AGAINST UNQUALIFIED FOREIGN CORPORATIONS A. A foreign corp",
@@ -10465,8 +11907,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:50:34-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:59:19-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1138": {
                     "heading": "§18-1138. Foreign Corporations Doing Business Without Having Qualified - Injunctions. FOREIGN CORPORATIONS DOING BUSINESS WITHOUT HAVING QUA",
@@ -10514,8 +11958,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:50:35-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:59:21-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1139": {
                     "heading": "§18-1139. Reservation of Corporate Name. RESERVATION OF CORPORATE NAME A. The exclusive right to the use of a corporate name, in good faith,",
@@ -10563,8 +12009,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:50:37-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:59:23-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1140": {
                     "heading": "§18-1140. Trade names. TRADE NAMES A. A corporation or other business entity doing business in this state under any name other than its lega",
@@ -10612,8 +12060,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:50:39-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:59:24-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1140.1": {
                     "heading": "§18-1140.1. Withdrawal of trade name. WITHDRAWAL OF TRADE NAME In the event a corporation or other business entity elects to cease doing bus",
@@ -10710,8 +12160,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:50:43-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:59:25-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1140.3": {
                     "heading": "§18-1140.3. Amendment of trade name report. AMENDMENT OF TRADE NAME REPORT A trade name report shall be amended when: There is a false or er",
@@ -10759,8 +12211,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:50:45-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:59:27-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1141": {
                     "heading": "§18-1141. Prohibition on use of same or indistinguishable names; Exceptions. PROHIBITION ON USE OF SAME OR INDISTINGUISHABLE NAMES; EXCEPTIO",
@@ -10808,8 +12262,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:50:46-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:59:29-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1142": {
                     "heading": "§18-1142. Filing and other service fees. FILING AND OTHER SERVICE FEES A. The Secretary of State, for services performed in the Office of th",
@@ -10857,8 +12313,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:50:48-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:59:30-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1142.1": {
                     "heading": "§18-1142.1. Fees for telephone assistance. FEES FOR TELEPHONE ASSISTANCE The Secretary of State is authorized to charge fees as provided by ",
@@ -10955,8 +12413,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T13:50:52-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:59:32-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 }
             }
         }

@@ -2,8 +2,8 @@
     "version": 1,
     "documents": {
         "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d": {
-            "designation": "",
-            "read_at": "2026-10-09T18:51:25-07:00",
+            "designation": "NMSA 1978",
+            "read_at": "2026-10-11T21:43:41-07:00",
             "sections": {
                 "47-7B-7": {
                     "heading": "§ 47-7B-7 Allocation of common element interests; votes; common expense liabilities A. The declaration shall allocate a fraction or percenta",
@@ -51,8 +51,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T18:51:25-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:43:43-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-7D-17": {
                     "heading": "§ 47-7D-17 Effect of violations on rights of action; attorney’s fees If a declarant or any other person subject to the Condominium Act fails",
@@ -149,8 +151,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T18:51:29-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:43:45-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-7A-1": {
                     "heading": "§ 47-7A-1 Short title This act [47-7A-1 to 47-7D-20 NMSA 1978] may be cited as the “Condominium Act.” History: Laws 1982, ch. 27, § 1.",
@@ -211,8 +215,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T18:51:32-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:43:47-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-7A-3": {
                     "heading": "§ 47-7A-3 Definitions As used in the Condominium Act and declaration and bylaws, unless the context otherwise requires or otherwise specific",
@@ -260,8 +266,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T18:51:33-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:43:48-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-7A-4": {
                     "heading": "§ 47-7A-4 Variation by agreement Except as expressly provided in the Condominium Act, the provisions of that act shall not be varied by agre",
@@ -369,8 +377,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T18:51:47-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:43:51-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-7A-6": {
                     "heading": "§ 47-7A-6 Applicability of local ordinances, regulations and building codes No provision of the Condominium Act invalidates or modifies any ",
@@ -467,8 +477,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T18:51:50-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:43:52-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-7A-8": {
                     "heading": "§ 47-7A-8 Supplemental general principles of law applicable Except to the extent inconsistent with the Condominium Act, the principles of la",
@@ -712,8 +724,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T18:51:58-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:43:55-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-7A-13": {
                     "heading": "§ 47-7A-13 Obligation of good faith Every contract or duty governed by the Condominium Act imposes an obligation of good faith in its perfor",
@@ -865,8 +879,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T18:52:06-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:43:57-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-7B-2": {
                     "heading": "§ 47-7B-2 Unit boundaries Except as provided by the declaration: A. if walls, floors or ceilings are designated as boundaries of a unit, all",
@@ -914,8 +930,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T18:52:08-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:43:58-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-7B-3": {
                     "heading": "§ 47-7B-3 Construction and validity of declaration and bylaws A. All provisions of the declaration and bylaws are severable. B. The rule aga",
@@ -1072,8 +1090,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T18:52:15-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:44:00-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-7B-6": {
                     "heading": "§ 47-7B-6 Leasehold condominiums A. With respect to any condominium created on a leasehold estate, the declaration shall state: (1) the reco",
@@ -1121,8 +1141,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T18:52:17-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:44:02-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-7B-8": {
                     "heading": "§ 47-7B-8 Limited common elements A. Except for the limited common elements described in Subsections B, D and E of Section 47-7B- 2 NMSA 197",
@@ -1170,8 +1192,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T18:52:18-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:44:04-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-7B-9": {
                     "heading": "§ 47-7B-9 Plats and plans A. Plats and plans are a part of the declaration. Separate plats and plans are not required by the Condominium Act",
@@ -1219,8 +1243,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T18:52:20-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:44:06-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-7B-10": {
                     "heading": "§ 47-7B-10 Exercise of development rights A. To exercise any development right reserved under Paragraph (8) of Subsection A of Section 17 [4",
@@ -1268,8 +1294,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T18:52:21-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:44:08-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-7B-11": {
                     "heading": "§ 47-7B-11 Alterations of units Subject to the provisions of the declaration and other provisions of law, a unit owner: A. may make any impr",
@@ -1377,8 +1405,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T18:52:27-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:44:10-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-7B-13": {
                     "heading": "§ 47-7B-13 Subdivision of units A. If the declaration expressly so permits, a unit may be subdivided into two or more units. Subject to the ",
@@ -1426,8 +1456,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T18:52:28-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:44:12-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-7B-14": {
                     "heading": "§ 47-7B-14 Easement for encroachments To the extent that any unit or common element encroaches on any other unit or common element, a valid ",
@@ -1622,8 +1654,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T18:52:35-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:44:15-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-7B-18": {
                     "heading": "§ 47-7B-18 Termination of condominium A. Except in the case of a taking of all the units by eminent domain, a condominium may be terminated ",
@@ -1671,8 +1705,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T18:52:37-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:44:18-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-7B-19": {
                     "heading": "§ 47-7B-19 Rights of secured lenders The declaration may require that all or a specified number or percentage of the mortgagees or beneficia",
@@ -1720,8 +1756,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T18:52:39-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:44:20-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-7B-20": {
                     "heading": "§ 47-7B-20 Master associations A. If the declaration for a condominium provides that any of the powers described in Section 35 [47-7C-2 NMSA",
@@ -1824,8 +1862,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T18:52:46-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:44:21-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-7C-1": {
                     "heading": "§ 47-7C-1 Organization of unit owners’ association A unit owners’ association shall be organized no later than the date the first unit in th",
@@ -2098,8 +2138,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T18:53:15-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:44:23-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-7C-5": {
                     "heading": "§ 47-7C-5 Termination of contracts and leases of declarant If entered into before the executive board elected by the unit owners pursuant to",
@@ -2147,8 +2189,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T18:53:16-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:44:25-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-7C-6": {
                     "heading": "§ 47-7C-6 Bylaws A. The bylaws of the association shall provide for: (1) the number of members of the executive board and the titles of the ",
@@ -2192,12 +2236,30 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "election/candidate_eligibility": {
+                            "verdict": "yes",
+                            "reason": "Section 47-7C-6(A)(3) requires the bylaws to provide for the qualifications, terms, and manner of electing and removing executive board members and officers, which directly addresses candidate eligibility. It does not set out specific qualification rules itself, but it requires them to be established in the bylaws.",
+                            "at": "2026-10-11T21:44:33-07:00",
+                            "admission": {
+                                "ok": true,
+                                "at": "2026-10-11T21:44:52-07:00",
+                                "reason": ""
+                            }
+                        },
+                        "corp_structure/governing_hierarchy": {
+                            "verdict": "proposed",
+                            "reason": "Makes the bylaws' additional provisions subject to the declaration, placing the declaration above the bylaws.",
+                            "at": "2026-10-11T21:44:30-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T18:53:17-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:44:26-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-7C-7": {
                     "heading": "§ 47-7C-7 Upkeep of condominium A. Except to the extent provided by the declaration, Subsection B of this section or Section 46 [47- 7C-13 N",
@@ -2245,8 +2307,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T18:53:21-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:44:33-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-7C-8": {
                     "heading": "§ 47-7C-8 Meetings A meeting of the association shall be held at least once each year. Special meetings of the association may be called by ",
@@ -2409,8 +2473,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T18:53:32-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:44:34-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-7C-11": {
                     "heading": "§ 47-7C-11 Tort and contract liability Neither the association nor any unit owner except the declarant is liable for that declarant’s torts ",
@@ -2518,8 +2584,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T18:53:39-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:44:36-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-7C-13": {
                     "heading": "§ 47-7C-13 Insurance A. Commencing not later than the time of the first conveyance of a unit to a person other than a declarant, the associa",
@@ -2563,12 +2631,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "The association must promptly notify all unit owners by hand delivery or prepaid mail when required insurance is not reasonably available, and insurers must issue certificates of insurance to unit owners on written request.",
+                            "at": "2026-10-11T21:44:42-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T18:53:40-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:44:38-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-7C-14": {
                     "heading": "§ 47-7C-14 Surplus funds Unless otherwise provided in the declaration, any surplus funds of the association remaining after payment of or pr",
@@ -2796,8 +2872,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T18:54:00-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:44:42-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-7C-18": {
                     "heading": "§ 47-7C-18 Association records The association shall keep financial records sufficiently detailed to enable the association to comply with S",
@@ -2905,8 +2983,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T18:54:05-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:44:44-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-7D-1": {
                     "heading": "§ 47-7D-1 Requirement for disclosure statement A. Except as provided in Subsection B of this section, Sections 53 through 72 of the Condomin",
@@ -3479,8 +3559,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T18:54:52-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:44:46-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-7D-11": {
                     "heading": "§ 47-7D-11 Release of liens A. In the case of a sale of a unit where delivery of a disclosure statement is required pursuant to Subsection C",
@@ -3583,8 +3665,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T18:54:59-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:44:50-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-7D-18": {
                     "heading": "§ 47-7D-18 Labeling of promotional material If any improvement contemplated in a condominium is labeled “NEED NOT BE BUILT” on a plat or pla",
@@ -3687,8 +3771,8 @@
             }
         },
         "https://www.hopb.co/new-mexico-homeowner-association-act-chapter-47-article-16": {
-            "designation": "",
-            "read_at": "2026-10-09T18:55:06-07:00",
+            "designation": "NMSA 1978",
+            "read_at": "2026-10-11T21:44:53-07:00",
             "sections": {
                 "47-16-4": {
                     "heading": "§ 47-16-4 Recording or filing of homeowner association notice and declaration A. An association organized after July 1, 2013 shall record a ",
@@ -3732,12 +3816,25 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "Requires the association to record a public notice within set deadlines that discloses its name, address, management company, plat and declaration recording data.",
+                            "at": "2026-10-11T21:44:59-07:00"
+                        },
+                        "assessments/general_and_notices": {
+                            "verdict": "no",
+                            "reason": "Section 47-16-4 covers recording a notice of homeowner association and declaration. It touches assessments only by suspending the authority to charge them if the notice isn't recorded. It does not address the purpose of assessments or assessment notice requirements.",
+                            "at": "2026-10-11T21:45:01-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T18:55:06-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:44:53-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-16-11": {
                     "heading": "§ 47-16-11 Contract disclosure statement or disclosure certificate; right of cancellation of purchase contract Except as provided in Section",
@@ -3928,8 +4025,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T18:55:17-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:45:01-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-16-3": {
                     "heading": "§ 47-16-3 Creation of a homeowner association An association pursuant to the Homeowner Association Act shall be organized in accordance with",
@@ -4630,8 +4729,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T18:55:59-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:45:04-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-16-16": {
                     "heading": "§ 47-16-16 Flags An association shall not adopt or enforce a restriction related to the flying or displaying of flags that is more restricti",
@@ -4783,6 +4884,14 @@
                     }
                 }
             }
+        },
+        "https://www.nmlegis.gov/Sessions/25%20Regular/final/SB0072.pdf": {
+            "read_at": "2026-10-11T21:45:07-07:00",
+            "designation": "NMSA 1978",
+            "sections": [],
+            "too_few": 2,
+            "contents_checked": true,
+            "reader": 2
         }
     }
 }

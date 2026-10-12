@@ -3,7 +3,7 @@
     "jurisdiction_label": "United States \u2014 New Mexico",
     "version": "0.3",
     "effective_date": "",
-    "last_verified": "2026-10-09T20:20:34-07:00",
+    "last_verified": "2026-10-11T21:44:52-07:00",
     "next_review_due": "2028-01-01",
     "sources": [
         {
@@ -1967,6 +1967,84 @@
             "admission_replaced": null,
             "folded_into": null,
             "authority_tier": "official"
+        },
+        {
+            "citation": "NMSA 1978 \u00a7 47-7C-6",
+            "url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d",
+            "last_verified": "2026-10-11T21:44:52-07:00",
+            "last_change_check": "2026-10-11T21:44:52-07:00",
+            "last_verified_method": "",
+            "content_hash": "21bb8cfa49c0684aec7af6494d8f5aaa36386692e61ea229157555713acca1b7",
+            "notes": "Found by reading the whole document at www.hopb.co.",
+            "topic_keys": [
+                "election/candidate_eligibility"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-11T21:44:52-07:00",
+            "topic_discovery": {
+                "election/candidate_eligibility": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: Section 47-7C-6(A)(3) requires the bylaws to provide for the qualifications, terms, and manner of electing and removing executive board members and officers, which directly addresses candidate eligibility. It does not set out specific qualification rules itself, but it requires them to be established in the bylaws."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-11T21:44:52-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-11T21:44:52-07:00",
+                        "verified_url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d",
+                        "content_hash": "21bb8cfa49c0684aec7af6494d8f5aaa36386692e61ea229157555713acca1b7",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "NMSA 1978 \u00a7 47-7C-6",
+                        "sections_observed": [
+                            "47-7C-6"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 924,
+                        "excerpt_opening": "\u00a7 47-7C-6 Bylaws A. The bylaws of the association shall provide for: (1) the number of members of the executive board and the titles of the officers of the association; (2) election by the executive board of a president, treasurer, secretary and any other officers of the association the bylaws specify; (3) the qualifications, powers and duties, terms of office and manner of electing and removing e",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Section 47-7C-6(A)(3) requires the bylaws to provide for the qualifications, terms, and manner of electing and removing executive board members and officers, which directly addresses candidate eligibility. It does not set out specific qualification rules itself, but it requires them to be establishe"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-11T21:44:52-07:00",
+            "link_content_hash": "21bb8cfa49c0684aec7af6494d8f5aaa36386692e61ea229157555713acca1b7",
+            "link_url_status": {
+                "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-11T21:44:52-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary"
         }
     ],
     "topic_status": {
@@ -2139,18 +2217,18 @@
             "attempts": 1
         },
         "election/candidate_eligibility": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "N.M. Stat. Ann. \u00a7 47-7C-3 (Condominium Act \u2013 Executive board members and officers)",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.hopb.co.",
+            "citation_proposed": "NMSA 1978 \u00a7 47-7C-6",
+            "authority_tier": "secondary",
             "fallback_recommendation": "",
-            "candidates_tried": 12,
+            "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-10-09T18:57:37-07:00",
-            "recheck_after": "2026-11-08T17:57:37-08:00",
-            "attempts": 1
+            "checked_at": "2026-10-11T21:44:52-07:00",
+            "recheck_after": "2026-11-10T20:44:52-08:00",
+            "attempts": 2
         },
         "election/inspector": {
             "status": "no_authority_found",
@@ -2470,7 +2548,7 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-10-09T19:03:14-07:00",
+        "checked_at": "2026-10-11T21:45:10-07:00",
         "healthy": true
     },
     "topic_basis": {

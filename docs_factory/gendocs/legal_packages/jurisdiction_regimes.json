@@ -831,8 +831,8 @@
                             }
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-09T21:11:39-07:00",
-                    "text_pages_probed_on": "2026-10-09T20:35:54-07:00",
+                    "text_pages_searched_on": "2026-10-11T21:56:51-07:00",
+                    "text_pages_probed_on": "2026-10-11T21:56:51-07:00",
                     "text_pages_finder": 8
                 },
                 {
@@ -868,9 +868,14 @@
                             }
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-09T21:11:47-07:00",
-                    "text_pages_probed_on": "2026-10-09T20:36:05-07:00",
-                    "text_pages_finder": 8
+                    "text_pages_searched_on": "2026-10-11T21:57:03-07:00",
+                    "text_pages_probed_on": "2026-10-11T21:57:03-07:00",
+                    "text_pages_finder": 8,
+                    "text_pages": [
+                        "https://tcss.legis.texas.gov/resources/PR/htm/PR.207.htm"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-11T21:57:03-07:00"
                 },
                 {
                     "key": "nonprofit_corp",
@@ -905,8 +910,8 @@
                             }
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-09T21:11:55-07:00",
-                    "text_pages_probed_on": "2026-10-09T20:36:18-07:00",
+                    "text_pages_searched_on": "2026-10-11T21:57:14-07:00",
+                    "text_pages_probed_on": "2026-10-11T21:57:14-07:00",
                     "text_pages_finder": 8
                 }
             ],
@@ -2333,8 +2338,8 @@
                         }
                     ],
                     "verify_note": "Chapter identified from the official section text on 2026-09-13, not from the stored citation, which mislabelled it. Confirm whether districts of this kind are in scope for this product before using this regime for discovery.",
-                    "text_pages_searched_on": "2026-10-09T21:09:48-07:00",
-                    "text_pages_probed_on": "2026-10-03T14:33:53-07:00",
+                    "text_pages_searched_on": "2026-10-11T20:49:23-07:00",
+                    "text_pages_probed_on": "2026-10-11T20:49:23-07:00",
                     "text_pages_finder": 8
                 }
             ],
@@ -3427,8 +3432,14 @@
                             }
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-09T21:09:03-07:00",
-                    "text_pages_finder": 8
+                    "text_pages_searched_on": "2026-10-11T21:53:48-07:00",
+                    "text_pages_finder": 8,
+                    "text_pages": [
+                        "https://www.scstatehouse.gov/amendments.php?KEY=27431"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-11T21:53:48-07:00",
+                    "text_pages_probed_on": "2026-10-11T21:53:48-07:00"
                 }
             ],
             "bootstrap": {
@@ -3574,8 +3585,9 @@
                         "retries": 1,
                         "for_unreadable_proof": false
                     },
-                    "text_pages_searched_on": "2026-10-09T21:09:05-07:00",
-                    "text_pages_finder": 8
+                    "text_pages_searched_on": "2026-10-11T21:53:58-07:00",
+                    "text_pages_finder": 8,
+                    "text_pages_probed_on": "2026-10-11T21:53:58-07:00"
                 }
             ],
             "ratify_last": {
@@ -4938,8 +4950,8 @@
                             "superseded_because": "its page could not be read"
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-09T21:08:17-07:00",
-                    "text_pages_probed_on": "2026-10-05T14:44:53-07:00",
+                    "text_pages_searched_on": "2026-10-11T18:29:46-07:00",
+                    "text_pages_probed_on": "2026-10-11T18:29:46-07:00",
                     "text_pages_finder": 8
                 }
             ],
@@ -6122,8 +6134,8 @@
                         "on": "2026-09-30T00:08:02-07:00",
                         "carried_over": true
                     },
-                    "text_pages_searched_on": "2026-10-09T21:09:38-07:00",
-                    "text_pages_probed_on": "2026-10-09T11:41:42-07:00",
+                    "text_pages_searched_on": "2026-10-11T18:37:18-07:00",
+                    "text_pages_probed_on": "2026-10-11T18:37:18-07:00",
                     "text_pages_finder": 8
                 }
             ]
@@ -6693,8 +6705,8 @@
                             }
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-09T21:07:28-07:00",
-                    "text_pages_probed_on": "2026-10-06T16:35:54-07:00",
+                    "text_pages_searched_on": "2026-10-11T21:21:27-07:00",
+                    "text_pages_probed_on": "2026-10-11T21:21:27-07:00",
                     "text_pages_finder": 8
                 },
                 {
@@ -6727,8 +6739,8 @@
                             }
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-09T21:07:35-07:00",
-                    "text_pages_probed_on": "2026-10-06T16:36:09-07:00",
+                    "text_pages_searched_on": "2026-10-11T21:21:42-07:00",
+                    "text_pages_probed_on": "2026-10-11T21:21:42-07:00",
                     "text_pages_finder": 8
                 },
                 {
@@ -6761,8 +6773,8 @@
                             }
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-09T21:07:36-07:00",
-                    "text_pages_probed_on": "2026-10-06T16:36:21-07:00",
+                    "text_pages_searched_on": "2026-10-11T21:21:55-07:00",
+                    "text_pages_probed_on": "2026-10-11T21:21:55-07:00",
                     "text_pages_finder": 8
                 }
             ],
@@ -6903,8 +6915,8 @@
                         "on": "2026-09-30T00:27:00-07:00",
                         "carried_over": true
                     },
-                    "text_pages_searched_on": "2026-10-09T21:07:40-07:00",
-                    "text_pages_probed_on": "2026-10-06T16:36:34-07:00",
+                    "text_pages_searched_on": "2026-10-11T21:22:08-07:00",
+                    "text_pages_probed_on": "2026-10-11T21:22:08-07:00",
                     "text_pages_finder": 8
                 },
                 {
@@ -7181,8 +7193,8 @@
                         "on": "2026-09-30T00:33:48-07:00",
                         "carried_over": true
                     },
-                    "text_pages_searched_on": "2026-10-09T21:12:20-07:00",
-                    "text_pages_probed_on": "2026-10-06T16:37:47-07:00",
+                    "text_pages_searched_on": "2026-10-11T18:41:24-07:00",
+                    "text_pages_probed_on": "2026-10-11T18:41:24-07:00",
                     "text_pages_finder": 8
                 }
             ]
@@ -8159,8 +8171,8 @@
                         "on": "2026-09-30T01:03:45-07:00",
                         "carried_over": true
                     },
-                    "text_pages_searched_on": "2026-10-09T21:11:14-07:00",
-                    "text_pages_probed_on": "2026-10-06T20:12:24-07:00",
+                    "text_pages_searched_on": "2026-10-11T21:54:26-07:00",
+                    "text_pages_probed_on": "2026-10-11T21:54:26-07:00",
                     "text_pages_finder": 8
                 }
             ]
@@ -10168,8 +10180,8 @@
                         "on": "2026-10-01T00:17:43-07:00",
                         "carried_over": true
                     },
-                    "text_pages_searched_on": "2026-10-09T21:11:18-07:00",
-                    "text_pages_probed_on": "2026-10-06T18:37:07-07:00",
+                    "text_pages_searched_on": "2026-10-11T18:51:33-07:00",
+                    "text_pages_probed_on": "2026-10-11T18:51:33-07:00",
                     "text_pages_finder": 8
                 }
             ]
@@ -11168,8 +11180,8 @@
                         "on": "2026-09-30T22:19:44-07:00",
                         "carried_over": true
                     },
-                    "text_pages_searched_on": "2026-10-09T21:12:06-07:00",
-                    "text_pages_probed_on": "2026-10-06T18:11:41-07:00",
+                    "text_pages_searched_on": "2026-10-11T21:36:52-07:00",
+                    "text_pages_probed_on": "2026-10-11T21:36:52-07:00",
                     "text_pages_finder": 8
                 }
             ]
@@ -11254,8 +11266,8 @@
                             }
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-09T21:09:22-07:00",
-                    "text_pages_probed_on": "2026-10-09T15:32:05-07:00",
+                    "text_pages_searched_on": "2026-10-11T18:48:08-07:00",
+                    "text_pages_probed_on": "2026-10-11T18:48:08-07:00",
                     "text_pages_finder": 8
                 }
             ],
@@ -11619,8 +11631,8 @@
                         "on": "2026-09-30T22:48:23-07:00",
                         "carried_over": true
                     },
-                    "text_pages_searched_on": "2026-10-09T21:10:56-07:00",
-                    "text_pages_probed_on": "2026-10-06T18:20:21-07:00",
+                    "text_pages_searched_on": "2026-10-11T21:37:14-07:00",
+                    "text_pages_probed_on": "2026-10-11T21:37:14-07:00",
                     "text_pages_finder": 8
                 }
             ]
@@ -11945,8 +11957,8 @@
                         "on": "2026-10-02T15:35:59-07:00",
                         "carried_over": true
                     },
-                    "text_pages_searched_on": "2026-10-09T21:08:50-07:00",
-                    "text_pages_probed_on": "2026-10-06T18:33:36-07:00",
+                    "text_pages_searched_on": "2026-10-11T21:42:50-07:00",
+                    "text_pages_probed_on": "2026-10-11T21:42:50-07:00",
                     "text_pages_finder": 8
                 },
                 {
@@ -12010,8 +12022,8 @@
                         "on": "2026-10-02T15:35:59-07:00",
                         "carried_over": true
                     },
-                    "text_pages_searched_on": "2026-10-09T21:08:54-07:00",
-                    "text_pages_probed_on": "2026-10-06T18:34:06-07:00",
+                    "text_pages_searched_on": "2026-10-11T21:43:07-07:00",
+                    "text_pages_probed_on": "2026-10-11T21:43:07-07:00",
                     "text_pages_finder": 8
                 },
                 {
@@ -12075,8 +12087,8 @@
                         "on": "2026-10-02T15:35:59-07:00",
                         "carried_over": true
                     },
-                    "text_pages_searched_on": "2026-10-09T21:08:55-07:00",
-                    "text_pages_probed_on": "2026-10-06T18:34:18-07:00",
+                    "text_pages_searched_on": "2026-10-11T21:43:16-07:00",
+                    "text_pages_probed_on": "2026-10-11T21:43:16-07:00",
                     "text_pages_finder": 8
                 }
             ],
@@ -12254,8 +12266,8 @@
                         "on": "2026-10-02T15:35:59-07:00",
                         "carried_over": true
                     },
-                    "text_pages_searched_on": "2026-10-09T21:08:57-07:00",
-                    "text_pages_probed_on": "2026-10-06T18:34:28-07:00",
+                    "text_pages_searched_on": "2026-10-11T21:43:23-07:00",
+                    "text_pages_probed_on": "2026-10-11T21:43:23-07:00",
                     "text_pages_finder": 8
                 }
             ]
@@ -12432,9 +12444,9 @@
                             "superseded_because": "its page could not be read"
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-09T21:12:32-07:00",
+                    "text_pages_searched_on": "2026-10-11T21:43:41-07:00",
                     "text_pages_finder": 8,
-                    "text_pages_probed_on": "2026-10-09T18:51:24-07:00"
+                    "text_pages_probed_on": "2026-10-11T21:43:41-07:00"
                 }
             ],
             "bootstrap": {

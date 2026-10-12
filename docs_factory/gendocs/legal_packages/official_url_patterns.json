@@ -543,56 +543,56 @@
     },
     "us/me": {
         "template": "https://legislature.maine.gov/statutes/33/title33sec{section}.html",
-        "support": 10,
+        "support": 14,
         "method": "inferred_from_stored_official_urls",
         "index_template": "https://legislature.maine.gov/statutes/33/title33ch{chapter}sec0.html",
-        "ai_notes": "The proven section template is returned unchanged. The index page for Title 33, Chapter 31 (Maine Condominium Act) is https://legislature.maine.gov/statutes/33/title33ch31sec0.html. It is a table of contents grouped by article, and the Title 33 index links to it. I only saw part of the page in search results, so I did not confirm that it lists every section. The examples give no chapter value, so",
+        "ai_notes": "I retrieved the Chapter 31 (Maine Condominium Act) page at title33ch31sec0.html. It lists every section from \u00a71601-101 to \u00a71604-118, grouped by article. I did not retrieve any other chapter's page, so I am assuming the same pattern holds for them. The examples give no chapter number, and {parent} (for example 1603) is not the chapter, so {chapter} has to come from the citation context. Sections li",
         "human_confirmed": false,
         "proof": {
-            "passed": false,
+            "passed": true,
             "reasons": [
-                "No made-up section could be built to check the pattern against."
+                "The chapter index did not list 1603-102, so it is not used."
             ],
             "tests": [
-                {
-                    "citation": "Me. Rev. Stat. tit. 13-B \u00a7 605",
-                    "section": "605",
-                    "url": "https://legislature.maine.gov/statutes/33/title33sec605.html",
-                    "passed": true
-                },
                 {
                     "citation": "33 M.R.S. \u00a7 1603-102",
                     "section": "1603-102",
                     "url": "https://legislature.maine.gov/statutes/33/title33sec1603-102.html",
+                    "passed": true
+                },
+                {
+                    "citation": "Me. Rev. Stat. tit. 13-B \u00a7 605",
+                    "section": "605",
+                    "url": "https://legislature.maine.gov/statutes/33/title33sec605.html",
                     "passed": true
                 }
             ],
             "proven_chapters": [],
             "chapter_wide": false,
             "index_passed": false,
-            "checked_at": "2026-10-06T16:42:32-07:00"
+            "checked_at": "2026-10-11T18:47:58-07:00"
         },
         "attempt": {
-            "on": "2026-10-06T16:42:39-07:00",
-            "evidence": 29,
+            "on": "2026-10-11T18:47:58-07:00",
+            "evidence": 30,
             "ai_used": true
         }
     },
     "us/mn": {
         "template": "https://www.revisor.mn.gov/statutes/cite/{section}",
-        "support": 10,
+        "support": 11,
         "method": "inferred_from_stored_official_urls",
         "index_template": "https://www.revisor.mn.gov/statutes/cite/{chapter}/full",
-        "ai_notes": "The page https://www.revisor.mn.gov/statutes/cite/515B/full opens with a table of sections. It lists every section of chapter 515B, including the hyphenated ones such as 515B.3-1141, and is followed by the chapter's full text. I assumed that {chapter} for 515B.3-102 is 515B and for 317A.450 is 317A. I only retrieved the 515B page.",
+        "ai_notes": "The section template is unchanged. The chapter page at /statutes/cite/515B/full came up in search and starts with a Table of Sections, followed by the full chapter text. The search snippet was truncated, so I did not see the end of that table. Chapter 317A has the same URL pattern, but I did not retrieve its /full page. The examples give no chapter piece, so {chapter} is assumed to be the part bef",
         "human_confirmed": false,
         "proof": {
             "passed": true,
             "reasons": [],
             "tests": [
                 {
-                    "citation": "Minn. Stat. \u00a7 515B.3-108(a)-(c) (Minnesota Common Interest Ownership Act \u2013 Meetings)",
-                    "section": "515B.3-108",
-                    "url": "https://www.revisor.mn.gov/statutes/cite/515B.3-108",
+                    "citation": "Minn. Stat. \u00a7 515B.4-108",
+                    "section": "515B.4-108",
+                    "url": "https://www.revisor.mn.gov/statutes/cite/515B.4-108",
                     "passed": true
                 },
                 {
@@ -608,11 +608,11 @@
             ],
             "chapter_wide": false,
             "index_passed": true,
-            "checked_at": "2026-10-06T18:09:57-07:00"
+            "checked_at": "2026-10-11T21:32:48-07:00"
         },
         "attempt": {
-            "on": "2026-10-06T18:09:58-07:00",
-            "evidence": 33,
+            "on": "2026-10-11T21:32:49-07:00",
+            "evidence": 37,
             "ai_used": true
         }
     },
@@ -774,11 +774,11 @@
             "reasons": [
                 "No consistent pattern could be inferred from the stored links."
             ],
-            "checked_at": "2026-10-02T18:06:41-07:00"
+            "checked_at": "2026-10-11T19:11:16-07:00"
         },
         "attempt": {
-            "on": "2026-10-02T18:06:41-07:00",
-            "evidence": 13,
+            "on": "2026-10-11T19:11:16-07:00",
+            "evidence": 14,
             "ai_used": true
         }
     },
@@ -790,33 +790,32 @@
         "ai_notes": "The chapter page https://sdlegislature.gov/api/Statutes/47-22.html lists every section of chapter 47-22, including decimal sections such as 47-22-2.1 and 47-22-65.8. {parent} is the chapter number (for example 47-22 or 43-4). The index URL follows the same pattern as the section URLs. I retrieved only the 47-22 page.",
         "human_confirmed": false,
         "proof": {
-            "passed": true,
-            "reasons": [],
+            "passed": false,
+            "reasons": [
+                "The pattern did not build a page displaying 43-4-44.1 (https://sdlegislature.gov/api/Statutes/43-23.html?all=true)."
+            ],
             "tests": [
                 {
-                    "citation": "S.D. Codified Laws \u00a7 47-23-12 (Nonprofit Corporations Act: bylaw provisions governing vote or quorum; quorum in absence of bylaw provision; majority vote required)",
-                    "section": "47-23-12",
-                    "url": "https://sdlegislature.gov/api/Statutes/47-23-12.html",
+                    "citation": "S.D. Codified Laws \u00a7 47-23-21",
+                    "section": "47-23-21",
+                    "url": "https://sdlegislature.gov/api/Statutes/47-23.html?all=true",
                     "passed": true
                 },
                 {
                     "citation": "SDCL \u00a7 43-4-44.1 (Additional disclosure--Residential real property under a homeowners' association)",
                     "section": "43-4-44.1",
-                    "url": "https://sdlegislature.gov/api/Statutes/43-4-44.1.html",
-                    "passed": true
+                    "url": "https://sdlegislature.gov/api/Statutes/43-23.html?all=true",
+                    "passed": false
                 }
             ],
-            "proven_chapters": [
-                47,
-                43
-            ],
+            "proven_chapters": [],
             "chapter_wide": false,
-            "index_passed": true,
-            "checked_at": "2026-10-06T20:12:40-07:00"
+            "index_passed": false,
+            "checked_at": "2026-10-11T21:56:29-07:00"
         },
         "attempt": {
-            "on": "2026-10-06T20:12:40-07:00",
-            "evidence": 10,
+            "on": "2026-10-11T21:56:37-07:00",
+            "evidence": 12,
             "ai_used": true
         }
     },
@@ -898,30 +897,24 @@
         "proof": {
             "passed": false,
             "reasons": [
-                "The pattern did not build a page displaying 7-6-26.1 (https://webserver.rilegislature.gov/Statutes/TITLE07/07-36.1/07-III/7-6-26.1.htm)."
+                "The pattern did not build a page displaying 34-36.1-2.03 (https://webserver.rilegislature.gov/Statutes/TITLE34/34-36.1/34-III/34-36.1-2.03.htm)."
             ],
             "tests": [
                 {
-                    "citation": "R.I. Gen. Laws \u00a7 34-36.1-3.03(c) (Rhode Island Condominium Law, Executive board members and officers)",
-                    "section": "34-36.1-3.03",
-                    "url": "https://webserver.rilegislature.gov/Statutes/TITLE34/34-36.1/34-III/34-36.1-3.03.htm",
-                    "passed": true
-                },
-                {
-                    "citation": "R.I. Gen. Laws \u00a7 7-6-26.1 (Rhode Island Nonprofit Corporation Act, Director conflicts of interest)",
-                    "section": "7-6-26.1",
-                    "url": "https://webserver.rilegislature.gov/Statutes/TITLE07/07-36.1/07-III/7-6-26.1.htm",
+                    "citation": "R.I. Gen. Laws \u00a7 34-36.1-2.03 (Construction and validity of declaration and bylaws), subsection (c), which begins with a conflict rule between the provisions of the declaration and bylaws",
+                    "section": "34-36.1-2.03",
+                    "url": "https://webserver.rilegislature.gov/Statutes/TITLE34/34-36.1/34-III/34-36.1-2.03.htm",
                     "passed": false
                 }
             ],
             "proven_chapters": [],
             "chapter_wide": false,
             "index_passed": false,
-            "checked_at": "2026-10-09T12:48:46-07:00"
+            "checked_at": "2026-10-11T21:53:29-07:00"
         },
         "attempt": {
-            "on": "2026-10-09T12:48:54-07:00",
-            "evidence": 21,
+            "on": "2026-10-11T21:53:38-07:00",
+            "evidence": 22,
             "ai_used": true
         }
     },
@@ -979,6 +972,20 @@
         "attempt": {
             "on": "2026-10-10T16:48:35-07:00",
             "evidence": 79,
+            "ai_used": true
+        }
+    },
+    "us/ms": {
+        "proof": {
+            "passed": false,
+            "reasons": [
+                "No consistent pattern could be inferred from the stored links."
+            ],
+            "checked_at": "2026-10-11T21:36:40-07:00"
+        },
+        "attempt": {
+            "on": "2026-10-11T21:36:40-07:00",
+            "evidence": 16,
             "ai_used": true
         }
     }

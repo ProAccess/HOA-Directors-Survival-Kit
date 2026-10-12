@@ -259,36 +259,40 @@
             }
         },
         "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38": {
-            "read_at": "2026-10-06T20:55:03-07:00",
+            "read_at": "2026-10-11T22:09:20-07:00",
             "designation": "RCW",
             "sections": [],
             "too_few": 0,
-            "contents_checked": true
+            "contents_checked": true,
+            "reader": 2
         },
         "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.455": {
-            "read_at": "2026-10-06T20:55:03-07:00",
+            "read_at": "2026-10-11T22:09:20-07:00",
             "designation": "RCW",
             "sections": [],
             "too_few": 1,
-            "contents_checked": true
+            "contents_checked": true,
+            "reader": 2
         },
         "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.640": {
-            "read_at": "2026-10-06T20:55:04-07:00",
+            "read_at": "2026-10-11T22:09:21-07:00",
             "designation": "Wash. Rev. Code",
             "sections": [],
             "too_few": 1,
-            "contents_checked": true
+            "contents_checked": true,
+            "reader": 2
         },
         "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.685": {
-            "read_at": "2026-10-06T20:55:04-07:00",
+            "read_at": "2026-10-11T22:09:22-07:00",
             "designation": "RCW",
             "sections": [],
             "too_few": 1,
-            "contents_checked": true
+            "contents_checked": true,
+            "reader": 2
         },
         "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38&full=true&pdf=true": {
             "designation": "RCW",
-            "read_at": "2026-10-06T20:55:06-07:00",
+            "read_at": "2026-10-11T22:09:22-07:00",
             "sections": {
                 "64.38.900": {
                     "heading": "64.38.900 Intent. Definitions. Association membership. Association powers. Board of directors-Standard of care-Restrictions-Budget -Removal ",
@@ -336,8 +340,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:55:06-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:09:23-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.38.005": {
                     "heading": "RCW 64.38.005 Intent. (Effective until January 1, 2028.) The intent of this chapter is to provide consistent laws regarding the Certified on",
@@ -434,8 +440,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:55:10-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:09:25-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.38.015": {
                     "heading": "RCW 64.38.015 Association membership. (Effective until January 1, 2028.) The membership of an association at all times shall consist exclusi",
@@ -692,8 +700,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:55:20-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:09:27-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.38.030": {
                     "heading": "RCW 64.38.030 Association bylaws. (Effective until January 1, 2028.) Unless provided for in the governing documents, the bylaws of the assoc",
@@ -1590,8 +1600,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:56:07-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:09:31-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.38.100": {
                     "heading": "RCW 64.38.100 Liens for unpaid assessments-Notice of delinquency-Second notice. (Effective until January 1, 2028.) (1)(a) If the governing d",
@@ -1743,8 +1755,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:56:14-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:09:34-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.38.120": {
                     "heading": "RCW 64.38.120 Voting-In person, absentee ballots, proxies. (Effective until January 1, 2028.) (1) Owners may vote at a meeting in person, by",
@@ -1852,8 +1866,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:56:20-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:09:37-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.38.140": {
                     "heading": "RCW 64.38.140 Licensed family home child care or licensed child day care center-Regulations-Liability. (Effective until January 1, 2028.) (1",
@@ -1897,12 +1913,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "rules/enforcement_consistency": {
+                            "verdict": "proposed",
+                            "reason": "Requires that any regulations on licensed family home child care or day care centers be identical to those applied to all other lots in the association.",
+                            "at": "2026-10-11T22:09:41-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:56:22-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:09:39-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.38.150": {
                     "heading": "RCW 64.38.150 New associations minimum density. (Effective until January 1, 2028.) Governing documents of associations within cities subject",
@@ -1999,8 +2023,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:56:26-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:09:41-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.38.170": {
                     "heading": "RCW 64.38.170 Occupancy limits. (Expires January 1, 2028.) Except for occupancy limits on short-term rentals as defined in RCW 64.37.010 and",
@@ -2219,7 +2245,7 @@
         },
         "https://app.leg.wa.gov/rcw/default.aspx?cite=64.34&full=true&pdf=true": {
             "designation": "RCW",
-            "read_at": "2026-10-06T20:56:43-07:00",
+            "read_at": "2026-10-11T22:09:44-07:00",
             "sections": {
                 "64.34.120": {
                     "heading": "RCW 64.34.120 New declaration-Accessory dwelling units. (Effective until January 1, 2028.) (1) Except a declaration created to protect publi",
@@ -2267,8 +2293,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:56:45-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:09:45-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.34.450": {
                     "heading": "RCW 64.34.450 Implied warranties of quality-Exclusion- Modification-Disclaimer-Express written warranty. (Effective until January 1, 2028.) ",
@@ -2316,8 +2344,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:56:47-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:09:47-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.34.950": {
                     "heading": "64.34.950 Warranties of quality-Breach-Actions for construction defect claims. Effect of violations on rights of action-Attorney's fees. Lab",
@@ -2414,8 +2444,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:56:51-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:09:49-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.34.010": {
                     "heading": "RCW 64.34.010 Applicability. (Effective until January 1, 2028.) (1) This chapter applies to all condominiums created within this state after",
@@ -2463,8 +2495,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:56:52-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:09:51-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.34.020": {
                     "heading": "RCW 64.34.020 Definitions. (Effective until January 1, 2028.) In the declaration and bylaws, unless specifically provided otherwise or the c",
@@ -2512,8 +2546,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:56:57-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:09:53-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.34.300": {
                     "heading": "64.34.300. (30) \"Mortgage\" means a mortgage, deed of trust or real estate contract. (31) \"Person\" means a natural person, corporation, partn",
@@ -2561,8 +2597,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:56:58-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:09:55-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.34.308": {
                     "heading": "RCW 64.34.308 Board of directors and officers. (Effective until January 1, 2028.) (1) Except as provided in the declaration, the bylaws, sub",
@@ -2740,8 +2778,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:57:08-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:09:57-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.34.050": {
                     "heading": "RCW 64.34.050 Local ordinances, regulations, and building codes -Applicability. (Effective until January 1, 2028.) (1) A zoning, subdivision",
@@ -2789,8 +2829,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:57:09-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:09:59-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.34.268": {
                     "heading": "RCW 64.34.268 Termination of condominium. (Effective until January 1, 2028.) (1) Except in the case of a taking of all the units by condemna",
@@ -2838,8 +2880,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:57:11-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:10:00-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.34.060": {
                     "heading": "RCW 64.34.060 Condemnation. (Effective until January 1, 2028.) (1) If a unit is acquired by condemnation, or if part of a unit is acquired b",
@@ -2887,8 +2931,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:57:13-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:10:02-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.34.070": {
                     "heading": "RCW 64.34.070 Law applicable-General principles. (Effective until January 1, 2028.) The principles of law and equity, including the law of c",
@@ -3034,8 +3080,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:57:20-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:10:04-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.34.080": {
                     "heading": "RCW 64.34.080 Contracts-Unconscionability. (Effective until January 1, 2028.) (1) The court, upon finding as a matter of law that a contract",
@@ -3083,8 +3131,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:57:23-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:10:07-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.34.090": {
                     "heading": "RCW 64.34.090 Obligation of good faith. (Effective until January 1, 2028.) Every contract or duty governed by this chapter imposes an Certif",
@@ -3181,8 +3231,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:57:27-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:10:09-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.34.110": {
                     "heading": "RCW 64.34.110 New declaration minimum density. (Effective until January 1, 2028.) A declaration created after July 23, 2023, and applicable ",
@@ -3328,8 +3380,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:57:32-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:10:10-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.34.202": {
                     "heading": "RCW 64.34.202 Reservation of condominium name. (Effective until January 1, 2028.) Upon the filing of a written request with the county offic",
@@ -3377,8 +3431,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:57:34-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:10:12-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.34.204": {
                     "heading": "64.34.204 (2) and (4), the declaration shall specify to which unit or units each limited common element is allocated. (2) Except in the case",
@@ -3426,8 +3482,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:57:36-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:10:14-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.34.208": {
                     "heading": "RCW 64.34.208 Declaration and bylaws-Construction and validity. (Effective until January 1, 2028.) (1) All provisions of the declaration and",
@@ -3579,8 +3637,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:57:41-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:10:16-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.34.220": {
                     "heading": "RCW 64.34.220 Leasehold condominiums. (Effective until January 1, 2028.) (1) Any lease, the expiration or termination of which may terminate",
@@ -3628,8 +3688,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:57:43-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:10:18-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.34.224": {
                     "heading": "RCW 64.34.224 Common element interests, votes, and expenses- Allocation. (Effective until January 1, 2028.) (1) The declaration shall alloca",
@@ -3677,8 +3739,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:57:45-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:10:20-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.34.228": {
                     "heading": "RCW 64.34.228 Limited common elements. (Effective until January 1, 2028.) (1) Except for the limited common elements described in RCW",
@@ -3939,8 +4003,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:57:56-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:10:22-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.34.248": {
                     "heading": "RCW 64.34.248 Subdivision of units. (Effective until January 1, 2028.) (1) If the declaration permits, a unit may be subdivided into two or ",
@@ -3988,8 +4054,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:57:59-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:10:25-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.34.252": {
                     "heading": "RCW 64.34.252 Monuments as boundaries. (Effective until January 1, 2028.) The physical boundaries of a unit constructed in substantial accor",
@@ -4086,8 +4154,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:58:02-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:10:26-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.34.260": {
                     "heading": "RCW 64.34.260 Easement rights-Common elements. (Effective until January 1, 2028.) Subject to the provisions of the declaration, a declarant ",
@@ -4233,8 +4303,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:58:07-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:10:28-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.34.276": {
                     "heading": "RCW 64.34.276 Master associations. (Effective until January 1, 2028.) (1) If the declaration provides that any of the powers described in RC",
@@ -4337,8 +4409,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:58:13-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:10:30-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.34.304": {
                     "heading": "RCW 64.34.304 Unit owners' association-Powers. (Effective until January 1, 2028.) (1) Except as provided in subsection (2) of this section, ",
@@ -4461,8 +4535,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:58:18-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:10:31-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.34.312": {
                     "heading": "RCW 64.34.312 Control of association-Transfer. (Effective until January 1, 2028.) (1) Within sixty days after the termination of the period ",
@@ -4510,8 +4586,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:58:20-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:10:33-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.34.316": {
                     "heading": "RCW 64.34.316 Special declarant rights-Transfer. (Effective until January 1, 2028.) (1) No special declarant right, as described in RCW 64.3",
@@ -4559,8 +4637,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:58:22-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:10:35-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.34.320": {
                     "heading": "RCW 64.34.320 Contracts and leases-Declarant-Termination. (Effective until January 1, 2028.) If entered into before the board of directors e",
@@ -4608,8 +4688,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:58:25-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:10:37-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.34.324": {
                     "heading": "RCW 64.34.324 Bylaws. (Effective until January 1, 2028.) (1) Unless provided for in the declaration, the bylaws of the association shall pro",
@@ -4722,8 +4804,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:58:31-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:10:40-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.34.336": {
                     "heading": "RCW 64.34.336 Quorums. (Effective until January 1, 2028.) (1) Unless the bylaws specify a larger percentage, a quorum is present throughout ",
@@ -4941,8 +5025,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:58:40-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:10:41-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.34.352": {
                     "heading": "RCW 64.34.352 Insurance. (Effective until January 1, 2028.) (1) Commencing not later than the time of the first conveyance of a unit to a pe",
@@ -5204,8 +5290,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:58:54-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:10:44-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.90.485": {
                     "heading": "RCW 64.90.485. Expiration date-Effective date-2021 c 222 ss 1, 3, 5, and 7: See notes following RCW 64.90.485. Effective date-1990 c 166: Se",
@@ -5302,8 +5390,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:58:59-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:10:47-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.34.372": {
                     "heading": "RCW 64.34.372 Association records-Funds-Requirements for retaining. (Effective until January 1, 2028.) (1) The association shall keep financ",
@@ -5347,12 +5437,25 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "meetings/minutes_requirement": {
+                            "verdict": "proposed",
+                            "reason": "Requires the association to retain minutes of all owner and board meetings (other than executive sessions) and records of actions taken without a meeting, and to make them available to owners.",
+                            "at": "2026-10-11T22:10:53-07:00"
+                        },
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "Requires records to be made available for examination and copying by unit owners and mortgage holders, and requires annual financial statements and audits.",
+                            "at": "2026-10-11T22:10:53-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:59:01-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:10:49-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.34.376": {
                     "heading": "RCW 64.34.376 Association as trustee. (Effective until January 1, 2028.) With respect to a third person dealing with the association in the ",
@@ -5400,8 +5503,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:59:06-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:10:53-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.34.380": {
                     "heading": "RCW 64.34.380 Reserve account-Reserve study-Annual update. (Effective until January 1, 2028.) (1) An association is encouraged to establish ",
@@ -5795,12 +5900,25 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "architectural/approval_authority": {
+                            "verdict": "proposed",
+                            "reason": "Limits what governing documents may do on architectural matters: they cannot prohibit fire-hardened materials, and they may adopt only reasonable design, dimension, placement and appearance rules that leave feasible options.",
+                            "at": "2026-10-11T22:10:59-07:00"
+                        },
+                        "corp_structure/governing_hierarchy": {
+                            "verdict": "proposed",
+                            "reason": "Makes any governing-document provision inconsistent with this section void and unenforceable, including provisions already in effect on June 11, 2026, so the statute overrides the governing documents.",
+                            "at": "2026-10-11T22:10:59-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:59:23-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:10:55-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.34.392": {
                     "heading": "RCW 64.34.392 Reserve account and study-Exemption-Disclosure. (Effective until January 1, 2028.) (1) Except as provided in RCW 64.90.080 and",
@@ -5973,8 +6091,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:59:32-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:10:59-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.34.397": {
                     "heading": "RCW 64.34.397 Tenant screening. (Effective until January 1, 2028.) (1) Except as otherwise prohibited by law, and subject to the limitations",
@@ -6022,8 +6142,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:59:36-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:11:02-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.34.398": {
                     "heading": "RCW 64.34.398 Licensed family home child care or licensed child day care center-Regulations-Liability.(Effective until January 1, 2028.) (1)",
@@ -6175,8 +6297,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:59:43-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:11:04-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.34.405": {
                     "heading": "RCW 64.34.405 Public offering statement-Requirements-Liability. (Effective until January 1, 2028.) (1) Except as provided in subsection (2) ",
@@ -6279,8 +6403,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:59:47-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:11:07-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.34.415": {
                     "heading": "RCW 64.34.415 Public offering statement-Conversion condominiums. (Effective until January 1, 2028.) (1) The public offering statement of a c",
@@ -6438,8 +6564,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T20:59:55-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:11:09-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.34.420": {
                     "heading": "RCW 64.34.420 Purchaser's right to cancel. (Effective until January 1, 2028.) (1) A person required to deliver a public offering statement p",
@@ -6602,8 +6730,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T21:00:03-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:11:11-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.34.435": {
                     "heading": "RCW 64.34.435 Release of liens-Conveyance. (Effective until January 1, 2028.) (1) At the time of the first conveyance of each unit, every mo",
@@ -6651,8 +6781,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T21:00:04-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:11:12-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.34.442": {
                     "heading": "RCW 64.34.442 Conversion condominium projects-Report. (Effective until January 1, 2028.) (1) All cities and counties planning under RCW 36.7",
@@ -6700,8 +6832,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T21:00:06-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:11:14-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.34.443": {
                     "heading": "RCW 64.34.443 Express warranties of quality. (Effective until January 1, 2028.) (1) Express warranties made by any seller to a purchaser of ",
@@ -6749,8 +6883,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T21:00:08-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:11:16-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.34.445": {
                     "heading": "RCW 64.34.445 Implied warranties of quality-Breach. (Effective until January 1, 2028.) (1) A declarant and any dealer warrants that a unit w",
@@ -6798,8 +6934,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T21:00:10-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:11:17-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.34.452": {
                     "heading": "RCW 64.34.452 Warranties of quality-Breach-Actions for construction defect claims. (Effective until January 1, 2028.) (1) A judicial proceed",
@@ -7399,7 +7537,7 @@
         },
         "https://app.leg.wa.gov/RCW/default.aspx?cite=64.32": {
             "designation": "RCW",
-            "read_at": "2026-10-06T21:00:39-07:00",
+            "read_at": "2026-10-11T22:11:20-07:00",
             "sections": {
                 "64.32.100": {
                     "heading": "64.32.100 Copy of survey map, building plans to be filed-Contents of plans. HTMLPDF",
@@ -7643,8 +7781,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T21:00:46-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:11:21-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 }
             }
         },
@@ -7950,8 +8090,59 @@
         },
         "https://www.condolaw.net/wp-content/uploads/sites/560/2022/02/2018_Condo_Law_Handbook_for_Community_Associat.pdf": {
             "designation": "RCW",
-            "read_at": "2026-10-06T22:54:18-07:00",
+            "read_at": "2026-10-11T22:08:49-07:00",
             "sections": {
+                "64.34.204": {
+                    "heading": "64.34.204 (2) and (4), the declaration shall specify to which unit or units each limited common element is allocated. (2) Except in the case",
+                    "text_hash": "7653b9f1d665c5ce3c0f754ead279cbd057aab02",
+                    "words": 139,
+                    "first_seen": "2026-10-11T22:08:49-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T22:08:50-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
                 "64.90.010": {
                     "heading": "RCW 64.90.010(30). (“’Limited common element’ means a portion of the common elements allocated by the declaration or by operation of RCW",
                     "text_hash": "6de7b83fbaca6f94a1f9a9fe1a77631bb3f8da67",
@@ -8047,8 +8238,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T22:54:21-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:08:52-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.90.440": {
                     "heading": "RCW 64.90.440(1). (“Except to the extent provided by the declaration, subsections (2) and (4) of this section, or RCW 64.90.470(8), the asso",
@@ -8096,8 +8289,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T22:54:24-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:08:54-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.90.410": {
                     "heading": "RCW 64.90.410(2) …the board must be comprised of at least three members, at least a majority of whom must be unit owners. However, the numbe",
@@ -8274,6 +8469,68 @@
                         "checked_at": "2026-10-06T22:54:34-07:00"
                     }
                 },
+                "64.34.364": {
+                    "heading": "64.34.364(13) and, after notice and an opportunity to be heard by the board of directors or by such representative designated by the board o",
+                    "text_hash": "920bad3ba31270f855c890cb6ddcefcf883c281b",
+                    "words": 89,
+                    "first_seen": "2026-10-11T22:08:49-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "enforcement/due_process": {
+                            "verdict": "proposed",
+                            "reason": "Fines may be levied only after notice and an opportunity to be heard by the board or its designated representative under procedures in the declaration, bylaws or rules.",
+                            "at": "2026-10-11T22:08:59-07:00"
+                        },
+                        "enforcement/fine_schedule": {
+                            "verdict": "proposed",
+                            "reason": "Fines must be reasonable and follow a previously established schedule adopted by the board and furnished to the owners.",
+                            "at": "2026-10-11T22:08:59-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T22:08:57-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
                 "64.90.520": {
                     "heading": "RCW 64.90.520(1) (“Unit owners present in person, by proxy, or by absentee ballot at any meeting of the unit owners at which a quorum is pre",
                     "text_hash": "908408886d60bc51761b2e42fc034463fe5ea0df",
@@ -8316,12 +8573,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "meetings/executive_session": {
+                            "verdict": "proposed",
+                            "reason": "Says the board may exclude an adversarial director from closed board meetings or portions where potential litigation is discussed with counsel, and sets a two-question test for doing so.",
+                            "at": "2026-10-11T22:09:05-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T22:54:38-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:09:00-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.90.525.1": {
                     "heading": "64.90.525.1 RCW 64.90.080 provides that RCW 64.90.525 will apply to all preexisting communities.2 As a result, even if your community has no",
@@ -8444,8 +8709,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T22:54:47-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:09:05-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.90.480": {
                     "heading": "RCW 64.90.480 (3) Except as provided otherwise in this section, all common expenses must be assessed against all the units in accordance wit",
@@ -8616,6 +8883,114 @@
                         "reason": "",
                         "checked_at": "2026-10-06T22:54:58-07:00"
                     }
+                },
+                "64.34.224": {
+                    "heading": "RCW 64.34.224 (1) The declaration shall allocate a fraction or percentage of undivided interests in the common elements and in the common ex",
+                    "text_hash": "e966249cdece09bdeeeb6a28ef68108f21c13346",
+                    "words": 66,
+                    "first_seen": "2026-10-11T22:08:49-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T22:09:08-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "64.34.368": {
+                    "heading": "RCW 64.34.368(1) may be made only against the units in the condominium at the time the judgment was entered in proportion to their allocated",
+                    "text_hash": "fc5284c7cb7a0cf08483a675bfe0ee6b8b6c4331",
+                    "words": 92,
+                    "first_seen": "2026-10-11T22:08:49-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "assessments/special_assessment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Limits assessments to fund a judgment to the units existing at judgment in proportion to allocated liabilities, allows assessing misconduct-caused expenses against the owner's unit, and requires recalculating installments not yet due after reallocation.",
+                            "at": "2026-10-11T22:09:15-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T22:09:11-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "64.90.235": {
                     "heading": "RCW 64.90.235 (2) The declaration must state the formulas used to establish allocations of interests. Those allocations may not discriminate",
@@ -8825,6 +9200,63 @@
                         "checked_at": "2026-10-06T22:55:06-07:00"
                     }
                 },
+                "64.34.372": {
+                    "heading": "64.34.372 This New Act provision is applicable to Old Act condos. RCW 64.34.010. The HOA Act states that “all records of the association, in",
+                    "text_hash": "061df2b024507c753f29757a07709bce9c11de13",
+                    "words": 1135,
+                    "first_seen": "2026-10-11T22:08:49-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "Addresses owners' right to examine association records on reasonable notice, the proper-purpose qualification, and the fees the association may charge for copies and access.",
+                            "at": "2026-10-11T22:09:17-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T22:09:15-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
                 "64.32.170": {
                     "heading": "64.32.170 The New Act does not refer to time in the records provision, but states that records “shall be made reasonably available,” and cou",
                     "text_hash": "8450aec627fc6fb9afb62f2ba3874c16d6d1563d",
@@ -8926,17 +9358,20 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T22:55:15-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:09:17-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 }
             }
         },
         "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.505&pdf=true": {
-            "read_at": "2026-10-06T22:55:17-07:00",
+            "read_at": "2026-10-11T22:09:21-07:00",
             "designation": "RCW",
             "sections": [],
             "too_few": 1,
-            "contents_checked": true
+            "contents_checked": true,
+            "reader": 2
         }
     }
 }

@@ -48,10 +48,10 @@ $index = ['documents' => [
 ]];
 $pending = [['url' => 'https://example.test/a'], ['url' => 'https://example.test/b']];
 $note = documentIngestResumeNote($index, $pending, $topics, $topics);
-$check('names the sections skipped and the ones left', $note === 'Continuing: 2 sections already judged are skipped; 3 left to read.', $note);
+$check('names the sections skipped and the ones left', $note === 'Continuing: 2 sections already judged are skipped; 3 left to read in 2 documents.', $note);
 $check('a first run says nothing', documentIngestResumeNote(['documents' => ['https://example.test/b' => $index['documents']['https://example.test/b']]], [['url' => 'https://example.test/b']], $topics, $topics) === '');
 $one = ['documents' => ['https://example.test/a' => ['sections' => ['1' => $section($topics), '2' => $section([])]]]];
-$check('one section reads in the singular', documentIngestResumeNote($one, [['url' => 'https://example.test/a']], $topics, $topics) === 'Continuing: 1 section already judged is skipped; 1 left to read.');
+$check('one section reads in the singular', documentIngestResumeNote($one, [['url' => 'https://example.test/a']], $topics, $topics) === 'Continuing: 1 section already judged is skipped; 1 left to read in 1 document.');
 
 echo "\nC: a contents list is owed only what it can read\n";
 // Massachusetts's Chapter 180: every title screened, one candidate already judged, other sections old empty readings.

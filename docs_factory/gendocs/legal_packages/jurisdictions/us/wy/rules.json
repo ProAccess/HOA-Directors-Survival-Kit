@@ -3,7 +3,7 @@
     "jurisdiction_label": "United States \u2014 Wyoming",
     "version": "0.2",
     "effective_date": "",
-    "last_verified": "2026-10-06T21:22:24-07:00",
+    "last_verified": "2026-10-11T19:11:11-07:00",
     "next_review_due": "2028-01-01",
     "sources": [
         {
@@ -1218,6 +1218,84 @@
             "admission_replaced": null,
             "folded_into": null,
             "authority_tier": "official"
+        },
+        {
+            "citation": "Wyo. Stat. \u00a7 17-19-1021",
+            "url": "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf",
+            "last_verified": "2026-10-11T19:11:11-07:00",
+            "last_change_check": "2026-10-11T19:11:11-07:00",
+            "last_verified_method": "",
+            "content_hash": "3bd33ed0f35b92fca203826b776d6fe731c33860e38cc1c6322eefee05bfab3a",
+            "notes": "Found by reading the whole document at sos.wyo.gov.",
+            "topic_keys": [
+                "rules/amendment_procedures"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-11T19:11:11-07:00",
+            "topic_discovery": {
+                "rules/amendment_procedures": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: The section sets out procedural requirements for amending a nonprofit corporation's bylaws (board and member approval thresholds, conditions, and notice and content requirements for meetings or written consent), which is the amendment procedure for governing rules of an HOA organized as a nonprofit corporation."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-11T19:11:11-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-11T19:11:11-07:00",
+                        "verified_url": "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf",
+                        "content_hash": "3bd33ed0f35b92fca203826b776d6fe731c33860e38cc1c6322eefee05bfab3a",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "Wyo. Stat. \u00a7 17-19-1021",
+                        "sections_observed": [
+                            "17-19-1021"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "17-19-1021. Amendment by directors and members. (a) For corporations with directors and members, unless this act, the articles, bylaws, the members, (acting pursuant to subsection (b) of this section), or the board of directors (acting pursuant to subsection (c) of this section) require a greater vote or voting by class, an amendment to a corporation's bylaws to be adopted shall be approved: (i) B",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section sets out procedural requirements for amending a nonprofit corporation's bylaws (board and member approval thresholds, conditions, and notice and content requirements for meetings or written consent), which is the amendment procedure for governing rules of an HOA organized as a nonprofit "
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-11T19:11:11-07:00",
+            "link_content_hash": "3bd33ed0f35b92fca203826b776d6fe731c33860e38cc1c6322eefee05bfab3a",
+            "link_url_status": {
+                "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-11T19:11:11-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
         }
     ],
     "topic_status": {
@@ -1684,18 +1762,18 @@
             "attempts": 1
         },
         "rules/amendment_procedures": {
-            "status": "no_authority_found",
-            "reason_code": "no_authority_found",
-            "detail": "I found no Wyoming statute on procedures for adopting or amending HOA operating rules, such as notice periods or member petitions. The sources I retrieved are secondary (law-firm, HOA-industry and Justia pages). They describe the Condominium Ownership Act (W.S. 34-20-101 to -104) as a four-section chapter covering ownership, definitions, tax notice and recording of the declaration. According to those sources it has no rule-making or amendment procedures, and it does not apply to non-condominium planned communities. They also say incorporated associations are subject to the general Wyoming Nonprofit Corporation Act (W.S. 17-19-101 et seq.) and otherwise rely on their recorded declaration and bylaws. I did not retrieve any official Wyoming Legislature page, so these points rest on secondary sources. I did not retrieve the Nonprofit Corporation Act's bylaw-amendment provisions, so I cannot say whether they bear on rule-making. If they do, they would address corporate bylaws rather than operating rules.",
-            "citation_proposed": "",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at sos.wyo.gov.",
+            "citation_proposed": "Wyo. Stat. \u00a7 17-19-1021",
+            "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-10-02T18:06:27-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00",
-            "attempts": 1
+            "checked_at": "2026-10-11T19:11:11-07:00",
+            "recheck_after": "2026-11-10T18:11:11-08:00",
+            "attempts": 2
         },
         "rules/enforcement_consistency": {
             "status": "no_authority_found",
@@ -1721,7 +1799,7 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-10-09T18:16:59-07:00",
+        "checked_at": "2026-10-11T19:11:17-07:00",
         "healthy": true
     },
     "topic_basis": {

@@ -3,7 +3,7 @@
     "jurisdiction_label": "United States \u2014 District of Columbia",
     "version": "0.3",
     "effective_date": "",
-    "last_verified": "2026-10-05T14:30:11-07:00",
+    "last_verified": "2026-10-11T21:04:17-07:00",
     "next_review_due": "2028-01-01",
     "sources": [
         {
@@ -1009,138 +1009,6 @@
             "repair_checked": {
                 "searched": {
                     "enforcement/due_process": "2026-09-30T17:43:20-07:00"
-                }
-            },
-            "admission_replaced": null,
-            "folded_into": null,
-            "authority_tier": "secondary"
-        },
-        {
-            "citation": "D.C. Code \u00a7 42-1903.04(d) (District of Columbia Condominium Act, executive board fiduciary standard)",
-            "url": "https://www.whitefordlaw.com/files/2025FinalDCStatuteWTOC.pdf",
-            "last_verified": "2026-10-05T14:23:36-07:00",
-            "last_change_check": "2026-10-05T14:23:36-07:00",
-            "last_verified_method": "ai",
-            "content_hash": "1baeb012bb74fbc4e1018905cae29e14b6e3838d82a7d26ac07921635054e92c",
-            "notes": "The retrieved Condo Act PDFs on the whitefordlaw.com domain reproduce the codified text of \u00a7 42-1903.04. Subsection (d) says an officer or executive board member must exercise the care required of a fiduciary of the unit owners. The 2017 and undated PDFs show the text of (d). In the 2025 PDF I saw only the \u00a7 42-1903.04 heading, not the text of (d). This is a general fiduciary standard. It has no express conflict-of-interest or self-dealing prohibition, so it covers only part of the topic. The more directly applicable provision appears to be D.C. Code \u00a7 29-406.70, the Nonprofit Corporation Act section on a director's conflicting-interest transactions. It would apply to incorporated associations. I did not retrieve its codified text from any code publisher. The only pages I found for it were a law-firm article that cites \u00a7 29-406.70, and I did not use that article as a source. Because no publisher page for \u00a7 29-406.70 was retrieved, I have not given a URL for it. The D.C. Code has no separate HOA act.",
-            "topic_keys": [
-                "fiduciary/business_judgment",
-                "fiduciary/duty_of_loyalty"
-            ],
-            "admission_status": "rejected",
-            "discovery_confidence": 0.3,
-            "discovered_at": "2026-09-30T17:44:01-07:00",
-            "topic_discovery": {
-                "fiduciary/duty_of_loyalty": {
-                    "confidence": 0.3,
-                    "reasons": [
-                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (www.whitefordlaw.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
-                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
-                        "The section text on the page does not appear to address this topic: The fetched text of \u00a7 42-1903.04 covers only quorum requirements for unit owners' association and executive board meetings. It contains no fiduciary standard, conflict-of-interest, or self-dealing provisions, and it has no subsection (d) on the subject."
-                    ],
-                    "admission_status": "admitted",
-                    "discovered_at": "2026-09-30T16:32:23-07:00",
-                    "coverage": "partial",
-                    "governs_topic": "partial",
-                    "regime": "",
-                    "verification": {
-                        "verified_at": "2026-09-30T16:32:23-07:00",
-                        "verified_url": "https://www.whitefordlaw.com/files/2025FinalDCStatuteWTOC.pdf",
-                        "content_hash": "1baeb012bb74fbc4e1018905cae29e14b6e3838d82a7d26ac07921635054e92c",
-                        "method": "section_containment",
-                        "authority_tier": "secondary",
-                        "citation_claimed": "D.C. Code \u00a7 42-1903.04(d) (District of Columbia Condominium Act, executive board fiduciary standard)",
-                        "sections_observed": [
-                            "42-1903.04"
-                        ],
-                        "sections_not_on_page": [],
-                        "page_age": "436 days ago",
-                        "excerpt_chars": 3973,
-                        "excerpt_opening": "\u00a7 42-1903.04. Meetings - Executive board; quorums. (a) Unless the condominium instruments otherwise provide, a quorum shall be deemed to be present throughout any meeting of the unit owners\u2019 association until adjourned if persons entitled to cast more 47 than the thirty-three and one-third percent of the votes are present at the beginning of such meeting. The bylaws may provide for a larger percen",
-                        "topic_match": "no",
-                        "topic_match_reason": "The fetched text of \u00a7 42-1903.04 covers only quorum requirements for unit owners' association and executive board meetings. It contains no fiduciary standard, conflict-of-interest, or self-dealing provisions, and it has no subsection (d) on the subject."
-                    },
-                    "candidates": [
-                        {
-                            "host": "www.whitefordlaw.com",
-                            "origin": "model_choice",
-                            "tier": "secondary",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ]
-                },
-                "fiduciary/business_judgment": {
-                    "confidence": 0.3,
-                    "reasons": [
-                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (www.whitefordlaw.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
-                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
-                        "The section text on the page does not appear to address this topic: The fetched section (\u00a7 42-1903.04) covers only quorum requirements for unit owners' association and executive board meetings. It says nothing about the business judgment rule, fiduciary duties, or their limits, and it has no subsection (d)."
-                    ],
-                    "admission_status": "admitted",
-                    "discovered_at": "2026-09-30T17:44:01-07:00",
-                    "coverage": "partial",
-                    "governs_topic": "partial",
-                    "regime": "",
-                    "verification": {
-                        "verified_at": "2026-09-30T17:44:01-07:00",
-                        "verified_url": "https://www.whitefordlaw.com/files/2025FinalDCStatuteWTOC.pdf",
-                        "content_hash": "1baeb012bb74fbc4e1018905cae29e14b6e3838d82a7d26ac07921635054e92c",
-                        "method": "section_containment",
-                        "authority_tier": "secondary",
-                        "citation_claimed": "D.C. Code \u00a7 42-1903.04(d) (District of Columbia Condominium Act, Executive board; quorums)",
-                        "sections_observed": [
-                            "42-1903.04"
-                        ],
-                        "sections_not_on_page": [],
-                        "page_age": "437 days ago",
-                        "excerpt_chars": 3973,
-                        "excerpt_opening": "\u00a7 42-1903.04. Meetings - Executive board; quorums. (a) Unless the condominium instruments otherwise provide, a quorum shall be deemed to be present throughout any meeting of the unit owners\u2019 association until adjourned if persons entitled to cast more 47 than the thirty-three and one-third percent of the votes are present at the beginning of such meeting. The bylaws may provide for a larger percen",
-                        "topic_match": "no",
-                        "topic_match_reason": "The fetched section (\u00a7 42-1903.04) covers only quorum requirements for unit owners' association and executive board meetings. It says nothing about the business judgment rule, fiduciary duties, or their limits, and it has no subsection (d)."
-                    },
-                    "candidates": [
-                        {
-                            "host": "www.whitefordlaw.com",
-                            "origin": "model_choice",
-                            "tier": "secondary",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ]
-                }
-            },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T17:44:01-07:00",
-            "link_content_hash": "1baeb012bb74fbc4e1018905cae29e14b6e3838d82a7d26ac07921635054e92c",
-            "link_url_status": {
-                "https://www.whitefordlaw.com/files/2025FinalDCStatuteWTOC.pdf": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T17:44:01-07:00"
-                }
-            },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
-            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: D.C. Code \u00a7 42-1903.04(d) (District of Columbia Condominium Act, Executive board; quorums).",
-            "admission_rejected_at": "2026-09-30T17:44:02-07:00",
-            "admission_rejected_by": "auto_repair",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
-            "baseline_rebased_at": "",
-            "baseline_rebased_reason": "",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
-            "url_rewritten_at": "",
-            "url_rewritten_reason": "",
-            "citation_corrections": [],
-            "nonexistent_sections": [],
-            "split_checked": [],
-            "repair_checked": {
-                "searched": {
-                    "fiduciary/business_judgment": "2026-09-30T17:44:01-07:00"
                 }
             },
             "admission_replaced": null,
@@ -3117,6 +2985,162 @@
             "admission_replaced": null,
             "folded_into": null,
             "authority_tier": "secondary"
+        },
+        {
+            "citation": "D.C. Code \u00a7 42-1903.02",
+            "url": "https://www.whitefordlaw.com/files/2025FinalDCStatuteWTOC.pdf",
+            "last_verified": "2026-10-11T21:04:17-07:00",
+            "last_change_check": "2026-10-11T21:04:17-07:00",
+            "last_verified_method": "",
+            "content_hash": "c029c929285aaf00a3b3905dd1c0bf8534b1bf6007518062f5bfd3784457cc88",
+            "notes": "Found by reading the whole document at www.whitefordlaw.com.",
+            "topic_keys": [
+                "fiduciary/duty_of_loyalty"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-11T21:04:17-07:00",
+            "topic_discovery": {
+                "fiduciary/duty_of_loyalty": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: Section 42-1903.02(b) restricts contracts and leases between the association and the declarant or its affiliates during declarant control, limiting their term, allowing termination on 90 days' notice, and requiring other contracts to be bona fide and commercially reasonable. These are self-dealing and conflict-of-interest safeguards, though limited to the declarant-control context."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-11T21:04:17-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-11T21:04:17-07:00",
+                        "verified_url": "https://www.whitefordlaw.com/files/2025FinalDCStatuteWTOC.pdf",
+                        "content_hash": "c029c929285aaf00a3b3905dd1c0bf8534b1bf6007518062f5bfd3784457cc88",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "D.C. Code \u00a7 42-1903.02",
+                        "sections_observed": [
+                            "42-1903.02"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3975,
+                        "excerpt_opening": "\u00a7 42-1903.02. Control by declarant; limitations; contracts entered on behalf of unit owners; declarant to act where owners\u2019 association or officers thereof not existent; graduated representation of unit owners in executive board; strict construction. (a) The condominium instruments may authorize the declarant, or a managing agent or some other person or persons selected or to be selected by the de",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Section 42-1903.02(b) restricts contracts and leases between the association and the declarant or its affiliates during declarant control, limiting their term, allowing termination on 90 days' notice, and requiring other contracts to be bona fide and commercially reasonable. These are self-dealing a"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-11T21:04:17-07:00",
+            "link_content_hash": "c029c929285aaf00a3b3905dd1c0bf8534b1bf6007518062f5bfd3784457cc88",
+            "link_url_status": {
+                "https://www.whitefordlaw.com/files/2025FinalDCStatuteWTOC.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-11T21:04:17-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "D.C. Code \u00a7 42-1904.10",
+            "url": "https://www.whitefordlaw.com/files/2025FinalDCStatuteWTOC.pdf",
+            "last_verified": "2026-10-11T21:04:17-07:00",
+            "last_change_check": "2026-10-11T21:04:17-07:00",
+            "last_verified_method": "",
+            "content_hash": "3b9c6e4879d5bae16c116534f0b0dc77c466bb234aef9f303cf2bac787bbe86a",
+            "notes": "Found by reading the whole document at www.whitefordlaw.com.",
+            "topic_keys": [
+                "meetings/member_participation"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-11T21:04:17-07:00",
+            "topic_discovery": {
+                "meetings/member_participation": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: The fetched section contains the Condominium Association Bill of Rights, which states owners' rights to attend and participate in association meetings, observe open meetings, and comment on any matter at regular meetings. This addresses member participation at open meetings, though it restates rights found in \u00a7 42-1903.03 rather than creating them."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-11T21:04:17-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-11T21:04:17-07:00",
+                        "verified_url": "https://www.whitefordlaw.com/files/2025FinalDCStatuteWTOC.pdf",
+                        "content_hash": "3b9c6e4879d5bae16c116534f0b0dc77c466bb234aef9f303cf2bac787bbe86a",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "D.C. Code \u00a7 42-1904.10",
+                        "sections_observed": [
+                            "42-1904.10"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3957,
+                        "excerpt_opening": "\u00a7 42-1904.10. Copies of documents to be furnished to purchaser by declarant; Department of Housing and Community Development website publication. (a) Unless previously furnished, an exact copy of the recorded declaration, bylaws, and Condominium Association Bill of Rights and Responsibilities shall be furnished to each purchaser by the declarant within 10 days of recordation thereof as provided fo",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched section contains the Condominium Association Bill of Rights, which states owners' rights to attend and participate in association meetings, observe open meetings, and comment on any matter at regular meetings. This addresses member participation at open meetings, though it restates right"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-11T21:04:17-07:00",
+            "link_content_hash": "3b9c6e4879d5bae16c116534f0b0dc77c466bb234aef9f303cf2bac787bbe86a",
+            "link_url_status": {
+                "https://www.whitefordlaw.com/files/2025FinalDCStatuteWTOC.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-11T21:04:17-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary"
         }
     ],
     "topic_status": {
@@ -3429,18 +3453,18 @@
             "attempts": 1
         },
         "fiduciary/duty_of_loyalty": {
-            "status": "no_authority_found",
-            "reason_code": "no_authority_found",
-            "detail": "The only domain provided was whitefordlaw.com, which is a law firm and not a code publisher. None of the pages I retrieved from it display the codified text of a conflict-of-interest section. A Whiteford article (commentary, not code text) says D.C. Code \u00a7 29-406.70, in the Nonprofit Corporation Act, covers director conflict-of-interest transactions. It says a transaction is not void or voidable solely because of the conflict if the material facts are disclosed, it is approved in good faith, or it is fair to the corporation. I could not retrieve the section text, so I have not reported \u00a7 29-406.70 as a verified source. The Whiteford PDF of the D.C. Condominium Act (Title 42, Ch. 19) is also hosted by a law firm, and I did not find a conflict-of-interest section in the excerpt I saw. \u00a7 29-406.70 is a lead to verify on a real code publisher. It would apply to HOAs incorporated as D.C. nonprofits, not to unincorporated associations.",
-            "citation_proposed": "",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.whitefordlaw.com.",
+            "citation_proposed": "D.C. Code \u00a7 42-1903.02",
+            "authority_tier": "secondary",
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-10-02T17:06:54-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00",
-            "attempts": 2
+            "checked_at": "2026-10-11T21:04:17-07:00",
+            "recheck_after": "2026-11-10T20:04:17-08:00",
+            "attempts": 3
         },
         "fiduciary/liability_exposure": {
             "status": "admitted",
@@ -3485,18 +3509,18 @@
             "attempts": 1
         },
         "meetings/member_participation": {
-            "status": "no_authority_found",
-            "reason_code": "no_relevant_section",
-            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
-            "citation_proposed": "D.C. Code \u00a7 42-1903.03",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.whitefordlaw.com.",
+            "citation_proposed": "D.C. Code \u00a7 42-1904.10",
             "authority_tier": "secondary",
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-10-02T17:06:19-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00",
-            "attempts": 2
+            "checked_at": "2026-10-11T21:04:17-07:00",
+            "recheck_after": "2026-11-10T20:04:17-08:00",
+            "attempts": 3
         },
         "meetings/minutes_requirement": {
             "status": "admitted",
@@ -3627,7 +3651,7 @@
         "learned": true
     },
     "integrity_last_check": {
-        "checked_at": "2026-10-05T14:23:39-07:00",
+        "checked_at": "2026-10-11T21:04:19-07:00",
         "healthy": true
     },
     "topic_basis": {

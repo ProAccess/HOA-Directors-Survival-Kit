@@ -3,7 +3,7 @@
     "documents": {
         "https://www.cga.ct.gov/2023/pub/chap_828.htm": {
             "designation": "Conn. Gen. Stat.",
-            "read_at": "2026-10-02T13:45:52-07:00",
+            "read_at": "2026-10-11T16:46:04-07:00",
             "sections": {
                 "47-204": {
                     "heading": "Sec. 47-204. Separate titles and taxation. Recording of certificate by cooperative. Conveyance of interest in cooperative. (a) In a cooperat",
@@ -51,8 +51,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:45:53-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:46:05-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-205": {
                     "heading": "Sec. 47-205. Applicability of real property use laws to conversion of buildings to common interest ownership. No zoning, building code, subd",
@@ -149,8 +151,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:45:56-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:46:07-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-213a": {
                     "heading": "Sec. 47-213a. Relationship of chapter to Electronic Signatures in Global and National Commerce Act. This chapter modifies, limits and supers",
@@ -247,8 +251,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:45:58-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:46:08-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-215": {
                     "heading": "Sec. 47-215. Applicability to nonresidential, mixed use and small common interest communities, limited expense liability planned communities",
@@ -292,12 +298,25 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "disclosures/resale_disclosure": {
+                            "verdict": "proposed",
+                            "reason": "Subsection (c) provides that communities of no more than twelve units without development rights or a master association are not required to provide resale certificates.",
+                            "at": "2026-10-11T16:46:14-07:00"
+                        },
+                        "assessments/regular_assessment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Subsection (a)(3) conditions the small-community exemption on a declaration barring increases in annual common expense liability during declarant control without 80% member consent.",
+                            "at": "2026-10-11T16:46:14-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:46:00-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:46:10-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-219a": {
                     "heading": "Sec. 47-219a. Arrangements re real property costs. Separate common interest community not created thereby. (a) An arrangement between the as",
@@ -509,8 +528,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:46:08-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:46:14-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-239a": {
                     "heading": "Sec. 47-239a. Termination and dissolution of master association. Establishment of nonstock corporation. In the case of a master association:",
@@ -609,12 +630,40 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "fiduciary/standard_of_care": {
+                            "verdict": "proposed",
+                            "reason": "Sets the degree of care for board members and officers: trustee standard for declarant appointees, chapter 602 corporate standard for others.",
+                            "at": "2026-10-11T16:46:19-07:00"
+                        },
+                        "fiduciary/duty_of_loyalty": {
+                            "verdict": "proposed",
+                            "reason": "Requires loyalty to the association and subjects board members and officers to the chapter 602 conflict of interest rules.",
+                            "at": "2026-10-11T16:46:19-07:00"
+                        },
+                        "election/candidate_eligibility": {
+                            "verdict": "proposed",
+                            "reason": "Requires that a majority of the elected executive board be unit owners.",
+                            "at": "2026-10-11T16:46:19-07:00"
+                        },
+                        "election/timeline": {
+                            "verdict": "proposed",
+                            "reason": "Requires unit-owner election of board members within 60 days after one-third of units are conveyed and by the end of declarant control.",
+                            "at": "2026-10-11T16:46:19-07:00"
+                        },
+                        "corp_structure/governing_hierarchy": {
+                            "verdict": "proposed",
+                            "reason": "Board authority is subject to the declaration, bylaws and statute, and limits the board's power to amend the declaration or set board qualifications.",
+                            "at": "2026-10-11T16:46:19-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:46:11-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:46:16-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-257": {
                     "heading": "Sec. 47-257. Assessments for common expenses. Assessments due to wilful misconduct, failure to comply with standards or gross negligence. (a",
@@ -903,12 +952,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "Requires the public offering statement to disclose time-share unit numbers, total time shares, minimum duration, and the effect on the association's assessment lien.",
+                            "at": "2026-10-11T16:46:23-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:46:29-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:46:19-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-267": {
                     "heading": "Sec. 47-267. Requirements for public offering statement when community contains conversion building. (a) The public offering statement of a ",
@@ -1131,8 +1188,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:46:40-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:46:23-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-288": {
                     "heading": "Sec. 47-288. Registration of common interest community. Notice to Department of Housing. (a) If a common interest community contains or will",
@@ -1180,8 +1239,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:46:52-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:46:25-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-295": {
                     "heading": "Sec. 47-295. Regulations. The Commissioner of Housing shall adopt regulations, in accordance with the provisions of chapter 54, to carry out",
@@ -1229,8 +1290,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:46:54-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:46:27-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-200": {
                     "heading": "Sec. 47-200. Short title: Common Interest Ownership Act. This chapter may be cited as the “Common Interest Ownership Act”. (P.A. 83-474, S. ",
@@ -1376,8 +1439,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:46:58-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:46:29-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-203": {
                     "heading": "Sec. 47-203. Variation by agreement and waiver of rights prohibited. Exceptions. Except as expressly provided in this chapter, its provision",
@@ -1480,8 +1545,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:47:03-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:46:30-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-207": {
                     "heading": "Sec. 47-207. Supplemental general principles of law applicable. The principles of law and equity, including the law of corporations and unin",
@@ -1529,8 +1596,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:47:05-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:46:32-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-208": {
                     "heading": "Sec. 47-208. Construction against implicit repeal. This chapter being a general act intended as a unified coverage of its subject matter, no",
@@ -1774,8 +1843,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:47:12-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:46:34-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-216": {
                     "heading": "Sec. 47-216. Applicability to preexisting common interest communities. (a) Except as provided in section 47-217, sections 47-202, 47-204, 47",
@@ -1823,8 +1894,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:47:14-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:46:36-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-217": {
                     "heading": "Sec. 47-217. Exception for certain preexisting common interest communities. (a) If a common interest community created within this state bef",
@@ -1872,8 +1945,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:47:17-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:46:38-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-218": {
                     "heading": "Sec. 47-218. Applicability to amendments to governing instruments. (a) The declaration, bylaws or surveys and plans of any common interest c",
@@ -1976,8 +2051,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:47:20-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:46:41-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-220": {
                     "heading": "Sec. 47-220. Creation of common interest community. (a) A common interest community may be created pursuant to this chapter only by recordin",
@@ -2025,8 +2102,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:47:23-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:46:42-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-221": {
                     "heading": "Sec. 47-221. Unit boundaries. Except as provided by the declaration: (1) If walls, floors or ceilings are designated as boundaries of a unit",
@@ -2074,8 +2153,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:47:24-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:46:44-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-223": {
                     "heading": "Sec. 47-223. Description of unit. A description of a unit which sets forth the name of the common interest community, the recording data for",
@@ -2172,8 +2253,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:47:26-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:46:45-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-225": {
                     "heading": "Sec. 47-225. Leasehold common interest communities. (a) Any lease the expiration or termination of which may terminate the common interest c",
@@ -2221,8 +2304,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:47:28-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:46:47-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-226": {
                     "heading": "Sec. 47-226. Allocation of interests. (a) The declaration shall allocate to each unit: (1) In a condominium, a fraction or percentage of und",
@@ -2270,8 +2355,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:47:29-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:46:48-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-227": {
                     "heading": "Sec. 47-227. Limited common elements. (a) Except for the limited common elements described in subdivisions (2) and (4) of section 47-221 and",
@@ -2319,8 +2406,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:47:31-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:46:50-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-228": {
                     "heading": "Sec. 47-228. Surveys and plans. (a) Surveys and plans are required for condominiums and planned communities, but are not required for cooper",
@@ -2368,8 +2457,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:47:32-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:46:51-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-229": {
                     "heading": "Sec. 47-229. Exercise of development rights. (a) To exercise any development right reserved under subdivision (8) of subsection (a) of secti",
@@ -2417,8 +2508,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:47:34-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:46:53-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-230": {
                     "heading": "Sec. 47-230. Alterations of units. Subject to the provisions of the declaration and other provisions of law, a unit owner: (1) May make any ",
@@ -2521,8 +2614,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:47:37-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:46:54-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-232": {
                     "heading": "Sec. 47-232. Subdivision of units. (a) If the declaration expressly so permits, a unit may be subdivided into two or more units. Subject to ",
@@ -2570,8 +2665,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:47:39-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:46:56-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-233": {
                     "heading": "Sec. 47-233. Monuments as boundaries. The existing physical boundaries of a unit or the physical boundaries of a unit reconstructed in subst",
@@ -2619,8 +2716,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:47:40-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:46:57-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-234": {
                     "heading": "Sec. 47-234. Use for sales purposes. A declarant may maintain sales offices, management offices and models in units or on common elements in",
@@ -2668,8 +2767,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:47:43-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:46:59-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-235": {
                     "heading": "Sec. 47-235. Easement and use rights. (a) Subject to the provisions of the declaration, a declarant has such an easement through the common ",
@@ -2717,8 +2818,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:47:44-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:47:01-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-236": {
                     "heading": "Sec. 47-236. Amendment of declaration or bylaws. (a) Except in cases of amendments that may be executed by a declarant under subsection (f) ",
@@ -2766,8 +2869,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:47:45-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:47:02-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-237": {
                     "heading": "Sec. 47-237. Termination of common interest community. (a) Except in the case of a taking of all the units by eminent domain, foreclosure ag",
@@ -2815,8 +2920,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:47:47-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:47:05-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-238": {
                     "heading": "Sec. 47-238. Rights of secured lenders. (a) The declaration may require that all or a specified number or percentage of the lenders who hold",
@@ -2864,8 +2971,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:47:48-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:47:07-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-239": {
                     "heading": "Sec. 47-239. Master associations. (a) If the declaration provides that any of the powers described in section 47-244 are to be exercised by,",
@@ -2983,8 +3092,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:47:53-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:47:08-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-241": {
                     "heading": "Sec. 47-241. Addition of unspecified real property. In a planned community, if the right is originally reserved in the declaration, the decl",
@@ -3032,8 +3143,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:47:54-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:47:10-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-241a": {
                     "heading": "Sec. 47-241a. Master planned communities. (a) The declaration for a common interest community may state that it is a master planned communit",
@@ -3077,12 +3190,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "Subsection (e) limits the public offering statement disclosure requirements to units declared or offered for sale when the community is conspicuously identified as a master planned community.",
+                            "at": "2026-10-11T16:47:13-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:47:56-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:47:12-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-242": {
                     "heading": "Sec. 47-242. Addition of land or units to limited equity cooperative. (a) For the purposes of this section, “limited equity cooperative” mea",
@@ -3130,8 +3251,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:47:57-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:47:13-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-243": {
                     "heading": "Sec. 47-243. Organization of unit owners' association. A unit owners' association shall be organized no later than the date the first unit i",
@@ -3230,12 +3353,70 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "assessments/special_assessment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Authorizes the association to adopt and amend special assessments and collect common expense assessments.",
+                            "at": "2026-10-11T16:47:19-07:00"
+                        },
+                        "assessments/regular_assessment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Requires the association to adopt and amend budgets and permits collecting common expense assessments.",
+                            "at": "2026-10-11T16:47:19-07:00"
+                        },
+                        "rules/amendment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Requires adopting bylaws and permits adopting and amending rules, subject to the declaration.",
+                            "at": "2026-10-11T16:47:19-07:00"
+                        },
+                        "enforcement/due_process": {
+                            "verdict": "proposed",
+                            "reason": "Allows fines for violations only after notice and an opportunity to be heard.",
+                            "at": "2026-10-11T16:47:19-07:00"
+                        },
+                        "enforcement/fine_schedule": {
+                            "verdict": "proposed",
+                            "reason": "Limits fines for violations to reasonable amounts.",
+                            "at": "2026-10-11T16:47:19-07:00"
+                        },
+                        "enforcement/adrs": {
+                            "verdict": "proposed",
+                            "reason": "Permits requiring nonbinding alternative dispute resolution by regulation before judicial proceedings.",
+                            "at": "2026-10-11T16:47:19-07:00"
+                        },
+                        "fiduciary/liability_exposure": {
+                            "verdict": "proposed",
+                            "reason": "Authorizes indemnification of officers and executive board members and maintaining D&O liability insurance.",
+                            "at": "2026-10-11T16:47:19-07:00"
+                        },
+                        "corp_structure/entity_type": {
+                            "verdict": "proposed",
+                            "reason": "States the association has these powers even if unincorporated and may exercise powers of legal entities of the same type.",
+                            "at": "2026-10-11T16:47:19-07:00"
+                        },
+                        "corp_structure/governing_hierarchy": {
+                            "verdict": "proposed",
+                            "reason": "Makes the association's powers subject to the declaration.",
+                            "at": "2026-10-11T16:47:19-07:00"
+                        },
+                        "meetings/member_participation": {
+                            "verdict": "proposed",
+                            "reason": "Bars suspending an owner's right to vote or participate in meetings for nonpayment of assessments.",
+                            "at": "2026-10-11T16:47:19-07:00"
+                        },
+                        "election/candidate_eligibility": {
+                            "verdict": "proposed",
+                            "reason": "Bars preventing an owner who fails to pay an assessment from seeking election as director or officer.",
+                            "at": "2026-10-11T16:47:19-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:48:00-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:47:15-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-244a": {
                     "heading": "Sec. 47-244a. Unincorporated unit owners' association's statutory agent for service. (a) Not later than January 1, 1992, each unit owners' a",
@@ -3283,8 +3464,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:48:03-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:47:19-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-244b": {
                     "heading": "Sec. 47-244b. Service of process on statutory agent. (a) Any process, notice or demand in connection with any action or proceeding required ",
@@ -3332,8 +3515,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:48:04-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:47:21-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-246": {
                     "heading": "Sec. 47-246. Transfer of special declarant rights. Obligations and liabilities. (a) A special declarant right, as defined in subsection (29)",
@@ -3381,8 +3566,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:48:05-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:47:23-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-247": {
                     "heading": "Sec. 47-247. Termination of contracts and leases. (a) Except in the case of nonresidential common interest communities as provided in sectio",
@@ -3430,8 +3617,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:48:07-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:47:25-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-248": {
                     "heading": "Sec. 47-248. Bylaws. (a) The bylaws of the association shall: (1) Provide the number of members of the executive board and the titles of the",
@@ -3534,8 +3723,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:48:10-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:47:26-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-250": {
                     "heading": "Sec. 47-250. Meetings. Rules. (a) The following requirements apply to unit owner meetings: (1) An association shall hold a meeting of unit o",
@@ -3828,8 +4019,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:48:27-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:47:28-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-255": {
                     "heading": "Sec. 47-255. Insurance. (a) Commencing not later than the time of the first conveyance of a unit to a person other than a declarant, the ass",
@@ -3873,12 +4066,25 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "For communities with more than twelve units, the association must give unit owners a schedule of standard fixtures and improvements at least annually, and must promptly notify owners if required insurance is not reasonably available.",
+                            "at": "2026-10-11T16:47:33-07:00"
+                        },
+                        "disclosures/resale_disclosure": {
+                            "verdict": "proposed",
+                            "reason": "The schedule of standard fixtures, improvements and betterments must be included in any resale certificate prepared under section 47-270.",
+                            "at": "2026-10-11T16:47:33-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:48:28-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:47:29-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-256": {
                     "heading": "Sec. 47-256. Surplus funds. Unless otherwise provided in the declaration, any surplus funds of the association remaining after payment of or",
@@ -3975,8 +4181,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:48:33-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:47:33-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-259": {
                     "heading": "Sec. 47-259. Other liens. (a) A judgment for money against the association may be enforced against the assets of the association in the mann",
@@ -4139,8 +4347,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:48:39-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:47:36-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-261a": {
                     "heading": "Sec. 47-261a. Basic education program for association members and management. The executive board of each association of a common interest c",
@@ -4188,8 +4398,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:48:40-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:47:38-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-261b": {
                     "heading": "Sec. 47-261b. Rules. (a) At least ten days before adopting, amending or repealing any rule, the executive board shall give all unit owners n",
@@ -4303,12 +4515,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "assessments/general_and_notices": {
+                            "verdict": "proposed",
+                            "reason": "Sets delivery methods and effectiveness rules for any notice the association must give unit owners under the chapter, which covers assessment notices.",
+                            "at": "2026-10-11T16:47:41-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:48:46-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:47:39-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-261d": {
                     "heading": "Sec. 47-261d. Removal of officers and directors. (a) Notwithstanding any provision of the declaration or bylaws to the contrary, unit owners",
@@ -4422,12 +4642,40 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "assessments/regular_assessment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Requires the board to adopt an annual proposed budget, give owners a summary within 30 days, and hold a meeting or ballot vote 10-60 days later where a majority can reject it, with the prior budget continuing if rejected.",
+                            "at": "2026-10-11T16:47:44-07:00"
+                        },
+                        "assessments/special_assessment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Allows the board to propose a special assessment at any time and requires a summary to owners within 30 days of adoption, with owner-vote triggers.",
+                            "at": "2026-10-11T16:47:44-07:00"
+                        },
+                        "assessments/general_and_notices": {
+                            "verdict": "proposed",
+                            "reason": "Sets notice requirements, including a budget summary within 30 days and a meeting or ballot date, for budgets and special assessments.",
+                            "at": "2026-10-11T16:47:44-07:00"
+                        },
+                        "reserves/disclosures": {
+                            "verdict": "proposed",
+                            "reason": "Requires the budget summary sent to owners to state the amount of reserves and the basis on which they are calculated and funded.",
+                            "at": "2026-10-11T16:47:44-07:00"
+                        },
+                        "election/quorum": {
+                            "verdict": "proposed",
+                            "reason": "Provides that absence of a quorum at the budget meeting or ballot vote does not affect rejection or approval of the budget.",
+                            "at": "2026-10-11T16:47:44-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:48:55-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:47:41-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-261f": {
                     "heading": "Sec. 47-261f. Litigation involving declarant. (a) The following requirements apply to an association's authority under subdivision (4) of su",
@@ -4526,12 +4774,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "disclosures/resale_disclosure": {
+                            "verdict": "proposed",
+                            "reason": "Requires the declarant (or dealer) to prepare and deliver a public offering statement before offering a unit to a purchaser, and sets liability for failing to deliver it.",
+                            "at": "2026-10-11T16:47:48-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:49:00-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:47:44-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-264": {
                     "heading": "Sec. 47-264. Public offering statement. General provisions and requirements. (a) Except as provided in subsection (b) of this section, a pub",
@@ -4754,8 +5010,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:49:10-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:47:48-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-272": {
                     "heading": "Sec. 47-272. Release of liens. (a) In the case of a sale of a unit where delivery of a public offering statement is required pursuant to sub",
@@ -4803,8 +5061,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:49:12-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:47:49-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-273": {
                     "heading": "Sec. 47-273. Rights of tenants in conversion buildings. The rights of residential tenants in conversion buildings are governed by sections 4",
@@ -4901,8 +5161,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:49:15-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:47:51-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-275": {
                     "heading": "Sec. 47-275. Implied warranties of quality. (a) A declarant warrants to a purchaser that a unit will be in at least as good condition at the",
@@ -4950,8 +5212,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:49:16-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:47:53-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-276": {
                     "heading": "Sec. 47-276. Exclusion or modification of implied warranties of quality. (a) Except as limited by subsection (b) of this section with respec",
@@ -4999,8 +5263,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:49:18-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:47:54-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-277": {
                     "heading": "Sec. 47-277. Action for breach of warranty. Statute of limitations. (a) Unless a period of limitation is tolled under section 47-253, a judi",
@@ -5048,8 +5314,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:49:20-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:47:56-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-279": {
                     "heading": "Sec. 47-279. Labeling of promotional material. No promotional material may be displayed or delivered to prospective purchasers which describ",
@@ -5146,8 +5414,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:49:23-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:47:57-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-281": {
                     "heading": "Sec. 47-281. Substantial completion of units required. In the case of a sale of a unit in which delivery of a public offering statement is r",
@@ -5195,8 +5465,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:49:25-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:47:59-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-282": {
                     "heading": "Sec. 47-282. Statement of policy. It is declared that (1) a severe rental housing shortage exists in this state, (2) the current rate at whi",
@@ -5244,8 +5516,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:49:26-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:48:00-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-283": {
                     "heading": "Sec. 47-283. Definitions. For purposes of sections 47-282 to 47-293, inclusive: (1) “Conversion notice” means the conversion notice specifie",
@@ -5293,8 +5567,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:49:28-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:48:02-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-285": {
                     "heading": "Sec. 47-285. Conversion tenant's right to purchase converted unit. (a) For the first ninety days after giving a conversion notice to a tenan",
@@ -5342,8 +5618,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:49:30-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:48:04-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-286": {
                     "heading": "Sec. 47-286. Conversion tenant's right to terminate lease and abandon unit. A conversion tenant may, without penalty, terminate an existing ",
@@ -5440,8 +5718,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:49:32-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:48:06-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-289": {
                     "heading": "Sec. 47-289. Rent increases of conversion tenants. (a) During a transition period, a conversion tenant's rent may not be increased for any r",
@@ -5489,8 +5769,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:49:34-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:48:07-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-290": {
                     "heading": "Sec. 47-290. Eviction of conversion tenants. (a) During a transition period, a conversion tenant may be evicted from a converted unit only f",
@@ -5538,8 +5820,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:49:35-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:48:09-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-291": {
                     "heading": "Sec. 47-291. Unenforceable lease provisions. Except pursuant to a purchase agreement with the tenant for the purchase of his dwelling unit o",
@@ -5587,8 +5871,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:49:36-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:48:10-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-292": {
                     "heading": "Sec. 47-292. Tenant's cause of action. A tenant who claims to be aggrieved by a violation of sections 47-282 to 47-293, inclusive, or of sec",
@@ -5636,8 +5922,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:49:40-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:48:12-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47-293": {
                     "heading": "Sec. 47-293. Applicability of protection afforded conversion tenants. (a) The protection provided by sections 47-282 to 47-292, inclusive, t",
@@ -5734,8 +6022,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:49:42-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:48:13-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 }
             }
         },
@@ -5756,7 +6046,7 @@
         },
         "https://www.cga.ct.gov/2025/pub/chap_602.htm": {
             "designation": "Conn. Gen. Stat.",
-            "read_at": "2026-10-03T21:01:34-07:00",
+            "read_at": "2026-10-11T16:48:16-07:00",
             "sections": {
                 "33-1009": {
                     "heading": "Sec. 33-1009. Appeal from Secretary of the State's refusal to file document. (a) If the Secretary of the State refuses to file a document de",
@@ -5804,8 +6094,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:01:35-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:48:17-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1017": {
                     "heading": "Sec. 33-1017. Interrogatories by Secretary of the State. (a) The Secretary of the State may propound to any corporation subject to the provi",
@@ -5853,8 +6145,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:01:36-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:48:18-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1057": {
                     "heading": "Sec. 33-1057. Corporation may impose fines and penalties and levy dues and assessments. (a) A corporation may impose fines or penalties on m",
@@ -6142,8 +6436,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:01:51-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:48:20-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1165": {
                     "heading": "Sec. 33-1165. Sale or other disposition of assets in regular course of affairs. Mortgage or other encumbrance or transfer of assets. No appr",
@@ -6191,8 +6487,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:01:54-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:48:22-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1166": {
                     "heading": "Sec. 33-1166. Sale or other disposition of assets leaving no significant continuing activity. (a) Unless the certificate of incorporation pr",
@@ -6240,8 +6538,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:01:55-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:48:24-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1178a": {
                     "heading": "Sec. 33-1178a. Proceeding for determination of security for payment of contingent or unknown claims or claims arising after dissolution. (a)",
@@ -6289,8 +6589,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:01:58-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:48:25-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1178b": {
                     "heading": "Sec. 33-1178b. Duties of directors of dissolved corporation. (a) Directors of a dissolved corporation shall cause the dissolved corporation ",
@@ -6393,8 +6695,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:02:02-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:48:27-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1193": {
                     "heading": "Sec. 33-1193. Deposit of assets with State Treasurer or other state official. Assets of a dissolved corporation that should be transferred t",
@@ -6442,8 +6746,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:02:04-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:48:29-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1205": {
                     "heading": "Sec. 33-1205. Dissolution of specially chartered beach association. Except as otherwise provided by special act, any specially chartered bea",
@@ -6540,8 +6846,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:02:07-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:48:30-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1219": {
                     "heading": "Sec. 33-1219. Service of process on foreign corporation. (a) The registered agent of a foreign corporation authorized to conduct affairs in ",
@@ -6589,8 +6897,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:02:09-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:48:32-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1245": {
                     "heading": "Sec. 33-1245. Interim notice of change of director or officer. (a) When the directors or officers of a domestic or foreign corporation that ",
@@ -6638,8 +6948,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:02:10-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:48:33-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1290": {
                     "heading": "Sec. 33-1290. Severability. If any provision of sections 33-1000 to 33-1290, inclusive, or its application to any person or circumstance is ",
@@ -6687,8 +6999,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:02:12-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:48:35-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1000": {
                     "heading": "Sec. 33-1000. Short title: Connecticut Revised Nonstock Corporation Act. Sections 33-1000 to 33-1290, inclusive, shall be known and may be c",
@@ -6840,8 +7154,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:02:18-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:48:37-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1003": {
                     "heading": "Sec. 33-1003. Notice. (a) Notice under sections 33-1000 to 33-1290, inclusive, shall be in writing unless oral notice is reasonable under th",
@@ -6889,8 +7205,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:02:20-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:48:38-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1003a": {
                     "heading": "Sec. 33-1003a. Qualified director. (a) For purposes of sections 33-1000 to 33-1290, inclusive, a qualified director is a director who, at th",
@@ -6993,8 +7311,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:02:25-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:48:41-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1005": {
                     "heading": "Sec. 33-1005. Forms. Mailing address. (a) The Secretary of the State may prescribe and furnish on request forms for: (1) An application for ",
@@ -7042,8 +7362,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:02:27-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:48:42-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1006": {
                     "heading": "Sec. 33-1006. Effective time and date of document. (a) Except as provided in subsection (b) of this section and subsection (c) of section 33",
@@ -7091,8 +7413,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:02:28-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:48:44-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1007": {
                     "heading": "Sec. 33-1007. Correcting filed document. (a) A domestic or foreign corporation may correct a document filed by the Secretary of the State if",
@@ -7140,8 +7464,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:02:30-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:48:46-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1008": {
                     "heading": "Sec. 33-1008. Filing duty of Secretary of the State. (a) If a document delivered to the office of the Secretary of the State for filing sati",
@@ -7189,8 +7515,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:02:32-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:48:47-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1010": {
                     "heading": "Sec. 33-1010. Evidentiary effect of copy of filed document. A copy of a document filed by the Secretary of the State, which copy is certifie",
@@ -7287,8 +7615,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:02:35-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:48:48-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1012": {
                     "heading": "Sec. 33-1012. Penalty for signing false document. A person who signs or otherwise executes a document he knows is false in any material resp",
@@ -7385,8 +7715,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:02:39-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:48:50-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1014": {
                     "heading": "Sec. 33-1014. Franchise tax. A corporation shall pay and the Secretary of the State shall charge and collect from such corporation a franchi",
@@ -7788,8 +8120,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:02:56-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:48:52-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1030": {
                     "heading": "Sec. 33-1030. Bylaws. (a) The incorporators or board of directors of a corporation shall adopt initial bylaws for the corporation. (b) The b",
@@ -7947,8 +8281,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:03:05-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:48:53-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1036": {
                     "heading": "Sec. 33-1036. General powers. Unless its certificate of incorporation provides otherwise, every corporation has perpetual duration and succe",
@@ -8116,8 +8452,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:03:15-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:48:56-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1045": {
                     "heading": "Sec. 33-1045. Corporate name. (a) The name of each corporation formed after January 1, 1961: (1) Shall contain the word “corporation”, “inco",
@@ -8165,8 +8503,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:03:17-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:48:58-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1046": {
                     "heading": "Sec. 33-1046. Reserved name. (a) A person may reserve the exclusive use of a corporate name, including a corporate name of a foreign corpora",
@@ -8214,8 +8554,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:03:19-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:49:00-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1047": {
                     "heading": "Sec. 33-1047. Registered name. (a) A foreign corporation may register its corporate name, or its corporate name with any addition required b",
@@ -8263,8 +8605,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:03:21-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:49:02-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1050": {
                     "heading": "Sec. 33-1050. Registered office and registered agent. (a) Each corporation that is required to file an annual report as provided in section ",
@@ -8312,8 +8656,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:03:23-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:49:03-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1051": {
                     "heading": "Sec. 33-1051. Change of registered office or registered agent. (a) A corporation may change its registered office or registered agent by del",
@@ -8361,8 +8707,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:03:24-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:49:05-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1052": {
                     "heading": "Sec. 33-1052. Resignation of registered agent. (a) A registered agent may resign his agency appointment by signing and delivering to the Sec",
@@ -8410,8 +8758,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:03:26-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:49:06-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1053": {
                     "heading": "Sec. 33-1053. Service of process on corporation. (a) A corporation's registered agent is the corporation's agent for service of process, not",
@@ -8459,8 +8809,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:03:27-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:49:08-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1054": {
                     "heading": "Sec. 33-1054. Reserved for future use. (Return to ChapterTable of Contents) (Return toList of Chapters) (Return toList of Titles) PART VI ME",
@@ -8557,8 +8909,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:03:31-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:49:09-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1056": {
                     "heading": "Sec. 33-1056. Rules for membership. (a) Membership shall be governed by such rules of admission, retention, withdrawal and expulsion as the ",
@@ -8661,8 +9015,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:03:36-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:49:11-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1061": {
                     "heading": "Sec. 33-1061. Annual meeting. Regular meeting. (a) A corporation that has members entitled to vote for the election of directors shall hold ",
@@ -8876,12 +9232,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "meetings/notice_requirement": {
+                            "verdict": "proposed",
+                            "reason": "Requires notice of annual, regular and special member meetings 10 to 60 days in advance, with rules on notice content, record date and adjournment.",
+                            "at": "2026-10-11T16:49:18-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:03:49-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:49:15-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1066": {
                     "heading": "Sec. 33-1066. Waiver of notice. (a) A member may waive any notice required by sections 33-1000 to 33-1290, inclusive, the certificate of inc",
@@ -8929,8 +9293,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:03:53-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:49:19-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1067": {
                     "heading": "Sec. 33-1067. Record date. (a) The bylaws may fix or provide the manner of fixing the record date for one or more classes of members in orde",
@@ -8978,8 +9344,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:03:54-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:49:20-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1068": {
                     "heading": "Sec. 33-1068. Chairperson to preside. (a) At each meeting of members, a chairperson shall preside. The chairperson shall be appointed as pro",
@@ -9133,12 +9501,25 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "Requires the corporation to make the members' list available for inspection and copying by voting members on written demand from two business days after meeting notice through the meeting, with court enforcement.",
+                            "at": "2026-10-11T16:49:26-07:00"
+                        },
+                        "meetings/virtual_meetings": {
+                            "verdict": "proposed",
+                            "reason": "For meetings held solely by remote communication, requires the members' list to be open to inspection on an accessible electronic network, with access information given in the meeting notice.",
+                            "at": "2026-10-11T16:49:26-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:04:05-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:49:23-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1071": {
                     "heading": "Sec. 33-1071. Member voting rights. (a) Unless the certificate of incorporation provides otherwise, each member, regardless of class, is ent",
@@ -9241,8 +9622,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:04:11-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:49:26-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1073": {
                     "heading": "Sec. 33-1073. Corporation's acceptance or rejection of votes. (a) If the name signed on a vote, consent, waiver or proxy appointment corresp",
@@ -9286,12 +9669,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "election/ballot_requirements": {
+                            "verdict": "proposed",
+                            "reason": "Sets when the corporation may accept or reject a signed vote, consent or proxy, including signature and signatory-authority checks, and makes good-faith acceptance or rejection valid and free of damages liability.",
+                            "at": "2026-10-11T16:49:34-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:04:14-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:49:29-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1074": {
                     "heading": "Sec. 33-1074. Quorum and voting requirements. (a) Members entitled to vote on a matter may take action on the matter at a meeting only if a ",
@@ -9394,8 +9785,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:04:18-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:49:34-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1076": {
                     "heading": "Sec. 33-1076. Other quorum or voting requirement. (a) The certificate of incorporation may provide for a greater voting requirement for memb",
@@ -9831,8 +10224,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:04:42-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:49:35-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1084": {
                     "heading": "Sec. 33-1084. Election of directors by certain classes of members. If the certificate of incorporation authorizes classes of members, the ce",
@@ -9929,8 +10324,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:04:45-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:49:37-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1086": {
                     "heading": "Sec. 33-1086. Staggered terms for directors. (a) The certificate of incorporation or, subject to the provisions of subsection (b) of this se",
@@ -9978,8 +10375,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:04:47-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:49:39-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1087": {
                     "heading": "Sec. 33-1087. Resignation of directors. (a) A director may resign at any time by delivering written notice to the board of directors, the ch",
@@ -10076,8 +10475,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:04:50-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:49:40-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1089": {
                     "heading": "Sec. 33-1089. Proceedings to determine validity of election. (a) Upon application of any member, director or person aggrieved, the superior ",
@@ -10125,8 +10526,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:04:53-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:49:43-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1090": {
                     "heading": "Sec. 33-1090. Removal of directors by judicial proceeding. (a) The superior court for the judicial district where a corporation's principal ",
@@ -10170,12 +10573,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "fiduciary/liability_exposure": {
+                            "verdict": "proposed",
+                            "reason": "Allows the court to remove a director, and bar future board service, for fraudulent or dishonest conduct or gross abuse of authority, on petition by the corporation or by members holding at least 10% of the voting power.",
+                            "at": "2026-10-11T16:49:48-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:04:56-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:49:45-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1091": {
                     "heading": "Sec. 33-1091. Vacancy on board of directors. (a) Unless the certificate of incorporation provides otherwise, if a vacancy occurs on a board ",
@@ -10223,8 +10634,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:04:58-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:49:48-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1091a": {
                     "heading": "Sec. 33-1091a. Judicial appointment of board of directors. If the board of directors of a corporation ceases to exist and there are no membe",
@@ -10272,8 +10685,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:05:01-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:49:50-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1092": {
                     "heading": "Sec. 33-1092. Compensation of directors. Unless the certificate of incorporation or bylaws provide otherwise, the board of directors may fix",
@@ -10425,8 +10840,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:05:07-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:49:52-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1097": {
                     "heading": "Sec. 33-1097. Action without meeting. (a) Except to the extent that the certificate of incorporation or bylaws specifically require that act",
@@ -10474,8 +10891,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:05:11-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:49:55-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1098": {
                     "heading": "Sec. 33-1098. Notice of meeting. (a) Unless the certificate of incorporation or bylaws provide otherwise, regular meetings of the board of d",
@@ -10633,8 +11052,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:05:18-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:49:57-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1101": {
                     "heading": "Sec. 33-1101. Committees. (a) Unless sections 33-1000 to 33-1290, inclusive, the certificate of incorporation or the bylaws provide otherwis",
@@ -10678,12 +11099,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "fiduciary/standard_of_care": {
+                            "verdict": "proposed",
+                            "reason": "Subsection (f) states that creating a committee, delegating authority to it, or committee action does not alone satisfy a director's standards of conduct under section 33-1104.",
+                            "at": "2026-10-11T16:50:03-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:05:21-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:49:59-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1104": {
                     "heading": "Sec. 33-1104. General standards for directors. (a) A director shall discharge his duties as a director, including his duties as a member of ",
@@ -11090,8 +11519,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:05:42-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:50:03-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1113": {
                     "heading": "Sec. 33-1113. Contract rights of officers. (a) The appointment of an officer does not itself create contract rights. (b) An officer's remova",
@@ -11188,8 +11619,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:05:46-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:50:05-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1117": {
                     "heading": "Sec. 33-1117. Permissible indemnification. (a) Except as otherwise provided in this section, a corporation may indemnify an individual who i",
@@ -11726,8 +12159,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:06:12-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:50:06-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1128": {
                     "heading": "Sec. 33-1128. Judicial action. (a) A transaction effected or proposed to be effected by the corporation, or by an entity controlled by the c",
@@ -11950,8 +12385,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:06:22-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:50:08-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1141": {
                     "heading": "Sec. 33-1141. Certain amendments by board of directors. Unless the certificate of incorporation provides otherwise, a corporation's board of",
@@ -11999,8 +12436,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:06:24-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:50:10-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1142": {
                     "heading": "Sec. 33-1142. Amendment by board of directors and members. (a) If a corporation has members, an amendment to the certificate of incorporatio",
@@ -12048,8 +12487,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:06:26-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:50:12-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1143": {
                     "heading": "Sec. 33-1143. Amendments by incorporators. If a corporation has no members entitled to vote on the proposed amendment to the certificate of ",
@@ -12146,8 +12587,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:06:30-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:50:14-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1145": {
                     "heading": "Sec. 33-1145. Restated certificate of incorporation. (a) A corporation's board of directors may restate its certificate of incorporation at ",
@@ -12195,8 +12638,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:06:32-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:50:16-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1146": {
                     "heading": "Sec. 33-1146. Amendment pursuant to reorganization. (a) A corporation's certificate of incorporation may be amended without action by the bo",
@@ -12244,8 +12689,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:06:33-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:50:19-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1147": {
                     "heading": "Sec. 33-1147. Effect of amendment. An amendment to a certificate of incorporation does not affect a cause of action existing against or in f",
@@ -12293,8 +12740,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:06:35-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:50:20-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1150": {
                     "heading": "Sec. 33-1150. Amendment by board of directors or members. (a) A corporation's board of directors may amend or repeal the corporation's bylaw",
@@ -12342,8 +12791,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:06:37-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:50:22-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1151": {
                     "heading": "Sec. 33-1151. Bylaw increasing quorum or voting requirement for members. (a) If authorized by the certificate of incorporation, the members ",
@@ -12446,8 +12897,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:06:42-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:50:24-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1156": {
                     "heading": "Sec. 33-1156. Action on plan of merger. In the case of a domestic corporation that is a party to a merger: (1) The plan of merger must be ad",
@@ -12495,8 +12948,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:06:44-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:50:26-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1157": {
                     "heading": "Sec. 33-1157. Certificate of merger. (a) After a plan of merger has been adopted and approved as required by sections 33-1000 to 33-1290, in",
@@ -12544,8 +12999,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:06:45-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:50:27-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1158": {
                     "heading": "Sec. 33-1158. Effect of merger. When a merger becomes effective: (1) The corporation that is designated in the certificate of merger as the ",
@@ -12593,8 +13050,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:06:47-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:50:29-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1159": {
                     "heading": "Sec. 33-1159. Merger with foreign corporation. Section 33-1159 is repealed, effective July 1, 2003. (P.A. 96-256, S. 112, 209; P.A. 97-246, ",
@@ -12691,8 +13150,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:06:50-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:50:30-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1159b": {
                     "heading": "Sec. 33-1159b. Abandoned merger. (a) Unless otherwise provided in a plan of merger, after the plan has been adopted and approved as required",
@@ -12740,8 +13201,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:06:52-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:50:32-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1170": {
                     "heading": "Sec. 33-1170. Dissolution by incorporators or initial directors. A majority of the initial directors or, if the initial directors have not b",
@@ -12789,8 +13252,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:06:54-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:50:34-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1171": {
                     "heading": "Sec. 33-1171. Dissolution by resolution of board of directors and members. (a) A corporation's board of directors may propose dissolution fo",
@@ -12838,8 +13303,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:06:55-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:50:35-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1172": {
                     "heading": "Sec. 33-1172. Certificate of dissolution. (a) At any time after dissolution is authorized, the corporation may dissolve by delivering to the",
@@ -12887,8 +13354,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:06:57-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:50:37-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1173": {
                     "heading": "Sec. 33-1173. Revocation of dissolution. (a) A corporation may revoke its dissolution within one hundred and twenty days of its effective da",
@@ -12936,8 +13405,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:06:59-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:50:39-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1174": {
                     "heading": "Sec. 33-1174. Effect of dissolution. (a) A dissolved corporation continues its corporate existence but may not carry on any activities excep",
@@ -12985,8 +13456,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:07:00-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:50:41-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1175": {
                     "heading": "Sec. 33-1175. Adoption of plan for distribution of assets. A plan providing for the distribution of assets, not inconsistent with the provis",
@@ -13034,8 +13507,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:07:03-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:50:44-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1176": {
                     "heading": "Sec. 33-1176. Liquidating distribution of assets. (a) The assets of a corporation in the process of dissolution shall be applied and distrib",
@@ -13083,8 +13558,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:07:05-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:50:45-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1177": {
                     "heading": "Sec. 33-1177. Known claims against dissolved corporation. (a) A dissolved corporation may dispose of the known claims against it by followin",
@@ -13132,8 +13609,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:07:07-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:50:47-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1178": {
                     "heading": "Sec. 33-1178. Unknown claims against dissolved corporation. (a) A dissolved corporation may also publish notice of its dissolution and reque",
@@ -13181,8 +13660,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:07:08-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:50:48-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1181": {
                     "heading": "Sec. 33-1181. Administrative dissolution. (a) The Secretary of the State may effect the administrative dissolution of a corporation as provi",
@@ -13230,8 +13711,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:07:10-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:50:50-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1182": {
                     "heading": "Sec. 33-1182. Effect of administrative dissolution. (a) A corporation administratively dissolved continues its corporate existence but may n",
@@ -13328,8 +13811,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:07:13-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:50:51-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1187": {
                     "heading": "Sec. 33-1187. Grounds for judicial dissolution. (a) The superior court for the judicial district where the corporation's principal office or",
@@ -13377,8 +13862,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:07:15-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:50:53-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1188": {
                     "heading": "Sec. 33-1188. Procedure for judicial dissolution. (a) Venue for a proceeding by the Attorney General to dissolve a corporation lies in the s",
@@ -13426,8 +13913,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:07:16-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:50:55-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1189": {
                     "heading": "Sec. 33-1189. Receivership or custodianship. (a) A court in a judicial proceeding brought to dissolve a corporation may appoint one or more ",
@@ -13475,8 +13964,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:07:18-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:50:57-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1190": {
                     "heading": "Sec. 33-1190. Decree of dissolution. (a) If after a hearing the court determines that one or more grounds for judicial dissolution described",
@@ -13524,8 +14015,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:07:20-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:50:58-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1200": {
                     "heading": "Sec. 33-1200. Provisions applicable to specially chartered corporations. (a) Except as otherwise provided in subsection (e) of section 33-10",
@@ -13569,12 +14062,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "corp_structure/governing_hierarchy": {
+                            "verdict": "proposed",
+                            "reason": "For specially chartered corporations, a certificate of incorporation provision in effect on January 1, 1997 prevails over inconsistent provisions of the corporation act, except for the sections it names.",
+                            "at": "2026-10-11T16:51:04-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:07:21-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:51:00-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1201": {
                     "heading": "Sec. 33-1201. Formation of specially chartered corporation. Formation of a specially chartered corporation shall, following enactment of its",
@@ -13622,8 +14123,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:07:25-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:51:04-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1202": {
                     "heading": "Sec. 33-1202. Amendment of special charter. (a) Amendment of a special charter by the General Assembly shall require acceptance by the corpo",
@@ -13671,8 +14174,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:07:27-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:51:05-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1203": {
                     "heading": "Sec. 33-1203. Surrender of charter and reincorporation. (a) Any specially chartered corporation may surrender its charter and reincorporate ",
@@ -13720,8 +14225,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:07:28-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:51:07-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1204": {
                     "heading": "Sec. 33-1204. Franchise tax. Specially chartered corporations incorporated or reincorporated after January 1, 1961, shall pay franchise tax ",
@@ -13818,8 +14325,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:07:32-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:51:09-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1211": {
                     "heading": "Sec. 33-1211. Consequences of conducting affairs without authority. (a) A foreign corporation conducting affairs in this state without a cer",
@@ -13867,8 +14376,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:07:34-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:51:11-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1212": {
                     "heading": "Sec. 33-1212. Application for certificate of authority. (a) A foreign corporation may apply for a certificate of authority to conduct affair",
@@ -13916,8 +14427,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:07:35-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:51:13-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1213": {
                     "heading": "Sec. 33-1213. Amended certificate of authority. (a) A foreign corporation authorized to conduct affairs in this state must obtain an amended",
@@ -14014,8 +14527,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:07:39-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:51:14-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1215": {
                     "heading": "Sec. 33-1215. Corporate name of foreign corporation. (a) The corporate name of a foreign corporation must satisfy the requirements of sectio",
@@ -14063,8 +14578,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:07:40-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:51:16-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1216": {
                     "heading": "Sec. 33-1216. Registered office and registered agent of foreign corporation. (a) Each foreign corporation authorized to conduct affairs in t",
@@ -14112,8 +14629,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:07:42-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:51:17-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1218": {
                     "heading": "Sec. 33-1218. Resignation of registered agent of foreign corporation. (a) The registered agent of a foreign corporation may resign his agenc",
@@ -14161,8 +14680,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:07:43-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:51:19-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1222": {
                     "heading": "Sec. 33-1222. Withdrawal of foreign corporation. (a) A foreign corporation authorized to conduct affairs in this state may not withdraw from",
@@ -14210,8 +14731,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:07:45-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:51:22-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1225": {
                     "heading": "Sec. 33-1225. Grounds for revocation. The Secretary of the State may commence a proceeding under section 33-1226 to revoke the certificate o",
@@ -14259,8 +14782,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:07:47-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:51:23-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1226": {
                     "heading": "Sec. 33-1226. Procedure for and effect of revocation. (a) If the Secretary of the State determines that one or more grounds exist under sect",
@@ -14308,8 +14833,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:07:48-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:51:24-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1227": {
                     "heading": "Sec. 33-1227. Appeal from revocation. (a) A foreign corporation may appeal the Secretary of the State's revocation of its certificate of aut",
@@ -14357,8 +14884,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:07:50-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:51:26-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1235": {
                     "heading": "Sec. 33-1235. Corporate records. (a) A corporation shall keep as permanent records minutes of all meetings of its members, if any, and board",
@@ -14631,8 +15160,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:08:02-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:51:28-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1240": {
                     "heading": "Sec. 33-1240. Exception to notice requirement. (a) Whenever notice is required to be given under any provision of sections 33-1000 to 33-129",
@@ -14676,12 +15207,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "meetings/notice_requirement": {
+                            "verdict": "proposed",
+                            "reason": "Excuses notice to a member once notices of two consecutive annual meetings and all intervening meetings were returned undeliverable, until the member delivers a current address.",
+                            "at": "2026-10-11T16:51:33-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:08:05-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:51:29-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1241": {
                     "heading": "Sec. 33-1241. Financial statements. (a) A corporation shall prepare annual financial statements, which may be consolidated or combined state",
@@ -14827,8 +15366,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:08:14-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:51:33-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1244": {
                     "heading": "Sec. 33-1244. Failure to file report. Incorrect report. (a) Any corporation required to file annual reports as provided in section 33-1243, ",
@@ -14876,8 +15417,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:08:16-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:51:34-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1285": {
                     "heading": "Sec. 33-1285. Judicial relief. (a) If for any reason it is impractical or impossible for any corporation to call or conduct a meeting of its",
@@ -15078,8 +15621,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:08:23-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:51:36-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "33-1289": {
                     "heading": "Sec. 33-1289. Reservation of power to amend or repeal. The General Assembly has the power to amend or repeal all or part of sections 33-1000",
@@ -15131,6 +15676,11 @@
                     }
                 }
             }
+        },
+        "https://cga.ct.gov/2025/pub/chap_828.htm": {
+            "designation": "Conn. Gen. Stat.",
+            "read_at": "2026-10-11T16:51:39-07:00",
+            "sections": []
         }
     }
 }

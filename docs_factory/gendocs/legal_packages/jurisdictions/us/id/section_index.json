@@ -3,7 +3,7 @@
     "documents": {
         "https://legislature.idaho.gov/wp-content/uploads/statutesrules/idstat/Title30/T30CH30.pdf": {
             "designation": "Idaho Code",
-            "read_at": "2026-10-02T11:47:48-07:00",
+            "read_at": "2026-10-11T21:14:22-07:00",
             "sections": {
                 "30-30-101": {
                     "heading": "30-30-101. SHORT TITLE. This act shall be known and may be cited as the \"Idaho Nonprofit Corporation Act\" and shall apply to any type of law",
@@ -100,8 +100,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:47:52-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:14:23-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "30-30-103": {
                     "heading": "30-30-103. DEFINITIONS. Unless the context otherwise requires in this chapter: (1) \"Approved by or approval by the members\" means approved o",
@@ -149,8 +151,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:47:53-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:14:25-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "30-30-104": {
                     "heading": "30-30-104. NOTICE. (1) Notice may be oral or written. Notice by electronic transmission is written notice. 3 (2) Notice may be communicated:",
@@ -198,8 +202,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:47:55-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:14:26-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "30-30-105": {
                     "heading": "30-30-105. PRIVATE FOUNDATION. (1) Except where otherwise determined by a court of competent jurisdiction, a corporation that is a private f",
@@ -247,8 +253,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:47:58-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:14:29-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "30-30-106": {
                     "heading": "30-30-106. JUDICIAL RELIEF. (1) If for any reason it is impractical or impossible for any corporation to call or conduct a meeting of its me",
@@ -607,8 +615,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:48:10-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:14:31-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "30-30-206": {
                     "heading": "30-30-206. BYLAWS. (1) The board of directors or members of a corporation shall adopt the initial bylaws for the corporation. (2) The bylaws",
@@ -930,8 +940,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:48:21-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:14:32-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "30-30-401": {
                     "heading": "30-30-401. ADMISSION OF MEMBERS. (1) The articles or bylaws may establish criteria or procedures for admission of members. (2) No person sha",
@@ -1322,8 +1334,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:48:34-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:14:35-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "30-30-409": {
                     "heading": "30-30-409. TERMINATION, EXPULSION AND SUSPENSION. (1) No member, except a member of a religious corporation, may be expelled or suspended, a",
@@ -1475,8 +1489,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:48:39-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:14:36-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "30-30-412": {
                     "heading": "30-30-412. DELEGATES. (1) A corporation may provide in its articles or bylaws for delegates having some or all of the authority of members. ",
@@ -1569,12 +1585,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "At the annual membership meeting the president and chief financial officer must report on the corporation's activities and financial condition.",
+                            "at": "2026-10-11T21:14:41-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:48:42-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:14:38-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "30-30-502": {
                     "heading": "30-30-502. SPECIAL MEETING. (1) A corporation with members shall hold a special meeting of members: (a) On call of its board or the person o",
@@ -1622,8 +1646,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:48:44-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:14:41-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "30-30-503": {
                     "heading": "30-30-503. COURT-ORDERED MEETINGS. (1) The district court of the county where a corporation's principal office is located or, if none in thi",
@@ -1726,8 +1752,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:48:47-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:14:44-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "30-30-505": {
                     "heading": "30-30-505. NOTICE OF MEETING. (1) A corporation shall give notice consistent with its bylaws of meetings of members in a fair and reasonable",
@@ -1826,12 +1854,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "meetings/notice_requirement": {
+                            "verdict": "proposed",
+                            "reason": "Lets a member waive meeting notice in a signed written waiver delivered to the corporation, or by attending without timely objection to lack of notice or to matters outside the notice.",
+                            "at": "2026-10-11T21:14:50-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:48:52-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:14:47-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "30-30-507": {
                     "heading": "30-30-507. RECORD DATE -- DETERMINING MEMBERS ENTITLED TO NOTICE AND VOTE. (1) The bylaws of a corporation may fix or provide the manner of ",
@@ -1879,8 +1915,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:48:54-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:14:50-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "30-30-508": {
                     "heading": "30-30-508. ACTION BY MAILED WRITTEN BALLOT OR ABSENTEE BALLOT. (1) Unless prohibited or limited by the articles or bylaws, any action that m",
@@ -2043,8 +2081,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:49:01-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:14:53-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "30-30-511": {
                     "heading": "30-30-511. QUORUM REQUIREMENTS. (1) Unless this act, the articles, or bylaws provide for a higher or lower quorum, ten percent (10%) of the ",
@@ -2202,8 +2242,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:49:07-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:14:55-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "30-30-514": {
                     "heading": "30-30-514. CUMULATIVE VOTING FOR DIRECTORS. (1) If the articles or bylaws specifically provide for cumulative voting by members, members may",
@@ -2459,8 +2501,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:49:15-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:14:56-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "30-30-602": {
                     "heading": "30-30-602. QUALIFICATIONS OF DIRECTORS. All directors must be individuals. If the corporation is a cooperative, all directors must be member",
@@ -2563,8 +2607,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:49:20-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:14:59-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "30-30-604": {
                     "heading": "30-30-604. ELECTION, DESIGNATION AND APPOINTMENT OF DIRECTORS. (1) If the corporation has members, all the directors, except the initial dir",
@@ -2608,12 +2654,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "election/timeline": {
+                            "verdict": "proposed",
+                            "reason": "Requires directors to be elected at the first annual meeting and each annual meeting after, unless the articles or bylaws set another time or method, and sets fallback election by the board when there are no members.",
+                            "at": "2026-10-11T21:15:04-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:49:21-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:15:00-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "30-30-605": {
                     "heading": "30-30-605. TERMS OF DIRECTORS GENERALLY. (1) The articles or bylaws must specify the terms of directors. Except for designated or appointed ",
@@ -2661,8 +2715,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:49:25-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:15:04-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "30-30-606": {
                     "heading": "30-30-606. STAGGERED TERMS FOR DIRECTORS. The articles or bylaws may provide for staggering the terms of directors by dividing the total num",
@@ -2808,8 +2864,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:49:30-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:15:05-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "30-30-609": {
                     "heading": "30-30-609. REMOVAL OF DESIGNATED OR APPOINTED DIRECTORS. (1) A designated director may be removed by an amendment to the articles or bylaws ",
@@ -2857,8 +2915,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:49:31-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:15:07-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "30-30-610": {
                     "heading": "30-30-610. VACANCY ON BOARD. (1) Unless the articles or bylaws provide otherwise, and except as provided in subsections (2) and (3) of this ",
@@ -2906,8 +2966,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:49:33-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:15:08-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "30-30-611": {
                     "heading": "30-30-611. COMPENSATION OF DIRECTORS. Unless the articles or bylaws provide otherwise, a board of directors may fix the compensation, fees, ",
@@ -3114,8 +3176,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:49:40-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:15:11-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "30-30-615": {
                     "heading": "30-30-615. WAIVER OF NOTICE. (1) A director may, at any time before, during or after the meeting, waive any notice required by this act, the",
@@ -3218,8 +3282,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:49:44-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:15:12-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "30-30-617": {
                     "heading": "30-30-617. COMMITTEES OF THE BOARD. (1) Unless prohibited or limited by the articles or bylaws, a board of directors may create one (1) or m",
@@ -3671,8 +3737,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:50:01-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:15:14-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "30-30-625": {
                     "heading": "30-30-625. OFFICERS' AUTHORITY TO EXECUTE DOCUMENTS. Any contract or other instrument in writing executed or entered into between a corporat",
@@ -3720,8 +3788,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:50:02-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:15:16-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "30-30-626": {
                     "heading": "30-30-626. INDEMNIFICATION OF OFFICERS, DIRECTORS, EMPLOYEES AND AGENTS. (1) A corporation shall have power to indemnify any person who was ",
@@ -3873,8 +3943,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:50:08-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:15:17-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "30-30-703": {
                     "heading": "30-30-703. AMENDMENT OF ARTICLES BY DIRECTORS AND MEMBERS. (1) Unless this act, the articles, bylaws, the members, acting pursuant to subsec",
@@ -3922,8 +3994,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:50:09-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:15:19-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "30-30-704": {
                     "heading": "30-30-704. CLASS VOTING BY MEMBERS ON AMENDMENTS TO ARTICLES. (1) The members of a class in a corporation are entitled to vote as a class on",
@@ -3971,8 +4045,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:50:11-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:15:22-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "30-30-705": {
                     "heading": "30-30-705. ARTICLES OF AMENDMENT. A corporation amending its articles shall deliver to the secretary of state articles of amendment setting ",
@@ -4020,8 +4096,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:50:12-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:15:23-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "30-30-706": {
                     "heading": "30-30-706. RESTATED ARTICLES OF INCORPORATION. (1) A corporation's board of directors may restate its articles of incorporation at any time ",
@@ -4069,8 +4147,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:50:14-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:15:25-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "30-30-707": {
                     "heading": "30-30-707. EFFECT OF AMENDMENT AND RESTATEMENT OF ARTICLES. An amendment to articles of incorporation does not affect a cause of action exis",
@@ -4118,8 +4198,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:50:15-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:15:26-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "30-30-708": {
                     "heading": "30-30-708. AMENDMENT OF BYLAWS BY DIRECTORS. If a corporation has no members, its incorporators, until directors have been chosen, and there",
@@ -4163,12 +4245,30 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "rules/amendment_procedures": {
+                            "verdict": "yes",
+                            "reason": "The section sets procedural requirements (board notice of the meeting, a copy or summary of the amendment, and majority director approval) for amending bylaws in a nonprofit corporation without members. This is relevant to procedures for amending operating rules, though it covers only bylaws of memberless corporations.",
+                            "at": "2026-10-11T21:15:34-07:00",
+                            "admission": {
+                                "ok": true,
+                                "at": "2026-10-11T21:16:04-07:00",
+                                "reason": ""
+                            }
+                        },
+                        "meetings/notice_requirement": {
+                            "verdict": "proposed",
+                            "reason": "Requires notice of a directors' meeting where a bylaw amendment will be approved, following § 30-30-614(3) and stating the meeting's purpose.",
+                            "at": "2026-10-11T21:15:32-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:50:17-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:15:28-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "30-30-709": {
                     "heading": "30-30-709. AMENDMENT OF BYLAWS BY DIRECTORS AND MEMBERS. (1) Unless the articles or bylaws provide otherwise, an amendment to a corporation'",
@@ -4212,12 +4312,25 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "rules/amendment_procedures": {
+                            "verdict": "yes",
+                            "reason": "The section sets out procedural requirements for amending a nonprofit corporation's bylaws, including board and member approval thresholds, notice, and disclosure of the amendment. Bylaws are the corporation's operating rules, so it addresses amendment procedures.",
+                            "at": "2026-10-11T21:15:39-07:00",
+                            "admission": {
+                                "ok": true,
+                                "at": "2026-10-11T21:16:04-07:00",
+                                "reason": ""
+                            }
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:50:20-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:15:34-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "30-30-710": {
                     "heading": "30-30-710. CLASS VOTING BY MEMBERS ON AMENDMENTS TO BYLAWS. (1) If the members of a class in a corporation are entitled to vote as a class o",
@@ -4265,8 +4378,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:50:21-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:15:39-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "30-30-801": {
                     "heading": "30-30-801. APPROVAL BY THIRD PERSONS. The articles may require an amendment to the articles or bylaws to be approved in writing by a specifi",
@@ -4363,8 +4478,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:50:24-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:15:41-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "30-30-803": {
                     "heading": "30-30-803. ACTION ON PLAN BY BOARD, MEMBERS AND THIRD PERSONS. (1) Unless this act, the articles, bylaws or the board of directors or member",
@@ -4412,8 +4529,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:50:26-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:15:42-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "30-30-901": {
                     "heading": "30-30-901. BEQUESTS, DEVISES AND GIFTS. Any bequest, devise, gift, grant or promise contained in a will or other instrument of donation, sub",
@@ -4510,8 +4629,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:50:29-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:15:44-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "30-30-903": {
                     "heading": "30-30-903. SALE OF ASSETS OTHER THAN IN REGULAR COURSE OF ACTIVITIES. (1) A corporation may sell, lease, exchange, or otherwise dispose of a",
@@ -4663,8 +4784,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:50:34-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:15:46-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "30-30-1001": {
                     "heading": "30-30-1001. DISSOLUTION BY INCORPORATORS OR DIRECTORS AND THIRD PERSONS. (1) A majority of the incorporators or directors of a corporation t",
@@ -4712,8 +4835,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:50:35-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:15:48-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "30-30-1002": {
                     "heading": "30-30-1002. DISSOLUTION BY DIRECTORS, MEMBERS AND THIRD PERSONS. (1) Unless this act, the articles, bylaws or the board of directors or memb",
@@ -4761,8 +4886,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:50:37-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:15:49-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "30-30-1003": {
                     "heading": "30-30-1003. ARTICLES OF DISSOLUTION. (1) At any time after dissolution is authorized, the corporation may dissolve by delivering to the secr",
@@ -4810,8 +4937,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:50:38-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:15:51-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "30-30-1004": {
                     "heading": "30-30-1004. EFFECT OF DISSOLUTION. (1) A dissolved corporation continues its corporate existence but may not carry on any activities except ",
@@ -4859,8 +4988,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:50:40-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:15:52-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "30-30-1005": {
                     "heading": "30-30-1005. KNOWN CLAIMS AGAINST DISSOLVED CORPORATION. (1) The directors of a dissolved corporation may dispose of the known claims against",
@@ -4908,8 +5039,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:50:41-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:15:54-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "30-30-1006": {
                     "heading": "30-30-1006. UNKNOWN CLAIMS AGAINST DISSOLVED CORPORATION. (1) The directors of a dissolved corporation may also publish notice of its dissol",
@@ -4957,8 +5090,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:50:43-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:15:56-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "30-30-1101": {
                     "heading": "30-30-1101(5), Idaho Code, if the member gives the corporation written notice or a written demand at least fifteen (15) business days before",
@@ -5106,12 +5241,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "Sets the scope of member records inspection and copying rights, including agent or attorney access, a reasonable copy charge capped at production cost, and how the member list demand may be met.",
+                            "at": "2026-10-11T21:16:00-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:50:49-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:15:57-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "30-30-1104": {
                     "heading": "30-30-1104. LIMITATIONS ON USE OF MEMBERSHIP LIST. Without consent of the board, a membership list or any part thereof may not be obtained o",
@@ -5159,8 +5302,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:50:52-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:16:00-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "30-30-1105": {
                     "heading": "30-30-1105. FINANCIAL STATEMENTS FOR MEMBERS. (1) Except as provided in the articles or bylaws of a religious corporation, a corporation upo",
@@ -5459,16 +5604,20 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:51:03-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:16:02-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 }
             }
         },
         "https://legislature.idaho.gov/statutesrules/idstat/Title55/T55CH32/SECT55-3204/": {
-            "read_at": "2026-10-02T18:50:25-07:00",
+            "read_at": "2026-10-11T21:14:21-07:00",
             "designation": "Idaho Code",
             "sections": [],
-            "too_few": 0
+            "too_few": 0,
+            "contents_checked": true,
+            "reader": 2
         },
         "https://legislature.idaho.gov/statutesrules/idstat/title30/t30ch30/sect30-30-505/": {
             "read_at": "2026-10-02T18:50:26-07:00",
@@ -5545,7 +5694,7 @@
         "https://legislature.idaho.gov/statutesrules/idstat/title55/t55ch32/": {
             "kind": "contents",
             "designation": "Idaho Code",
-            "read_at": "2026-10-05T14:57:16-07:00",
+            "read_at": "2026-10-11T21:17:00-07:00",
             "contents": {
                 "55-3201": {
                     "title": "SHORT TITLE",
@@ -6249,6 +6398,165 @@
                 }
             },
             "sections": {
+                "55-3211": {
+                    "heading": "Section 55-3211 Print Friendly Idaho StatutesIdaho Statutes are updated to the website July 1 following the legislative session. Search Idah",
+                    "text_hash": "4d4ad94cfaa1a68ffc209f47cbb74e8ee3f9867a",
+                    "words": 270,
+                    "first_seen": "2026-10-05T14:57:16-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:17:00-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "55-3212": {
+                    "heading": "Section 55-3212 Print Friendly Idaho StatutesIdaho Statutes are updated to the website July 1 following the legislative session. Search Idah",
+                    "text_hash": "df27f11e576603f03433b543265d287c34f45f91",
+                    "words": 378,
+                    "first_seen": "2026-10-05T14:57:16-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "rules/amendment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Bars adding, amending or enforcing covenants that limit accessory dwelling units without the affected owner's written consent, and limits the rules an association may adopt on them to reasonable use rules.",
+                            "at": "2026-10-11T21:17:06-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:17:02-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "55-3213": {
+                    "heading": "Section 55-3213 Print Friendly Idaho StatutesIdaho Statutes are updated to the website July 1 following the legislative session. Search Idah",
+                    "text_hash": "ab080c10dab174cda8d0d575e2df3555a58ff26b",
+                    "words": 280,
+                    "first_seen": "2026-10-05T14:57:16-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:17:06-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
                 "55-3204A": {
                     "heading": "55-3204A. HOMEOWNER’S ASSOCIATIONS - POWERS - DUTIES - ENFORCEMENT. For any homeowner’s association formed after July 1, 2025, the following",
                     "text_hash": "0118b48a9aef2ce2634d8cc96f163032f0ab36ee",
@@ -6537,153 +6845,6 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-05T14:57:30-07:00"
-                    }
-                },
-                "55-3211": {
-                    "heading": "Section 55-3211 Print Friendly Idaho StatutesIdaho Statutes are updated to the website July 1 following the legislative session. Search Idah",
-                    "text_hash": "4d4ad94cfaa1a68ffc209f47cbb74e8ee3f9867a",
-                    "words": 270,
-                    "first_seen": "2026-10-05T14:57:16-07:00",
-                    "examined": [
-                        "architectural/appeal_rights",
-                        "architectural/approval_authority",
-                        "architectural/decision_timeline",
-                        "assessments/general_and_notices",
-                        "assessments/regular_assessment_procedures",
-                        "assessments/special_assessment_procedures",
-                        "corp_structure/entity_type",
-                        "corp_structure/governing_hierarchy",
-                        "corp_structure/quasi_government",
-                        "disclosures/general_disclosures",
-                        "disclosures/resale_disclosure",
-                        "election/ballot_requirements",
-                        "election/candidate_eligibility",
-                        "election/inspector",
-                        "election/quorum",
-                        "election/timeline",
-                        "enforcement/adrs",
-                        "enforcement/due_process",
-                        "enforcement/fine_schedule",
-                        "enforcement/idrs",
-                        "fiduciary/business_judgment",
-                        "fiduciary/due_diligence",
-                        "fiduciary/duty_of_loyalty",
-                        "fiduciary/liability_exposure",
-                        "fiduciary/standard_of_care",
-                        "meetings/executive_session",
-                        "meetings/member_participation",
-                        "meetings/minutes_requirement",
-                        "meetings/notice_requirement",
-                        "meetings/virtual_meetings",
-                        "reserves/disclosures",
-                        "reserves/funding_standard",
-                        "reserves/study_requirement",
-                        "rules/amendment_procedures",
-                        "rules/enforcement_consistency"
-                    ],
-                    "topics": [],
-                    "page": {
-                        "contains": true,
-                        "reason": "",
-                        "checked_at": "2026-10-05T14:57:32-07:00"
-                    }
-                },
-                "55-3212": {
-                    "heading": "Section 55-3212 Print Friendly Idaho StatutesIdaho Statutes are updated to the website July 1 following the legislative session. Search Idah",
-                    "text_hash": "df27f11e576603f03433b543265d287c34f45f91",
-                    "words": 378,
-                    "first_seen": "2026-10-05T14:57:16-07:00",
-                    "examined": [
-                        "architectural/appeal_rights",
-                        "architectural/approval_authority",
-                        "architectural/decision_timeline",
-                        "assessments/general_and_notices",
-                        "assessments/regular_assessment_procedures",
-                        "assessments/special_assessment_procedures",
-                        "corp_structure/entity_type",
-                        "corp_structure/governing_hierarchy",
-                        "corp_structure/quasi_government",
-                        "disclosures/general_disclosures",
-                        "disclosures/resale_disclosure",
-                        "election/ballot_requirements",
-                        "election/candidate_eligibility",
-                        "election/inspector",
-                        "election/quorum",
-                        "election/timeline",
-                        "enforcement/adrs",
-                        "enforcement/due_process",
-                        "enforcement/fine_schedule",
-                        "enforcement/idrs",
-                        "fiduciary/business_judgment",
-                        "fiduciary/due_diligence",
-                        "fiduciary/duty_of_loyalty",
-                        "fiduciary/liability_exposure",
-                        "fiduciary/standard_of_care",
-                        "meetings/executive_session",
-                        "meetings/member_participation",
-                        "meetings/minutes_requirement",
-                        "meetings/notice_requirement",
-                        "meetings/virtual_meetings",
-                        "reserves/disclosures",
-                        "reserves/funding_standard",
-                        "reserves/study_requirement",
-                        "rules/amendment_procedures",
-                        "rules/enforcement_consistency"
-                    ],
-                    "topics": [],
-                    "page": {
-                        "contains": true,
-                        "reason": "",
-                        "checked_at": "2026-10-05T14:57:35-07:00"
-                    }
-                },
-                "55-3213": {
-                    "heading": "Section 55-3213 Print Friendly Idaho StatutesIdaho Statutes are updated to the website July 1 following the legislative session. Search Idah",
-                    "text_hash": "ab080c10dab174cda8d0d575e2df3555a58ff26b",
-                    "words": 280,
-                    "first_seen": "2026-10-05T14:57:16-07:00",
-                    "examined": [
-                        "architectural/appeal_rights",
-                        "architectural/approval_authority",
-                        "architectural/decision_timeline",
-                        "assessments/general_and_notices",
-                        "assessments/regular_assessment_procedures",
-                        "assessments/special_assessment_procedures",
-                        "corp_structure/entity_type",
-                        "corp_structure/governing_hierarchy",
-                        "corp_structure/quasi_government",
-                        "disclosures/general_disclosures",
-                        "disclosures/resale_disclosure",
-                        "election/ballot_requirements",
-                        "election/candidate_eligibility",
-                        "election/inspector",
-                        "election/quorum",
-                        "election/timeline",
-                        "enforcement/adrs",
-                        "enforcement/due_process",
-                        "enforcement/fine_schedule",
-                        "enforcement/idrs",
-                        "fiduciary/business_judgment",
-                        "fiduciary/due_diligence",
-                        "fiduciary/duty_of_loyalty",
-                        "fiduciary/liability_exposure",
-                        "fiduciary/standard_of_care",
-                        "meetings/executive_session",
-                        "meetings/member_participation",
-                        "meetings/minutes_requirement",
-                        "meetings/notice_requirement",
-                        "meetings/virtual_meetings",
-                        "reserves/disclosures",
-                        "reserves/funding_standard",
-                        "reserves/study_requirement",
-                        "rules/amendment_procedures",
-                        "rules/enforcement_consistency"
-                    ],
-                    "topics": [],
-                    "page": {
-                        "contains": true,
-                        "reason": "",
-                        "checked_at": "2026-10-05T14:57:39-07:00"
                     }
                 }
             }
@@ -7000,6 +7161,1443 @@
                 }
             },
             "sections": []
+        },
+        "https://legislature.idaho.gov/wp-content/uploads/statutesrules/idstat/Title55/T55CH15.pdf": {
+            "designation": "Idaho Code",
+            "read_at": "2026-10-11T21:16:04-07:00",
+            "sections": {
+                "55-1501": {
+                    "heading": "55-1501. SHORT TITLE. This act shall be known and may be cited as the \"Condominium Property Act.\" [55-1501, added 1965, ch. 225, sec. 1, p. ",
+                    "text_hash": "63cb2a0cbc39a77a4a370179ae50130e62b324bd",
+                    "words": 22,
+                    "first_seen": "2026-10-11T21:16:04-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:16:04-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "55-1502": {
+                    "heading": "55-1502. PURPOSE -- PUBLIC POLICY. Whereas, the availability of more adequate financing for construction, land development and improvement, ",
+                    "text_hash": "46ae94c9bdf69d093070ee423787062783f50400",
+                    "words": 112,
+                    "first_seen": "2026-10-11T21:16:04-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:16:06-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "55-1503": {
+                    "heading": "55-1503. DEFINITIONS. As used in this act unless the context otherwise requires: (a) \"Condominium\" means an estate in property as defined in",
+                    "text_hash": "0d3c065be57d9c99aa8565ba6fc4aa58c30afc80",
+                    "words": 233,
+                    "first_seen": "2026-10-11T21:16:04-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:16:08-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "55-1504": {
+                    "heading": "55-1504. REQUIREMENTS TO QUALIFY. The requirements of this act shall apply to condominiums only (a) if there shall be recorded in the county",
+                    "text_hash": "214ea8efa04a2784004f2f725298407569bd2fde",
+                    "words": 346,
+                    "first_seen": "2026-10-11T21:16:04-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:16:09-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "55-1505": {
+                    "heading": "55-1505. CONTENTS OF DECLARATION. (1) The declaration shall contain the following: (a) A legal description of the surface of the ground with",
+                    "text_hash": "a26fe03ceed996259c20a8b2efd0251e5ca37543",
+                    "words": 1257,
+                    "first_seen": "2026-10-11T21:16:04-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:16:11-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "55-1506": {
+                    "heading": "55-1506. ADMINISTRATION -- BY-LAWS -- ARTICLES OF INCORPORATION -RECORDATION REQUIRED TO MODIFY OR AMEND. Except when a domestic corporation",
+                    "text_hash": "d66bc17d07c61785df85380be1722aef5e734b06",
+                    "words": 222,
+                    "first_seen": "2026-10-11T21:16:04-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "corp_structure/entity_type": {
+                            "verdict": "proposed",
+                            "reason": "Allows a domestic corporation to be designated as the project's management body, requires its articles to be recorded with the declaration and to limit membership to condominium owners, and subjects it to corporate law.",
+                            "at": "2026-10-11T21:16:17-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:16:13-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "55-1507": {
+                    "heading": "55-1507. CONTENTS OF BYLAWS. The bylaws referred to in section 55-1506, Idaho Code, when required, shall provide for at least the following:",
+                    "text_hash": "24eae7e863869abeb87deefd2c219001764fa877",
+                    "words": 446,
+                    "first_seen": "2026-10-11T21:16:04-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "rules/amendment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Bylaws must provide the method of adopting and amending administrative rules and regulations governing operation and use of common elements.",
+                            "at": "2026-10-11T21:16:20-07:00"
+                        },
+                        "assessments/regular_assessment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Bylaws must provide the method of estimating the annual budget and of assessing and collecting owners' shares of expenses.",
+                            "at": "2026-10-11T21:16:20-07:00"
+                        },
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "Bylaws must require that an owner be furnished a statement of account showing unpaid assessments within five business days after notice.",
+                            "at": "2026-10-11T21:16:20-07:00"
+                        },
+                        "corp_structure/governing_hierarchy": {
+                            "verdict": "proposed",
+                            "reason": "Requires bylaws to contain specified provisions, including use restrictions not set forth in the declaration, and sets the percentage of votes to amend the bylaws.",
+                            "at": "2026-10-11T21:16:20-07:00"
+                        },
+                        "election/quorum": {
+                            "verdict": "proposed",
+                            "reason": "Bylaws must state the quorum percentage for unit owner meetings if other than a majority.",
+                            "at": "2026-10-11T21:16:20-07:00"
+                        },
+                        "meetings/minutes_requirement": {
+                            "verdict": "proposed",
+                            "reason": "Bylaws must provide for a secretary who keeps the minutes of all board and unit owner meetings.",
+                            "at": "2026-10-11T21:16:20-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:16:17-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "55-1508": {
+                    "heading": "55-1508. RECORDATION OF INSTRUMENTS AFFECTING PROJECT. The declaration, plat or plats, deeds, by-laws, administrative provisions, articles o",
+                    "text_hash": "2780ddb8945de6e7b1cfc98d815888f1967fdc07",
+                    "words": 91,
+                    "first_seen": "2026-10-11T21:16:04-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:16:20-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "55-1509": {
+                    "heading": "55-1509. GRANT -- PHYSICAL BOUNDARIES OF UNITS -- INCIDENTS EXCLUDED -- COMMON AREAS -- DECORATING RIGHTS OF OWNER. Unless otherwise express",
+                    "text_hash": "79a5773e1d86a4b23e6fd7a4cf176fca7f982cb3",
+                    "words": 314,
+                    "first_seen": "2026-10-11T21:16:04-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:16:22-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "55-1510": {
+                    "heading": "55-1510. REMOVAL OF PROPERTY FROM LAW -- COMMON OWNERSHIP -- RESUBMISSION. Unless otherwise provided in the declaration, a project may be re",
+                    "text_hash": "02a441473883e5d4c6d96abbabac81486ee5af9d",
+                    "words": 278,
+                    "first_seen": "2026-10-11T21:16:04-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:16:23-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "55-1511": {
+                    "heading": "55-1511. PARTITION -- SALE. (a) Where two (2) or more persons own condominiums in a project an action may be brought by one (1) or more of s",
+                    "text_hash": "1a14f29b5d82fef6c255c22281ea7b33d3329415",
+                    "words": 373,
+                    "first_seen": "2026-10-11T21:16:04-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:16:25-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "55-1512": {
+                    "heading": "55-1512. ACTIONS RELATING TO COMMON AREAS -- PERSONS DESIGNATED TO RECEIVE PROCESS -- NEW DESIGNATION FILED -- SERVICE ON AUDITOR -- COPY FR",
+                    "text_hash": "9061482c3edc861fc862b08c98fc3d78bdfe7ab3",
+                    "words": 356,
+                    "first_seen": "2026-10-11T21:16:04-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:16:27-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "55-1513": {
+                    "heading": "55-1513. ACTIONS BY MANAGEMENT ON BEHALF OF TWO OR MORE OWNERS. Without limiting the rights of any condominium owner, actions may be brought",
+                    "text_hash": "f4ffe4d513846f84737bdab4ebea6f4670f5b0d2",
+                    "words": 59,
+                    "first_seen": "2026-10-11T21:16:04-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:16:28-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "55-1514": {
+                    "heading": "55-1514. SEPARATE TAXATION -- LIEN -- TAX DEED. Notwithstanding any contrary or inconsistent provision of the Idaho Code or of this act, pro",
+                    "text_hash": "c5c3c6b02b06ec36ac22d87b91c4e52c7c75d526",
+                    "words": 174,
+                    "first_seen": "2026-10-11T21:16:04-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:16:30-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "55-1515": {
+                    "heading": "55-1515. OWNERS PROPORTIONATELY LIABLE FOR COMMON AREAS -- REMAINING BALANCE NOT PREJUDICED BY SETTLEMENT -- INDEMNIFICATION. Each condomini",
+                    "text_hash": "b88eab7ba023f19f5db923bd84742b868c028578",
+                    "words": 79,
+                    "first_seen": "2026-10-11T21:16:04-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:16:32-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "55-1516": {
+                    "heading": "55-1516. LIABILITY OF UNIT OWNERS, TENANTS, EMPLOYEES -- DUTIES AND POWERS OF OWNERS. All condominium owners, tenants of such owners, employ",
+                    "text_hash": "cc8621971cceec0f221ffe5381274ba0f766b2cc",
+                    "words": 136,
+                    "first_seen": "2026-10-11T21:16:04-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:16:34-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "55-1517": {
+                    "heading": "55-1517. INSURANCE OF INDIVIDUAL UNITS BY MANAGEMENT BODY. The management body, if required by the declaration, by-laws or otherwise, or at ",
+                    "text_hash": "9c740624013f5e514a43794833dc0a0a6686ddf2",
+                    "words": 189,
+                    "first_seen": "2026-10-11T21:16:04-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:16:37-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "55-1518": {
+                    "heading": "55-1518. ASSESSMENT AND OTHER CHARGES A LIEN -- NOTICE RECORDED -- PAYMENT AND RELEASE -- PRIORITY OF LIENS -- EXPIRATION -- EXTENSION -- EN",
+                    "text_hash": "8a4f5112a41166232d7959aa14f594d2aa9b26de",
+                    "words": 475,
+                    "first_seen": "2026-10-11T21:16:04-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "assessments/general_and_notices": {
+                            "verdict": "proposed",
+                            "reason": "Makes assessments a debt of the owner and a lien on the condominium once the management body records a notice of assessment stating the amount, property description and owner, with a release recorded on satisfaction.",
+                            "at": "2026-10-11T21:16:40-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:16:38-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "55-1519": {
+                    "heading": "55-1519. LIENS FOR LABOR, SERVICES OR MATERIALS -- EXPRESS CONSENT -EMERGENCY REPAIRS -- PROPORTIONATE PAYMENT FOR REMOVAL OF LIEN. No labor",
+                    "text_hash": "0ac71d6f307ddb00da026066529d379300bc3aa6",
+                    "words": 209,
+                    "first_seen": "2026-10-11T21:16:04-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:16:40-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "55-1520": {
+                    "heading": "55-1520. PERSONAL PROPERTY ACQUIRED, HELD AND DISPOSED OF BY MANAGEMENT BODY -- BENEFICIAL INTEREST PROPORTIONATE -- TRANSFER. Unless otherw",
+                    "text_hash": "fbdc100f683dbbcb4277b255f407291f72fb8c48",
+                    "words": 124,
+                    "first_seen": "2026-10-11T21:16:04-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:16:42-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "55-1521": {
+                    "heading": "55-1521. LIBERAL CONSTRUCTION OF DEEDS, DECLARATIONS OR PLANS FOR CONDOMINIUM PROJECTS. Any deed, declaration or plan for a condominium proj",
+                    "text_hash": "0622e2d4f9b04315491cbab8c4899e52590dbd8c",
+                    "words": 47,
+                    "first_seen": "2026-10-11T21:16:04-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:16:44-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "55-1522": {
+                    "heading": "55-1522. RULE AGAINST PERPETUITIES AND UNREASONABLE RESTRAINTS ON ALIENATION INAPPLICABLE. It is expressly provided that the rule of propert",
+                    "text_hash": "2689ada604c8e2481b7165f6394c5e567fdaebff",
+                    "words": 65,
+                    "first_seen": "2026-10-11T21:16:04-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:16:46-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "55-1523": {
+                    "heading": "55-1523. REFUSAL TO APPROVE PROJECT OR RECORD PLAT FORBIDDEN. No city council, board of trustees, or other governing body of the county, tow",
+                    "text_hash": "26562f32694765cab8e74381ecaa05573b2008c7",
+                    "words": 77,
+                    "first_seen": "2026-10-11T21:16:04-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:16:48-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "55-1524": {
+                    "heading": "55-1524. APPLICATION OF LOCAL ZONING ORDINANCES. Unless a contrary intent is clearly expressed in local zoning ordinances, such ordinances s",
+                    "text_hash": "7460709845d92e8b8493280e45224e108d2216aa",
+                    "words": 170,
+                    "first_seen": "2026-10-11T21:16:04-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:16:49-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "55-1526": {
+                    "heading": "55-1526. LEGAL DESCRIPTION THAT DESIGNATED ON PLAT OR IN DECLARATION. Every deed, contract of sale, lease, mortgage or other instrument may ",
+                    "text_hash": "f1d18e94157a5138790813dbd3ad59b910fca9f4",
+                    "words": 67,
+                    "first_seen": "2026-10-11T21:16:04-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:16:51-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "55-1527": {
+                    "heading": "55-1527. ZONING LAWS APPLIED WHERE NOT INCONSISTENT. Except where inconsistent with the provisions or purposes of this act, state and local ",
+                    "text_hash": "a0281ca8129fdaa56dc851af8dd36492972a106b",
+                    "words": 44,
+                    "first_seen": "2026-10-11T21:16:04-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:16:52-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "55-1528": {
+                    "heading": "55-1528. STATEMENT OF ACCOUNT -- DISCLOSURE OF FEES. (1) A management body or its agent shall provide a unit owner and the owner's agent, if",
+                    "text_hash": "6739dacf703ae1568cc70f3d2d59c60be08b79ff",
+                    "words": 255,
+                    "first_seen": "2026-10-11T21:16:04-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "Requires a statement of the owner's account within five business days of request, free of charge, and an annual disclosure of transfer fees by January 1.",
+                            "at": "2026-10-11T21:16:56-07:00"
+                        },
+                        "assessments/general_and_notices": {
+                            "verdict": "proposed",
+                            "reason": "Requires the statement of account to state annual charges, due dates and unpaid assessments, and binds the management body to the amounts stated.",
+                            "at": "2026-10-11T21:16:56-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:16:54-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                }
+            }
         }
     }
 }

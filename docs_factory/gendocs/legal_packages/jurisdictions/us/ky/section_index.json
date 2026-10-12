@@ -55,7 +55,7 @@
         },
         "https://communityassociations.law/kentucky-condominium-act/": {
             "designation": "KRS",
-            "read_at": "2026-10-06T16:32:43-07:00",
+            "read_at": "2026-10-11T21:19:53-07:00",
             "sections": {
                 "381.9101": {
                     "heading": "381.9101 Short Title for KRS 381.9101 to 381.9207381.9103 Application and construction of KRS 381.9101 to 381.9207381.9105 Definitions for K",
@@ -103,8 +103,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:32:45-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:19:55-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "381.9103": {
                     "heading": "381.9103 Application and construction of KRS 381.9101 to 381.9207(1) Except as provided in subsections (2), (3), and (4) of this section, KR",
@@ -207,8 +209,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:32:52-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:19:57-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "381.9107": {
                     "heading": "381.9107 Variation by agreement Except as expressly provided in KRS 381.9101 to 381.9207, provisions of KRS 381.9101 to 381.9207 may not be ",
@@ -316,8 +320,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:32:59-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:19:59-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "381.9111": {
                     "heading": "381.9111 Applicability of local ordinances, regulations, building codes, or other real estate use law A zoning, subdivision, building code, ",
@@ -414,8 +420,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:33:03-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:20:01-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "381.9115": {
                     "heading": "381.9115 Supplemental general principles of law applicable to KRS 381.9101 to 381.9207 Unless displaced by a particular provision of KRS 381",
@@ -757,8 +765,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:33:19-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:20:02-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "381.9129": {
                     "heading": "381.9129 Construction and validity of declaration and bylaws (1) All provisions of the declaration and bylaws are severable. (2) The rule ag",
@@ -915,8 +925,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:33:26-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:20:04-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "381.9135": {
                     "heading": "381.9135 Leasehold condominiums (1) A memorandum of lease shall be recorded with respect to any lease the expiration or termination of which",
@@ -964,8 +976,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:33:28-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:20:05-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "381.9137": {
                     "heading": "381.9137 Allocation of common element interests, votes, and common expense liabilities (1) The declaration shall allocate a fraction or perc",
@@ -1013,8 +1027,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:33:30-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:20:07-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "381.9139": {
                     "heading": "381.9139 Limited common elements (1) Except for the limited common elements described in KRS 381.9127(2), (4), and (6), the declaration shal",
@@ -1062,8 +1078,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:33:32-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:20:09-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "381.9141": {
                     "heading": "381.9141 Plats and plans (1) Plats and plans are a part of the declaration. Separate plats and plans are not required by KRS 381.9101 to 381",
@@ -1111,8 +1129,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:33:34-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:20:11-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "381.9143": {
                     "heading": "381.9143 Exercise of development rights (1) To exercise any development right reserved under KRS 381.9133(1)(h), the declarant shall prepare",
@@ -1160,8 +1180,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:33:35-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:20:13-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "381.9145": {
                     "heading": "381.9145 Alteration of units Subject to the provisions of the declaration and other provisions of law, a unit owner: (1) May make any improv",
@@ -1264,8 +1286,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:33:40-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:20:15-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "381.9149": {
                     "heading": "381.9149 Subdivision of units (1) If the declaration expressly so permits, a unit may be subdivided into two (2) or more units. Subject to t",
@@ -1313,8 +1337,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:33:41-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:20:16-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "381.9151": {
                     "heading": "381.9151 Easement for encroachments To the extent that any unit or common element encroaches on any other unit or common element, a valid ea",
@@ -1460,8 +1486,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:33:46-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:20:18-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "381.9157": {
                     "heading": "381.9157 Termination of condominium (1) Except in the case of a taking of all the units by eminent domain, a condominium may be terminated o",
@@ -1509,8 +1537,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:33:48-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:20:20-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "381.9159": {
                     "heading": "381.9159 Rights of secured lenders The declaration may require that all or a specified number or percentage of the mortgagees encumbering th",
@@ -1558,8 +1588,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:33:50-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:20:22-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "381.9161": {
                     "heading": "381.9161 Master associations (1) If the declaration for a condominium provides that any of the powers described in KRS 381.9167 are to be ex",
@@ -1662,8 +1694,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:33:55-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:20:24-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "381.9165": {
                     "heading": "381.9165 Organization of unit owners’ association Unless stated otherwise in the declaration, a unit owners’ association shall be organized ",
@@ -1991,8 +2025,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:34:16-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:20:25-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "381.9173": {
                     "heading": "381.9173 Bylaws (1) The bylaws of the association shall provide for: (a) The number of members of the executive board and the titles of the ",
@@ -2105,8 +2141,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:34:26-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:20:27-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "381.9177": {
                     "heading": "381.9177 Meetings of the association A meeting of the association shall be held at least once each year. Special meetings of the association",
@@ -2264,8 +2302,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:34:33-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:20:29-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "381.9183": {
                     "heading": "381.9183 Tort and contract liability (1) Neither the association nor any unit owner except the declarant shall be liable for that declarant’",
@@ -2313,8 +2353,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:34:36-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:20:32-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "381.9185": {
                     "heading": "381.9185 Conveyance or encumbrance of common elements (1) Portions of the common elements may be conveyed or subjected to a lien or security",
@@ -2362,8 +2404,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:34:39-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:20:35-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "381.9187": {
                     "heading": "381.9187 Insurance (1) Commencing not later than the time of the first conveyance of a unit to a person other than a declarant, the associat",
@@ -2411,8 +2455,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:34:41-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:20:37-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "381.9189": {
                     "heading": "381.9189 Surplus funds Unless otherwise provided in the declaration, any surplus funds of the association remaining after payment of or prov",
@@ -2629,8 +2675,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:34:53-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:20:38-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "381.9197": {
                     "heading": "381.9197 Association records; financial report (1) The association shall keep financial records sufficiently detailed to enable the associat",
@@ -2733,8 +2781,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:34:56-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:20:40-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "381.9201": {
                     "heading": "381.9201 Applicability of KRS 381.9201, 381.9205, and 381.9207; modification or waiver by agreement; certificate not required in certain cas",
@@ -2902,8 +2952,8 @@
                 },
                 "381.9207": {
                     "heading": "381.9207 Declarant’s obligation to complete and restore (1) The declarant shall complete all improvements labeled “MUST BE BUILT” on plats o",
-                    "text_hash": "4c7a0b1ae80d18b436906ed1ccfe3dbbc0d62cd3",
-                    "words": 162,
+                    "text_hash": "9a8804c9780244159cdf32ee1800ba32ba9d9019",
+                    "words": 165,
                     "first_seen": "2026-10-06T16:32:43-07:00",
                     "examined": [
                         "architectural/appeal_rights",
@@ -2943,18 +2993,22 @@
                         "rules/enforcement_consistency"
                     ],
                     "topics": [],
+                    "changed_at": "2026-10-11T21:19:53-07:00",
+                    "previous_hash": "4c7a0b1ae80d18b436906ed1ccfe3dbbc0d62cd3",
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:35:05-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:20:42-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 }
             }
         },
         "https://apps.legislature.ky.gov/law/statutes/chapter.aspx?id=39147": {
             "kind": "contents",
             "designation": "KRS",
-            "read_at": "2026-10-09T11:56:36-07:00",
+            "read_at": "2026-10-11T21:20:52-07:00",
             "contents": {
                 "381.785": {
                     "title": "Definitions for KRS 381.785 to 381.801",
@@ -4740,224 +4794,1442 @@
                     "title": "Relocation of boundaries between adjoining units",
                     "title_hash": "de0e1786374183f03d008ccebf086137282307ef",
                     "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=36840",
-                    "screened": [],
+                    "screened": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
                     "candidates": []
                 },
                 "381.9149": {
                     "title": "Subdivision of units",
                     "title_hash": "823ec61c01ce4d3874ab1ac16f9fd2d054263c12",
                     "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=36841",
-                    "screened": [],
+                    "screened": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
                     "candidates": []
                 },
                 "381.9151": {
                     "title": "Easement for encroachments",
                     "title_hash": "8044f50c05a001cd27e0bbe027a2e9ba8d7b37fb",
                     "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=36833",
-                    "screened": [],
+                    "screened": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
                     "candidates": []
                 },
                 "381.9153": {
                     "title": "Easement rights",
                     "title_hash": "ac8dd44ebbdacef72f2f9549581fcc16f25472b4",
                     "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=36541",
-                    "screened": [],
+                    "screened": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
                     "candidates": []
                 },
                 "381.9155": {
                     "title": "Amendment of declaration",
                     "title_hash": "e1cff76a83b2b6d18883fe40a6541508704db6d6",
                     "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=40019",
-                    "screened": [],
-                    "candidates": []
+                    "screened": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "candidates": [
+                        "corp_structure/governing_hierarchy"
+                    ]
                 },
                 "381.9157": {
                     "title": "Termination of condominium",
                     "title_hash": "992f382f397c3993af4b5df3e6504bc25577e218",
                     "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=36823",
-                    "screened": [],
+                    "screened": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
                     "candidates": []
                 },
                 "381.9159": {
                     "title": "Rights of secured lenders",
                     "title_hash": "65c88a42a2cd77a904eb9428b94cdc75edb63899",
                     "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=36843",
-                    "screened": [],
+                    "screened": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
                     "candidates": []
                 },
                 "381.9161": {
                     "title": "Master associations",
                     "title_hash": "bcdc614e7f75084f85c33eb35868fb6a44dbf6dd",
                     "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=36847",
-                    "screened": [],
-                    "candidates": []
+                    "screened": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "candidates": [
+                        "corp_structure/governing_hierarchy"
+                    ]
                 },
                 "381.9163": {
                     "title": "Merger or consolidation of condominiums",
                     "title_hash": "7debcdd3dfbcd187130bbe6e4ea7910c011eb7b7",
                     "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=36844",
-                    "screened": [],
+                    "screened": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
                     "candidates": []
                 },
                 "381.9165": {
                     "title": "Organization of unit owners' association",
                     "title_hash": "b0783a1b7c4ffab9d0de7ac412e8d627559ea4c3",
                     "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=36845",
-                    "screened": [],
-                    "candidates": []
+                    "screened": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "candidates": [
+                        "corp_structure/entity_type",
+                        "corp_structure/quasi_government"
+                    ]
                 },
                 "381.9167": {
                     "title": "Powers of unit owners' association -- Emergency assessments",
                     "title_hash": "eb46468ae20822035401a44cc85635844da4cc53",
                     "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=40011",
-                    "screened": [],
-                    "candidates": []
+                    "screened": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "candidates": [
+                        "assessments/special_assessment_procedures",
+                        "assessments/general_and_notices",
+                        "corp_structure/quasi_government",
+                        "rules/amendment_procedures"
+                    ]
                 },
                 "381.9169": {
                     "title": "Executive board members and officers",
                     "title_hash": "117c7f4b186d4986a5e0579819641db55387f8e4",
                     "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=40012",
-                    "screened": [],
-                    "candidates": []
+                    "screened": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "candidates": [
+                        "election/candidate_eligibility",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "election/timeline"
+                    ]
                 },
                 "381.9170": {
                     "title": "Discharge of board member's duties -- Standards for monetary damages and injunctive relief",
                     "title_hash": "95dc6910a644065e0bdc188dd7364d65c20bc21a",
                     "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=40018",
-                    "screened": [],
-                    "candidates": []
+                    "screened": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "candidates": [
+                        "fiduciary/business_judgment",
+                        "fiduciary/standard_of_care",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty"
+                    ]
                 },
                 "381.9171": {
                     "title": "Transfer of special declarant rights",
                     "title_hash": "ff46f6f8461e040fdd50907464b872018f7bead0",
                     "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=36849",
-                    "screened": [],
+                    "screened": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
                     "candidates": []
                 },
                 "381.9173": {
                     "title": "Bylaws",
                     "title_hash": "9855f8078b14fef4a779776173a39d7b5dde54d0",
                     "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=36850",
-                    "screened": [],
-                    "candidates": []
+                    "screened": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "candidates": [
+                        "corp_structure/governing_hierarchy",
+                        "meetings/notice_requirement",
+                        "rules/amendment_procedures",
+                        "election/timeline",
+                        "election/quorum"
+                    ]
                 },
                 "381.9175": {
                     "title": "Upkeep of condominium -- Expenses and income in connection with real estate subject to development rights",
                     "title_hash": "4e3e1263c3cc2af8d2e681ca942fa48702d1f08b",
                     "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=40020",
-                    "screened": [],
-                    "candidates": []
+                    "screened": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "candidates": [
+                        "assessments/general_and_notices"
+                    ]
                 },
                 "381.9177": {
                     "title": "Meetings of the association",
                     "title_hash": "131e72d6290f78eff0bf37ac03b54c2e912abc5e",
                     "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=36855",
-                    "screened": [],
-                    "candidates": []
+                    "screened": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "candidates": [
+                        "meetings/notice_requirement",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/virtual_meetings",
+                        "meetings/executive_session",
+                        "election/timeline"
+                    ]
                 },
                 "381.9179": {
                     "title": "Quorums",
                     "title_hash": "bb2016c886c9d15979a5945307150f213bce3d7f",
                     "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=40013",
-                    "screened": [],
-                    "candidates": []
+                    "screened": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "candidates": [
+                        "election/quorum"
+                    ]
                 },
                 "381.9181": {
                     "title": "Voting -- Proxies",
                     "title_hash": "0c2163fcb5deba94322b18e02cc6232c7b850ffb",
                     "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=36856",
-                    "screened": [],
-                    "candidates": []
+                    "screened": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "candidates": [
+                        "election/ballot_requirements",
+                        "election/quorum"
+                    ]
                 },
                 "381.9183": {
                     "title": "Tort and contract liability",
                     "title_hash": "0a768e86df7cb0c2ca792ed18601d842474bcde2",
                     "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=36857",
-                    "screened": [],
-                    "candidates": []
+                    "screened": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "candidates": [
+                        "fiduciary/liability_exposure"
+                    ]
                 },
                 "381.9185": {
                     "title": "Conveyance or encumbrance of common elements",
                     "title_hash": "7de924793c5d5b5ce340371b26a22f44a0420c4a",
                     "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=36858",
-                    "screened": [],
+                    "screened": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
                     "candidates": []
                 },
                 "381.9187": {
                     "title": "Insurance",
                     "title_hash": "e3149c89b03e1acb74f1af5803e97d03945edc59",
                     "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=40014",
-                    "screened": [],
-                    "candidates": []
+                    "screened": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "candidates": [
+                        "fiduciary/liability_exposure"
+                    ]
                 },
                 "381.9189": {
                     "title": "Surplus funds",
                     "title_hash": "4c0f57834b84d6e3c1ccbc0dbe4f2c621bb4ac0c",
                     "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=36854",
-                    "screened": [],
-                    "candidates": []
+                    "screened": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "candidates": [
+                        "assessments/general_and_notices"
+                    ]
                 },
                 "381.9191": {
                     "title": "Assessments for common expenses",
                     "title_hash": "bbd8e49fa499d796536da34ad5536b6f00561823",
                     "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=36859",
-                    "screened": [],
-                    "candidates": []
+                    "screened": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "candidates": [
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "reserves/funding_standard"
+                    ]
                 },
                 "381.9193": {
                     "title": "Lien for assessments",
                     "title_hash": "0ffb2885661e59ba2c618f5450e6d7e704db1972",
                     "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=36861",
-                    "screened": [],
-                    "candidates": []
+                    "screened": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "candidates": [
+                        "assessments/general_and_notices",
+                        "enforcement/due_process"
+                    ]
                 },
                 "381.9195": {
                     "title": "Other liens affecting the condominium",
                     "title_hash": "b038dcffc980a3a9fb42fe55e30028ae393d067b",
                     "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=36860",
-                    "screened": [],
+                    "screened": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
                     "candidates": []
                 },
                 "381.9197": {
                     "title": "Association records -- Financial report",
                     "title_hash": "dd0cc1d751e0200efad6964a8874faa534632e01",
                     "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=40015",
-                    "screened": [],
-                    "candidates": []
+                    "screened": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "candidates": [
+                        "disclosures/general_disclosures",
+                        "meetings/minutes_requirement",
+                        "reserves/disclosures"
+                    ]
                 },
                 "381.9199": {
                     "title": "Association as trustee",
                     "title_hash": "3984a3315e9a41e29f538fba832b1fbe6a1d7756",
                     "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=36864",
-                    "screened": [],
+                    "screened": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
                     "candidates": []
                 },
                 "381.9201": {
                     "title": "Applicability of KRS 381.9201, 381.9205, and 381.9207 -- Modification or waiver by agreement -- Certificate not required in certain cases",
                     "title_hash": "508fbf50219fbebc1e2a229bdd0720eca4ad6075",
                     "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=40016",
-                    "screened": [],
-                    "candidates": []
+                    "screened": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "candidates": [
+                        "disclosures/resale_disclosure"
+                    ]
                 },
                 "381.9203": {
                     "title": "Documentation to be furnished by seller of unit -- Certificate",
                     "title_hash": "a450aaf4bc84b9525d81b18a8267b1e155250489",
                     "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=40017",
-                    "screened": [],
-                    "candidates": []
+                    "screened": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "candidates": [
+                        "disclosures/resale_disclosure",
+                        "reserves/disclosures"
+                    ]
                 },
                 "381.9205": {
                     "title": "Release of liens",
                     "title_hash": "c50c4f9cdf867f5cf55a951d4225c4fd62b24251",
                     "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=36863",
-                    "screened": [],
+                    "screened": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
                     "candidates": []
                 },
                 "381.9207": {
                     "title": "Declarant's obligation to complete and restore",
                     "title_hash": "37c305bb05de63beb31cdeaca3ae0e105dd21363",
                     "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=36543",
-                    "screened": [],
+                    "screened": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
                     "candidates": []
                 }
             },
@@ -5008,8 +6280,278 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T11:53:47-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:20:52-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "381.9165": {
+                    "heading": "381.9165 Organization of unit owners' association. Unless stated otherwise in the declaration, a unit owners' association shall be organized",
+                    "text_hash": "6128a6949c56b800bc9b0dadf583ac407cf85b45",
+                    "words": 97,
+                    "first_seen": "2026-10-11T21:20:52-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "corp_structure/entity_type": {
+                            "verdict": "proposed",
+                            "reason": "Requires the unit owners' association to be organized as a for-profit or nonprofit corporation or an unincorporated association, and sets the organization timing and membership.",
+                            "at": "2026-10-11T21:20:57-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:20:55-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "381.9167": {
+                    "heading": "381.9167 Powers of unit owners' association -- Emergency assessments. (1) Except as provided in subsection (2) of this section and subject t",
+                    "text_hash": "dd939df94a9bddd47fce59c222ea6ee462ba9452",
+                    "words": 596,
+                    "first_seen": "2026-10-11T21:20:52-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "assessments/special_assessment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Subsection (3) authorizes emergency assessments against affected units to comply with a judicial order or repair an unsafe emergency condition, requiring a professional engineer's or architect's sealed opinion.",
+                            "at": "2026-10-11T21:21:01-07:00"
+                        },
+                        "assessments/regular_assessment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Authorizes the association to adopt and amend budgets for revenues, expenditures and reserves and to collect common expense assessments.",
+                            "at": "2026-10-11T21:21:01-07:00"
+                        },
+                        "enforcement/due_process": {
+                            "verdict": "proposed",
+                            "reason": "Fines for violations may be levied only after notice and an opportunity to be heard.",
+                            "at": "2026-10-11T21:21:01-07:00"
+                        },
+                        "enforcement/fine_schedule": {
+                            "verdict": "proposed",
+                            "reason": "Fines must be reasonable, and late charges and certificate fees are capped (the lesser of $225 or 80% of monthly assessment; $50 for updates).",
+                            "at": "2026-10-11T21:21:01-07:00"
+                        },
+                        "rules/amendment_procedures": {
+                            "verdict": "no",
+                            "reason": "KRS 381.9167 only lists association powers, including the power to adopt and amend bylaws, rules, and regulations, and covers emergency assessments. It sets no procedural requirements (notice, voting, or approval steps) for adopting or amending operating rules, so it does not address the topic.",
+                            "at": "2026-10-11T21:21:03-07:00"
+                        },
+                        "fiduciary/liability_exposure": {
+                            "verdict": "proposed",
+                            "reason": "Authorizes indemnification of officers and executive board members and maintenance of D&O liability insurance.",
+                            "at": "2026-10-11T21:21:01-07:00"
+                        },
+                        "disclosures/resale_disclosure": {
+                            "verdict": "proposed",
+                            "reason": "Caps the fee for resale certificates under KRS 381.9203 and limits the charge for updating a certificate.",
+                            "at": "2026-10-11T21:21:01-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:20:57-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "381.9173": {
+                    "heading": "381.9173 Bylaws. (1) (2) The bylaws of the association shall provide for: (a) The number of members of the executive board and the titles of",
+                    "text_hash": "0d89ebb7152b6c91e7462886a8afdaa9d3fec0f0",
+                    "words": 152,
+                    "first_seen": "2026-10-11T21:20:52-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "election/candidate_eligibility": {
+                            "verdict": "proposed",
+                            "reason": "Requires the bylaws to set the qualifications and the manner of electing and removing executive board members and officers.",
+                            "at": "2026-10-11T21:21:07-07:00"
+                        },
+                        "corp_structure/governing_hierarchy": {
+                            "verdict": "proposed",
+                            "reason": "Makes the bylaws' optional additional provisions subject to the declaration, which sets a priority between the two documents.",
+                            "at": "2026-10-11T21:21:07-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:21:03-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "381.9191": {
+                    "heading": "381.9191 Assessments for common expenses. (1) (2) (3) (4) (5) (6) Until the association makes a common expense assessment, the declarant sha",
+                    "text_hash": "032a691f6cfde88d1336c8a3d4c3399848eacf01",
+                    "words": 298,
+                    "first_seen": "2026-10-11T21:20:52-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "assessments/regular_assessment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Requires assessments to be made at least annually based on an annually adopted budget, with the declarant paying until the first assessment, and sets allocation rules and an 18% cap on interest for past-due assessments.",
+                            "at": "2026-10-11T21:21:10-07:00"
+                        },
+                        "assessments/special_assessment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Provides that assessments to pay a judgment fall only on units in the condominium when the judgment was entered, and that misconduct-caused expenses may be assessed against the responsible owner's unit.",
+                            "at": "2026-10-11T21:21:10-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:21:08-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "381.792": {
                     "heading": "381.792 Required provisions in declaration or bylaws -- Meetings -- Notice -Quorum. In an association's declaration or bylaws, an associatio",
@@ -5245,7 +6787,7 @@
         "https://apps.legislature.ky.gov/law/statutes/chapter.aspx?id=38571": {
             "kind": "contents",
             "designation": "KRS",
-            "read_at": "2026-10-09T11:54:18-07:00",
+            "read_at": "2026-10-11T21:21:11-07:00",
             "contents": {
                 "273.010": {
                     "title": "Repealed, 1968",
@@ -13898,6 +15440,57 @@
                 }
             },
             "sections": {
+                "273.451": {
+                    "heading": "273.451 Reduction of agency's funds -- Notice -- Exception -- Mediation -- Access to evidence -- Appeal. (1) (2) (3) (4) The state administe",
+                    "text_hash": "ea1d28af4abdc17628132d8d03c43e3a41414fac",
+                    "words": 610,
+                    "first_seen": "2026-10-09T11:54:18-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:21:11-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
                 "273.191": {
                     "heading": "273.191 Bylaws. The initial bylaws of a corporation shall be adopted by its board of directors. The power to alter, amend or repeal the byla",
                     "text_hash": "fe71459d34d2cb2be063f733de3e1153a2a56fcf",
@@ -14268,55 +15861,6 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-09T11:54:40-07:00"
-                    }
-                },
-                "273.451": {
-                    "heading": "273.451 Reduction of agency's funds -- Notice -- Exception -- Mediation -- Access to evidence -- Appeal. (1) (2) (3) (4) The state administe",
-                    "text_hash": "ea1d28af4abdc17628132d8d03c43e3a41414fac",
-                    "words": 610,
-                    "first_seen": "2026-10-09T11:54:18-07:00",
-                    "examined": [
-                        "architectural/appeal_rights",
-                        "architectural/approval_authority",
-                        "architectural/decision_timeline",
-                        "assessments/general_and_notices",
-                        "assessments/regular_assessment_procedures",
-                        "assessments/special_assessment_procedures",
-                        "corp_structure/entity_type",
-                        "corp_structure/governing_hierarchy",
-                        "corp_structure/quasi_government",
-                        "disclosures/general_disclosures",
-                        "disclosures/resale_disclosure",
-                        "election/ballot_requirements",
-                        "election/candidate_eligibility",
-                        "election/inspector",
-                        "election/quorum",
-                        "election/timeline",
-                        "enforcement/adrs",
-                        "enforcement/due_process",
-                        "enforcement/fine_schedule",
-                        "enforcement/idrs",
-                        "fiduciary/business_judgment",
-                        "fiduciary/due_diligence",
-                        "fiduciary/duty_of_loyalty",
-                        "fiduciary/liability_exposure",
-                        "fiduciary/standard_of_care",
-                        "meetings/executive_session",
-                        "meetings/member_participation",
-                        "meetings/minutes_requirement",
-                        "meetings/notice_requirement",
-                        "meetings/virtual_meetings",
-                        "reserves/disclosures",
-                        "reserves/funding_standard",
-                        "reserves/study_requirement",
-                        "rules/amendment_procedures",
-                        "rules/enforcement_consistency"
-                    ],
-                    "topics": [],
-                    "page": {
-                        "contains": true,
-                        "reason": "",
-                        "checked_at": "2026-10-09T11:54:42-07:00"
                     }
                 }
             }

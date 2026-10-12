@@ -3,7 +3,7 @@
     "jurisdiction_label": "United States \u2014 Virginia",
     "version": "0.3",
     "effective_date": "2026-05-30",
-    "last_verified": "2026-10-06T20:54:06-07:00",
+    "last_verified": "2026-10-11T16:04:02-07:00",
     "next_review_due": "2028-01-01",
     "sources": [
         {
@@ -6760,6 +6760,365 @@
             "admission_replaced": null,
             "folded_into": null,
             "authority_tier": "official"
+        },
+        {
+            "citation": "Va. Code \u00a7 55.1-2134",
+            "url": "https://law.lis.virginia.gov/vacode/55.1-2134/|https://law.lis.virginia.gov/vacodefull/title55.1/chapter21/",
+            "last_verified": "2026-10-11T15:10:38-07:00",
+            "last_change_check": "2026-10-11T15:13:46-07:00",
+            "last_verified_method": "",
+            "content_hash": "cdaeb7f27a3a4da1c6f2defb373869aa72c216880deea0ffce27fd5d1aeab4d6",
+            "notes": "Found by reading the whole document at law.lis.virginia.gov.",
+            "topic_keys": [
+                "fiduciary/standard_of_care"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-11T15:10:38-07:00",
+            "topic_discovery": {
+                "fiduciary/standard_of_care": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: Subsection A sets the standard of care for executive board members and officers: fiduciary care if appointed by the declarant, ordinary and reasonable care if elected. That is the director duty of care standard, though this section applies to cooperatives under the Virginia Real Estate Cooperative Act."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-11T15:10:38-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-11T15:13:46-07:00",
+                        "verified_url": "https://law.lis.virginia.gov/vacodefull/title55.1/chapter21/",
+                        "content_hash": "dae4be4fbc6fa0f25c97a8ab998bcda57d2fe95f52973469a94225c9a650548c",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "Va. Code \u00a7 55.1-2134",
+                        "sections_observed": [
+                            "55.1-2134"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3999,
+                        "excerpt_opening": "\u00a7 55.1-2134. Executive board members and officers.A. Except as provided in the declaration, the bylaws, subsection B, or other provisions of this chapter, the executive board may act in all instances on behalf of the association. In the performance of their duties, the officers and members of the executive board are required to exercise (i) the care required of fiduciaries of the proprietary lesse",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Subsection A sets the standard of care for executive board members and officers: fiduciary care if appointed by the declarant, ordinary and reasonable care if elected. That is the director duty of care standard, though this section applies to cooperatives under the Virginia Real Estate Cooperative A",
+                        "last_change_check": "2026-10-11T15:13:46-07:00",
+                        "baseline_accepted_from": "cdaeb7f27a3a4da1c6f2defb373869aa72c216880deea0ffce27fd5d1aeab4d6"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-11T15:13:46-07:00",
+            "link_content_hash": "dae4be4fbc6fa0f25c97a8ab998bcda57d2fe95f52973469a94225c9a650548c",
+            "link_url_status": {
+                "https://law.lis.virginia.gov/vacode/55.1-2134/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-11T15:13:45-07:00"
+                },
+                "https://law.lis.virginia.gov/vacodefull/title55.1/chapter21/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-11T15:13:46-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "2026-10-11T15:13:46-07:00",
+            "baseline_rebased_reason": "The passage on file was re-recorded because this source was repointed to the official publisher, not because the law changed. No one has reviewed the wording.",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official",
+            "official_upgrade": {
+                "pattern_on": "builder",
+                "free_checked_at": "2026-10-11T15:13:45-07:00",
+                "free_result": "upgraded"
+            }
+        },
+        {
+            "citation": "Va. Code \u00a7 13.1-871.1",
+            "url": "https://law.lis.virginia.gov/vacode/13.1-871.1/|https://law.lis.virginia.gov/vacodefull/title13.1/chapter10/",
+            "last_verified": "2026-10-11T15:13:43-07:00",
+            "last_change_check": "2026-10-11T15:13:47-07:00",
+            "last_verified_method": "",
+            "content_hash": "66450ec842a92ade440314b2f43a5f6c465cc831c4aa92f01a437f360e4ce1f8",
+            "notes": "Found by reading the whole document at law.lis.virginia.gov.",
+            "topic_keys": [
+                "fiduciary/duty_of_loyalty"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-11T15:13:43-07:00",
+            "topic_discovery": {
+                "fiduciary/duty_of_loyalty": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: Va. Code \u00a7 13.1-871.1 covers a director's taking of corporate business opportunities and refers to the conflict-of-interest procedures in \u00a7 13.1-871. That is a loyalty and self-dealing topic, so it addresses conflict-of-interest avoidance, though it covers only the corporate opportunity side."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-11T15:13:43-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-11T15:13:47-07:00",
+                        "verified_url": "https://law.lis.virginia.gov/vacodefull/title13.1/chapter10/",
+                        "content_hash": "8c76f0e93e69735840efd9057ed5d5016fed17f5b6582d9093fe78f1e45e0817",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "Va. Code \u00a7 13.1-871.1",
+                        "sections_observed": [
+                            "13.1-871.1"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3990,
+                        "excerpt_opening": "\u00a7 13.1-871.1. Business opportunities.A. A director's taking advantage, directly or indirectly, of a business opportunity may not be the subject of equitable relief or give rise to an award of damages or other sanctions against the director in a proceeding by or in the right of the corporation on the ground that such opportunity should have first been offered to the corporation, if before becoming ",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Va. Code \u00a7 13.1-871.1 covers a director's taking of corporate business opportunities and refers to the conflict-of-interest procedures in \u00a7 13.1-871. That is a loyalty and self-dealing topic, so it addresses conflict-of-interest avoidance, though it covers only the corporate opportunity side.",
+                        "last_change_check": "2026-10-11T15:13:47-07:00",
+                        "baseline_accepted_from": "66450ec842a92ade440314b2f43a5f6c465cc831c4aa92f01a437f360e4ce1f8"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-11T15:13:47-07:00",
+            "link_content_hash": "8c76f0e93e69735840efd9057ed5d5016fed17f5b6582d9093fe78f1e45e0817",
+            "link_url_status": {
+                "https://law.lis.virginia.gov/vacode/13.1-871.1/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-11T15:13:47-07:00"
+                },
+                "https://law.lis.virginia.gov/vacodefull/title13.1/chapter10/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-11T15:13:47-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "2026-10-11T15:13:47-07:00",
+            "baseline_rebased_reason": "The passage on file was re-recorded because this source was repointed to the official publisher, not because the law changed. No one has reviewed the wording.",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official",
+            "official_upgrade": {
+                "pattern_on": "builder",
+                "free_checked_at": "2026-10-11T15:13:47-07:00",
+                "free_result": "upgraded"
+            }
+        },
+        {
+            "citation": "Va. Code \u00a7 13.1-847.1",
+            "url": "https://law.lis.virginia.gov/vacode/13.1-847.1/|https://law.lis.virginia.gov/vacodefull/title13.1/chapter10/",
+            "last_verified": "2026-10-11T16:04:02-07:00",
+            "last_change_check": "2026-10-11T16:04:05-07:00",
+            "last_verified_method": "",
+            "content_hash": "3008453dcbfe888a5894f7463d4f0bc94139add01574517df7643575255dd22f",
+            "notes": "Found by reading the whole document at law.lis.virginia.gov.",
+            "topic_keys": [
+                "election/inspector"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-11T16:04:02-07:00",
+            "topic_discovery": {
+                "election/inspector": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: The fetched section (Va. Code \u00a7 13.1-847.1) addresses inspectors of elections: their appointment, the impartiality certification, duties such as counting votes and determining proxy and ballot validity, and the limits on the information they may consider."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-11T16:04:02-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-11T16:04:02-07:00",
+                        "verified_url": "https://law.lis.virginia.gov/vacodefull/title13.1/chapter10/",
+                        "content_hash": "3008453dcbfe888a5894f7463d4f0bc94139add01574517df7643575255dd22f",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "Va. Code \u00a7 13.1-847.1",
+                        "sections_observed": [
+                            "13.1-847.1"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3996,
+                        "excerpt_opening": "\u00a7 13.1-847.1. (Effective until January 1, 2027) Voting procedures and inspectors of elections. A. A corporation may appoint one or more inspectors to act at a meeting of members in connection with determining voting results. Each inspector, before entering upon the discharge of his duties, shall certify in writing that the inspector will faithfully execute the duties of inspector with strict impar",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched section (Va. Code \u00a7 13.1-847.1) addresses inspectors of elections: their appointment, the impartiality certification, duties such as counting votes and determining proxy and ballot validity, and the limits on the information they may consider.",
+                        "last_change_check": "2026-10-11T16:04:05-07:00"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-11T16:04:05-07:00",
+            "link_content_hash": "3008453dcbfe888a5894f7463d4f0bc94139add01574517df7643575255dd22f",
+            "link_url_status": {
+                "https://law.lis.virginia.gov/vacode/13.1-847.1/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-11T16:04:05-07:00"
+                },
+                "https://law.lis.virginia.gov/vacodefull/title13.1/chapter10/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-11T16:04:05-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official",
+            "official_upgrade": {
+                "pattern_on": "builder",
+                "free_checked_at": "2026-10-11T16:04:05-07:00",
+                "free_result": "upgraded"
+            }
+        },
+        {
+            "citation": "Va. Code \u00a7 13.1-870",
+            "url": "https://law.lis.virginia.gov/vacode/13.1-870/|https://law.lis.virginia.gov/vacodefull/title13.1/chapter10/",
+            "last_verified": "2026-10-11T16:04:02-07:00",
+            "last_change_check": "2026-10-11T16:04:06-07:00",
+            "last_verified_method": "",
+            "content_hash": "fff8548a35aac03a17ffc143cc787abb016f194e898c44caf2dee820397b84fb",
+            "notes": "Found by reading the whole document at law.lis.virginia.gov.",
+            "topic_keys": [
+                "fiduciary/business_judgment"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-11T16:04:02-07:00",
+            "topic_discovery": {
+                "fiduciary/business_judgment": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: Va. Code \u00a7 13.1-870 sets the director standard of conduct based on good faith business judgment, allows reliance on officers, counsel and committees, shields directors from liability when they comply, and puts the burden of proof on the challenger. This is the business judgment rule protection. The section does not state the rule's limits as an explicit exception, but it does include them implicitly: reliance is unwarranted where the director has contrary knowledge, and protection depends on good faith."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-11T16:04:02-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-11T16:04:06-07:00",
+                        "verified_url": "https://law.lis.virginia.gov/vacodefull/title13.1/chapter10/",
+                        "content_hash": "9cc4a0780fef6ee976c5a2255fd9b786ab4b787f99e7ccac452a231e3a7d1321",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "Va. Code \u00a7 13.1-870",
+                        "sections_observed": [
+                            "13.1-870"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2689,
+                        "excerpt_opening": "\u00a7 13.1-870. (Effective until January 1, 2027) General standards of conduct for directors. A. A director shall discharge his duties as a director, including his duties as a member of a committee, in accordance with his good faith business judgment of the best interests of the corporation.B. Unless a director has knowledge or information concerning the matter in question that makes reliance unwarran",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Va. Code \u00a7 13.1-870 sets the director standard of conduct based on good faith business judgment, allows reliance on officers, counsel and committees, shields directors from liability when they comply, and puts the burden of proof on the challenger. This is the business judgment rule protection. The ",
+                        "last_change_check": "2026-10-11T16:04:06-07:00",
+                        "baseline_accepted_from": "fff8548a35aac03a17ffc143cc787abb016f194e898c44caf2dee820397b84fb"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-11T16:04:06-07:00",
+            "link_content_hash": "9cc4a0780fef6ee976c5a2255fd9b786ab4b787f99e7ccac452a231e3a7d1321",
+            "link_url_status": {
+                "https://law.lis.virginia.gov/vacode/13.1-870/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-11T16:04:05-07:00"
+                },
+                "https://law.lis.virginia.gov/vacodefull/title13.1/chapter10/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-11T16:04:06-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "2026-10-11T16:04:06-07:00",
+            "baseline_rebased_reason": "The passage on file was re-recorded because this source was repointed to the official publisher, not because the law changed. No one has reviewed the wording.",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official",
+            "official_upgrade": {
+                "pattern_on": "builder",
+                "free_checked_at": "2026-10-11T16:04:05-07:00",
+                "free_result": "upgraded"
+            }
         }
     ],
     "topic_status": {
@@ -6997,22 +7356,22 @@
             "attempts": 3
         },
         "election/inspector": {
-            "status": "no_authority_found",
-            "reason_code": "no_authority_found",
-            "detail": "The Virginia Real Estate Cooperative Act (Va. Code Chapter 21, \u00a7\u00a7 55.1-2100 et seq.) contains no provision establishing an 'inspector of elections' role, qualifications, or duties. The Act permits an association to be organized as a stock or nonstock corporation, trust, trustee, unincorporated association, or partnership (\u00a7 55.1-2132), and leaves voting/meeting mechanics largely to the declaration and bylaws rather than codifying an inspector-of-elections function within Chapter 21 itself. A distinct 'inspectors of elections' provision does exist in Virginia law at \u00a7 13.1-847.1, but that section is part of the Virginia Nonstock Corporation Act (Title 13.1), not the Real Estate Cooperative Act, and per the task instructions only a Cooperative Act provision may be reported. No corresponding provision was located within Chapter 21 addressing this topic, so source_found is 'no.'",
-            "citation_proposed": "",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at law.lis.virginia.gov.",
+            "citation_proposed": "Va. Code \u00a7 13.1-847.1",
+            "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 0,
-            "regime": "cooperative",
+            "regime": "",
             "acts_searched": [
                 "condominium",
                 "cooperative",
                 "poa"
             ],
-            "checked_at": "2026-09-26T11:57:30-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00",
-            "attempts": 3
+            "checked_at": "2026-10-11T16:04:02-07:00",
+            "recheck_after": "2026-11-10T15:04:02-08:00",
+            "attempts": 4
         },
         "election/quorum": {
             "status": "admitted",
@@ -7121,22 +7480,22 @@
             "attempts": 1
         },
         "fiduciary/business_judgment": {
-            "status": "no_authority_found",
-            "reason_code": "no_relevant_section",
-            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
-            "citation_proposed": "Va. Code \u00a7 55.1-2134",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at law.lis.virginia.gov.",
+            "citation_proposed": "Va. Code \u00a7 13.1-870",
             "authority_tier": "official",
             "fallback_recommendation": "",
-            "candidates_tried": 1,
-            "regime": "cooperative",
+            "candidates_tried": 0,
+            "regime": "",
             "acts_searched": [
                 "condominium",
                 "cooperative",
                 "poa"
             ],
-            "checked_at": "2026-09-26T12:12:39-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00",
-            "attempts": 3
+            "checked_at": "2026-10-11T16:04:02-07:00",
+            "recheck_after": "2026-11-10T15:04:02-08:00",
+            "attempts": 4
         },
         "fiduciary/due_diligence": {
             "status": "admitted",
@@ -7157,22 +7516,22 @@
             "attempts": 3
         },
         "fiduciary/duty_of_loyalty": {
-            "status": "no_authority_found",
-            "reason_code": "no_relevant_section",
-            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
-            "citation_proposed": "Va. Code \u00a7 55.1-2134 (Executive board members and officers)",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at law.lis.virginia.gov.",
+            "citation_proposed": "Va. Code \u00a7 13.1-871.1",
             "authority_tier": "official",
             "fallback_recommendation": "",
-            "candidates_tried": 1,
-            "regime": "cooperative",
+            "candidates_tried": 0,
+            "regime": "",
             "acts_searched": [
                 "condominium",
                 "cooperative",
                 "poa"
             ],
-            "checked_at": "2026-09-26T12:12:39-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00",
-            "attempts": 3
+            "checked_at": "2026-10-11T15:13:43-07:00",
+            "recheck_after": "2026-11-10T14:13:43-08:00",
+            "attempts": 4
         },
         "fiduciary/liability_exposure": {
             "status": "admitted",
@@ -7193,22 +7552,22 @@
             "attempts": 3
         },
         "fiduciary/standard_of_care": {
-            "status": "no_authority_found",
-            "reason_code": "no_authority_found",
-            "detail": "I found no provision in the Virginia Property Owners' Association Act (Va. Code 55.1-1800 et seq.) that sets a director standard of care. I reviewed the chapter's section list on law.lis.virginia.gov and the text of \u00a7\u00a7 55.1-1800, 1815, 1816 and 1819. These cover definitions, records access, board meetings and rules enforcement. The Act mentions directors' 'fiduciary duty' only in the special-assessment liability shield. That shield is now in \u00a7 55.1-1825, formerly \u00a7 55-514. Secondary sources (a county legislative-update PDF, an HOA-hosted copy of the Act, and Justia's text of the repealed \u00a7 55-514) show it protects a director or officer when owners rescind a special assessment. It does not define a duty of care. I could not display the current text of \u00a7 55.1-1825 on the official site. Any duty-of-care standard for POA directors would come from outside the POA Act, such as the Virginia nonstock corporation statutes for an incorporated association. I did not retrieve those, so I have not cited them.",
-            "citation_proposed": "",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at law.lis.virginia.gov.",
+            "citation_proposed": "Va. Code \u00a7 55.1-2134",
+            "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 0,
-            "regime": "poa",
+            "regime": "",
             "acts_searched": [
                 "condominium",
                 "cooperative",
                 "poa"
             ],
-            "checked_at": "2026-09-29T14:00:52-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00",
-            "attempts": 4
+            "checked_at": "2026-10-11T15:10:38-07:00",
+            "recheck_after": "2026-11-10T14:10:38-08:00",
+            "attempts": 5
         },
         "meetings/executive_session": {
             "status": "no_authority_found",
@@ -7389,7 +7748,7 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-10-11T14:30:13-07:00",
+        "checked_at": "2026-10-11T16:04:06-07:00",
         "healthy": true
     },
     "topic_basis": {

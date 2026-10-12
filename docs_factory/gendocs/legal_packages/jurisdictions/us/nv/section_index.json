@@ -3,7 +3,7 @@
     "documents": {
         "https://www.leg.state.nv.us/NRS/NRS-116.html": {
             "designation": "Nev. Rev. Stat.",
-            "read_at": "2026-10-02T12:42:33-07:00",
+            "read_at": "2026-10-11T16:58:06-07:00",
             "sections": {
                 "116.003": {
                     "heading": "NRS 116.003 Definitions. As used in this chapter and in the declaration and bylaws of an association, the words and terms defined in NRS 116",
@@ -51,8 +51,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:42:33-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:58:07-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.1104": {
                     "heading": "NRS 116.1104 Provisions of chapter may not be varied by agreement, waived or evaded; exceptions. Except as expressly provided in this chapte",
@@ -359,12 +361,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "disclosures/resale_disclosure": {
+                            "verdict": "proposed",
+                            "reason": "Subsection 2 requires a cost-sharing agreement with an outside real estate owner to be disclosed in all public offering statements and resale certificates.",
+                            "at": "2026-10-11T16:58:11-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:42:45-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:58:08-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.21175": {
                     "heading": "NRS 116.21175 Procedure for seeking confirmation from district court of certain amendments to declaration. 1. Except as otherwise limited by",
@@ -412,8 +422,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:42:46-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:58:11-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.21205": {
                     "heading": "NRS 116.21205 Reallocation of costs of administering common elements of certain master associations. The executive board of a master associa",
@@ -760,8 +772,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:42:59-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:58:13-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.31032": {
                     "heading": "NRS 116.31032 Period of declarant’s control of association; representation of units’ owners on executive board. 1. Except as otherwise provi",
@@ -809,8 +823,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:43:01-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:58:15-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.31034": {
                     "heading": "NRS 116.31034 Election of members of executive board and officers of association; term of office of member of executive board; staggered ter",
@@ -983,8 +999,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:43:07-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:58:18-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.31046": {
                     "heading": "NRS 116.31046 Successor not subject to certain claims against or other obligations of transferor of special declarant’s right. NRS 116.3104 ",
@@ -1081,8 +1099,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:43:12-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:58:20-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.31073": {
                     "heading": "NRS 116.31073 Maintenance, repair, restoration and replacement of security walls. 1. Except as otherwise provided in subsection 2 and NRS 11",
@@ -1499,8 +1519,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:43:29-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:58:21-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.31087": {
                     "heading": "NRS 116.31087 Right of units’ owners to have certain complaints placed on agenda of meeting of executive board. 1. If an executive board rec",
@@ -1544,12 +1566,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "meetings/member_participation": {
+                            "verdict": "proposed",
+                            "reason": "A unit owner who submits a written complaint alleging board violations may request that it be placed on the agenda of the next regular board meeting, and the association must acknowledge the complaint and give notice of that right within 10 business days.",
+                            "at": "2026-10-11T16:58:26-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:43:31-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:58:23-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.31088": {
                     "heading": "NRS 116.31088 Meetings regarding civil actions; requirements for commencing or ratifying certain civil actions; right of units’ owners to re",
@@ -1832,8 +1862,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:43:42-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:58:26-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.31138": {
                     "heading": "NRS 116.31138 Insurance: Variance or waiver of provisions in community restricted to nonresidential use. The provisions of NRS 116.3113, 116",
@@ -1930,8 +1962,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:43:45-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:58:27-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.3115": {
                     "heading": "NRS 116.3115 Assessments for common expenses; funding of adequate reserves; collection of interest on past due assessments; calculation of a",
@@ -2179,8 +2213,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:43:55-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:58:29-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.31158": {
                     "heading": "NRS 116.31158 Registration of associations with Ombudsman; contents of form for registration. 1. Each association shall, at the time it pays",
@@ -2332,8 +2368,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:44:01-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:58:31-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.311627": {
                     "heading": "NRS 116.311627 Foreclosure of liens: Limitations, requirements and procedures applicable to federal workers, tribal workers and state worker",
@@ -2381,8 +2419,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:44:03-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:58:33-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.31163": {
                     "heading": "NRS 116.31163 Foreclosure of liens: Mailing of notice of default and election to sell to certain interested persons. The association or othe",
@@ -2426,12 +2466,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "assessments/general_and_notices": {
+                            "verdict": "proposed",
+                            "reason": "Requires the association or sale conductor to mail the notice of default and election to sell by certified mail within 10 days of recording to requesters and prior security interest holders in assessment lien foreclosure.",
+                            "at": "2026-10-11T16:58:37-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:44:04-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:58:34-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.311635": {
                     "heading": "NRS 116.311635 Foreclosure of liens: Providing notice of time and place of sale; service of notice of sale; contents of notice of sale; proo",
@@ -2475,12 +2523,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "assessments/general_and_notices": {
+                            "verdict": "proposed",
+                            "reason": "Requires recording, posting, publishing, mailing and serving notice of sale (with a mandatory warning and proof of service) when foreclosing an assessment lien on a unit.",
+                            "at": "2026-10-11T16:58:41-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:44:07-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:58:37-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.31164": {
                     "heading": "NRS 116.31164 Foreclosure of liens: Procedure for conducting sale; satisfaction of lien before sale; persons prohibited from purchasing unit",
@@ -2528,8 +2584,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:44:09-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:58:41-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.31166": {
                     "heading": "NRS 116.31166 Foreclosure of liens: Title vested in purchaser subject to right of redemption; sale does not extinguish first security intere",
@@ -2577,8 +2635,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:44:10-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:58:43-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.31168": {
                     "heading": "NRS 116.31168 Foreclosure of liens: Requests by interested persons for notice of default and election to sell or notice of sale. 1. A person",
@@ -2622,12 +2682,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "assessments/general_and_notices": {
+                            "verdict": "proposed",
+                            "reason": "Lets interested persons record a request for copies of the notice of default and notice of sale on an assessment lien, and requires the association to mail them within 10 days of recording and at least 20 days before the sale.",
+                            "at": "2026-10-11T16:58:47-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:44:11-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:58:44-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.31175": {
                     "heading": "NRS 116.31175 Maintenance and availability of books, records and other papers of association: General requirements; exceptions; general reco",
@@ -2950,8 +3018,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:44:22-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:58:47-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.323": {
                     "heading": "NRS 116.323 Right of unit’s owner to display religious or cultural items in certain areas; conditions and limitations on exercise of right. ",
@@ -2999,8 +3069,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:44:23-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:58:49-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.325": {
                     "heading": "NRS 116.325 Right of units’ owners to exhibit political signs in certain areas; conditions and limitations on exercise of right. 1. The exec",
@@ -3044,12 +3116,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "corp_structure/governing_hierarchy": {
+                            "verdict": "proposed",
+                            "reason": "Bars governing documents from prohibiting political signs, sets the statute as a minimum floor, and lets governing documents give greater rights.",
+                            "at": "2026-10-11T16:58:54-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:44:24-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:58:51-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.330": {
                     "heading": "NRS 116.330 Right of units’ owners to install or maintain drought tolerant landscaping; conditions and limitations on exercise of right; ins",
@@ -3333,12 +3413,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "rules/amendment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Authorizes the association to adopt rules restricting rentals only where the declaration allows it and only to the extent reasonably related to lender or insurer underwriting requirements.",
+                            "at": "2026-10-11T16:58:58-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:44:40-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:58:54-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.345": {
                     "heading": "NRS 116.345 Association of planned community prohibited from taking certain actions regarding property, buildings and structures within plan",
@@ -3386,8 +3474,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:44:42-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:58:58-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.350": {
                     "heading": "NRS 116.350 Limitations regarding regulation of certain roads, streets, alleys or other thoroughfares; permissible regulation of parking or ",
@@ -3435,8 +3525,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:44:43-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:59:00-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.4107": {
                     "heading": "NRS 116.4107 Public offering statement: Common-interest community registered with Securities and Exchange Commission or State of Nevada. If ",
@@ -3480,12 +3572,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "Provides that a declarant meets public offering statement requirements by delivering to the purchaser a copy of the statement filed with the SEC or the Nevada regulatory authority.",
+                            "at": "2026-10-11T16:59:04-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:44:44-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:59:01-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.4117": {
                     "heading": "NRS 116.4117 Effect of violations on rights of action; civil action for damages for failure or refusal to comply with provisions of chapter ",
@@ -3642,8 +3742,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:44:49-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:59:04-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.605": {
                     "heading": "NRS 116.605 Commission for Common-Interest Communities and Condominium Hotels: Courses of instruction for members. 1. The Division shall emp",
@@ -3691,8 +3793,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:44:51-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:59:06-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.610": {
                     "heading": "NRS 116.610 Commission for Common-Interest Communities and Condominium Hotels: Election of officers; meetings; quorum. 1. At the first meeti",
@@ -3789,8 +3893,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:44:53-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:59:07-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.620": {
                     "heading": "NRS 116.620 Employment of personnel by Real Estate Division; designation of deputy attorney general by Attorney General; legal opinions and ",
@@ -3838,8 +3944,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:44:55-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:59:09-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.623": {
                     "heading": "NRS 116.623 Petitions for declaratory orders or advisory opinions: Regulations; scope; contents of petition; filing; period for response. 1.",
@@ -3887,8 +3995,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:44:56-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:59:10-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.625": {
                     "heading": "NRS 116.625 Ombudsman for Owners in Common-Interest Communities and Condominium Hotels: Creation of office; appointment; qualifications; pow",
@@ -3936,8 +4046,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:44:57-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:59:12-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.630": {
                     "heading": "NRS 116.630 Account for Common-Interest Communities and Condominium Hotels: Creation; administration; sources; uses. 1. There is hereby crea",
@@ -3985,8 +4097,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:44:59-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:59:14-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.643": {
                     "heading": "NRS 116.643 Authority for Commission or Real Estate Administrator to adopt regulations requiring additional disclosures for sale of unit. Th",
@@ -4083,8 +4197,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:45:02-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:59:15-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.665": {
                     "heading": "NRS 116.665 Conducting hearings and other proceedings; collection of information; development and promotion of educational guidelines; accre",
@@ -4132,8 +4248,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:45:03-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:59:17-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.670": {
                     "heading": "NRS 116.670 Establishment of standards for subsidizing arbitration, mediation and educational programs; acceptance of gifts, grants and dona",
@@ -4181,8 +4299,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:45:05-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:59:18-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.675": {
                     "heading": "NRS 116.675 Appointment of hearing panels; delegation of powers and duties; appeals to Commission. 1. The Commission may appoint one or more",
@@ -4230,8 +4350,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:45:06-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:59:20-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.680": {
                     "heading": "NRS 116.680 Use of audio or video teleconference for hearings. The Commission or a hearing panel may conduct a hearing by means of an audio ",
@@ -4279,8 +4401,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:45:07-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:59:22-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.755": {
                     "heading": "NRS 116.755 Rights, remedies and penalties are cumulative and not exclusive; limitations on power of Commission and hearing panels regarding",
@@ -4328,8 +4452,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:45:09-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:59:24-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.757": {
                     "heading": "NRS 116.757 Confidentiality of records: Certain records relating to complaint or investigation deemed confidential; certain records relating",
@@ -4377,8 +4503,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:45:10-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:59:26-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.760": {
                     "heading": "NRS 116.760 Right of person aggrieved by alleged violation to file affidavit with Real Estate Division; procedure for filing affidavit; admi",
@@ -4422,12 +4550,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "election/candidate_eligibility": {
+                            "verdict": "proposed",
+                            "reason": "Lets the Commission or a hearing panel disqualify a person from serving on the executive board for up to 10 years for knowingly filing a false or fraudulent affidavit.",
+                            "at": "2026-10-11T16:59:31-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:45:11-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:59:27-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.765": {
                     "heading": "NRS 116.765 Referral of affidavit to Ombudsman for assistance in resolving alleged violation; report by Ombudsman; investigation by Real Est",
@@ -4471,12 +4607,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "enforcement/adrs": {
+                            "verdict": "proposed",
+                            "reason": "Requires the Division to refer an affidavit to the Ombudsman, who guides the parties toward resolving the alleged violation before the Division investigates and the Commission holds a hearing.",
+                            "at": "2026-10-11T16:59:34-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:45:14-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:59:31-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.770": {
                     "heading": "NRS 116.770 Procedure for hearing complaints: Time for holding hearing; continuances; notices; evidence; answers; defaults. 1. Except as oth",
@@ -4524,8 +4668,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:45:17-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:59:34-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.785": {
                     "heading": "NRS 116.785 Remedial and disciplinary action: Orders to cease and desist and to correct violations; administrative fines; removal from offic",
@@ -4628,8 +4774,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:45:22-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:59:37-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.795": {
                     "heading": "NRS 116.795 Injunctions. 1. If the Commission or the Division has reasonable cause to believe, based on evidence satisfactory to it, that an",
@@ -4677,8 +4825,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:45:23-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:59:39-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.001": {
                     "heading": "NRS 116.001 Short title. This chapter may be cited as the Uniform Common-Interest Ownership Act. (Added to NRS by 1991, 535)-(Substituted in",
@@ -4775,8 +4925,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:45:27-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:59:42-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.1105": {
                     "heading": "NRS 116.1105 Categorization of property in certain common-interest communities. In a cooperative, unless the declaration provides that the i",
@@ -4873,8 +5025,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:45:29-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:59:43-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.1107": {
                     "heading": "NRS 116.1107 Eminent domain. 1. If a unit is acquired by eminent domain or part of a unit is acquired by eminent domain leaving the unit’s o",
@@ -4922,8 +5076,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:45:33-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:59:45-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.1108": {
                     "heading": "NRS 116.1108 Supplemental general principles of law applicable. The principles of law and equity, including the law of corporations and any ",
@@ -5069,8 +5225,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:45:38-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:59:47-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.1113": {
                     "heading": "NRS 116.1113 Obligation of good faith. Every contract or duty governed by this chapter imposes an obligation of good faith in its performanc",
@@ -5216,8 +5374,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:45:42-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:59:49-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.1203": {
                     "heading": "NRS 116.1203 Exception for small planned communities. 1. Except as otherwise provided in subsections 2 and 3, if a planned community contain",
@@ -5265,8 +5425,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:45:44-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:59:51-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.12065": {
                     "heading": "NRS 116.12065 Notice of changes to governing documents. If any change is made to the governing documents of an association, the secretary or",
@@ -5369,8 +5531,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:45:47-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:59:52-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.12077": {
                     "heading": "NRS 116.12077 Applicability to planned communities with nonresidential units. 1. The provisions of this chapter do not apply to a planned co",
@@ -5418,8 +5582,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:45:49-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:59:54-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.2101": {
                     "heading": "NRS 116.2101 Creation of common-interest communities. A common-interest community may be created pursuant to this chapter only by recording ",
@@ -5467,8 +5633,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:45:50-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:59:55-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.2102": {
                     "heading": "NRS 116.2102 Unit boundaries. Except as otherwise provided by the declaration: 1. If walls, floors or ceilings are designated as boundaries ",
@@ -5516,8 +5684,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:45:53-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:59:57-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.2103": {
                     "heading": "NRS 116.2103 Construction and validity of declaration and bylaws. 1. The inclusion in a governing document of an association of a provision ",
@@ -5669,8 +5839,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:45:57-07:00"
-                    }
+                        "checked_at": "2026-10-11T16:59:58-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.2107": {
                     "heading": "NRS 116.2107 Allocation of allocated interests. 1. The declaration must allocate to each unit: (a) In a condominium, a fraction or percentag",
@@ -5718,8 +5890,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:45:59-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:00:00-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.2108": {
                     "heading": "NRS 116.2108 Limited common elements. 1. Except for the limited common elements described in subsections 2 and 4 of NRS 116.2102, the declar",
@@ -5767,8 +5941,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:46:00-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:00:01-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.2109": {
                     "heading": "NRS 116.2109 Plats. 1. Plats are a part of the declaration, and are required for all common-interest communities except cooperatives. Each p",
@@ -5816,8 +5992,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:46:02-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:00:03-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.211": {
                     "heading": "NRS 116.211 Exercise of developmental rights. 1. To exercise any developmental right reserved under paragraph (h) of subsection 1 of NRS 116",
@@ -5865,8 +6043,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:46:03-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:00:05-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.2111": {
                     "heading": "NRS 116.2111 Alterations of units; access to units. 1. Except as otherwise provided in this section and subject to the provisions of the dec",
@@ -5969,8 +6149,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:46:06-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:00:06-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.2113": {
                     "heading": "NRS 116.2113 Subdivision of units. 1. If the declaration expressly so permits, a unit may be subdivided into two or more units. Subject to t",
@@ -6018,8 +6200,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:46:08-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:00:10-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.2114": {
                     "heading": "NRS 116.2114 Monuments as boundaries. The existing physical boundaries of a unit or the physical boundaries of a unit reconstructed in subst",
@@ -6067,8 +6251,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:46:09-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:00:11-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.2115": {
                     "heading": "NRS 116.2115 Use for purposes of sales. A declarant may maintain offices for sales and management, and models in units or on common elements",
@@ -6165,8 +6351,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:46:12-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:00:13-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.2117": {
                     "heading": "NRS 116.2117 Amendment of declaration. 1. Except as otherwise provided in NRS 116.21175, and except in cases of amendments that may be execu",
@@ -6210,12 +6398,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "rules/amendment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Sets the vote needed to amend the declaration (majority of allocated votes unless the declaration says otherwise), recording requirements, a 1-year challenge limit, and consent rules.",
+                            "at": "2026-10-11T17:00:19-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:46:13-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:00:15-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.2118": {
                     "heading": "NRS 116.2118 Termination of common-interest community. 1. Except in the case of a taking of all the units by eminent domain, in the case of ",
@@ -6263,8 +6459,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:46:15-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:00:19-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.21183": {
                     "heading": "NRS 116.21183 Rights of creditors following termination. 1. Following termination of a condominium or planned community, creditors of the as",
@@ -6312,8 +6510,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:46:16-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:00:20-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.21185": {
                     "heading": "NRS 116.21185 Respective interests of units’ owners following termination. The respective interests of units’ owners referred to in subsecti",
@@ -6361,8 +6561,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:46:17-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:00:22-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.21188": {
                     "heading": "NRS 116.21188 Effect of foreclosure or enforcement of lien or encumbrance. 1. In a condominium or planned community, except as otherwise pro",
@@ -6410,8 +6612,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:46:19-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:00:23-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.2119": {
                     "heading": "NRS 116.2119 Rights of secured lenders. The declaration may require that all or a specified number or percentage of the lenders who hold sec",
@@ -6459,8 +6663,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:46:20-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:00:25-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.212": {
                     "heading": "NRS 116.212 Master associations. 1. If the declaration provides that any of the powers described in NRS 116.3102 are to be exercised by or m",
@@ -6573,8 +6779,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:46:25-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:00:27-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.2122": {
                     "heading": "NRS 116.2122 Addition of unspecified real estate. In a planned community, if the right is originally reserved in the declaration, the declar",
@@ -6622,8 +6830,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:46:27-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:00:28-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.2124": {
                     "heading": "NRS 116.2124 Termination following catastrophe. If substantially all the units in a common-interest community have been destroyed or are uni",
@@ -6671,8 +6881,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:46:28-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:00:30-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.3101": {
                     "heading": "NRS 116.3101 Organization of unit-owners’ association. 1. A unit-owners’ association must be organized no later than the date the first unit",
@@ -6935,12 +7147,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "corp_structure/quasi_government": {
+                            "verdict": "proposed",
+                            "reason": "Requires the association's official publications and closed-circuit TV to give candidates and opposing views equal space or time, a government-style fairness duty.",
+                            "at": "2026-10-11T17:00:35-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:46:38-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:00:31-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.31036": {
                     "heading": "NRS 116.31036 Removal of member of executive board. 1. Notwithstanding any provision of the declaration or bylaws to the contrary, any membe",
@@ -7233,8 +7453,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:46:51-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:00:35-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.3105": {
                     "heading": "NRS 116.3105 Termination of contracts and leases of declarant. 1. Within 2 years after the executive board elected by the units’ owners purs",
@@ -7282,8 +7504,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:46:53-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:00:37-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.3106": {
                     "heading": "NRS 116.3106 Bylaws. 1. The bylaws of the association must: (a) Provide the number of members of the executive board and the titles of the o",
@@ -7327,12 +7551,25 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "election/candidate_eligibility": {
+                            "verdict": "proposed",
+                            "reason": "Bylaws must specify the qualifications, terms and manner of electing and removing executive board members and officers.",
+                            "at": "2026-10-11T17:00:42-07:00"
+                        },
+                        "corp_structure/governing_hierarchy": {
+                            "verdict": "proposed",
+                            "reason": "Bylaw provisions apply except as otherwise provided in the chapter or the declaration, which places bylaws below those documents.",
+                            "at": "2026-10-11T17:00:42-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:46:54-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:00:38-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.31065": {
                     "heading": "NRS 116.31065 Rules. The rules adopted by an association: 1. Must be reasonably related to the purpose for which they are adopted. 2. Must b",
@@ -7501,12 +7738,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "Associations with 150 or more units must maintain a secure website or portal making governing documents, budgets, and meeting notices and agendas available to owners.",
+                            "at": "2026-10-11T17:00:44-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:47:01-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:00:43-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.3107": {
                     "heading": "NRS 116.3107 Upkeep of common-interest community. 1. Except to the extent provided by the declaration, subsection 2 and NRS 116.31135, the a",
@@ -7554,8 +7799,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:47:04-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:00:44-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.3109": {
                     "heading": "NRS 116.3109 Quorum. 1. Except as otherwise provided in this section and NRS 116.31034, and except when the governing documents provide othe",
@@ -7713,8 +7960,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:47:09-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:00:46-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.3113": {
                     "heading": "116.3113. 2. The purchaser may, by written notice, cancel the contract of purchase until midnight of the fifth calendar day following the da",
@@ -7813,12 +8062,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "The insurer must issue certificates or memoranda of insurance to the association and, on written request, to any unit owner, and must mail 30 days' notice of cancellation or nonrenewal to each owner holding a certificate.",
+                            "at": "2026-10-11T17:00:51-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:47:13-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:00:48-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.3114": {
                     "heading": "NRS 116.3114 Surplus funds. Unless otherwise provided in the declaration, any surplus funds of the association remaining after payment of or",
@@ -8013,8 +8270,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:47:19-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:00:52-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.3117": {
                     "heading": "NRS 116.3117 Liens against association. 1. In a condominium or planned community: (a) Except as otherwise provided in paragraph (b), a judgm",
@@ -8062,8 +8321,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:47:20-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:00:53-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.31183": {
                     "heading": "NRS 116.31183 Retaliatory action prohibited; separate action by unit’s owner. 1. An executive board, a member of an executive board, a commu",
@@ -8111,8 +8372,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:47:22-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:00:54-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.31184": {
                     "heading": "NRS 116.31184 Threats, harassment and other conduct prohibited; penalty. 1. A community manager, an agent or employee of the community manag",
@@ -8160,8 +8423,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:47:23-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:00:57-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.3119": {
                     "heading": "NRS 116.3119 Association as trustee. With respect to a third person dealing with the association in the association’s capacity as a trustee,",
@@ -8209,8 +8474,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:47:25-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:00:58-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.318": {
                     "heading": "NRS 116.318 Right of units’ owners to keep pet. 1. Except as otherwise provided in subsections 2, 3 and 4, the executive board of an associa",
@@ -8258,8 +8525,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:47:26-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:01:00-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.340": {
                     "heading": "NRS 116.340 Transient commercial use of units within certain planned communities. 1. Except as otherwise provided in subsection 2, a person ",
@@ -8307,8 +8576,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:47:28-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:01:03-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.347": {
                     "heading": "NRS 116.347 Prohibition against restricting hours construction work may begin; exceptions. 1. If the governing body of a county or city in w",
@@ -8356,8 +8627,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:47:29-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:01:04-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.4101": {
                     "heading": "NRS 116.4101 Applicability; exceptions. 1. NRS 116.4101 to 116.412, inclusive, apply to all units subject to this chapter, except as otherwi",
@@ -8456,12 +8729,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "Requires a declarant to prepare a public offering statement before offering units and deliver it to purchasers, and sets liability for false or omitted statements.",
+                            "at": "2026-10-11T17:01:09-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:47:32-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:01:06-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.4103": {
                     "heading": "NRS 116.4103 Public offering statement: General provisions. 1. Except as otherwise provided in NRS 116.41035, a public offering statement mu",
@@ -8894,12 +9175,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "disclosures/resale_disclosure": {
+                            "verdict": "proposed",
+                            "reason": "Prescribes the form of the information statement given to buyers, including the resale package and the 5-day right to cancel the purchase agreement.",
+                            "at": "2026-10-11T17:01:13-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:47:51-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:01:09-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.411": {
                     "heading": "NRS 116.411 Escrow of deposits; furnishing of bond in lieu of deposit. 1. Except as otherwise provided in subsections 2, 3 and 4, a deposit ",
@@ -8947,8 +9236,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:47:55-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:01:13-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.4111": {
                     "heading": "NRS 116.4111 Release of liens. 1. In the case of a sale of a unit where delivery of a public offering statement is required pursuant to subs",
@@ -8996,8 +9287,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:47:56-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:01:15-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.4112": {
                     "heading": "NRS 116.4112 Converted buildings. 1. A declarant of a common-interest community containing converted buildings, and any dealer who intends t",
@@ -9045,8 +9338,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:47:58-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:01:17-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.4113": {
                     "heading": "NRS 116.4113 Express warranties of quality. 1. Express warranties made by any seller to a purchaser of a unit, if relied upon by the purchas",
@@ -9094,8 +9389,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:47:59-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:01:18-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.4114": {
                     "heading": "NRS 116.4114 Implied warranties of quality. 1. A declarant and any dealer warrant that a unit will be in at least as good condition at the e",
@@ -9143,8 +9440,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:48:01-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:01:20-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.4115": {
                     "heading": "116.4115. 5. For purposes of this section, improvements made or contracted for by an affiliate of a declarant are made or contracted for by ",
@@ -9192,8 +9491,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:48:02-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:01:21-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.4116": {
                     "heading": "NRS 116.4116 Statute of limitations for warranties. 1. Unless a period of limitation is tolled under NRS 116.3111 or affected by subsection ",
@@ -9241,8 +9542,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:48:03-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:01:22-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.4118": {
                     "heading": "NRS 116.4118 Labeling of promotional material. No promotional material may be displayed or delivered to prospective purchasers which describ",
@@ -9339,8 +9642,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:48:06-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:01:24-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.635": {
                     "heading": "NRS 116.635 Immunity. The Commission and its members, each hearing panel and its members, the Administrator, the Ombudsman, the Division, an",
@@ -9486,8 +9791,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:48:11-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:01:25-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.662": {
                     "heading": "NRS 116.662 Witnesses: Payment of fees and mileage. 1. Each witness who is subpoenaed and appears at a hearing is entitled to receive for hi",
@@ -9535,8 +9842,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:48:12-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:01:27-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.750": {
                     "heading": "NRS 116.750 Jurisdiction of Real Estate Division, Ombudsman, Commission and hearing panels. 1. In carrying out the provisions of NRS 116.745",
@@ -9584,8 +9893,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:48:13-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:01:29-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116.775": {
                     "heading": "NRS 116.775 Representation by attorney. Any party to the complaint may be represented by an attorney at any hearing on the complaint. (Added",
@@ -9731,14 +10042,16 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:48:20-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:01:31-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 }
             }
         },
         "https://www.leg.state.nv.us/nrs/nrs-116b.html": {
-            "designation": "Nev. Rev. Stat.",
-            "read_at": "2026-10-02T12:48:23-07:00",
+            "designation": "NRS",
+            "read_at": "2026-10-11T17:01:35-07:00",
             "sections": {
                 "116B.010": {
                     "heading": "NRS 116B.010 Definitions. As used in this chapter, unless the context otherwise requires, the words and terms defined in NRS 116B.015 to 116",
@@ -9786,8 +10099,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:48:23-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:01:35-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.245": {
                     "heading": "NRS 116B.245 Provisions of chapter may not be varied by agreement, waived or evaded; exceptions. Except as expressly provided in this chapte",
@@ -10098,8 +10413,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:48:36-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:01:37-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.425": {
                     "heading": "NRS 116B.425 Power of executive board to act on behalf of association; members and officers are fiduciaries; duty of care; application of bu",
@@ -10277,8 +10594,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:48:43-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:01:38-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.440": {
                     "heading": "NRS 116B.440 Period of declarant’s control of association; representation of units’ owners on executive board. 1. Except as otherwise provid",
@@ -10326,8 +10645,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:48:44-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:01:40-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.445": {
                     "heading": "NRS 116B.445 Election of members of executive board and officers of association; term of office of member of executive board; staggered term",
@@ -10560,8 +10881,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:48:52-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:01:42-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.485": {
                     "heading": "NRS 116B.485 Successor not subject to certain claims against or other obligations of transferor of special declarant’s right. NRS 116B.475 a",
@@ -10909,12 +11232,25 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "enforcement/idrs": {
+                            "verdict": "proposed",
+                            "reason": "Requires the executive board to acknowledge an owner's written complaint within 10 business days and place the subject on the next regular meeting agenda if action is required.",
+                            "at": "2026-10-11T17:01:46-07:00"
+                        },
+                        "meetings/member_participation": {
+                            "verdict": "proposed",
+                            "reason": "Gives unit owners a right to have complaints about board violations placed on the agenda of the next regularly scheduled board meeting.",
+                            "at": "2026-10-11T17:01:46-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:49:05-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:01:43-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.540": {
                     "heading": "NRS 116B.540 Meetings regarding civil actions; requirements for commencing or ratifying certain civil actions; right of units’ owners to req",
@@ -11132,8 +11468,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:49:13-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:01:46-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.577": {
                     "heading": "NRS 116B.577 Funds of association to be deposited or invested at certain financial institutions. 1. Except as otherwise provided in subsecti",
@@ -11181,8 +11519,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:49:15-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:01:47-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.590": {
                     "heading": "NRS 116B.590 Assessments for common expenses; funding of adequate reserves; collection of interest on past due assessments; calculation of a",
@@ -11291,12 +11631,35 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "assessments/general_and_notices": {
+                            "verdict": "proposed",
+                            "reason": "Authorizes the hotel unit owner to charge shared expenses to residential units on a calendar-year basis with installments set in the declaration, caps interest on past due assessments at 18 percent, and requires delivery of the next year's budget at least 20 days before charges are imposed.",
+                            "at": "2026-10-11T17:01:52-07:00"
+                        },
+                        "assessments/regular_assessment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Sets the annual (calendar-year) shared expense charges, allocation by liability under the declaration, installment schedule, and the 20-day advance budget delivery.",
+                            "at": "2026-10-11T17:01:52-07:00"
+                        },
+                        "reserves/funding_standard": {
+                            "verdict": "proposed",
+                            "reason": "Requires the hotel unit owner to establish adequate reserves funded on a reasonable basis, allows an actuarially sound funding plan, and restricts reserve use to major component repair, replacement and restoration rather than daily maintenance.",
+                            "at": "2026-10-11T17:01:52-07:00"
+                        },
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "Requires the hotel unit owner to give all unit owners a copy of the next year's projected shared expense budget at least 20 days before imposing charges.",
+                            "at": "2026-10-11T17:01:52-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:49:19-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:01:49-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.600": {
                     "heading": "NRS 116B.600 Annual distribution to units’ owners of operating and reserve budgets or summaries of such budgets; ratification of budget. 1. ",
@@ -11405,12 +11768,35 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "reserves/study_requirement": {
+                            "verdict": "proposed",
+                            "reason": "Requires the executive board to have a reserve study done at least every 5 years by a registered person, specifies its contents, and requires an annual review and submission of a summary to the Division within 45 days.",
+                            "at": "2026-10-11T17:01:55-07:00"
+                        },
+                        "reserves/funding_standard": {
+                            "verdict": "proposed",
+                            "reason": "Requires the board to adjust the funding plan at least annually as needed to provide adequate funding for the required reserves.",
+                            "at": "2026-10-11T17:01:55-07:00"
+                        },
+                        "assessments/regular_assessment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Sets the budget summary and ratification process: the summary goes to owners within 60 days of adoption, a meeting is held 14-30 days after mailing, and a majority of owners can reject the budget, in which case the last ratified budget continues.",
+                            "at": "2026-10-11T17:01:55-07:00"
+                        },
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "Allows distributing a budget summary in lieu of full copies, with notice that the budgets are available for review and copies are provided on request, and requires a summary of the proposed budget to be sent to owners within 60 days.",
+                            "at": "2026-10-11T17:01:55-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:49:25-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:01:52-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.610": {
                     "heading": "NRS 116B.610 Study of reserves for shared components and hotel unit; duties of hotel unit owner regarding study; person who conducts study r",
@@ -11518,8 +11904,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:49:32-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:01:55-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.620": {
                     "heading": "NRS 116B.620 Fees imposed on associations to pay for costs of administering Office of Ombudsman and Commission; administrative penalties for",
@@ -11567,8 +11955,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:49:34-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:01:57-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.635": {
                     "heading": "NRS 116B.635 Foreclosure of liens: Mailing of notice of delinquent assessment; recording of notice of default and election to sell; period d",
@@ -11731,8 +12121,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:49:39-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:01:58-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.650": {
                     "heading": "NRS 116B.650 Foreclosure of liens: Procedure for conducting sale; purchase of unit by association or hotel unit owner; execution and deliver",
@@ -11780,8 +12172,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:49:40-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:02:01-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.655": {
                     "heading": "NRS 116B.655 Foreclosure of liens: Effect of recitals in deed; purchaser not responsible for proper application of purchase money; title ves",
@@ -11829,8 +12223,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:49:42-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:02:02-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.660": {
                     "heading": "NRS 116B.660 Foreclosure of liens: Requests by interested persons for notice of default and election to sell; right of association or hotel ",
@@ -11878,8 +12274,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:49:44-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:02:04-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.670": {
                     "heading": "NRS 116B.670 Maintenance and availability of books, records and other papers of association: General requirements; provision of copies to un",
@@ -12262,8 +12660,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:50:03-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:02:06-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.715": {
                     "heading": "NRS 116B.715 Right of units’ owners to exhibit political signs in certain areas; conditions and limitations on exercise of right. 1. The exe",
@@ -12311,8 +12711,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:50:05-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:02:08-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.720": {
                     "heading": "NRS 116B.720 Association prohibited from requiring unit’s owner to obtain approval to rent or lease unit; exceptions. 1. Except as otherwise",
@@ -12360,8 +12762,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:50:06-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:02:10-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.750": {
                     "heading": "NRS 116B.750 Public offering statement: Condominium hotel registered with Securities and Exchange Commission or State of Nevada. If an inter",
@@ -12405,12 +12809,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "Declarant satisfies public offering statement requirements for a registered condominium hotel by delivering to the purchaser a copy of the statement filed with the SEC or Nevada regulator.",
+                            "at": "2026-10-11T17:02:15-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:50:08-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:02:12-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.770": {
                     "heading": "NRS 116B.770 Escrow of deposits; furnishing of bond in lieu of deposit. 1. Except as otherwise provided in subsections 2 and 3, a deposit ma",
@@ -12458,8 +12870,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:50:10-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:02:15-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.790": {
                     "heading": "NRS 116B.790 Effect of violations on rights of action; civil action for damages for failure or refusal to comply with provisions of chapter ",
@@ -12616,8 +13030,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:50:15-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:02:17-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.810": {
                     "heading": "NRS 116B.810 Employment of personnel by Real Estate Division; designation of deputy attorney general by Attorney General; legal opinions and",
@@ -12665,8 +13081,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:50:16-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:02:18-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.815": {
                     "heading": "NRS 116B.815 Ombudsman for Owners in Common-Interest Communities and Condominium Hotels: Powers and duties. The Office of the Ombudsman for ",
@@ -12714,8 +13132,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:50:20-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:02:20-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.830": {
                     "heading": "NRS 116B.830 Authority for Real Estate Division to conduct business electronically; regulations; fees; use of unsworn declaration; exclusion",
@@ -12763,8 +13183,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:50:22-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:02:23-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.845": {
                     "heading": "NRS 116B.845 Conducting hearings and other proceedings; collection of information; development and promotion of educational guidelines; accr",
@@ -12812,8 +13234,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:50:24-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:02:25-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.850": {
                     "heading": "NRS 116B.850 Establishment of standards for subsidizing proceedings for mediation, arbitration and program and for subsidizing educational p",
@@ -12861,8 +13285,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:50:25-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:02:26-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.855": {
                     "heading": "NRS 116B.855 Appointment of hearing panels; delegation of powers and duties; appeals to Commission. 1. The Commission may appoint one or mor",
@@ -12910,8 +13336,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:50:27-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:02:29-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.860": {
                     "heading": "NRS 116B.860 Use of audio or video teleconference for hearings. The Commission or a hearing panel may conduct a hearing by means of an audio",
@@ -12959,8 +13387,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:50:29-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:02:30-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.870": {
                     "heading": "NRS 116B.870 Jurisdiction of Real Estate Division, Ombudsman, Commission and hearing panels. 1. In carrying out the provisions of NRS 116B.8",
@@ -13008,8 +13438,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:50:30-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:02:32-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.875": {
                     "heading": "NRS 116B.875 Rights, remedies and penalties are cumulative and not exclusive; limitations on power of Commission and hearing panels regardin",
@@ -13057,8 +13489,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:50:32-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:02:34-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.880": {
                     "heading": "NRS 116B.880 Confidentiality of records: Certain records relating to complaint or investigation deemed confidential; certain records relatin",
@@ -13106,8 +13540,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:50:34-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:02:36-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.885": {
                     "heading": "NRS 116B.885 Right of person aggrieved by alleged violation to file affidavit with Real Estate Division; procedure for filing affidavit; adm",
@@ -13151,12 +13587,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "enforcement/idrs": {
+                            "verdict": "proposed",
+                            "reason": "Requires an aggrieved person to give the respondent written notice by certified mail and a reasonable opportunity to correct the alleged violation, and to show that efforts to resolve it failed, before filing an affidavit with the Division.",
+                            "at": "2026-10-11T17:02:39-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:50:35-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:02:38-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.890": {
                     "heading": "NRS 116B.890 Referral of affidavit to Ombudsman for assistance in resolving alleged violation; report by Ombudsman; investigation by Real Es",
@@ -13259,8 +13703,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:50:42-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:02:39-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.910": {
                     "heading": "NRS 116B.910 Remedial and disciplinary action: Orders to cease and desist and to correct violations; administrative fines; removal from offi",
@@ -13467,8 +13913,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:50:51-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:02:42-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.255": {
                     "heading": "NRS 116B.255 Eminent domain. 1. If a unit is acquired by eminent domain or part of a unit is acquired by eminent domain leaving the unit’s o",
@@ -13516,8 +13964,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:50:52-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:02:43-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.260": {
                     "heading": "NRS 116B.260 Supplemental general principles of law applicable. The principles of law and equity, including the law of corporations and any ",
@@ -13663,8 +14113,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:50:57-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:02:45-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.280": {
                     "heading": "NRS 116B.280 Obligation of good faith. Every contract or duty governed by this chapter imposes an obligation of good faith in its performanc",
@@ -13957,8 +14409,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:51:06-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:02:46-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.320": {
                     "heading": "NRS 116B.320 Construction and validity of declaration and bylaws. 1. The inclusion in a governing document of a provision that violates any ",
@@ -14110,8 +14564,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:51:11-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:02:48-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.335": {
                     "heading": "NRS 116B.335 Leasehold condominium hotels. 1. Any lease the expiration or termination of which may terminate the condominium hotel or reduce",
@@ -14159,8 +14615,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:51:14-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:02:49-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.340": {
                     "heading": "NRS 116B.340 Allocation of allocated interests. 1. The declaration must allocate to each unit, including any unit owned by the declarant or ",
@@ -14208,8 +14666,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:51:15-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:02:51-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.345": {
                     "heading": "NRS 116B.345 Limited common elements. 1. The declaration may allocate limited common elements to any unit or units within the condominium ho",
@@ -14257,8 +14717,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:51:17-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:02:52-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.350": {
                     "heading": "NRS 116B.350 Plats. 1. Plats are a part of the declaration and are required for all condominium hotels. Each plat must be clear and legible ",
@@ -14306,8 +14768,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:51:18-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:02:54-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.355": {
                     "heading": "NRS 116B.355 Exercise of developmental rights. 1. To exercise any developmental right reserved in the declaration, the declarant shall prepa",
@@ -14355,8 +14819,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:51:20-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:02:55-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.360": {
                     "heading": "NRS 116B.360 Alterations of units; access to units. Except as otherwise provided in this section and subject to the provisions of the declar",
@@ -14404,8 +14870,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:51:22-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:02:57-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.365": {
                     "heading": "NRS 116B.365 Monuments as boundaries. The existing physical boundaries of a residential unit or a hotel unit are its legal boundaries, rathe",
@@ -14453,8 +14921,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:51:24-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:02:59-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.370": {
                     "heading": "NRS 116B.370 Relocation of boundaries between adjoining units. Subject to the provisions of the declaration and other provisions of law, the",
@@ -14502,8 +14972,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:51:25-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:03:00-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.375": {
                     "heading": "NRS 116B.375 Subdivision of units. 1. If the declaration expressly so permits, a residential unit may be subdivided into two or more residen",
@@ -14551,8 +15023,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:51:27-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:03:02-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.380": {
                     "heading": "NRS 116B.380 Amendment of declaration. 1. Provisions in an agreement to purchase a residential unit between a purchaser and a declarant whic",
@@ -14600,8 +15074,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:51:28-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:03:03-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.385": {
                     "heading": "NRS 116B.385 Termination of condominium hotel. 1. Except in the case of a taking of the condominium hotel by eminent domain, termination of ",
@@ -14649,8 +15125,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:51:30-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:03:05-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.390": {
                     "heading": "NRS 116B.390 Rights of creditors following termination. 1. Following termination of a condominium hotel, creditors of the association holdin",
@@ -14747,8 +15225,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:51:32-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:03:06-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.400": {
                     "heading": "NRS 116B.400 Effect of foreclosure or enforcement of lien or encumbrance. 1. Except as otherwise provided in subsection 2, foreclosure or en",
@@ -14796,8 +15276,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:51:34-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:03:08-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.405": {
                     "heading": "NRS 116B.405 Rights of secured lenders. The declaration may require that all or a specified number or percentage of the lenders who hold sec",
@@ -14845,8 +15327,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:51:35-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:03:09-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.415": {
                     "heading": "NRS 116B.415 Organization of unit-owners’ association. 1. A unit-owners’ association must be organized not later than the date the first res",
@@ -14945,12 +15429,30 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "rules/amendment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Requires the association to adopt bylaws and permits it to adopt and amend rules and regulations pertaining to the common elements, subject to the declaration.",
+                            "at": "2026-10-11T17:03:12-07:00"
+                        },
+                        "assessments/regular_assessment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Requires the association to adopt budgets and permits it to collect common expense assessments from unit owners.",
+                            "at": "2026-10-11T17:03:12-07:00"
+                        },
+                        "fiduciary/liability_exposure": {
+                            "verdict": "proposed",
+                            "reason": "Authorizes indemnification of officers and executive board members and maintenance of directors' and officers' liability insurance.",
+                            "at": "2026-10-11T17:03:12-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:51:39-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:03:10-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.450": {
                     "heading": "NRS 116B.450 Removal of member of executive board. 1. Notwithstanding any provision of the declaration or bylaws to the contrary, any member",
@@ -15178,8 +15680,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:51:49-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:03:13-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.490": {
                     "heading": "NRS 116B.490 Bylaws. 1. The bylaws of the association must: (a) Provide the number of members of the executive board and the titles of the o",
@@ -15532,8 +16036,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:52:03-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:03:14-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.555": {
                     "heading": "NRS 116B.555 Tort and contract liability. 1. A unit’s owner is not liable, solely by reason of being a unit’s owner, for an injury or damage",
@@ -15636,8 +16142,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:52:06-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:03:16-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.565": {
                     "heading": "NRS 116B.565 Insurance: General requirements. 1. Commencing not later than the time of the first conveyance of a unit to a person other than",
@@ -15685,8 +16193,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:52:08-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:03:18-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.570": {
                     "heading": "NRS 116B.570 Insurance: Policies. Insurance policies carried pursuant to this chapter must provide to the extent reasonably available that: ",
@@ -15734,8 +16244,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:52:11-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:03:21-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.580": {
                     "heading": "NRS 116B.580 Preparation and presentation of financial statements. 1. The Commission shall adopt regulations prescribing the requirements fo",
@@ -15832,8 +16344,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:52:17-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:03:22-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.625": {
                     "heading": "NRS 116B.625 Registration of associations with Ombudsman. Each association shall, at the time it pays the fee required by NRS 116B.620, regi",
@@ -15985,8 +16499,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:52:22-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:03:26-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.690": {
                     "heading": "NRS 116B.690 Retaliatory action prohibited. A hotel unit owner, an executive board, a member of an executive board or an officer, employee o",
@@ -16083,8 +16599,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:52:25-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:03:27-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.725": {
                     "heading": "NRS 116B.725 Applicability; exceptions. 1. Except as otherwise provided in subsection 2, NRS 116B.725 to 116B.795, inclusive, apply to all c",
@@ -16183,12 +16701,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "Requires a declarant to prepare and deliver a public offering statement before offering units, and sets liability for false or omitted information in it.",
+                            "at": "2026-10-11T17:03:31-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:52:30-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:03:28-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.735": {
                     "heading": "NRS 116B.735 Public offering statement: General provisions. 1. Except as otherwise provided in this chapter, a public offering statement mus",
@@ -16581,8 +17107,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:52:50-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:03:31-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.780": {
                     "heading": "NRS 116B.780 Exclusion or modification of warranties of quality. Implied warranties of quality: 1. May be excluded or modified by agreement ",
@@ -16875,8 +17403,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:53:01-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:03:33-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.840": {
                     "heading": "NRS 116B.840 Witnesses: Payment of fees and mileage. 1. Each witness who is subpoenaed and appears at a hearing is entitled to receive for h",
@@ -16924,8 +17454,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:53:02-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:03:35-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "116B.900": {
                     "heading": "NRS 116B.900 Representation by attorney. Any party to the complaint may be represented by an attorney at any hearing on the complaint. (Adde",
@@ -17071,14 +17603,16 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:53:08-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:03:36-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 }
             }
         },
         "https://www.leg.state.nv.us/NRS/NRS-038.html": {
             "designation": "Nev. Rev. Stat.",
-            "read_at": "2026-10-02T12:53:11-07:00",
+            "read_at": "2026-10-11T17:03:38-07:00",
             "sections": {
                 "38.320": {
                     "heading": "NRS 38.320 Submission of claim for mediation or referral to program of dispute resolution; contents of claim; fees; service of claim; writte",
@@ -17346,8 +17880,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:53:18-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:03:38-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "38.300": {
                     "heading": "NRS 38.300 Definitions. As used in NRS 38.300 to 38.360, inclusive, unless the context otherwise requires: 1. “Assessments” means: (a) Any c",
@@ -17512,7 +18048,7 @@
         },
         "https://www.leg.state.nv.us/nrs/nrs-082.html": {
             "designation": "Nev. Rev. Stat.",
-            "read_at": "2026-10-02T12:53:26-07:00",
+            "read_at": "2026-10-11T17:03:41-07:00",
             "sections": {
                 "82.006": {
                     "heading": "NRS 82.006 Definitions. As used in this chapter, unless the context otherwise requires, the words and terms defined in NRS 82.011 to 82.041,",
@@ -17560,8 +18096,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:53:26-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:03:41-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.051": {
                     "heading": "NRS 82.051 Applicability of chapter; effect of chapter on corporations existing before October 1, 1991. 1. This chapter applies to the follo",
@@ -17609,8 +18147,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:53:27-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:03:42-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.063": {
                     "heading": "NRS 82.063 Election of board of directors of expired corporation to accept chapter: Eligibility; procedure; date of corporate existence. 1. ",
@@ -17658,8 +18198,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:53:28-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:03:45-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.076": {
                     "heading": "NRS 82.076 Effect of amendment or repeal of chapter; chapter is part of corporation’s charter. Every corporation created under this chapter,",
@@ -17762,8 +18304,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:53:32-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:03:47-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.081": {
                     "heading": "NRS 82.081 Filing requirements; prohibition against establishment of nonprofit corporation for certain illegal purposes. 1. One or more natu",
@@ -17866,8 +18410,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:53:37-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:03:49-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.106": {
                     "heading": "NRS 82.106 Articles of incorporation: Prohibited names and businesses; approval or certification required before filing of certain articles ",
@@ -17915,8 +18461,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:53:38-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:03:50-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.136": {
                     "heading": "NRS 82.136 Restrictions: Issuance of stock; pecuniary gain of members; distributions. 1. A corporation must not have or issue shares of stoc",
@@ -18074,8 +18622,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:53:46-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:03:52-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.186": {
                     "heading": "NRS 82.186 Right of members and directors to inspect and copy records; denial of inspection; civil liability; defense to action for penaltie",
@@ -18178,8 +18728,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:53:49-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:03:54-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.193": {
                     "heading": "NRS 82.193 Registered agent required; applicable law regarding registered agent and registered office; applicable law regarding annual list ",
@@ -18282,8 +18834,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:53:52-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:03:55-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.221": {
                     "heading": "NRS 82.221 Directors and officers: Exercise of powers and performance of duties; personal liability. 1. Directors and officers shall exercis",
@@ -18327,12 +18881,35 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "fiduciary/business_judgment": {
+                            "verdict": "proposed",
+                            "reason": "Allows directors and officers to rely on information from reliable persons and requires clear and convincing evidence to find a failure of good faith, which protects their decisions.",
+                            "at": "2026-10-11T17:04:00-07:00"
+                        },
+                        "fiduciary/due_diligence": {
+                            "verdict": "proposed",
+                            "reason": "Sets when directors and officers may rely on reports, opinions and financial data from employees, counsel, accountants or committees, and removes that reliance when they know it is unwarranted.",
+                            "at": "2026-10-11T17:04:00-07:00"
+                        },
+                        "fiduciary/liability_exposure": {
+                            "verdict": "proposed",
+                            "reason": "Bars actions against directors and officers for failure of due care unless intentional misconduct, fraud or knowing violation of law is shown, and lets the articles impose greater liability.",
+                            "at": "2026-10-11T17:04:00-07:00"
+                        },
+                        "fiduciary/standard_of_care": {
+                            "verdict": "proposed",
+                            "reason": "Requires directors and officers to exercise their powers in good faith and with a view to the interests of the corporation.",
+                            "at": "2026-10-11T17:04:00-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:53:54-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:03:57-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.226": {
                     "heading": "NRS 82.226 Restrictions on transactions involving interested directors or officers; compensation of directors. 1. No contract or other trans",
@@ -18435,8 +19012,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:53:58-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:04:00-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.271": {
                     "heading": "NRS 82.271 Meetings of board of directors or delegates: Quorum; consent to action taken without meeting; alternative means for participating",
@@ -18643,8 +19222,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:54:06-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:04:02-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.442": {
                     "heading": "NRS 82.442 Dissolution of corporation whose charter has been revoked without additional fees and penalties; regulations. 1. The Secretary of",
@@ -18692,8 +19273,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:54:08-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:04:05-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.451": {
                     "heading": "NRS 82.451 Voluntary dissolution by directors and members or by directors alone; directors to act as trustees for liquidation and winding up",
@@ -18741,8 +19324,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:54:10-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:04:07-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.456": {
                     "heading": "NRS 82.456 Dissolved corporations: Rights and liabilities of corporation and its directors, trustees, receivers, officers, members and credi",
@@ -18790,8 +19375,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:54:11-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:04:08-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.461": {
                     "heading": "NRS 82.461 Dissolved corporations: Duties of person appointed or authorized to act in liquidation. The directors, trustees, receivers or tho",
@@ -18839,8 +19426,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:54:12-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:04:10-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.471": {
                     "heading": "NRS 82.471 Application of creditors or members of insolvent corporation for injunction and appointment of receiver or trustee; powers and du",
@@ -18888,8 +19477,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:54:13-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:04:11-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.481": {
                     "heading": "NRS 82.481 Authority of court to reconvey property back to or dissolve corporation. The district court may reconvey the property of the corp",
@@ -18986,8 +19577,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:54:16-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:04:13-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.523": {
                     "heading": "NRS 82.523 Annual list: Filing requirements; fees; powers and duties of Secretary of State; regulations. 1. Each foreign nonprofit corporati",
@@ -19035,8 +19628,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:54:18-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:04:15-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.5234": {
                     "heading": "NRS 82.5234 Penalty for failure to comply with requirements for qualification; enforcement; regulations. 1. Every foreign nonprofit corporat",
@@ -19084,8 +19679,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:54:19-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:04:16-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.5239": {
                     "heading": "NRS 82.5239 Defaulting corporations: Reinstatement or revival under old or new name; regulations. 1. Except as otherwise provided in subsect",
@@ -19133,8 +19730,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:54:21-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:04:17-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.524": {
                     "heading": "NRS 82.524 Renewal or revival of right to transact business: Procedure; fee; certificate as evidence; status of corporation. 1. A foreign no",
@@ -19182,8 +19781,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:54:22-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:04:19-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.533": {
                     "heading": "NRS 82.533 Procedure to submit replacement page to Secretary of State before actual filing of record. An incorporator or officer of a corpor",
@@ -19280,8 +19881,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:54:25-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:04:20-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.536": {
                     "heading": "NRS 82.536 Attorney General: Examination of corporate affairs; powers of enforcement. [Effective through June 30, 2027.] 1. A corporation fo",
@@ -19329,8 +19932,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:54:26-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:04:22-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.546": {
                     "heading": "NRS 82.546 Renewal or revival of charter: Procedure; fee; certificate as evidence. 1. Except as otherwise provided in NRS 82.183, any corpor",
@@ -19378,8 +19983,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:54:28-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:04:24-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.046": {
                     "heading": "NRS 82.046 Construction of chapter. General terms and powers given in this chapter are not restricted by the use of special terms, or by any",
@@ -19531,8 +20138,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:54:33-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:04:25-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.066": {
                     "heading": "NRS 82.066 Election of existing and expired corporation to accept chapter: Effect. Upon filing a certificate of acceptance, the election of ",
@@ -19580,8 +20189,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:54:34-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:04:28-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.071": {
                     "heading": "NRS 82.071 Limitations on eligibility to organize under chapter. 1. An insurance company may be organized under this chapter, but such a cor",
@@ -19629,8 +20240,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:54:36-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:04:30-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.086": {
                     "heading": "NRS 82.086 Articles of incorporation: Required provisions. The articles of incorporation must set forth: 1. The name of the corporation. A n",
@@ -19733,8 +20346,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:54:41-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:04:32-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.101": {
                     "heading": "NRS 82.101 Name of corporation: Reservation; injunctive relief. 1. The Secretary of State, when requested to do so, shall reserve, for a per",
@@ -19782,8 +20397,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:54:42-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:04:33-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.111": {
                     "heading": "NRS 82.111 Commencement of corporate existence. 1. Upon the filing of the articles of incorporation pursuant to NRS 82.081 and the payment o",
@@ -19831,8 +20448,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:54:43-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:04:35-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.116": {
                     "heading": "NRS 82.116 Acceptable evidence of incorporation. A copy of any articles of incorporation filed pursuant to this chapter, and certified by th",
@@ -19925,12 +20544,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "corp_structure/governing_hierarchy": {
+                            "verdict": "proposed",
+                            "reason": "Bylaws may be made only if not inconsistent with U.S. or Nevada law, and corporate powers must not conflict with the chapter or the corporation's purposes.",
+                            "at": "2026-10-11T17:04:40-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:54:47-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:04:37-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.126": {
                     "heading": "NRS 82.126 Adoption and use of corporate seal or stamp. 1. Every corporation, by virtue of its existence as such, may adopt and use a common",
@@ -20027,8 +20654,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:54:52-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:04:40-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.196": {
                     "heading": "NRS 82.196 Board of directors or trustees: Number and qualifications of members. Every corporation must be managed by a board of directors o",
@@ -20072,12 +20701,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "election/candidate_eligibility": {
+                            "verdict": "proposed",
+                            "reason": "Requires directors to be at least 18, allows non-member directors unless the articles provide otherwise, and lets the articles or bylaws specify who chooses directors.",
+                            "at": "2026-10-11T17:04:44-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:54:55-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:04:42-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.201": {
                     "heading": "NRS 82.201 Board of directors or trustees: General powers. 1. Subject only to such limitations as may be provided by this chapter, or the ar",
@@ -20180,8 +20817,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:54:58-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:04:44-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.211": {
                     "heading": "NRS 82.211 Officers of corporation: Selection; terms; duties. 1. Every corporation must have a president or a chair of the board, a secretar",
@@ -20229,8 +20868,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:54:59-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:04:46-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.216": {
                     "heading": "NRS 82.216 Authority of directors and representatives of corporation. 1. The statement in the articles or bylaws of the objects, purposes, p",
@@ -20278,8 +20919,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:55:01-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:04:48-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.236": {
                     "heading": "NRS 82.236 Transfer of membership. 1. Except as otherwise provided in the articles or bylaws, a member of a corporation may not transfer a m",
@@ -20436,8 +21079,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:55:05-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:04:49-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.251": {
                     "heading": "NRS 82.251 Expulsion of member; suspension or termination of membership. 1. A member may not be expelled or suspended, and a membership may ",
@@ -20738,12 +21383,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "election/timeline": {
+                            "verdict": "proposed",
+                            "reason": "Requires directors or delegates to be chosen at the annual meeting held as set by the bylaws, or at a special meeting called for that purpose if not elected then.",
+                            "at": "2026-10-11T17:04:52-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:55:16-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:04:51-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.291": {
                     "heading": "NRS 82.291 Meetings of members or delegates: Quorum. Unless otherwise provided in the articles or bylaws, a quorum for a meeting of members ",
@@ -20846,8 +21499,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:55:19-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:04:52-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.301": {
                     "heading": "NRS 82.301 Effect of failure to elect director on designated day. If the directors are not elected on the day designated for the purpose, th",
@@ -20944,8 +21599,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:55:21-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:04:54-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.321": {
                     "heading": "NRS 82.321 Members’ proxies. 1. At any meeting of the members of any corporation, any member may designate another person or persons to act ",
@@ -20993,8 +21650,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:55:23-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:04:56-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.326": {
                     "heading": "NRS 82.326 Action of members by written ballot in lieu of meeting. 1. Except as otherwise provided in subsection 5 and unless prohibited or ",
@@ -21098,12 +21757,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "election/ballot_requirements": {
+                            "verdict": "proposed",
+                            "reason": "Lets articles or bylaws provide for cumulative voting in director elections, and requires a member to give the president or secretary notice before the vote to use it.",
+                            "at": "2026-10-11T17:05:01-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:55:27-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:04:57-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.336": {
                     "heading": "NRS 82.336 Delegates and members: Special meetings; notices. 1. A corporation having members entitled to vote on the matter involved must ho",
@@ -21255,8 +21922,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:55:31-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:05:01-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.351": {
                     "heading": "NRS 82.351 Amendment of articles: Scope of amendments. 1. A corporation whose directors have held a first meeting or which has members who a",
@@ -21304,8 +21973,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:55:33-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:05:02-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.356": {
                     "heading": "NRS 82.356 Amendment of articles: Procedure. 1. Except as otherwise provided in NRS 77.340, each amendment adopted pursuant to the provision",
@@ -21353,8 +22024,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:55:35-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:05:04-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.371": {
                     "heading": "NRS 82.371 Restatement of articles. 1. A corporation may restate, or amend and restate, in a single certificate the entire text of its artic",
@@ -21402,8 +22075,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:55:37-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:05:07-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.436": {
                     "heading": "NRS 82.436 Sale, lease or exchange of assets: Authority; procedure. 1. Every corporation may, by action taken at a meeting of its board of d",
@@ -21447,12 +22122,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "election/quorum": {
+                            "verdict": "proposed",
+                            "reason": "A sale, lease or exchange of all assets needs a member vote in which a majority of a quorum of the voting power votes in favor, and the articles may require a larger proportion.",
+                            "at": "2026-10-11T17:05:11-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:55:38-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:05:08-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.446": {
                     "heading": "NRS 82.446 Voluntary dissolution at request of members. 1. A corporation may be dissolved and its affairs wound up voluntarily by the writte",
@@ -21598,8 +22281,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:55:42-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:05:11-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.486": {
                     "heading": "NRS 82.486 Involuntary dissolution: Authority and grounds for application. 1. The persons described in subsections 2 and 3 may apply to the ",
@@ -21647,8 +22332,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:55:44-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:05:12-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.496": {
                     "heading": "NRS 82.496 Involuntary dissolution: General powers of court. In an action for dissolution, the district court may: 1. Send for and examine p",
@@ -21745,8 +22432,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:55:46-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:05:14-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.506": {
                     "heading": "NRS 82.506 Presentation of creditors’ claims; examination of creditors and witnesses. Every claim against a corporation for which a receiver",
@@ -21892,8 +22581,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:55:52-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:05:15-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.521": {
                     "heading": "NRS 82.521 Employees’ liens for wages. 1. When a corporation becomes insolvent or is dissolved, the employees performing labor or service in",
@@ -22039,8 +22730,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:55:56-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:05:17-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.5235": {
                     "heading": "82.5235. The written notice: (a) Must include a statement indicating the amount of the filing fee, penalties incurred and costs remaining un",
@@ -22088,8 +22781,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:55:57-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:05:18-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.5236": {
                     "heading": "NRS 82.5236 Defaulting corporations: Duties of Secretary of State. 1. The Secretary of State shall notify, by providing written notice to it",
@@ -22186,8 +22881,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:56:00-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:05:20-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.525": {
                     "heading": "NRS 82.525 Form required for filing of records. 1. Each record filed with the Secretary of State pursuant to this chapter must be on or acco",
@@ -22235,8 +22932,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:56:01-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:05:21-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.526": {
                     "heading": "NRS 82.526 Corporate records: Microfilming; imaging; return. The Secretary of State may microfilm or image any record which is filed in the ",
@@ -22443,11 +23142,12 @@
             }
         },
         "https://red.nv.gov/uploadedfiles/rednvgov/Content/CIC/Manual/CIC_Manual.pdf": {
-            "read_at": "2026-10-06T18:31:32-07:00",
+            "read_at": "2026-10-11T17:05:26-07:00",
             "designation": "Nev. Rev. Stat.",
             "sections": [],
             "too_few": 1,
-            "contents_checked": true
+            "contents_checked": true,
+            "reader": 2
         },
         "https://www.leg.state.nv.us/nac/NAC-082.html": {
             "designation": "Nev. Rev. Stat.",
@@ -22797,6 +23497,11 @@
                     }
                 }
             }
+        },
+        "https://www.leg.state.nv.us/division/legal/lawlibrary/nrs/NRS-082.html": {
+            "designation": "Nev. Rev. Stat.",
+            "read_at": "2026-10-11T17:05:25-07:00",
+            "sections": []
         }
     }
 }

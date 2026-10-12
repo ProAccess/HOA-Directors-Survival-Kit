@@ -3,7 +3,7 @@
     "jurisdiction_label": "United States \u2014 Michigan",
     "version": "0.5",
     "effective_date": "",
-    "last_verified": "2026-10-09T14:15:44-07:00",
+    "last_verified": "2026-10-11T16:57:59-07:00",
     "next_review_due": "2028-01-01",
     "sources": [
         {
@@ -7482,6 +7482,84 @@
             "admission_replaced": null,
             "folded_into": null,
             "authority_tier": "official"
+        },
+        {
+            "citation": "MCL \u00a7 450.2251",
+            "url": "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-Act-162-of-1982.pdf",
+            "last_verified": "2026-10-11T16:57:59-07:00",
+            "last_change_check": "2026-10-11T16:57:59-07:00",
+            "last_verified_method": "",
+            "content_hash": "23625649f1473d1df14954cf2cf3151cc1c3af6484726953c24b160cd84a7f35",
+            "notes": "Found by reading the whole document at www.legislature.mi.gov.",
+            "topic_keys": [
+                "corp_structure/entity_type"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-11T16:57:59-07:00",
+            "topic_discovery": {
+                "corp_structure/entity_type": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: MCL 450.2251 is part of Michigan's Nonprofit Corporation Act and says a corporation may be formed for lawful purposes not involving pecuniary gain for its officers, directors, or members. That addresses the entity type and classification of nonprofit corporations, which is how HOAs are commonly organized. It does not mention HOAs or mutual benefit corporations by name."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-11T16:57:59-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-11T16:57:59-07:00",
+                        "verified_url": "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-Act-162-of-1982.pdf",
+                        "content_hash": "23625649f1473d1df14954cf2cf3151cc1c3af6484726953c24b160cd84a7f35",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "MCL \u00a7 450.2251",
+                        "sections_observed": [
+                            "450.2251"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "450.2251 Corporate purposes; conduct of lawful activities during war or national emergency. Sec. 251. (1) A corporation may be formed under this act for any lawful purposes not involving pecuniary gain or profit for its officers, directors, shareholders, or members, other than a purpose for which a corporation may be formed under any other statute of this state and that statute expressly prohibits",
+                        "topic_match": "yes",
+                        "topic_match_reason": "MCL 450.2251 is part of Michigan's Nonprofit Corporation Act and says a corporation may be formed for lawful purposes not involving pecuniary gain for its officers, directors, or members. That addresses the entity type and classification of nonprofit corporations, which is how HOAs are commonly orga"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-11T16:57:59-07:00",
+            "link_content_hash": "23625649f1473d1df14954cf2cf3151cc1c3af6484726953c24b160cd84a7f35",
+            "link_url_status": {
+                "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-Act-162-of-1982.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-11T16:57:59-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
         }
     ],
     "topic_status": {
@@ -7570,18 +7648,18 @@
             "attempts": 1
         },
         "corp_structure/entity_type": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Mich. Admin. Code R. 559.502(1) (Condominium Act administrative rules, Part 5, Bylaws in a Master Deed)",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.legislature.mi.gov.",
+            "citation_proposed": "MCL \u00a7 450.2251",
+            "authority_tier": "official",
             "fallback_recommendation": "",
-            "candidates_tried": 8,
+            "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-10-09T13:47:41-07:00",
-            "recheck_after": "2026-11-08T12:47:41-08:00",
-            "attempts": 2
+            "checked_at": "2026-10-11T16:57:59-07:00",
+            "recheck_after": "2026-11-10T15:57:59-08:00",
+            "attempts": 3
         },
         "corp_structure/governing_hierarchy": {
             "status": "admitted",
@@ -7985,7 +8063,7 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-10-09T14:29:19-07:00",
+        "checked_at": "2026-10-11T16:58:04-07:00",
         "healthy": true
     },
     "topic_basis": {

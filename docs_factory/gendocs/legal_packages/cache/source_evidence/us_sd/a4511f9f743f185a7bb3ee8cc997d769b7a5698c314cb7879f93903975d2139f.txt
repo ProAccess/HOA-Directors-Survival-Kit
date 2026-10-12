@@ -1,0 +1,70 @@
+47-23-21. Meetings by teleconference.Meetings of the board of directors, regular or special, may be held either within or without this state, and upon such notice as the bylaws may prescribe. Attendance of a director at any meeting shall constitute a waiver of notice of such meeting except where a director attends a meeting for the express purpose of objecting to the transaction of any business because the meeting is not lawfully called or convened. Neither the business to be transacted at, nor the purpose of, any regular or special meeting of the board of directors need be specified in the notice or waiver of notice of such meeting.Unless restricted by the articles of incorporation or bylaws, members of the board of directors or any committee designated by the board of directors may participate in a meeting of such board or committee by means of teleconference or similar communications equipment which allows all persons participating in the meeting to hear each other at the same time. Participation by a board or committee member in a teleconference constitutes presence in person at a meeting. Source: SL 1965, ch 24, § 24; SL 1997, ch 257, § 3.SDLRC - Codified Law 47-23 - NONPROFIT CORPORATIONS--MEMBERS, DIRECTORS, OFFICERS AND AGENTS span { white-space: pre-wrap; }
+p.s2069321Normal {
+margin-top: 0;
+margin-bottom: 0;
+text-align: justify;
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+line-height: 108%;
+margin-left: 0;
+margin-right: 0;
+}
+span.s2069321SENU {
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+font-style: normal;
+font-weight: bold;
+margin: 0;
+padding: 0;
+}
+span.s2069321CL {
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+font-style: normal;
+font-weight: bold;
+margin: 0;
+padding: 0;
+}
+p.s2069321Normal-000000 {
+margin-top: 0;
+margin-bottom: 0;
+text-indent: 0.50in;
+text-align: justify;
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+line-height: 108%;
+margin-left: 0;
+margin-right: 0;
+}
+span.s2069321DefaultParagraphFont {
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+font-style: normal;
+font-weight: normal;
+margin: 0;
+padding: 0;
+}
+span.s2069321000001 {
+font-size: 12pt;
+font-style: normal;
+font-weight: normal;
+margin: 0;
+padding: 0;
+}
+span.s2069321SCL {
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+font-style: normal;
+font-weight: bold;
+margin: 0;
+padding: 0;
+}
+span.s2069321SCL-000002 {
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+font-style: normal;
+font-weight: normal;
+margin: 0;
+padding: 0;
+}
+47-23-22. Committees--Authority and function--Responsibility of board of directors.If the articles of incorporation or the bylaws so provide, the board of directors may designate one or more committees each of which shall consist of one or more directors and such additional members as specified in the resolution which such additional members need not be a director or member of the nonprofit corporation, or resident of the state. Such committees, to the extent provided in the articles of incorporation or in the bylaws of the corporation, shall have and exercise the authority or function of the board of directors in the management of the corporation. The designation of such committees and the delegation thereto of authority shall not operate to relieve the board of directors, or any individual director of any responsibility imposed upon it or any individual director by law except those responsibilities related to the authority or function the committee is authorized to exercise. Other committees not having and exercising the authority of the board of directors in the management of the corporation may be designated by a resolution adopted by a majority of the directors present at a meeting at which a quorum is present. Members of committees created under this section have the same rights of indemnification and immunity as are provided to the board of directors in chapters 47-22 to 47-28, inclusive, unless otherwise provided in the articles of incorporati

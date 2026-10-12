@@ -3,7 +3,7 @@
     "jurisdiction_label": "United States \u2014 Delaware",
     "version": "0.4",
     "effective_date": "",
-    "last_verified": "2026-10-05T14:28:22-07:00",
+    "last_verified": "2026-10-11T21:00:41-07:00",
     "next_review_due": "2028-01-01",
     "sources": [
         {
@@ -748,16 +748,17 @@
             "citation": "25 Del. C. \u00a7 81-324 (Adoption of budget), Delaware Uniform Common Interest Ownership Act",
             "url": "https://delcode.delaware.gov/title25/c081/sc03",
             "last_verified": "2026-10-05T14:23:32-07:00",
-            "last_change_check": "2026-10-05T14:23:32-07:00",
+            "last_change_check": "2026-10-11T21:00:41-07:00",
             "last_verified_method": "ai",
             "content_hash": "97fa1c8c31810fe04587c40eac61d25e1415e14e0bbdfb25a88252a7308c1474",
             "notes": "Section 81-324 requires the executive board to prepare a proposed budget at least annually. Within 30 days after adopting a proposed budget (after declarant control), the board must give all unit owners a summary. The summary must cover reserves and the basis on which they are calculated and funded. The board must also set an owner ratification meeting 14 to 60 days after the summary. Notice of an emergency special assessment must be given promptly. This covers only the annual and assessment disclosures. Owner-requested disclosures fall under 25 Del. C. \u00a7 81-318 (Association records): records are open to unit owners for examination and copying on 5 days' written notice. I retrieved only search snippets of \u00a7 81-318, on Justia and FindLaw, and did not open it in full. I could not retrieve the official delcode.delaware.gov page for \u00a7 81-324. The official subchapter page (https://delcode.delaware.gov/title25/c081/sc03) appeared in results, but only the text of \u00a7\u00a7 81-301 and 81-302 was visible. The URL given is therefore a code-publisher (Justia) page, and the FindLaw page is an alternate. Resale disclosures are excluded per the topic.",
             "topic_keys": [
+                "assessments/special_assessment_procedures",
                 "disclosures/general_disclosures"
             ],
             "admission_status": "admitted",
-            "discovery_confidence": 0.6,
-            "discovered_at": "2026-09-30T10:15:39-07:00",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-11T21:00:41-07:00",
             "topic_discovery": {
                 "disclosures/general_disclosures": {
                     "confidence": 0.6,
@@ -804,17 +805,46 @@
                             "reason": ""
                         }
                     ]
+                },
+                "assessments/special_assessment_procedures": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: Subsections (b) and (c) of 25 Del. C. \u00a7 81-324 cover special assessments: the board proposes a budget requiring one, owners ratify it or reject it by majority vote, and a unanimous board vote can make an emergency assessment effective immediately. This matches the topic of special assessment authority, process, limits and member-vote triggers."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-11T21:00:41-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-11T21:00:41-07:00",
+                        "verified_url": "https://delcode.delaware.gov/title25/c081/sc03",
+                        "content_hash": "97fa1c8c31810fe04587c40eac61d25e1415e14e0bbdfb25a88252a7308c1474",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "25 Del. C. \u00a7 81-324",
+                        "sections_observed": [
+                            "81-324"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2188,
+                        "excerpt_opening": "\u00a7 81-324. Adoption of budget. (a) The executive board shall, at least annually, prepare a proposed budget for the common interest community. In a condominium or cooperative, the proposed budget shall include a line item for any required funding of a repair and replacement reserve. Within 30 days after adoption of any proposed budget after the period of declarant control, the executive board shall ",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Subsections (b) and (c) of 25 Del. C. \u00a7 81-324 cover special assessments: the board proposes a budget requiring one, owners ratify it or reject it by majority vote, and a unanimous board vote can make an emergency assessment effective immediately. This matches the topic of special assessment authori"
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-05T14:20:21-07:00",
+            "link_checked_at": "2026-10-11T21:00:41-07:00",
             "link_content_hash": "97fa1c8c31810fe04587c40eac61d25e1415e14e0bbdfb25a88252a7308c1474",
             "link_url_status": {
                 "https://delcode.delaware.gov/title25/c081/sc03": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-05T14:20:25-07:00"
+                    "checked_at": "2026-10-11T21:00:41-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -2956,18 +2986,18 @@
             "attempts": 1
         },
         "assessments/special_assessment_procedures": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified. No code publisher carrying this state's code could be found either, so this was recorded and will not be retried.",
-            "citation_proposed": "25 Del. C. \u00a7 81-324 (Adoption of budget), subsections (b) and (c), which cover special assessments",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at delcode.delaware.gov.",
+            "citation_proposed": "25 Del. C. \u00a7 81-324",
+            "authority_tier": "official",
             "fallback_recommendation": "",
-            "candidates_tried": 8,
+            "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-30T10:14:39-07:00",
-            "recheck_after": "2026-10-30T10:14:39-07:00",
-            "attempts": 1
+            "checked_at": "2026-10-11T21:00:41-07:00",
+            "recheck_after": "2026-11-10T20:00:41-08:00",
+            "attempts": 2
         },
         "corp_structure/entity_type": {
             "status": "admitted",
@@ -3385,7 +3415,7 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-10-05T14:20:19-07:00",
+        "checked_at": "2026-10-11T21:02:18-07:00",
         "healthy": true
     },
     "topic_basis": {

@@ -35,7 +35,7 @@
         },
         "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/678eab109685d1670e72894b/1737403152579/RI+Condo+Act+10.24.pdf": {
             "designation": "R.I. Gen. Laws",
-            "read_at": "2026-10-04T10:26:35-07:00",
+            "read_at": "2026-10-11T21:52:04-07:00",
             "sections": {
                 "34-36.1-1.12": {
                     "heading": "§ 34-36.1-1.12. Remedies to be liberally administered (a) The remedies provided by this chapter shall be liberally administered to the end t",
@@ -132,8 +132,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T10:26:37-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:52:04-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "34-36.1-2.21": {
                     "heading": "§ 34-36.1-2.21. Merger or consolidation of condominiums (a) Any two (2) or more condominiums, by agreement of the unit owners as provided in",
@@ -181,8 +183,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T10:26:39-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:52:06-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "34-36.1-3.21": {
                     "heading": "§ 34-36.1-3.21. Foreclosure of condominium lien (a) (1) If a condominium unit owner shall default in the payment of any assessment, fine, or",
@@ -230,8 +234,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T10:26:40-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:52:07-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "34-36.1-4.17": {
                     "heading": "§ 34-36.1-4.17. Effect of violations on rights of action-Attorney’s fees If a declarant or any other person subject to this chapter fails to",
@@ -377,8 +383,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T10:26:48-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:52:10-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "34-36.1-1.03": {
                     "heading": "§ 34-36.1-1.03. Definitions In the declaration and bylaws, unless specifically provided otherwise or the context otherwise requires, and in ",
@@ -426,8 +434,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T10:26:50-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:52:14-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "34-36.1-1.04": {
                     "heading": "§ 34-36.1-1.04. Variation by agreement Except as expressly provided in this chapter, provisions of this chapter may not be varied by agreeme",
@@ -530,8 +540,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T10:26:55-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:52:16-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "34-36.1-1.06": {
                     "heading": "§ 34-36.1-1.06. Applicability of local ordinances, regulations, and building codes A zoning, subdivision, building code, or other real estat",
@@ -628,8 +640,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T10:26:58-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:52:18-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "34-36.1-1.08": {
                     "heading": "§ 34-36.1-1.08. Supplemental general principles of law applicable The principles of law and equity, including the law of corporations and un",
@@ -775,8 +789,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T10:27:03-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:52:20-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "34-36.1-1.11": {
                     "heading": "§ 34-36.1-1.11. Obligation of good faith Every contract or duty governed by this chapter imposes an obligation of good faith in its performa",
@@ -873,8 +889,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T10:27:08-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:52:21-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "34-36.1-2.02": {
                     "heading": "§ 34-36.1-2.02. Unit boundaries Except as provided by the declaration: (1) If walls, floors or ceilings are designated as boundaries of a un",
@@ -922,8 +940,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T10:27:11-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:52:23-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "34-36.1-2.03": {
                     "heading": "§ 34-36.1-2.03. Construction and validity of declaration and bylaws (a) All provisions of the declaration and bylaws are severable, except a",
@@ -1075,8 +1095,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T10:27:17-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:52:25-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "34-36.1-2.06": {
                     "heading": "§ 34-36.1-2.06. Leasehold condominiums (a) Any lease the expiration or termination of which may terminate the condominium or reduce its size",
@@ -1124,8 +1146,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T10:27:18-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:52:27-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "34-36.1-2.08": {
                     "heading": "§ 34-36.1-2.08. Limited common elements (a) Except for the limited common elements described in § 34-36.1-2.02(2) and (4), the declaration s",
@@ -1173,8 +1197,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T10:27:20-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:52:28-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "34-36.1-2.09": {
                     "heading": "§ 34-36.1-2.09. Plats and plans (a) Plats and plans are a part of the declaration. Separate plats and plans are not required by this chapter",
@@ -1222,8 +1248,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T10:27:22-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:52:30-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "34-36.1-2.10": {
                     "heading": "§ 34-36.1-2.10. Exercise of development rights (a) To exercise any development right reserved under § 34-36.1-2.05(a)(8), the declarant shal",
@@ -1271,8 +1299,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T10:27:23-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:52:32-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "34-36.1-2.11": {
                     "heading": "§ 34-36.1-2.11. Alterations of units Subject to the provisions of the declaration and other provisions of law, a unit owner: (1) May make an",
@@ -1375,8 +1405,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T10:27:28-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:52:33-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "34-36.1-2.13": {
                     "heading": "§ 34-36.1-2.13. Subdivisions of units (a) If the declaration expressly so permits, a unit may be subdivided into two (2) or more units. Subj",
@@ -1424,8 +1456,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T10:27:29-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:52:35-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "34-36.1-2.14": {
                     "heading": "§ 34-36.1-2.14. Easement for encroachments To the extent that any unit or common element encroaches on any other unit or common element, a v",
@@ -1522,8 +1556,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T10:27:33-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:52:37-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "34-36.1-2.16": {
                     "heading": "§ 34-36.1-2.16. Easement rights Subject to the provisions of the declaration, a declarant has an easement through the common elements as may",
@@ -1620,8 +1656,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T10:27:36-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:52:39-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "34-36.1-2.18": {
                     "heading": "§ 34-36.1-2.18. Termination of a condominium (a) Except in the case of a taking of all the units by eminent domain § 34-36.1-1.07, a condomi",
@@ -1669,8 +1707,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T10:27:38-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:52:42-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "34-36.1-2.19": {
                     "heading": "§ 34-36.1-2.19. Rights of secured lenders The declaration may require that all or a specified number or percentage of the mortgagees or bene",
@@ -1718,8 +1758,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T10:27:40-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:52:44-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "34-36.1-2.20": {
                     "heading": "§ 34-36.1-2.20. Master associations (a) If the declaration for a condominium provides that any of the powers described in § 34-36.1-3.02 are",
@@ -2017,8 +2059,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T10:27:59-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:52:47-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "34-36.1-3.05": {
                     "heading": "§ 34-36.1-3.05. Termination of contracts and leases of declarant If entered into before the executive board elected by the unit owners pursu",
@@ -2066,8 +2110,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T10:28:01-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:52:49-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "34-36.1-3.06": {
                     "heading": "§ 34-36.1-3.06. Bylaws (a) The bylaws of the association must provide for: (1) The number of members of the executive board and the titles o",
@@ -2111,12 +2157,25 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "corp_structure/governing_hierarchy": {
+                            "verdict": "proposed",
+                            "reason": "Bylaws may cover other matters only 'subject to the provisions of the declaration', which places the declaration above the bylaws.",
+                            "at": "2026-10-11T21:52:57-07:00"
+                        },
+                        "rules/amendment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Rules referenced in the declaration or bylaws, and their amendments, must be recorded in the land evidence records and certified by two executive board members.",
+                            "at": "2026-10-11T21:52:57-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T10:28:03-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:52:52-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "34-36.1-3.07": {
                     "heading": "§ 34-36.1-3.07. Upkeep of condominium (a) Except to the extent provided by the declaration, subsection (b), or § 34-36.13.l3(h), the associa",
@@ -2164,8 +2223,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T10:28:07-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:52:57-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "34-36.1-3.08": {
                     "heading": "§ 34-36.1-3.08. Meetings A meeting of the association must be held at least once each year. Special meetings of the association may be calle",
@@ -2323,8 +2384,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T10:28:13-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:52:59-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "34-36.1-3.11": {
                     "heading": "§ 34-36.1-3.11. Tort and contract liability Neither the association nor any unit owner except the declarant is liable for that declarant’s t",
@@ -2432,8 +2495,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T10:28:20-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:53:01-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "34-36.1-3.13": {
                     "heading": "§ 34-36.1-3.13. Insurance (a) Commencing not later than the time of the first conveyance of a unit to a person other than a declarant, the a",
@@ -2477,12 +2542,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "If required property or liability insurance is not reasonably available, the association must promptly notify all unit owners by hand delivery or prepaid mail.",
+                            "at": "2026-10-11T21:53:06-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T10:28:22-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:53:03-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "34-36.1-3.14": {
                     "heading": "§ 34-36.1-3.14. Surplus funds Unless otherwise provided in the declaration, any surplus funds of the association remaining after payment of ",
@@ -2694,8 +2767,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T10:28:33-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:53:06-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "34-36.1-3.18": {
                     "heading": "§ 34-36.1-3.18. Association records The association shall keep financial records sufficiently detailed to enable the association to comply w",
@@ -2798,8 +2873,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T10:28:37-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:53:08-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "34-36.1-3.20": {
                     "heading": "§ 34-36.1-3.20. Enforcement of declaration, by-laws and rules (a) An executive board may impose and assess fines against a unit owner as a m",
@@ -3013,12 +3090,25 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "Requires the declarant's public offering statement to disclose the budget, governing documents, fees, liens, warranties, pending suits and the purchaser's 10-day cancellation right.",
+                            "at": "2026-10-11T21:53:14-07:00"
+                        },
+                        "reserves/disclosures": {
+                            "verdict": "proposed",
+                            "reason": "Requires the projected budget given to purchasers to include reserve amounts and life-span and cost itemization for roofs, roadways, exterior wood surfaces, decks and mulch.",
+                            "at": "2026-10-11T21:53:14-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T10:28:48-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:53:10-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "34-36.1-4.04": {
                     "heading": "§ 34-36.1-4.04. Public offering statement-Condominiums subject to development rights If the declaration provides that a condominium is subje",
@@ -3396,8 +3486,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T10:29:10-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:53:14-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "34-36.1-4.12": {
                     "heading": "§ 34-36.1-4.12. Conversion buildings (a) A declarant of a condominium containing conversion buildings, and any person in the business of sel",
@@ -3445,8 +3537,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T10:29:12-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:53:16-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "34-36.1-4.13": {
                     "heading": "§ 34-36.1-4.13. Express warranties of quality (a) Express warranties made by any seller to a purchaser of a unit, if relied upon by the purc",
@@ -3494,8 +3588,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T10:29:14-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:53:18-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "34-36.1-4.14": {
                     "heading": "§ 34-36.1-4.14. Implied warranties of quality (a) A declarant and any person in the business of selling real estate for his or her own accou",
@@ -3543,8 +3639,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T10:29:16-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:53:19-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "34-36.1-4.15": {
                     "heading": "§ 34-36.1-4.15. (e) For purposes of this section, improvements made or contracted for by an affiliate of a declarant are made or contracted ",
@@ -3592,8 +3690,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T10:29:17-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:53:21-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "34-36.1-4.16": {
                     "heading": "§ 34-36.1-4.16. Statute of limitations for warranties (a) A judicial proceeding for breach of any obligation arising under § 34-36.1-4.13 or",
@@ -3641,8 +3741,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T10:29:19-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:53:23-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "34-36.1-4.18": {
                     "heading": "§ 34-36.1-4.18. Labeling of promotional material If any improvement contemplated in a condominium is labeled “NEED NOT BE BUILT” on a plat o",
@@ -5708,7 +5810,7 @@
         "https://webserver.rilegislature.gov/Statutes/TITLE34/34-36.1/34-III/INDEX.htm": {
             "kind": "contents",
             "designation": "R.I. Gen. Laws",
-            "read_at": "2026-10-09T12:21:09-07:00",
+            "read_at": "2026-10-11T21:53:26-07:00",
             "contents": {
                 "34-36.1-3.01": {
                     "title": "Organization of unit owners’ association",
@@ -6663,6 +6765,57 @@
                 }
             },
             "sections": {
+                "34-36.1-3.10": {
+                    "heading": "§ 34-36.1-3.10. Voting - Proxies. (a) If only one of the multiple owners of a unit is present at a meeting of the association, that person i",
+                    "text_hash": "b765b84f57b2854a2fe898cf6b18d93447452d28",
+                    "words": 360,
+                    "first_seen": "2026-10-09T12:21:09-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:53:26-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
                 "34-36.1-3.08": {
                     "heading": "§ 34-36.1-3.08. Meetings and notice. (a) A meeting of the association must be held at least once each year. Special meetings of the associat",
                     "text_hash": "af9c24e576a281436390770e8a85a4e46e7f7a53",
@@ -6728,55 +6881,6 @@
                         "checked_at": "2026-10-09T12:21:09-07:00"
                     }
                 },
-                "34-36.1-3.10": {
-                    "heading": "§ 34-36.1-3.10. Voting - Proxies. (a) If only one of the multiple owners of a unit is present at a meeting of the association, that person i",
-                    "text_hash": "b765b84f57b2854a2fe898cf6b18d93447452d28",
-                    "words": 360,
-                    "first_seen": "2026-10-09T12:21:09-07:00",
-                    "examined": [
-                        "architectural/appeal_rights",
-                        "architectural/approval_authority",
-                        "architectural/decision_timeline",
-                        "assessments/general_and_notices",
-                        "assessments/regular_assessment_procedures",
-                        "assessments/special_assessment_procedures",
-                        "corp_structure/entity_type",
-                        "corp_structure/governing_hierarchy",
-                        "corp_structure/quasi_government",
-                        "disclosures/general_disclosures",
-                        "disclosures/resale_disclosure",
-                        "election/ballot_requirements",
-                        "election/candidate_eligibility",
-                        "election/inspector",
-                        "election/quorum",
-                        "election/timeline",
-                        "enforcement/adrs",
-                        "enforcement/due_process",
-                        "enforcement/fine_schedule",
-                        "enforcement/idrs",
-                        "fiduciary/business_judgment",
-                        "fiduciary/due_diligence",
-                        "fiduciary/duty_of_loyalty",
-                        "fiduciary/liability_exposure",
-                        "fiduciary/standard_of_care",
-                        "meetings/executive_session",
-                        "meetings/member_participation",
-                        "meetings/minutes_requirement",
-                        "meetings/notice_requirement",
-                        "meetings/virtual_meetings",
-                        "reserves/disclosures",
-                        "reserves/funding_standard",
-                        "reserves/study_requirement",
-                        "rules/amendment_procedures",
-                        "rules/enforcement_consistency"
-                    ],
-                    "topics": [],
-                    "page": {
-                        "contains": true,
-                        "reason": "",
-                        "checked_at": "2026-10-09T12:21:11-07:00"
-                    }
-                },
                 "34-36.1-3.20": {
                     "heading": "§ 34-36.1-3.20. Enforcement of declaration, by-laws and rules. (a) An executive board may impose and assess fines against a unit owner as a ",
                     "text_hash": "d6bc160be4a094468c9ab1555d7c326d5eb9ec35",
@@ -6838,6 +6942,11 @@
                     }
                 }
             }
+        },
+        "https://www.allcondolaw.com/wp-content/uploads/2022/10/RI-Condo-Act.pdf": {
+            "designation": "R.I. Gen. Laws",
+            "read_at": "2026-10-11T21:53:25-07:00",
+            "sections": []
         }
     }
 }

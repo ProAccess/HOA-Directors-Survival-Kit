@@ -3,7 +3,7 @@
     "documents": {
         "https://legislature.vermont.gov/statutes/fullchapter/27A/003": {
             "designation": "27A V.S.A.",
-            "read_at": "2026-10-06T22:51:59-07:00",
+            "read_at": "2026-10-11T22:08:02-07:00",
             "sections": {
                 "3-101": {
                     "heading": "§ 3-101. Organization of unit owners’ association A unit owners’ association shall be organized no later than the date the first unit in the",
@@ -241,8 +241,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T22:52:08-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:08:03-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "3-105": {
                     "heading": "§ 3-105. Termination of contracts and leases of declarant (a) Within two years after the executive board elected by the unit owners pursuant",
@@ -290,8 +292,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T22:52:10-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:08:05-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "3-106": {
                     "heading": "§ 3-106. Bylaws (a) The bylaws of the association shall: (1) provide the number of members of the executive board and the titles of the offi",
@@ -399,8 +403,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T22:52:14-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:08:06-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "3-108": {
                     "heading": "§ 3-108. Meetings (a) The following requirements apply to unit owner meetings: (1) An association shall hold a meeting of unit owners annual",
@@ -629,12 +635,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "fiduciary/liability_exposure": {
+                            "verdict": "proposed",
+                            "reason": "Provides that unit owners are not personally liable solely as owners, that wrongs by the association must be sued against the association only, and that the declarant is liable for losses during declarant control.",
+                            "at": "2026-10-11T22:08:11-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T22:52:27-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:08:08-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "3-112": {
                     "heading": "§ 3-112. Conveyance or encumbrance of common elements (a) Portions of the common elements may be conveyed or subject to a security interest ",
@@ -682,8 +696,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T22:52:30-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:08:11-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "3-113": {
                     "heading": "§ 3-113. Insurance (a) After no later than the date of the first conveyance of a unit to a person other than a declarant, to the extent reas",
@@ -966,8 +982,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T22:52:45-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:08:12-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "3-118": {
                     "heading": "§ 3-118. Association records (a) An association shall retain the following: (1) detailed records of receipts and expenditures affecting the ",
@@ -1075,8 +1093,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T22:52:50-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:08:14-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "3-120": {
                     "heading": "§ 3-120. Rules (a) Before adopting, amending, or repealing any rule, the executive board shall give all unit owners notice of: (1) its inten",
@@ -1245,12 +1265,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "election/quorum": {
+                            "verdict": "proposed",
+                            "reason": "Owners may remove a board member or officer only at a meeting where a quorum is present, by more votes for removal than against.",
+                            "at": "2026-10-11T22:08:19-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T22:52:57-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:08:16-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "3-123": {
                     "heading": "§ 3-123. Adoption of budgets; special assessments (a) The executive board, at least annually, shall adopt a proposed budget for the common i",
@@ -1294,12 +1322,40 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "assessments/regular_assessment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Requires the board to adopt an annual proposed budget, give owners a summary within 30 days, and hold a ratification meeting 10-60 days later, where a majority of all owners can reject it.",
+                            "at": "2026-10-11T22:08:22-07:00"
+                        },
+                        "assessments/special_assessment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Special assessments must follow the budget ratification procedure unless the board finds an emergency by a two-thirds vote, in which case the assessment takes effect immediately.",
+                            "at": "2026-10-11T22:08:22-07:00"
+                        },
+                        "assessments/general_and_notices": {
+                            "verdict": "proposed",
+                            "reason": "Requires notice of the budget summary to owners and prompt notice of emergency assessments, and limits spending of emergency funds to the purposes in the vote.",
+                            "at": "2026-10-11T22:08:22-07:00"
+                        },
+                        "reserves/disclosures": {
+                            "verdict": "proposed",
+                            "reason": "The budget summary sent to owners must include any reserves and the basis on which they are calculated and funded.",
+                            "at": "2026-10-11T22:08:22-07:00"
+                        },
+                        "election/quorum": {
+                            "verdict": "proposed",
+                            "reason": "States that a budget is ratified unless a majority of all owners reject it, whether or not a quorum is present.",
+                            "at": "2026-10-11T22:08:22-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T22:53:01-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:08:19-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "3-124": {
                     "heading": "§ 3-124. Litigation involving declarant (a) The following requirements apply to an association’s authority under subdivision 3-102 (a)(4) of",
@@ -1368,7 +1424,7 @@
         },
         "https://legislature.vermont.gov/Documents/2010/Docs/CALENDAR/hc100331.pdf": {
             "designation": "27A V.S.A.",
-            "read_at": "2026-10-06T22:53:11-07:00",
+            "read_at": "2026-10-11T22:08:24-07:00",
             "sections": {
                 "1-103": {
                     "heading": "§ 1-103. DEFINITIONS In the declaration and bylaws, unless specifically provided otherwise or the context otherwise requires, and in this ti",
@@ -1416,8 +1472,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T22:53:12-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:08:25-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1-104": {
                     "heading": "§ 1-104. VARIATION BY AGREEMENT Except as expressly provided in this title, the effect of the provisions of this title may not be varied by ",
@@ -1618,8 +1676,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T22:53:23-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:08:26-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "1-208": {
                     "heading": "§ 1-208. OUT-OF-STATE COMMON INTEREST COMMUNITIES This title does not apply to a common interest communities or units community located outs",
@@ -1821,12 +1881,25 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "corp_structure/governing_hierarchy": {
+                            "verdict": "proposed",
+                            "reason": "Amended 2-103(c) says the declaration prevails over the bylaws in a conflict, except where the declaration is inconsistent with the title.",
+                            "at": "2026-10-11T22:08:31-07:00"
+                        },
+                        "architectural/approval_authority": {
+                            "verdict": "proposed",
+                            "reason": "New 2-105(a)(15) requires the declaration to contain any authorization for the association to establish and enforce construction and design criteria and aesthetic standards.",
+                            "at": "2026-10-11T22:08:31-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T22:53:31-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:08:28-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "2-109": {
                     "heading": "§ 2-109. PLATS AND PLANS *** (b) Each plat shall show or project: *** (3) a legally sufficient description of any real estate subject to dev",
@@ -1874,8 +1947,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T22:53:34-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:08:31-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "2-113": {
                     "heading": "§ 2-113. SUBDIVISION OF UNITS (a) If the declaration expressly so permits, a unit may be subdivided into two or more units. Subject to the p",
@@ -1923,8 +1998,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T22:53:36-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:08:32-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "2-116": {
                     "heading": "§ 2-116. EASEMENT RIGHTS (a) Subject to the provisions of the declaration, a declarant has such easement through the common elements as may ",
@@ -1972,8 +2049,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T22:53:37-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:08:34-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "2-117": {
                     "heading": "§ 2-117. AMENDMENT OF DECLARATION - 1059 - (a) Except in cases of amendments that may be executed by a declarant under subsection 2-109(f) o",
@@ -2021,8 +2100,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T22:53:39-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:08:36-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "2-118": {
                     "heading": "§ 2-118. TERMINATION OF COMMON INTEREST COMMUNITY (a) Except in the case of a taking of all the units by eminent domain or in the circumstan",
@@ -2070,8 +2151,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T22:53:42-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:08:38-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "2-124": {
                     "heading": "§ 2-124. TERMINATION FOLLOWING CATASTROPHE If substantially all the units in a common interest community have been destroyed or are uninhabi",
@@ -2119,8 +2202,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T22:53:44-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:08:40-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-102": {
                     "heading": "4-102. LIABILITY FOR REQUIREMENTS PUBLIC OFFERING STATEMENT (a) Except as otherwise provided in subsection (b) of this section, a declarant ",
@@ -2283,8 +2368,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T22:53:52-07:00"
-                    }
+                        "checked_at": "2026-10-11T22:08:42-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-117": {
                     "heading": "§ 4-117. EFFECT OF VIOLATIONS ON RIGHTS OF ACTION (a) If a declarant or any other person subject to this title fails to comply with any prov",

@@ -3,7 +3,7 @@
     "documents": {
         "https://www.hopb.co/mississippi-condominium-law-title-89-chapter-9": {
             "designation": "Miss. Code Ann.",
-            "read_at": "2026-10-02T12:00:50-07:00",
+            "read_at": "2026-10-11T21:35:53-07:00",
             "sections": {
                 "89-9-5": {
                     "heading": "§ 89-9-5(1) defines a condominium as a form of ownership under which “units of improvements are subject to ownership by different owners and",
@@ -368,8 +368,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:01:05-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:35:54-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "89-9-25": {
                     "heading": "§ 89-9-25 Acquisition, etc., of personal property by management body for benefit of condominium owners; transfer of beneficial interest Unle",
@@ -417,8 +419,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:01:07-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:35:55-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "89-9-27": {
                     "heading": "§ 89-9-27 Construction of deed, declaration, or plan for condominium project Any deed, declaration, or plan for a condominium project shall ",
@@ -515,8 +519,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:01:10-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:35:57-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "89-9-35": {
                     "heading": "§ 89-9-35 Action for partition of condominium project by sale thereof Where several persons own condominiums, as defined in the Mississippi ",
@@ -564,8 +570,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:01:13-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:35:58-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "89-9-37": {
                     "heading": "§ 89-9-37 Action for partition of condominium project by sale; venue; powers of court; sale Such action for partition by sale shall be broug",
@@ -613,8 +621,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:01:14-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:36:00-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "89-9-1": {
                     "heading": "§ 89-9-1 Citation of chapter This chapter shall be known and may be cited as the “Mississippi Condominium Law.” Codes, 1942, § 896-01; Laws,",
@@ -724,8 +734,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:01:17-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:36:02-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "89-9-9": {
                     "heading": "§ 89-9-9 Recordation of plan; amendment or revocation The provisions of this chapter shall apply to property divided or to be divided into c",
@@ -773,8 +785,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:01:19-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:36:03-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "89-9-13": {
                     "heading": "§ 89-9-13 Incidents of condominium grant Unless otherwise expressly provided in the deeds, declaration of restrictions or plan, incidents of",
@@ -822,8 +836,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:01:21-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:36:05-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "89-9-29": {
                     "heading": "§ 89-9-29 Liabilities of unit owners A. The liability of the owner of a unit for common expenses shall be limited to the amounts for which h",
@@ -871,8 +887,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:01:22-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:36:07-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "89-9-33": {
                     "heading": "§ 89-9-33 Construction of local zoning ordinances Unless a contrary intent is clearly expressed, local zoning ordinances shall be construed ",
@@ -927,7 +945,7 @@
         },
         "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm": {
             "designation": "Miss. Code Ann.",
-            "read_at": "2026-10-02T12:01:30-07:00",
+            "read_at": "2026-10-11T21:32:56-07:00",
             "sections": {
                 "79-11-171": {
                     "heading": "79-11-171 THROUGH 79-11-373 AND 79-11-381 THROUGH 79-11-407, MISSISSIPPI CODE OF 1972, WHICH ARE THE MISSISSIPPI NONPROFIT CORPORATION ACT, ",
@@ -1122,8 +1140,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:01:35-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:32:58-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-107": {
                     "heading": "79-11-107. (1) The Secretary of State may prescribe and furnish, on request, forms for: (a) an application for a certificate of existence; (",
@@ -1171,8 +1191,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:01:37-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:32:59-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-109": {
                     "heading": "79-11-109. (1) Except as otherwise provided in subsection (4) of this section, the Secretary of State shall collect the following fees when ",
@@ -1220,8 +1242,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:01:39-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:33:02-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-111": {
                     "heading": "79-11-111. (1) Except as provided in subsection (2) of this section, a document is effective: (a) At the date and time of filing, as evidenc",
@@ -1269,8 +1293,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:01:41-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:33:03-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-113": {
                     "heading": "79-11-113. (1) A domestic or foreign corporation may correct a document filed by the Secretary of State if (a) the document contains an inac",
@@ -1318,8 +1344,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:01:42-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:33:06-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-115": {
                     "heading": "79-11-115. (1) If a document delivered to the Office of the Secretary of State for filing satisfies the requirements of Section 79-11-105, t",
@@ -1367,8 +1395,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:01:44-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:33:07-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-117": {
                     "heading": "79-11-117. (1) If the Secretary of State refuses to file a document delivered for filing to the Secretary of State's office, the domestic or",
@@ -1416,8 +1446,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:01:47-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:33:09-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-119": {
                     "heading": "79-11-119. A certificate from the Secretary of State delivered with a copy of a document filed by the Secretary of State is conclusive evide",
@@ -1514,8 +1546,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:01:50-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:33:11-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-123": {
                     "heading": "79-11-123. (1) A person commits an offense by signing a document such person knows is false in any material respect with intent that the doc",
@@ -1661,8 +1695,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:01:55-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:33:12-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-129": {
                     "heading": "79-11-129. (1) Notice under this chapter must be in the form of a record unless oral notice is authorized by this chapter or is reasonable u",
@@ -1710,8 +1746,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:01:57-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:33:14-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-131": {
                     "heading": "79-11-131. (1) If for any reason it is impractical or impossible for any corporation to call or conduct a meeting of its members, delegates ",
@@ -1814,8 +1852,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:02:00-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:33:16-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-135": {
                     "heading": "79-11-135. One or more persons may act as the incorporator or incorporators of a corporation by delivering articles of incorporation to the ",
@@ -2075,8 +2115,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:02:14-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:33:18-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-145": {
                     "heading": "79-11-145. (1) The incorporators or board of directors of a corporation shall adopt bylaws for the corporation. (2) The bylaws may contain a",
@@ -2402,8 +2444,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:02:34-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:33:19-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-157": {
                     "heading": "79-11-157. (1) A corporate name may not contain language stating or implying that the corporation is organized for a purpose other than that",
@@ -2451,8 +2495,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:02:37-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:33:21-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-159": {
                     "heading": "79-11-159. (1) A person may reserve the exclusive use of a legal corporate name that complies with Section 79-11-157, including a fictitious",
@@ -2500,8 +2546,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:02:39-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:33:23-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-173": {
                     "heading": "79-11-173. Except as provided in its articles or bylaws, a corporation may admit members for no consideration or for such consideration as i",
@@ -2849,8 +2897,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:02:52-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:33:24-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-187": {
                     "heading": "79-11-187. (1) A member may resign at any time. (2) The resignation of a member does not relieve the member from any obligations the member ",
@@ -3051,8 +3101,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:03:00-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:33:26-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-195": {
                     "heading": "79-11-195. (1) A corporation may provide in its articles or bylaws for delegates having some or all of the authority of members. (2) The art",
@@ -3265,12 +3317,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "election/quorum": {
+                            "verdict": "proposed",
+                            "reason": "The court ordering a member meeting may fix the quorum for specific matters or direct that the votes represented at the meeting constitute a quorum.",
+                            "at": "2026-10-11T21:33:32-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:03:11-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:33:28-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-203": {
                     "heading": "79-11-203. (1) Unless limited or prohibited by the articles or bylaws, action required or permitted by Section 79-11-101 et seq. to be appro",
@@ -3318,8 +3378,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:03:13-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:33:32-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-205": {
                     "heading": "79-11-205. (1) A corporation shall give notice consistent with its bylaws of meetings of members in a fair and reasonable manner. (2) Any no",
@@ -3363,12 +3425,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "meetings/notice_requirement": {
+                            "verdict": "proposed",
+                            "reason": "Requires notice of annual and special member meetings 10 to 60 days ahead (30 if not first-class or registered mail), with content requirements and rules for adjourned meetings.",
+                            "at": "2026-10-11T21:33:37-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:03:14-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:33:34-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-207": {
                     "heading": "79-11-207. (1) A member may waive any notice required by Section 79-11-101 et seq., the articles or bylaws before or after the date and time",
@@ -3471,8 +3541,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:03:21-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:33:37-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-211": {
                     "heading": "79-11-211. (1) Except as provided in subsection (5) of this section and unless prohibited or limited by the articles or bylaws, any action w",
@@ -3581,12 +3653,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "Requires the corporation to prepare a member list and make it available for member inspection and copying from two business days after meeting notice through the meeting, with a court remedy if inspection is refused.",
+                            "at": "2026-10-11T21:33:43-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:03:28-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:33:40-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-215": {
                     "heading": "79-11-215. (1) Unless the articles or bylaws provide otherwise, each member is entitled to one (1) vote on each matter voted on by the membe",
@@ -3787,8 +3867,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:03:35-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:33:43-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-223": {
                     "heading": "79-11-223. (1) If the articles or bylaws provide for cumulative voting by members, members may so vote, by multiplying the number of votes t",
@@ -3832,12 +3914,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "election/ballot_requirements": {
+                            "verdict": "proposed",
+                            "reason": "Sets the rules for cumulative voting in director elections: how votes are multiplied and distributed, when it is authorized, and when it is not allowed.",
+                            "at": "2026-10-11T21:33:48-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:03:36-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:33:45-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-225": {
                     "heading": "79-11-225. A corporation may provide in its articles or bylaws for election of directors by members or delegates: (a) on the basis of chapte",
@@ -3930,12 +4020,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "election/ballot_requirements": {
+                            "verdict": "proposed",
+                            "reason": "Sets when the corporation may accept or reject a signed vote, consent or proxy, including signature-name matching, authority evidence, and good-faith tabulation.",
+                            "at": "2026-10-11T21:33:52-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:03:39-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:33:48-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-229": {
                     "heading": "79-11-229. (1) Two (2) or more members may provide for the manner in which they will vote by signing an agreement for that purpose. Such agr",
@@ -4032,8 +4130,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:03:43-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:33:52-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-233": {
                     "heading": "79-11-233. All directors must be individuals. The articles or bylaws may prescribe other qualifications for directors. SECTION 63. Section 7",
@@ -4141,8 +4241,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:03:49-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:33:55-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-237": {
                     "heading": "79-11-237. (1) If the corporation has members, all the directors (except the initial directors) shall be elected at the first annual meeting",
@@ -4186,12 +4288,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "election/timeline": {
+                            "verdict": "no",
+                            "reason": "Section 79-11-237 covers when and how directors are elected (at annual meetings, or as the articles or bylaws provide). It says nothing about required election notice or a preparation timeline, so it does not address the topic.",
+                            "at": "2026-10-11T21:34:01-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:03:50-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:33:56-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-239": {
                     "heading": "79-11-239. (1) The articles or bylaws must specify the terms of directors. Except for designated or appointed directors, the terms of direct",
@@ -4239,8 +4349,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:03:52-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:34:01-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-241": {
                     "heading": "79-11-241. The articles or bylaws may provide for staggering the terms of directors by dividing the total number of directors into groups. T",
@@ -4386,8 +4498,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:03:57-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:34:02-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-247": {
                     "heading": "79-11-247. (1) A designated director may be removed by an amendment to the article or bylaws deleting or changing the designation. (2) Appoi",
@@ -4435,8 +4549,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:03:58-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:34:05-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-249": {
                     "heading": "79-11-249. (1) The chancery court of the county where a corporation's principal office is located may remove any director of the corporation",
@@ -4480,12 +4596,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "election/candidate_eligibility": {
+                            "verdict": "proposed",
+                            "reason": "A court that removes a director may bar that person from serving on the board for a period it prescribes, which is a disqualification rule.",
+                            "at": "2026-10-11T21:34:09-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:04:00-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:34:06-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-251": {
                     "heading": "79-11-251. (1) Unless the articles or bylaws provide otherwise, and except as provided in subsections (2) and (3) of this section, if a vaca",
@@ -4533,8 +4657,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:04:03-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:34:09-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-253": {
                     "heading": "79-11-253. Unless the articles or bylaws provide otherwise, a board of directors may fix the compensation of directors. SECTION 73. Section ",
@@ -4861,8 +4987,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:04:23-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:34:11-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-265": {
                     "heading": "79-11-265. (1) Unless prohibited or limited by the articles or bylaws, a board of directors may create one or more committees of the board a",
@@ -4910,8 +5038,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:04:25-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:34:14-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-267": {
                     "heading": "79-11-267. (1) A director shall discharge his duties as a director, including his duties as a member of a committee, in accordance with his ",
@@ -5343,8 +5473,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:04:58-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:34:16-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-279": {
                     "heading": "79-11-279. (1) The appointment of an officer does not itself create contract rights between the officer and the corporation. (2) An officer'",
@@ -5672,12 +5804,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "Lets a member apply to chancery court to compel inspection and copying of corporate records, with expedited handling, fee-shifting against the corporation, and possible limits on use of the records.",
+                            "at": "2026-10-11T21:34:20-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:05:16-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:34:17-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-291": {
                     "heading": "79-11-291. Without consent of the board, a membership list or any part thereof may not be obtained or used by any person for any purpose unr",
@@ -5725,8 +5865,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:05:18-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:34:20-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-293": {
                     "heading": "79-11-293. (1) Except as authorized under subsections (2) and (3) of this section, a corporation shall not make any distributions. (2) A cor",
@@ -5774,8 +5916,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:05:20-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:34:23-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-295": {
                     "heading": "79-11-295. A corporation may amend its articles of incorporation, from time to time, in any and as many respects as may be desired, so long ",
@@ -5921,8 +6065,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:05:25-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:34:24-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-301": {
                     "heading": "79-11-301. (3) If the board of directors submits a restatement for approval by members, the corporation shall notify each member of the prop",
@@ -5970,8 +6116,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:05:26-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:34:28-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-303": {
                     "heading": "79-11-303. (1) The members of a class are entitled to vote as a class on a proposed amendment to the articles if the amendment would: (a) Af",
@@ -6019,8 +6167,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:05:27-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:34:29-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-305": {
                     "heading": "79-11-305. A corporation amending its articles of incorporation shall deliver to the Secretary of State for filing articles of amendment set",
@@ -6068,8 +6218,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:05:29-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:34:31-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-307": {
                     "heading": "79-11-307. (1) A corporation's board of directors may restate its articles of incorporation at any time with or without approval by members.",
@@ -6166,8 +6318,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:05:32-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:34:33-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-311": {
                     "heading": "79-11-311. An amendment to articles of incorporation does not affect a cause of action existing against or in favor of the corporation, a pr",
@@ -6215,8 +6369,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:05:34-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:34:35-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-313": {
                     "heading": "79-11-313. If a corporation has no members, its incorporators, until directors have been chosen, and thereafter its board of directors may a",
@@ -6319,8 +6475,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:05:39-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:34:37-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-317": {
                     "heading": "79-11-317. (1) The members of a class are entitled to vote as a class on a proposed amendment to the bylaws if the amendment would: (a) Affe",
@@ -6368,8 +6526,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:05:40-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:34:40-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-319": {
                     "heading": "79-11-319. (1) One or more nonprofit corporations may merge into a business or nonprofit corporation, if the plan of merger is approved as p",
@@ -6417,8 +6577,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:05:42-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:34:42-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-321": {
                     "heading": "79-11-321. (1) Unless Section 79-11-101 et seq., the articles of incorporation, the bylaws or the board of directors or members (acting purs",
@@ -6521,8 +6683,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:05:48-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:34:44-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-325": {
                     "heading": "79-11-325. (1) When a merger takes effect: (a) Every other corporation party to the merger merges into the surviving corporation and the sep",
@@ -6570,8 +6734,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:05:49-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:34:46-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-327": {
                     "heading": "79-11-327. (1) One or more foreign business or nonprofit corporations may merge with one or more domestic nonprofit corporations if: (a) The",
@@ -6619,8 +6785,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:05:51-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:34:47-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-329": {
                     "heading": "79-11-329. (1) A corporation may on the terms and conditions and for the consideration determined by the board of directors: (a) Sell, lease",
@@ -6668,8 +6836,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:05:53-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:34:49-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-331": {
                     "heading": "79-11-331. (1) A corporation may sell, lease, exchange or otherwise dispose of all, or substantially all, of its property (with or without t",
@@ -6713,12 +6883,25 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "election/quorum": {
+                            "verdict": "proposed",
+                            "reason": "Sets the member vote needed to approve a sale of substantially all assets: two-thirds of votes cast or a majority of voting power, whichever is less, or a majority of directors if there are no members.",
+                            "at": "2026-10-11T21:34:55-07:00"
+                        },
+                        "meetings/notice_requirement": {
+                            "verdict": "proposed",
+                            "reason": "Requires notice of a directors' meeting or membership meeting to consider disposing of substantially all assets, stating that purpose and including a copy or summary of the transaction.",
+                            "at": "2026-10-11T21:34:55-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:05:54-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:34:51-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-333": {
                     "heading": "79-11-333. (1) A majority of the incorporators or directors of a corporation that has no members may, subject to any approval required by th",
@@ -6766,8 +6949,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:05:56-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:34:55-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-335": {
                     "heading": "79-11-335. (1) Unless Section 79-11-101 et seq., the articles of incorporation, the bylaws or the board of directors or members (acting purs",
@@ -6875,8 +7060,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:06:02-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:34:57-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-337": {
                     "heading": "79-11-337. (1) At any time after dissolution is authorized, the corporation may dissolve by delivering to the Secretary of State articles of",
@@ -6924,8 +7111,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:06:04-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:34:59-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-339": {
                     "heading": "79-11-339. (1) A corporation may revoke its dissolution within one hundred twenty (120) days of its effective date. (2) Revocation of dissol",
@@ -6973,8 +7162,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:06:05-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:35:00-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-341": {
                     "heading": "79-11-341. (1) A dissolved corporation continues its corporate existence but may not carry on any activities except those appropriate to win",
@@ -7022,8 +7213,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:06:11-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:35:02-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-343": {
                     "heading": "79-11-343. (1) A dissolved corporation may dispose of the known claims against it by following the procedure described in this section. (2) ",
@@ -7071,8 +7264,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:06:13-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:35:04-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-345": {
                     "heading": "79-11-345. (1) A dissolved corporation may also publish notice of its dissolution and request that persons with claims against the corporati",
@@ -7120,8 +7315,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:06:14-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:35:06-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-347": {
                     "heading": "79-11-347. The Secretary of State may commence a proceeding under Section 79-11-349 to administratively dissolve a corporation if: (a) The c",
@@ -7169,8 +7366,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:06:16-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:35:08-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-349": {
                     "heading": "79-11-349. (1) Upon determining that one or more grounds exist under Section 79-11-347 for dissolving a corporation, the Secretary of State ",
@@ -7218,8 +7417,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:06:17-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:35:10-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-351": {
                     "heading": "79-11-351. (1) A corporation administratively dissolved under Section 79-11-349 may apply to the Secretary of State for reinstatement at any",
@@ -7267,8 +7468,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:06:18-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:35:12-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-353": {
                     "heading": "79-11-353. (1) The Secretary of State, upon denying a corporation's application for reinstatement following administrative dissolution, shal",
@@ -7316,8 +7519,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:06:20-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:35:14-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-355": {
                     "heading": "79-11-355. (1) The chancery court of the county where the corporation's principal office is or was located, or in the Chancery Court of the ",
@@ -7365,8 +7570,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:06:22-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:35:15-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-357": {
                     "heading": "79-11-357. (1) Venue for a proceeding to dissolve a corporation lies in the county where a corporation's principal office is or was located,",
@@ -7414,8 +7621,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:06:23-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:35:17-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-359": {
                     "heading": "79-11-359. (1) A court in a judicial proceeding brought to dissolve a corporation shall have the power to issue injunctions and may appoint ",
@@ -7463,8 +7672,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:06:25-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:35:19-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-361": {
                     "heading": "79-11-361. (1) If after the hearing the court determines that one or more grounds for judicial dissolution described in Section 79-11-355 ex",
@@ -7512,8 +7723,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:06:26-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:35:21-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-363": {
                     "heading": "79-11-363. (1) A foreign corporation may not transact business in this state until it obtains a certificate of authority from the Secretary ",
@@ -7561,8 +7774,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:06:28-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:35:23-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-365": {
                     "heading": "79-11-365. (1) A foreign corporation transacting business in this state without a certificate of authority may not maintain a proceeding in ",
@@ -7610,8 +7825,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:06:29-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:35:25-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-367": {
                     "heading": "79-11-367. (1) A foreign corporation may apply for a certificate of authority to transact business in this state by delivering an applicatio",
@@ -7659,8 +7876,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:06:31-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:35:26-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-369": {
                     "heading": "79-11-369. (1) A foreign corporation authorized to transact business in this state must obtain an amended certificate of authority from the ",
@@ -7757,8 +7976,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:06:33-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:35:28-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-373": {
                     "heading": "79-11-373. (1) If the corporate name of a foreign corporation does not satisfy the requirements of Section 79-11-157, the foreign corporatio",
@@ -7806,8 +8027,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:06:35-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:35:30-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-381": {
                     "heading": "79-11-381. Notice or demand required or permitted by law on a foreign corporation authorized to transact business in this state is governed ",
@@ -7904,8 +8127,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:06:37-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:35:32-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-385": {
                     "heading": "79-11-385. (1) The Secretary of State may commence a proceeding under Section 79-11-387 to revoke the certificate of authority of a foreign ",
@@ -7953,8 +8178,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:06:39-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:35:33-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-387": {
                     "heading": "79-11-387. (1) The Secretary of State upon determining that one or more grounds exist under Section 79-11-385 for revocation of a certificat",
@@ -8002,8 +8229,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:06:40-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:35:35-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-389": {
                     "heading": "79-11-389. (1) A foreign corporation may appeal the Secretary of State's revocation of its certificate of authority to the Chancery Court of",
@@ -8051,8 +8280,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:06:42-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:35:36-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-391": {
                     "heading": "79-11-391. (1) Each domestic corporation, and each foreign corporation authorized to transact business in this state, shall upon request del",
@@ -8100,8 +8331,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:06:47-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:35:38-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-393": {
                     "heading": "79-11-393. Rural water companies organized pursuant to Section 79-11-101 et seq. shall be subject to the following requirements in order to ",
@@ -8149,8 +8382,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:06:49-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:35:40-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-394": {
                     "heading": "79-11-394. (1) (a) Any nonprofit, nonshare corporation chartered under the Mississippi Nonprofit Corporation Act, Section 79-11-101 et seq.,",
@@ -8312,8 +8547,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:07:01-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:35:42-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-399": {
                     "heading": "79-11-399. (1) Except as provided in subsection (2) of this section, the repeal of a statute by Section 79-11-101 et seq. does not affect: (",
@@ -8361,8 +8598,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:07:02-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:35:43-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-401": {
                     "heading": "79-11-401. Except as may be otherwise provided in Sections 79-11-31, 79-11-33 and 79-11-403, Section 79-11-101 et seq. apply to religious co",
@@ -8459,8 +8698,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:07:06-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:35:45-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-405": {
                     "heading": "79-11-405. (1) A nonprofit corporation granted a determination of exemption from tax as an organization described in Section 501(c)(3) of th",
@@ -8508,8 +8749,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:07:07-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:35:47-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "79-11-407": {
                     "heading": "79-11-407. (1) Each nonprofit corporation, as defined in Section 79-11-127(z), shall file an annual report with the Secretary of State Busin",
@@ -8557,7 +8800,520 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T12:07:09-07:00"
+                        "checked_at": "2026-10-11T21:35:51-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                }
+            }
+        },
+        "https://www.hopb.co/mississippi-hoa-managing-agents-and-association-funds": {
+            "designation": "Miss. Code Ann.",
+            "read_at": "2026-10-11T21:36:12-07:00",
+            "sections": {
+                "79-11-751": {
+                    "heading": "§ 79-11-751 Deposit of homeowners association funds by managing agent into trust fund; deposit of homeowners association funds into checking",
+                    "text_hash": "84c18833e8406dc021bfda5d8a6f3983d5992d32",
+                    "words": 635,
+                    "first_seen": "2026-10-11T21:36:12-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "Requires the managing agent to give the association the Section 79-11-753 information before every regular meeting and on request, and to disclose account details to the board.",
+                            "at": "2026-10-11T21:36:15-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:36:13-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "79-11-753": {
+                    "heading": "§ 79-11-753 Review of association records and finances by homeowners association board at all regularly scheduled association meetings; meet",
+                    "text_hash": "b6e4af35eefa887e16fa8e323c4e209b18a19011",
+                    "words": 125,
+                    "first_seen": "2026-10-11T21:36:12-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "meetings/virtual_meetings": {
+                            "verdict": "proposed",
+                            "reason": "Authorizes the board to hold special or regular board and member meetings by electronic transmission or other remote communication, unless governing documents prohibit it.",
+                            "at": "2026-10-11T21:36:17-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:36:15-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "79-11-759": {
+                    "heading": "§ 79-11-759(1) reads as a firm duty. Unless the governing documents require greater coverage, the association shall maintain fidelity bond o",
+                    "text_hash": "13bacaff04ebcd2b4dd974fbcb26232cd7f078a5",
+                    "words": 239,
+                    "first_seen": "2026-10-11T21:36:12-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "fiduciary/liability_exposure": {
+                            "verdict": "proposed",
+                            "reason": "Requires the association to carry fidelity bond or comparable insurance covering directors, officers, employees and managing agents, unless a majority of the board votes to waive it.",
+                            "at": "2026-10-11T21:36:21-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:36:17-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "79-11-761": {
+                    "heading": "§ 79-11-761 Managing agent solely responsible for ensuring compliance with Sections 79-11-751 through 79-11-761 (1) The managing agent shall",
+                    "text_hash": "69ecc29dfc18b5deba13b8e4c90a3f6b4e0a1a4d",
+                    "words": 389,
+                    "first_seen": "2026-10-11T21:36:12-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:36:21-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "79-11-755": {
+                    "heading": "§ 79-11-755 Alternate method of satisfying review requirements other than at homeowner association board meeting The review requirements of ",
+                    "text_hash": "be5f13d2d37bab58e6a92ed969909c16905e344a",
+                    "words": 111,
+                    "first_seen": "2026-10-11T21:36:12-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "meetings/minutes_requirement": {
+                            "verdict": "proposed",
+                            "reason": "Requires that the board's ratification of an out-of-meeting document review be recorded in the minutes of the subsequent board meeting.",
+                            "at": "2026-10-11T21:36:26-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:36:23-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "79-11-757": {
+                    "heading": "§ 79-11-757 Board approval required for transfers of certain homeowners association funds; applicability of section Notwithstanding any othe",
+                    "text_hash": "af9ba3e516ddeec2cde8eb4fec6ac4e04c900d3e",
+                    "words": 92,
+                    "first_seen": "2026-10-11T21:36:12-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:36:26-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                }
+            }
+        },
+        "https://www.hopb.co/mississippi-nonprofit-corporation-act-title-79-chapter-11": {
+            "designation": "Miss. Code Ann.",
+            "read_at": "2026-10-11T21:36:29-07:00",
+            "sections": {
+                "79-11-285": {
+                    "heading": "§ 79-11-285(1): a member may inspect and copy any of the principal-office records above, at a reasonable time and place the corporation spec",
+                    "text_hash": "0e39a7652c15d822a0834fb86479a0f02588c4e6",
+                    "words": 316,
+                    "first_seen": "2026-10-11T21:36:29-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "Members may inspect and copy corporate records on five business days' written notice, with a good-faith proper-purpose showing required for minutes excerpts, accounting records and membership lists, plus rules on copying fees and membership list use.",
+                            "at": "2026-10-11T21:36:33-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:36:30-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "79-11-161": {
+                    "heading": "§ 79-11-161 Repealed Repealed by Laws, 2014, ch. 468, § 10, effective from and after July 1, 2014. § 79-11-161. [Laws, 1987, ch. 485, § 31, ",
+                    "text_hash": "0d1e18368700f36173bed20ad57dd80c030f4df2",
+                    "words": 25,
+                    "first_seen": "2026-10-11T21:36:29-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "The official page shows this section as repealed, so it is no longer the law (79-11-161).",
+                        "checked_at": "2026-10-11T21:36:33-07:00",
+                        "v": 2
+                    }
+                },
+                "79-11-163": {
+                    "heading": "§ 79-11-163 Repealed Repealed by Laws, 2012, ch. 382, § 130, effective January 1, 2013. § 79-11-163. [Laws, 1987, ch. 485, § 32; Laws, 1988,",
+                    "text_hash": "799a9ed8037df1971bb677046d6e134b5edc6c2d",
+                    "words": 25,
+                    "first_seen": "2026-10-11T21:36:29-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "The official page shows this section as repealed, so it is no longer the law (79-11-163).",
+                        "checked_at": "2026-10-11T21:36:33-07:00",
+                        "v": 2
+                    }
+                },
+                "79-11-165": {
+                    "heading": "§ 79-11-165 Repealed Repealed by Laws, 2012, ch. 382, § 131, effective January 1, 2013. § 79-11-165. [Laws, 1987, ch. 485, § 33; Laws, 2011,",
+                    "text_hash": "7fd6ae02a58b84a96ae4cc500b090c6c48c17267",
+                    "words": 25,
+                    "first_seen": "2026-10-11T21:36:29-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "The official page shows this section as repealed, so it is no longer the law (79-11-165).",
+                        "checked_at": "2026-10-11T21:36:34-07:00",
+                        "v": 2
+                    }
+                },
+                "79-11-167": {
+                    "heading": "§ 79-11-167 Repealed Repealed by Laws, 2012, ch. 382, § 132, effective January 1, 2013. § 79-11-167. [Laws, 1987, ch. 485, § 34, eff from an",
+                    "text_hash": "176da3a7ba8c3a48531643bd92526fbedb99d179",
+                    "words": 22,
+                    "first_seen": "2026-10-11T21:36:29-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "The official page shows this section as repealed, so it is no longer the law (79-11-167).",
+                        "checked_at": "2026-10-11T21:36:34-07:00",
+                        "v": 2
+                    }
+                },
+                "79-11-169": {
+                    "heading": "§ 79-11-169 Repealed Repealed by Laws, 2012, ch. 382, § 133, effective January 1, 2013. § 79-11-169. [Laws, 1987, ch. 485, § 35, eff from an",
+                    "text_hash": "89eb31b60f8f0645b16c0acc9201f8d397a6d028",
+                    "words": 22,
+                    "first_seen": "2026-10-11T21:36:29-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "The official page shows this section as repealed, so it is no longer the law (79-11-169).",
+                        "checked_at": "2026-10-11T21:36:34-07:00",
+                        "v": 2
+                    }
+                },
+                "79-11-375": {
+                    "heading": "§ 79-11-375 Repealed Repealed by Laws, 2012, ch. 382, § 134, effective January 1, 2013. § 79-11-375. [Laws, 1987, ch. 485, § 138; Laws, 1988",
+                    "text_hash": "b3f8557feeccbfd9a58c4d14f1676b8c2c9ea03a",
+                    "words": 25,
+                    "first_seen": "2026-10-11T21:36:29-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "The official page shows this section as repealed, so it is no longer the law (79-11-375).",
+                        "checked_at": "2026-10-11T21:36:34-07:00",
+                        "v": 2
+                    }
+                },
+                "79-11-377": {
+                    "heading": "§ 79-11-377 Repealed Repealed by Laws, 2012, ch. 382, § 135, effective January 1, 2013. § 79-11-377. [Laws, 1987, ch. 485, § 139; Laws, 2011",
+                    "text_hash": "7b24bbbcddc0eca2252fba70b27b55db82d90880",
+                    "words": 25,
+                    "first_seen": "2026-10-11T21:36:29-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "The official page shows this section as repealed, so it is no longer the law (79-11-377).",
+                        "checked_at": "2026-10-11T21:36:34-07:00",
+                        "v": 2
+                    }
+                },
+                "79-11-379": {
+                    "heading": "§ 79-11-379 Repealed Repealed by Laws, 2012, ch. 382, § 136, effective January 1, 2013. § 79-11-379. [Laws, 1987, ch. 485, § 140 eff from an",
+                    "text_hash": "59cbf19d8821fe8a72e2d79e2e889421311da891",
+                    "words": 22,
+                    "first_seen": "2026-10-11T21:36:29-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "The official page shows this section as repealed, so it is no longer the law (79-11-379).",
+                        "checked_at": "2026-10-11T21:36:35-07:00",
+                        "v": 2
                     }
                 }
             }

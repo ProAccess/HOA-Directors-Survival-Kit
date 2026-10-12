@@ -3,7 +3,7 @@
     "documents": {
         "https://docs.legis.wisconsin.gov/statutes/statutes/181.pdf": {
             "designation": "Wis. Stat.",
-            "read_at": "2026-10-02T23:25:18-07:00",
+            "read_at": "2026-10-11T19:01:33-07:00",
             "sections": {
                 "181.0708": {
                     "heading": "181.0708 Definitions. Knowledge; notice. Governing law. Forms. Evidentiary effect of copy of filed document. Penalty for false document. Not",
@@ -51,8 +51,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:25:19-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:01:34-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1030": {
                     "heading": "181.1030 Members’ list for meeting. Voting entitlement generally. Quorum requirements. Voting requirements. Proxies. Cumulative voting for d",
@@ -100,8 +102,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:25:21-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:01:36-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.0103": {
                     "heading": "181.0103 Definitions. In this chapter: (1) “Articles of incorporation” includes amended and restated articles of incorporation and articles ",
@@ -149,8 +153,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:25:23-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:01:37-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1180": {
                     "heading": "181.1180 which it has domesticated while continuing to be a domestic organization under and subject to the governing law of the domesticatin",
@@ -198,8 +204,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:25:24-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:01:38-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1201": {
                     "heading": "181.1201 Sale of assets in regular course of activities and mortgage of assets. (1) ROLE OF BOARD. A corporation may, on the terms and condi",
@@ -247,8 +255,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:25:26-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:01:40-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1202": {
                     "heading": "181.1202 Sale of assets other than in regular course of activities. (1) WHEN PERMITTED. A corporation may sell, lease, exchange or otherwise",
@@ -351,8 +361,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:25:32-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:01:42-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.0107": {
                     "heading": "181.0107 (21) “Record date” means the date established under s. 181.0707 on which a corporation determines the identity of its members for t",
@@ -400,8 +412,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:25:33-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:01:43-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.0105": {
                     "heading": "181.0105 Knowledge; notice. (1) A person knows a fact if any of the following applies: (a) The person has actual knowledge of the fact. (b) ",
@@ -449,8 +463,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:25:35-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:01:45-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.0121": {
                     "heading": "181.0121 Forms. (1) REQUIRED FORMS. (a) The department shall prescribe and furnish on request forms for all of the following documents: 1. A",
@@ -498,8 +514,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:25:36-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:01:46-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.0127": {
                     "heading": "181.0127 Evidentiary effect of copy of filed document. A certified copy of a document filed by the department is conclusive evidence that th",
@@ -645,8 +663,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:25:41-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:01:48-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.0160": {
                     "heading": "181.0160 Updated 23-24 Wis. Stats. NONSTOCK CORPORATIONS Judicial relief. (1) WHEN COURT MAY ORDER If the requirements of this subsection ar",
@@ -852,8 +872,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:25:50-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:01:50-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.0201": {
                     "heading": "181.0201 Incorporators. One or more persons may act as the incorporator or incorporators of a corporation by delivering articles of incorpor",
@@ -999,8 +1021,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:25:56-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:01:52-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.0205": {
                     "heading": "181.0205 Organization of corporation. (1) ORGANIZATIONAL MEETING REQUIRED. (a) After incorporation, if initial directors are named in the ar",
@@ -1048,8 +1072,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:25:58-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:01:54-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.0206": {
                     "heading": "181.0206 Bylaws. (1) INITIAL BYLAWS. The incorporators, members or board of a corporation shall adopt the initial bylaws for the corporation",
@@ -1093,12 +1119,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "corp_structure/governing_hierarchy": {
+                            "verdict": "proposed",
+                            "reason": "Bylaws may contain any provision for managing the corporation's affairs so long as it is not inconsistent with the articles of incorporation or state law.",
+                            "at": "2026-10-11T19:01:59-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:26:00-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:01:56-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.0207": {
                     "heading": "181.0207 Emergency bylaws. (1) DEFINITION. In this section, “emergency” means a catastrophic event that prevents a quorum of the corporation",
@@ -1201,8 +1235,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:26:07-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:01:59-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.0209": {
                     "heading": "181.0209 Effective date and time. (1) IN GENERAL. (a) Except as provided in sub. (2), a record filed by the department under this chapter is",
@@ -1250,8 +1286,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:26:09-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:02:00-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.0210": {
                     "heading": "181.0210 Withdrawal of filed record before effectiveness. (1) Except as otherwise provided in ss. 181.1103 (2m) and (3m), 181.1133 (2), 181.",
@@ -1299,8 +1337,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:26:11-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:02:02-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.0211": {
                     "heading": "181.0211 Correcting filed record. (1) A person on whose behalf a filed record was delivered to the department for filing may correct the rec",
@@ -1348,8 +1388,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:26:13-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:02:04-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.0212": {
                     "heading": "181.0212 Duty of department to file; review of refusal to file; delivery of record by department. (1) The department shall file a record del",
@@ -1397,8 +1439,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:26:14-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:02:05-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.0213": {
                     "heading": "181.0213 Certificate of status. (1) Any person may obtain from the department, upon request, a certificate of status for a domestic corporat",
@@ -1446,8 +1490,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:26:16-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:02:07-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.0302": {
                     "heading": "181.0302 General powers. Unless its articles of incorporation provide otherwise, a corporation has perpetual duration and succession in its ",
@@ -1550,8 +1596,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:26:20-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:02:08-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.0301": {
                     "heading": "181.0301 Purposes. (1) PERMITTED PURPOSES. A corporation incorporated under this chapter has the purpose of engaging in any lawful activity ",
@@ -1763,8 +1811,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:26:32-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:02:10-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.0330": {
                     "heading": "181.0330 Offer and sale of securities. A corporation or a foreign corporation may not offer or sell any of its securities in this state, unl",
@@ -1861,8 +1911,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:26:35-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:02:12-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.0403": {
                     "heading": "181.0403 Registration of name. (1) BY FOREIGN CORPORATION. (a) A foreign corporation that has not filed a certificate of authority under s. ",
@@ -1910,8 +1962,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:26:37-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:02:13-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.0501": {
                     "heading": "181.0501 Registered agent and registered office. (1m) Each corporation shall designate and continuously maintain a registered office and reg",
@@ -1959,8 +2013,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:26:39-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:02:15-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.0502": {
                     "heading": "181.0502 Change of registered agent or registered office. (1) A corporation may change its registered agent or registered office as provided",
@@ -2008,8 +2064,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:26:42-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:02:17-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.0503": {
                     "heading": "181.0503 Resignation of registered agent. (1) A registered agent may resign as agent for a corporation by delivering to the department for f",
@@ -2057,8 +2115,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:26:44-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:02:18-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.0505": {
                     "heading": "181.0505 Change of name or address by registered agent. (1) If the name or e-mail address of a registered agent changes or if the street add",
@@ -2106,8 +2166,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:26:46-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:02:20-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.0504": {
                     "heading": "181.0504 Service of process, notice, or demand. (1) A corporation may be served with any process, notice, or demand required or permitted by",
@@ -2155,8 +2217,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:26:47-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:02:21-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.0506": {
                     "heading": "181.0506 Delivery of record. (1) Except as otherwise provided in this chapter, permissible means of delivery of a record include delivery by",
@@ -2253,8 +2317,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:26:51-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:02:23-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.0601": {
                     "heading": "181.0601 Admission. (1) CRITERIA AND PROCEDURES. The articles of incorporation or bylaws may establish criteria or procedures for admission ",
@@ -2651,8 +2717,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:27:06-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:02:24-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.0620": {
                     "heading": "181.0620 Termination, expulsion and suspension. (1) TERMINATION OF MEMBERSHIP. Unless otherwise provided in the articles of incorporation, m",
@@ -2700,8 +2768,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:27:09-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:02:26-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.0622": {
                     "heading": "181.0622 Purchase of memberships. A corporation may purchase the membership of a member who resigns or whose membership is terminated for th",
@@ -2798,8 +2868,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:27:14-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:02:29-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.0670": {
                     "heading": "181.0670 Limited liability of volunteers. (1) DEFINITION. In this section, “volunteer” means an individual, other than an employee of the co",
@@ -2892,12 +2964,25 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "fiduciary/liability_exposure": {
+                            "verdict": "proposed",
+                            "reason": "The text sets out when a volunteer, including a director or officer, is immune from personal liability for damages and lists the exceptions, such as criminal violations, willful misconduct and compensated acts.",
+                            "at": "2026-10-11T19:02:36-07:00"
+                        },
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "At the annual meeting an officer must report to members on the corporation's activities and financial condition.",
+                            "at": "2026-10-11T19:02:36-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:27:19-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:02:31-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.0705": {
                     "heading": "181.0705 Notice of meeting. (1) WHEN REQUIRED. A corporation shall give notice of meetings of members as provided in its bylaws or, if the b",
@@ -2941,12 +3026,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "meetings/notice_requirement": {
+                            "verdict": "proposed",
+                            "reason": "Requires notice of member meetings per bylaws or in a fair and reasonable manner, with a safe harbor of 10 to 60 days (30 days if not first class or registered mail) stating place, date and time.",
+                            "at": "2026-10-11T19:02:40-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:27:23-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:02:36-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.0702": {
                     "heading": "181.0702 Special meeting. (1) WHEN HELD. A corporation with members shall hold a special meeting of members if any of the following occurs: ",
@@ -2994,8 +3087,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:27:27-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:02:40-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.0704": {
                     "heading": "181.0704 Action by written consent. (1m) DEFINITIONS. In this section: (a) “In writing” or “written” includes a communication that is transm",
@@ -3043,8 +3138,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:27:31-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:02:42-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1401": {
                     "heading": "181.1401 Dissolution by incorporators, directors, members and 3rd persons. (1) IN GENERAL. (a) Prior to the election of directors, unless th",
@@ -3092,8 +3189,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:27:35-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:02:44-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.0706": {
                     "heading": "181.0706 Waiver of notice. (1) WAIVER REQUIREMENTS. A member may waive any notice required by this chapter, the articles of incorporation, o",
@@ -3252,12 +3351,25 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "election/ballot_requirements": {
+                            "verdict": "proposed",
+                            "reason": "Sets written ballot solicitation contents (quorum, approval percentage, receipt deadline) and limits revocation of ballots.",
+                            "at": "2026-10-11T19:02:50-07:00"
+                        },
+                        "election/quorum": {
+                            "verdict": "proposed",
+                            "reason": "Action by written ballot is valid only if votes cast equal or exceed the quorum required at a meeting and approvals meet the required threshold.",
+                            "at": "2026-10-11T19:02:50-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:27:44-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:02:47-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.0720": {
                     "heading": "181.0720 Members’ list for meeting. (1) LIST OF MEMBERS. After fixing a record date for a notice of a meeting, a corporation shall prepare a",
@@ -3470,8 +3582,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:27:57-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:02:50-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.0725": {
                     "heading": "181.0725 Cumulative voting for directors. (1) IN GENERAL. If the articles of incorporation or bylaws provide for cumulative voting by member",
@@ -3519,8 +3633,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:27:58-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:02:52-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.0726": {
                     "heading": "181.0726 Other methods of electing directors. A corporation may provide in its articles of incorporation or bylaws for election of directors",
@@ -3617,8 +3733,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:28:05-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:02:55-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.0730": {
                     "heading": "181.0730 Voting agreements. (1) PERMISSIBLE AGREEMENTS. Unless prohibited by a corporation’s articles of incorporation or bylaws, two or mor",
@@ -3715,8 +3833,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:28:09-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:02:56-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.0740": {
                     "heading": "181.0740 Derivative proceedings; definition. In ss. 181.0740 to 181.0747, “derivative proceeding” means a civil suit in the right of a corpo",
@@ -3862,8 +3982,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:28:14-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:02:58-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.0742": {
                     "heading": "181.0742 Derivative proceedings; demand. No member may commence a derivative proceeding until all of the following occur: (1) WRITTEN DEMAND",
@@ -4058,8 +4180,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:28:23-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:02:59-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.0747": {
                     "heading": "181.0747 Derivative proceedings; applicability. (1) TO FOREIGN CORPORATIONS. In any derivative proceeding in the right of a foreign corporat",
@@ -4156,8 +4280,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:28:26-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:03:01-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.0802": {
                     "heading": "181.0802 Qualifications of directors. A director shall be an individual. The articles of incorporation or bylaws may prescribe other qualifi",
@@ -4309,8 +4435,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:28:33-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:03:02-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.0805": {
                     "heading": "181.0805 Terms of directors generally. (1) IN GENERAL. The articles of incorporation or bylaws shall specify the term of a director. In the ",
@@ -4358,8 +4486,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:28:35-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:03:05-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.0806": {
                     "heading": "181.0806 Staggered terms for directors. Directors may be divided into classes and the terms of office of the several classes need not be uni",
@@ -4505,8 +4635,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:28:41-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:03:08-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.0809": {
                     "heading": "181.0809 Removal of designated or appointed directors. (1) DESIGNATED DIRECTORS. A designated director may be removed by an amendment to the",
@@ -4718,8 +4850,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:28:53-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:03:09-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.0821": {
                     "heading": "181.0821 Action without meeting. (1m) DEFINITIONS. In this section: (a) “In writing” or “written” includes a communication that is transmitt",
@@ -4822,8 +4956,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:28:59-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:03:12-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.0823": {
                     "heading": "181.0823. (4) METHOD OF GIVING NOTICE. Unless the articles of incorporation or bylaws provide otherwise, the presiding officer of the board,",
@@ -4975,8 +5111,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:29:06-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:03:13-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.0831": {
                     "heading": "181.0831 Director conflict of interest. (1) WHEN CONTRACT OR TRANSACTION IS NOT VOID OR VOIDABLE. No contract or other transaction between a",
@@ -5352,8 +5490,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:29:21-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:03:15-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.0844": {
                     "heading": "181.0844 Contract rights of officers. (1) EFFECT OF APPOINTMENT. The appointment of an officer does not itself create contract rights. (2) E",
@@ -5565,8 +5705,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:29:30-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:03:16-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.0871": {
                     "heading": "181.0871 Definitions applicable to indemnification and insurance provisions. In ss. 181.0871 to 181.0889: (1) “Corporation” means a domestic",
@@ -5614,8 +5756,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:29:32-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:03:18-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.0872": {
                     "heading": "181.0872 Mandatory indemnification. (1) IN GENERAL. A corporation shall indemnify a director or officer, to the extent that he or she has be",
@@ -5877,8 +6021,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:29:44-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:03:19-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.0877": {
                     "heading": "181.0877 Additional rights to indemnification and allowance of expenses. (1) ADDITIONAL RIGHTS TO INDEMNIFICATION. Except as provided in sub",
@@ -6189,8 +6335,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:30:00-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:03:22-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1003": {
                     "heading": "181.1003 Amendment of articles of incorporation by directors and members. (1) IN GENERAL. Unless this chapter, the articles of incorporation",
@@ -6287,8 +6435,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:30:04-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:03:24-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1005": {
                     "heading": "181.1005 Articles of amendment. A corporation amending its articles of incorporation shall deliver to the department for filing articles of ",
@@ -6336,8 +6486,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:30:06-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:03:25-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1006": {
                     "heading": "181.1006 Restated articles of incorporation. (1) WHEN PERMITTED. A corporation’s board may restate its articles of incorporation at any time",
@@ -6434,8 +6586,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:30:10-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:03:27-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1008": {
                     "heading": "181.1008 Effect of amendment and restatement of articles of incorporation. (1) RIGHTS AND PROCEEDINGS NOT AFFECTED. An amendment to a corpor",
@@ -6483,8 +6637,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:30:13-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:03:30-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1020": {
                     "heading": "181.1020 Amendment of bylaws by directors. If a corporation has no members with voting rights, its incorporators, until directors have been ",
@@ -6528,12 +6684,25 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "rules/amendment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Sets how a board may amend bylaws where there are no voting members: notice content and approval by a majority of directors in office.",
+                            "at": "2026-10-11T19:03:35-07:00"
+                        },
+                        "meetings/notice_requirement": {
+                            "verdict": "proposed",
+                            "reason": "Requires notice of a board meeting at which a bylaw amendment will be approved, following s. 181.0822(3) and stating the meeting's purpose and the amendment.",
+                            "at": "2026-10-11T19:03:35-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:30:15-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:03:31-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1021": {
                     "heading": "181.1021 Amendment of bylaws by directors and members. (1) BY BOARD. A corporation’s board may amend or repeal the corporation’s bylaws or a",
@@ -6641,8 +6810,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:30:24-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:03:35-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1100": {
                     "heading": "181.1100 Definitions. In this subchapter: (1c) “Acquired entity” means the entity all of one or more classes or series of interests of which",
@@ -6690,8 +6861,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:30:27-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:03:38-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.11004": {
                     "heading": "181.11004 agreement and, in the case of a domestic or foreign limited liability partnership, its statement of qualification as a limited lia",
@@ -6739,8 +6912,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:30:29-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:03:39-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.11001": {
                     "heading": "181.11001 Relationship of subchapter to other laws. (1) This subchapter does not authorize an act prohibited by, and does not affect the app",
@@ -6837,8 +7012,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:30:33-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:03:41-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.11003": {
                     "heading": "181.11003 Nonexclusivity. The fact that a transaction under this subchapter produces a certain result does not preclude the same result from",
@@ -6935,8 +7112,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:30:37-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:03:42-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1102": {
                     "heading": "181.1102 Plan of merger. (1) A plan of merger must be in a record and contain all of the following: (a) As to each constituent entity, its n",
@@ -6984,8 +7163,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:30:38-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:03:44-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1103": {
                     "heading": "181.1103 Approval of merger; amendment; abandonment. (1m) MANNER OF APPROVAL OF PLAN OF MERGER. (a) In general. Subject to s. 181.1180, a pl",
@@ -7088,8 +7269,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:30:44-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:03:46-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.11055": {
                     "heading": "181.11055 Effect of merger. (1) When a merger becomes effective, all of the following apply: (a) Each merging entity merges into the survivi",
@@ -7137,8 +7320,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:30:46-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:03:48-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1108": {
                     "heading": "181.1108 Bequests, devises, and gifts. Any bequest, devise, gift, grant, or promise contained in a will or other instrument of donation, sub",
@@ -7235,8 +7420,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:30:49-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:03:49-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1132": {
                     "heading": "181.1132 Plan of interest exchange. (1) The plan of interest exchange must be in a record and contain all of the following: (a) As to both t",
@@ -7284,8 +7471,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:30:51-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:03:51-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1133": {
                     "heading": "181.1133 Approval of interest exchange; amendment; abandonment. (1) Subject to s. 181.1180, a plan of interest exchange must be approved in ",
@@ -7333,8 +7522,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:30:53-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:03:52-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1134": {
                     "heading": "181.1134 Filings required for interest exchange; effective date. (1) After an interest exchange has been approved with respect to the acquir",
@@ -7382,8 +7573,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:30:55-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:03:54-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1135": {
                     "heading": "181.1135 Effect of interest exchange. (1) When an interest exchange becomes effective, all of the following apply: (a) The interests in the ",
@@ -7431,8 +7624,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:30:56-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:03:56-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1150": {
                     "heading": "181.1150 Conversion of cooperative. A cooperative or an unincorporated cooperative association organized without capital stock may elect to ",
@@ -7480,8 +7675,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:30:58-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:03:57-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1161": {
                     "heading": "181.1161 Conversion authorized. (1m) A domestic corporation may convert to another type of domestic entity, or to any type of foreign entity",
@@ -7529,8 +7726,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:31:01-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:03:59-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1162": {
                     "heading": "181.1162 Plan of conversion. (1) A plan of conversion must be in a record and contain all of the following: (a) The name, type of entity, an",
@@ -7578,8 +7777,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:31:03-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:04:01-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1163": {
                     "heading": "181.1163 Approval of conversion; amendment; abandonment. (1) Subject to s. 181.1180, a plan of conversion must be approved in accordance wit",
@@ -7627,8 +7828,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:31:05-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:04:03-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1164": {
                     "heading": "181.1164 Filings required for conversion; effective date. (1) After the converting entity has approved a plan of conversion in accordance wi",
@@ -7676,8 +7879,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:31:07-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:04:04-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1165": {
                     "heading": "181.1165 Effect of conversion. (1) When a conversion becomes effective, all of the following apply: (a) The converting entity continues its ",
@@ -7725,8 +7930,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:31:09-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:04:07-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1171": {
                     "heading": "181.1171 Domestication authorized. A domestic corporation may domesticate as a non-United States entity subject to non-United States governi",
@@ -7823,8 +8030,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:31:13-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:04:08-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1173": {
                     "heading": "181.1173 Approval of domestication; amendment; abandonment. (1) Subject to s. 181.1180, a plan of domestication must be approved in accordan",
@@ -7872,8 +8081,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:31:15-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:04:10-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1174": {
                     "heading": "181.1174 Filings required for domestication; effective date. (1) After the domesticating entity has approved a plan of domestication in acco",
@@ -7921,8 +8132,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:31:17-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:04:11-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1175": {
                     "heading": "181.1175 Effect of domestication. (1) When a domestication becomes effective, all of the following apply: (a) The domesticating entity becom",
@@ -8068,8 +8281,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:31:23-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:04:13-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1403": {
                     "heading": "181.1403 Articles of dissolution. (1) FILING REQUIREMENTS. At any time after dissolution is authorized, the corporation may dissolve by deli",
@@ -8117,8 +8332,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:31:24-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:04:14-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1404": {
                     "heading": "181.1404 Revocation of dissolution. (1) WHEN PERMITTED. A corporation may revoke its dissolution within 120 days of its effective date. (2) ",
@@ -8166,8 +8383,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:31:26-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:04:16-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1405": {
                     "heading": "181.1405 Effect of dissolution. (1) POWERS OF DISA dissolved corporation continues its corporate existence but may not carry on any activiti",
@@ -8215,8 +8434,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:31:28-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:04:18-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1406": {
                     "heading": "181.1406 Known claims against dissolved corporation. (1) DEFINITION. In this section, “claim” does not include a contingent liability or a c",
@@ -8264,8 +8485,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:31:31-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:04:20-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1407": {
                     "heading": "181.1407 Survival of remedies and claims. (1) COMMENCEMENT OF ACTIONS OR PROCEEDINGS. Except as provided in s. 181.1406 (4), the dissolution",
@@ -8313,8 +8536,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:31:33-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:04:22-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1420": {
                     "heading": "181.1420 Grounds for administrative dissolution. The department may bring a proceeding under s. 181.1421 to administratively dissolve a corp",
@@ -8362,8 +8587,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:31:34-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:04:23-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1421": {
                     "heading": "181.1421 Procedure for and effect of administrative dissolution. (1) NOTICE OF DETERMINATION. If the department determines that one or more ",
@@ -8411,8 +8638,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:31:36-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:04:25-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1422": {
                     "heading": "181.1422 (a) The date on which the corporation or its registered agent receives the notice. (b) Five days after the notice is deposited in t",
@@ -8460,8 +8689,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:31:38-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:04:27-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1423": {
                     "heading": "181.1423 Appeal from denial of reinstatement. (1) NOTICE OF DENIAL. If the department denies a corporation’s application for reinstatement u",
@@ -8509,8 +8740,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:31:40-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:04:28-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1430": {
                     "heading": "181.1430 Grounds for judicial dissolution. (1) WHO MAY BRING PROCEEDING. The circuit court may dissolve a corporation in a proceeding brough",
@@ -8558,8 +8791,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:31:41-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:04:30-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1431": {
                     "heading": "181.1431 Procedure for judicial dissolution. (1) WHO ARE PARTIES. It is not necessary to make directors or members parties to a proceeding t",
@@ -8656,8 +8891,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:31:45-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:04:31-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1433": {
                     "heading": "181.1433 Decree of dissolution. (1) ENTERING DECREE. 2023-24 Wisconsin Statutes updated through 2025 Wis. Act 247 and through all Supreme Co",
@@ -8705,8 +8942,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:31:47-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:04:32-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1440": {
                     "heading": "181.1440 Deposit with secretary of revenue. Assets of a dissolved corporation that should be transferred to a creditor, claimant, or member ",
@@ -8754,8 +8993,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:31:48-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:04:34-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1501": {
                     "heading": "181.1501 Authority to transact business required. (1) IN GENERAL. A foreign corporation may not transact business in this state until it obt",
@@ -8803,8 +9044,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:31:50-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:04:36-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1502": {
                     "heading": "181.1502 (4) (a) or $500, whichever is less. 2. A reinstatement under this paragraph shall relate back to and take effect as of the effectiv",
@@ -8852,8 +9095,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:31:52-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:04:37-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1503": {
                     "heading": "181.1503 s. 181.1501, may not maintain a proceeding in any court in this state until it obtains a certificate of authority. (2) SUCCESSORS T",
@@ -8901,8 +9146,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:31:53-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:04:39-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1506": {
                     "heading": "181.1506 Corporate name of foreign corporation. (1) FICTITIOUS NAME. If the corporate name of a foreign corporation is not available under s",
@@ -8950,8 +9197,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:31:55-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:04:40-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1504": {
                     "heading": "181.1504 Amended certificate of authority. (1) WHEN REQUIRED. A foreign corporation authorized to transact business in this state shall obta",
@@ -8999,8 +9248,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:31:57-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:04:42-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1505": {
                     "heading": "181.1505 Effect of certificate of authority. (1) TRANSA certificate of authority issued to a foreign corporation authorizes the foreign corp",
@@ -9048,8 +9299,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:31:58-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:04:43-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1507": {
                     "heading": "181.1507 Registered office and registered agent. (1m) Each foreign corporation shall designate and continuously maintain a registered office",
@@ -9097,8 +9350,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:32:00-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:04:45-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1508": {
                     "heading": "181.1508 Change of registered agent or registered office of foreign corporation. (1) A foreign corporation authorized to transact business i",
@@ -9146,8 +9401,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:32:02-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:04:46-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1509": {
                     "heading": "181.1509 Resignation of registered agent of foreign corporation. (1) A registered agent may resign as agent for a foreign corporation by del",
@@ -9195,8 +9452,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:32:04-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:04:48-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1510": {
                     "heading": "181.1510 (b) The date on which the appointment of a successor registered agent is effective. (4) A registered agent promptly shall furnish t",
@@ -9244,8 +9503,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:32:05-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:04:50-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1520": {
                     "heading": "181.1520. (b) Had its certificate of authority revoked under s. 181.1531. (4) (a) With respect to a foreign corporation described in sub. (2",
@@ -9293,8 +9554,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:32:07-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:04:51-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1530": {
                     "heading": "181.1530 Grounds for revocation. (1) PERMISSIVE REVOCATION BY DEPARTMENT. Except as provided in sub. (1m), the department may bring a procee",
@@ -9342,8 +9605,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:32:08-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:04:53-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1531": {
                     "heading": "181.1531 Procedure for and effect of revocation. (1) NOTICE OF PROCEEDING BY DEPARTMENT. If the department determines that one or more groun",
@@ -9391,8 +9656,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:32:10-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:04:55-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1532": {
                     "heading": "181.1532 Appeal from revocation. (1) RIGHT TO APPEAL. A foreign corporation may appeal the department’s revocation of its certificate of aut",
@@ -9440,8 +9707,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:32:12-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:04:56-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1601": {
                     "heading": "181.1601 Corporate records. (1) MINUTES AND A corporation shall keep as permanent records minutes of all meetings of its members and board, ",
@@ -9709,8 +9978,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T23:32:25-07:00"
-                    }
+                        "checked_at": "2026-10-11T19:04:58-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "181.1620": {
                     "heading": "181.1620 Financial statements for members. (1) MEMBER MAY DEMAND. A corporation upon written demand from a member shall furnish that member ",

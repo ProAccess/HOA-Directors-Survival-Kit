@@ -3,7 +3,7 @@
     "jurisdiction_label": "United States \u2014 Utah",
     "version": "0.5",
     "effective_date": "2026-05-30",
-    "last_verified": "2026-10-06T22:51:54-07:00",
+    "last_verified": "2026-10-11T22:01:22-07:00",
     "next_review_due": "2028-01-01",
     "sources": [
         {
@@ -4173,6 +4173,84 @@
             "admission_replaced": null,
             "folded_into": null,
             "authority_tier": "secondary"
+        },
+        {
+            "citation": "Utah Code \u00a7 57-8-38",
+            "url": "https://counselourhoa.com/condo-act/122-57-8-38-arbitration",
+            "last_verified": "2026-10-11T22:01:22-07:00",
+            "last_change_check": "2026-10-11T22:01:22-07:00",
+            "last_verified_method": "",
+            "content_hash": "0ce3b9412f9f7bd2745ddc16abde885d704ff58a12786e5cfc8a430927b21d07",
+            "notes": "Found from the contents list at counselourhoa.com, then the section's own page.",
+            "topic_keys": [
+                "enforcement/adrs"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-11T22:01:22-07:00",
+            "topic_discovery": {
+                "enforcement/adrs": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from its own page; the section's own text addresses the subject: Utah Code \u00a7 57-8-38 permits the declaration, bylaws, or rules to require disputes to be submitted to arbitration under the Utah Uniform Arbitration Act, which is an alternative dispute resolution mechanism. It is permissive rather than a mandatory pre-litigation requirement, but it still addresses the ADR topic."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-11T22:01:22-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-11T22:01:22-07:00",
+                        "verified_url": "https://counselourhoa.com/condo-act/122-57-8-38-arbitration",
+                        "content_hash": "0ce3b9412f9f7bd2745ddc16abde885d704ff58a12786e5cfc8a430927b21d07",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Utah Code \u00a7 57-8-38",
+                        "sections_observed": [
+                            "57-8-38"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 576,
+                        "excerpt_opening": "57-8-38. Arbitration The declaration, bylaws, or association rules may provide that disputes between the parties shall be submitted to arbitration pursuant to Title 78B, Chapter 11, Utah Uniform Arbitration Act. Amended by Chapter 3, 2008 General Session Current through 2026 general session Previous article: 57-8-37. Fines Prev Next article: 57-8-39. Limitation on requirements for amending declara",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Utah Code \u00a7 57-8-38 permits the declaration, bylaws, or rules to require disputes to be submitted to arbitration under the Utah Uniform Arbitration Act, which is an alternative dispute resolution mechanism. It is permissive rather than a mandatory pre-litigation requirement, but it still addresses t"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-11T22:01:22-07:00",
+            "link_content_hash": "0ce3b9412f9f7bd2745ddc16abde885d704ff58a12786e5cfc8a430927b21d07",
+            "link_url_status": {
+                "https://counselourhoa.com/condo-act/122-57-8-38-arbitration": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-11T22:01:22-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary"
         }
     ],
     "topic_status": {
@@ -4441,21 +4519,21 @@
             "attempts": 2
         },
         "enforcement/adrs": {
-            "status": "no_authority_found",
-            "reason_code": "no_authority_found",
-            "detail": "I found no provision in the Utah Condominium Ownership Act (Title 57, Ch. 8) that requires alternative dispute resolution before litigation. The counselourhoa.com pages I retrieved showed no such requirement. That covers the pages for 57-8-33 (Actions), 57-8-57 (open meetings) and other sections. 57-8-33 only lets the management committee sue for two or more unit owners. 57-8-57 only lets the board hold a closed session to discuss mediation or arbitration that is already under way. Nothing I retrieved covers the specific mechanics in the topic description: a certificate of prefiling compliance, tolling, cost allocation, service of a request, or a court weighing refusal to take part. I did not read every section of Ch. 8 in full text, so a provision could exist that I missed. The nearby provisions I saw are outside 57-8. The first is 13-79 (Homeowners' Association Ombudsman, 2025). It allows an optional advisory opinion, not a mandatory ADR step. The second is 78B-4-513 (notice and repair period before a condo owner sues a developer for defective construction). Any pre-suit ADR requirement would most likely come from the association's own declaration or bylaws.",
-            "citation_proposed": "",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found from the contents list at counselourhoa.com, then the section's own page.",
+            "citation_proposed": "Utah Code \u00a7 57-8-38",
+            "authority_tier": "secondary",
             "fallback_recommendation": "",
             "candidates_tried": 0,
-            "regime": "condominium",
+            "regime": "",
             "acts_searched": [
                 "community_association",
                 "condominium"
             ],
-            "checked_at": "2026-09-29T14:07:34-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00",
-            "attempts": 3
+            "checked_at": "2026-10-11T22:01:22-07:00",
+            "recheck_after": "2026-11-10T21:01:22-08:00",
+            "attempts": 4
         },
         "enforcement/due_process": {
             "status": "admitted",
@@ -4757,7 +4835,7 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-10-06T22:51:22-07:00",
+        "checked_at": "2026-10-11T22:07:59-07:00",
         "healthy": true
     },
     "source_discovery": {

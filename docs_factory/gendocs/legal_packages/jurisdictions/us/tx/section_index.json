@@ -2,16 +2,20 @@
     "version": 1,
     "documents": {
         "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm": {
-            "read_at": "2026-10-02T13:41:41-07:00",
+            "read_at": "2026-10-11T21:57:15-07:00",
             "designation": "Tex. Prop. Code",
             "sections": [],
-            "too_few": 0
+            "too_few": 0,
+            "contents_checked": true,
+            "reader": 2
         },
         "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.82.htm": {
-            "read_at": "2026-10-02T13:41:41-07:00",
+            "read_at": "2026-10-11T21:59:22-07:00",
             "designation": "Tex. Prop. Code",
             "sections": [],
-            "too_few": 0
+            "too_few": 0,
+            "contents_checked": true,
+            "reader": 2
         },
         "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.202.htm": {
             "read_at": "2026-10-02T13:41:42-07:00",
@@ -21,7 +25,7 @@
         },
         "https://www.winstead.com/portalresource/lookup/poid/Z1tOl9NPluKPtDNIqLMRVPMQiLsSw4JCv0ZC/document.name=/Texas%20Laws%20Governing%20HOAs_2022_Web%20Book.pdf": {
             "designation": "Tex. Prop. Code",
-            "read_at": "2026-10-02T13:41:44-07:00",
+            "read_at": "2026-10-11T21:57:17-07:00",
             "sections": {
                 "209": {
                     "heading": "209. The chapters apply to the operation and administration of Texas property owners’ associations, although other code provisions apply in ",
@@ -69,8 +73,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:41:45-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:57:18-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "209.001": {
                     "heading": "Sec. 209.001. Short Title. This chapter may be cited as the Texas Residential Property Owners Protection Act.",
@@ -167,8 +173,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:41:48-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:57:20-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "209.003": {
                     "heading": "Sec. 209.003. Applicability of Chapter. a. This chapter applies only to a residential subdivision that is subject to restrictions or provisi",
@@ -216,8 +224,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:41:49-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:57:22-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "209.004": {
                     "heading": "Sec. 209.004. Management Certificates. a. A property owners’ association shall record in each county in which any portion of the residential",
@@ -385,8 +395,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:41:57-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:57:24-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "209.0052": {
                     "heading": "Sec. 209.0052. Association Contracts. a. This section does not apply to a contract entered into by an association during the development per",
@@ -489,8 +501,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:42:03-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:57:26-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "209.0057": {
                     "heading": "Sec. 209.0057. Recount of Votes. a. This section does not apply to a property owners’ association that is subject to Chapter 552, Government",
@@ -1169,12 +1183,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "assessments/general_and_notices": {
+                            "verdict": "proposed",
+                            "reason": "Sets notice requirements (detailed report 30 business days before) and conditions, including a payment plan opportunity, before reporting delinquent assessments to credit reporting services, and bars fees for the reporting.",
+                            "at": "2026-10-11T21:57:32-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:42:32-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:57:29-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "209.007": {
                     "heading": "Sec. 209.007. Hearing Before Board; Alternative Dispute Resolution. a. Except as provided by Subsection (d) and only if the owner is entitle",
@@ -1382,12 +1404,25 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "enforcement/due_process": {
+                            "verdict": "proposed",
+                            "reason": "Requires certified-mail notice of the delinquency and a cure period of at least 60 days to subordinate lienholders before the association may seek foreclosure.",
+                            "at": "2026-10-11T21:57:37-07:00"
+                        },
+                        "assessments/general_and_notices": {
+                            "verdict": "proposed",
+                            "reason": "Sets the notice content (total delinquency amount), delivery method and cure deadline for assessment-lien foreclosure notices to other lienholders.",
+                            "at": "2026-10-11T21:57:37-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:42:39-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:57:32-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "209.0092": {
                     "heading": "Sec. 209.0092. Judicial Foreclosure Required. a. Except as provided by Subsection (c) or (d) and subject to Section 209.009, a property owne",
@@ -1435,8 +1470,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:42:40-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:57:37-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "209.0093": {
                     "heading": "Sec. 209.0093. Removal or Adoption of Foreclosure Authority. A provision granting a right to foreclose a lien on real property for unpaid am",
@@ -1484,8 +1521,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:42:41-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:57:40-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "209.0094": {
                     "heading": "Sec. 209.0094. Assessment Lien Filing. A lien, lien affidavit, or other instrument evidencing the nonpayment of assessments or other charges",
@@ -1582,8 +1621,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:42:47-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:57:43-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "209.011": {
                     "heading": "Section 209.011. b. The notice must be sent by certified mail, return receipt requested, to: (1) the lot owner’s last known mailing address,",
@@ -1631,8 +1672,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:42:49-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:57:45-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "209.012": {
                     "heading": "Sec. 209.012. Restrictive Covenants Granting Easements to Certain Property Owners’ Associations. a. A property owners’ association may not a",
@@ -1899,8 +1942,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:42:58-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:57:47-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "207.001": {
                     "heading": "Sec. 207.001. Definitions. In this chapter: Restrictions has the meaning assigned by Section 201.003. Dedicatory instrument, “property owner",
@@ -2211,8 +2256,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:43:09-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:57:49-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "202.002": {
                     "heading": "Sec. 202.002. Applicability of Chapter. a. This chapter applies to all restrictive covenants regardless of the date on which they were creat",
@@ -2309,8 +2356,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:43:13-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:57:50-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "202.006": {
                     "heading": "Sec. 202.006. Public Records. a. A property owners’ association shall file all dedicatory instruments in the real property records of each c",
@@ -2529,12 +2578,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "architectural/approval_authority": {
+                            "verdict": "proposed",
+                            "reason": "Limits an association's power to include or enforce dedicatory-instrument provisions that bar owners from installing qualifying wind/hail-resistant, energy-efficient or solar shingles.",
+                            "at": "2026-10-11T21:57:56-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:43:24-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:57:52-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "202.012": {
                     "heading": "Sec. 202.012. Flag Display. a. A property owners’ association may not, except as provided in this section, adopt or enforce a dedicatory ins",
@@ -2582,8 +2639,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:43:25-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:57:56-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "202.018": {
                     "heading": "Sec. 202.018. Regulation of Display of Certain Religious Items. a. Except as otherwise provided by this section, a property owners’ associat",
@@ -2631,8 +2690,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:43:26-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:57:58-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "202.019": {
                     "heading": "Sec. 202.019. Standby Electric Generators. a. In this section, “standby electric generator” means a device that converts mechanical energy t",
@@ -2680,8 +2741,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:43:28-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:57:59-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "202.020": {
                     "heading": "Sec. 202.020. Certain Sales of Beverages By Children. a. A property owners’ association of a residential subdivision may not adopt or enforc",
@@ -2829,12 +2892,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "architectural/approval_authority": {
+                            "verdict": "proposed",
+                            "reason": "Limits an association's power to prohibit or restrict conforming swimming pool enclosures while allowing it to adopt and enforce appearance limits such as permissible colors.",
+                            "at": "2026-10-11T21:58:05-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:43:34-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:58:02-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "202.023": {
                     "heading": "Sec. 202.023. Security Measures. a. This section does not apply to: (1) a condominium as defined by Section 81.002 or 82.003; or (2) a maste",
@@ -2878,12 +2949,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "architectural/approval_authority": {
+                            "verdict": "proposed",
+                            "reason": "Bars associations from adopting or enforcing covenants that prevent owners from installing security measures, while preserving their power to regulate fence type and to prohibit security cameras off the owner's private property.",
+                            "at": "2026-10-11T21:58:10-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:43:36-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:58:05-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.001": {
                     "heading": "Sec. 82.001. Short Title. This chapter may be cited as the Uniform Condominium Act. Added by Acts 1993, 73rd Leg., ch. 244, Sec. 1, eff. Jan",
@@ -2980,8 +3059,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:43:38-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:58:10-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.003": {
                     "heading": "Sec. 82.003. Definitions. In this chapter: Affiliate of a declarant means any person who controls, is controlled by, or is under common cont",
@@ -3029,8 +3110,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:43:43-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:58:11-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.101": {
                     "heading": "82.101. Board means the board of directors or the body, regardless of name, designated to act on behalf of the association. Common elements ",
@@ -3078,8 +3161,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:43:45-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:58:13-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.059": {
                     "heading": "Sec. 82.059. Plats and Plans. a. Plats and plans are a part of the declaration and may be recorded as a part of the declaration or separatel",
@@ -3127,8 +3212,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:43:46-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:58:15-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.004": {
                     "heading": "Sec. 82.004. Variation By Agreement. a. Except as expressly provided by this chapter, provisions of this chapter may not be varied by agreem",
@@ -3225,8 +3312,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:43:49-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:58:16-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.006": {
                     "heading": "Sec. 82.006. Applicability of Local Ordinances, Regulations, and Building Codes. a. A zoning, subdivision, building code, or other real prop",
@@ -3323,8 +3412,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:43:51-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:58:18-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.008": {
                     "heading": "Sec. 82.008. Venue. a. Venue for an action to enforce a right or obligation arising under the declaration, bylaws, or rules of the associati",
@@ -3421,8 +3512,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:43:54-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:58:20-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.052": {
                     "heading": "Sec. 82.052. Unit Boundaries. a. Except as otherwise provided by the declaration or plat: (1) if walls, floors, or ceilings are designated a",
@@ -3470,8 +3563,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:43:56-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:58:22-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.053": {
                     "heading": "Sec. 82.053. Construction and Validity of Declaration and Bylaws. a. The provisions of the declaration and bylaws are severable. b. The rule",
@@ -3628,8 +3723,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:44:03-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:58:23-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.111": {
                     "heading": "Sec. 82.111. Insurance. a. Beginning not later than the time of the first conveyance of a unit to a person other than a declarant, the assoc",
@@ -3673,12 +3770,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "If required property or liability insurance is not reasonably available, the association must deliver or mail notice of that fact to all unit owners and lienholders.",
+                            "at": "2026-10-11T21:58:29-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:44:04-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:58:25-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.056": {
                     "heading": "Sec. 82.056. Leasehold Condominiums. a. Any lease the expiration or termination of which may terminate the condominium or reduce its size mu",
@@ -3726,8 +3831,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:44:05-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:58:29-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.057": {
                     "heading": "Sec. 82.057. Allocation of Common Element Interests, Votes, and Common Expense Liabilities. a. The declaration shall allocate a fraction or ",
@@ -3775,8 +3882,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:44:06-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:58:31-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.058": {
                     "heading": "Sec. 82.058. Limited Common Elements. a. The limited common elements and the provisions of the declaration relating to the right to use the ",
@@ -3824,8 +3933,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:44:08-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:58:32-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.060": {
                     "heading": "Sec. 82.060. Exercise of Development Right. a. To exercise a development right, the declarant must prepare, execute, and record an amendment",
@@ -3873,8 +3984,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:44:09-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:58:34-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.061": {
                     "heading": "Sec. 82.061. Alterations of Units. a. Subject to the provisions of the declaration and other provisions of law, a unit owner: (1) may make i",
@@ -3977,8 +4090,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:44:12-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:58:35-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.063": {
                     "heading": "82.063(b), or 82.068(b). 112 CHAPTER 82 c. An action to challenge the validity of an amendment adopted by the association under this section",
@@ -4130,8 +4245,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:44:17-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:58:37-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.066": {
                     "heading": "Sec. 82.066. Easement Rights. a. Subject to the declaration, a declarant has an easement through the common elements as may be reasonably ne",
@@ -4224,12 +4341,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "rules/amendment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Sets the 67 percent owner vote threshold and the ballot, meeting-notice, or declaration-permitted methods for amending the declaration.",
+                            "at": "2026-10-11T21:58:45-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:44:20-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:58:41-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.0675": {
                     "heading": "Sec. 82.0675. Restriction Relating to Club Membership. a. A provision of a declaration or recorded contract that requires owners of units in",
@@ -4277,8 +4402,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:44:21-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:58:45-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.068": {
                     "heading": "Sec. 82.068. Termination of Condominium. a. Unless the declaration provides otherwise and except for a taking of all the units by condemnati",
@@ -4326,8 +4453,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:44:22-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:58:47-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.069": {
                     "heading": "Sec. 82.069. Rights of Secured Lenders. a. The declaration may require that all or a specified number or percentage of the mortgagees or ben",
@@ -4375,8 +4504,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:44:24-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:58:49-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.070": {
                     "heading": "Sec. 82.070. Meeting at Which Amendments May Be Adopted. a. An association or a board may not meet to adopt an amendment or other change to ",
@@ -4545,12 +4676,35 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "fiduciary/standard_of_care": {
+                            "verdict": "proposed",
+                            "reason": "Board acts on behalf of the association when its good-faith judgment finds the action reasonable, and officers and board members are liable as fiduciaries of unit owners.",
+                            "at": "2026-10-11T21:58:54-07:00"
+                        },
+                        "fiduciary/business_judgment": {
+                            "verdict": "proposed",
+                            "reason": "Board action is permitted where it is reasonable in the board's good-faith judgment, and liability is limited unless there is a breach of fiduciary duty, improper benefit, bad faith or intentional misconduct.",
+                            "at": "2026-10-11T21:58:54-07:00"
+                        },
+                        "fiduciary/liability_exposure": {
+                            "verdict": "proposed",
+                            "reason": "Officers and directors are not liable for monetary damages unless they breached a fiduciary duty, received an improper benefit, or acted in bad faith or with intentional misconduct.",
+                            "at": "2026-10-11T21:58:54-07:00"
+                        },
+                        "election/timeline": {
+                            "verdict": "proposed",
+                            "reason": "Sets deadlines for transitioning from declarant control: one-third of the board elected by owners within 120 days after 50 percent of units are conveyed, and a full owner-elected board by the end of declarant control.",
+                            "at": "2026-10-11T21:58:54-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:44:33-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:58:50-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.104": {
                     "heading": "Sec. 82.104. Transfer of Special Declarant Rights. a. Special declarant rights created or reserved under this chapter may not be transferred",
@@ -4598,8 +4752,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:44:36-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:58:54-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.105": {
                     "heading": "Sec. 82.105. Termination of Contracts and Leases of Declarant. a. An association in a residential or recreational condominium may terminate,",
@@ -4692,12 +4848,25 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "election/candidate_eligibility": {
+                            "verdict": "proposed",
+                            "reason": "Requires bylaws to provide the qualifications, terms, and manner of electing and removing board members and officers.",
+                            "at": "2026-10-11T21:58:57-07:00"
+                        },
+                        "meetings/notice_requirement": {
+                            "verdict": "proposed",
+                            "reason": "Requires bylaws to provide the manner of notice of association meetings.",
+                            "at": "2026-10-11T21:58:57-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:44:40-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:58:55-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.107": {
                     "heading": "Sec. 82.107. Upkeep of Condominium. a. Except as provided by the declaration or Subsections (b) and (c), the association is responsible for ",
@@ -4745,8 +4914,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:44:42-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:58:57-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.108": {
                     "heading": "Sec. 82.108. Meetings. a. Meetings of the association must be held at least once each year. Unless the declaration provides otherwise, speci",
@@ -4790,12 +4961,50 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "meetings/executive_session": {
+                            "verdict": "proposed",
+                            "reason": "Board may adjourn into closed executive session for personnel, litigation, contract negotiations, enforcement, privacy or confidential matters, and must first announce the general nature of the business in open meeting.",
+                            "at": "2026-10-11T21:59:04-07:00"
+                        },
+                        "meetings/member_participation": {
+                            "verdict": "proposed",
+                            "reason": "Association and board meetings must be open to unit owners, and the association must tell an owner who requests in writing the time and place of the next board meeting.",
+                            "at": "2026-10-11T21:59:04-07:00"
+                        },
+                        "meetings/notice_requirement": {
+                            "verdict": "proposed",
+                            "reason": "Association and board meeting notice must follow the bylaws or, if the bylaws are silent, the nonprofit corporation act methods, and owners may request meeting time and place.",
+                            "at": "2026-10-11T21:59:04-07:00"
+                        },
+                        "meetings/virtual_meetings": {
+                            "verdict": "proposed",
+                            "reason": "Board meetings may be held by electronic or telephonic means if notice is given, directors can hear each other, and no vote is taken on fines or similar member-specific matters; the board may also act by unanimous written consent.",
+                            "at": "2026-10-11T21:59:04-07:00"
+                        },
+                        "meetings/minutes_requirement": {
+                            "verdict": "proposed",
+                            "reason": "Board action by unanimous written consent requires that a record of the action be filed with the minutes of board meetings.",
+                            "at": "2026-10-11T21:59:04-07:00"
+                        },
+                        "enforcement/due_process": {
+                            "verdict": "proposed",
+                            "reason": "Board meetings by electronic means or written consent may not vote on fines, damage assessments, or suspensions before the member has an opportunity to attend a board meeting and present a defense.",
+                            "at": "2026-10-11T21:59:04-07:00"
+                        },
+                        "architectural/appeal_rights": {
+                            "verdict": "proposed",
+                            "reason": "Board cannot vote by remote meeting or written consent on an appeal from denial of architectural approval before the member has had an opportunity to attend a board meeting and present their position.",
+                            "at": "2026-10-11T21:59:04-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:44:44-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:58:59-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.110": {
                     "heading": "Sec. 82.110. Voting and Proxies. a. If only one of the multiple owners of a unit is present at a meeting CONDOMINIUM OWNERS’ ASSOCIATION LAW",
@@ -4843,8 +5052,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:44:47-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:59:04-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.112": {
                     "heading": "Sec. 82.112. Assessments for Common Expenses. a. Until an association makes a common expense assessment, a declarant shall pay all the expen",
@@ -5167,12 +5378,25 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "The association must record a management certificate with its name, location and contact details, and re-record it within 30 days after notice of a change.",
+                            "at": "2026-10-11T21:59:11-07:00"
+                        },
+                        "fiduciary/liability_exposure": {
+                            "verdict": "proposed",
+                            "reason": "The association and its officers, directors, employees and agents are not liable for delay or failure to record the certificate unless the delay or failure is wilful or caused by gross negligence.",
+                            "at": "2026-10-11T21:59:11-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:45:00-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:59:08-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.117": {
                     "heading": "Sec. 82.117. Obligations of Unit Owners. a. Without limiting the obligations of the unit owners and except as provided by the declaration, b",
@@ -5275,8 +5499,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:45:04-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:59:11-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.119": {
                     "heading": "Sec. 82.119. Procedures for Filing Suit or Initiating Arbitration Proceedings for Defect or Design Claims for Certain Associations. a. This ",
@@ -5440,12 +5666,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "corp_structure/governing_hierarchy": {
+                            "verdict": "proposed",
+                            "reason": "Subsection (b) makes the firearm protection apply notwithstanding any contrary dedicatory instrument provision, whenever adopted, so the statute overrides the governing documents.",
+                            "at": "2026-10-11T21:59:16-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:45:11-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:59:13-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.151": {
                     "heading": "Sec. 82.151. Applicability. a. This subchapter applies to each unit subject to this chapter, except as provided by Subsection (b) or as modi",
@@ -5888,8 +6122,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:45:29-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:59:17-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.159": {
                     "heading": "Sec. 82.159. Release of Liens. Before conveying real property to an association, a declarant shall have that real property released from all",
@@ -5986,8 +6222,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:45:32-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:59:18-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "82.161": {
                     "heading": "Sec. 82.161. Effect of Violations on Rights of Action and Attorney’s Fees. a. If a declarant or any other person subject to this chapter vio",
@@ -6182,14 +6420,16 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:45:42-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:59:20-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 }
             }
         },
         "https://www.winstead.com/portalresource/lookup/poid/Z1tOl9NPluKPtDNIqLMRVPMQiLsSw4ZCq0ZC/document.name=/Texas%20Laws%20Governing%20HOAs%202023%20Book.pdf": {
             "designation": "Tex. Prop. Code",
-            "read_at": "2026-10-02T13:45:46-07:00",
+            "read_at": "2026-10-11T21:59:24-07:00",
             "sections": {
                 "209.0061": {
                     "heading": "Sec. 209.0061. Association Policy; Fines. a. This section does not apply to a property owners' association that is not authorized by the ass",
@@ -6297,8 +6537,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:45:49-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:59:25-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 }
             }
         },
@@ -11220,7 +11462,7 @@
         },
         "https://tcss.legis.texas.gov/resources/PR/htm/PR.209.htm": {
             "designation": "Tex. Prop. Code",
-            "read_at": "2026-10-09T20:36:19-07:00",
+            "read_at": "2026-10-11T21:59:27-07:00",
             "sections": {
                 "209.00506": {
                     "heading": "Sec. 209.00506. ELIGIBILITY TO SERVE ON ARCHITECTURAL REVIEW AUTHORITY. (a) This section applies only to an architectural review authority t",
@@ -11264,12 +11506,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "election/candidate_eligibility": {
+                            "verdict": "proposed",
+                            "reason": "Requires timely notice of interest and disqualifies board members, their spouses and household members from being appointed or elected to the architectural review authority, with a vacancy exception.",
+                            "at": "2026-10-11T21:59:32-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T20:36:20-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:59:28-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "209.00507": {
                     "heading": "Sec. 209.00507. SOLICITATION OF CANDIDATES FOR ARCHITECTURAL REVIEW AUTHORITY. (a) This section applies only to an architectural review auth",
@@ -11376,6 +11626,11 @@
                     }
                 }
             }
+        },
+        "https://tcss.legis.texas.gov/resources/PR/htm/PR.207.htm": {
+            "designation": "Tex. Prop. Code",
+            "read_at": "2026-10-11T21:59:33-07:00",
+            "sections": []
         }
     }
 }

@@ -5310,9 +5310,10 @@
         },
         {
             "citation": "N.C. Gen. Stat. \u00a7 47C-3-106(a)(3) (North Carolina Condominium Act)",
-            "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/PDF/ByChapter/Chapter_47C.pdf",
+            "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-106.html|https://www.ncleg.gov/EnactedLegislation/Statutes/PDF/ByChapter/Chapter_47C.pdf",
             "last_verified": "2026-10-10T12:28:36-07:00",
-            "last_change_check": "2026-10-10T12:28:36-07:00",
+            "last_change_check": "2026-10-11T21:49:07-07:00",
+            "last_verified_method": "",
             "content_hash": "b23b3143b3519af6ac237be95d1cd2c51d65f764ef5f15009d0a8769e830f6a1",
             "notes": "The same provision as N.C. Gen. Stat. \u00a7 47F-3-103(e) (Executive board members and officers), read with \u00a7 47F-3-103(b) and \u00a7 47F-3-106, in the sibling act. Section 47C-3-106(a)(3) likewise requires the bylaws to set the qualifications, terms, and manner of electing and removing executive board members and officers, matching 47F-3-106(a)(3).",
             "topic_keys": [
@@ -5321,7 +5322,6 @@
             "admission_status": "admitted",
             "discovery_confidence": 0.6,
             "discovered_at": "2026-10-10T12:28:36-07:00",
-            "authority_tier": "official",
             "topic_discovery": {
                 "election/candidate_eligibility": {
                     "confidence": 0.6,
@@ -5334,9 +5334,9 @@
                     "governs_topic": "partial",
                     "regime": "condominium",
                     "verification": {
-                        "verified_at": "2026-10-10T12:28:36-07:00",
+                        "verified_at": "2026-10-11T21:49:07-07:00",
                         "verified_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/PDF/ByChapter/Chapter_47C.pdf",
-                        "content_hash": "b23b3143b3519af6ac237be95d1cd2c51d65f764ef5f15009d0a8769e830f6a1",
+                        "content_hash": "cda0a0cf4cc93c31423d60fe65a7c21832f6f1399b2119c66f9c84359f1dd512",
                         "method": "section_parallel",
                         "authority_tier": "official",
                         "citation_claimed": "N.C. Gen. Stat. \u00a7 47C-3-106(a)(3) (North Carolina Condominium Act)",
@@ -5348,25 +5348,59 @@
                         "excerpt_chars": 3997,
                         "excerpt_opening": "\u00a7 47C-3-106. Bylaws. (a) The bylaws of the association shall provide for: (1) The number of members of the executive board and the titles of the officers of the association; (2) Election by the executive board of the officers of the association; (3) The qualifications, powers and duties, terms of office, and manner of electing and removing executive board members and officers and filling vacancies",
                         "topic_match": "uncertain",
-                        "topic_match_reason": "Section 47C-3-106(a)(3) likewise requires the bylaws to set the qualifications, terms, and manner of electing and removing executive board members and officers, matching 47F-3-106(a)(3)."
-                    }
+                        "topic_match_reason": "Section 47C-3-106(a)(3) likewise requires the bylaws to set the qualifications, terms, and manner of electing and removing executive board members and officers, matching 47F-3-106(a)(3).",
+                        "last_change_check": "2026-10-11T21:49:07-07:00",
+                        "baseline_accepted_from": "b23b3143b3519af6ac237be95d1cd2c51d65f764ef5f15009d0a8769e830f6a1"
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-10T12:28:36-07:00",
+            "link_checked_at": "2026-10-11T21:49:07-07:00",
+            "link_content_hash": "cda0a0cf4cc93c31423d60fe65a7c21832f6f1399b2119c66f9c84359f1dd512",
             "link_url_status": {
+                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-106.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-11T21:49:07-07:00"
+                },
                 "https://www.ncleg.gov/EnactedLegislation/Statutes/PDF/ByChapter/Chapter_47C.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-10T12:28:36-07:00"
+                    "checked_at": "2026-10-11T21:49:07-07:00"
                 }
             },
-            "link_content_hash": "b23b3143b3519af6ac237be95d1cd2c51d65f764ef5f15009d0a8769e830f6a1"
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "2026-10-11T21:49:07-07:00",
+            "baseline_rebased_reason": "The passage on file was re-recorded because this source was repointed to the official publisher, not because the law changed. No one has reviewed the wording.",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official",
+            "official_upgrade": {
+                "pattern_on": "builder",
+                "free_checked_at": "2026-10-11T21:49:07-07:00",
+                "free_result": "upgraded"
+            }
         }
     ],
     "integrity_last_check": {
-        "checked_at": "2026-10-06T22:48:44-07:00",
+        "checked_at": "2026-10-11T21:49:08-07:00",
         "healthy": true
     },
     "topic_status": {

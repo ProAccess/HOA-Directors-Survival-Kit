@@ -3,7 +3,7 @@
     "jurisdiction_label": "United States \u2014 Nebraska",
     "version": "0.3",
     "effective_date": "",
-    "last_verified": "2026-10-06T22:17:20-07:00",
+    "last_verified": "2026-10-11T21:42:33-07:00",
     "next_review_due": "2028-01-01",
     "sources": [
         {
@@ -1559,97 +1559,6 @@
             "authority_tier": "official"
         },
         {
-            "citation": "Neb. Rev. Stat. \u00a7 21-1951 (Nebraska Nonprofit Corporation Act, annual and regular meetings). Unless the articles or bylaws provide otherwise, members may take part in an annual or regular meeting, or conduct it, by any means of communication that lets all participating members hear each other simultaneously. A member who participates this way is deemed present.",
-            "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=21-1951&print=true",
-            "last_verified": "2026-10-06T22:47:18-07:00",
-            "last_change_check": "2026-10-06T22:47:18-07:00",
-            "last_verified_method": "ai",
-            "content_hash": "90a24dc9e03aff5453063ff39091536266256be244076af65dd19d53c346ff3b",
-            "notes": "Nebraska has no HOA-specific virtual meeting statute. The Condominium Property Act (76-866, association meetings) was not retrieved, and a secondary source says the Condominium Act does not address remote access. Section 21-1951 applies only to HOAs organized as nonprofit corporations. It covers annual and regular member meetings. It sets only a simultaneous-hearing standard: no identity-verification, hybrid-meeting or voting-opportunity requirements. The retrieved page appears to show only part of the section, so special-meeting and board-meeting remote participation (e.g., 21-1980 for directors) is not covered. Bylaws or articles can override the default. Section 21-261 (remote participation, with verification measures) governs business corporation shareholders, not nonprofit HOAs.",
-            "topic_keys": [
-                "meetings/virtual_meetings"
-            ],
-            "admission_status": "rejected",
-            "discovery_confidence": 0.6,
-            "discovered_at": "2026-09-30T22:58:36-07:00",
-            "topic_discovery": {
-                "meetings/virtual_meetings": {
-                    "confidence": 0.6,
-                    "reasons": [
-                        "Cited section located on the retrieved official page.",
-                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
-                    ],
-                    "admission_status": "admitted",
-                    "discovered_at": "2026-09-30T22:58:36-07:00",
-                    "coverage": "partial",
-                    "governs_topic": "partial",
-                    "regime": "",
-                    "verification": {
-                        "verified_at": "2026-09-30T22:58:36-07:00",
-                        "verified_url": "https://nebraskalegislature.gov/laws/statutes.php?statute=21-1951&print=true",
-                        "content_hash": "90a24dc9e03aff5453063ff39091536266256be244076af65dd19d53c346ff3b",
-                        "method": "section_containment",
-                        "authority_tier": "official",
-                        "citation_claimed": "Neb. Rev. Stat. \u00a7 21-1951 (Nebraska Nonprofit Corporation Act, annual and regular meetings). The Nebraska Condominium Act has no remote-meeting provision, so this is the closest governing statute. It applies to associations incorporated as nonprofits.",
-                        "sections_observed": [
-                            "21-1951"
-                        ],
-                        "sections_not_on_page": [],
-                        "page_age": "",
-                        "excerpt_chars": 1698,
-                        "excerpt_opening": "21-1951. Annual and regular meetings. (a) A corporation with members shall hold a membership meeting annually at a time stated in or fixed in accordance with the bylaws. (b) A corporation with members may hold regular membership meetings at the times stated in or fixed in accordance with the bylaws. (c) Annual and regular membership meetings may be held in or out of this state at the place stated ",
-                        "topic_match": "yes",
-                        "topic_match_reason": "Subsection (c) of the fetched section lets members participate in annual or regular meetings by any means of communication that allows all participants to hear each other simultaneously, unless the articles or bylaws say otherwise, and deems them present. This directly addresses remote and virtual m"
-                    },
-                    "candidates": [
-                        {
-                            "host": "nebraskalegislature.gov",
-                            "origin": "model_choice",
-                            "tier": "official",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ]
-                }
-            },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T22:58:36-07:00",
-            "link_content_hash": "90a24dc9e03aff5453063ff39091536266256be244076af65dd19d53c346ff3b",
-            "link_url_status": {
-                "https://nebraskalegislature.gov/laws/statutes.php?statute=21-1951&print=true": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T22:58:36-07:00"
-                }
-            },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
-            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: Neb. Rev. Stat. \u00a7 21-1951 (Nebraska Nonprofit Corporation Act, annual and regular meetings). The Nebraska Condominium Act has no remote-meeting provision, so this is the closest governing statute. It applies to associations incorporated as nonprofits..",
-            "admission_rejected_at": "2026-09-30T22:58:37-07:00",
-            "admission_rejected_by": "auto_repair",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
-            "baseline_rebased_at": "",
-            "baseline_rebased_reason": "",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
-            "url_rewritten_at": "",
-            "url_rewritten_reason": "",
-            "citation_corrections": [],
-            "nonexistent_sections": [],
-            "split_checked": [],
-            "repair_checked": {
-                "searched": {
-                    "meetings/virtual_meetings": "2026-09-30T22:58:37-07:00"
-                }
-            },
-            "admission_replaced": null,
-            "folded_into": null,
-            "authority_tier": "official"
-        },
-        {
             "citation": "Neb. Rev. Stat. \u00a7 76-842(a)(10) (Nebraska Condominium Act \u2013 Declaration; contents)",
             "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=76-842",
             "last_verified": "2026-10-06T22:47:18-07:00",
@@ -2450,97 +2359,6 @@
             "authority_tier": "official"
         },
         {
-            "citation": "Neb. Rev. Stat. \u00a7 21-1951 (Nebraska Nonprofit Corporation Act), Annual and regular meetings. Unless the articles or bylaws provide otherwise, members may take part in an annual or regular meeting by any means of communication that lets all participants hear each other simultaneously. A member taking part this way is deemed present.",
-            "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=21-1951",
-            "last_verified": "2026-10-06T22:47:18-07:00",
-            "last_change_check": "2026-10-06T22:47:18-07:00",
-            "last_verified_method": "ai",
-            "content_hash": "8563a465fc3a3483fec8dfe82cb54fd232384ac26efc42e0ac8ac1a1170e8025",
-            "notes": "The Nebraska Condominium Act (\u00a7\u00a7 76-825 to 76-894, including \u00a7 76-866 on association meetings) has no virtual-meeting provision in the pages I retrieved. A secondary source, BuildingBoard, says the same. I did not retrieve the full text of \u00a7 76-866. Section 21-1951 applies only to associations incorporated as nonprofit corporations with members, and it covers annual and regular member meetings only. It has no hybrid-meeting, platform, identity-verification, or voting-opportunity requirements. Board meetings of nonprofit associations are covered separately by \u00a7 21-295(b), and I retrieved that page. Section 21-261 (remote participation with verification measures) applies to business-corporation shareholders, not to HOAs. A homeowner-association bill, LB973, was introduced in the 106th Legislature, but it is a bill and not codified law. Nebraska has no general HOA statute. The \u00a7 21-1951 text above comes from the print-view page. The search snippet of the standard page shows only part of the text.",
-            "topic_keys": [
-                "meetings/virtual_meetings"
-            ],
-            "admission_status": "rejected",
-            "discovery_confidence": 0.55,
-            "discovered_at": "2026-09-30T23:28:06-07:00",
-            "topic_discovery": {
-                "meetings/virtual_meetings": {
-                    "confidence": 0.55,
-                    "reasons": [
-                        "Cited section located on the retrieved official page.",
-                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
-                    ],
-                    "admission_status": "admitted",
-                    "discovered_at": "2026-09-30T23:28:06-07:00",
-                    "coverage": "partial",
-                    "governs_topic": "partial",
-                    "regime": "",
-                    "verification": {
-                        "verified_at": "2026-09-30T23:28:06-07:00",
-                        "verified_url": "https://nebraskalegislature.gov/laws/statutes.php?statute=21-1951",
-                        "content_hash": "8563a465fc3a3483fec8dfe82cb54fd232384ac26efc42e0ac8ac1a1170e8025",
-                        "method": "section_containment",
-                        "authority_tier": "official",
-                        "citation_claimed": "Neb. Rev. Stat. \u00a7 21-1951 (Nebraska Nonprofit Corporation Act \u2013 Annual and regular meetings)",
-                        "sections_observed": [
-                            "21-1951"
-                        ],
-                        "sections_not_on_page": [],
-                        "page_age": "",
-                        "excerpt_chars": 1698,
-                        "excerpt_opening": "21-1951. Annual and regular meetings. (a) A corporation with members shall hold a membership meeting annually at a time stated in or fixed in accordance with the bylaws. (b) A corporation with members may hold regular membership meetings at the times stated in or fixed in accordance with the bylaws. (c) Annual and regular membership meetings may be held in or out of this state at the place stated ",
-                        "topic_match": "yes",
-                        "topic_match_reason": "Subsection (c) of the fetched section allows members, unless the articles or bylaws provide otherwise, to participate in or conduct annual or regular meetings by any means of communication that lets all participants simultaneously hear each other, and deems them present. This directly addresses auth"
-                    },
-                    "candidates": [
-                        {
-                            "host": "nebraskalegislature.gov",
-                            "origin": "model_choice",
-                            "tier": "official",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ]
-                }
-            },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T23:28:06-07:00",
-            "link_content_hash": "8563a465fc3a3483fec8dfe82cb54fd232384ac26efc42e0ac8ac1a1170e8025",
-            "link_url_status": {
-                "https://nebraskalegislature.gov/laws/statutes.php?statute=21-1951": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T23:28:06-07:00"
-                }
-            },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
-            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: Neb. Rev. Stat. \u00a7 21-1951 (Nebraska Nonprofit Corporation Act \u2013 Annual and regular meetings).",
-            "admission_rejected_at": "2026-09-30T23:28:07-07:00",
-            "admission_rejected_by": "auto_repair",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
-            "baseline_rebased_at": "",
-            "baseline_rebased_reason": "",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
-            "url_rewritten_at": "",
-            "url_rewritten_reason": "",
-            "citation_corrections": [],
-            "nonexistent_sections": [],
-            "split_checked": [],
-            "repair_checked": {
-                "searched": {
-                    "meetings/virtual_meetings": "2026-09-30T23:28:06-07:00"
-                }
-            },
-            "admission_replaced": null,
-            "folded_into": null,
-            "authority_tier": "official"
-        },
-        {
             "citation": "Neb. Rev. Stat. \u00a7 76-860",
             "url": "https://nebraskalegislature.gov/laws/display_html.php?begin_section=76-801&end_section=76-894",
             "last_verified": "2026-10-06T22:47:18-07:00",
@@ -2618,6 +2436,366 @@
             "admission_replaced": null,
             "folded_into": null,
             "authority_tier": "official"
+        },
+        {
+            "citation": "Neb. Rev. Stat. \u00a7 21-1951",
+            "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=21-1951|https://www.hopb.co/nebraska-nonprofit-corporation-act-chapter-21-article-19",
+            "last_verified": "2026-10-11T21:42:32-07:00",
+            "last_change_check": "2026-10-11T21:42:35-07:00",
+            "last_verified_method": "",
+            "content_hash": "a40662f88424586d454c9a04d5a4ebada8864b809ac1ac496fc1a77769760edd",
+            "notes": "Found by reading the whole document at www.hopb.co.",
+            "topic_keys": [
+                "meetings/virtual_meetings"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-11T21:42:32-07:00",
+            "topic_discovery": {
+                "meetings/virtual_meetings": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: Subsection (c) expressly allows members to participate in annual or regular meetings through any communication means by which all participants can simultaneously hear each other, unless articles or bylaws provide otherwise, and deems such members present. This addresses authority for virtual meetings."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-11T21:42:32-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-11T21:42:35-07:00",
+                        "verified_url": "https://www.hopb.co/nebraska-nonprofit-corporation-act-chapter-21-article-19",
+                        "content_hash": "8563a465fc3a3483fec8dfe82cb54fd232384ac26efc42e0ac8ac1a1170e8025",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Neb. Rev. Stat. \u00a7 21-1951",
+                        "sections_observed": [
+                            "21-1951"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1699,
+                        "excerpt_opening": "21-1951. Annual and regular meetings. (a) A corporation with members shall hold a membership meeting annually at a time stated in or fixed in accordance with the bylaws. (b) A corporation with members may hold regular membership meetings at the times stated in or fixed in accordance with the bylaws. (c) Annual and regular membership meetings may be held in or out of this state at the place stated ",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Subsection (c) expressly allows members to participate in annual or regular meetings through any communication means by which all participants can simultaneously hear each other, unless articles or bylaws provide otherwise, and deems such members present. This addresses authority for virtual meeting",
+                        "last_change_check": "2026-10-11T21:42:35-07:00",
+                        "baseline_accepted_from": "a40662f88424586d454c9a04d5a4ebada8864b809ac1ac496fc1a77769760edd"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-11T21:42:35-07:00",
+            "link_content_hash": "8563a465fc3a3483fec8dfe82cb54fd232384ac26efc42e0ac8ac1a1170e8025",
+            "link_url_status": {
+                "https://nebraskalegislature.gov/laws/statutes.php?statute=21-1951": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-11T21:42:35-07:00"
+                },
+                "https://www.hopb.co/nebraska-nonprofit-corporation-act-chapter-21-article-19": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-11T21:42:35-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "2026-10-11T21:42:35-07:00",
+            "baseline_rebased_reason": "The passage on file was re-recorded because this source was repointed to the official publisher, not because the law changed. No one has reviewed the wording.",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official",
+            "official_upgrade": {
+                "pattern_on": "2026-09-30T23:27:52-07:00",
+                "free_checked_at": "2026-10-11T21:42:35-07:00",
+                "free_result": "upgraded"
+            }
+        },
+        {
+            "citation": "Neb. Rev. Stat. \u00a7 21-1952",
+            "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=21-1952|https://www.hopb.co/nebraska-nonprofit-corporation-act-chapter-21-article-19",
+            "last_verified": "2026-10-11T21:42:33-07:00",
+            "last_change_check": "2026-10-11T21:42:36-07:00",
+            "last_verified_method": "",
+            "content_hash": "17aac9c00205ccb8d9aad3a21755aa8919e4b14c923080834474643670ea3d8c",
+            "notes": "Found by reading the whole document at www.hopb.co.",
+            "topic_keys": [
+                "meetings/virtual_meetings"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-11T21:42:33-07:00",
+            "topic_discovery": {
+                "meetings/virtual_meetings": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: Subsection (d) expressly allows members to participate in or conduct a special meeting by any means of communication through which all participants can simultaneously hear each other, and deems them present. This directly addresses virtual meeting authority, though only for special meetings."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-11T21:42:33-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-11T21:42:36-07:00",
+                        "verified_url": "https://www.hopb.co/nebraska-nonprofit-corporation-act-chapter-21-article-19",
+                        "content_hash": "8df93186375c86bcc62ce84fc2734de73de047e27d39c4ebea102bf76c02f39c",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Neb. Rev. Stat. \u00a7 21-1952",
+                        "sections_observed": [
+                            "21-1952"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2028,
+                        "excerpt_opening": "21-1952. Special meeting. (a) A corporation with members shall hold a special meeting of members: (1) On call of its board or the person or persons authorized to do so by the articles or bylaws; or (2) Except as provided in the articles or bylaws of a religious corporation if the holders of at least five percent of the voting power of any corporation sign, date, and deliver to any corporate office",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Subsection (d) expressly allows members to participate in or conduct a special meeting by any means of communication through which all participants can simultaneously hear each other, and deems them present. This directly addresses virtual meeting authority, though only for special meetings.",
+                        "last_change_check": "2026-10-11T21:42:36-07:00",
+                        "baseline_accepted_from": "17aac9c00205ccb8d9aad3a21755aa8919e4b14c923080834474643670ea3d8c"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-11T21:42:36-07:00",
+            "link_content_hash": "8df93186375c86bcc62ce84fc2734de73de047e27d39c4ebea102bf76c02f39c",
+            "link_url_status": {
+                "https://nebraskalegislature.gov/laws/statutes.php?statute=21-1952": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-11T21:42:36-07:00"
+                },
+                "https://www.hopb.co/nebraska-nonprofit-corporation-act-chapter-21-article-19": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-11T21:42:36-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "2026-10-11T21:42:36-07:00",
+            "baseline_rebased_reason": "The passage on file was re-recorded because this source was repointed to the official publisher, not because the law changed. No one has reviewed the wording.",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official",
+            "official_upgrade": {
+                "pattern_on": "2026-09-30T23:27:52-07:00",
+                "free_checked_at": "2026-10-11T21:42:36-07:00",
+                "free_result": "upgraded"
+            }
+        },
+        {
+            "citation": "Neb. Rev. Stat. \u00a7 21-1980",
+            "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=21-1980|https://www.hopb.co/nebraska-nonprofit-corporation-act-chapter-21-article-19",
+            "last_verified": "2026-10-11T21:42:33-07:00",
+            "last_change_check": "2026-10-11T21:42:36-07:00",
+            "last_verified_method": "",
+            "content_hash": "875e3970345135d213ad067bd2a3a49c91d6f249d0adaf0adc45c13190d8bb8d",
+            "notes": "Found by reading the whole document at www.hopb.co.",
+            "topic_keys": [
+                "meetings/virtual_meetings"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-11T21:42:33-07:00",
+            "topic_discovery": {
+                "meetings/virtual_meetings": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: Subsection (c) of the fetched section authorizes directors to participate in regular or special board meetings by any means of communication that lets all participants simultaneously hear each other, and deems them present in person. This directly addresses virtual and hybrid board meeting authority. It covers board meetings only, not member meetings."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-11T21:42:33-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-11T21:42:36-07:00",
+                        "verified_url": "https://www.hopb.co/nebraska-nonprofit-corporation-act-chapter-21-article-19",
+                        "content_hash": "158f7bf27fd6f422026a0633f8e595bbaaa547908d0c0bfdb2dcb8b79662b69a",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Neb. Rev. Stat. \u00a7 21-1980",
+                        "sections_observed": [
+                            "21-1980"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 731,
+                        "excerpt_opening": "21-1980. Regular and special meetings. (a) If the time and place of a directors' meeting is fixed by the bylaws or the board, the meeting is a regular meeting. All other meetings are special meetings. (b) A board of directors may hold regular or special meetings in or out of this state. (c) Unless the articles or bylaws provide otherwise, members of the board of directors may participate in a regu",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Subsection (c) of the fetched section authorizes directors to participate in regular or special board meetings by any means of communication that lets all participants simultaneously hear each other, and deems them present in person. This directly addresses virtual and hybrid board meeting authority",
+                        "last_change_check": "2026-10-11T21:42:36-07:00",
+                        "baseline_accepted_from": "875e3970345135d213ad067bd2a3a49c91d6f249d0adaf0adc45c13190d8bb8d"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-11T21:42:36-07:00",
+            "link_content_hash": "158f7bf27fd6f422026a0633f8e595bbaaa547908d0c0bfdb2dcb8b79662b69a",
+            "link_url_status": {
+                "https://nebraskalegislature.gov/laws/statutes.php?statute=21-1980": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-11T21:42:36-07:00"
+                },
+                "https://www.hopb.co/nebraska-nonprofit-corporation-act-chapter-21-article-19": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-11T21:42:36-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "2026-10-11T21:42:36-07:00",
+            "baseline_rebased_reason": "The passage on file was re-recorded because this source was repointed to the official publisher, not because the law changed. No one has reviewed the wording.",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official",
+            "official_upgrade": {
+                "pattern_on": "2026-09-30T23:27:52-07:00",
+                "free_checked_at": "2026-10-11T21:42:36-07:00",
+                "free_result": "upgraded"
+            }
+        },
+        {
+            "citation": "Neb. Rev. Stat. \u00a7 21-1958",
+            "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=21-1958|https://www.hopb.co/nebraska-nonprofit-corporation-act-chapter-21-article-19",
+            "last_verified": "2026-10-11T21:42:33-07:00",
+            "last_change_check": "2026-10-11T21:42:37-07:00",
+            "last_verified_method": "",
+            "content_hash": "7f15c7be3755665611ffaf57f9ede69a9f355b6027ecd1c94a4913a0f1454be3",
+            "notes": "Found by reading the whole document at www.hopb.co.",
+            "topic_keys": [
+                "election/ballot_requirements"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-11T21:42:33-07:00",
+            "topic_discovery": {
+                "election/ballot_requirements": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: The section governs action by written (mail) ballot for member votes, covering ballot content, quorum and approval thresholds, solicitation requirements, deadlines, and revocation, which falls within mail ballot rules. It does not address secret ballots or double envelopes, but it substantively addresses ballot requirements."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-11T21:42:33-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-11T21:42:37-07:00",
+                        "verified_url": "https://www.hopb.co/nebraska-nonprofit-corporation-act-chapter-21-article-19",
+                        "content_hash": "a986c41b3620b78f7980c6f100bfa74c70516e502f9af94c29e61d6179832539",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Neb. Rev. Stat. \u00a7 21-1958",
+                        "sections_observed": [
+                            "21-1958"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1334,
+                        "excerpt_opening": "21-1958. Action by written ballot. (a) Unless prohibited or limited by the articles or bylaws, any action that may be taken at any annual, regular, or special meeting of members may be taken without a meeting if the corporation delivers a written ballot to every member entitled to vote on the matter. (b) A written ballot shall: (1) Set forth each proposed action; and (2) Provide an opportunity to ",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section governs action by written (mail) ballot for member votes, covering ballot content, quorum and approval thresholds, solicitation requirements, deadlines, and revocation, which falls within mail ballot rules. It does not address secret ballots or double envelopes, but it substantively addr",
+                        "last_change_check": "2026-10-11T21:42:37-07:00",
+                        "baseline_accepted_from": "7f15c7be3755665611ffaf57f9ede69a9f355b6027ecd1c94a4913a0f1454be3"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-11T21:42:37-07:00",
+            "link_content_hash": "a986c41b3620b78f7980c6f100bfa74c70516e502f9af94c29e61d6179832539",
+            "link_url_status": {
+                "https://nebraskalegislature.gov/laws/statutes.php?statute=21-1958": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-11T21:42:37-07:00"
+                },
+                "https://www.hopb.co/nebraska-nonprofit-corporation-act-chapter-21-article-19": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-11T21:42:37-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "2026-10-11T21:42:37-07:00",
+            "baseline_rebased_reason": "The passage on file was re-recorded because this source was repointed to the official publisher, not because the law changed. No one has reviewed the wording.",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official",
+            "official_upgrade": {
+                "pattern_on": "2026-09-30T23:27:52-07:00",
+                "free_checked_at": "2026-10-11T21:42:37-07:00",
+                "free_result": "upgraded"
+            }
         }
     ],
     "topic_status": {
@@ -2776,18 +2954,18 @@
             "attempts": 1
         },
         "election/ballot_requirements": {
-            "status": "no_authority_found",
-            "reason_code": "topic_not_governed",
-            "detail": "I found no Nebraska statute that requires secret ballots, double envelopes, or mail-ballot procedures for HOA or condominium elections. Section 76-868 is the closest condominium voting provision I retrieved. It covers votes by multiple owners of one unit, proxies, lessee votes, and the bar on votes for association-owned units. It says nothing about ballots. The Nebraska Nonprofit Corporation Act (Neb. Rev. Stat. ch. 21, art. 19) may allow written-ballot voting for incorporated associations. I did not retrieve that section from an official site, so I am not citing it. The official page I did retrieve in that Act, \u00a7 21-1917, covers court-ordered written ballots only. A 2020 homeowner association bill (LB973) proposed paper-ballot rules, but it was only a bill and is not codified law.",
-            "citation_proposed": "Neb. Rev. Stat. \u00a7 76-868 (Nebraska Condominium Act, Voting; proxies)",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.hopb.co.",
+            "citation_proposed": "Neb. Rev. Stat. \u00a7 21-1958",
+            "authority_tier": "secondary",
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-30T22:50:56-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00",
-            "attempts": 1
+            "checked_at": "2026-10-11T21:42:33-07:00",
+            "recheck_after": "2026-11-10T20:42:33-08:00",
+            "attempts": 2
         },
         "election/candidate_eligibility": {
             "status": "admitted",
@@ -3028,18 +3206,18 @@
             "attempts": 1
         },
         "meetings/virtual_meetings": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Neb. Rev. Stat. \u00a7 21-1951 (Nebraska Nonprofit Corporation Act), annual and regular meetings, remote participation by members",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.hopb.co.",
+            "citation_proposed": "Neb. Rev. Stat. \u00a7 21-1980",
+            "authority_tier": "secondary",
             "fallback_recommendation": "",
-            "candidates_tried": 8,
+            "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-30T23:54:35-07:00",
-            "recheck_after": "2026-10-30T23:54:35-07:00",
-            "attempts": 3
+            "checked_at": "2026-10-11T21:42:33-07:00",
+            "recheck_after": "2026-11-10T20:42:33-08:00",
+            "attempts": 6
         },
         "reserves/disclosures": {
             "status": "admitted",
@@ -3121,7 +3299,7 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-10-06T22:47:19-07:00",
+        "checked_at": "2026-10-11T21:42:38-07:00",
         "healthy": true
     },
     "topic_basis": {

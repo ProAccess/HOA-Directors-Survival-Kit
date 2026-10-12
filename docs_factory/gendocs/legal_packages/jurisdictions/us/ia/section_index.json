@@ -3,7 +3,7 @@
     "documents": {
         "https://www.legis.iowa.gov/docs/code/504.pdf": {
             "designation": "Iowa Code",
-            "read_at": "2026-10-02T13:08:36-07:00",
+            "read_at": "2026-10-11T18:37:19-07:00",
             "sections": {
                 "504.104": {
                     "heading": "504.104 Short title. Reservation of power to amend or repeal. Limitation on requirements imposed on corporations. through 504.110 Reserved.",
@@ -321,12 +321,25 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "election/ballot_requirements": {
+                            "verdict": "proposed",
+                            "reason": "Sets when the corporation may accept or reject a signed vote, consent or proxy, including signature and authority checks and the validity of resulting action.",
+                            "at": "2026-10-11T18:37:26-07:00"
+                        },
+                        "fiduciary/liability_exposure": {
+                            "verdict": "proposed",
+                            "reason": "Protects the corporation and its officers or agents from damages claims by members for good-faith acceptance or rejection of votes.",
+                            "at": "2026-10-11T18:37:26-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:08:44-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:37:22-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.813": {
                     "heading": "504.813 Requirement for and duties of board. Qualifications of directors. Number of directors. Election, designation, and appointment of dir",
@@ -657,8 +670,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:08:56-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:37:26-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.1303": {
                     "heading": "504.1303 Prohibited distributions. Authorized distributions. through 504.1400 Reserved. SUBCHAPTER XIV DISSOLUTION PART 1 VOLUNTARY DISSOLUT",
@@ -732,8 +747,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:08:58-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:37:28-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.1507": {
                     "heading": "504.1507 Registered office and registered agent of foreign corporation. Each foreign corporation authorized to transact business in this sta",
@@ -781,8 +798,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:09:00-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:37:32-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.1705": {
                     "heading": "504.1705 Public benefit, mutual benefit, and religious corporations. For the purposes of this chapter, each domestic corporation shall be de",
@@ -1037,8 +1056,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:09:09-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:37:33-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.111A": {
                     "heading": "504.111A Secretary of state - extra services - surcharge. Upon the request of a filer of a document under this chapter, the secretary of sta",
@@ -1184,8 +1205,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:09:14-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:37:35-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.114": {
                     "heading": "504.114 Effective date of document. 1. Except as provided in subsection 2 and section 504.115, a document is effective at the later of the f",
@@ -1233,8 +1256,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:09:16-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:37:36-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.115": {
                     "heading": "504.115 Correcting filed document. 1. A domestic or foreign corporation may correct a document filed by the secretary of state if the docume",
@@ -1282,8 +1307,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:09:17-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:37:38-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.116": {
                     "heading": "504.116 Filing duty of secretary of state. 1. If a document delivered to the office of the secretary of state for filing satisfies the requi",
@@ -1331,8 +1358,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:09:18-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:37:40-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.117": {
                     "heading": "504.117 Appeal from secretary of state’s refusal to file document. 1. If the secretary of state refuses to file a document delivered for fil",
@@ -1380,8 +1409,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:09:20-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:37:41-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.118": {
                     "heading": "504.118 Evidentiary effect of copy of filed document. A certificate from the secretary of state delivered with a copy of a document filed by",
@@ -1478,8 +1509,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:09:24-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:37:43-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.120": {
                     "heading": "504.120 Penalty for signing false document. 1. A person commits an offense by signing a document the person knows is false in any material r",
@@ -1674,8 +1707,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:09:31-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:37:44-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.142": {
                     "heading": "504.142 Notice. 1. Notice under this chapter must be in writing unless oral notice is reasonable under the circumstances. Notice by electron",
@@ -1723,8 +1758,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:09:33-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:37:46-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.151": {
                     "heading": "504.151 Judicial relief. 1. If for any reason it is impractical or impossible for a corporation to call or conduct a meeting of its members,",
@@ -2045,8 +2082,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:09:47-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:37:48-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.206": {
                     "heading": "504.206 Bylaws. 1. The incorporators or board of directors of a corporation shall adopt bylaws for the corporation. 2. The bylaws may contai",
@@ -2209,8 +2248,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:09:55-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:37:50-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.301": {
                     "heading": "504.301 Purposes. 1. Every corporation incorporated under this chapter has the purpose of engaging in any lawful activity unless a more limi",
@@ -2432,8 +2473,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:10:04-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:37:51-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.401": {
                     "heading": "504.401 Corporate name. 1. A corporate name shall not contain language stating or implying that the corporation is organized for a purpose o",
@@ -2481,8 +2524,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:10:05-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:37:54-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.402": {
                     "heading": "504.402 Reserved name. 1. A person may reserve the exclusive use of a corporate name, including a fictitious name for a foreign corporation ",
@@ -2530,8 +2575,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:10:07-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:37:56-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.403": {
                     "heading": "504.403 Registered name. 1. A foreign corporation may register its corporate name, or its corporate name with any change required by section",
@@ -2579,8 +2626,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:10:08-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:37:57-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.501": {
                     "heading": "504.501 Registered office and registered agent. A corporation shall continuously maintain both of the following in this state: 1. A register",
@@ -2628,8 +2677,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:10:09-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:37:58-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.502": {
                     "heading": "504.502 Change of registered office or registered agent. 1. A corporation may change its registered office or registered agent by delivering",
@@ -2677,8 +2728,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:10:10-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:38:00-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.503": {
                     "heading": "504.503 Resignation of registered agent. 1. a. A registered agent may resign as registered agent by signing and delivering to the secretary ",
@@ -2726,8 +2779,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:10:12-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:38:02-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.504": {
                     "heading": "504.504 Service on corporation. 1. A corporation’s registered agent is the corporation’s agent for service of process, notice, or demand req",
@@ -2775,8 +2830,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:10:14-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:38:03-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.601": {
                     "heading": "504.601 Admission. 1. The articles or bylaws may establish criteria or procedures for admission of members. 2. A person shall not be admitte",
@@ -2971,8 +3028,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:10:19-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:38:05-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.612": {
                     "heading": "504.612 Transfers. 1. Except as set forth in or authorized by the articles or bylaws, a member of a mutual benefit corporation shall not tra",
@@ -3118,8 +3177,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:10:23-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:38:07-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.621": {
                     "heading": "504.621 Resignation. 1. A member may resign at any time. 2. The resignation of a member does not relieve the member from any obligations the",
@@ -3516,8 +3577,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:10:34-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:38:09-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.636": {
                     "heading": "504.636 Discontinuance or settlement. A derivative proceeding shall not be discontinued or settled without the court’s approval. If the cour",
@@ -3614,8 +3677,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:10:37-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:38:11-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.638": {
                     "heading": "504.638 Applicability to foreign corporations. In any derivative proceeding in the right of a foreign corporation, the matters covered by th",
@@ -3981,8 +4046,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:10:48-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:38:13-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.705": {
                     "heading": "504.705 Notice of meeting. 1. A corporation shall give notice consistent with its bylaws of meetings of members in a fair and reasonable man",
@@ -4090,8 +4157,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:10:52-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:38:14-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.707": {
                     "heading": "504.707 Record date - determining members entitled to notice and vote. 1. The bylaws of a corporation may fix or provide the manner of fixin",
@@ -4139,8 +4208,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:10:55-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:38:16-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.708": {
                     "heading": "504.708 Action by written ballot. 1. Unless prohibited or limited by the articles or bylaws, any action which may be taken at any annual, re",
@@ -4249,12 +4320,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "election/ballot_requirements": {
+                            "verdict": "proposed",
+                            "reason": "The chair must announce when the polls close for each matter, and after that no ballots, proxies or votes, or changes to them, may be accepted.",
+                            "at": "2026-10-11T18:38:22-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:11:03-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:38:18-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.711": {
                     "heading": "504.711 Members’ list for meeting. 1. After fixing a record date for a notice of a meeting, a corporation shall prepare an alphabetical list",
@@ -4298,12 +4377,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "Requires the corporation to prepare a members' list and make it available for member inspection and copying from two business days after meeting notice through the meeting, with court enforcement if refused.",
+                            "at": "2026-10-11T18:38:25-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:11:05-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:38:22-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.712": {
                     "heading": "504.712 Voting entitlement generally. 1. Except as provided in the articles of incorporation or bylaws, each member shall be entitled to one",
@@ -4510,8 +4597,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:11:13-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:38:25-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.716": {
                     "heading": "504.716 Cumulative voting for directors. 1. If the articles or bylaws of a corporation provide for cumulative voting by members, members may",
@@ -4559,8 +4648,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:11:14-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:38:26-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.719": {
                     "heading": "504.719 Inspectors of election. 1. A corporation with members may appoint one or more inspectors to act at a meeting of members and to make ",
@@ -4717,8 +4808,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:11:21-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:38:28-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.802": {
                     "heading": "504.802 Qualifications of directors. All directors of a corporation must be individuals. The articles or bylaws may prescribe other qualific",
@@ -4875,8 +4968,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:11:29-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:38:29-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.805": {
                     "heading": "504.805 Terms of directors generally. 1. The articles or bylaws of a corporation may specify the terms of directors. If the term is not spec",
@@ -4924,8 +5019,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:11:30-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:38:32-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.806": {
                     "heading": "504.806 Staggered terms for directors. The articles or bylaws of a corporation may provide for staggering the terms of directors by dividing",
@@ -5071,8 +5168,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:11:34-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:38:33-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.809": {
                     "heading": "504.809 Removal of designated or appointed directors. 1. A designated director of a corporation may be removed by an amendment to the articl",
@@ -5120,8 +5219,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:11:36-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:38:35-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.810": {
                     "heading": "504.810 Removal of directors by judicial proceeding. 1. The district court of the county where a corporation’s principal office is located o",
@@ -5165,12 +5266,25 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "election/candidate_eligibility": {
+                            "verdict": "proposed",
+                            "reason": "Allows a court to remove a director for fraud, gross abuse or intentional harm and to bar the director from serving on the board for a period of time.",
+                            "at": "2026-10-11T18:38:39-07:00"
+                        },
+                        "fiduciary/liability_exposure": {
+                            "verdict": "proposed",
+                            "reason": "Exposes directors to judicial removal and a bar from board service for fraudulent conduct, gross abuse of position, or intentional harm to the corporation.",
+                            "at": "2026-10-11T18:38:39-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:11:37-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:38:37-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.811": {
                     "heading": "504.811 Vacancy on board. 1. Unless the articles or bylaws of a corporation provide otherwise, and except as provided in subsections 2 and 3",
@@ -5218,8 +5332,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:11:39-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:38:39-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.812": {
                     "heading": "504.812 Compensation of directors. Unless the articles or bylaws of a corporation provide otherwise, a board of directors may fix the compen",
@@ -5371,8 +5487,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:11:44-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:38:41-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.823": {
                     "heading": "504.823 Call and notice of meetings. 1. Unless the articles or bylaws of a corporation, or subsection 3, provide otherwise, regular meetings",
@@ -5530,8 +5648,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:11:49-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:38:43-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.826": {
                     "heading": "504.826 Committees of the board. 1. Unless prohibited or limited by the articles or bylaws of a corporation, the board of directors may crea",
@@ -5579,8 +5699,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:11:51-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:38:45-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.831": {
                     "heading": "504.831. 7. A corporation may create or authorize the creation of one or more advisory committees Tue Dec 09 22:06:39 2025 Iowa Code 2026, C",
@@ -6087,8 +6209,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:12:14-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:38:47-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.845": {
                     "heading": "504.845 Contract rights of officers. 1. The appointment of an officer of a corporation does not itself create contract rights. 2. An officer",
@@ -6185,8 +6309,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:12:17-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:38:48-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.851": {
                     "heading": "504.851 Definitions. As used in this part, unless the context otherwise requires: 1. “Corporation” includes any domestic or foreign predeces",
@@ -6234,8 +6360,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:12:18-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:38:50-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.852": {
                     "heading": "504.852 Permissible indemnification. 1. Except as otherwise provided in this section, a corporation may indemnify an individual who is a par",
@@ -6821,8 +6949,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:12:43-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:38:51-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.1004": {
                     "heading": "504.1004 Class voting by members on amendments. 1. Unless the articles or bylaws of the corporation provide otherwise, the members of a clas",
@@ -6870,8 +7000,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:12:47-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:38:53-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.1005": {
                     "heading": "504.1005 Articles of amendment. After an amendment to the articles of incorporation has been adopted and approved in the manner required by ",
@@ -6919,8 +7051,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:12:48-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:38:55-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.1006": {
                     "heading": "504.1006 Restated articles of incorporation. 1. A corporation’s board of directors may restate the corporation’s articles of incorporation a",
@@ -7017,8 +7151,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:12:52-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:38:56-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.1008": {
                     "heading": "504.1008 Effect of amendment and restatement. An amendment to the articles of incorporation does not affect a cause of action existing again",
@@ -7066,8 +7202,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:12:53-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:38:57-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.1021": {
                     "heading": "504.1021 Amendment by directors. If a corporation has no members, its incorporators, until directors have been chosen, and thereafter its bo",
@@ -7111,12 +7249,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "meetings/notice_requirement": {
+                            "verdict": "proposed",
+                            "reason": "Requires notice of a directors' meeting to approve a bylaw amendment, given per section 504.823(3), stating the meeting's purpose and including a copy, summary or the general nature of the amendment.",
+                            "at": "2026-10-11T18:39:03-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:12:54-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:38:59-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.1023": {
                     "heading": "504.1023 Class voting by members on amendments. 1. Unless the articles or bylaws of the corporation provide otherwise, the members of a clas",
@@ -7160,12 +7306,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "rules/amendment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Sets class-vote requirements and approval thresholds (two-thirds of votes cast or a majority of voting power, whichever is less) for amending corporate bylaws.",
+                            "at": "2026-10-11T18:39:07-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:12:58-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:39:03-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.1031": {
                     "heading": "504.1031 Approval by third persons. The articles of a corporation may require that an amendment to the articles or bylaws be approved in wri",
@@ -7262,8 +7416,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:13:01-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:39:07-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.1101": {
                     "heading": "504.1101 Approval of plan of merger. 1. Subject to the limitations set forth in section 504.1102, one or more nonprofit corporations may mer",
@@ -7311,8 +7467,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:13:02-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:39:08-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.1102": {
                     "heading": "504.1102 Limitations on mergers by public benefit or religious corporations. 1. Without the prior approval of the district court, a public b",
@@ -7360,8 +7518,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:13:04-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:39:10-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.1103": {
                     "heading": "504.1103 Action on plan by board, members, and third persons. 1. Unless this chapter, the articles, bylaws, or the board of directors or mem",
@@ -7409,8 +7569,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:13:05-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:39:12-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.1104": {
                     "heading": "504.1104 Articles of merger. 1. After a plan of merger has been adopted and approved as required by this chapter, articles of merger shall b",
@@ -7458,8 +7620,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:13:07-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:39:13-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.1105": {
                     "heading": "504.1105 Effect of merger. When a merger takes effect, all of the following occur: 1. Every other corporation party to the merger merges int",
@@ -7507,8 +7671,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:13:09-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:39:15-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.1106": {
                     "heading": "504.1106 Merger with foreign corporation or foreign unincorporated entity. 1. Except as provided in section 504.1102, one or more foreign bu",
@@ -7556,8 +7722,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:13:10-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:39:16-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.1107": {
                     "heading": "504.1107 Bequests, devises, and gifts. Any bequest, devise, gift, grant, or promise contained in a will or other instrument of donation, sub",
@@ -7703,8 +7871,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:13:15-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:39:18-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.1202": {
                     "heading": "504.1202 Sale of assets other than in regular course of activities. 1. A corporation may sell, lease, exchange, or otherwise dispose of all,",
@@ -7752,8 +7922,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:13:16-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:39:19-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.1301": {
                     "heading": "504.1301 Prohibited distributions. Except as authorized by section 504.1302, a corporation shall not make any distributions. 2004 Acts, ch 1",
@@ -7954,8 +8126,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:13:25-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:39:21-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.1403": {
                     "heading": "504.1403 Articles of dissolution. 1. At any time after dissolution is authorized, a corporation may dissolve by delivering articles of disso",
@@ -8003,8 +8177,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:13:26-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:39:22-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.1404": {
                     "heading": "504.1404 Revocation of dissolution. 1. A corporation may revoke its dissolution within one hundred twenty days of its effective date. 2. Rev",
@@ -8052,8 +8228,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:13:28-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:39:24-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.1405": {
                     "heading": "504.1405 Effect of dissolution. 1. A dissolved corporation continues its corporate existence but shall not carry on any activities except th",
@@ -8101,8 +8279,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:13:29-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:39:25-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.1406": {
                     "heading": "504.1406 Known claims against dissolved corporation. 1. A dissolved corporation may dispose of the known claims against it by following the ",
@@ -8150,8 +8330,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:13:31-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:39:28-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.1407": {
                     "heading": "504.1407 Unknown claims against dissolved corporation. 1. A dissolved corporation may also publish notice of its dissolution and request tha",
@@ -8199,8 +8381,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:13:32-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:39:30-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.1422": {
                     "heading": "504.1422 Procedure for and effect of administrative dissolution. 1. Upon determining that one or more grounds exist under section 504.1421 f",
@@ -8248,8 +8432,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:13:34-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:39:32-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.1423": {
                     "heading": "504.1423 Reinstatement following administrative dissolution. 1. A corporation administratively dissolved under section 504.1422 may apply to",
@@ -8297,8 +8483,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:13:35-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:39:33-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.1424": {
                     "heading": "504.1424 Appeal from denial of reinstatement. 1. The secretary of state, upon denying a corporation’s application for reinstatement followin",
@@ -8346,8 +8534,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:13:37-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:39:35-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.1431": {
                     "heading": "504.1431 Grounds for judicial dissolution. 1. The district court may dissolve a corporation in any of the following ways: a. In a proceeding",
@@ -8395,8 +8585,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:13:38-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:39:36-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.1432": {
                     "heading": "504.1432 Procedure for judicial dissolution. 1. Venue for a proceeding brought by the attorney general to dissolve a corporation lies in Tue",
@@ -8444,8 +8636,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:13:39-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:39:38-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.1433": {
                     "heading": "504.1433 Receivership or custodianship. 1. A court in a judicial proceeding brought to dissolve a public benefit or mutual benefit corporati",
@@ -8493,8 +8687,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:13:41-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:39:39-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.1434": {
                     "heading": "504.1434 Decree of dissolution. 1. If after a hearing the court determines that one or more grounds for judicial dissolution described in se",
@@ -8542,8 +8738,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:13:42-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:39:41-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.1441": {
                     "heading": "504.1441 Deposit with state treasurer. Assets of a dissolved corporation which should be transferred to a creditor, claimant, or member of t",
@@ -8591,8 +8789,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:13:43-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:39:42-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.1501": {
                     "heading": "504.1501 Authority to transact business required. 1. A foreign corporation shall not transact business in this state until it obtains a cert",
@@ -8640,8 +8840,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:13:46-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:39:43-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.1502": {
                     "heading": "504.1502 Consequences of transacting business without authority. 1. A foreign corporation transacting business in this state without a certi",
@@ -8689,8 +8891,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:13:48-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:39:45-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.1503": {
                     "heading": "504.1503 Application for certificate of authority. 1. A foreign corporation may apply for a certificate of authority to transact business in",
@@ -8738,8 +8942,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:13:49-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:39:47-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.1504": {
                     "heading": "504.1504 Amended certificate of authority. 1. A foreign corporation authorized to transact business in this state shall obtain an amended ce",
@@ -8836,8 +9042,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:13:52-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:39:48-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.1506": {
                     "heading": "504.1506 Corporate name of foreign corporation. 1. If the corporate name of a foreign corporation does not satisfy the requirements of secti",
@@ -8885,8 +9093,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:13:53-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:39:50-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.1508": {
                     "heading": "504.1508 Change of registered office or registered agent of foreign corporation. 1. A foreign corporation authorized to transact business in",
@@ -8934,8 +9144,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:13:54-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:39:51-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.1509": {
                     "heading": "504.1509 Resignation of registered agent of foreign corporation. 1. a. The registered agent of a foreign corporation may resign as agent by ",
@@ -8983,8 +9195,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:13:56-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:39:53-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.1510": {
                     "heading": "504.1510 Service on foreign corporation. 1. The registered agent of a foreign corporation authorized to transact business in this state is t",
@@ -9032,8 +9246,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:13:57-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:39:54-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.1532": {
                     "heading": "504.1532 Procedure for and effect of revocation. 1. The secretary of state, upon determining that one or more grounds exist under section 50",
@@ -9081,8 +9297,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:13:58-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:39:56-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.1521": {
                     "heading": "504.1521 Withdrawal of foreign corporation. 1. A foreign corporation authorized to transact business in this state shall not withdraw from t",
@@ -9130,8 +9348,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:14:00-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:39:57-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.1531": {
                     "heading": "504.1531 Grounds for revocation. 1. The secretary of state may commence a proceeding under section 504.1532 to revoke the certificate of aut",
@@ -9179,8 +9399,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:14:01-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:40:00-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.1533": {
                     "heading": "504.1533 Appeal from revocation. 1. A foreign corporation may appeal the secretary of state’s revocation of its certificate of authority to ",
@@ -9228,8 +9450,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:14:03-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:40:02-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.1601": {
                     "heading": "504.1601 Corporate records. 1. A corporation shall keep as permanent records minutes of all meetings of its members and board of directors, ",
@@ -9502,8 +9726,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:14:17-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:40:03-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.1606": {
                     "heading": "504.1606 Inspection of records by directors. 1. A director of a corporation is entitled to inspect and copy the books, records, and document",
@@ -9551,8 +9777,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:14:19-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:40:06-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.1607": {
                     "heading": "504.1607 Exception to notice requirement. 1. Whenever notice is required to be given under any provision of this chapter to any member, such",
@@ -9596,12 +9824,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "meetings/notice_requirement": {
+                            "verdict": "proposed",
+                            "reason": "Excuses notice to a member whose notices of two consecutive annual meetings and all interim meetings were returned undeliverable, until the member provides a new address.",
+                            "at": "2026-10-11T18:40:12-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:14:20-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:40:08-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.1611": {
                     "heading": "504.1611 Financial statements for members. 1. Except as provided in the articles or bylaws of a religious corporation, a corporation upon wr",
@@ -9759,8 +9995,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:14:28-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:40:12-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.1701": {
                     "heading": "504.1701 Application to existing domestic corporations. 1. A domestic corporation that is incorporated under chapter 504A, Code 2005, is sub",
@@ -9906,8 +10144,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:14:32-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:40:13-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "504.1704": {
                     "heading": "504.1704 Severability. If any provision of this chapter or its application to any person or circumstance is held invalid by a court of compe",
@@ -10137,25 +10377,28 @@
             "heading_list_checked": "2026-10-11T14:50:08-07:00"
         },
         "https://www.legis.iowa.gov/docs/code/499B.15.pdf": {
-            "read_at": "2026-10-05T14:59:40-07:00",
+            "read_at": "2026-10-11T18:40:15-07:00",
             "designation": "Iowa Code",
             "sections": [],
             "too_few": 1,
-            "contents_checked": true
+            "contents_checked": true,
+            "reader": 2
         },
         "https://www.legis.iowa.gov/docs/code/2024/499B.15.pdf": {
-            "read_at": "2026-10-05T14:59:43-07:00",
+            "read_at": "2026-10-11T18:40:28-07:00",
             "designation": "Iowa Code",
             "sections": [],
             "too_few": 1,
-            "contents_checked": true
+            "contents_checked": true,
+            "reader": 2
         },
         "https://www.ihaonline.org/wp-content/uploads/2020/12/Nonprofit-Corporation-Director-Duties.pdf": {
-            "read_at": "2026-10-05T14:59:41-07:00",
+            "read_at": "2026-10-11T18:40:16-07:00",
             "designation": "Iowa Code",
             "sections": [],
             "too_few": 2,
-            "contents_checked": true
+            "contents_checked": true,
+            "reader": 2
         },
         "https://www.legis.iowa.gov/docs/code/499B.21.pdf": {
             "read_at": "2026-10-02T13:14:41-07:00",
@@ -10170,17 +10413,20 @@
             "too_few": 1
         },
         "https://www.legis.iowa.gov/docs/code/499C.pdf": {
-            "read_at": "2026-10-02T13:14:42-07:00",
+            "read_at": "2026-10-11T18:40:26-07:00",
             "designation": "Iowa Code",
             "sections": [],
-            "too_few": 0
+            "too_few": 2,
+            "contents_checked": true,
+            "reader": 2
         },
         "https://www.legis.iowa.gov/docs/code/2026/499B.19.pdf": {
-            "read_at": "2026-10-05T14:59:42-07:00",
+            "read_at": "2026-10-11T18:40:27-07:00",
             "designation": "Iowa Code",
             "sections": [],
             "too_few": 1,
-            "contents_checked": true
+            "contents_checked": true,
+            "reader": 2
         },
         "https://www.legis.iowa.gov/docs/code/504.708.pdf": {
             "read_at": "2026-10-02T13:14:43-07:00",
@@ -10189,11 +10435,12 @@
             "too_few": 1
         },
         "https://www.legis.iowa.gov/docs/code/504.713.pdf": {
-            "read_at": "2026-10-05T14:59:42-07:00",
+            "read_at": "2026-10-11T18:40:27-07:00",
             "designation": "Iowa Code",
             "sections": [],
             "too_few": 1,
-            "contents_checked": true
+            "contents_checked": true,
+            "reader": 2
         },
         "https://www.legis.iowa.gov/docs/code/504.833.pdf": {
             "read_at": "2026-10-02T13:14:44-07:00",
@@ -10202,58 +10449,68 @@
             "too_few": 1
         },
         "https://www.legis.iowa.gov/docs/code/504.901.pdf": {
-            "read_at": "2026-10-05T14:59:43-07:00",
+            "read_at": "2026-10-11T18:40:27-07:00",
             "designation": "Iowa Code",
             "sections": [],
             "too_few": 1,
-            "contents_checked": true
+            "contents_checked": true,
+            "reader": 2
         },
         "https://www.legis.iowa.gov/docs/code/2024/499C.pdf": {
-            "read_at": "2026-10-02T13:14:45-07:00",
+            "read_at": "2026-10-11T18:40:28-07:00",
             "designation": "Iowa Code",
             "sections": [],
-            "too_few": 0
+            "too_few": 2,
+            "contents_checked": true,
+            "reader": 2
         },
         "https://www.legis.iowa.gov/docs/code/499C.2.pdf": {
-            "read_at": "2026-10-02T13:14:45-07:00",
+            "read_at": "2026-10-11T18:40:29-07:00",
             "designation": "Iowa Code",
             "sections": [],
-            "too_few": 0
+            "too_few": 1,
+            "contents_checked": true,
+            "reader": 2
         },
         "https://www.legis.iowa.gov/docs/code/499B.19.pdf": {
-            "read_at": "2026-10-05T15:00:35-07:00",
+            "read_at": "2026-10-11T18:40:29-07:00",
             "designation": "Iowa Code",
             "sections": [],
             "too_few": 1,
-            "contents_checked": true
+            "contents_checked": true,
+            "reader": 2
         },
         "https://www.legis.iowa.gov/docs/code/504.719.pdf": {
-            "read_at": "2026-10-05T15:00:35-07:00",
+            "read_at": "2026-10-11T18:40:30-07:00",
             "designation": "Iowa Code",
             "sections": [],
             "too_few": 1,
-            "contents_checked": true
+            "contents_checked": true,
+            "reader": 2
         },
         "https://www.legis.iowa.gov/docs/code/504.705.pdf": {
-            "read_at": "2026-10-05T15:00:36-07:00",
+            "read_at": "2026-10-11T18:40:30-07:00",
             "designation": "Iowa Code",
             "sections": [],
             "too_few": 1,
-            "contents_checked": true
+            "contents_checked": true,
+            "reader": 2
         },
         "https://www.legis.iowa.gov/docs/code/504.622.pdf": {
-            "read_at": "2026-10-05T15:00:36-07:00",
+            "read_at": "2026-10-11T18:40:30-07:00",
             "designation": "Iowa Code",
             "sections": [],
             "too_few": 1,
-            "contents_checked": true
+            "contents_checked": true,
+            "reader": 2
         },
         "https://www.legis.iowa.gov/docs/code/504.831.pdf": {
-            "read_at": "2026-10-05T15:00:37-07:00",
+            "read_at": "2026-10-11T18:40:31-07:00",
             "designation": "Iowa Code",
             "sections": [],
             "too_few": 1,
-            "contents_checked": true
+            "contents_checked": true,
+            "reader": 2
         },
         "https://www.legis.iowa.gov/docs/code/499B.html": {
             "designation": "Iowa Code",
@@ -11310,7 +11567,7 @@
         },
         "https://www.legis.iowa.gov/law/iowaCode/sections?codeChapter=504&year=2025": {
             "designation": "Iowa Code",
-            "read_at": "2026-10-05T15:00:44-07:00",
+            "read_at": "2026-10-11T18:41:05-07:00",
             "sections": {
                 "504.110": {
                     "heading": "§504.110 PDF RTF §504.111 - Filing requirements. PDF RTF §504.111A - Secretary of state - extra services - surcharge. PDF RTF §504.112 - For",
@@ -12445,14 +12702,16 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-05T15:01:25-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:41:06-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 }
             }
         },
         "https://www.legis.iowa.gov/docs/publications/lgi/87/attachments/ssb3066.html": {
             "designation": "Iowa Code",
-            "read_at": "2026-10-05T15:01:27-07:00",
+            "read_at": "2026-10-11T18:40:17-07:00",
             "sections": {
                 "499C.101": {
                     "heading": "499C.101 Title. 3 This chapter shall be known and cited as the “Iowa Common 4 Interest Ownership Act” . 5 Sec. 2. NEW SECTION .",
@@ -12598,8 +12857,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-05T15:01:34-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:40:17-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "499B": {
                     "heading": "499B are also defined to be common interest 2 communities. The bill specifies that a common interest 3 community does not include a covenant",
@@ -12643,12 +12904,30 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "corp_structure/entity_type": {
+                            "verdict": "proposed",
+                            "reason": "A unit owners association must be organized as a for-profit or nonprofit corporation, trust, LLC, partnership, unincorporated association, or other authorized form.",
+                            "at": "2026-10-11T18:40:24-07:00"
+                        },
+                        "corp_structure/governing_hierarchy": {
+                            "verdict": "proposed",
+                            "reason": "Chapter 499C requirements for unit owners associations preempt conflicting provisions of the statute under which the association is organized.",
+                            "at": "2026-10-11T18:40:24-07:00"
+                        },
+                        "meetings/notice_requirement": {
+                            "verdict": "proposed",
+                            "reason": "Meeting notices must have specified contents and be delivered to each owner's mail or email address, with an alternative method if none is provided.",
+                            "at": "2026-10-11T18:40:24-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-05T15:01:36-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:40:19-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "499C.104": {
                     "heading": "499C.104 Variation by agreement. 24 Except as expressly provided in this chapter, the provisions 25 of this chapter may not be varied by agr",
@@ -13044,8 +13323,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-05T15:02:10-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:40:24-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "499C.501": {
                     "heading": "499C.501 Cause of action -- attorney 24 fees. 25 A declarant, unit owners association, unit owner, or any 26 other person subject to this ch",
@@ -13193,6 +13474,764 @@
                         "reason": "",
                         "checked_at": "2026-10-05T15:02:16-07:00"
                     }
+                }
+            }
+        },
+        "https://www.legis.iowa.gov/docs/code//499B.pdf": {
+            "designation": "Iowa Code",
+            "read_at": "2026-10-11T18:40:31-07:00",
+            "sections": {
+                "499B.11": {
+                    "heading": "499B.11 Real property tax and special assessments - levy on each apartment. 1. All real property taxes and special assessments shall be asse",
+                    "text_hash": "e311280cba56342cd29b732dfac1ba2ef0893eae",
+                    "words": 134,
+                    "first_seen": "2026-10-11T18:40:31-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T18:40:32-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "499B.21": {
+                    "heading": "499B.21 Effect of documents and instruments. 1. Unless amended or terminated by the following documents or instruments, all terms, condition",
+                    "text_hash": "027c670a76f73dce2eb58e9205722b16b7e2da9c",
+                    "words": 171,
+                    "first_seen": "2026-10-11T18:40:31-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T18:40:33-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "499B.3": {
+                    "heading": "499B.3 Recording of declaration to submit property to regime. 1. When the sole owner or all of the owners, or the sole lessee or all of the ",
+                    "text_hash": "fc4b383de0264716fe1e007a111f481df6a9ec26",
+                    "words": 185,
+                    "first_seen": "2026-10-11T18:40:31-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T18:40:35-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "499B.20": {
+                    "heading": "499B.20. However, if the city or county, as applicable, does not have a building code, the declarant shall file the declaration with the sta",
+                    "text_hash": "d212d1c41b8f5f3531fe5dbc77e9a7ad89a11bf2",
+                    "words": 129,
+                    "first_seen": "2026-10-11T18:40:31-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T18:40:37-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "499B.4": {
+                    "heading": "499B.4 Contents of declaration. The declaration provided for in section 499B.3 shall contain: 1. A description of the land. 2. A description",
+                    "text_hash": "03522635555ac90fb5ef65aea5912314d97f27fb",
+                    "words": 244,
+                    "first_seen": "2026-10-11T18:40:31-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T18:40:38-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "499B.6": {
+                    "heading": "499B.6 Copy of the floor plans to be filed. There shall be attached to the declaration, at the time it is filed, a full and an exact copy of",
+                    "text_hash": "abfa1f1c5e572a758c025d133ac1aaa67194318e",
+                    "words": 121,
+                    "first_seen": "2026-10-11T18:40:31-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T18:40:41-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "499B.7": {
+                    "heading": "499B.7 Interest in common elements - reference to them in instrument. 1. The fractional or percentage interest in the general common element",
+                    "text_hash": "b5552976aa6a6a900f3c4e9b4a38b0e8be1ef6a8",
+                    "words": 151,
+                    "first_seen": "2026-10-11T18:40:31-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T18:40:43-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "499B.8": {
+                    "heading": "499B.8 Removal from provisions of this chapter. 1. All of the apartment owners may remove a property from the provisions of this chapter by ",
+                    "text_hash": "92078c7fe7f49555d86a1c93857ecd652b045caa",
+                    "words": 153,
+                    "first_seen": "2026-10-11T18:40:31-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T18:40:44-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "499B.12": {
+                    "heading": "499B.12 Liens against apartments - removal from lien - effect of part payment. 1. Subsequent to recording the declaration provided for in se",
+                    "text_hash": "83907855f76eced1f8e4bb471ef852e870c9bcf5",
+                    "words": 281,
+                    "first_seen": "2026-10-11T18:40:31-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T18:40:46-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "499B.13": {
+                    "heading": "499B.13 Limitation upon availability of partition - exception as to limitation of partition by joint ownership. 1. The provisions of chapter",
+                    "text_hash": "30c973def78b7a404ee576c627aca3b1b225e083",
+                    "words": 126,
+                    "first_seen": "2026-10-11T18:40:31-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T18:40:47-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "499B.15": {
+                    "heading": "499B.15 Contents of bylaws. The bylaws must provide for at least the following: 1. The form of administration, indicating whether this shall",
+                    "text_hash": "85c9323ec094fd847a3498f1bae44c9e500fba5b",
+                    "words": 309,
+                    "first_seen": "2026-10-11T18:40:31-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "meetings/notice_requirement": {
+                            "verdict": "proposed",
+                            "reason": "Bylaws must require board meeting notice mailed or delivered to each owner at least seven days before the meeting.",
+                            "at": "2026-10-11T18:40:52-07:00"
+                        },
+                        "meetings/member_participation": {
+                            "verdict": "proposed",
+                            "reason": "Board meetings must be open to all apartment owners except attorney-client privileged litigation discussions.",
+                            "at": "2026-10-11T18:40:52-07:00"
+                        },
+                        "meetings/executive_session": {
+                            "verdict": "proposed",
+                            "reason": "Closed sessions are limited to board-attorney meetings on proposed or pending litigation covered by privilege.",
+                            "at": "2026-10-11T18:40:52-07:00"
+                        },
+                        "meetings/minutes_requirement": {
+                            "verdict": "proposed",
+                            "reason": "Board minutes must be kept in written form or a form convertible to writing, and the official records must be open to inspection and copying.",
+                            "at": "2026-10-11T18:40:52-07:00"
+                        },
+                        "election/quorum": {
+                            "verdict": "proposed",
+                            "reason": "Bylaws must state the quorum percentage for owner assemblies if other than a majority.",
+                            "at": "2026-10-11T18:40:52-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T18:40:49-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "499B.16": {
+                    "heading": "499B.16 Disposition of property - destruction or damage. If within thirty days of the date of the damage or destruction to all or part of th",
+                    "text_hash": "b5333cac1668f403f07c15e22bc98de4bc3c940f",
+                    "words": 248,
+                    "first_seen": "2026-10-11T18:40:31-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T18:40:52-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "499B.17": {
+                    "heading": "499B.17 Lien against owner of unit. All sums assessed by the council of co-owners but unpaid for the share of the common expenses chargeable",
+                    "text_hash": "537a2e5558dd7cc7ebdcdfd43a3699c8e181432a",
+                    "words": 213,
+                    "first_seen": "2026-10-11T18:40:31-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "assessments/general_and_notices": {
+                            "verdict": "no",
+                            "reason": "Section 499B.17 covers the lien for unpaid common expense assessments and its foreclosure. It does not address the purpose of assessments or notice requirements, which is the topic.",
+                            "at": "2026-10-11T18:40:58-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T18:40:53-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "499B.18": {
+                    "heading": "499B.18 Common expenses before foreclosure. Where the mortgagee of a first mortgage of record or other purchaser of an apartment obtains tit",
+                    "text_hash": "4f6cc13fab5c719e1548b01dbba324e1163f27d7",
+                    "words": 115,
+                    "first_seen": "2026-10-11T18:40:31-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "assessments/general_and_notices": {
+                            "verdict": "no",
+                            "reason": "Section 499B.18 covers a foreclosure purchaser's non-liability for common expenses that became due before acquiring title. It does not address the general purpose of assessments or notice requirements.",
+                            "at": "2026-10-11T18:41:03-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T18:40:58-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 }
             }
         }

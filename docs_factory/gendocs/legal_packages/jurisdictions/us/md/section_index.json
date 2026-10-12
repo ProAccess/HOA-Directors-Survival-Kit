@@ -3,7 +3,7 @@
     "documents": {
         "https://www.hopb.co/maryland-homeowners-association-act-title-11b": {
             "designation": "Md. Code, Real Property",
-            "read_at": "2026-10-02T11:24:23-07:00",
+            "read_at": "2026-10-11T21:22:27-07:00",
             "sections": {
                 "11B-102": {
                     "heading": "§ 11B-102(e) is the subject-matter exclusion above, not a vintage limit - worth reading if your development was largely sold out by 1987. Th",
@@ -47,12 +47,45 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "corp_structure/governing_hierarchy": {
+                            "verdict": "proposed",
+                            "reason": "Section 11B-103 bars varying the Act by agreement or waiving its rights, and the Act overrides conflicting governing-document provisions.",
+                            "at": "2026-10-11T21:22:33-07:00"
+                        },
+                        "meetings/member_participation": {
+                            "verdict": "proposed",
+                            "reason": "Board and committee meetings are open to members, who must have a designated comment period and at least one open-agenda meeting each year.",
+                            "at": "2026-10-11T21:22:33-07:00"
+                        },
+                        "meetings/executive_session": {
+                            "verdict": "proposed",
+                            "reason": "Closed sessions are limited to eight listed grounds, and nothing else may be discussed or acted on in them.",
+                            "at": "2026-10-11T21:22:33-07:00"
+                        },
+                        "meetings/minutes_requirement": {
+                            "verdict": "proposed",
+                            "reason": "The next meeting's minutes must record the closed session's time, place, purpose, each member's vote to close, and the authority relied on.",
+                            "at": "2026-10-11T21:22:33-07:00"
+                        },
+                        "meetings/notice_requirement": {
+                            "verdict": "proposed",
+                            "reason": "Regularly scheduled open meetings need reasonable notice, and a failed-quorum second meeting needs a separate notice at least 10 days beforehand.",
+                            "at": "2026-10-11T21:22:33-07:00"
+                        },
+                        "election/quorum": {
+                            "verdict": "proposed",
+                            "reason": "If a meeting lacks a quorum, a second meeting may be held at which those present are the quorum, subject to notice and timing conditions.",
+                            "at": "2026-10-11T21:22:33-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:24:23-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:22:27-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11B-101": {
                     "heading": "§ 11B-101 Definitions (a) In this title the following words have the meanings indicated, unless the context requires otherwise. (a-1) “Acces",
@@ -100,8 +133,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:24:26-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:22:33-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11B-104": {
                     "heading": "Section 11B-104(b) bars a local government from imposing burdens on property because it is part of a development, adding disclosures or canc",
@@ -475,12 +510,25 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "corp_structure/governing_hierarchy": {
+                            "verdict": "proposed",
+                            "reason": "Declarations, covenants, bylaws and rules may not prohibit or restrict family child care homes or no-impact home-based businesses, so the statute overrides them.",
+                            "at": "2026-10-11T21:22:40-07:00"
+                        },
+                        "rules/amendment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "A provision expressly prohibiting no-impact home-based businesses cannot be enforced unless a simple majority of eligible voters, excluding the developer, approves it.",
+                            "at": "2026-10-11T21:22:40-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:25:01-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:22:35-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11B-103": {
                     "heading": "§ 11B-103 Variance of title's provisions and waiver of rights conferred thereby, and evasion of title's requirements, limitations, or prohib",
@@ -763,12 +811,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "Requires the HOA board or declarant to give lot owners written notice, or post a sign and website notice, at least 30 days before any sale of common area.",
+                            "at": "2026-10-11T21:22:44-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:25:24-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:22:40-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11B-107": {
                     "heading": "§ 11B-107 Initial sale of lot not intended to be occupied or rented for residential purposes (a) A contract for the initial sale of a lot in",
@@ -932,12 +988,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "disclosures/resale_disclosure": {
+                            "verdict": "proposed",
+                            "reason": "Makes a vendor liable for damages for untrue statements or omissions in required purchaser disclosures, with a one-year limit, a reasonable-investigation defense, and a foreclosure-seller exemption.",
+                            "at": "2026-10-11T21:22:47-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:25:36-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:22:44-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11B-110": {
                     "heading": "§ 11B-110 Warranties; notice of defect (a) (1) In addition to the implied warranties on private dwelling units under § 10-203 of this articl",
@@ -985,8 +1049,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:25:38-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:22:47-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11B-111": {
                     "heading": "§ 11B-111 Meetings of homeowners association or its governing body Except as provided in this title, and notwithstanding anything contained ",
@@ -1114,8 +1180,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:25:46-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:22:49-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11B-111.3": {
                     "heading": "§ 11B-111.3 Distribution of written information and materials (a) This section does not apply to the distribution of information or material",
@@ -1163,8 +1231,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:25:47-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:22:51-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11B-111.4": {
                     "heading": "§ 11B-111.4 Meetings (a) This section does not apply to any meetings of lot owners occurring at any time before the lot owners, other than t",
@@ -1267,8 +1337,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:25:50-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:22:54-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11B-111.6": {
                     "heading": "§ 11B-111.6 Fidelity insurance (a) In this section, “fidelity insurance” includes a fidelity bond. (b) This section does not apply to a home",
@@ -1371,8 +1443,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:25:56-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:22:56-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11B-111.9": {
                     "heading": "§ 11B-111.9 Homeowners association not to prohibit or unreasonably restrict lot owner from composting or contracting with private entity (a)",
@@ -1420,8 +1494,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:25:57-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:22:58-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11B-111.10": {
                     "heading": "§ 11B-111.10 Dispute settlements - Procedures followed - Suit for damages - Inapplicable to certain associations (a) Unless the declaration ",
@@ -1583,8 +1659,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:26:05-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:23:00-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11B-112.1": {
                     "heading": "§ 11B-112.1 Late charges The declaration or bylaws of a homeowners association may provide for a late charge of $15 or one-tenth of the tota",
@@ -1677,12 +1755,40 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "assessments/regular_assessment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Requires the board to prepare an annual proposed budget and give it to lot owners at least 30 days before adoption, with required budget line items.",
+                            "at": "2026-10-11T21:23:05-07:00"
+                        },
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "Requires the proposed annual budget to be delivered to lot owners 30 days before adoption by electronic transmission, website posting or newsletter, and treats hardship documentation as records open to owner examination.",
+                            "at": "2026-10-11T21:23:05-07:00"
+                        },
+                        "reserves/funding_standard": {
+                            "verdict": "proposed",
+                            "reason": "Requires budgeted reserves to equal the amount recommended in the reserve study, deposited by fiscal year end, with a 5-year phase-in after an initial study and limited hardship deviations.",
+                            "at": "2026-10-11T21:23:05-07:00"
+                        },
+                        "reserves/study_requirement": {
+                            "verdict": "proposed",
+                            "reason": "Requires annual review of reserves and the most recent reserve study to determine whether funding is adequate under the funding plan.",
+                            "at": "2026-10-11T21:23:05-07:00"
+                        },
+                        "meetings/notice_requirement": {
+                            "verdict": "proposed",
+                            "reason": "Requires reasonable advance notice to all lot owners before a vote on a financial hardship determination, taken only at a regular or special meeting.",
+                            "at": "2026-10-11T21:23:05-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:26:11-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:23:02-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11B-112.3": {
                     "heading": "§ 11B-112.3 Reserve study of homeowners association common areas - Criteria (a) (1) In this section the following words have the meanings in",
@@ -1999,8 +2105,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:26:28-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:23:05-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11B-113.4": {
                     "heading": "§ 11B-113.4 Annual charge (a) It is the intent of the General Assembly to prevent unfair treatment of property owners by a homeowners associ",
@@ -2103,8 +2211,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:26:33-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:23:08-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11B-113.6": {
                     "heading": "§ 11B-113.6 Attendance at virtual meetings - Attendees deemed present - Voting and ballots - Technical linking difficulties not invalidating",
@@ -2232,8 +2342,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:26:42-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:23:10-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11B-115.1": {
                     "heading": "§ 11B-115.1 Enforcement by Division of Consumer Protection A lot owner who believes that the board of directors or other governing body of a",
@@ -2277,12 +2389,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "enforcement/adrs": {
+                            "verdict": "proposed",
+                            "reason": "Lets a lot owner submit an election-procedure dispute to the Attorney General's Division of Consumer Protection, an out-of-court dispute avenue, though it does not require this before litigation.",
+                            "at": "2026-10-11T21:23:16-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:26:45-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:23:12-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11B-116": {
                     "heading": "§ 11B-116 Amendment of governing document (a) (1) In this section the following words have the meanings indicated. (2) “Governing document” ",
@@ -2445,14 +2565,16 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:26:54-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:23:17-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 }
             }
         },
         "https://www.hopb.co/maryland-cooperative-housing-corporation-act-article-corporations-and-associations-title-5-special-types-of-corporations-subtitle-6b": {
             "designation": "Md. Code, Corporations and Associations",
-            "read_at": "2026-10-02T11:34:17-07:00",
+            "read_at": "2026-10-11T21:25:07-07:00",
             "sections": {
                 "5-6B-16": {
                     "heading": "Section 5-6B-16(a): “A cooperative interest is personal property”. It transfers by a notation on the corporation's books and the delivery of",
@@ -2500,8 +2622,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:34:18-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:25:07-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "5-6B-33": {
                     "heading": "Section 5-6B-33(a) applies the subtitle to all cooperative housing corporations, with the same courtesy older communities get elsewhere: a c",
@@ -2545,12 +2669,50 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "meetings/member_participation": {
+                            "verdict": "proposed",
+                            "reason": "Meetings are open to members or their agents, and the governing body must give members a designated comment period, subject to reasonable rules.",
+                            "at": "2026-10-11T21:25:17-07:00"
+                        },
+                        "meetings/notice_requirement": {
+                            "verdict": "proposed",
+                            "reason": "Regularly scheduled open meetings require reasonable notice to members.",
+                            "at": "2026-10-11T21:25:17-07:00"
+                        },
+                        "meetings/executive_session": {
+                            "verdict": "proposed",
+                            "reason": "Closed sessions are limited to eight listed topics, and nothing outside them may be discussed or acted on.",
+                            "at": "2026-10-11T21:25:17-07:00"
+                        },
+                        "meetings/minutes_requirement": {
+                            "verdict": "proposed",
+                            "reason": "Minutes of the next meeting must record the time, place, purpose, each member's vote to close, and the authority relied on.",
+                            "at": "2026-10-11T21:25:17-07:00"
+                        },
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "Members and mortgagees may examine and copy records, with delivery within 21 or 45 days of a written request, limited withholding grounds and capped charges.",
+                            "at": "2026-10-11T21:25:17-07:00"
+                        },
+                        "enforcement/due_process": {
+                            "verdict": "proposed",
+                            "reason": "The governing body may not fine, suspend voting, or sue to evict for rule violations without following the cooperative's procedure.",
+                            "at": "2026-10-11T21:25:17-07:00"
+                        },
+                        "corp_structure/governing_hierarchy": {
+                            "verdict": "proposed",
+                            "reason": "The subtitle overrides conflicting governing documents, and general corporate law applies only where not inconsistent with it.",
+                            "at": "2026-10-11T21:25:17-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:34:20-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:25:09-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "5-6B-32": {
                     "heading": "Section 5-6B-32(a) makes the subtitle statewide in effect, apart from the local-government purchase provisions in §§ 5-6B-08 to 5-6B-10 and ",
@@ -2598,8 +2760,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:34:23-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:25:17-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "5-6B-01": {
                     "heading": "§ 5-6B-01 Definitions (a) In this subtitle the following terms have the meanings indicated. (b) “Articles of incorporation” means the charte",
@@ -2647,8 +2811,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:34:26-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:25:21-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "5-6B-02": {
                     "heading": "§ 5-6B-02 Contract for initial sale of cooperative interest; public offering statements (a) A contract for the initial sale of a cooperative",
@@ -2806,8 +2972,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:34:33-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:25:22-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "5-6B-05": {
                     "heading": "§ 5-6B-05 Notice of conversion to tenants (a) (1) At least 180 days before a tenant is required to vacate a portion of a residential rental ",
@@ -2855,8 +3023,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:34:35-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:25:24-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "5-6B-06": {
                     "heading": "§ 5-6B-06 Option to purchase (a) (1) An owner required to give notice under § 5-6B-05 of this subtitle shall offer in writing to each tenant",
@@ -2904,8 +3074,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:34:36-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:25:26-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "5-6B-07": {
                     "heading": "§ 5-6B-07 Lease extension for designated households (a) (1) In this section the following words have the meanings indicated. (2) “Annual inc",
@@ -2953,8 +3125,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:34:38-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:25:28-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "5-6B-08": {
                     "heading": "§ 5-6B-08 Right of local governments to first right of purchase (a) (1) A county or an incorporated municipality may provide, by local law o",
@@ -3002,8 +3176,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:34:40-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:25:30-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "5-6B-09": {
                     "heading": "§ 5-6B-09 Authority of local governments to require first right of purchase at same terms (a) (1) A county or an incorporated municipality m",
@@ -3051,8 +3227,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:34:41-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:25:32-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "5-6B-10": {
                     "heading": "§ 5-6B-10 Actions by local governments to protect consumers from displacement during rental housing emergency (a) The intent of the General ",
@@ -3100,8 +3278,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:34:51-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:25:33-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "5-6B-11": {
                     "heading": "§ 5-6B-11 Deposits made on sale of cooperative interests held in escrow Deposits taken in connection with the sale by a developer of coopera",
@@ -3198,8 +3378,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:34:58-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:25:35-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "5-6B-13": {
                     "heading": "§ 5-6B-13 Cooperative interests not security or investment security (a) A cooperative interest is not a security under the Maryland Securiti",
@@ -3394,8 +3576,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:35:23-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:25:37-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "5-6B-18": {
                     "heading": "§ 5-6B-18 Assignment of votes (a) Except as otherwise provided in the articles of incorporation or bylaws, the votes in a cooperative housin",
@@ -3562,8 +3746,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:35:34-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:25:39-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "5-6B-21": {
                     "heading": "§ 5-6B-21 Location of meetings (a) This section does not apply to any meetings of members occurring at any time before the members, other th",
@@ -3726,8 +3912,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:35:43-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:25:41-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "5-6B-23": {
                     "heading": "§ 5-6B-23 Election related candidate signs or signs advertising questions or propositions (a) In this section, “candidate sign” means a sign",
@@ -3775,8 +3963,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:35:44-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:25:43-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "5-6B-23.1": {
                     "heading": "§ 5-6B-23.1 Electric vehicle recharging equipment (a) (1) In this section the following words have the meanings indicated. (2) “Common eleme",
@@ -3889,8 +4079,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:35:55-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:25:45-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "5-6B-24": {
                     "heading": "§ 5-6B-24 Electronic transmission of notice (a) Notwithstanding language contained in the governing documents of a cooperative housing corpo",
@@ -4044,12 +4236,40 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "meetings/virtual_meetings": {
+                            "verdict": "proposed",
+                            "reason": "Authorizes the board to hold meetings by telephone or video conference without member authorization, requires two-way hearing capability, and provides that technical difficulties do not invalidate a meeting.",
+                            "at": "2026-10-11T21:25:50-07:00"
+                        },
+                        "meetings/notice_requirement": {
+                            "verdict": "proposed",
+                            "reason": "Requires that the meeting notice include a link or instructions for accessing the electronic meeting.",
+                            "at": "2026-10-11T21:25:50-07:00"
+                        },
+                        "election/quorum": {
+                            "verdict": "proposed",
+                            "reason": "Deems members attending electronically, or through a proxy, present for quorum and voting purposes.",
+                            "at": "2026-10-11T21:25:50-07:00"
+                        },
+                        "election/ballot_requirements": {
+                            "verdict": "proposed",
+                            "reason": "Allows ballots to be delivered with the meeting notice, limits voting to members present, and sets a ballot return deadline of no later than 24 hours after the meeting.",
+                            "at": "2026-10-11T21:25:50-07:00"
+                        },
+                        "election/candidate_eligibility": {
+                            "verdict": "no",
+                            "reason": "The section covers virtual meetings, attendance, and balloting for cooperative housing corporations. Its only election-related provision is subsection (d), which says floor nominations are not required once each open board seat has a candidate. It sets no rules on candidate qualification or disqualification.",
+                            "at": "2026-10-11T21:25:52-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T11:36:02-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:25:47-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "5-6B-26": {
                     "heading": "§ 5-6B-26 Examination and copying of books and records of cooperative housing corporations (a) (1) (i) Except as provided in paragraph (2) o",
@@ -5049,7 +5269,7 @@
         },
         "https://msa.maryland.gov/megafile/msa/speccol/sc5300/sc5339/000113/018000/018115/unrestricted/20132134e.pdf": {
             "designation": "Md. Code, Real Property",
-            "read_at": "2026-10-06T16:44:21-07:00",
+            "read_at": "2026-10-11T21:23:21-07:00",
             "sections": {
                 "11-102": {
                     "heading": "§ 11-102. ES TAB LIS H ME N T OF CON D OMIN IU M REGIME. (a ) B y record in g d eclaration , bylaw s an d plat; exception . - (1) Th e fee s",
@@ -5097,8 +5317,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:44:26-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:23:24-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11-102.1": {
                     "heading": "§ 11-102.1. N OTICE P RIOR TO CON VERS ION OF RES ID E N TIAL P ROP ERTY TO CON D OMIN IU M. (a ) Givin g of n otice. - (1) (i) Befor e a r ",
@@ -5146,8 +5368,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:44:27-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:23:26-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11-106": {
                     "heading": "§ 11-106. S TATU S AN D D ES CRIP TION OF U N ITS . (a ) In cid en ts of real property. - E a ch u n it in a con dom in iu m h a s a ll of t",
@@ -5195,8 +5419,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:44:30-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:23:29-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11-108.1": {
                     "heading": "§ 11-108.1. RES P ON S IB ILITY F OR MAIN TEN AN CE, REP AIR, AN D REP LACE MEN T. E xcept t o t h e ext en t ot h er wise pr ovided by t h ",
@@ -5244,8 +5470,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:44:32-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:23:30-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11-109.1": {
                     "heading": "§ 11-109.1. CLOS E D MEETIN GS OF B OARD OF D IRECTORS (a ) Perm itted for certain en u m erated pu rposes . - A m eet in g of t h e boa r d",
@@ -5478,8 +5706,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:44:44-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:23:32-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11-111.3": {
                     "heading": "§ 11-111.3. D IS TRIB U TION OF WRITTEN IN F OR MATION OR MATERIALS . (a ) Applicability of section . - Th is sect ion does n ot a pply t o ",
@@ -5527,8 +5757,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:44:46-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:23:36-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11-113": {
                     "heading": "§ 11-113. D IS P U TE S ETTLEMEN T MECH AN IS M. (a ) Application of section . - Un less t h e decla r a t ion or byla ws st a t e ot h er w",
@@ -5696,8 +5928,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:44:57-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:23:39-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11-115": {
                     "heading": "§ 11-115. IMP ROVE MEN TS , ALTERATION S OR AD D ITION S B Y U N IT OWN ER . Su bject t o t h e pr ovision s of t h e decla r a t ion or byl",
@@ -5796,12 +6030,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "Requires the council to make books and records, including insurance policies, available for unit owner and mortgagee inspection and copying on reasonable notice, lists records that may be withheld, and allows a reasonable copying charge.",
+                            "at": "2026-10-11T21:23:45-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:45:05-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:23:42-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11-118": {
                     "heading": "§ 11-118. MECH AN ICS ’ AN D MATERIALMEN ’S LIE N S . (a ) In gen eral. - An y m ech a n ics’ lien or m a t er ia lm en ’s lien a r isin g a",
@@ -5849,8 +6091,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:45:09-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:23:45-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11-120": {
                     "heading": "§ 11-120. EXP AN D IN G CON D OMIN IU MS S U B J ECT TO AB ROGATION ]. [AMEN D MEN T S p eci a l N ot e: Th e fo llo w in g s e c tio n w a ",
@@ -5898,8 +6142,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:45:11-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:23:47-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11-121": {
                     "heading": "§ 11-121. D EP OS ITS ON N E W CON D OMIN IU MS . An y deposit s t a ken in con n ect ion wit h t h e sa le by a developer of u n it s in a ",
@@ -5947,8 +6193,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:45:13-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:23:49-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11-122": {
                     "heading": "§ 11-122. ZON IN G AN D B U ILD IN G REGU LATION S . (a ) In gen eral. - Th e pr ovision s of a ll la ws, or din a n ces, a n d r egu la t i",
@@ -5996,8 +6244,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:45:15-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:23:51-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11-125": {
                     "heading": "§ 11-125. EAS E ME N TS AN D EN CROACH MEN TS . (a ) Presu m ption as to existin g ph ysical bou n d aries. - Th e exist in g ph ysica l bou",
@@ -6045,8 +6295,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:45:18-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:23:53-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11-126": {
                     "heading": "§ 11-126. D IS CLOS U R E REQU IREME N TS . (a ) R equ ired con ten ts of con tract of sale. - A con t r a ct for t h e in it ia l sa le of ",
@@ -6090,12 +6342,25 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "Requires the vendor to give the purchaser a public offering statement with specified contents (contract, governing documents, budget, collection policy) on or before contract signing, or the contract is unenforceable.",
+                            "at": "2026-10-11T21:23:58-07:00"
+                        },
+                        "reserves/disclosures": {
+                            "verdict": "proposed",
+                            "reason": "Requires the public offering statement's budget to state the amount of the reserve fund for repair and replacement and its intended use.",
+                            "at": "2026-10-11T21:23:58-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:45:19-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:23:55-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11-128": {
                     "heading": "§ 11-128. D U TIE S OF S ECRETARY OF S TATE . (a ) File of local legislation affectin g con d om in iu m s.- Th e Secr et a r y of St a t e ",
@@ -6143,8 +6408,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:45:23-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:23:58-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11-129": {
                     "heading": "§ 11-129. S TATE . F OREIGN CON D OMIN IU M U N ITS S OLD IN (a ) Application or pu blic offerin g statem en t approved by ou t -ofstate age",
@@ -6192,8 +6459,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:45:26-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:24:00-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11-132": {
                     "heading": "§ 11-132. D OCU ME N TS TO B E D ELIVERE D TO COUNCIL OF U N IT OWN ERS B Y D E VELOP ER . Dr a win gs, a r ch it ect u r a l pla n s, or ot",
@@ -6241,8 +6510,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:45:29-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:24:02-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11-133": {
                     "heading": "§ 11-133. AN D TERMIN ATION OF LE AS E S OR MAN AGE ME N T S IMILAR CON TR ACTS . (a ) In gen eral. - Wit h in t h r ee yea r s followin g t",
@@ -6290,8 +6561,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:45:31-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:24:05-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11-134": {
                     "heading": "§ 11-134. P ROVIS ION S REQU IR IN G E MP LOYMEN T OF D EVELOP ER OR VEN D OR TO E F F ECT S ALE; EXCEP TION . An y pr ovision of a decla r ",
@@ -6339,8 +6612,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:45:33-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:24:06-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11-136": {
                     "heading": "§ 11-136. TEN AN T’S RIGHT TO P U RCHAS E P ROP ERTY OCCU P IED AS HIS RE S ID E N CE . (a ) N otice of righ t to pu rch ase. - (1) An own e",
@@ -6388,8 +6663,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:45:34-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:24:08-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11-137": {
                     "heading": "11-137(b)(1) of t h is t it le, r eim bu r se t h e h ou seh old for m ovin g expen ses a s defin ed in § 11-101 of t h is t it le u p t o $",
@@ -6437,8 +6714,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:45:37-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:24:10-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11-138": {
                     "heading": "§ 11-138. LOCAL GOVERN ME N T’S RIGH T TO P U RCHAS E REN TAL F ACILITY. (a ) \"R en tal facility\" d efin ed . - In t h is sect ion , \"r en t",
@@ -6486,8 +6765,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:45:39-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:24:11-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11-139": {
                     "heading": "§ 11-139. LOCAL GOVERN ME N T’S RIGH T TO P U RCHAS E U N ITS . (a ) L ocal law provid in g righ t of pu rch ase. - (1) A cou n t y or a n i",
@@ -6535,8 +6816,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:45:41-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:24:13-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11-139.1": {
                     "heading": "§ 11-139.1. ELECTRON IC TR AN S MIS S ION OF N OTICE . (a ) In gen eral. - Not wit h st a n din g la n gu a ge con t a in ed in t h e gover ",
@@ -6580,12 +6863,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "meetings/notice_requirement": {
+                            "verdict": "proposed",
+                            "reason": "Permits meeting notice by electronic transmission if the governing body authorizes it, the owner consents in writing, and an officer certifies delivery, and it addresses ineffective delivery and the effect of inadvertent failure.",
+                            "at": "2026-10-11T21:24:18-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:45:42-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:24:15-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11-139.2": {
                     "heading": "§ 11-139.2. ELECTRON IC TR AN S MIS S ION OF VOTE S OR P ROXIE S . (a ) In gen eral. - Not wit h st a n din g la n gu a ge con t a in ed in ",
@@ -6688,8 +6979,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:45:48-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:24:18-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11-141": {
                     "heading": "§ 11-141. TITLE AD D ITION AL AN D S U P P LEMEN TAL. (a ) In gen eral. - Th e pr ovision s of t h is t it le a r e in a ddit ion a n d su p",
@@ -6737,8 +7030,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:45:50-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:24:20-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11-142": {
                     "heading": "§ 11-142. AP P LICAB ILITY TO E XIS TIN G CON D OMIN IU MS . (a ) In gen eral. - E xcept a s ot h er wise pr ovided in t h is se ct ion , t ",
@@ -6786,8 +7081,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:45:54-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:24:23-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11-143": {
                     "heading": "§ 11-143. S H ORT TITLE . Th is t it le m a y be cit ed a s t h e Ma r yla n d Con dom in iu m Act . 78",
@@ -6884,8 +7181,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:46:01-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:24:26-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11-102.2": {
                     "heading": "§ 11-102.2. TERMIN ATION OF LE AS E S . (a ) Defin ition . - In t h is sect ion , “t er m in a t e” m ea n s: (1) A givin g of n ot ice t er",
@@ -6933,8 +7232,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:46:02-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:24:28-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11-103": {
                     "heading": "§ 11-103. D ECLARATION . (a ) R equ ired particu lars. - Th e decla r a t ion sh a ll expr ess a t lea st t h e followin g pa r t icu la r s",
@@ -6982,8 +7283,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:46:04-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:24:29-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11-103.1": {
                     "heading": "§ 11-103.1. CORRECTIVE AMEN D MEN TS . (a ) In gen eral. - Un less t h e decla r a t ion or byla ws pr ovide ot h e r wise a n d su bject t ",
@@ -7031,8 +7334,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:46:05-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:24:31-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11-104": {
                     "heading": "§ 11-104. B YLAWS . (a ) B ylaw s to govern ad m in istration . - Th e a dm in ist r a t ion of ever y con dom in iu m sh a ll be gover n ed",
@@ -7076,12 +7381,35 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "election/quorum": {
+                            "verdict": "proposed",
+                            "reason": "Bylaws must state the attendance needed to constitute a quorum at any meeting of the council of unit owners.",
+                            "at": "2026-10-11T21:24:39-07:00"
+                        },
+                        "meetings/notice_requirement": {
+                            "verdict": "proposed",
+                            "reason": "Bylaws must state the method of calling owners to assemble and the manner of notifying owners of any proposed meeting.",
+                            "at": "2026-10-11T21:24:39-07:00"
+                        },
+                        "corp_structure/entity_type": {
+                            "verdict": "proposed",
+                            "reason": "Bylaws must state whether the council of unit owners is incorporated or unincorporated, and the bylaws of an incorporated council are its corporate bylaws.",
+                            "at": "2026-10-11T21:24:39-07:00"
+                        },
+                        "assessments/general_and_notices": {
+                            "verdict": "proposed",
+                            "reason": "Bylaws must set out the manner of assessing and collecting each unit owner's share of the common expenses.",
+                            "at": "2026-10-11T21:24:39-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:46:07-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:24:33-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11-105": {
                     "heading": "§ 11-105. CON D OMIN IU M P LAT. (a ) T o be filed for record . - Wh en t h e decla r a t ion a n d byla ws a r e r ecor ded, t h e develope",
@@ -7129,8 +7457,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:46:10-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:24:39-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11-107": {
                     "heading": "§ 11-107. P ERCEN TAGE IN TER ES TS . (a ) Un d ivid ed percen tage in terest in com m on elem en ts . - E a ch u n it own er sh a ll own a ",
@@ -7178,8 +7508,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:46:12-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:24:41-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11-108": {
                     "heading": "§ 11-108. U S E OF COMMON E LE MEN TS . (a ) In gen eral. - Su bject t o t h e pr ovision s of su bsect ion (c) of t h is sect ion , t h e c",
@@ -7227,8 +7559,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:46:14-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:24:43-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11-109.3": {
                     "heading": "11-109.3. COU RT AP P OIN TME N T OF RECEIVER (a ) R eceiver appoin ted if qu oru m fails. - If t h e cou n cil of u n it own er s fa ils t ",
@@ -7276,8 +7610,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:46:16-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:24:44-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11-111": {
                     "heading": "§ 11-111. RU LES AN D RE GU LATION S (a ) Ad option of ru les; n otice to ow n ers. - Th e cou n cil of u n it own er s or t h e body delega",
@@ -7460,8 +7796,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:46:29-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:24:47-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11-114.1": {
                     "heading": "§ 11-114.1. F ID ELITY IN S U R AN CE . (a ) Fid elity in su ran ce. - In t h is sect ion , \"fidelit y in su r a n ce\" in clu des a fidelit ",
@@ -7505,12 +7843,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "fiduciary/liability_exposure": {
+                            "verdict": "uncertain",
+                            "reason": "Section 11-114.1 is about fidelity insurance (fidelity bonds) for condominium councils, covering losses from fraud, dishonesty, or criminal acts by officers, agents, and employees. This is related insurance context, but it is not D&O insurance and does not address directors' personal liability. It applies to condominiums, not HOAs generally, so it only partially fits the topic.",
+                            "at": "2026-10-11T21:24:56-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:46:31-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:24:49-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11-117": {
                     "heading": "§ 11-117. TAXATION . Repea led by Act s 1985, ch . 480, § 2, effect ive F ebr u a r y 1, 1986. As t o pr esen t pr ovision s sim ila r t o t",
@@ -7607,8 +7953,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:46:36-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:24:56-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11-123": {
                     "heading": "§ 11-123. TERMIN ATION OF CON D OMIN IU M. (a ) Votes n ecessary to term in ate. - E xcept in t h e ca se of a t a kin g of a ll t h e u n i",
@@ -7656,8 +8004,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:46:38-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:24:58-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11-124": {
                     "heading": "§ 11-124. RU LES OF CON S TR U CTION . (a ) Certain ru les of law n ot applicable. - Neit h er t h e r u le of la w kn own a s t h e Ru le A",
@@ -7765,8 +8115,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:46:47-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:25:00-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11-130": {
                     "heading": "§ 11-130. CON S U MER P ROTECTION . (a ) Pu rpose of th is section . - Th is sect ion is in t en ded t o pr ovide m in im u m st a n da r ds",
@@ -7814,8 +8166,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:46:50-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:25:03-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11-131": {
                     "heading": "§ 11-131. WARRAN TIE S . (a ) E xclu sion or m od ification proh ibited . - Th e im plied wa r r a n t ies pr ovided in t h is sect ion m a ",
@@ -7863,8 +8217,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T16:46:52-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:25:04-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "11-135": {
                     "heading": "§ 11-135. RES ALE OF U N IT. (a ) Docu m en ts to be d elivered by u n it ow n er to pu rch aser . - E xcept a s pr ovided in su bsect ion (",
@@ -7932,6 +8288,434 @@
             "designation": "Md. Code, Corporations and Associations",
             "read_at": "2026-10-06T16:47:04-07:00",
             "sections": []
+        },
+        "https://www.hopb.co/maryland-condominium-act-title-11": {
+            "designation": "Md. Code, Real Property",
+            "read_at": "2026-10-11T21:25:53-07:00",
+            "sections": {
+                "11-108.2": {
+                    "heading": "§ 11-108.2 Prohibition on requirement of sensitive information as condition for accessing or using recreational common area - Condominium (a",
+                    "text_hash": "9fcbd9ae29fcc69ae0d9debe2548922b4387c67b",
+                    "words": 134,
+                    "first_seen": "2026-10-11T21:25:53-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:25:53-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "11-109.4": {
+                    "heading": "§ 11-109.4 Reserve study of condominium common elements - Criteria (a) (1) In this section the following words have the meanings indicated. ",
+                    "text_hash": "ac1c52ae6d20fad09a7cc1493e0806e226a94848",
+                    "words": 1032,
+                    "first_seen": "2026-10-11T21:25:53-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "reserves/study_requirement": {
+                            "verdict": "proposed",
+                            "reason": "Defines a reserve study and updated reserve study and requires an independent study and updates at least every 5 years, with deadlines varying by county and establishment date.",
+                            "at": "2026-10-11T21:25:57-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:25:55-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "11-109.5": {
+                    "heading": "§ 11-109.5 Prince George's - registration and fees A condominium in Prince George’s County shall register with the Community Association Reg",
+                    "text_hash": "0ef392194f83e409cf74ff27c897c09d064ae5f4",
+                    "words": 34,
+                    "first_seen": "2026-10-11T21:25:53-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:25:57-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "11-111.4": {
+                    "heading": "§ 11-111.4 Installation of electric vehicle recharging equipment in condominiums - Approval by governing body - Permit or approval by county",
+                    "text_hash": "bc51fac46cd490c2e8b99f0e9d621ca5a1679c92",
+                    "words": 655,
+                    "first_seen": "2026-10-11T21:25:53-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "architectural/decision_timeline": {
+                            "verdict": "proposed",
+                            "reason": "Requires the governing body to deny an EV recharging application in writing within 60 days or it is deemed approved, and bars willful delay.",
+                            "at": "2026-10-11T21:26:02-07:00"
+                        },
+                        "architectural/approval_authority": {
+                            "verdict": "no",
+                            "reason": "Section 11-111.4 covers electric vehicle recharging equipment in condominiums. It mentions architectural modification review only as the process for EV charger applications. It does not establish general architectural approval authority, and it applies to condominiums rather than HOAs.",
+                            "at": "2026-10-11T21:26:04-07:00"
+                        },
+                        "corp_structure/governing_hierarchy": {
+                            "verdict": "proposed",
+                            "reason": "Voids declaration, bylaw, rule or covenant provisions that conflict with the section or effectively prohibit or unreasonably restrict EV recharging equipment.",
+                            "at": "2026-10-11T21:26:02-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:25:59-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "11-111.5": {
+                    "heading": "§ 11-111.5 Condominium not to prohibit or unreasonably restrict collection of organic waste materials - Ability of private entity to access ",
+                    "text_hash": "91297fd4bb63002f9aeaaae9c83fe40a5875b1a6",
+                    "words": 189,
+                    "first_seen": "2026-10-11T21:25:53-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "corp_structure/governing_hierarchy": {
+                            "verdict": "proposed",
+                            "reason": "Bars any covenant, declaration, bylaw or rule provision from prohibiting or unreasonably restricting owners' private organic waste collection contracts, so the statute overrides the governing documents.",
+                            "at": "2026-10-11T21:26:08-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:26:04-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "11-134.1": {
+                    "heading": "§ 11-134.1 Prohibited provisions by developers or vendors of condominiums (a) In this section, “vendor” has the meaning stated in § 10-201 o",
+                    "text_hash": "168962ebbf2fe9d88674a471e921042f95d2c80a",
+                    "words": 432,
+                    "first_seen": "2026-10-11T21:25:53-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "The board must disclose to the council of unit owners any settlement of a common element warranty claim at least 21 days before signing, and a nondisclosure clause cannot block that disclosure.",
+                            "at": "2026-10-11T21:26:13-07:00"
+                        },
+                        "corp_structure/governing_hierarchy": {
+                            "verdict": "proposed",
+                            "reason": "Declaration, bylaw and contract provisions made by a developer or vendor are unenforceable if they shorten limitations periods or bar claims, so the statute overrides them.",
+                            "at": "2026-10-11T21:26:13-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:26:08-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "11-139.3": {
+                    "heading": "§ 11-139.3 Attendance at virtual meetings - Attendees deemed present - Voting and ballots - Technical linking difficulties not invalidating ",
+                    "text_hash": "a9ac6c03c8a0e47b051bc09dee715b58b30bff5e",
+                    "words": 422,
+                    "first_seen": "2026-10-11T21:25:53-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "meetings/virtual_meetings": {
+                            "verdict": "proposed",
+                            "reason": "Authorizes the board to hold or allow attendance at meetings by telephone, video or electronic means, requires two-way hearing capability and access instructions in the notice, and provides that technical difficulties do not invalidate the meeting.",
+                            "at": "2026-10-11T21:26:16-07:00"
+                        },
+                        "meetings/notice_requirement": {
+                            "verdict": "proposed",
+                            "reason": "Requires the meeting notice to include a link or instructions for accessing an electronic meeting.",
+                            "at": "2026-10-11T21:26:16-07:00"
+                        },
+                        "election/quorum": {
+                            "verdict": "proposed",
+                            "reason": "Deems electronic attendees and owners represented by proxy present for quorum and voting purposes.",
+                            "at": "2026-10-11T21:26:16-07:00"
+                        },
+                        "election/ballot_requirements": {
+                            "verdict": "proposed",
+                            "reason": "Sets rules for ballots at electronic meetings: ballots delivered with the meeting notice, only owners present may vote by ballot, and the return deadline is no later than 24 hours after the meeting.",
+                            "at": "2026-10-11T21:26:16-07:00"
+                        },
+                        "election/candidate_eligibility": {
+                            "verdict": "no",
+                            "reason": "The section covers virtual meetings, quorum, and voting by ballot or proxy. Its only election-related provision, subsection (d), says floor nominations are not required when each open board seat already has a nominee. It sets no qualification or disqualification rules for candidates.",
+                            "at": "2026-10-11T21:26:19-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:26:13-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                }
+            }
         }
     }
 }

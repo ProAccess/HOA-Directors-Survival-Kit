@@ -3,7 +3,7 @@
     "documents": {
         "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html": {
             "designation": "ORS",
-            "read_at": "2026-10-02T13:21:33-07:00",
+            "read_at": "2026-10-11T17:08:13-07:00",
             "sections": {
                 "94.565": {
                     "heading": "94.565 Planned community to be created under ORS 94.550 to 94.783; exception; conveyance of lot or unit prohibited until declaration recorde",
@@ -96,12 +96,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "corp_structure/governing_hierarchy": {
+                            "verdict": "proposed",
+                            "reason": "Makes listed statutes apply to older planned communities only to the extent consistent with governing documents, and lets owners amend inconsistent documents.",
+                            "at": "2026-10-11T17:08:16-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:21:43-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:08:13-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.573": {
                     "heading": "94.573 Class I or Class II planned community option to amend governing documents to conform to statute. (1)(a)(A) The owners in a Class I or",
@@ -323,8 +331,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:21:53-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:08:16-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.595": {
                     "heading": "94.595 Reserve account for maintaining, repairing and replacing common property; reserve study; maintenance plan. (1) The declarant, on beha",
@@ -437,8 +447,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:21:57-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:08:17-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.642": {
                     "heading": "94.642 Receivership for failure of homeowners association to fill vacancies on board of directors. (1) Subject to subsection (2) of this sec",
@@ -716,8 +728,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:22:08-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:08:19-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.709": {
                     "heading": "94.709 Liens against lots; priority; duration; record notice of claim of unpaid assessment; foreclosure procedure. (1) Whenever a homeowners",
@@ -880,8 +894,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:22:14-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:08:20-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.733": {
                     "heading": "94.733 Easements held by owner of lot and by declarant; homeowners association access to lots. (1) Subject to ORS 94.665, each owner of a lo",
@@ -929,8 +945,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:22:16-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:08:22-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.763": {
                     "heading": "94.763 Association use of pesticides on lots; notice to owners; owner opt out. (1) As used in this section, “pesticide” has the meaning give",
@@ -1088,8 +1106,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:22:21-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:08:24-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.829": {
                     "heading": "94.829 Sale not allowed before issuance of public report; distribution and uses of report. (1) No developer or agent of the developer shall ",
@@ -1137,8 +1157,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:22:22-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:08:27-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.971": {
                     "heading": "94.971 Fee for registration or amendment of an offer or sale of membership camping contract. (1) The fee for registration or amendment of an",
@@ -1186,8 +1208,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:22:23-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:08:29-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.989": {
                     "heading": "94.989 Interpretation of membership camping contracts; application of Unlawful Trade Practices Act 94.004 [Formerly 91.500; 1983 c.530 §48; ",
@@ -1235,8 +1259,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:22:25-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:08:30-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.504": {
                     "heading": "94.504 Development agreements; contents; duration; effect on affordable housing covenants. (1) A city or county may enter into a development",
@@ -1284,8 +1310,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:22:26-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:08:32-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.508": {
                     "heading": "94.508 Approval by governing body; findings; adoption. (1) A development agreement shall not be approved by the governing body of a city or ",
@@ -1333,8 +1361,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:22:27-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:08:33-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.513": {
                     "heading": "94.513 Procedures on consideration and approval. (1) A city or county may, by ordinance, establish procedures and requirements for the consi",
@@ -1382,8 +1412,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:22:29-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:08:35-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.518": {
                     "heading": "94.518 Application of local government law and policies to agreement. Unless otherwise provided by the development agreement, the comprehens",
@@ -1578,8 +1610,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:22:34-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:08:36-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.534": {
                     "heading": "94.534 Policy on transferable development credit systems. (1) The Legislative Assembly finds that: (a) Working farms and forests make vital ",
@@ -1627,8 +1661,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:22:36-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:08:39-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.536": {
                     "heading": "94.536 Definitions for ORS 94.536 and 94.538. As used in this section and ORS 94.538: (1) “Conservation easement” has the meaning given that",
@@ -1676,8 +1712,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:22:37-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:08:41-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.538": {
                     "heading": "94.538 Transferable development credit systems. (1) One or more governmental units may establish a transferable development credit system, i",
@@ -1725,8 +1763,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:22:39-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:08:42-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.550": {
                     "heading": "94.550 Definitions for ORS 94.550 to 94.783. As used in ORS 94.550 to 94.783: (1) “Assessment” means any charge imposed or levied by a homeo",
@@ -1774,8 +1814,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:22:40-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:08:44-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.580": {
                     "heading": "94.580 Declaration; recordation; contents. (1) A declarant shall record, in accordance with ORS 94.565, the declaration for a planned commun",
@@ -1888,8 +1930,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:22:44-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:08:46-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.570": {
                     "heading": "94.570 Applicability of ORS 94.550 to 94.783. (1) ORS 94.550 to 94.783 apply to a planned community created before January 1, 2002, under OR",
@@ -1937,8 +1981,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:22:45-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:08:47-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.780": {
                     "heading": "94.780. (B) An amendment to any provision of a planned community’s governing documents made pursuant to this paragraph must be executed in a",
@@ -1982,12 +2028,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "rules/amendment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Requires amendments to a planned community's governing documents to follow the amendment procedures and limits in those documents, and says what owners may do when the documents provide no amendment procedure.",
+                            "at": "2026-10-11T17:08:53-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:22:47-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:08:49-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.575": {
                     "heading": "94.575 Applicability of subdivision law. ORS 92.010 to 92.192 apply to a planned community established under ORS 94.550 to 94.783. [1981 c.7",
@@ -2084,8 +2138,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:22:50-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:08:53-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.590": {
                     "heading": "94.590 Amendment of declaration by owners. (1)(a) The declaration may be amended only with the approval of owners representing at least 75 p",
@@ -2133,8 +2189,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:22:52-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:08:54-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.783": {
                     "heading": "94.783. The maintenance plan shall: (A) Describe the maintenance, repair and replacement to be conducted; (B) Include a schedule for the mai",
@@ -2247,8 +2305,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:22:57-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:08:56-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.604": {
                     "heading": "94.604 Transitional advisory committee. (1) As provided in this section, the declarant or the owners of a planned community that contains at",
@@ -2296,8 +2356,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:22:58-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:08:58-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.609": {
                     "heading": "ORS 94.609 (3) to call the meeting and a statement of the purpose of the meeting. (4)(a) The method of calling the annual meeting and all ot",
@@ -2341,12 +2403,25 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "meetings/member_participation": {
+                            "verdict": "proposed",
+                            "reason": "Bylaws must include a statement that all board of directors meetings are open to owners.",
+                            "at": "2026-10-11T17:09:04-07:00"
+                        },
+                        "election/quorum": {
+                            "verdict": "proposed",
+                            "reason": "Bylaws must state the percentage of votes that constitutes a quorum at owner meetings.",
+                            "at": "2026-10-11T17:09:04-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:23:00-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:09:00-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.616": {
                     "heading": "94.616 Turnover meeting; transfer of administration; receivership. (1) At the meeting called under ORS 94.609, the declarant shall turn over",
@@ -2508,8 +2583,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:23:06-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:09:04-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.625": {
                     "heading": "94.625 Formation of homeowners association; adoption of initial bylaws; amendment of bylaws. (1) Except as provided in subsection (2) of thi",
@@ -2963,12 +3040,40 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "meetings/executive_session": {
+                            "verdict": "proposed",
+                            "reason": "Lists permitted executive session topics and requires an open-meeting vote, a statement of nature, minutes, and an open-meeting vote to approve any contract or action.",
+                            "at": "2026-10-11T17:09:10-07:00"
+                        },
+                        "meetings/member_participation": {
+                            "verdict": "proposed",
+                            "reason": "Makes board meetings open to owner attendance and gives owners no right to participate unless the governing documents or board allow it.",
+                            "at": "2026-10-11T17:09:10-07:00"
+                        },
+                        "meetings/minutes_requirement": {
+                            "verdict": "proposed",
+                            "reason": "Requires the executive session motion, statement and decision, and the open-meeting approval vote, to be included in the minutes.",
+                            "at": "2026-10-11T17:09:10-07:00"
+                        },
+                        "meetings/notice_requirement": {
+                            "verdict": "proposed",
+                            "reason": "Requires notice of board meetings in principal-residence planned communities, posted at least three days ahead or given by another reasonable method, and bars circumventing notice requirements.",
+                            "at": "2026-10-11T17:09:10-07:00"
+                        },
+                        "meetings/virtual_meetings": {
+                            "verdict": "proposed",
+                            "reason": "Sets conditions for electronic meetings, including simultaneous hearing and communication, access to materials, notice contents, and that participants count as present.",
+                            "at": "2026-10-11T17:09:10-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:23:23-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:09:06-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.645": {
                     "heading": "94.645 Adoption of annual budget. (1) The board of directors at least annually shall adopt a budget for the planned community. (2) The budge",
@@ -3306,8 +3411,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:23:37-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:09:10-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.660": {
                     "heading": "94.660 Method of voting or consenting. (1) The vote or consent of a lot may be cast or given: (a) In person at a meeting of the homeowners a",
@@ -3470,8 +3577,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:23:43-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:09:11-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.671": {
                     "heading": "94.671 Application of ORS 94.670 (5). The requirements of ORS 94.670 (5) first apply: (1) Commencing with the fiscal year following the turn",
@@ -3568,8 +3677,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:23:46-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:09:13-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.675": {
                     "heading": "94.675 Insurance for common property; fidelity bond coverage. (1) The board of directors of a homeowners association shall obtain and mainta",
@@ -3668,12 +3779,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "Within 10 days after adopting a deductible or claims-procedure resolution, the board must deliver or mail a copy and a notice to each owner advising them to contact an insurance agent.",
+                            "at": "2026-10-11T17:09:18-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:23:51-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:09:14-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.677": {
                     "heading": "94.677 Election to have ORS 94.645, 94.655 and 94.675 apply. Unless contrary to the covenants, conditions or restrictions of a recorded decl",
@@ -3770,8 +3889,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:23:54-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:09:18-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.685": {
                     "heading": "94.685 Specification of insurance for individual lots. (1) Unless provided in the declaration, the bylaws shall specify: (a) The insurance a",
@@ -3819,8 +3940,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:23:56-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:09:19-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.690": {
                     "heading": "94.690 Terms of insurance under ORS 94.680. The board of directors of a homeowners association shall obtain, if reasonably available, terms ",
@@ -4026,8 +4149,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:24:03-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:09:21-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.723": {
                     "heading": "94.723 Common expenses; liability of first mortgagee. If a first mortgagee acquires a lot in a planned community by foreclosure or deed in l",
@@ -4124,8 +4249,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:24:06-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:09:22-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.760": {
                     "heading": "94.760 Promotional material showing possible improvements. If a declarant makes no commitment in the declaration to build an improvement or ",
@@ -4222,8 +4349,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:24:09-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:09:24-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.762": {
                     "heading": "94.762 Electric vehicle charging stations. (1) Notwithstanding contrary provisions of a declaration or bylaws of a planned community: (a) An",
@@ -4341,8 +4470,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:24:15-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:09:26-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.775": {
                     "heading": "94.775 Judicial partition of lots. (1) Judicial partition by division of a lot in a planned community is not allowed under ORS 105.205, unle",
@@ -4712,8 +4843,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:24:29-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:09:27-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.806": {
                     "heading": "94.806 Legislative finding. The Legislative Assembly finds and declares that there is a need to: (1) Protect timeshare purchasers by requiri",
@@ -4810,8 +4943,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:24:31-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:09:28-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.808": {
                     "heading": "94.808 Managing entity as taxpayer. (1) For the purposes of ad valorem taxation, the managing entity responsible for managing the timeshare ",
@@ -4859,8 +4994,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:24:33-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:09:30-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.809": {
                     "heading": "94.809 Valuation of timeshare property; exclusions from value. (1) The real market value of timeshare property shall not include any nonreal",
@@ -4908,8 +5045,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:24:35-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:09:31-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.813": {
                     "heading": "94.813 Character of timeshare estates. (1) Except as expressly modified by ORS 92.325, 92.425, 94.570, 94.803 to 94.945, 100.005, 100.105, 1",
@@ -4957,8 +5096,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:24:36-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:09:33-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.816": {
                     "heading": "94.816 Partition prohibited; exception. (1) Except as otherwise provided in this section, no judicial action for partition of a timeshare pr",
@@ -5006,8 +5147,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:24:38-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:09:35-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.818": {
                     "heading": "94.818 Recording of timeshare instrument; payments required. (1) To submit property located within this state to the provisions of ORS 94.80",
@@ -5055,8 +5198,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:24:41-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:09:36-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.821": {
                     "heading": "94.821 Content of timeshare instrument. A timeshare instrument shall include: (1) A legal description of the timeshare property; (2) The nam",
@@ -5159,8 +5304,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:24:44-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:09:37-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.833": {
                     "heading": "94.833 Sale of timeshare plan located out-of-state. (1) Before negotiating within this state for the sale of a timeshare in a timeshare plan",
@@ -5208,8 +5355,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:24:45-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:09:39-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.826": {
                     "heading": "94.826 Information on exchange program; content; rules. (1) A developer offering an exchange program to a purchaser in conjunction with a ti",
@@ -5257,8 +5406,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:24:47-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:09:41-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.828": {
                     "heading": "94.828 Public report on plan. (1) After the Real Estate Commissioner receives a completed notice under ORS 94.823 the commissioner shall pre",
@@ -5306,8 +5457,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:24:48-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:09:43-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.831": {
                     "heading": "94.831 Filing fees; inspection advance payment; disposition of moneys. (1) The notice required under ORS 94.823 shall be accompanied by a fi",
@@ -5355,8 +5508,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:24:50-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:09:44-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.836": {
                     "heading": "94.836 Cancellation of purchase within five days. (1) A purchaser from a developer may cancel, for any reason, any contract, agreement or ot",
@@ -5404,8 +5559,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:24:51-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:09:46-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.839": {
                     "heading": "94.839 Notice of cancellation right. (1) The first written agreement for the sale of a timeshare to a purchaser signed by the purchaser shal",
@@ -5453,8 +5610,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:24:53-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:09:47-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.841": {
                     "heading": "94.841 Waiver of rights void. Any condition, stipulation or provision in a sales agreement, lease or other legal document, that binds a purc",
@@ -5551,8 +5710,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:24:56-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:09:49-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.846": {
                     "heading": "94.846 Designation of managing entity; duties and powers of entity. (1) Before the closing of the first timeshare sale the developer shall d",
@@ -5661,12 +5822,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "Requires timeshare instruments to provide for a regular accounting at least annually by the developer to the association, trust or owners on all matters affecting the timeshare property.",
+                            "at": "2026-10-11T17:09:52-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:25:00-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:09:51-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.853": {
                     "heading": "94.853 Payment of common expenses. (1) Until the closing of the first timeshare sale the developer shall pay all common expenses. (2) After ",
@@ -5820,12 +5989,45 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "corp_structure/entity_type": {
+                            "verdict": "proposed",
+                            "reason": "Requires the timeshare owners' association to be organized as a for-profit or nonprofit corporation and to include the plan's complete name.",
+                            "at": "2026-10-11T17:09:56-07:00"
+                        },
+                        "rules/amendment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Authorizes the association to adopt and amend bylaws, rules and regulations, subject to the timeshare instrument and bylaws.",
+                            "at": "2026-10-11T17:09:56-07:00"
+                        },
+                        "enforcement/due_process": {
+                            "verdict": "proposed",
+                            "reason": "Permits levying a reasonable fine for violations only after giving notice and an opportunity to be heard.",
+                            "at": "2026-10-11T17:09:56-07:00"
+                        },
+                        "assessments/regular_assessment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Authorizes the association to adopt budgets and levy and collect assessments for common expenses, and to impose late-payment charges.",
+                            "at": "2026-10-11T17:09:56-07:00"
+                        },
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "Requires the public report for the timeshare plan to disclose the association's powers and how it will be governed.",
+                            "at": "2026-10-11T17:09:56-07:00"
+                        },
+                        "fiduciary/liability_exposure": {
+                            "verdict": "proposed",
+                            "reason": "Authorizes indemnification of officers and board and requires adequate liability insurance for them.",
+                            "at": "2026-10-11T17:09:56-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:25:05-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:09:53-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.863": {
                     "heading": "94.863 Developer’s duty to managing entity. The developer shall deliver to the designated managing entity before the closing of the first ti",
@@ -5873,8 +6075,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:25:08-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:09:56-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.867": {
                     "heading": "94.867 Judicial declaration of failure in management. (1) A court of competent jurisdiction, upon petition by timeshare owners constituting ",
@@ -5922,8 +6126,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:25:10-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:09:57-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.869": {
                     "heading": "94.869 Insurance coverage. (1) If the managing entity has the sole authority to decide whether to repair or reconstruct an accommodation or ",
@@ -6026,8 +6232,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:25:13-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:09:59-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.873": {
                     "heading": "94.873 Escrow account; closing; release. (1) All funds, negotiable instruments, purchase money agreements and credit card authorizations and",
@@ -6075,8 +6283,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:25:14-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:10:00-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.900": {
                     "heading": "ORS 94.900. (c) To the developer if the timeshare is conveyed to the purchaser free and clear of any blanket encumbrance or as provided in O",
@@ -6124,8 +6334,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:25:16-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:10:02-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.876": {
                     "heading": "94.876 Requirements for closing escrow. (1) Subject to the requirements of ORS 94.871 and 94.873, an escrow for the sale of a timeshare esta",
@@ -6173,8 +6385,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:25:18-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:10:04-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.878": {
                     "heading": "94.878 Duties of escrow agent. An escrow agent holding funds under ORS 94.873: (1) May invest the escrowed funds in securities of the federa",
@@ -6271,8 +6485,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:25:20-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:10:05-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.885": {
                     "heading": "94.885 Rights of lienholder. (1) When a nondisturbance agreement has been executed by the lienholder and recorded, the lienholder, its succe",
@@ -6316,12 +6532,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "Subsection (4) requires the developer's public report to disclose the nature and limits of nondisturbance agreements, the outstanding blanket encumbrances, and the risk to purchasers if they are not paid off.",
+                            "at": "2026-10-11T17:10:10-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:25:22-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:10:06-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.890": {
                     "heading": "94.890 Lien payment trust; payments; delinquencies. (1) A lien payment trust may be established with a trust company as defined in ORS 706.0",
@@ -6369,8 +6593,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:25:23-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:10:10-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.915": {
                     "heading": "94.915 (2) and (3). (2) Every purchase money agreement delivered to the trustee of a lien payment trust must contain a notice to the holder ",
@@ -6418,8 +6644,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:25:25-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:10:12-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.895": {
                     "heading": "94.895 Trust irrevocable without alternative arrangement. (1) Except as provided in subsection (2) of this section: (a) If a trust is establ",
@@ -6467,8 +6695,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:25:26-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:10:14-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.905": {
                     "heading": "94.905 Surety bond. Any surety bond furnished to the Real Estate Commissioner under ORS 94.890 must be in an amount which is not less than 1",
@@ -6516,8 +6746,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:25:28-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:10:15-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.945": {
                     "heading": "94.945 Advertising regulation. It shall be unlawful for any developer or the agent or employee of a developer with intent to sell or lease a",
@@ -6565,8 +6797,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:25:29-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:10:17-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.920": {
                     "heading": "94.920 Consent to service by out-of-state developer. (1) Every nonresident developer, at the time of filing the notice required by ORS 94.82",
@@ -6614,8 +6848,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:25:31-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:10:18-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.925": {
                     "heading": "94.925 Civil penalty. (1) In addition to any other penalty provided by law, the Real Estate Commissioner may impose a civil penalty for viol",
@@ -6712,8 +6948,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:25:34-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:10:20-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.940": {
                     "heading": "94.940 False practices prohibited. No person shall, in connection with an offering, sale or lease of an interest in a timeshare plan: (1) Em",
@@ -6761,8 +6999,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:25:36-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:10:21-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.953": {
                     "heading": "94.953 Definitions for ORS 94.953 to 94.989. As used in ORS 94.953 to 94.989: (1) “Blanket encumbrance” means any mortgage, deed of trust, o",
@@ -6810,8 +7050,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:25:37-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:10:23-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.956": {
                     "heading": "94.956 Registration required to sell membership camping contract. Except as provided in ORS 94.959, and except for transactions pursuant to ",
@@ -6908,8 +7150,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:25:41-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:10:25-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.962": {
                     "heading": "94.962 Exemptions from registration. The following transactions are exempt from registration: (1) An offer, sale or transfer by any one pers",
@@ -6957,8 +7201,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:25:43-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:10:28-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.965": {
                     "heading": "94.965 Effective date of registration. The application for registration shall automatically become effective upon the expiration of 45 calen",
@@ -7055,8 +7301,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:25:46-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:10:30-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.974": {
                     "heading": "94.974 Written disclosures required; procedures; inspection of records. (1) Except in a transaction exempt under ORS 94.962, any person who ",
@@ -7153,8 +7401,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:25:49-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:10:31-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.976": {
                     "heading": "94.976 Advertising regulation. It shall be unlawful for any membership camping operator or the agent or employee of any membership camping o",
@@ -7202,8 +7452,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:25:50-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:10:33-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.977": {
                     "heading": "94.977 Registration as salesperson or broker. (1) Unless the transaction is exempt under ORS 94.962, it is unlawful for any person to act as",
@@ -7300,8 +7552,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:25:53-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:10:34-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.983": {
                     "heading": "94.983 Cancellation of contract by purchaser; notice of right to cancel. (1) Any membership camping contract may be canceled at the option o",
@@ -7349,8 +7603,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:25:55-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:10:36-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.986": {
                     "heading": "94.986 Requirements for sale of membership camping contract; nondisturbance agreements. With respect to any campground offered for sale in t",
@@ -7398,8 +7654,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:25:56-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:10:37-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "94.987": {
                     "heading": "94.987 Judicial declaration of failure in management. (1)(a) Upon petition by the Real Estate Commissioner or a majority of active purchaser",
@@ -7447,14 +7705,16 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:25:58-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:10:39-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 }
             }
         },
         "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html": {
             "designation": "ORS",
-            "read_at": "2026-10-02T13:26:08-07:00",
+            "read_at": "2026-10-11T17:05:33-07:00",
             "sections": {
                 "100.100": {
                     "heading": "100.100 Property submitted to unit ownership by declaration; executors of declaration; conflict between this chapter and ORS chapter 65. (1)",
@@ -7498,12 +7758,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "corp_structure/governing_hierarchy": {
+                            "verdict": "proposed",
+                            "reason": "Subsection (5) bars varying or waiving the chapter's provisions except as the statutes expressly allow, and bars evading the limits in the declaration, bylaws or statutes, so the statute takes priority over the governing documents.",
+                            "at": "2026-10-11T17:05:38-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:26:18-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:05:34-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.120": {
                     "heading": "100.120 Supplemental declaration and plat required to annex additional property or reclassify variable property; termination date. (1)(a) To",
@@ -7551,8 +7819,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:26:21-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:05:38-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.123": {
                     "heading": "100.123 Authority to amend declaration or bylaws to comply with federal or state law. (1) As used in this section, “document” means a declar",
@@ -7600,8 +7870,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:26:22-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:05:40-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.140": {
                     "heading": "100.140 Temporary relocation of floating structure; security interests upon termination of condominium. (1) A floating structure described i",
@@ -7649,8 +7921,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:26:25-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:05:42-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.175": {
                     "heading": "100.175 Reserve account for maintaining, repairing and replacing common elements; reserve study; information required; maintenance plan. (1)",
@@ -7758,8 +8032,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:26:34-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:05:44-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.220": {
                     "heading": "100.220 Liabilities and obligations arising from transfer of special declarant right; extinguishment of right; exemptions. (1) As used in th",
@@ -7807,8 +8083,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:26:35-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:05:45-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.320": {
                     "heading": "100.320 Authority of city or county to require developer to pay tenant moving expenses. A city or county may adopt an ordinance that require",
@@ -7965,8 +8243,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:26:40-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:05:46-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.425": {
                     "heading": "100.425. (10)(a) A permit or authorization issued by the board of directors pursuant to authority granted to the board under law, the declar",
@@ -8065,12 +8345,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "assessments/general_and_notices": {
+                            "verdict": "proposed",
+                            "reason": "Creates the association's lien for unpaid assessments, and sets the required contents, recording and verification of the notice of claim of lien before foreclosure, along with lien priority and the six-year enforcement limit.",
+                            "at": "2026-10-11T17:05:51-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:26:44-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:05:48-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.460": {
                     "heading": "100.460 Foreclosure against unit; receiver for unit; power of board of directors to bid at foreclosure sale. In any foreclosure suit against",
@@ -8118,8 +8406,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:26:45-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:05:51-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.470": {
                     "heading": "100.470 Lien foreclosure; other legal action by declarant, association or owner; attorney fees. In any suit or action brought by an associat",
@@ -8167,8 +8457,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:26:47-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:05:52-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.475": {
                     "heading": "100.475 Personal liability for assessment; joint liability of grantor and grantee following conveyance; limitation. (1) Except as provided i",
@@ -8336,8 +8628,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:26:52-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:05:55-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.490": {
                     "heading": "100.490 Notice to unit owners of intent to commence legal proceedings; unit owner right to opt out; meeting required prior to construction d",
@@ -8441,12 +8735,30 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "assessments/general_and_notices": {
+                            "verdict": "proposed",
+                            "reason": "Sets how common expenses are allocated among owners, bars owners from avoiding assessments by waiver, abandonment or offset, and sets when the declarant must pay assessments.",
+                            "at": "2026-10-11T17:06:01-07:00"
+                        },
+                        "assessments/special_assessment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Bars the association from assessing declarant-owned units for additional capital improvements without the declarant's written consent while declarant ownership thresholds are met.",
+                            "at": "2026-10-11T17:06:01-07:00"
+                        },
+                        "reserves/funding_standard": {
+                            "verdict": "proposed",
+                            "reason": "Requires the declarant to pay reserve assessments on unsold units from first conveyance, limits deferral to the turnover meeting, and requires the books to reflect the amount owed.",
+                            "at": "2026-10-11T17:06:01-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:26:56-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:05:56-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.538": {
                     "heading": "100.538 Inapplicability of moisture intrusion inspection requirements and reduced statute of limitations to units under full owner responsib",
@@ -8543,8 +8855,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:27:01-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:06:01-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.600": {
                     "heading": "100.600 Termination of association or removal of real property by unit owners; consent of lienholders; recordation; amended plat requirement",
@@ -8592,8 +8906,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:27:02-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:06:02-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.605": {
                     "heading": "100.605 Removal of property from association; repair or removal of property that is damaged or destroyed. (1) If 90 percent of the unit owne",
@@ -8641,8 +8957,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:27:03-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:06:04-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.650": {
                     "heading": "100.650 Service of process on nonresident developer; consent for service on commissioner; contents of consent; records of service on commiss",
@@ -8690,8 +9008,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:27:05-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:06:05-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.705": {
                     "heading": "100.705 Sale prohibited prior to issuance of disclosure statement; exception; distribution; use of disclosure statement. (1) Except as provi",
@@ -8794,8 +9114,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:27:09-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:06:07-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.920": {
                     "heading": "100.920 Changes or actions that require approval or consent of mortgagee. (1) Subject to subsection (3) of this section, when a change to th",
@@ -8843,8 +9165,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:27:11-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:06:09-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.005": {
                     "heading": "100.005 Definitions. As used in this chapter, unless the context requires otherwise: (1) “Acknowledged” means, with respect to a signature o",
@@ -8941,8 +9265,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:27:14-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:06:11-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.010": {
                     "heading": "100.010 Short title. This chapter may be cited as the Oregon Condominium Act. [Formerly 94.011]",
@@ -9088,8 +9414,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:27:18-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:06:12-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.640": {
                     "heading": "100.640 (1)(e) or 100.668 (2)(d) or another person authorized by the declarant in writing to execute the certification; and (B) Submitted st",
@@ -9137,8 +9465,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:27:20-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:06:14-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.022": {
                     "heading": "100.022 Planning and property law do not affect condominium form of ownership. Except as provided under ORS 100.015 or explicitly required o",
@@ -9186,8 +9516,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:27:21-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:06:15-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.023": {
                     "heading": "100.023 Void and unenforceable provisions of condominium governing document. (1) A provision of a condominium’s governing document or landsc",
@@ -9388,8 +9720,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:27:28-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:06:17-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.103": {
                     "heading": "100.103 Effect of submission of leasehold condominium to unit ownership. (1) After an amendment submitting the fee title interest underlying",
@@ -9437,8 +9771,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:27:29-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:06:19-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.105": {
                     "heading": "100.105 Contents of declaration; property name; variable property description. (1) A declaration must contain: (a) A description of the prop",
@@ -9486,8 +9822,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:27:30-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:06:21-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.550": {
                     "heading": "100.550 Service of process. (1) Service of process in any action relating to the condominium may be made on: (a) If the condominium was subm",
@@ -9535,8 +9873,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:27:32-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:06:24-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.135": {
                     "heading": "100.135 Amendments to declaration; requirements; procedure. (1) Unless otherwise provided in the declaration, an amendment to the declaratio",
@@ -9584,8 +9924,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:27:33-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:06:25-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.115": {
                     "heading": "100.115 Recording declaration and plat; plat contents; supplemental declaration and plat; fees. (1) A plat of the land described in the decl",
@@ -9633,8 +9975,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:27:34-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:06:27-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.110": {
                     "heading": "100.110 Approval of declaration, supplemental declaration or amendment required; prerequisites; fee. (1)(a) Before a declaration, supplement",
@@ -9682,8 +10026,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:27:35-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:06:29-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.116": {
                     "heading": "100.116 Plat amendment; fees. (1) A plat, including any floor plans that are a part of a plat, recorded before October 15, 1983, may be amen",
@@ -9731,8 +10077,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:27:37-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:06:31-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.117": {
                     "heading": "100.117 Correction amendment to declaration or bylaws. (1) As used in this section and ORS 100.118, “document” means the declaration, supple",
@@ -9835,8 +10183,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:27:42-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:06:32-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.119": {
                     "heading": "100.119 Restated declaration; restated assignment of use. (1) An association of unit owners may adopt a resolution, without approval of unit",
@@ -9884,8 +10234,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:27:43-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:06:34-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.122": {
                     "heading": "100.122 Declaration prevails over inconsistent provisions of bylaws or articles of incorporation. In the event of a conflict between the dec",
@@ -10037,8 +10389,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:27:50-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:06:37-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.155": {
                     "heading": "100.155 Variable property; uses and restrictions. (1) If by the termination date specified in the declaration there is any remaining variabl",
@@ -10086,8 +10440,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:27:51-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:06:39-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.170": {
                     "heading": "100.170 Easement held by declarant. Subject to the provisions of the declaration, a declarant has an easement through the common elements as",
@@ -10180,12 +10536,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "election/quorum": {
+                            "verdict": "proposed",
+                            "reason": "Subsection (8) sets out what happens when the turnover meeting lacks a quorum of owners or fails to elect enough directors for a board quorum, allowing an owner or first mortgagee to call a special election meeting.",
+                            "at": "2026-10-11T17:06:44-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:27:54-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:06:40-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.205": {
                     "heading": "100.205 Transitional committee; notice of meeting for formation. (1) A transitional committee shall be established as provided in this secti",
@@ -10288,8 +10652,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:27:59-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:06:44-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.225": {
                     "heading": "100.225 Acquisition of special declarant rights by successor declarant; exceptions. (1) Except as otherwise provided in subsections (2) and ",
@@ -10337,8 +10703,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:28:00-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:06:45-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.250": {
                     "heading": "ORS 100.250 (1) satisfies the requirements of ORS 100.260, and all fees have been paid, the Real Estate Agency shall file the document and d",
@@ -10386,8 +10754,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:28:02-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:06:47-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.255": {
                     "heading": "100.255 Processing of documents filed with Real Estate Agency; procedures. (1) If after review the Real Estate Agency determines that a repo",
@@ -10529,12 +10899,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "Sets the Real Estate Agency's notice and delinquency timeline for the association's required Annual Report filing and bars a delinquent association from prosecuting or defending suits.",
+                            "at": "2026-10-11T17:06:53-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:28:08-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:06:49-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.275": {
                     "heading": "100.275 Application of ORS 100.250 to 100.280. (1) Subject to ORS 100.550 (3), ORS 100.250 to 100.280, including the filing of a Condominium",
@@ -10582,8 +10960,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:28:09-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:06:53-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.280": {
                     "heading": "100.280 Termination of filing Condominium Information Report. (1) An association may apply to the Real Estate Agency to terminate a filing u",
@@ -10631,8 +11011,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:28:12-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:06:54-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.285": {
                     "heading": "100.285 Resignation of designated agent; procedures; effective date. (1) The designated agent of the association may resign as agent by deli",
@@ -10680,8 +11062,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:28:13-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:06:56-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.290": {
                     "heading": "100.290 Rules. The Real Estate Agency may adopt rules as are necessary or proper for the administration of ORS 100.250 to 100.280. [1989 c.5",
@@ -10840,8 +11224,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:28:18-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:06:58-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.310": {
                     "heading": "100.310 (1) and (2). (4) The declarant shall send a copy of the notice of conversion to the mayor of the city in which the conversion condom",
@@ -10889,8 +11275,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:28:19-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:06:59-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.315": {
                     "heading": "100.315 Improvements in conversion condominium during notice period. (1) The declarant may not begin improvements or rehabilitation or cause",
@@ -10938,8 +11326,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:28:21-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:07:01-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.407": {
                     "heading": "100.407 (2). (2)(a) A written ballot shall set forth each proposed action and provide an opportunity to vote for or against each proposed ac",
@@ -11158,12 +11548,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "rules/amendment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Sets who may propose bylaw amendments, the owner approval thresholds, certification and recording requirements, and the one-year window to challenge an amendment.",
+                            "at": "2026-10-11T17:07:06-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:28:28-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:07:02-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.411": {
                     "heading": "100.411 Restated bylaws. (1) An association of unit owners may adopt a resolution, without specific approval of the unit owners, to prepare ",
@@ -11207,12 +11605,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "corp_structure/governing_hierarchy": {
+                            "verdict": "proposed",
+                            "reason": "Provides that if restated bylaws conflict with the recorded and effective amending document, the amending document controls.",
+                            "at": "2026-10-11T17:07:08-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:28:30-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:07:07-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.413": {
                     "heading": "100.413 Approval of amended or restated bylaws. (1)(a) For bylaws recorded before October 3, 1989, an amendment to the bylaws recorded on or",
@@ -11260,8 +11666,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:28:31-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:07:09-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.415": {
                     "heading": "100.415 Contents of bylaws. (1) The bylaws shall include a reference to the declaration to which the bylaws relate and shall provide for: (a",
@@ -11305,12 +11713,35 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "meetings/notice_requirement": {
+                            "verdict": "proposed",
+                            "reason": "Bylaws must provide the method of calling board meetings and of calling annual and other owner meetings.",
+                            "at": "2026-10-11T17:07:16-07:00"
+                        },
+                        "meetings/member_participation": {
+                            "verdict": "proposed",
+                            "reason": "Bylaws must state that all board meetings are open to unit owners.",
+                            "at": "2026-10-11T17:07:16-07:00"
+                        },
+                        "election/quorum": {
+                            "verdict": "proposed",
+                            "reason": "Bylaws must state the percentage of owners that constitutes a quorum.",
+                            "at": "2026-10-11T17:07:16-07:00"
+                        },
+                        "rules/amendment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Bylaws must set out the method of adopting and amending administrative rules and regulations.",
+                            "at": "2026-10-11T17:07:16-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:28:32-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:07:11-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.416": {
                     "heading": "100.416 Criteria for board of directors membership. (1) Each member of the board of directors of the association of unit owners must be an i",
@@ -11534,12 +11965,40 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "meetings/executive_session": {
+                            "verdict": "proposed",
+                            "reason": "Lists permitted closed-session topics (legal counsel, personnel, contract negotiation, assessment collection) and requires an open-meeting vote, a statement of nature, and open-session approval of actions.",
+                            "at": "2026-10-11T17:07:19-07:00"
+                        },
+                        "meetings/member_participation": {
+                            "verdict": "proposed",
+                            "reason": "Board meetings are open to owner attendance, but owners have no right to participate unless the governing documents or the board provide one.",
+                            "at": "2026-10-11T17:07:19-07:00"
+                        },
+                        "meetings/minutes_requirement": {
+                            "verdict": "proposed",
+                            "reason": "The decision to meet in executive session and any contract or action approved afterward must be included in the minutes.",
+                            "at": "2026-10-11T17:07:19-07:00"
+                        },
+                        "meetings/notice_requirement": {
+                            "verdict": "proposed",
+                            "reason": "For principal-residence condominiums, meeting notice must be posted at least three days ahead or sent by another reasonable method, and the notice requirements cannot be circumvented.",
+                            "at": "2026-10-11T17:07:19-07:00"
+                        },
+                        "meetings/virtual_meetings": {
+                            "verdict": "proposed",
+                            "reason": "Sets conditions for electronic board meetings, including simultaneous communication, access to materials, and what the notice must state, and treats electronic attendance as attendance for all purposes.",
+                            "at": "2026-10-11T17:07:19-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:28:42-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:07:16-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.423": {
                     "heading": "100.423 Electronic notice to owner or director. (1) Subject to subsection (2) of this section and notwithstanding any requirement under the ",
@@ -11871,8 +12330,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:28:55-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:07:19-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.445": {
                     "heading": "100.445 Independent default clauses; option to purchase fee simple interest. Where a leasehold interest is submitted to the provisions of th",
@@ -11920,8 +12381,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:28:56-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:07:21-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.465": {
                     "heading": "100.465 Circumstances in which deed in lieu of foreclosure extinguishes lien. Unless the declarations or bylaws otherwise provide, a deed in",
@@ -11969,8 +12432,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:28:58-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:07:23-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.481": {
                     "heading": "100.481 Application of ORS 100.480. The requirements of ORS 100.480 (5) first apply: (1) Commencing with the fiscal year following the turno",
@@ -12018,8 +12483,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:29:00-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:07:25-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.483": {
                     "heading": "100.483 Annual budget; distribution of budget summary to owners. (1) The board of directors at least annually shall adopt a budget for the a",
@@ -12171,8 +12638,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:29:04-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:07:27-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.515": {
                     "heading": "100.515 Interest of units in common elements. (1) Each unit shall be entitled to an undivided interest in the common elements in the allocat",
@@ -12220,8 +12689,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:29:06-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:07:28-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.520": {
                     "heading": "100.520 Easement held by units and common elements. (1) Except as otherwise provided in the declaration, each unit shall have an easement th",
@@ -12269,8 +12740,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:29:07-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:07:30-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.525": {
                     "heading": "100.525 Voting or consenting. (1) Unless otherwise provided in the declaration, each unit of a condominium is entitled to one vote. (2) Unle",
@@ -12318,8 +12791,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:29:08-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:07:32-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.535": {
                     "heading": "100.535 Maintenance and improvement of units. (1) Subject to subsections (5) and (6) of this section and any additional limitations containe",
@@ -12427,8 +12902,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:29:14-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:07:34-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.545": {
                     "heading": "100.545 Compliance with bylaws and other restrictions. Each unit owner and the declarant shall comply with the bylaws and with the administr",
@@ -12531,8 +13008,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:29:17-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:07:35-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.615": {
                     "heading": "100.615 Action for partition; division of sale proceeds. If the property is removed from the provisions of this chapter, as provided in ORS ",
@@ -12580,8 +13059,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:29:19-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:07:37-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.620": {
                     "heading": "100.620 Termination or removal no bar to resubmission. The termination of the condominium or the removal of a portion of the property from t",
@@ -12678,8 +13159,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:29:22-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:07:39-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.626": {
                     "heading": "100.626 Legislative findings. (1) The Legislative Assembly finds and declares that: (a) The purpose of ORS 100.627 is to facilitate the inst",
@@ -12727,8 +13210,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:29:25-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:07:41-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.627": {
                     "heading": "100.627 Electric vehicle charging stations. (1) Notwithstanding contrary provisions of a declaration or bylaws of a condominium: (a) A unit ",
@@ -12956,8 +13441,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:29:33-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:07:42-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.658": {
                     "heading": "100.658 Limited residential condominium filing. (1) A declarant that proposes to submit real property to the condominium form of ownership u",
@@ -13005,8 +13492,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:29:35-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:07:45-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.660": {
                     "heading": "100.660 Nonresidential condominium or security filing; contents. (1) As used in this section, “nonresidential condominium” means a condomini",
@@ -13054,8 +13543,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:29:39-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:07:47-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.668": {
                     "heading": "100.668 Documents and information included with filing. (1) Submission of any document to the Real Estate Commissioner for approval under OR",
@@ -13103,8 +13594,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:29:41-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:07:48-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.665": {
                     "heading": "100.665 Exemption to certain disclosure and notice requirements. A vendor under a land sale contract, a mortgagee of a mortgage or a benefic",
@@ -13148,12 +13641,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "Exempts a foreclosing vendor, mortgagee or beneficiary from the developer filing, disclosure statement and purchaser notice requirements if it sells all acquired units in a single sale to a developer who agrees to comply.",
+                            "at": "2026-10-11T17:07:53-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:29:43-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:07:51-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.670": {
                     "heading": "100.670 Fees; hourly rate; deposit. (1) A developer or other person required to file materials or information with the Real Estate Commissio",
@@ -13201,8 +13702,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:29:45-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:07:53-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.675": {
                     "heading": "100.675 Inventory of filing; review; approval; timelines. (1) Within five working days after receipt of the prescribed filing fee under ORS ",
@@ -13250,8 +13753,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:29:46-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:07:55-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.680": {
                     "heading": "100.680 Escrow of unit sales agreement. (1) Unless the developer of a condominium has complied with subsection (2) of this section, the deve",
@@ -13299,8 +13804,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:29:49-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:07:57-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.685": {
                     "heading": "100.685 Contents of unit sales agreement. A unit sales agreement must contain: (1) The unit designation; (2) The full amount of the purchase",
@@ -13348,8 +13855,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:29:50-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:07:58-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.700": {
                     "heading": "100.700 Inspection of condominium; report in disclosure statement. The Real Estate Commissioner may make an on-site inspection of any condom",
@@ -13495,8 +14004,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:29:55-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:08:00-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.725": {
                     "heading": "100.725 Documents prerequisite to execution of sale agreement and conveyance of unit. (1) Before the unit sales agreement is fully executed ",
@@ -13644,12 +14155,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "Requires a unit sales agreement to carry a prescribed cancellation-rights notice in 12-point capitals or boldface, with a copy given to the purchaser at or immediately after signing.",
+                            "at": "2026-10-11T17:08:05-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:30:02-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:08:02-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.745": {
                     "heading": "100.745 Escrow documents required of successor to vendor’s interest. (1) A purchaser of a vendor’s interest or a holder of an encumbrance se",
@@ -13697,8 +14216,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:30:04-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:08:05-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.750": {
                     "heading": "100.750 Inspection of records. Records of the sale of any condominium unit shall be subject to inspection by the Real Estate Commissioner an",
@@ -13795,8 +14316,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:30:07-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:08:07-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.775": {
                     "heading": "100.775 False or misleading advertising prohibited; liability. It shall be unlawful for any developer or agent of a developer, who with inte",
@@ -13844,8 +14367,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:30:08-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:08:08-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.780": {
                     "heading": "100.780 Waiver of legal rights void. Any condition, stipulation or provision in any sales contract or lease, or in any other legal document,",
@@ -14040,8 +14565,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:30:16-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:08:10-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "100.990": {
                     "heading": "100.990 Criminal penalties. Subject to ORS 153.022, any person who violates any of the provisions of ORS 100.015, 100.635 to 100.730 and 100",
@@ -14096,7 +14623,7 @@
         },
         "https://www.oregonlegislature.gov/bills_laws/ors/ors062.html": {
             "designation": "ORS",
-            "read_at": "2026-10-03T21:22:25-07:00",
+            "read_at": "2026-10-11T17:10:42-07:00",
             "sections": {
                 "62.809": {
                     "heading": "62.809 Requirements for membership in cooperative; acceptance and entitlements of member; membership after sale of dwelling. (1) A person ma",
@@ -14144,8 +14671,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:22:27-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:10:43-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "62.813": {
                     "heading": "62.813 Lienholder’s rights; rights and obligations on transfer of title; storage agreements. (1) If a lienholder provides a manufactured dwe",
@@ -14193,8 +14722,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:22:30-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:10:45-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "62.815": {
                     "heading": "62.815 Prohibited actions MISCELLANEOUS PROVISIONS 62.825 Powers of Secretary of State 62.850 Use of term “cooperative” 62.855 Application o",
@@ -14242,8 +14773,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:22:31-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:10:46-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "62.800": {
                     "heading": "62.800 Short title; purpose; resolution of conflicts. (1) ORS 62.800 to 62.815 may be cited as the Manufactured Dwelling Park Nonprofit Coop",
@@ -14340,8 +14873,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:22:36-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:10:48-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "62.806": {
                     "heading": "62.806 Election as nonprofit cooperative. (1) A cooperative organized under this chapter may elect to become a manufactured dwelling park no",
@@ -14493,14 +15028,16 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:22:43-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:10:50-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 }
             }
         },
         "https://www.oregonlegislature.gov/bills_laws/ors/ors065.html": {
             "designation": "ORS",
-            "read_at": "2026-10-03T21:22:55-07:00",
+            "read_at": "2026-10-11T17:10:53-07:00",
             "sections": {
                 "65.024": {
                     "heading": "65.024 Evidentiary effect of certified copy of filed document or secretary’s certificate. (1) A certificate bearing the Secretary of State’s",
@@ -14548,8 +15085,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:23:01-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:10:54-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.212": {
                     "heading": "65.212 Members’ use of electronic mail or other electronic means to discuss issues or take action. (1) Unless a corporation’s articles of in",
@@ -14707,12 +15246,25 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "meetings/virtual_meetings": {
+                            "verdict": "proposed",
+                            "reason": "Authorizes the board to act without a meeting by email or other electronic means, with a 48-hour announcement and voting deadline, a required email address for each director, and rules on vote changes and effective date.",
+                            "at": "2026-10-11T17:10:58-07:00"
+                        },
+                        "meetings/minutes_requirement": {
+                            "verdict": "proposed",
+                            "reason": "Requires the email announcement and the record of directors' votes to be included in the meeting minutes or filed with documents reflecting the board action.",
+                            "at": "2026-10-11T17:10:58-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:23:08-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:10:56-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.414": {
                     "heading": "65.414 Application of ORS 65.387 to 65.411. (1) The indemnification and provisions for advancement of expenses provided by ORS 65.387 to 65.",
@@ -14815,8 +15367,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:23:15-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:10:59-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.803": {
                     "heading": "65.803 Hospitals operated by nonprofit corporation; transfer of assets; approval by Attorney General. (1) Any public benefit or religious co",
@@ -14864,8 +15418,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:23:17-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:11:00-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.992": {
                     "heading": "65.992 Liability for certain actions in connection with operation of shell entity; actions as false claim; enforcement by civil action. (1) ",
@@ -14909,12 +15465,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "fiduciary/liability_exposure": {
+                            "verdict": "proposed",
+                            "reason": "Makes officers, directors, employees and agents of a shell entity personally liable for damages for knowingly false reports or records, and for false claims to public agencies.",
+                            "at": "2026-10-11T17:11:04-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:23:19-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:11:01-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.001": {
                     "heading": "65.001 Definitions. As used in this chapter: (1)(a) “Anniversary” means, except as provided in paragraph (b) of this subsection, the day eac",
@@ -14962,8 +15526,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:23:23-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:11:04-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.167": {
                     "heading": "65.167. (31) “Membership” means the rights and obligations a member has under this chapter. (32) “Mutual benefit corporation” means a domest",
@@ -15011,8 +15577,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:23:25-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:11:06-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.004": {
                     "heading": "65.004 Filing requirements. (1)(a) For the Secretary of State to file a document under this chapter, the document must: (A) Satisfy the requ",
@@ -15060,8 +15628,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:23:28-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:11:08-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.007": {
                     "heading": "65.007 Filing, service, copying and certification fees. The Secretary of State shall collect the fees described in ORS 56.140 for each docum",
@@ -15158,8 +15728,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:23:32-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:11:10-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.014": {
                     "heading": "65.014 Correcting filed document. (1) A domestic corporation or foreign corporation may correct a document filed by the Secretary of State o",
@@ -15207,8 +15779,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:23:33-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:11:11-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.016": {
                     "heading": "65.016 Forms; rules. Upon request, the Secretary of State may furnish forms for documents required or permitted to be filed by this chapter.",
@@ -15305,8 +15879,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:23:37-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:11:13-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.021": {
                     "heading": "65.021 Appeal from Secretary of State’s refusal to file document. If the Secretary of State refuses to file a document delivered to the Secr",
@@ -15403,8 +15979,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:23:41-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:11:14-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.031": {
                     "heading": "65.031 Powers. The Secretary of State has the power reasonably necessary to perform the duties required of the Secretary of State by this ch",
@@ -15497,12 +16075,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "meetings/notice_requirement": {
+                            "verdict": "proposed",
+                            "reason": "Sets the permitted delivery methods (oral, written, electronic, mail), the time notice becomes effective, and correct addressing for notices to members and directors, including meeting notices.",
+                            "at": "2026-10-11T17:11:19-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:23:44-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:11:16-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.036": {
                     "heading": "65.036 Private foundations. Except where otherwise determined by a court of competent jurisdiction, a corporation which is a private foundat",
@@ -15550,8 +16136,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:23:49-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:11:19-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.038": {
                     "heading": "65.038 Judicial relief. (1)(a) If a corporation asserts that calling or conducting a meeting of the corporation’s members, delegates or dire",
@@ -15654,8 +16242,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:23:55-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:11:21-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.042": {
                     "heading": "65.042 Religious corporations; constitutional protections. If religious doctrine or practice governing the affairs of a religious corporatio",
@@ -15959,8 +16549,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:24:08-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:11:23-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.341": {
                     "heading": "65.341 Action without meeting. (1) Unless the articles of incorporation or bylaws specify that a board of directors’ meeting is necessary to",
@@ -16188,8 +16780,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:24:19-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:11:24-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.074": {
                     "heading": "65.074 Purposes. (1) Every corporation incorporated under this chapter has the purpose of engaging in any lawful activity unless a more limi",
@@ -16282,12 +16876,25 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "corp_structure/governing_hierarchy": {
+                            "verdict": "proposed",
+                            "reason": "Bylaws may be made and amended only if not inconsistent with the articles of incorporation or state law.",
+                            "at": "2026-10-11T17:11:31-07:00"
+                        },
+                        "assessments/regular_assessment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Grants the corporation power to impose dues and assessments on its members.",
+                            "at": "2026-10-11T17:11:31-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:24:24-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:11:26-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.081": {
                     "heading": "65.081 Emergency powers. (1) During an emergency defined in subsection (4) of this section, the board of directors or a corporation may: (a)",
@@ -16395,8 +17002,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:24:31-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:11:31-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.094": {
                     "heading": "65.094 Corporate name. (1) A corporate name may not contain language stating or implying that the corporation is organized for a purpose oth",
@@ -16444,8 +17053,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:24:32-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:11:32-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.097": {
                     "heading": "65.097 Reserved name. (1) A person may apply to the Secretary of State to reserve a corporate name. The application must set forth the name ",
@@ -16493,8 +17104,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:24:34-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:11:34-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.101": {
                     "heading": "65.101 Registered name. (1) A foreign corporation may apply to the Secretary of State to register the foreign corporation’s corporate name. ",
@@ -16542,8 +17155,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:24:36-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:11:35-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.111": {
                     "heading": "65.111 Registered office and registered agent. (1) Each corporation shall continuously maintain in this state both: (a) A registered agent, ",
@@ -16591,8 +17206,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:24:38-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:11:37-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.114": {
                     "heading": "65.114 Change of registered office or registered agent. (1) A corporation may change the corporation’s registered office or registered agent",
@@ -16640,8 +17257,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:24:40-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:11:39-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.117": {
                     "heading": "65.117 Resignation of registered agent. (1) A registered agent may resign as registered agent upon delivering a signed statement to the Secr",
@@ -16689,8 +17308,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:24:41-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:11:40-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.121": {
                     "heading": "65.121 Service on the corporation. The provisions of ORS 60.121 shall apply to corporations organized under or subject to the provisions of ",
@@ -16934,8 +17555,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:24:50-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:11:42-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.147": {
                     "heading": "65.147 Transfers. (1) Except as provided in ORS 65.231 pertaining to proxies or as set forth in or authorized by the articles of incorporati",
@@ -16983,8 +17606,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:24:52-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:11:43-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.151": {
                     "heading": "65.151 Member’s liability to third parties. A member of a corporation is not personally liable for the acts, debts, liabilities or obligatio",
@@ -17136,8 +17761,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:25:01-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:11:45-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.164": {
                     "heading": "65.164 Resignation. (1) A member may resign at any time. (2) The resignation of a member does not relieve the member from any obligations th",
@@ -17283,8 +17910,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:25:07-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:11:46-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.177": {
                     "heading": "65.177 Delegates. (1) A corporation may provide in the corporation’s articles of incorporation or bylaws for delegates having some or all of",
@@ -17377,12 +18006,25 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "meetings/virtual_meetings": {
+                            "verdict": "proposed",
+                            "reason": "Lets the board decide that the annual or regular membership meeting occurs solely by remote communication, and sets the default location when it does not.",
+                            "at": "2026-10-11T17:11:53-07:00"
+                        },
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "Requires the president and designated officers to report on the corporation's activities and financial condition at the annual meeting.",
+                            "at": "2026-10-11T17:11:53-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:25:11-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:11:49-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.204": {
                     "heading": "65.204 Special meeting. (1) A corporation with members shall hold a special meeting of members: (a) At the call of the corporation’s board o",
@@ -17426,12 +18068,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "meetings/virtual_meetings": {
+                            "verdict": "proposed",
+                            "reason": "Lets the board decide that a members' special meeting occurs solely by remote communication, and otherwise requires it to be held at the principal office when no place is fixed.",
+                            "at": "2026-10-11T17:11:57-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:25:15-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:11:53-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.205": {
                     "heading": "65.205 Participation in meeting by remote communication. (1)(a) Members that are not physically present for a membership meeting may partici",
@@ -17594,8 +18244,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:25:25-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:11:57-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.214": {
                     "heading": "65.214 Notice of meeting. (1) A corporation shall give notice of membership meetings in a fair and reasonable manner that is consistent with",
@@ -17753,8 +18405,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:25:34-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:11:58-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.222": {
                     "heading": "65.222 Action by written ballot. (1) Unless prohibited or limited by the articles of incorporation or bylaws, any action that may be taken a",
@@ -17917,8 +18571,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:25:42-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:12:01-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.231": {
                     "heading": "65.231 Proxies. (1) Unless a corporation’s articles of incorporation or bylaws prohibit or limit proxy voting, a member may appoint a proxy ",
@@ -17966,8 +18622,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:25:44-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:12:02-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.234": {
                     "heading": "65.234 Adjournment. Unless otherwise provided in the articles of incorporation or bylaws, a majority of votes represented at a meeting of me",
@@ -18060,12 +18718,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "election/ballot_requirements": {
+                            "verdict": "proposed",
+                            "reason": "Sets when the corporation may accept or reject a signed vote or proxy appointment, including signature-validity standards, good-faith protection and the validity of resulting action.",
+                            "at": "2026-10-11T17:12:08-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:25:50-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:12:04-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.241": {
                     "heading": "65.241 Quorum requirements. (1) Unless the articles of incorporation or bylaws provide for a higher quorum, votes represented at a meeting o",
@@ -18223,8 +18889,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:26:00-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:12:08-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.251": {
                     "heading": "65.251 Other methods of electing directors. A corporation may provide in the corporation’s articles of incorporation or bylaws for election ",
@@ -18370,8 +19038,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:26:09-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:12:11-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.263": {
                     "heading": "65.263 (2), a corporation’s board of directors may ratify a defective corporate action only in accordance with this section. In a notice of ",
@@ -18419,8 +19089,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:26:11-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:12:12-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.266": {
                     "heading": "65.266 (3) and 65.269; or (D) Modify or waive any of the provisions specified in ORS 65.266 or 65.269. (b) In connection with an action unde",
@@ -18468,8 +19140,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:26:12-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:12:14-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.269": {
                     "heading": "65.269 Quorum; notice to shareholders of proposed ratification. (1) Quorum and voting requirements that applied to the board of directors at",
@@ -18572,8 +19246,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:26:18-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:12:15-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.275": {
                     "heading": "65.275 Corrected corporate action; validity; effective date. (1) On and after the date on which a corporation ratifies a defective corporate",
@@ -18621,8 +19297,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:26:20-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:12:17-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.278": {
                     "heading": "65.278 Articles of validation; filing with Secretary of State. (1) If this chapter requires a corporation to file a ratification or approval",
@@ -18670,8 +19348,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:26:22-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:12:19-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.301": {
                     "heading": "65.301 Requirement for and duties of board. (1) Each corporation must have a board of directors. (2) The board of directors shall exercise, ",
@@ -18823,8 +19503,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:26:28-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:12:20-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.311": {
                     "heading": "65.311 Election, designation and appointment of directors. (1) If a corporation has members entitled to vote for directors, all the director",
@@ -18927,8 +19609,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:26:33-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:12:22-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.317": {
                     "heading": "65.317 Staggered terms for directors. A corporation’s articles of incorporation or bylaws may provide for staggering the terms of directors ",
@@ -19074,8 +19758,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:26:40-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:12:24-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.327": {
                     "heading": "65.327 Removal of directors by judicial proceeding. (1) The circuit court of the county where a corporation’s principal office is located, o",
@@ -19119,12 +19805,25 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "fiduciary/liability_exposure": {
+                            "verdict": "proposed",
+                            "reason": "Lets a court remove a director for fraud, dishonest conduct, gross abuse of authority or breach of statutory duties, which exposes directors to judicial removal.",
+                            "at": "2026-10-11T17:12:29-07:00"
+                        },
+                        "election/candidate_eligibility": {
+                            "verdict": "proposed",
+                            "reason": "Lets the court bar a removed director from serving on the board for a period it sets.",
+                            "at": "2026-10-11T17:12:29-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:26:42-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:12:26-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.331": {
                     "heading": "65.331 Removal of designated or appointed directors. (1) A designated director may be removed by an amendment to the articles of incorporati",
@@ -19172,8 +19871,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:26:46-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:12:29-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.334": {
                     "heading": "65.334 Vacancy on board. (1) Unless a corporation’s articles of incorporation or bylaws provide otherwise, and except as provided in subsect",
@@ -19221,8 +19922,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:26:48-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:12:31-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.335": {
                     "heading": "65.335 Compensation of directors. Unless a corporation’s articles of incorporation or bylaws provide otherwise, the board of directors may f",
@@ -19484,8 +20187,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:27:00-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:12:32-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.354": {
                     "heading": "65.354 Committees. (1)(a) Unless the articles of incorporation or bylaws provide otherwise, a board of directors may create one or more comm",
@@ -19529,12 +20234,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "fiduciary/standard_of_care": {
+                            "verdict": "proposed",
+                            "reason": "Subsection (6) states that creating a committee or delegating authority to it does not alone satisfy a director's standards of conduct.",
+                            "at": "2026-10-11T17:12:38-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:27:04-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:12:35-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.357": {
                     "heading": "65.357 General standards for directors. (1) A director shall discharge the duties of a director, including the director’s duties as a member",
@@ -20046,8 +20759,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:27:27-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:12:38-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.384": {
                     "heading": "65.384 Contract rights of officers. (1) The appointment of an officer does not itself create contract rights. (2) Removal or resignation of ",
@@ -20144,8 +20859,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:27:30-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:12:39-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.391": {
                     "heading": "65.391 Authority to indemnify. (1) Except as provided in subsection (4) of this section, a corporation may indemnify an individual against l",
@@ -20633,8 +21350,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:27:54-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:12:40-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.437": {
                     "heading": "65.437 Amendment by board of directors and members. (1) Unless this chapter, the articles of incorporation, bylaws, the members acting in ac",
@@ -20678,12 +21397,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "corp_structure/entity_type": {
+                            "verdict": "proposed",
+                            "reason": "Sets different approval requirements for amending articles depending on whether the corporation is a mutual benefit, public benefit, or religious corporation.",
+                            "at": "2026-10-11T17:12:44-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:27:55-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:12:42-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.439": {
                     "heading": "65.439 Amendment of articles of incorporation of public benefit corporation. If a public benefit corporation has not conducted a meeting of ",
@@ -20731,8 +21458,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:27:57-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:12:44-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.441": {
                     "heading": "65.441 Class voting by members on amendments. (1) In a public benefit corporation the members of a class entitled to vote on articles of inc",
@@ -20780,8 +21509,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:27:59-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:12:46-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.447": {
                     "heading": "65.447 Articles of amendment. A corporation amending the corporation’s articles of incorporation shall deliver for filing to the Secretary o",
@@ -20829,8 +21560,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:28:00-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:12:47-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.451": {
                     "heading": "65.451 Restated articles of incorporation. (1) A corporation’s board of directors may restate the corporation’s articles of incorporation at",
@@ -20878,8 +21611,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:28:02-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:12:49-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.454": {
                     "heading": "65.454 Amendment pursuant to court order. (1) A corporation’s articles of incorporation may be amended without approval by the board of dire",
@@ -20927,8 +21662,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:28:04-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:12:50-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.457": {
                     "heading": "65.457 Effect of amendment and restatement. An amendment to articles of incorporation does not affect a cause of action existing against or ",
@@ -20976,8 +21713,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:28:07-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:12:54-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.461": {
                     "heading": "65.461 Amendment by directors. A corporation that does not have members with the power to vote on bylaws shall amend the corporation’s bylaw",
@@ -21021,12 +21760,25 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "rules/amendment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Sets how a corporation without voting members may amend its bylaws: the board or incorporators adopt amendments, subject to any approval required under ORS 65.467.",
+                            "at": "2026-10-11T17:13:00-07:00"
+                        },
+                        "meetings/notice_requirement": {
+                            "verdict": "proposed",
+                            "reason": "Requires notice of any directors' meeting to approve a bylaw amendment, given under ORS 65.344(2) and stating the purpose and including a copy, summary or the general nature of the amendment.",
+                            "at": "2026-10-11T17:13:00-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:28:09-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:12:55-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.464": {
                     "heading": "65.464 Amendment by directors and members. Except as provided in ORS 65.241 and 65.244: (1) A corporation’s board of directors may amend or ",
@@ -21074,8 +21826,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:28:13-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:13:00-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.467": {
                     "heading": "65.467 Approval by third persons. A corporation’s articles of incorporation may require an amendment to the articles of incorporation or byl",
@@ -21172,8 +21926,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:28:18-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:13:02-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.484": {
                     "heading": "65.484 Limitations on mergers by public benefit or religious corporations. (1) Without the prior written consent of the Attorney General or ",
@@ -21221,8 +21977,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:28:20-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:13:04-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.487": {
                     "heading": "65.487 Action on plan of merger by board, members and third persons. (1) Unless this chapter, a corporation’s articles of incorporation, byl",
@@ -21325,8 +22083,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:28:25-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:13:05-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.494": {
                     "heading": "65.494 Effect of merger. When a merger takes effect: (1) Each corporation that was a party to the merger merges into the surviving corporati",
@@ -21374,8 +22134,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:28:26-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:13:07-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.497": {
                     "heading": "65.497 Merger with foreign corporation. (1) Except as provided in ORS 65.484, one or more foreign business or nonprofit corporations may mer",
@@ -21423,8 +22185,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:28:28-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:13:08-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.504": {
                     "heading": "65.504 Merger with business corporation. Any domestic business corporation which is a party to a merger with a nonprofit corporation pursuan",
@@ -21521,8 +22285,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:28:32-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:13:10-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.534": {
                     "heading": "65.534 Sale of assets other than in regular course of activities. (1) A corporation may sell, lease, exchange or otherwise dispose of all or",
@@ -21674,8 +22440,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:28:38-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:13:11-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.674": {
                     "heading": "65.674 Deposit with State Treasurer. Assets of a dissolved corporation that should be transferred to a creditor, claimant or member of the c",
@@ -21723,8 +22491,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:28:40-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:13:13-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.621": {
                     "heading": "65.621 Dissolution by incorporators. (1) A majority of the incorporators of a corporation that has no members and that does not yet have ini",
@@ -21876,8 +22646,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:28:48-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:13:14-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.634": {
                     "heading": "65.634 Revocation of dissolution. (1) A corporation may revoke the corporation’s dissolution within 120 days after the effective date of the",
@@ -21925,8 +22697,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:28:49-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:13:16-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.637": {
                     "heading": "65.637 Effect of dissolution. (1) A dissolved corporation continues the corporation’s corporate existence but may not carry on any activitie",
@@ -21974,8 +22748,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:28:51-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:13:17-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.641": {
                     "heading": "65.641 Known claims against dissolved corporation. (1) A corporation electing to dispose of known claims pursuant to this section shall noti",
@@ -22023,8 +22799,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:28:53-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:13:19-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.644": {
                     "heading": "65.644 Unknown claims against dissolved corporation. (1) A dissolved corporation may publish notice of the corporation’s dissolution and req",
@@ -22072,8 +22850,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:28:54-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:13:21-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.647": {
                     "heading": "65.647 Grounds for administrative dissolution. The Secretary of State may commence a proceeding under ORS 65.651 to administratively dissolv",
@@ -22121,8 +22901,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:28:56-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:13:22-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.651": {
                     "heading": "65.651 Procedure for and effect of administrative dissolution. (1) If the Secretary of State determines that one or more grounds exist under",
@@ -22170,8 +22952,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:28:58-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:13:24-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.654": {
                     "heading": "65.654 Reinstatement following administrative dissolution. (1) A corporation that the Secretary of State administratively dissolved under OR",
@@ -22219,8 +23003,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:29:00-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:13:26-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.657": {
                     "heading": "65.657 Appeal from denial of reinstatement. (1) If the Secretary of State denies a corporation’s application for reinstatement following adm",
@@ -22317,8 +23103,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:29:04-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:13:27-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.664": {
                     "heading": "65.664 Procedure for judicial dissolution. (1) Venue for a proceeding by the Attorney General to dissolve a corporation lies in Marion Count",
@@ -22366,8 +23154,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:29:05-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:13:29-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.667": {
                     "heading": "65.667 Receivership or custodianship. (1) A court, at the Attorney General’s request or in a judicial proceeding brought to dissolve a publi",
@@ -22415,8 +23205,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:29:07-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:13:30-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.671": {
                     "heading": "65.671 Judgment of dissolution. (1) If after a hearing a court determines that one or more grounds for judicial dissolution described in ORS",
@@ -22464,8 +23256,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:29:09-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:13:32-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.701": {
                     "heading": "65.701 Authority to transact business required. (1) A foreign corporation may not transact business in this state until it has been authoriz",
@@ -22513,8 +23307,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:29:10-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:13:34-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.704": {
                     "heading": "65.704 Consequences of transacting business without authority. (1) A foreign corporation transacting business in this state without authoriz",
@@ -22562,8 +23358,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:29:12-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:13:35-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.707": {
                     "heading": "65.707 Application for authority to transact business. (1) A foreign corporation may apply for authority to transact business in this state ",
@@ -22611,8 +23409,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:29:14-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:13:37-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.711": {
                     "heading": "65.711 Amendment to application for authority. (1) A foreign corporation authorized to transact business in this state shall deliver an amen",
@@ -22660,8 +23460,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:29:15-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:13:38-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.714": {
                     "heading": "65.714 Effect of authority. (1) A foreign corporation authorized to transact business in this state has the same but no greater rights and e",
@@ -22709,8 +23511,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:29:18-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:13:40-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.717": {
                     "heading": "65.717 Corporate name of foreign corporation. (1) Except as provided in subsection (2) of this section, the Secretary of State may not autho",
@@ -22758,8 +23562,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:29:20-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:13:42-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.721": {
                     "heading": "65.721 Registered office and registered agent of foreign corporation. Each foreign corporation authorized to transact business in this state",
@@ -22807,8 +23613,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:29:21-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:13:43-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.724": {
                     "heading": "65.724 Change of registered office or registered agent of foreign corporation. (1) A foreign corporation authorized to transact business in ",
@@ -22856,8 +23664,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:29:23-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:13:45-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.727": {
                     "heading": "65.727 Resignation of registered agent of foreign corporation. (1) The registered agent of a foreign corporation may resign as agent by deli",
@@ -22905,8 +23715,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:29:24-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:13:47-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.731": {
                     "heading": "65.731 Service on foreign corporation. The provisions of ORS 60.731, relating to service on foreign corporations, shall apply to foreign non",
@@ -23003,8 +23815,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:29:28-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:13:48-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.737": {
                     "heading": "65.737 Grounds for administrative revocation. The Secretary of State may commence a proceeding under ORS 65.741 to revoke the authority of a",
@@ -23052,8 +23866,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:29:29-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:13:50-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.741": {
                     "heading": "65.741 Procedure for and effect of administrative revocation. (1) If the Secretary of State determines that one or more grounds exist under ",
@@ -23101,8 +23917,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:29:31-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:13:51-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.744": {
                     "heading": "65.744 Appeal from administrative revocation. In addition to any other legal remedy which may be available, a foreign corporation shall have",
@@ -23199,8 +24017,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:29:34-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:13:52-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.751": {
                     "heading": "65.751 Grounds for judicial revocation. (1) A circuit court may revoke the authority of a foreign corporation to transact business in this s",
@@ -23248,8 +24068,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:29:36-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:13:54-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.754": {
                     "heading": "65.754 Procedure for judicial revocation of authority. (1) Venue for a proceeding by the Attorney General to revoke a foreign corporation’s ",
@@ -23297,8 +24119,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:29:38-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:13:55-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.757": {
                     "heading": "65.757 Judgment of revocation. (1) If after a hearing a court determines that one or more grounds for judicial revocation of authority descr",
@@ -23346,8 +24170,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:29:40-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:13:57-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.771": {
                     "heading": "65.771 Corporate records. (1) A corporation shall keep as permanent records minutes of all meetings of the corporation’s members and board o",
@@ -23620,8 +24446,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:29:53-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:13:59-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.784": {
                     "heading": "65.784 Report to members and other persons of indemnification. If a corporation indemnifies or advances expenses to a director under ORS 65.",
@@ -23724,8 +24552,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:29:59-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:14:01-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.800": {
                     "heading": "65.800 Definitions for ORS 65.803 to 65.815. For purposes of ORS 65.803 to 65.815: (1) “Hospital” means a hospital as defined in ORS 442.015",
@@ -23822,8 +24652,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:30:04-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:14:04-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.807": {
                     "heading": "ORS 65.807. (b) To the extent that the material, or any portion thereof, would otherwise qualify as a trade secret under ORS 192.345, no act",
@@ -23871,8 +24703,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:30:06-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:14:05-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.809": {
                     "heading": "65.809 Time for Attorney General decision; nature of decision; appeal. (1) Within 60 days after receipt of the notice required by ORS 65.803",
@@ -23920,8 +24754,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:30:08-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:14:07-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.811": {
                     "heading": "65.811 Disapproval of proposed transfer of assets. The Attorney General shall approve any proposed transaction subject to ORS 65.803 unless ",
@@ -23969,8 +24805,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:30:10-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:14:09-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.813": {
                     "heading": "65.813 Consultants; cost; rules; fee. (1) Within the time periods specified in ORS 65.809, and for the purpose of evaluating the factors ide",
@@ -24018,8 +24856,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:30:11-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:14:10-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.815": {
                     "heading": "65.815 Rules. The Attorney General may adopt such rules as are necessary to carry out the provisions of ORS 65.800 to 65.815. The Attorney G",
@@ -24214,8 +25054,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:30:18-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:14:12-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.959": {
                     "heading": "65.959 Application to corporations relating to condominiums, planned communities or timeshare estates. For a corporation organized under thi",
@@ -24367,8 +25209,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-03T21:30:25-07:00"
-                    }
+                        "checked_at": "2026-10-11T17:14:14-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "65.967": {
                     "heading": "65.967 Severability. If any provision of this chapter or its application to any person or circumstance is held invalid by a court of compete",
@@ -24466,6 +25310,26 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-03T21:30:29-07:00"
+                    }
+                }
+            }
+        },
+        "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html?ID=17712": {
+            "designation": "ORS",
+            "read_at": "2026-10-11T17:14:17-07:00",
+            "sections": {
+                "100.301": {
+                    "heading": "100.301 Definitions for ORS 100.301 to 100.320. As used in ORS 100.301 to 100.320, “dwelling unit” and “tenant” have the meanings given thos",
+                    "text_hash": "adc2e88401d630a38543a1913c7c8a5d47092ab7",
+                    "words": 25,
+                    "first_seen": "2026-10-11T17:14:17-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-11T17:14:18-07:00",
+                        "v": 2
                     }
                 }
             }

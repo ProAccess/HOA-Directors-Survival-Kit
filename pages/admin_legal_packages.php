@@ -14097,26 +14097,51 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return false;
         }
 
+        // What reading a state's documents (or comparing sections of sibling acts) has done, from the progress text the
+        // server writes ("Document 2 of 3 · Reading Va. Code § 55.1-2160 (35 of 57)…"); null when it names no count.
+        // The one place this text is understood, for the panel and the batch. $weights ({before, weight, total}, in
+        // sections owed) makes the fraction count work done across the documents; without it each document counts
+        // the same, which overstates a run whose first document is a single section.
+        function _sourceReadingProgress(activity, weights) {
+            const text = String(activity || '');
+            const sections = text.match(/\((\d+) of (\d+)\)/);
+            if (!sections) return null;
+            const n = Number(sections[1]);
+            const m = Math.max(1, Number(sections[2]));
+            // The activity without the counts the bar's own label already gives.
+            const what = text.replace(/Document \d+ of \d+ \u00b7 /, '').replace(/ \(\d+ of \d+\)/, '');
+            const doc = text.match(/Document (\d+) of (\d+) ·/);
+            if (doc) {
+                const d = Number(doc[1]);
+                const of = Math.max(1, Number(doc[2]));
+                const total = Number(weights && weights.total) || 0;
+                const fraction = total > 0 ?
+                    (Number(weights.before || 0) + Number(weights.weight || 0) * (n / m)) / total :
+                    ((d - 1) + n / m) / of;
+                return {
+                    text: 'document ' + d + ' of ' + of + ' \u00b7 section ' + n + ' of ' + m,
+                    fraction: Math.max(0, Math.min(1, fraction)),
+                    what: what
+                };
+            }
+            return {
+                text: n + ' of ' + m + (/matching section/i.test(text) ? ' matching sections compared' : ' sections of a document on file'),
+                fraction: Math.min(1, n / m),
+                what: what
+            };
+        }
+
         function _sourceDiscoveryProgressHtml(progress) {
             const hasProgress = !!(progress && progress.topic_key);
             const processed = Number(progress && progress.processed || 0);
             const total = Number(progress && progress.total || 0);
             const activity = String((progress && progress.activity) || '').trim();
-            // Before the first topic, the work reported is whatever the activity says (reading a document on file);
-            // its "(n of m)" is that step's count.
-            const reading = hasProgress ? null : activity.match(/\((\d+) of (\d+)\)/);
-            // A state with several documents to read names which one, since the section count restarts for each.
-            const docOf = reading ? activity.match(/Document (\d+) of (\d+) ·/) : null;
-            const compared = /matching section/i.test(activity);
+            // Before the first topic, the work reported is whatever the activity says (reading a document on file).
             const item = hasProgress && total > 0 ? {
                     text: processed + ' of ' + total + ' subjects checked',
                     fraction: processed / total
                 } :
-                (reading ? {
-                    text: (docOf ? 'document ' + docOf[1] + ' of ' + docOf[2] + ' · section ' + reading[1] + ' of ' + reading[2] :
-                        reading[1] + ' of ' + reading[2] + (compared ? ' matching sections compared' : ' sections of a document on file')),
-                    fraction: Number(reading[1]) / Number(reading[2])
-                } : null);
+                (hasProgress ? null : _sourceReadingProgress(activity, progress && progress.reading));
             const parseRetries = Number(progress && progress.parse_retries || 0);
             const urlRetries = Number(progress && progress.url_retries || 0);
             const retryBits = [];
@@ -14733,7 +14758,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 });
                 const force = !!document.getElementById('estateSearchFirstForce')?.checked;
                 costText = '. <i class="fa fa-coins ml-1"></i> Search for official sources: reads documents on file and compares matching sections first (small AI checks), then ' +
-                    (force ? 're-searches every selected subject in each act (the most it costs)' : 'up to <strong>' + w.missingSearches + '</strong> search' + (w.missingSearches === 1 ? '' : 'es') + ' across all subjects (fewer when Topic/Subtopics are narrowed)') +
+                    (force ? 're-searches every selected subject in each act (the most it costs)' : (w.missingSearches === 0 && !w.unknown ? 'nothing left to search' : 'up to <strong>' + w.missingSearches + '</strong> search' + (w.missingSearches === 1 ? '' : 'es') + ' across all subjects (fewer when Topic/Subtopics are narrowed)')) +
                     (w.unknown ? '; ' + w.unknown + ' jurisdiction' + (w.unknown === 1 ? '' : 's') + ' not yet counted' : '') + '.';
             }
             if (document.getElementById('estateCheckAutoFixes')?.checked) {
@@ -14742,7 +14767,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     ', <strong>' + w.toSplit + '</strong> source' + (w.toSplit === 1 ? '' : 's') + ' to split or narrow (small AI checks each)' +
                     ' and up to <strong>' + w.repairSearches + '</strong> repair search' + (w.repairSearches === 1 ? '' : 'es') +
                     (document.getElementById('estateCheckSearchMissing')?.checked ?
-                        '; then up to <strong>' + w.missingSearches + '</strong> search' + (w.missingSearches === 1 ? '' : 'es') + ' for missing sources, only in jurisdictions whose sources are settled' : '') +
+                        '; then ' + (w.missingSearches === 0 && !w.unknown ? 'nothing left to search for missing sources' : 'up to <strong>' + w.missingSearches + '</strong> search' + (w.missingSearches === 1 ? '' : 'es') + ' for missing sources, only in jurisdictions whose sources are settled') : '') +
                     (w.unknown ? '; ' + w.unknown + ' jurisdiction' + (w.unknown === 1 ? '' : 's') + ' not yet counted (open Review Status to count them)' : '') + '.';
             }
             if (document.getElementById('estateCheckGenerateTopics')?.checked) {
@@ -14830,20 +14855,25 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 },
                 onProgress: p => {
                     if (run.searchProgressId === '' || !statusEl) return;
-                    // Reading documents and comparing sections comes before the first subject, with no subject count yet.
-                    if (!p.total) {
-                        if (p.activity) statusEl.innerHTML = _estateHealthStatusHtml(escapeHtml(String(p.activity)) +
-                            (p.approx_cost ? ' <span class="text-muted">\u00b7 ' + escapeHtml(String(p.approx_cost)) + ' so far</span>' : ''), i / total);
+                    // Before the first subject the search reads documents on file and compares sibling-act sections; its
+                    // position is the document and section, not a subject (the subject total exists from the start).
+                    // The cost is this run's own: the limit line above counts every run since the batch began.
+                    const costText = p.approx_cost ? ' <span class="text-muted">\u00b7 ' + escapeHtml(String(p.approx_cost)) + ' this run</span>' : '';
+                    if (!p.topic_key) {
+                        const reading = _sourceReadingProgress(p.activity, p.reading);
+                        run.actionFraction = reading ? reading.fraction : 0;
+                        run.itemText = reading ? reading.text : '';
+                        if (p.activity) statusEl.innerHTML = _estateHealthStatusHtml(escapeHtml(String(reading ? reading.what : p.activity)) + costText, i / total);
                         return;
                     }
                     run.actionFraction = Number(p.processed || 0) / Number(p.total);
                     run.itemText = Number(p.processed || 0) + ' of ' + Number(p.total) + ' subjects';
                     const found = Number(p.saved_so_far || 0);
-                    const doing = p.topic_key ? escapeHtml(String(p.topic_key)) : escapeHtml(String(p.activity || label));
+                    const doing = escapeHtml(String(p.topic_key));
                     statusEl.innerHTML = _estateHealthStatusHtml(doing +
                         ' \u00b7 <strong>' + found + ' subject' + (found === 1 ? '' : 's') + ' newly covered</strong>' +
                         (p.sources_on_file !== undefined ? ' (' + Number(p.sources_on_file) + ' source' + (Number(p.sources_on_file) === 1 ? '' : 's') + ' on file)' : '') +
-                        (p.approx_cost ? ' <span class="text-muted">\u00b7 ' + escapeHtml(String(p.approx_cost)) + ' so far</span>' : '') + '\u2026', i / total);
+                        costText + '\u2026', i / total);
                 },
                 onChecking: () => {
                     if (statusEl) statusEl.innerHTML = _estateHealthStatusHtml('Checking the new sources\u2026', i / total);

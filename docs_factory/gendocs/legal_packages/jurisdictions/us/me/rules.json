@@ -3,7 +3,7 @@
     "jurisdiction_label": "United States \u2014 Maine",
     "version": "0.3",
     "effective_date": "",
-    "last_verified": "2026-10-06T17:52:25-07:00",
+    "last_verified": "2026-10-11T18:44:06-07:00",
     "next_review_due": "2028-01-01",
     "sources": [
         {
@@ -1207,140 +1207,6 @@
             "repair_checked": {
                 "searched": {
                     "election/timeline": "2026-09-30T19:31:53-07:00"
-                }
-            },
-            "admission_replaced": null,
-            "folded_into": null,
-            "authority_tier": "official"
-        },
-        {
-            "citation": "33 M.R.S. \u00a7 1603-102(a)(11) (Maine Condominium Act, powers of unit owners' association)",
-            "url": "https://legislature.maine.gov/statutes/33/title33sec1603-102.html",
-            "last_verified": "2026-10-09T20:32:35-07:00",
-            "last_change_check": "2026-10-09T20:32:35-07:00",
-            "last_verified_method": "ai",
-            "content_hash": "64d558bac8a90b14697ebe51991a4a154543b4c0807d6879105f5e81f7e7bdd3",
-            "notes": "Subsection (a)(11) lets the association levy reasonable fines for violations of the declaration, bylaws and rules only 'after notice and an opportunity to be heard'. It sets no detailed procedure: no minimum notice period, no written decision requirement, and no hearing format. It applies to condominiums only. Maine has no general HOA statute for non-condominium associations, and the Title 13 ch. 85 cooperative provisions I retrieved did not address fines on members. Under \u00a7 1603-116, fines are enforceable as assessments unless the declaration provides otherwise.",
-            "topic_keys": [
-                "enforcement/due_process",
-                "enforcement/fine_schedule"
-            ],
-            "admission_status": "rejected",
-            "discovery_confidence": 0.7,
-            "discovered_at": "2026-09-30T19:33:27-07:00",
-            "topic_discovery": {
-                "enforcement/due_process": {
-                    "confidence": 0.7,
-                    "reasons": [
-                        "Cited section located on the retrieved official page.",
-                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
-                    ],
-                    "admission_status": "admitted",
-                    "discovered_at": "2026-09-30T19:33:27-07:00",
-                    "coverage": "partial",
-                    "governs_topic": "partial",
-                    "regime": "",
-                    "verification": {
-                        "verified_at": "2026-09-30T19:33:27-07:00",
-                        "verified_url": "https://legislature.maine.gov/statutes/33/title33sec1603-102.html",
-                        "content_hash": "64d558bac8a90b14697ebe51991a4a154543b4c0807d6879105f5e81f7e7bdd3",
-                        "method": "section_containment",
-                        "authority_tier": "official",
-                        "citation_claimed": "33 M.R.S. \u00a7 1603-102(a)(11) (Maine Condominium Act, Powers of unit owners' association)",
-                        "sections_observed": [
-                            "1603-102"
-                        ],
-                        "sections_not_on_page": [],
-                        "page_age": "",
-                        "excerpt_chars": 3989,
-                        "excerpt_opening": "\u00a71603-102 PDF \u00a71603-102 MS-Word Statute Search Ch. 31 Contents Title 33 Contents List of Titles Maine Law & Disclaimer Revisor's Office Maine Legislature \u00a71603-101 Title 33: PROPERTY Chapter 31: MAINE CONDOMINIUM ACT Article 3: MANAGEMENT OF THE CONDOMINIUM \u00a71603-103 \u00a71603-102. Powers of unit owners' association (a) Subject to the provisions of the declaration, the association may: (1) Adopt and a",
-                        "topic_match": "uncertain",
-                        "topic_match_reason": ""
-                    },
-                    "candidates": [
-                        {
-                            "host": "legislature.maine.gov",
-                            "origin": "model_choice",
-                            "tier": "official",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ]
-                },
-                "enforcement/fine_schedule": {
-                    "confidence": 0.6,
-                    "reasons": [
-                        "Cited section located on the retrieved official page.",
-                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
-                    ],
-                    "admission_status": "admitted",
-                    "discovered_at": "2026-09-30T19:23:10-07:00",
-                    "coverage": "partial",
-                    "governs_topic": "partial",
-                    "regime": "",
-                    "verification": {
-                        "verified_at": "2026-09-30T19:23:10-07:00",
-                        "verified_url": "https://legislature.maine.gov/statutes/33/title33sec1603-102.html",
-                        "content_hash": "64d558bac8a90b14697ebe51991a4a154543b4c0807d6879105f5e81f7e7bdd3",
-                        "method": "section_containment",
-                        "authority_tier": "official",
-                        "citation_claimed": "33 M.R.S. \u00a7 1603-102(a)(11) (Maine Condominium Act, Title 33, Chapter 31)",
-                        "sections_observed": [
-                            "1603-102"
-                        ],
-                        "sections_not_on_page": [],
-                        "page_age": "",
-                        "excerpt_chars": 3989,
-                        "excerpt_opening": "\u00a71603-102 PDF \u00a71603-102 MS-Word Statute Search Ch. 31 Contents Title 33 Contents List of Titles Maine Law & Disclaimer Revisor's Office Maine Legislature \u00a71603-101 Title 33: PROPERTY Chapter 31: MAINE CONDOMINIUM ACT Article 3: MANAGEMENT OF THE CONDOMINIUM \u00a71603-103 \u00a71603-102. Powers of unit owners' association (a) Subject to the provisions of the declaration, the association may: (1) Adopt and a",
-                        "topic_match": "uncertain",
-                        "topic_match_reason": ""
-                    },
-                    "candidates": [
-                        {
-                            "host": "legislature.maine.gov",
-                            "origin": "model_choice",
-                            "tier": "official",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ]
-                }
-            },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T19:33:27-07:00",
-            "link_content_hash": "64d558bac8a90b14697ebe51991a4a154543b4c0807d6879105f5e81f7e7bdd3",
-            "link_url_status": {
-                "https://legislature.maine.gov/statutes/33/title33sec1603-102.html": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T19:33:27-07:00"
-                }
-            },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
-            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: 33 M.R.S. \u00a7 1603-102(a)(11) (Maine Condominium Act, Powers of unit owners' association).",
-            "admission_rejected_at": "2026-09-30T19:33:29-07:00",
-            "admission_rejected_by": "auto_repair",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
-            "baseline_rebased_at": "",
-            "baseline_rebased_reason": "",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
-            "url_rewritten_at": "",
-            "url_rewritten_reason": "",
-            "citation_corrections": [],
-            "nonexistent_sections": [],
-            "split_checked": {
-                "version": 1,
-                "at": "2026-09-30T19:28:26-07:00",
-                "outcome": "all_subjects_confirmed"
-            },
-            "repair_checked": {
-                "searched": {
-                    "enforcement/due_process": "2026-09-30T19:33:28-07:00"
                 }
             },
             "admission_replaced": null,
@@ -4020,7 +3886,8 @@
             "content_hash": "7e676c00e8cb7ac5a76becb98be7cce1cb58d7221c6a4f6c535c0cfc13167438",
             "notes": "Found by reading the whole document at legislature.maine.gov.",
             "topic_keys": [
-                "enforcement/due_process"
+                "enforcement/due_process",
+                "enforcement/fine_schedule"
             ],
             "admission_status": "admitted",
             "discovery_confidence": 0.8,
@@ -4083,9 +3950,13 @@
             "admission_restored_reason": "",
             "baseline_rebased_at": "2026-10-06T16:42:45-07:00",
             "baseline_rebased_reason": "The passage on file was re-recorded because this source was repointed to the official publisher, not because the law changed. No one has reviewed the wording.",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
+            "consolidated_citations": [
+                "33 M.R.S. \u00a7 1603-102"
+            ],
+            "consolidated_notes": [
+                "Found by reading the whole document at legislature.maine.gov."
+            ],
+            "consolidated_at": "2026-10-11T18:47:59-07:00",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
             "citation_corrections": [],
@@ -4435,18 +4306,18 @@
             "attempts": 3
         },
         "enforcement/fine_schedule": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "33 M.R.S. \u00a7 1603-102(a)(11) (Maine Condominium Act, Powers of unit owners' association)",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at legislature.maine.gov.",
+            "citation_proposed": "33 M.R.S. \u00a7 1603-102",
+            "authority_tier": "official",
             "fallback_recommendation": "",
-            "candidates_tried": 10,
+            "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-30T19:43:48-07:00",
-            "recheck_after": "2026-10-30T19:43:48-07:00",
-            "attempts": 2
+            "checked_at": "2026-10-11T18:44:07-07:00",
+            "recheck_after": "2026-11-10T17:44:07-08:00",
+            "attempts": 3
         },
         "enforcement/idrs": {
             "status": "no_authority_found",
@@ -4674,7 +4545,7 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-10-06T17:57:30-07:00",
+        "checked_at": "2026-10-11T18:47:59-07:00",
         "healthy": true
     },
     "source_discovery": {

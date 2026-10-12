@@ -3,7 +3,7 @@
     "documents": {
         "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6": {
             "designation": "O.C.G.A.",
-            "read_at": "2026-10-02T13:30:19-07:00",
+            "read_at": "2026-10-11T18:28:21-07:00",
             "sections": {
                 "44-3-222": {
                     "heading": "§ 44-3-222 Creation of property owners' development; affirmative election to be governed by article This section has more than one version. ",
@@ -51,8 +51,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:30:19-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:28:21-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "44-3-223": {
                     "heading": "§ 44-3-223 Compliance with provisions of instrument and with rules and regulations; penalties for noncompliance Every lot owner and all thos",
@@ -221,12 +223,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "rules/amendment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Sets the two-thirds owner agreement requirement, the 80 percent cap on approval, declarant consent, limits on what may be amended, and how owner agreement is evidenced for amending the association instrument.",
+                            "at": "2026-10-11T18:28:27-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:30:34-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:28:22-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "44-3-227": {
                     "heading": "§ 44-3-227 Incorporation as prerequisite to submission to article; requirements as to corporate documents; board of directors (a) Prior to s",
@@ -524,8 +534,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:30:50-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:28:27-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "44-3-235": {
                     "heading": "§ 44-3-235 Applicability of article; award of attorney's fees This section has more than one version. The text below is the version effectiv",
@@ -646,8 +658,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:30:57-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:28:29-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "44-3-224": {
                     "heading": "§ 44-3-224 Voting at association meetings (a) Since a lot owner may be more than one person, if only one of those persons is present at a me",
@@ -695,8 +709,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:30:58-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:28:31-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "44-3-228": {
                     "heading": "§ 44-3-228 Presence of quorums at meetings Unless the instrument or bylaws provide otherwise, a quorum shall be deemed present throughout an",
@@ -926,7 +942,7 @@
         },
         "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
             "designation": "O.C.G.A.",
-            "read_at": "2026-10-02T13:31:15-07:00",
+            "read_at": "2026-10-11T18:24:17-07:00",
             "sections": {
                 "14-3-104": {
                     "heading": "§ 14-3-104 Effect of order for bankruptcy relief upon powers and duties of corporation (a) Any corporation, with respect to which an order f",
@@ -974,8 +990,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:31:16-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:24:18-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-123": {
                     "heading": "§ 14-3-123 Effective time and date of document; filing of document (a) Except as provided in subsection (b) of this Code section and subsect",
@@ -1023,8 +1041,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:31:17-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:24:20-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-125": {
                     "heading": "§ 14-3-125 Filing duty of Secretary of State; effect of filing or refusing to do so (a) If a document delivered to the office of the Secreta",
@@ -1072,8 +1092,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:31:19-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:24:21-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-126": {
                     "heading": "§ 14-3-126 Appeal from Secretary of State's refusal to file document (a) If the Secretary of State refuses to file a document delivered to t",
@@ -1121,8 +1143,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:31:20-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:24:23-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-160": {
                     "heading": "§ 14-3-160 Authority of court to order meetings; notice; validity of meeting or vote (a) If for any reason it is impractical or impossible f",
@@ -1225,8 +1249,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:31:23-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:24:25-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-202.1": {
                     "heading": "§ 14-3-202.1 Publication of notice of intent to file articles of incorporation Code Section 14-2-201.1 shall apply equally to the organizati",
@@ -1274,8 +1300,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:31:25-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:24:27-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-305": {
                     "heading": "§ 14-3-305 Nonprofit hospital authority; rights; director's role; reporting (a) As used in this Code section only, the term \"nonprofit\" mean",
@@ -1323,8 +1351,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:31:26-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:24:29-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-403": {
                     "heading": "§ 14-3-403 Registered name of foreign corporation Repealed. Retained here because the Code still prints the number. History.-Code 1981, § 14",
@@ -1421,8 +1451,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:31:29-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:24:31-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-630": {
                     "heading": "§ 14-3-630 Rights and authority of delegates (a) A corporation may provide for delegates having some or all of the rights and authority of m",
@@ -1470,8 +1502,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:31:31-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:24:33-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-708": {
                     "heading": "§ 14-3-708 Consent in writing or electronic transmission of actions of members; effect; notice (a) Unless limited or prohibited by the artic",
@@ -1515,12 +1549,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "election/ballot_requirements": {
+                            "verdict": "proposed",
+                            "reason": "Sets conditions under which member consents, including electronic ballots, are valid, written and signed, and have the effect of a meeting vote.",
+                            "at": "2026-10-11T18:24:39-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:31:33-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:24:35-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-721": {
                     "heading": "§ 14-3-721 Number of votes to which member entitled; effect of membership in names of two or more persons (a) Unless the articles or bylaws ",
@@ -1568,8 +1610,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:31:36-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:24:39-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-730": {
                     "heading": "§ 14-3-730 Agreements among members (a) Two or more members may provide for the manner in which they will vote by signing an agreement for t",
@@ -1617,8 +1661,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:31:37-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:24:41-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-745": {
                     "heading": "§ 14-3-745 Discontinuance or settlement of proceeding prohibited without court approval A derivative proceeding may not be discontinued or s",
@@ -1855,8 +1901,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:31:57-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:24:43-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-846": {
                     "heading": "§ 14-3-846 Authentication and attestation of records; effect of corporate seal on document (a) With respect to any contract, conveyance, or ",
@@ -1904,8 +1952,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:32:01-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:24:45-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-855": {
                     "heading": "§ 14-3-855 Determination of right and authorization for payment of indemnification required (a) A corporation may not indemnify a director u",
@@ -2196,8 +2246,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:32:21-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:24:47-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1002": {
                     "heading": "§ 14-3-1002 Amendment where corporation has no members or members not entitled to vote If a corporation has no members or no members entitle",
@@ -2349,8 +2401,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:32:31-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:24:48-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1040": {
                     "heading": "§ 14-3-1040 Authority to amend articles to operate as for profit corporation A corporation organized under this chapter may amend its articl",
@@ -2453,8 +2507,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:32:37-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:24:50-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1103": {
                     "heading": "§ 14-3-1103 Approval of plan of merger by members or directors; abandonment of plan (a) Unless this chapter, the articles, the bylaws, or th",
@@ -2606,8 +2662,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:32:44-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:24:52-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1120": {
                     "heading": "§ 14-3-1120 Procedure for domestication of foreign corporation; filing certificate of conversion and articles of incorporation (a) By comply",
@@ -2655,8 +2713,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:32:46-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:24:54-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1121": {
                     "heading": "§ 14-3-1121 Certificates of conversion; implementation (a) By complying with this Code section, a corporation may become a foreign corporati",
@@ -2704,8 +2764,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:32:48-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:24:55-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1201": {
                     "heading": "§ 14-3-1201 Sale or other disposal of assets in usual course of activities; mortgage or other encumbrance of assets Unless otherwise provide",
@@ -2753,8 +2815,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:32:50-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:24:57-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1202": {
                     "heading": "§ 14-3-1202 Sale or other disposition of assets other than in usual course of activities (a) A corporation may sell, lease, exchange, or oth",
@@ -2857,8 +2921,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:32:58-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:24:59-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1411": {
                     "heading": "§ 14-3-1411 Revival of corporation after dissolution by expiration of period of duration (a) A corporation that has been dissolved by the ex",
@@ -2906,8 +2972,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:33:00-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:25:00-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1432": {
                     "heading": "§ 14-3-1432 Authority to appoint receiver or custodian; powers and duties of receiver or custodian (a) A court in a judicial proceeding brou",
@@ -2955,8 +3023,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:33:02-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:25:02-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1440": {
                     "heading": "§ 14-3-1440 Deposit of assets with Office of the State Treasurer Assets of a dissolved corporation that should be transferred to a creditor,",
@@ -3004,8 +3074,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:33:03-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:25:04-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1508": {
                     "heading": "§ 14-3-1508 Change of registered office or registered agent of foreign corporation (a) A foreign corporation authorized to transact business",
@@ -3053,8 +3125,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:33:04-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:25:06-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1540": {
                     "heading": "§ 14-3-1540 Applicability of chapter to foreign corporations domesticated under prior law (a) A foreign corporation which prior to April 1, ",
@@ -3102,8 +3176,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:33:06-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:25:08-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1621": {
                     "heading": "§ 14-3-1621 Report to members of indemnification or advance of expenses If a corporation indemnifies or advances expenses to a director unde",
@@ -3202,12 +3278,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "corp_structure/entity_type": {
+                            "verdict": "proposed",
+                            "reason": "Sets which corporations are governed by the Georgia Nonprofit Corporation Code, including those formed before or after July 1, 1991, and which are excluded.",
+                            "at": "2026-10-11T18:25:13-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:33:11-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:25:09-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1703": {
                     "heading": "§ 14-3-1703 Saving provisions (a) Except as provided in subsection (b) of this Code section, the repeal of a statute by this chapter does no",
@@ -3255,8 +3339,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:33:14-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:25:13-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-101": {
                     "heading": "§ 14-3-101 Short title This chapter shall be known and may be cited as the \"Georgia Nonprofit Corporation Code.\" History.-Code 1981, § 14-3-",
@@ -3451,8 +3537,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:33:21-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:25:15-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-120.1": {
                     "heading": "§ 14-3-120.1 Valid period for annual registration Notwithstanding any other law to the contrary, the Secretary of State may provide for the ",
@@ -3598,8 +3686,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:33:25-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:25:17-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-124": {
                     "heading": "§ 14-3-124 Correcting filed document (a) A domestic corporation or foreign corporation may correct a document filed by the Secretary of Stat",
@@ -3647,8 +3737,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:33:27-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:25:19-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-127": {
                     "heading": "§ 14-3-127 Evidence of filing A certificate attached to a copy of a document or electronic transmission filed by the Secretary of State, bea",
@@ -3745,8 +3837,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:33:30-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:25:20-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-129": {
                     "heading": "§ 14-3-129 Penalty for signing false document; signing of document (a) A person who signs a document he or she knows is false in any materia",
@@ -3794,8 +3888,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:33:32-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:25:22-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-130": {
                     "heading": "§ 14-3-130 Powers of Secretary of State The Secretary of State has the power reasonably necessary to perform the duties required of him or h",
@@ -3892,8 +3988,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:33:35-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:25:24-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-141": {
                     "heading": "§ 14-3-141 Notice (a) Notice under this chapter shall be in writing or by electronic transmission unless oral notice is reasonable under the",
@@ -3996,8 +4094,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:33:43-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:25:26-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-180": {
                     "heading": "§ 14-3-180 Construction of chapter when religious doctrine inconsistent If religious doctrine governing the affairs of a corporation is inco",
@@ -4143,8 +4243,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:33:49-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:25:27-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-201": {
                     "heading": "§ 14-3-201 Who may incorporate One or more persons may act as the incorporator or incorporators of a corporation by delivering articles of i",
@@ -4404,8 +4506,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:34:00-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:25:29-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-206": {
                     "heading": "§ 14-3-206 Bylaws (a) The incorporators or board of directors of a corporation shall adopt bylaws for the corporation. (b) The bylaws may co",
@@ -4563,8 +4667,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:34:10-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:25:31-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-302": {
                     "heading": "§ 14-3-302 Duration and powers of corporation Every corporation has perpetual duration and succession in its corporate name, unless its arti",
@@ -4608,12 +4714,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "assessments/general_and_notices": {
+                            "verdict": "proposed",
+                            "reason": "Section 14-3-302(14) grants a nonprofit corporation the power to impose dues, assessments, admission fees and transfer fees on its members.",
+                            "at": "2026-10-11T18:25:35-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:34:11-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:25:33-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-303": {
                     "heading": "§ 14-3-303 Emergency powers (a) In anticipation of or during an emergency defined in subsection (d) of this Code section, the board of direc",
@@ -4726,8 +4840,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:34:23-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:25:35-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-401": {
                     "heading": "§ 14-3-401 Corporate name (a) A corporate name: (1) Must contain the word \"corporation,\" \"incorporated,\" \"company,\" or \"limited,\" or the abb",
@@ -4775,8 +4891,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:34:24-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:25:38-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-402": {
                     "heading": "§ 14-3-402 Reservation of corporate name (a) A person may apply to reserve a name for the purpose of incorporation by paying the fee specifi",
@@ -4824,8 +4942,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:34:25-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:25:40-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-501": {
                     "heading": "§ 14-3-501 Registered office and registered agent Each corporation must continuously maintain in this state: (1) A registered office with th",
@@ -4873,8 +4993,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:34:27-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:25:41-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-502": {
                     "heading": "§ 14-3-502 Change of registered office or registered agent (a) A domestic corporation or a foreign corporation may change its registered off",
@@ -4922,8 +5044,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:34:28-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:25:43-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-503": {
                     "heading": "§ 14-3-503 Resignation of registered agent (a) A registered agent may resign his or her agency appointment by signing and delivering to the ",
@@ -4971,8 +5095,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:34:30-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:25:44-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-504": {
                     "heading": "§ 14-3-504 Service of process on corporation (a) A corporation's registered agent is the corporation's agent for service of process, notice,",
@@ -5020,8 +5146,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:34:32-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:25:46-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-601": {
                     "heading": "§ 14-3-601 Admission of members (a) The articles or bylaws may establish criteria or procedures for admission of members. (b) No person shal",
@@ -5069,8 +5197,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:34:34-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:25:48-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-602": {
                     "heading": "§ 14-3-602 Consideration for membership in corporation Except as provided in its articles or bylaws, a corporation may admit members for no ",
@@ -5216,8 +5346,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:34:38-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:25:50-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-611": {
                     "heading": "§ 14-3-611 Limitation on members' liability A member of a corporation is not, as such, personally liable for the acts, debts, liabilities, o",
@@ -5380,8 +5512,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:34:49-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:25:53-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-620": {
                     "heading": "§ 14-3-620 Resignation by member and effect thereof (a) Unless otherwise provided by law, a member may resign from membership at any time by",
@@ -5429,8 +5563,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:34:51-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:25:54-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-621": {
                     "heading": "§ 14-3-621 Expulsion or suspension of members Unless otherwise expressly provided in a corporation's articles of incorporation or bylaws or,",
@@ -5704,12 +5840,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "meetings/notice_requirement": {
+                            "verdict": "proposed",
+                            "reason": "Requires notice of member meetings 10 to 60 days ahead (30 days if not first-class or registered mail), with specified content, adjournment rules and member-requested matters.",
+                            "at": "2026-10-11T18:26:00-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:35:08-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:25:56-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-705": {
                     "heading": "§ 14-3-705 Waiver of notice (a) A member may waive any notice required by this chapter, the articles, or the bylaws before or after the date",
@@ -5753,12 +5897,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "meetings/notice_requirement": {
+                            "verdict": "proposed",
+                            "reason": "Allows a member to waive meeting notice in a signed writing or electronic transmission, or by attending without timely objecting to lack or defect of notice.",
+                            "at": "2026-10-11T18:26:04-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:35:10-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:26:00-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-706": {
                     "heading": "§ 14-3-706 Record date (a) The bylaws may fix or provide the manner of fixing the record date to determine the members entitled to notice of",
@@ -5806,8 +5958,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:35:13-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:26:04-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-707": {
                     "heading": "§ 14-3-707 Action by written ballot (a) Unless prohibited or limited by the articles or bylaws, any action that may be taken at any annual, ",
@@ -6091,12 +6245,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "election/quorum": {
+                            "verdict": "proposed",
+                            "reason": "Provides that when a quorum is present, a majority of votes cast is the act of the members, and allows articles or bylaws to require a greater vote.",
+                            "at": "2026-10-11T18:26:08-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:35:29-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:26:05-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-724": {
                     "heading": "§ 14-3-724 Proxies (a) Unless the articles or bylaws prohibit or limit proxy voting, a member may vote in person or by proxy. (b) A member o",
@@ -6144,8 +6306,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:35:33-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:26:08-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-725": {
                     "heading": "§ 14-3-725 Voting requirements for election of directors; cumulative voting (a) Unless otherwise provided in the articles or bylaws, directo",
@@ -6302,8 +6466,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:35:42-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:26:10-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-741": {
                     "heading": "§ 14-3-741 Standing (a) A derivative proceeding may be brought by: (1) Any director; (2) Any member or members having 5 percent or more of t",
@@ -6351,8 +6517,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:35:43-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:26:12-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-742": {
                     "heading": "§ 14-3-742 Demand for suitable action by corporation required (a) No derivative proceeding may be commenced until: (1) A written demand has ",
@@ -6400,8 +6568,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:35:45-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:26:13-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-743": {
                     "heading": "§ 14-3-743 Stay of proceeding If the corporation commences an inquiry into the allegations made in the demand or complaint, the court may st",
@@ -6494,12 +6664,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "fiduciary/due_diligence": {
+                            "verdict": "proposed",
+                            "reason": "Dismissal of a derivative suit requires an independent group's good-faith determination after a reasonable investigation, with the corporation bearing the burden of proving the investigation's reasonableness.",
+                            "at": "2026-10-11T18:26:19-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:35:52-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:26:16-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-746": {
                     "heading": "§ 14-3-746 Payment of expenses of proceeding On termination of the derivative proceeding the court may: (1) Order the corporation to pay the",
@@ -6547,8 +6725,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:35:56-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:26:19-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-747": {
                     "heading": "§ 14-3-747 Applicability to foreign corporations In any derivative proceeding in the right of a foreign corporation, the matters covered by ",
@@ -6645,8 +6825,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:36:00-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:26:21-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-802": {
                     "heading": "§ 14-3-802 Qualifications of directors Directors shall be natural persons who are 18 years of age or older but need not be residents of this",
@@ -6749,8 +6931,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:36:05-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:26:23-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-804": {
                     "heading": "§ 14-3-804 Election of directors (a) If the corporation is a membership corporation, all the directors (except the initial directors) shall ",
@@ -6798,8 +6982,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:36:06-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:26:25-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-805": {
                     "heading": "§ 14-3-805 Terms of directors (a) The terms of the initial directors of a corporation expire at the first meeting of members or directors fo",
@@ -6847,8 +7033,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:36:08-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:26:28-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-806": {
                     "heading": "§ 14-3-806 Staggered terms for directors The articles or bylaws may provide for staggering the terms of directors by dividing the total numb",
@@ -6945,8 +7133,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:36:11-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:26:30-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-808": {
                     "heading": "§ 14-3-808 Removal of directors elected by members or directors Unless the corporation's articles or bylaws provide otherwise with regard to",
@@ -6994,8 +7184,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:36:12-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:26:32-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-809": {
                     "heading": "§ 14-3-809 Procedure for removing designated or appointed directors (a) A designated director may be removed by an amendment to the articles",
@@ -7043,8 +7235,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:36:13-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:26:33-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-810": {
                     "heading": "§ 14-3-810 Removal of director by court This section has more than one version. The text below is the version effective July 1, 2026. (a) Th",
@@ -7088,12 +7282,25 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "fiduciary/liability_exposure": {
+                            "verdict": "proposed",
+                            "reason": "Lets the superior court remove a director for fraud, gross abuse of authority, or a breach of duty or conflict-of-interest sanction, exposing the director to removal.",
+                            "at": "2026-10-11T18:26:39-07:00"
+                        },
+                        "election/candidate_eligibility": {
+                            "verdict": "proposed",
+                            "reason": "Allows the court to bar a removed director from serving on the board for a period it sets.",
+                            "at": "2026-10-11T18:26:39-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:36:15-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:26:35-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-811": {
                     "heading": "§ 14-3-811 Vacancies (a) Unless the articles or bylaws provide otherwise, and except as provided in subsections (b) and (c) of this Code sec",
@@ -7141,8 +7348,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:36:19-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:26:39-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-812": {
                     "heading": "§ 14-3-812 Compensation of directors Unless the articles or bylaws provide otherwise, the board of directors may fix the compensation of dir",
@@ -7239,8 +7448,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:36:22-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:26:41-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-820": {
                     "heading": "§ 14-3-820 Meetings of directors (a) A board of directors may hold regular or special meetings in or out of this state. If the time and plac",
@@ -7523,8 +7734,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:36:41-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:26:43-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-825": {
                     "heading": "§ 14-3-825 Committees (a) Unless the articles or bylaws provide otherwise, a board of directors may create one or more committees of the boa",
@@ -7572,8 +7785,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:36:42-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:26:46-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-830": {
                     "heading": "§ 14-3-830 Standards of conduct for directors (a) Unless a different standard is prescribed by law, a director shall perform his or her duti",
@@ -7771,8 +7986,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:37:01-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:26:47-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-843": {
                     "heading": "§ 14-3-843 Resignation and removal of officers (a) An officer may resign at any time by delivering notice in writing or by electronic transm",
@@ -7820,8 +8037,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:37:02-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:26:49-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-844": {
                     "heading": "§ 14-3-844 Contract rights of officers (a) The appointment of an officer does not itself create contract rights. (b) An officer's removal do",
@@ -7918,8 +8137,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:37:06-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:26:51-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-851": {
                     "heading": "§ 14-3-851 Authority to indemnify director involved in legal proceeding (a) Except as otherwise provided in this Code section, a corporation",
@@ -8455,8 +8676,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:37:48-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:26:52-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-863": {
                     "heading": "§ 14-3-863 Members' action following disclosure of conflict (a) Members' action respecting a transaction is effective for purposes of paragr",
@@ -8566,12 +8789,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "fiduciary/duty_of_loyalty": {
+                            "verdict": "proposed",
+                            "reason": "Provides that a charitable corporation's conflict-of-interest transaction not approved by directors or members is effective if approved by the superior court with the Attorney General joined.",
+                            "at": "2026-10-11T18:26:58-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:37:55-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:26:55-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-865": {
                     "heading": "§ 14-3-865 Officer's conflicting interest transactions (a) As used in this Code section, the term: (1) \"Officer\" means a person who is not a",
@@ -8679,8 +8910,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:38:01-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:26:58-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1004": {
                     "heading": "§ 14-3-1004 Voting on amendments by classes of members If the articles or bylaws provide for voting by classes of members, then unless the a",
@@ -8728,8 +8961,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:38:03-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:27:01-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1005": {
                     "heading": "§ 14-3-1005 Articles of amendment A corporation amending its articles shall deliver to the Secretary of State for filing articles of amendme",
@@ -8777,8 +9012,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:38:04-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:27:02-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1005.1": {
                     "heading": "§ 14-3-1005.1 Notice of intent to change corporate name (a) Together with the articles of amendment which change the name of the corporation",
@@ -8826,8 +9063,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:38:06-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:27:04-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1006": {
                     "heading": "§ 14-3-1006 Restated articles of incorporation (a) A corporation's board of directors may restate its articles of incorporation at any time ",
@@ -8875,8 +9114,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:38:08-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:27:06-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1007": {
                     "heading": "§ 14-3-1007 Amendment of articles pursuant to court order (a) A corporation's articles may be amended without board approval or approval by ",
@@ -8924,8 +9165,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:38:10-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:27:08-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1008": {
                     "heading": "§ 14-3-1008 Effect of amendment on existing cause of action An amendment to the articles of incorporation does not affect a cause of action ",
@@ -8973,8 +9216,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:38:12-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:27:09-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1021": {
                     "heading": "§ 14-3-1021 Amendment where vote of members required (a) To adopt an amendment to a corporation's bylaws if there are members required to vo",
@@ -9131,8 +9376,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:38:23-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:27:11-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1042": {
                     "heading": "§ 14-3-1042 Applicability of Business Corporation Code From and after the effective date of any amendment described in Code Section 14-3-104",
@@ -9229,8 +9476,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:38:26-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:27:13-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1104": {
                     "heading": "§ 14-3-1104 Articles of merger; publication of notice of merger (a) After a plan of merger is approved by the board of directors, and, if re",
@@ -9278,8 +9527,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:38:28-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:27:14-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1104.1": {
                     "heading": "§ 14-3-1104.1 Required filing of notice of merger (a) Together with the articles or certificate of merger, the surviving corporation or enti",
@@ -9327,8 +9578,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:38:32-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:27:16-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1105": {
                     "heading": "§ 14-3-1105 Effect of merger When a merger governed by this chapter takes effect: (1) Every other corporation or entity party to the merger ",
@@ -9376,8 +9629,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:38:34-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:27:18-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1106": {
                     "heading": "§ 14-3-1106 Merger with foreign corporation (a) One or more foreign corporations or foreign business corporations may merge with one or more",
@@ -9425,8 +9680,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:38:36-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:27:20-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1301": {
                     "heading": "§ 14-3-1301 Dividends and distributions prohibited Except as provided in Code Section 14-3-1302 and Article 14 of this chapter, a corporatio",
@@ -9523,8 +9780,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:38:38-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:27:22-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1401": {
                     "heading": "§ 14-3-1401 Dissolution by incorporators or initial directors A majority of the incorporators or initial directors of a corporation that has",
@@ -9572,8 +9831,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:38:40-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:27:23-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1402": {
                     "heading": "§ 14-3-1402 Proposal of dissolution and approval thereof (a) A corporation's board of directors may propose dissolution for submission to th",
@@ -9621,8 +9882,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:38:41-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:27:25-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1403": {
                     "heading": "§ 14-3-1403 Plan of dissolution (a) A plan of dissolution providing for the distribution of assets shall be adopted by a corporation in the ",
@@ -9670,8 +9933,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:38:43-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:27:27-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1404": {
                     "heading": "§ 14-3-1404 Notice of intent to dissolve Upon approval of a proposal for dissolution pursuant to Code Section 14-3-1402, the corporation sha",
@@ -9719,8 +9984,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:38:44-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:27:28-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1404.1": {
                     "heading": "§ 14-3-1404.1 Publication of notice of intent to dissolve (a) Together with the notice of intent to dissolve provided for in Code Section 14",
@@ -9768,8 +10035,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:38:46-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:27:30-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1405": {
                     "heading": "§ 14-3-1405 Revocation of dissolution proceedings (a) A corporation may revoke its dissolution proceedings at any time prior to the filing o",
@@ -9817,8 +10086,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:38:48-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:27:32-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1406": {
                     "heading": "§ 14-3-1406 Effect of notice of intent to dissolve A corporation that has filed a notice of intent to dissolve continues its corporate exist",
@@ -9866,8 +10137,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:38:49-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:27:34-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1407": {
                     "heading": "§ 14-3-1407 Disposition of known claims against corporation (a) A corporation that has filed a notice of intent to dissolve may dispose of t",
@@ -9915,8 +10188,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:38:51-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:27:35-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1409": {
                     "heading": "§ 14-3-1409 Articles of dissolution (a) If a notice of intent to dissolve under Code Section 14-3-1404 has not been revoked, and for charita",
@@ -9964,8 +10239,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:38:52-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:27:37-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1410": {
                     "heading": "§ 14-3-1410 Claims pending prior to dissolution of a corporation The dissolution of a corporation in any manner, except by a decree of the s",
@@ -10013,8 +10290,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:38:53-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:27:39-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1420": {
                     "heading": "§ 14-3-1420 Grounds for administrative dissolution The Secretary of State may commence a proceeding under Code Section 14-3-1421 to dissolve",
@@ -10062,8 +10341,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:38:55-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:27:41-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1421": {
                     "heading": "§ 14-3-1421 Procedure for and effect of administrative dissolution (a) If the Secretary of State determines that one or more grounds exist u",
@@ -10111,8 +10392,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:38:56-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:27:42-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1422": {
                     "heading": "§ 14-3-1422 Reinstatement following administrative dissolution (a) A corporation administratively dissolved under Code Section 14-3-1421 may",
@@ -10160,8 +10443,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:38:58-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:27:44-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1423": {
                     "heading": "§ 14-3-1423 Appeal from denial of reinstatement (a) If the Secretary of State denies a corporation's application for reinstatement following",
@@ -10209,8 +10494,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:39:00-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:27:46-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1430": {
                     "heading": "§ 14-3-1430 Grounds for judicial dissolution The superior court may dissolve a corporation: (1) In a proceeding by the Attorney General if i",
@@ -10258,8 +10545,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:39:01-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:27:47-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1431": {
                     "heading": "§ 14-3-1431 Procedure for judicial dissolution (a) Venue for a proceeding by the Attorney General to dissolve a corporation and for a procee",
@@ -10307,8 +10596,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:39:02-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:27:49-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1433": {
                     "heading": "§ 14-3-1433 Decree of dissolution (a) If after a hearing the court determines that one or more grounds for judicial dissolution described in",
@@ -10356,8 +10647,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:39:04-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:27:51-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1501": {
                     "heading": "§ 14-3-1501 Certificate of authority to transact business required (a) A foreign corporation may not transact business in this state until i",
@@ -10405,8 +10698,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:39:06-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:27:53-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1502": {
                     "heading": "§ 14-3-1502 Transacting business without certificate of authority (a) A foreign corporation transacting business in this state without a cer",
@@ -10454,8 +10749,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:39:10-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:27:54-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1503": {
                     "heading": "§ 14-3-1503 Application for certificate of authority (a) A foreign corporation may apply for a certificate of authority to transact business",
@@ -10503,8 +10800,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:39:12-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:27:56-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1504": {
                     "heading": "§ 14-3-1504 Amended certificate of authority (a) A foreign corporation authorized to transact business in this state must obtain an amended ",
@@ -10552,8 +10851,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:39:13-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:27:58-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1505": {
                     "heading": "§ 14-3-1505 Effect of certificate of authority (a) A certificate of authority authorizes the foreign corporation to which it is issued to tr",
@@ -10601,8 +10902,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:39:15-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:28:00-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1506": {
                     "heading": "§ 14-3-1506 Corporate name of foreign corporation (a) If the corporate name of a foreign corporation does not satisfy the requirements of Co",
@@ -10650,8 +10953,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:39:17-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:28:01-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1507": {
                     "heading": "§ 14-3-1507 Registered office and registered agent of foreign corporation Each foreign corporation authorized to transact business in this s",
@@ -10699,8 +11004,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:39:19-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:28:03-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1509": {
                     "heading": "§ 14-3-1509 Resignation of registered agent of foreign corporation (a) The registered agent of a foreign corporation may resign his or her a",
@@ -10748,8 +11055,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:39:20-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:28:05-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1510": {
                     "heading": "§ 14-3-1510 Service of process on foreign corporation (a) The registered agent of a foreign corporation authorized to transact business in t",
@@ -10797,8 +11106,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:39:21-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:28:06-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1520": {
                     "heading": "§ 14-3-1520 Withdrawal of foreign corporation from state (a) A foreign corporation authorized to transact business in this state may not wit",
@@ -10846,8 +11157,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:39:23-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:28:08-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1530": {
                     "heading": "§ 14-3-1530 Grounds for revocation The Secretary of State may commence a proceeding under Code Section 14-3-1531 to revoke the certificate o",
@@ -10895,8 +11208,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:39:24-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:28:10-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1531": {
                     "heading": "§ 14-3-1531 Procedure for and effect of revocation (a) If the Secretary of State determines that one or more grounds exist under Code Sectio",
@@ -10944,8 +11259,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:39:26-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:28:11-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1532": {
                     "heading": "§ 14-3-1532 Appeal from revocation (a) A foreign corporation may appeal the Secretary of State's revocation of its certificate of authority ",
@@ -10993,8 +11310,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:39:28-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:28:13-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1601": {
                     "heading": "§ 14-3-1601 Required corporate records (a) A corporation shall keep as permanent records minutes of all meetings of its members and board of",
@@ -11267,8 +11586,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:39:39-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:28:15-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1606": {
                     "heading": "§ 14-3-1606 Inspection rights of directors (a) A director of a corporation is entitled to inspect and copy the books, records, and documents",
@@ -11316,8 +11637,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:39:40-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:28:17-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1620": {
                     "heading": "§ 14-3-1620 Furnishing financial statements to members (a) A corporation upon request in writing or by electronic transmission from a member",
@@ -11420,8 +11743,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:39:45-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:28:18-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "14-3-1702": {
                     "heading": "§ 14-3-1702 Applicability to qualified foreign corporations A foreign corporation transacting business in this state on or after July 1, 199",
@@ -11476,7 +11801,7 @@
         },
         "https://www.hopb.co/georgia-condominium-act-title-44-chapter-3-title-3": {
             "designation": "O.C.G.A.",
-            "read_at": "2026-10-02T13:39:55-07:00",
+            "read_at": "2026-10-11T18:28:34-07:00",
             "sections": {
                 "44-3-73": {
                     "heading": "§ 44-3-73 Sufficiency of descriptions of condominium units; description of undivided interest in common elements After the submission of any",
@@ -11524,8 +11849,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:39:55-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:28:34-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "44-3-75": {
                     "heading": "§ 44-3-75 Construction and validity of condominium instruments; conflicts and inconsistencies; severability (a) Except to the extent otherwi",
@@ -11698,8 +12025,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:40:09-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:28:36-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "44-3-80": {
                     "heading": "§ 44-3-80 Allocation of and liability for common expenses; how assessments made This section has more than one version. The text below is th",
@@ -11812,8 +12141,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:40:16-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:28:37-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "44-3-83": {
                     "heading": "§ 44-3-83 Recording of plats and plans; contents; completion of structural improvements; certification by registered architect or engineer; ",
@@ -11861,8 +12192,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:40:18-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:28:39-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "44-3-84": {
                     "heading": "§ 44-3-84 Use of previously recorded plans in lieu of new plans Plans previously recorded pursuant to subsection (b) of Code Section 44-3-77",
@@ -11959,8 +12292,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:40:21-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:28:40-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "44-3-86": {
                     "heading": "§ 44-3-86 Leasehold condominiums; lessor's rights and powers; owner's rights and powers; liens; performance of covenants (a) As used in this",
@@ -12008,8 +12343,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:40:22-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:28:42-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "44-3-87": {
                     "heading": "§ 44-3-87 Conversion condominiums; notice; offer to convey; time periods; rights of tenant (a) The declarant of a conversion condominium sha",
@@ -12057,8 +12394,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:40:24-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:28:43-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "44-3-88": {
                     "heading": "§ 44-3-88 Conversion of convertible spaces; amendment to declaration effecting conversion; reallocation of sums assessed prior to conversion",
@@ -12106,8 +12445,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:40:25-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:28:45-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "44-3-89": {
                     "heading": "§ 44-3-89 Expansion of condominium; amendment to declaration; expansion of condominium after declarant's right to expand has expired (a) No ",
@@ -12155,8 +12496,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:40:26-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:28:47-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "44-3-91": {
                     "heading": "§ 44-3-91 Relocation of boundaries between units; application for relocation; amendment to declaration; plans and plats; recording (a) If th",
@@ -12204,8 +12547,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:40:28-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:28:48-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "44-3-92": {
                     "heading": "§ 44-3-92 Subdivision of units; application for subdivision; amendment to declaration; plans and plats; recordation (a) If the condominium i",
@@ -12253,8 +12598,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:40:29-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:28:50-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "44-3-94": {
                     "heading": "§ 44-3-94 Damage or destruction of units; restoration; vote not to restore; allocation of insurance deductible Unless otherwise provided in ",
@@ -12302,8 +12649,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:40:31-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:28:51-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "44-3-97": {
                     "heading": "§ 44-3-97 Eminent domain; compensation; reallocation of interests; court determination; amendment to declaration (a) If any portion of the c",
@@ -12351,8 +12700,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:40:33-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:28:53-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "44-3-98": {
                     "heading": "§ 44-3-98 Termination of condominium; creation of tenancy in common; distribution of assets; transfer of mortgages and liens (a) The condomi",
@@ -12400,8 +12751,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:40:34-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:28:55-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "44-3-99": {
                     "heading": "§ 44-3-99 Withdrawal of submitted property; reallocation to remaining units of undivided interest in common elements; contents of amendment;",
@@ -12449,8 +12802,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:40:37-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:28:57-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "44-3-100": {
                     "heading": "§ 44-3-100 Incorporation of association; name; articles and bylaws; membership; organization (a) Prior to recording the declaration, the dec",
@@ -12618,8 +12973,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:40:45-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:28:58-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "44-3-109": {
                     "heading": "§ 44-3-109 Lien for assessments; personal obligation of unit owner; notice and foreclosure; lapse; right to statement of assessments; effect",
@@ -12837,8 +13194,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:40:55-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:29:00-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "44-3-114": {
                     "heading": "§ 44-3-114 Effect of article upon land use, zoning, building, and subdivision laws; effect of Code Section 44-3-92; applicability of land us",
@@ -12886,8 +13245,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:40:57-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:29:01-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "44-3-115": {
                     "heading": "§ 44-3-115 Construction of this article; substantial compliance; procedure for curing defects in recorded instruments The provisions of this",
@@ -12935,8 +13296,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:41:00-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:29:03-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "44-3-117": {
                     "heading": "§ 44-3-117 Application to subcondominiums; creation of subcondominium; subassociation; insurance; effect of certain liens; eminent domain; d",
@@ -13052,8 +13415,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:41:03-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:29:04-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "44-3-72": {
                     "heading": "§ 44-3-72 Creation of condominium A condominium shall come into existence upon the recordation of the declaration pursuant to this article a",
@@ -13150,8 +13515,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:41:06-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:29:06-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "44-3-77": {
                     "heading": "§ 44-3-77 Contents of declaration (a) The declaration for every condominium shall contain the following: (1) The name of the condominium, wh",
@@ -13199,8 +13566,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:41:08-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:29:08-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "44-3-78": {
                     "heading": "§ 44-3-78 Allocation of interests in common elements (a) The declaration shall allocate to each unit depicted on plats or plans that comply ",
@@ -13248,8 +13617,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:41:09-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:29:10-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "44-3-82": {
                     "heading": "§ 44-3-82 Assignments and reassignments of limited common elements (a) All assignments and reassignments of limited common elements shall be",
@@ -13297,8 +13668,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:41:11-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:29:12-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "44-3-90": {
                     "heading": "§ 44-3-90 Alterations within units; combining two or more units (a) Except to the extent prohibited by the condominium instruments and subje",
@@ -13346,8 +13719,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:41:12-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:29:14-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "44-3-93": {
                     "heading": "§ 44-3-93 Amendment of condominium instruments (a) (1) Except to the extent expressly permitted or required by other provisions of this arti",
@@ -13395,8 +13770,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:41:16-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:29:18-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "44-3-95": {
                     "heading": "§ 44-3-95 Effect of mortgages and liens; foreclosure; release (a) In the event of the foreclosure of any mortgage or lien which is subordina",
@@ -13444,8 +13821,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:41:19-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:29:21-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "44-3-96": {
                     "heading": "§ 44-3-96 Separate titles and taxation For all purposes, each condominium unit shall constitute a separate parcel of real property which sha",
@@ -13768,12 +14147,25 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "On a unit owner's written request about a potential water damage claim, the association must provide its certificate of insurance within five business days.",
+                            "at": "2026-10-11T18:29:26-07:00"
+                        },
+                        "fiduciary/liability_exposure": {
+                            "verdict": "proposed",
+                            "reason": "The association must carry commercial general liability insurance of at least $1M per occurrence and $2M aggregate, covering the board, officers, agents and employees.",
+                            "at": "2026-10-11T18:29:26-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:41:31-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:29:23-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "44-3-108": {
                     "heading": "§ 44-3-108 Common profits; application to expenses; surplus The common profits shall be applied to the payment of common expenses, and the r",
@@ -13876,8 +14268,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:41:36-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:29:26-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "44-3-116": {
                     "heading": "§ 44-3-116 Limitations in certain restrictive covenants inapplicable The limitations provided in subsection (b) and in paragraphs (1), (2), ",
@@ -16158,7 +16552,7 @@
         "https://law.onecle.com/georgia/title-44/chapter-3/article-6/index.html": {
             "kind": "contents",
             "designation": "O.C.G.A.",
-            "read_at": "2026-10-05T14:43:13-07:00",
+            "read_at": "2026-10-11T18:29:31-07:00",
             "contents": {
                 "44-3-220": {
                     "title": "Short Title",
@@ -16904,7 +17298,8 @@
                     "page": {
                         "contains": false,
                         "reason": "The cited section does not appear on this page as a locatable section heading.",
-                        "checked_at": "2026-10-05T14:43:13-07:00"
+                        "checked_at": "2026-10-11T18:29:31-07:00",
+                        "v": 2
                     }
                 },
                 "44-3-225": {
@@ -16917,7 +17312,8 @@
                     "page": {
                         "contains": false,
                         "reason": "The cited section does not appear on this page as a locatable section heading.",
-                        "checked_at": "2026-10-05T14:43:13-07:00"
+                        "checked_at": "2026-10-11T18:29:31-07:00",
+                        "v": 2
                     }
                 },
                 "44-3-227": {
@@ -16930,7 +17326,8 @@
                     "page": {
                         "contains": false,
                         "reason": "The cited section does not appear on this page as a locatable section heading.",
-                        "checked_at": "2026-10-05T14:43:13-07:00"
+                        "checked_at": "2026-10-11T18:29:31-07:00",
+                        "v": 2
                     }
                 },
                 "44-3-230": {
@@ -16943,7 +17340,8 @@
                     "page": {
                         "contains": false,
                         "reason": "The cited section does not appear on this page as a locatable section heading.",
-                        "checked_at": "2026-10-05T14:43:14-07:00"
+                        "checked_at": "2026-10-11T18:29:31-07:00",
+                        "v": 2
                     }
                 },
                 "44-3-231": {
@@ -16956,7 +17354,8 @@
                     "page": {
                         "contains": false,
                         "reason": "The cited section does not appear on this page as a locatable section heading.",
-                        "checked_at": "2026-10-05T14:43:14-07:00"
+                        "checked_at": "2026-10-11T18:29:31-07:00",
+                        "v": 2
                     }
                 },
                 "44-3-232": {
@@ -16969,7 +17368,8 @@
                     "page": {
                         "contains": false,
                         "reason": "The cited section does not appear on this page as a locatable section heading.",
-                        "checked_at": "2026-10-05T14:43:14-07:00"
+                        "checked_at": "2026-10-11T18:29:31-07:00",
+                        "v": 2
                     }
                 }
             }

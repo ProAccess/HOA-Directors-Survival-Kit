@@ -3,7 +3,7 @@
     "jurisdiction_label": "United States \u2014 New York",
     "version": "0.3",
     "effective_date": "",
-    "last_verified": "2026-10-09T19:16:05-07:00",
+    "last_verified": "2026-10-11T21:45:53-07:00",
     "next_review_due": "2028-01-01",
     "sources": [
         {
@@ -1802,6 +1802,84 @@
             "admission_replaced": null,
             "folded_into": null,
             "authority_tier": "secondary"
+        },
+        {
+            "citation": "N.Y. Not-for-Profit Corporation Law \u00a7 602",
+            "url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_602",
+            "last_verified": "2026-10-11T21:45:53-07:00",
+            "last_change_check": "2026-10-11T21:45:53-07:00",
+            "last_verified_method": "",
+            "content_hash": "2eba8d462ba94f252f5aacc74fd6cec236a640d8b1ce0ce1e870ad33d73f6b84",
+            "notes": "Found from the contents list at newyork.public.law, then the section's own page.",
+            "topic_keys": [
+                "corp_structure/governing_hierarchy"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-11T21:45:53-07:00",
+            "topic_discovery": {
+                "corp_structure/governing_hierarchy": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from its own page; the section's own text addresses the subject: Section 602(f) states bylaws may not be inconsistent with the statute (this chapter or any other state statute) or the certificate of incorporation. This establishes the priority of statutes and the certificate over bylaws, which is part of the governing hierarchy. It does not address CC&Rs or rules, so the match is partial."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-11T21:45:53-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-11T21:45:53-07:00",
+                        "verified_url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_602",
+                        "content_hash": "2eba8d462ba94f252f5aacc74fd6cec236a640d8b1ce0ce1e870ad33d73f6b84",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.Y. Not-for-Profit Corporation Law \u00a7 602",
+                        "sections_observed": [
+                            "602"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2166,
+                        "excerpt_opening": "\u00a7 602. By-laws (a) The initial by-laws of a corporation may be adopted by its incorporators at the organization meeting and, if not so adopted by the incorporators, by its board. Any reference in this chapter to a \u201cby-law adopted by the members\u201d includes a by-law adopted by the incorporators. (b) Subject to section 612 (Limitations on right to vote), the by-laws may be adopted, amended or repealed",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Section 602(f) states bylaws may not be inconsistent with the statute (this chapter or any other state statute) or the certificate of incorporation. This establishes the priority of statutes and the certificate over bylaws, which is part of the governing hierarchy. It does not address CC&Rs or rules"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-11T21:45:53-07:00",
+            "link_content_hash": "2eba8d462ba94f252f5aacc74fd6cec236a640d8b1ce0ce1e870ad33d73f6b84",
+            "link_url_status": {
+                "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_602": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-11T21:45:53-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary"
         }
     ],
     "topic_status": {
@@ -1904,18 +1982,18 @@
             "attempts": 1
         },
         "corp_structure/governing_hierarchy": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "N.Y. Real Property Law (Condominium Act, Art. 9-B) \u00a7 339-j",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found from the contents list at newyork.public.law, then the section's own page.",
+            "citation_proposed": "N.Y. Not-for-Profit Corporation Law \u00a7 602",
+            "authority_tier": "secondary",
             "fallback_recommendation": "",
-            "candidates_tried": 13,
+            "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-10-01T00:10:49-07:00",
-            "recheck_after": "2026-10-31T00:10:49-07:00",
-            "attempts": 1
+            "checked_at": "2026-10-11T21:45:53-07:00",
+            "recheck_after": "2026-11-10T20:45:53-08:00",
+            "attempts": 2
         },
         "corp_structure/quasi_government": {
             "status": "no_authority_found",
@@ -2305,7 +2383,7 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-10-09T17:57:12-07:00",
+        "checked_at": "2026-10-11T21:45:55-07:00",
         "healthy": true
     },
     "topic_basis": {

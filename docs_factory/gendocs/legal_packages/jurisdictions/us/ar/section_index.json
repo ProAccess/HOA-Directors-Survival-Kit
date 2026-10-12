@@ -3,7 +3,7 @@
     "documents": {
         "https://www.hopb.co/arkansas-horizontal-property-act-title-18-subtitle-2-chapter-13": {
             "designation": "Ark. Code Ann.",
-            "read_at": "2026-10-05T13:54:25-07:00",
+            "read_at": "2026-10-11T18:23:46-07:00",
             "sections": {
                 "18-13-106": {
                     "heading": "§ 18-13-106 Additional units in excess of those described in master deed. (a) The sole owner or co-owners of property constituted and establ",
@@ -51,8 +51,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-05T13:54:25-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:23:47-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "18-13-119": {
                     "heading": "§ 18-13-119 Sharing of reconstruction costs when building not insured or indemnity insufficient. (a) When the building is not insured or whe",
@@ -96,12 +98,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "assessments/special_assessment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "When insurance is absent or insufficient, reconstruction costs are charged to affected co-owners in proportion to apartment value or per the bylaws. The majority may proceed by resolution at all benefited co-owners' expense, and the section can be changed only by unanimous resolution after the disaster.",
+                            "at": "2026-10-11T18:23:52-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-05T13:54:27-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:23:48-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "18-13-101": {
                     "heading": "§ 18-13-101 Title. This chapter shall be known as the “Horizontal Property Act”.",
@@ -194,12 +204,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "election/quorum": {
+                            "verdict": "proposed",
+                            "reason": "Subdivision (4)(B) states that a majority of co-owners constitutes a quorum for the council of co-owners to adopt decisions, unless the chapter provides otherwise.",
+                            "at": "2026-10-11T18:23:55-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-05T13:54:33-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:23:52-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "18-13-103": {
                     "heading": "§ 18-13-103 Establishment of horizontal property regimes. (a) A horizontal property regime may be created under this chapter only by recordi",
@@ -247,8 +265,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-05T13:54:34-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:23:55-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "18-13-104": {
                     "heading": "§ 18-13-104 Master deed. (a) The master deed creating and establishing the horizontal property regime shall be: (1) Executed by the declaran",
@@ -296,8 +316,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-05T13:54:36-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:23:56-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "18-13-105": {
                     "heading": "§ 18-13-105 Plans to be attached to master deed. (a)(1) There shall be attached to the master deed, at the time it is filed for record, a fu",
@@ -345,8 +367,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-05T13:54:38-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:23:58-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "18-13-107": {
                     "heading": "§ 18-13-107 Waiver and reestablishment of regimes. (a) All of the co-owners or the sole owner of a building or property constituted into a h",
@@ -394,8 +418,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-05T13:54:40-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:24:00-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "18-13-108": {
                     "heading": "§ 18-13-108 Bylaws. (a) The administration of every building constituted into horizontal property shall be governed by bylaws which shall be",
@@ -514,12 +540,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "rules/amendment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Modifying the administration system and bylaws requires approval by co-owners holding two-thirds of the building's value, and the change takes effect only once it is recorded like the original bylaws.",
+                            "at": "2026-10-11T18:24:05-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-05T13:54:50-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:24:01-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "18-13-110": {
                     "heading": "§ 18-13-110 Book of receipts and expenditures - Examination. (a) The administrator, the board of administration, or other form of administra",
@@ -563,12 +597,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "Requires the administration to keep a detailed book of receipts and expenditures and make it and its vouchers available for co-owner examination at announced convenient hours.",
+                            "at": "2026-10-11T18:24:07-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-05T13:54:53-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:24:05-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "18-13-111": {
                     "heading": "§ 18-13-111 Status of individual units. Once the property is submitted to the horizontal property regime, an apartment in the building may b",
@@ -665,8 +707,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-05T13:54:58-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:24:07-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "18-13-113": {
                     "heading": "§ 18-13-113 Types of joint ownership. Any apartment may be held and owned by more than one (1) person as joint tenants, as tenants in common",
@@ -975,8 +1019,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-05T13:55:15-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:24:09-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "18-13-120": {
                     "heading": "§ 18-13-120 Taxation. (a)(1) Taxes, assessments, and other charges of this state, of any political subdivision, of any special improvement d",
@@ -1024,8 +1070,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-05T13:55:17-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:24:10-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 }
             }
         },
@@ -1036,7 +1084,7 @@
         },
         "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33": {
             "designation": "Ark. Code Ann.",
-            "read_at": "2026-10-09T15:13:10-07:00",
+            "read_at": "2026-10-11T18:21:04-07:00",
             "sections": {
                 "4-33-707": {
                     "heading": "§ 4-33-707 Record date - Determining members entitled to notice and vote. (a) The bylaws of a corporation may fix or provide the manner of f",
@@ -1084,8 +1132,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:13:11-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:21:05-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-1201": {
                     "heading": "§ 4-33-1201 Sale of assets in regular course of activities and mortgage of assets. (a) A corporation may on the terms and conditions and for",
@@ -1133,8 +1183,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:13:13-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:21:08-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-1202": {
                     "heading": "§ 4-33-1202 Sale of assets other than in regular course of activities. (a) A corporation may sell, lease, exchange, or otherwise dispose of ",
@@ -1237,8 +1289,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:13:21-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:21:09-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-1707": {
                     "heading": "§ 4-33-1707 Public benefit, mutual benefit and religious corporations. Upon electing to be governed by the provisions of this chapter, each ",
@@ -1444,8 +1498,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:13:35-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:21:11-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-121": {
                     "heading": "§ 4-33-121 Forms. The Secretary of State may prescribe and furnish on request, forms for: (1) an application for a certificate of existence;",
@@ -1542,8 +1598,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:13:38-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:21:13-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-123": {
                     "heading": "§ 4-33-123 Effective date of document. (a) Except as provided in subsection (b) of this section, a document is effective: (1) at the time of",
@@ -1591,8 +1649,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:13:39-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:21:14-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-124": {
                     "heading": "§ 4-33-124 Correcting filed document. (a) A domestic or foreign corporation may correct a document filed by the Secretary of State if the do",
@@ -1640,8 +1700,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:13:41-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:21:16-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-125": {
                     "heading": "§ 4-33-125 Filing duty of Secretary of State. (a) If a document delivered to the office of the Secretary of State for filing satisfies the r",
@@ -1689,8 +1751,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:13:42-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:21:18-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-126": {
                     "heading": "§ 4-33-126 Appeal from Secretary of State's refusal to file document. (a) If the Secretary of State refuses to file a document delivered for",
@@ -1738,8 +1802,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:13:44-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:21:19-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-127": {
                     "heading": "§ 4-33-127 Evidentiary effect of copy of filed document. A certificate attached to a copy of a document bearing the Secretary of State's sig",
@@ -1836,8 +1902,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:13:48-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:21:21-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-129": {
                     "heading": "§ 4-33-129 Penalty for signing false document. (a) A person commits an offense by signing a document such person knows is false in any mater",
@@ -2038,8 +2106,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:13:55-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:21:23-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-141": {
                     "heading": "§ 4-33-141 Notice. (a) Notice may be oral or written. (b) Notice may be communicated in person; by telephone, telegraph, teletype, telecopie",
@@ -2087,8 +2157,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:13:58-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:21:25-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-150": {
                     "heading": "§ 4-33-150 Internal Revenue section 501(c)(3) - Organizations and private foundations. (a) Notwithstanding any provision of Arkansas law or ",
@@ -2136,8 +2208,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:14:01-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:21:28-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-160": {
                     "heading": "§ 4-33-160 Judicial relief. (a) If for any reason it is impractical or impossible for any corporation to call or conduct a meeting of its me",
@@ -2502,8 +2576,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:14:24-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:21:31-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-206": {
                     "heading": "§ 4-33-206 Bylaws. (a) The incorporators or board of directors of a corporation shall adopt bylaws for the corporation. (b) The bylaws may c",
@@ -2830,8 +2906,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:14:55-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:21:32-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-401": {
                     "heading": "§ 4-33-401 Corporate name. (a) A corporate name may not contain language stating or implying that the corporation is organized for a purpose",
@@ -2879,8 +2957,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:14:57-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:21:34-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-402": {
                     "heading": "§ 4-33-402 Reserved name. (a) A person may reserve the exclusive use of a corporate name, including a fictitious name for a foreign corporat",
@@ -2928,8 +3008,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:14:58-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:21:36-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-403": {
                     "heading": "§ 4-33-403 Registered name. (a) A foreign corporation may register its corporate name, or its corporate name with any change required by § 4",
@@ -2977,8 +3059,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:15:00-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:21:37-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-601": {
                     "heading": "§ 4-33-601 Admission. (a) The articles or bylaws may establish criteria or procedures for admission of members. (b) No person shall be admit",
@@ -3381,8 +3465,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:15:21-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:21:39-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-620": {
                     "heading": "§ 4-33-620 Resignation. (a) A member may resign at any time. (b) The resignation of a member does not relieve the member from any obligation",
@@ -3632,8 +3718,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:15:33-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:21:41-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-702": {
                     "heading": "§ 4-33-702 Special meeting. (a) A corporation with members shall hold a special meeting of members: (1) on call of its board or the person o",
@@ -3681,8 +3769,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:15:35-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:21:43-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-703": {
                     "heading": "§ 4-33-703 Court-ordered meeting. (a) The circuit court of the county where a corporation's principal office is located or the Pulaski Count",
@@ -3785,8 +3875,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:15:39-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:21:47-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-705": {
                     "heading": "§ 4-33-705 Notice of meeting. (a) A corporation shall give notice consistent with its bylaws of meetings of members in a fair and reasonable",
@@ -3885,12 +3977,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "meetings/notice_requirement": {
+                            "verdict": "proposed",
+                            "reason": "Lets a member waive meeting notice in a signed written waiver delivered to the corporation, or by attending without objecting, and allows electronic signature and delivery.",
+                            "at": "2026-10-11T18:21:51-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:15:46-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:21:48-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-708": {
                     "heading": "§ 4-33-708 Action by written ballot. (a) Unless prohibited or limited by the articles or bylaws, any action that may be taken at any annual,",
@@ -4058,8 +4158,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:15:57-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:21:52-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-722": {
                     "heading": "§ 4-33-722 Quorum requirements. (a) Unless this chapter, the articles, or bylaws provide for a higher or lower quorum, ten percent (10%) of ",
@@ -4217,8 +4319,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:16:04-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:21:53-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-725": {
                     "heading": "§ 4-33-725 Cumulative voting for directors. (a) If the articles or bylaws provide for cumulative voting by members, members may so vote, by ",
@@ -4375,8 +4479,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:16:18-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:21:56-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-730": {
                     "heading": "§ 4-33-730 Voting agreements. (a) Two (2) or more members may provide for the manner in which they will vote by signing an agreement for tha",
@@ -4473,8 +4579,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:16:23-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:21:59-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-802": {
                     "heading": "§ 4-33-802 Qualification of directors. All directors must be individuals. The articles or bylaws may prescribe other qualifications for dire",
@@ -4686,8 +4794,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:16:36-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:22:02-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-806": {
                     "heading": "§ 4-33-806 Staggered terms for directors. The articles or bylaws may provide for staggering the terms of directors by dividing the total num",
@@ -4829,12 +4939,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "meetings/notice_requirement": {
+                            "verdict": "proposed",
+                            "reason": "Requires that the notice for a member or board meeting state that removal of a director is a purpose of the meeting.",
+                            "at": "2026-10-11T18:22:07-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:16:42-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:22:04-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-809": {
                     "heading": "§ 4-33-809 Removal of designated or appointed directors. (a) A designated director may be removed by an amendment to the articles or bylaws ",
@@ -4882,8 +5000,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:16:44-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:22:08-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-810": {
                     "heading": "§ 4-33-810 Removal of directors by judicial proceeding. (a) The circuit court of the county where a corporation's principal office is locate",
@@ -4991,8 +5111,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:16:55-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:22:09-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-812": {
                     "heading": "§ 4-33-812 Compensation of directors. Unless the articles or bylaws provide otherwise, a board of directors may fix the compensation of dire",
@@ -5368,8 +5490,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:17:17-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:22:11-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-830": {
                     "heading": "§ 4-33-830 General standards for directors. (a) A director shall discharge his or her duties as a director, including his or her duties as a",
@@ -5930,8 +6054,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:18:03-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:22:13-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-850": {
                     "heading": "§ 4-33-850 Part definitions. In this part: (1) “Corporation” includes any domestic or foreign predecessor entity of a corporation in a merge",
@@ -5979,8 +6105,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:18:05-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:22:14-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-851": {
                     "heading": "§ 4-33-851 Authority to indemnify. (a) Except as provided in subsection (d) of this section, a corporation may indemnify an individual made ",
@@ -6329,12 +6457,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "fiduciary/liability_exposure": {
+                            "verdict": "proposed",
+                            "reason": "Sets out when officers, employees and agents who are not directors are entitled to, or may receive, indemnification and expense advancement, which limits their personal liability exposure.",
+                            "at": "2026-10-11T18:22:19-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:18:29-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:22:16-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-857": {
                     "heading": "§ 4-33-857 Insurance. A corporation may purchase and maintain insurance on behalf of an individual who is or was a director, officer, employ",
@@ -6438,12 +6574,25 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "corp_structure/governing_hierarchy": {
+                            "verdict": "no",
+                            "reason": "The fetched section governs indemnification and advance of expenses for directors, and only says such provisions must be consistent with that part and the articles. It does not set a general priority order among statutes, CC&Rs, bylaws, and rules for an HOA.",
+                            "at": "2026-10-11T18:22:25-07:00"
+                        },
+                        "fiduciary/liability_exposure": {
+                            "verdict": "proposed",
+                            "reason": "Sets the validity limits on director indemnification and expense advances, and permits paying a director's witness expenses, which bears on directors' personal liability exposure.",
+                            "at": "2026-10-11T18:22:22-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:18:36-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:22:19-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-1001": {
                     "heading": "§ 4-33-1001 Authority to amend. A corporation may amend its articles of incorporation at any time to add or change a provision that is requi",
@@ -6540,8 +6689,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:18:41-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:22:25-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-1003": {
                     "heading": "§ 4-33-1003 Amendment by directors and members. (a) Unless this chapter, the articles, bylaws, the members (acting pursuant to subsection (b",
@@ -6589,8 +6740,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:18:43-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:22:27-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-1004": {
                     "heading": "§ 4-33-1004 Class voting by members on amendments. (a) The members of a class in a public benefit corporation are entitled to vote as a clas",
@@ -6638,8 +6791,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:18:46-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:22:29-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-1005": {
                     "heading": "§ 4-33-1005 Articles of amendment. A corporation amending its articles shall deliver to the Secretary of State articles of amendment setting",
@@ -6687,8 +6842,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:18:48-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:22:31-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-1006": {
                     "heading": "§ 4-33-1006 Restated articles of incorporation. (a) A corporation's board of directors may restate its articles of incorporation at any time",
@@ -6736,8 +6893,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:18:50-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:22:33-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-1007": {
                     "heading": "§ 4-33-1007 Amendment pursuant to judicial reorganization. (a) A corporation's articles may be amended without board approval or approval by",
@@ -6785,8 +6944,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:18:51-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:22:34-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-1008": {
                     "heading": "§ 4-33-1008 Effect of amendment and restatement. An amendment to articles of incorporation does not affect a cause of action existing agains",
@@ -7003,8 +7164,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:19:09-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:22:36-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-1030": {
                     "heading": "§ 4-33-1030 Approval by third persons. The articles may require an amendment to the articles or bylaws to be approved in writing by a specif",
@@ -7101,8 +7264,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:19:13-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:22:39-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-1101": {
                     "heading": "§ 4-33-1101 Approval of plan of merger. (a) Subject to the limitations set forth in § 4-33-1102, two (2) or more nonprofit corporations may ",
@@ -7150,8 +7315,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:19:15-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:22:40-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-1102": {
                     "heading": "§ 4-33-1102 Limitations on mergers by public benefit or religious corporations. (a) Without the prior approval of the circuit court of the c",
@@ -7199,8 +7366,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:19:16-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:22:42-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-1103": {
                     "heading": "§ 4-33-1103 Action on plan by board, members and third persons. (a) Unless this chapter, the articles, bylaws or the board of directors or m",
@@ -7248,8 +7417,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:19:19-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:22:44-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-1104": {
                     "heading": "§ 4-33-1104 Articles of merger. After a plan of merger is approved by the board of directors, and if required by § 4-33-1103, by the members",
@@ -7297,8 +7468,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:19:20-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:22:46-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-1105": {
                     "heading": "§ 4-33-1105 Effect of merger. When a merger takes effect: (1) every other corporation party to the merger merges into the surviving corporat",
@@ -7346,8 +7519,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:19:22-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:22:47-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-1106": {
                     "heading": "§ 4-33-1106 Merger with foreign corporation. (a) Except as provided in § 4-33-1102, one (1) or more foreign nonprofit corporations may merge",
@@ -7395,8 +7570,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:19:24-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:22:49-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-1107": {
                     "heading": "§ 4-33-1107 Bequests, devises and gifts. Any bequest, devise, gift, grant, or promise contained in a will or other instrument of donation, s",
@@ -7493,8 +7670,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:19:30-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:22:51-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-1301": {
                     "heading": "§ 4-33-1301 Prohibited distributions. Except as authorized by § 4-33-1302, a corporation shall not make any distributions.",
@@ -7591,8 +7770,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:19:33-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:22:52-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-1401": {
                     "heading": "§ 4-33-1401 Dissolution by incorporators or directors and third persons. (a) A majority of the incorporators or directors of a corporation t",
@@ -7695,8 +7876,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:19:41-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:22:55-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-1404": {
                     "heading": "§ 4-33-1404 Articles of dissolution. (a) At any time after dissolution is authorized, the corporation may dissolve by delivering to the Secr",
@@ -7744,8 +7927,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:19:43-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:22:57-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-1406": {
                     "heading": "§ 4-33-1406 Effect of dissolution. (a) A dissolved corporation continues its corporate existence but may not carry on any activities except ",
@@ -7793,8 +7978,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:19:45-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:22:58-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-1407": {
                     "heading": "§ 4-33-1407 Known claims against dissolved corporation. (a) A dissolved corporation may dispose of the known claims against it by following ",
@@ -7842,8 +8029,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:19:46-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:23:00-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-1408": {
                     "heading": "§ 4-33-1408 Unknown claims against dissolved corporation. (a) At any time after dissolution is authorized, a corporation may also publish no",
@@ -7891,8 +8080,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:19:48-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:23:02-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-1420": {
                     "heading": "§ 4-33-1420 Grounds for administrative dissolution. The Secretary of State may commence a proceeding under § 4-33-1421 to administratively d",
@@ -7940,8 +8131,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:19:50-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:23:03-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-1421": {
                     "heading": "§ 4-33-1421 Procedure for and effect of administrative dissolution. (a) Upon determining that one (1) or more grounds exist under § 4-33-142",
@@ -7989,8 +8182,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:19:51-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:23:05-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-1422": {
                     "heading": "§ 4-33-1422 Reinstatement following administrative dissolution. (a) A corporation administratively dissolved under § 4-33-1421 may apply to ",
@@ -8038,8 +8233,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:19:53-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:23:06-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-1423": {
                     "heading": "§ 4-33-1423 Appeal from denial of reinstatement. (a) The Secretary of State, upon denying a corporation's application for reinstatement foll",
@@ -8087,8 +8284,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:19:55-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:23:08-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-1430": {
                     "heading": "§ 4-33-1430 Grounds for judicial dissolution. (a) The circuit court may dissolve a corporation: (1) in a proceeding by the attorney general ",
@@ -8136,8 +8335,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:19:56-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:23:10-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-1431": {
                     "heading": "§ 4-33-1431 Procedure for judicial dissolution. (a) Venue for a proceeding by the Attorney General to dissolve a corporation lies in the Pul",
@@ -8185,8 +8386,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:19:58-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:23:12-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-1432": {
                     "heading": "§ 4-33-1432 Receivership or custodianship. (a) A court in a judicial proceeding brought to dissolve a public benefit or mutual benefit corpo",
@@ -8234,8 +8437,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:20:00-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:23:14-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-1433": {
                     "heading": "§ 4-33-1433 Decree of dissolution. (a) If after a hearing the court determines that one (1) or more grounds for judicial dissolution describ",
@@ -8283,8 +8488,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:20:02-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:23:15-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-1440": {
                     "heading": "§ 4-33-1440 Deposit with Treasurer of State. Assets of a dissolved corporation that should be transferred to a creditor, claimant, or member",
@@ -8332,8 +8539,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:20:04-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:23:17-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-1501": {
                     "heading": "§ 4-33-1501 Authority to transact business required. (a) A foreign corporation may not transact business in this state until it obtains a ce",
@@ -8381,8 +8590,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:20:05-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:23:18-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-1502": {
                     "heading": "§ 4-33-1502 Consequences of transacting business without authority. (a) A foreign corporation transacting business in this state without a c",
@@ -8430,8 +8641,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:20:07-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:23:20-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-1503": {
                     "heading": "§ 4-33-1503 Application for certificate of authority. (a) A foreign corporation may apply for a certificate of authority to transact busines",
@@ -8479,8 +8692,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:20:09-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:23:22-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-1504": {
                     "heading": "§ 4-33-1504 Amended certificate of authority. (a) A foreign corporation authorized to transact business in this state must obtain an amended",
@@ -8577,8 +8792,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:20:12-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:23:23-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-1506": {
                     "heading": "§ 4-33-1506 Corporate name of foreign corporation. (a) If the corporate name of a foreign corporation does not satisfy the requirements of §",
@@ -8626,8 +8843,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:20:14-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:23:25-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-1507": {
                     "heading": "§ 4-33-1507 Registered office and registered agent of foreign corporation. Each foreign corporation authorized to transact business in this ",
@@ -8675,8 +8894,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:20:15-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:23:26-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-1509": {
                     "heading": "§ 4-33-1509 Resignation of registered agent of foreign corporation. (a) The registered agent of a foreign corporation may resign as agent by",
@@ -8724,8 +8945,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:20:17-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:23:28-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-1510": {
                     "heading": "§ 4-33-1510 Service on foreign corporation. (a) The registered agent of a foreign corporation authorized to transact business in this state ",
@@ -8773,8 +8996,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:20:19-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:23:30-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-1520": {
                     "heading": "§ 4-33-1520 Withdrawal of foreign corporation. (a) A foreign corporation authorized to transact business in this state may not withdraw from",
@@ -8822,8 +9047,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:20:20-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:23:32-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-1530": {
                     "heading": "§ 4-33-1530 Grounds for revocation. (a) The Secretary of State may commence a proceeding under § 4-33-1531 to revoke the certificate of auth",
@@ -8871,8 +9098,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:20:22-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:23:33-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-1531": {
                     "heading": "§ 4-33-1531 Procedure and effect of revocation. (a) The Secretary of State upon determining that one (1) or more grounds exist under § 4-33-",
@@ -8920,8 +9149,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:20:24-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:23:35-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-1532": {
                     "heading": "§ 4-33-1532 Appeal from revocation. (a) A foreign corporation may appeal the Secretary of State's revocation of its certificate of authority",
@@ -8969,8 +9200,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:20:25-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:23:37-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-1601": {
                     "heading": "§ 4-33-1601 Conversion to a public water authority. A corporation which meets the definition of a qualified corporation, as defined by § 4-3",
@@ -9018,8 +9251,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:20:27-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:23:38-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-1701": {
                     "heading": "§ 4-33-1701 Application to existing domestic corporations. All provisions of this chapter shall apply to all domestic corporations incorpora",
@@ -9067,8 +9302,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:20:29-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:23:40-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-1702": {
                     "heading": "§ 4-33-1702 Application to qualified foreign corporations. A foreign corporation authorized to transact business in this state on January 1,",
@@ -9116,8 +9353,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:20:31-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:23:43-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-1703": {
                     "heading": "§ 4-33-1703 Saving provisions. (a) Except as provided in subsection (b) of this section, the repeal of a statute by this chapter does not af",
@@ -9165,8 +9404,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T15:20:33-07:00"
-                    }
+                        "checked_at": "2026-10-11T18:23:44-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "4-33-1704": {
                     "heading": "§ 4-33-1704 Severability. If any provision of this chapter or its application to any person or circumstance is held invalid by a court of co",

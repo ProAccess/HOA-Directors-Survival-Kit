@@ -2,11 +2,12 @@
     "version": 1,
     "documents": {
         "https://revisor.mo.gov/main/OneSection.aspx?section=448.3-102": {
-            "read_at": "2026-10-06T18:11:41-07:00",
+            "read_at": "2026-10-11T21:36:53-07:00",
             "designation": "Mo. Rev. Stat.",
             "sections": [],
             "too_few": 1,
-            "contents_checked": true
+            "contents_checked": true,
+            "reader": 2
         },
         "https://revisor.mo.gov/main/OneSection.aspx?section=448.3-115": {
             "read_at": "2026-10-02T20:24:53-07:00",
@@ -15,23 +16,25 @@
             "too_few": 1
         },
         "https://revisor.mo.gov/main/OneSection.aspx?section=355.376": {
-            "read_at": "2026-10-06T18:11:43-07:00",
+            "read_at": "2026-10-11T21:36:55-07:00",
             "designation": "Mo. Rev. Stat.",
             "sections": [],
             "too_few": 1,
-            "contents_checked": true
+            "contents_checked": true,
+            "reader": 2
         },
         "https://revisor.mo.gov/main/OneSection.aspx?section=448.2-111": {
-            "read_at": "2026-10-06T18:11:43-07:00",
+            "read_at": "2026-10-11T21:36:55-07:00",
             "designation": "Mo. Rev. Stat.",
             "sections": [],
             "too_few": 1,
-            "contents_checked": true
+            "contents_checked": true,
+            "reader": 2
         },
         "https://revisor.mo.gov/main/PageSelect.aspx?chapter=448": {
             "kind": "contents",
             "designation": "Mo. Rev. Stat.",
-            "read_at": "2026-10-06T18:11:59-07:00",
+            "read_at": "2026-10-11T21:36:57-07:00",
             "contents": {
                 "448.1-101": {
                     "title": "Short title. (8/28/1983)",
@@ -3283,6 +3286,57 @@
                 }
             },
             "sections": {
+                "448.2-107": {
+                    "heading": "448.2-107. Allocation of common element interests, votes, and common expense liabilities. - 1. The declaration shall allocate a fraction or ",
+                    "text_hash": "f7cb4d7ab17e7e1b7222b5cf3376c6a3cc9e2230",
+                    "words": 313,
+                    "first_seen": "2026-10-06T18:11:59-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:36:57-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
                 "448.1-113": {
                     "heading": "448.1-113. Obligation of good faith. - Every contract or duty governed by sections 448.1-101 to 448.4-120 imposes an obligation of good fait",
                     "text_hash": "117727da8a14af0c1f7680752c3a17f90a6420cb",
@@ -3330,55 +3384,6 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-06T18:11:59-07:00"
-                    }
-                },
-                "448.2-107": {
-                    "heading": "448.2-107. Allocation of common element interests, votes, and common expense liabilities. - 1. The declaration shall allocate a fraction or ",
-                    "text_hash": "f7cb4d7ab17e7e1b7222b5cf3376c6a3cc9e2230",
-                    "words": 313,
-                    "first_seen": "2026-10-06T18:11:59-07:00",
-                    "examined": [
-                        "architectural/appeal_rights",
-                        "architectural/approval_authority",
-                        "architectural/decision_timeline",
-                        "assessments/general_and_notices",
-                        "assessments/regular_assessment_procedures",
-                        "assessments/special_assessment_procedures",
-                        "corp_structure/entity_type",
-                        "corp_structure/governing_hierarchy",
-                        "corp_structure/quasi_government",
-                        "disclosures/general_disclosures",
-                        "disclosures/resale_disclosure",
-                        "election/ballot_requirements",
-                        "election/candidate_eligibility",
-                        "election/inspector",
-                        "election/quorum",
-                        "election/timeline",
-                        "enforcement/adrs",
-                        "enforcement/due_process",
-                        "enforcement/fine_schedule",
-                        "enforcement/idrs",
-                        "fiduciary/business_judgment",
-                        "fiduciary/due_diligence",
-                        "fiduciary/duty_of_loyalty",
-                        "fiduciary/liability_exposure",
-                        "fiduciary/standard_of_care",
-                        "meetings/executive_session",
-                        "meetings/member_participation",
-                        "meetings/minutes_requirement",
-                        "meetings/notice_requirement",
-                        "meetings/virtual_meetings",
-                        "reserves/disclosures",
-                        "reserves/funding_standard",
-                        "reserves/study_requirement",
-                        "rules/amendment_procedures",
-                        "rules/enforcement_consistency"
-                    ],
-                    "topics": [],
-                    "page": {
-                        "contains": true,
-                        "reason": "",
-                        "checked_at": "2026-10-06T18:12:03-07:00"
                     }
                 },
                 "448.3-102": {

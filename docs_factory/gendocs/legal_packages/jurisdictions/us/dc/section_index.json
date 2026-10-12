@@ -3,7 +3,7 @@
     "documents": {
         "https://www.whitefordlaw.com/files/2025FinalDCStatuteWTOC.pdf": {
             "designation": "D.C. Code",
-            "read_at": "2026-10-02T13:18:34-07:00",
+            "read_at": "2026-10-11T21:02:20-07:00",
             "sections": {
                 "42-1902.01": {
                     "heading": "§ 42-1902.01. Creation of condominiums; recordation of instruments; plats; contiguity of units. No condominium shall come into existence exc",
@@ -51,8 +51,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:18:35-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:02:20-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "42-1902.02": {
                     "heading": "§ 42-1902.02. Release of liens prior to conveyance of first unit; exemption; liens for labor or material applied to individual units or comm",
@@ -100,8 +102,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:18:36-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:02:23-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "42-1902.03": {
                     "heading": "§ 42-1902.03. Description of condominium units; undivided interest in common elements automatically included. After the creation of the cond",
@@ -149,8 +153,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:18:38-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:02:24-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "42-1902.04": {
                     "heading": "§ 42-1902.04. Declaration, bylaws and amendments of each to be executed by owners and lessees. The declaration and bylaws, and any amendment",
@@ -198,8 +204,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:18:39-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:02:26-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "42-1902.06": {
                     "heading": "§ 42-1902.06. Construction of terms in instruments; designation of unit boundaries; division of property within and without unit boundary; c",
@@ -247,8 +255,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:18:41-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:02:27-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "42-1902.07": {
                     "heading": "§ 42-1902.07. Instruments construed together and incorporate one another; when conflict arises. The condominium instruments shall be constru",
@@ -356,8 +366,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:18:47-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:02:28-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "42-1902.10": {
                     "heading": "§ 42-1902.10. Contents of declaration; where condominium contains convertible land; expandable, contractable and leasehold condominiums; eas",
@@ -405,8 +417,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:18:48-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:02:31-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "42-1902.11": {
                     "heading": "§ 42-1902.11. Allocation of interests in common elements; proportionate or equal shares; statement in declaration; no alteration nor disposi",
@@ -454,8 +468,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:18:50-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:02:33-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "42-1902.12": {
                     "heading": "§ 42-1902.12. Allocation where condominium expandable or contains convertible land; reallocation following addition of land; where all conve",
@@ -503,8 +519,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:18:51-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:02:35-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "42-1902.13": {
                     "heading": "§ 42-1902.13. Assignments of limited common elements; method of reassignment; amendment of instruments and recordation thereof. (a) All assi",
@@ -552,8 +570,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:18:53-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:02:36-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "42-1902.14": {
                     "heading": "§ 42-1902.14. Recordation of plat and plans; contents; certification; when new plat, survey, and recordation necessary; provisions applicabl",
@@ -601,8 +621,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:18:54-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:02:38-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "42-1902.17": {
                     "heading": "§ 42-1902.17. Conversion of convertible lands; recordation of appropriate instruments; character of convertible land; tax liability; time li",
@@ -650,8 +672,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:18:55-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:02:39-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "42-1902.18": {
                     "heading": "§ 42-1902.18. Conversion of convertible spaces; amendment of declaration and bylaws; recordation; status of convertible space not converted.",
@@ -699,8 +723,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:18:56-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:02:41-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "42-1902.19": {
                     "heading": "§ 42-1902.19. Expansion of condominiums; amendment of declaration; recordation; reallocation of interests in common elements. No condominium",
@@ -748,8 +774,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:18:57-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:02:42-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "42-1902.21": {
                     "heading": "§ 42-1902.21. Declarant’s easement over common elements for purpose of improvements, etc. Subject to any restrictions and limitations the co",
@@ -846,8 +874,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:19:00-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:02:44-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "42-1902.23": {
                     "heading": "§ 42-1902.23. Representations or commitments relating to additional or withdrawable land; declarant’s obligation to complete or begin improv",
@@ -895,8 +925,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:19:01-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:02:46-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "42-1902.24": {
                     "heading": "§ 42-1902.24. Improvements or alterations within unit; exterior appearance not to be changed; merger of adjoining units. (a) Except to the e",
@@ -999,8 +1031,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:19:05-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:02:48-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "42-1902.26": {
                     "heading": "42-1902.26. Section 42-1902.26 shall apply only to such subdivisions of units as are intended to result in the creation of 2 or more units i",
@@ -1048,8 +1082,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:19:06-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:02:49-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "42-1902.29": {
                     "heading": "§ 42-1902.29. Condominium lease; recordation; terms; leasehold payments; increases; sale or assignation; offer to unit owners’ association; ",
@@ -1097,8 +1133,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:19:07-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:02:51-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "42-1902.30": {
                     "heading": "§ 42-1902.30. Transfer of special declarant rights. (a) A special declarant right created or reserved under this chapter may not be transfer",
@@ -1146,8 +1184,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:19:09-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:02:52-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "42-1903.01": {
                     "heading": "§ 42-1903.01. Bylaws; recordation; unit owners’ association and executive board thereof; powers and duties; officers; amendment and contents",
@@ -1191,12 +1231,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "corp_structure/entity_type": {
+                            "verdict": "proposed",
+                            "reason": "Provides that the unit owners' association is established through recorded bylaws for self-government and may be incorporated.",
+                            "at": "2026-10-11T21:02:57-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:19:10-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:02:54-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "42-1903.02": {
                     "heading": "§ 42-1903.02. Control by declarant; limitations; contracts entered on behalf of unit owners; declarant to act where owners’ association or o",
@@ -1240,12 +1288,30 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "fiduciary/duty_of_loyalty": {
+                            "verdict": "yes",
+                            "reason": "Section 42-1903.02(b) restricts contracts and leases between the association and the declarant or its affiliates during declarant control, limiting their term, allowing termination on 90 days' notice, and requiring other contracts to be bona fide and commercially reasonable. These are self-dealing and conflict-of-interest safeguards, though limited to the declarant-control context.",
+                            "at": "2026-10-11T21:03:04-07:00",
+                            "admission": {
+                                "ok": true,
+                                "at": "2026-10-11T21:04:17-07:00",
+                                "reason": ""
+                            }
+                        },
+                        "election/timeline": {
+                            "verdict": "no",
+                            "reason": "The section covers declarant control of the unit owners' association, contract limits, and when owners elect board members after units are conveyed. It does not set election notice requirements or a preparation timeline.",
+                            "at": "2026-10-11T21:03:05-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:19:11-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:02:57-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "42-1903.05": {
                     "heading": "§ 42-1903.05. Allocation of votes within unit owners’ association; vote where more than 1 owner of unit; proxies; majority; provisions not a",
@@ -1348,8 +1414,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:19:16-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:03:05-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "42-1903.08": {
                     "heading": "§ 42-1903.08. Unit owners’ associations; powers and rights; deemed attorney-in-fact to grant and accept beneficial easements. (a) Except to ",
@@ -1752,8 +1820,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:19:37-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:03:08-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "42-1903.18": {
                     "heading": "§ 42-1903.18. Master associations - Authorization; powers; rights and responsibilities of unit owners; election of executive board. (a) If t",
@@ -1856,8 +1926,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:19:42-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:03:10-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "42-1904.02": {
                     "heading": "§ 42-1904.02. No offer or disposition of unit prior to registration; current public offering statement; right of cancellation by purchaser; ",
@@ -1901,12 +1973,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "Requires the declarant to deliver a current public offering statement by disposition and gives the purchaser a 15-day cancellation right, with declarant liability for false or misleading statements.",
+                            "at": "2026-10-11T21:03:15-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:19:44-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:03:11-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "42-1904.03": {
                     "heading": "§ 42-1904.03. Application for registration; contents; later registration of additional units; availability for public inspection; fee to be ",
@@ -1954,8 +2034,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:19:47-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:03:15-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "42-1904.04": {
                     "heading": "§ 42-1904.04. Public offering statement; form prescribed by Mayor; contents; use in promotions; material change in information and amendment",
@@ -2068,8 +2150,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:19:52-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:03:16-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "42-1904.08": {
                     "heading": "§ 42-1904.08. Conversion condominiums; additional contents of public offering statement; notice of intent to convert; tenant’s and subtenant",
@@ -2172,8 +2256,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:19:59-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:03:19-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "42-1904.10": {
                     "heading": "§ 42-1904.10. Copies of documents to be furnished to purchaser by declarant; Department of Housing and Community Development website publica",
@@ -2217,12 +2303,30 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "The declarant must give each purchaser exact copies of the recorded declaration, bylaws and Bill of Rights and Responsibilities within 10 days of recordation, and the Bill of Rights must be posted on the DHCD website.",
+                            "at": "2026-10-11T21:03:31-07:00"
+                        },
+                        "meetings/member_participation": {
+                            "verdict": "yes",
+                            "reason": "The fetched section contains the Condominium Association Bill of Rights, which states owners' rights to attend and participate in association meetings, observe open meetings, and comment on any matter at regular meetings. This addresses member participation at open meetings, though it restates rights found in § 42-1903.03 rather than creating them.",
+                            "at": "2026-10-11T21:03:33-07:00",
+                            "admission": {
+                                "ok": true,
+                                "at": "2026-10-11T21:04:17-07:00",
+                                "reason": ""
+                            }
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:20:00-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:03:21-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "42-1904.11": {
                     "heading": "§ 42-1904.11. Resale by unit owner; seller to obtain appropriate statements from association and furnish to purchaser; scope of provisions. ",
@@ -2340,8 +2444,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:20:10-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:03:33-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "42-1904.14": {
                     "heading": "§ 42-1904.14. Cease and desist and affirmative action orders; temporary cease and desist orders; prior notice thereof. (a) If the Mayor dete",
@@ -2389,8 +2495,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:20:12-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:03:35-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "42-1904.15": {
                     "heading": "§ 42-1904.15. Revocation of registration; notice; hearing; written finding of fact; cease and desist order as alternative. (a)(1) A registra",
@@ -2438,8 +2546,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:20:13-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:03:37-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "42-1901.01": {
                     "heading": "§ 42-1901.01. Applicability of chapter; corresponding terms; supersedure of prior law. (a) This chapter shall apply to all condominiums crea",
@@ -2483,12 +2593,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "corp_structure/governing_hierarchy": {
+                            "verdict": "proposed",
+                            "reason": "Sets how the chapter relates to condominium instruments: later-effective chapter provisions and amendments do not invalidate existing instrument provisions, and pre-1977 instruments and amendments remain valid if they meet the stated conditions.",
+                            "at": "2026-10-11T21:03:42-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:20:14-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:03:38-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "42-1901.02": {
                     "heading": "§ 42-1901.02. Definitions. For the purposes of this chapter: (1) \"Child development facility\" shall have the same meaning as provided in § 7",
@@ -2536,8 +2654,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:20:17-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:03:42-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "42-1901.03": {
                     "heading": "§ 42-1901.03. Separate titles. Each condominium unit shall constitute for all purposes a separate parcel of real estate, distinct from all o",
@@ -2634,8 +2754,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:20:20-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:03:43-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "42-1901.05": {
                     "heading": "§ 42-1901.05. Ordinances and regulations. No zoning or other land use ordinance or regulation shall prohibit condominiums as such by reason ",
@@ -2683,8 +2805,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:20:21-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:03:46-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "42-1901.06": {
                     "heading": "§ 42-1901.06. Eminent domain. (a) If any portion of the common elements is taken by eminent domain, the award therefor shall be allocated to",
@@ -2732,8 +2856,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:20:23-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:03:48-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "42-1901.06a": {
                     "heading": "§ 42-1901.06a. Child development facilities. (a)(1) No condominium instrument that is entered into, amended, or recorded after November 11, ",
@@ -2934,8 +3060,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:20:30-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:03:50-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "42-1902.09": {
                     "heading": "§ 42-1902.09. Compliance with condominium chapter and instruments. (a) Any lack of compliance with this chapter or with any lawful provision",
@@ -3092,8 +3220,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:20:37-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:03:51-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "42-1902.20": {
                     "heading": "§ 42-1902.20. Contraction of the Condominium. (a) Except as provided in subsection (b) of this section, a condominium shall be allowed to co",
@@ -3141,8 +3271,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:20:38-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:03:53-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "42-1902.27": {
                     "heading": "§ 42-1902.27. Amendment of instruments. (a) If there is no unit owner other than the declarant, the declarant may unilaterally amend the con",
@@ -3186,12 +3318,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "rules/amendment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Sets the procedure and vote needed to amend the condominium instruments (2/3 owner agreement, recording and execution by an officer, a 1-year limit on challenges, and limits on what an amendment may change).",
+                            "at": "2026-10-11T21:03:59-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:20:39-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:03:55-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "42-1902.28": {
                     "heading": "§ 42-1902.28. Termination of condominium. (a) If there is no unit owner other than the declarant, the declarant may unilaterally terminate t",
@@ -3239,8 +3379,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:20:41-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:03:59-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "42-1903.03": {
                     "heading": "§ 42-1903.03. Meetings; electronic notice. (a) Meetings of the unit owners’ association shall be held in accordance with the provisions of t",
@@ -3483,8 +3625,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:20:55-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:04:00-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "42-1903.10": {
                     "heading": "§ 42-1903.10. Insurance obtained by association; notice to unit owners. (a) When any insurance policy has been obtained by or on behalf of t",
@@ -3701,8 +3845,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:21:05-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:04:02-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "42-1903.19": {
                     "heading": "§ 42-1903.19. Merger or consolidation of condominiums. (a) Any 2 or more condominiums, by agreement of the unit owners as provided in subsec",
@@ -3750,8 +3896,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:21:07-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:04:04-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "42-1903.20": {
                     "heading": "§ 42-1903.20. Conveyance or encumbrance of common elements. (a) A portion of the common elements may be conveyed or subjected to a security ",
@@ -3799,8 +3947,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:21:09-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:04:06-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "42-1904.01": {
                     "heading": "§ 42-1904.01. Exemptions. Unless the method of offer or disposition is adopted for the purpose of evasion of this chapter, the provisions of",
@@ -3848,8 +3998,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:21:11-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:04:07-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "42-1904.05": {
                     "heading": "§ 42-1904.05. Application for registration - Investigation by Mayor upon receipt. Upon receipt of an application for registration in proper ",
@@ -3897,8 +4049,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:21:13-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:04:09-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "42-1904.07": {
                     "heading": "§ 42-1904.07. Registration; annual updating report by declarant; termination. The declarant shall, during any period of control of the condo",
@@ -3946,8 +4100,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:21:14-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:04:11-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "42-1904.13": {
                     "heading": "§ 42-1904.13. Investigations and proceedings; powers of Mayor; enforcement through courts. (a) The Mayor may make necessary public or privat",
@@ -3995,8 +4151,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:21:15-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:04:13-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "42-1904.16": {
                     "heading": "§ 42-1904.16. Judicial review of mayoral actions. Proceedings for judicial review of mayoral actions shall be subject to and be in accordanc",
@@ -4093,8 +4251,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-02T13:21:18-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:04:15-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "42-1904.18": {
                     "heading": "§ 42-1904.18. Severability. If any provision of this chapter, or any paragraph, section, sentence, clause, phrase or word or the application",

@@ -2,43 +2,48 @@
     "version": 1,
     "documents": {
         "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-118.html": {
-            "read_at": "2026-10-06T18:46:19-07:00",
+            "read_at": "2026-10-11T21:45:58-07:00",
             "designation": "N.C. Gen. Stat.",
             "sections": [],
             "too_few": 1,
-            "contents_checked": true
+            "contents_checked": true,
+            "reader": 2
         },
         "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-103.html": {
-            "read_at": "2026-10-06T18:46:19-07:00",
+            "read_at": "2026-10-11T21:45:59-07:00",
             "designation": "N.C. Gen. Stat.",
             "sections": [],
             "too_few": 1,
-            "contents_checked": true
+            "contents_checked": true,
+            "reader": 2
         },
         "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-103.html": {
-            "read_at": "2026-10-06T18:46:20-07:00",
+            "read_at": "2026-10-11T21:45:59-07:00",
             "designation": "N.C. Gen. Stat.",
             "sections": [],
             "too_few": 1,
-            "contents_checked": true
+            "contents_checked": true,
+            "reader": 2
         },
         "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-108.html": {
-            "read_at": "2026-10-06T18:46:20-07:00",
+            "read_at": "2026-10-11T21:45:57-07:00",
             "designation": "N.C. Gen. Stat.",
             "sections": [],
             "too_few": 1,
-            "contents_checked": true
+            "contents_checked": true,
+            "reader": 2
         },
         "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-102.html": {
-            "read_at": "2026-10-06T18:46:21-07:00",
+            "read_at": "2026-10-11T21:46:00-07:00",
             "designation": "N.C. Gen. Stat.",
             "sections": [],
             "too_few": 1,
-            "contents_checked": true
+            "contents_checked": true,
+            "reader": 2
         },
         "https://www.ncleg.gov/EnactedLegislation/Statutes/PDF/ByChapter/Chapter_47F.pdf": {
             "designation": "N.C. Gen. Stat.",
-            "read_at": "2026-10-06T18:46:22-07:00",
+            "read_at": "2026-10-11T21:47:35-07:00",
             "sections": {
                 "47F-1-101": {
                     "heading": "§ 47F-1-101. Short title. This Chapter shall be known and may be cited as the North Carolina Planned Community Act. (1998-199, s. 1.)",
@@ -135,8 +140,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:46:24-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:47:35-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47F-1-103": {
                     "heading": "§ 47F-1-103. Definitions. In the declaration and bylaws, unless specifically provided otherwise or the context otherwise requires, and in th",
@@ -184,8 +191,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:46:26-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:47:37-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47F-1-104": {
                     "heading": "§ 47F-1-104. Variation. (a) Except as specifically provided in specific sections of this Chapter, the provisions of this Chapter may not be ",
@@ -337,8 +346,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:46:33-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:47:39-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47F-1-107": {
                     "heading": "§ 47F-1-107. Eminent domain. (a) If a lot is acquired by eminent domain, or if part of a lot is acquired by eminent domain leaving the lot o",
@@ -386,8 +397,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:46:35-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:47:41-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47F-1-108": {
                     "heading": "§ 47F-1-108. Supplemental general principles of law applicable. The principles of law and equity as well as other North Carolina statutes (i",
@@ -637,8 +650,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:46:46-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:47:42-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47F-2-118": {
                     "heading": "§ 47F-2-118. Termination of planned community. (a) Except in the case of taking of all the lots by eminent domain (G.S. 47F-1-107), a planne",
@@ -686,8 +701,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:46:48-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:47:45-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47F-2-119": {
                     "heading": "§ 47F-2-119. Reserved for future codification purposes. NC General Statutes - Chapter 47F 7",
@@ -833,8 +850,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:46:55-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:47:47-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47F-3-101": {
                     "heading": "§ 47F-3-101. Organization of owners' association. A lot owners' association shall be incorporated no later than the date the first lot in th",
@@ -933,12 +952,45 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "enforcement/due_process": {
+                            "verdict": "proposed",
+                            "reason": "Fines and suspension of privileges may be imposed only after notice and an opportunity to be heard.",
+                            "at": "2026-10-11T21:47:52-07:00"
+                        },
+                        "enforcement/fine_schedule": {
+                            "verdict": "proposed",
+                            "reason": "Fines must be reasonable, and late charges are capped at the greater of $20 per month or 10% of the unpaid installment.",
+                            "at": "2026-10-11T21:47:52-07:00"
+                        },
+                        "rules/amendment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "The association may adopt and amend bylaws and rules and regulations.",
+                            "at": "2026-10-11T21:47:52-07:00"
+                        },
+                        "assessments/regular_assessment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "The association may adopt and amend budgets and collect common expense assessments from lot owners.",
+                            "at": "2026-10-11T21:47:52-07:00"
+                        },
+                        "disclosures/resale_disclosure": {
+                            "verdict": "proposed",
+                            "reason": "Statements of unpaid assessments must be furnished within 10 business days, with fees capped at $200 plus a $100 expedite fee.",
+                            "at": "2026-10-11T21:47:52-07:00"
+                        },
+                        "fiduciary/liability_exposure": {
+                            "verdict": "proposed",
+                            "reason": "The association may indemnify its officers, directors and agents and maintain liability insurance for them.",
+                            "at": "2026-10-11T21:47:52-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:46:59-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:47:48-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47F-3-103": {
                     "heading": "§ 47F-3-103. Executive board members and officers. (a) Except as provided in the declaration, in the bylaws, in subsection (b) of this secti",
@@ -982,12 +1034,40 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "fiduciary/standard_of_care": {
+                            "verdict": "proposed",
+                            "reason": "Requires officers and board members to act in good faith and according to the nonprofit corporation standards in G.S. 55A-8-42 and 55A-8-30.",
+                            "at": "2026-10-11T21:47:55-07:00"
+                        },
+                        "assessments/regular_assessment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Sets the budget process: summary and notice within 30 days of adoption, a ratification meeting 10 to 60 days after mailing, no quorum required, rejection by a majority of all owners, and continuation of the last budget if rejected.",
+                            "at": "2026-10-11T21:47:55-07:00"
+                        },
+                        "election/quorum": {
+                            "verdict": "proposed",
+                            "reason": "Removal of a board member requires a majority of those present at a meeting with a quorum, and budget ratification meetings need no quorum.",
+                            "at": "2026-10-11T21:47:55-07:00"
+                        },
+                        "election/candidate_eligibility": {
+                            "verdict": "proposed",
+                            "reason": "Requires an elected board of at least three members, a majority of whom must be lot owners.",
+                            "at": "2026-10-11T21:47:55-07:00"
+                        },
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "Requires the association to publish names and addresses of officers and board members within 30 days of their election and to give owners a budget summary.",
+                            "at": "2026-10-11T21:47:55-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:47:59-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:47:52-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47F-3-104": {
                     "heading": "§ 47F-3-104. Transfer of special declarant rights. (a) No special declarant right (G.S. 47F-1-103(28)) defined under this Chapter may be tra",
@@ -1035,8 +1115,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:48:02-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:47:55-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47F-3-105": {
                     "heading": "§ 47F-3-105. Termination of contracts and leases of declarant. If entered into before the executive board elected by the lot owners pursuant",
@@ -1478,8 +1560,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:48:21-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:47:57-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47F-3-111": {
                     "heading": "§ 47F-3-111. Tort and contract liability. (a) Neither the association nor any lot owner except the declarant is liable for that declarant's ",
@@ -1523,12 +1607,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "fiduciary/liability_exposure": {
+                            "verdict": "proposed",
+                            "reason": "Shields lot owners from liability for the declarant's torts and requires actions over association wrongs to be brought against the association, not individual lot owners.",
+                            "at": "2026-10-11T21:48:03-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:48:22-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:47:59-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47F-3-112": {
                     "heading": "§ 47F-3-112. Conveyance or encumbrance of common elements. (a) Portions of the common elements may be conveyed or subjected to a security in",
@@ -1576,8 +1668,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:48:26-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:48:03-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47F-3-113": {
                     "heading": "§ 47F-3-113. Insurance. (a) Commencing not later than the time of the first conveyance of a lot to a person other than a declarant, the asso",
@@ -1621,12 +1715,20 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "The association must promptly notify all lot owners if required insurance is not reasonably available, and insurers must give certificates of insurance to lot owners on written request.",
+                            "at": "2026-10-11T21:48:08-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:48:28-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:48:05-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47F-3-114": {
                     "heading": "§ 47F-3-114. Surplus funds. Unless otherwise provided in the declaration, any surplus funds of the association remaining after payment of or",
@@ -1903,8 +2005,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:48:49-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:48:08-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47F-3-120": {
                     "heading": "§ 47F-3-120. Declaration limits on attorneys' fees. Except as provided in G.S. 47F-3-116, in an action to enforce provisions of the articles",
@@ -2001,8 +2105,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:48:53-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:48:10-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47F-3-122": {
                     "heading": "§ 47F-3-122. Irrigation of landscaping. Notwithstanding any provision in any declaration of covenants, no requirement to irrigate landscapin",
@@ -2046,12 +2152,25 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "enforcement/fine_schedule": {
+                            "verdict": "proposed",
+                            "reason": "Bars the association from fining or penalizing owners for irrigation violations during a designated drought unless the covenant authorizes fines, and for post-2008 covenants requires the authorization in bold capitals on the first page.",
+                            "at": "2026-10-11T21:48:17-07:00"
+                        },
+                        "corp_structure/governing_hierarchy": {
+                            "verdict": "proposed",
+                            "reason": "Provides that, notwithstanding any declaration provision, irrigation requirements cannot be construed to require watering during drought water-conservation measures, so the statute overrides the covenants.",
+                            "at": "2026-10-11T21:48:17-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:48:54-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:48:13-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 }
             }
         },
@@ -5800,7 +5919,7 @@
         },
         "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/ByChapter/Chapter_47A.html": {
             "designation": "N.C. Gen. Stat.",
-            "read_at": "2026-10-06T18:59:43-07:00",
+            "read_at": "2026-10-11T21:48:18-07:00",
             "sections": {
                 "47A-1": {
                     "heading": "§ 47A-1. Short title. This Article shall be known as the \"Unit Ownership Act.\" (1963, c. 685, s. 1; 1983, c. 624, s. 2.)",
@@ -5897,8 +6016,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:59:45-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:48:19-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47A-3": {
                     "heading": "§ 47A-3. Definitions. Unless it is plainly evident from the context that a different meaning is intended, as used herein: (1) \"Association o",
@@ -5946,8 +6067,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:59:46-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:48:21-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47A-4": {
                     "heading": "§ 47A-4. Property subject to Article. This Article shall be applicable only to property, the full owner or all of the owners of which submit",
@@ -6044,8 +6167,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:59:50-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:48:23-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47A-6": {
                     "heading": "§ 47A-6. Undivided interests in common areas and facilities; ratio fixed in declaration; conveyance with unit. (a) Each unit owner shall be ",
@@ -6093,8 +6218,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:59:51-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:48:25-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47A-7": {
                     "heading": "§ 47A-7. Common areas and facilities not subject to partition or division. The common areas and facilities shall remain undivided and no uni",
@@ -6240,8 +6367,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:59:56-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:48:26-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47A-10": {
                     "heading": "§ 47A-10. Compliance with bylaws, regulations and covenants; damages; injunctions. Each unit owner shall comply strictly with the bylaws and",
@@ -6289,8 +6418,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T18:59:57-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:48:28-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47A-11": {
                     "heading": "§ 47A-11. Unit owners not to jeopardize safety of property or impair easements. No unit owner shall do any work which would jeopardize the s",
@@ -6442,8 +6573,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T19:00:04-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:48:31-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47A-14.1": {
                     "heading": "§ 47A-14.1. Deeds conveying units. (a) Any conveyance of a condominium unit executed on or after October 1, 1981, which complies with the ge",
@@ -6540,8 +6673,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T19:00:07-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:48:32-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47A-16": {
                     "heading": "§ 47A-16. Termination of unit ownership; consent of lienholders; recordation of instruments. (a) All of the unit owners may remove a propert",
@@ -6589,8 +6724,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T19:00:09-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:48:34-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47A-17": {
                     "heading": "§ 47A-17. Termination of unit ownership; no bar to reestablishment. The removal provided for in G.S. 47A-16 shall in no way bar the subseque",
@@ -6862,8 +6999,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T19:00:20-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:48:36-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47A-22": {
                     "heading": "§ 47A-22. Liens for unpaid common expenses; recordation; priorities; foreclosure. (a) Any sum assessed by the association of unit owners for",
@@ -6911,8 +7050,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T19:00:22-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:48:38-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47A-23": {
                     "heading": "§ 47A-23. Liability of grantor and grantee of unit for unpaid common expenses. The grantee of a unit shall be jointly and severally liable w",
@@ -7020,8 +7161,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T19:00:27-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:48:41-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47A-25": {
                     "heading": "§ 47A-25. Damage to or destruction of property; repair or restoration; partition sale on resolution not to restore. Except as hereinafter pr",
@@ -7124,8 +7267,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T19:00:32-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:48:42-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47A-27": {
                     "heading": "§ 47A-27. Zoning regulations governing condominium projects. Whenever they deem it proper, the planning and zoning commission of any county ",
@@ -7222,8 +7367,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T19:00:35-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:48:44-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47A-34": {
                     "heading": "§ 47A-34. Definitions. The definitions set out in G.S. 47A-3 also apply to this Article. As used in this Article, unless the context require",
@@ -7271,8 +7418,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T19:00:38-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:48:47-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47A-35": {
                     "heading": "§ 47A-35. Offering statement. An offering statement must contain or fully and accurately disclose: (1) The name and principal address of the",
@@ -7375,8 +7524,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T19:00:43-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:48:48-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "47A-37": {
                     "heading": "§ 47A-37. Applicability. This Article applies to condominiums of five or more units created on or after January 1, 1984. (1983, c. 624, s. 1",
@@ -7431,7 +7582,7 @@
         },
         "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/ByArticle/Chapter_55A/Article_1.html": {
             "designation": "N.C. Gen. Stat.",
-            "read_at": "2026-10-06T19:00:47-07:00",
+            "read_at": "2026-10-11T21:48:51-07:00",
             "sections": {
                 "55A-1-01": {
                     "heading": "§ 55A-1-01. Short title.This Chapter shall be known and may be cited as the \"North Carolina Nonprofit Corporation Act\". (1993, c. 398, s. 1.",
@@ -7528,8 +7679,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T19:00:49-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:48:51-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "55A-1-30": {
                     "heading": "§ 55A-1-30. Powers.The Secretary of State has the power reasonably necessary to perform the duties required of the Secretary of State by thi",
@@ -7577,8 +7730,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T19:00:50-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:48:54-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "55A-1-40": {
                     "heading": "§ 55A-1-40. Chapter definitions.In this Chapter unless otherwise specifically provided:(1) \"Articles of incorporation\" include amended and r",
@@ -7626,8 +7781,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T19:00:52-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:48:56-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "55A-1-50": {
                     "heading": "§ 55A-1-50. Private Foundations.Except where otherwise determined by a court of competent jurisdiction, a corporation that is a private foun",
@@ -7675,8 +7832,10 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T19:00:54-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:48:58-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 },
                 "55A-1-60": {
                     "heading": "§ 55A-1-60. Judicial relief.(a) If for any reason it is impracticable for any corporation to call or conduct a meeting of its members, deleg",
@@ -7779,24 +7938,2162 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-06T19:01:00-07:00"
-                    }
+                        "checked_at": "2026-10-11T21:49:01-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
                 }
             }
         },
         "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-118.html": {
-            "read_at": "2026-10-06T22:19:25-07:00",
+            "read_at": "2026-10-11T21:45:58-07:00",
             "designation": "N.C. Gen. Stat.",
             "sections": [],
             "too_few": 1,
-            "contents_checked": true
+            "contents_checked": true,
+            "reader": 2
         },
         "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-102.html": {
-            "read_at": "2026-10-06T22:19:25-07:00",
+            "read_at": "2026-10-11T21:45:58-07:00",
             "designation": "N.C. Gen. Stat.",
             "sections": [],
             "too_few": 1,
-            "contents_checked": true
+            "contents_checked": true,
+            "reader": 2
+        },
+        "https://www.ncleg.gov/EnactedLegislation/Statutes/PDF/ByChapter/Chapter_47C.pdf": {
+            "designation": "N.C. Gen. Stat.",
+            "read_at": "2026-10-11T21:46:01-07:00",
+            "sections": {
+                "47C-1-103": {
+                    "heading": "§ 47C-1-103. Definitions. In the declaration and bylaws, unless specifically provided otherwise or the context otherwise requires, and in th",
+                    "text_hash": "d341149734309ba057b699ce7992187ff412659f",
+                    "words": 1206,
+                    "first_seen": "2026-10-11T21:46:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:46:02-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "47C-1-105": {
+                    "heading": "§ 47C-1-105. Separate titles and taxation. (a) If there is any unit owner other than a declarant, each unit that has been created, together ",
+                    "text_hash": "9e9c1f7e8f8acae5eb6e719a655a69380b286b62",
+                    "words": 191,
+                    "first_seen": "2026-10-11T21:46:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:46:04-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "47C-1-106": {
+                    "heading": "§ 47C-1-106. Applicability of local ordinances, regulations, and building codes. NC General Statutes - Chapter 47C 4 A zoning, subdivision, ",
+                    "text_hash": "d6eef160b82cdb19ba79e88ad3d9c70c3460bbfd",
+                    "words": 114,
+                    "first_seen": "2026-10-11T21:46:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:46:06-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "47C-1-107": {
+                    "heading": "§ 47C-1-107. Eminent domain. (a) If a unit is acquired by eminent domain, or if part of a unit is acquired by eminent domain leaving the uni",
+                    "text_hash": "adc8f26d351d7ab09025a173351d020f0036b8f5",
+                    "words": 382,
+                    "first_seen": "2026-10-11T21:46:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:46:08-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "47C-1-110": {
+                    "heading": "§ 47C-1-110. Substantial compliance and marketability. In all instances where a declarant intended to establish on the declarant's property ",
+                    "text_hash": "b923ffd2bff3e77fade1e4598957c0205f7a2e48",
+                    "words": 118,
+                    "first_seen": "2026-10-11T21:46:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:46:10-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "47C-2-101": {
+                    "heading": "§ 47C-2-101. Execution and recordation of declaration. (a) A declaration creating a condominium shall be executed in the same manner as a de",
+                    "text_hash": "3ee40b22c2f29b1557418b926d410ca6e7d3a55d",
+                    "words": 208,
+                    "first_seen": "2026-10-11T21:46:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:46:12-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "47C-2-102": {
+                    "heading": "47C-2-102(2) and (4) need not be shown, except for decks, stoops, porches, balconies, and patios. (8) A legally sufficient description of an",
+                    "text_hash": "abdbf9d75360a0e659c8dc891af4e8493f74ce83",
+                    "words": 259,
+                    "first_seen": "2026-10-11T21:46:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:46:14-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "47C-2-105": {
+                    "heading": "§ 47C-2-105. Contents of declaration. (a) The declaration for a condominium must contain all of the following: (1) The name of the condomini",
+                    "text_hash": "9a1a09dee35e1505f7da63a265722be252ac19e0",
+                    "words": 780,
+                    "first_seen": "2026-10-11T21:46:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:46:16-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "47C-2-107": {
+                    "heading": "§ 47C-2-107. Allocation of common element, interests, votes, and common expense liabilities. (a) The declaration shall allocate a fraction o",
+                    "text_hash": "df2414efd9be8fe3cdd35bb32d9717e59e981cfb",
+                    "words": 413,
+                    "first_seen": "2026-10-11T21:46:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:46:19-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "47C-2-106": {
+                    "heading": "§ 47C-2-106. Leasehold condominiums. (a) Any lease, or a memorandum thereof, the expiration or termination of which may terminate the condom",
+                    "text_hash": "86346dc9f7cf025a88300a520d9a8c6819278f0f",
+                    "words": 350,
+                    "first_seen": "2026-10-11T21:46:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:46:22-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "47C-2-108": {
+                    "heading": "§ 47C-2-108. Limited common elements. (a) Except for the limited common elements described in subsections 47C-2-102(2) and (4), the declarat",
+                    "text_hash": "52ff92b7fad7812070d6dcb7e6cc8454be4a9c75",
+                    "words": 189,
+                    "first_seen": "2026-10-11T21:46:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:46:24-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "47C-2-109": {
+                    "heading": "§ 47C-2-109. Plats and plans. (a) The declarant shall file with the register of deeds in each county where the condominium is located the co",
+                    "text_hash": "1d3e8cc790f92a9102f1cc961288883bac9db1f6",
+                    "words": 445,
+                    "first_seen": "2026-10-11T21:46:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:46:26-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "47C-2-110": {
+                    "heading": "§ 47C-2-110. Exercise of development rights. (a) To exercise any development right reserved under G.S. 47C-2-105(a)(8), the declarant shall ",
+                    "text_hash": "bb084f64a1ffd80d41b1506d3c774a47564c3303",
+                    "words": 434,
+                    "first_seen": "2026-10-11T21:46:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:46:27-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "47C-2-112": {
+                    "heading": "§ 47C-2-112. Relocation of boundaries between adjoining units. (a) Subject to the provisions of the declaration and other provisions of law,",
+                    "text_hash": "cc6c07d4fa8fdb1651c8ef9b52d65f38de681a1c",
+                    "words": 243,
+                    "first_seen": "2026-10-11T21:46:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:46:29-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "47C-2-113": {
+                    "heading": "47C-2-113(b), or 47C-2-118(b), and except as limited by subsection (d) of this section, the declaration may be amended only by affirmative v",
+                    "text_hash": "842e64fe72be656aa64b44094255a9d5eff607a3",
+                    "words": 750,
+                    "first_seen": "2026-10-11T21:46:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "election/quorum": {
+                            "verdict": "proposed",
+                            "reason": "States that no quorum is required at the unit owner meeting held to ratify an executive-board-proposed declaration amendment.",
+                            "at": "2026-10-11T21:46:34-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:46:31-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "47C-2-114": {
+                    "heading": "§ 47C-2-114. Monuments as boundaries. (a) The existing physical boundaries of a unit or the physical boundaries of a unit reconstructed in s",
+                    "text_hash": "2a995c0bde216db1b4685a19d2dc56420ae79439",
+                    "words": 171,
+                    "first_seen": "2026-10-11T21:46:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:46:34-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "47C-2-115": {
+                    "heading": "§ 47C-2-115. Use for sales purposes. NC General Statutes - Chapter 47C 13 A declarant may maintain sales offices, management offices, and mo",
+                    "text_hash": "f36cee6a954b5dc0ed4aee68e07ff3aaab34a4eb",
+                    "words": 152,
+                    "first_seen": "2026-10-11T21:46:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:46:35-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "47C-2-117": {
+                    "heading": "§ 47C-2-117. Amendment of declaration. (a) Except in cases of amendments that may be executed by a declarant under",
+                    "text_hash": "438962edcbd6e211bf5ba315266e18924717418b",
+                    "words": 20,
+                    "first_seen": "2026-10-11T21:46:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:46:37-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "47C-2-117.1": {
+                    "heading": "§ 47C-2-117.1. Judicial reformation of declaration. (a) A unit owners' association may bring a civil action in superior court in the county ",
+                    "text_hash": "bd17d6550f4bdd2c22fe38bd652408af56c3d151",
+                    "words": 788,
+                    "first_seen": "2026-10-11T21:46:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:46:39-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "47C-2-118": {
+                    "heading": "§ 47C-2-118. Termination of condominium. (a) Except in the case of a taking of all the units by eminent domain (G.S. 47C-1-107), a condomini",
+                    "text_hash": "b62a0bcd69a8ea0f33963e607b875ad7c9e088a6",
+                    "words": 1050,
+                    "first_seen": "2026-10-11T21:46:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:46:41-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "47C-2-121": {
+                    "heading": "§ 47C-2-121. Merger or consolidation of condominiums. (a) Any two or more condominiums may, by agreement of the unit owners as provided in s",
+                    "text_hash": "f1926661cf97efd68c513b31564c74f5df8e21f7",
+                    "words": 316,
+                    "first_seen": "2026-10-11T21:46:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:46:43-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "47C-3-102": {
+                    "heading": "§ 47C-3-102. Powers of unit owners' association. (a) Unless the declaration expressly provides to the contrary, the association, even if uni",
+                    "text_hash": "6424b224b8af37c8a55bd67b1d6038296fc7a2cf",
+                    "words": 522,
+                    "first_seen": "2026-10-11T21:46:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "enforcement/fine_schedule": {
+                            "verdict": "proposed",
+                            "reason": "Caps fines for violations of the declaration, bylaws, and rules at $100 and limits late charges to the greater of $20 per month or 10% of the unpaid installment.",
+                            "at": "2026-10-11T21:46:49-07:00"
+                        },
+                        "enforcement/due_process": {
+                            "verdict": "proposed",
+                            "reason": "Requires notice and an opportunity to be heard before suspending privileges or services for unpaid assessments.",
+                            "at": "2026-10-11T21:46:49-07:00"
+                        },
+                        "rules/amendment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Authorizes the association to adopt and amend bylaws and rules and regulations unless the declaration provides otherwise.",
+                            "at": "2026-10-11T21:46:49-07:00"
+                        },
+                        "assessments/regular_assessment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Authorizes the association to adopt and amend budgets and collect common expense assessments, and sets limits on late charges.",
+                            "at": "2026-10-11T21:46:49-07:00"
+                        },
+                        "disclosures/resale_disclosure": {
+                            "verdict": "proposed",
+                            "reason": "Sets time limit (10 business days) and fee caps for statements of unpaid assessments, plus charges for resale certificates.",
+                            "at": "2026-10-11T21:46:49-07:00"
+                        },
+                        "fiduciary/liability_exposure": {
+                            "verdict": "proposed",
+                            "reason": "Allows the association to indemnify and maintain liability insurance for officers, directors, employees and agents.",
+                            "at": "2026-10-11T21:46:49-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:46:45-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "47C-3-103": {
+                    "heading": "§ 47C-3-103. Executive board members and officers. (a) Except as provided in the declaration, the bylaws, in subsection (b) or in other prov",
+                    "text_hash": "842b811990f2c9b8bb2cedb8f27138e78b9afe08",
+                    "words": 787,
+                    "first_seen": "2026-10-11T21:46:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "fiduciary/standard_of_care": {
+                            "verdict": "proposed",
+                            "reason": "Requires officers and board members to act in good faith with the diligence and care of ordinarily prudent persons, per the nonprofit corporation standards.",
+                            "at": "2026-10-11T21:46:51-07:00"
+                        },
+                        "assessments/regular_assessment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Requires a budget summary within 30 days of adoption and a unit owner ratification meeting 10 to 60 days later, with no quorum required and rejection requiring a majority of all owners.",
+                            "at": "2026-10-11T21:46:51-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:46:49-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "47C-3-104": {
+                    "heading": "§ 47C-3-104. Transfer of special declarant rights. (a) No special declarant right (G.S. 47C-1-103(23)) created or reserved under this chapte",
+                    "text_hash": "2beb2b2c8e5392566fa8312bec4d8346b5685e69",
+                    "words": 158,
+                    "first_seen": "2026-10-11T21:46:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:46:51-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "47C-3-105": {
+                    "heading": "§ 47C-3-105. Termination of contracts and leases of declarant. If entered into by or on behalf of the association before the executive board",
+                    "text_hash": "2103179dee8fc438d231ef98d924cc1b5b2f1869",
+                    "words": 253,
+                    "first_seen": "2026-10-11T21:46:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:46:53-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "47C-3-106": {
+                    "heading": "§ 47C-3-106. Bylaws. (a) The bylaws of the association shall provide for: (1) The number of members of the executive board and the titles of",
+                    "text_hash": "04866ba3761f0b8b91eda0f767943c7b322888aa",
+                    "words": 124,
+                    "first_seen": "2026-10-11T21:46:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "election/candidate_eligibility": {
+                            "verdict": "proposed",
+                            "reason": "Requires the bylaws to set the qualifications of executive board members and officers, and the manner of electing and removing them.",
+                            "at": "2026-10-11T21:46:57-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:46:55-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "47C-3-110": {
+                    "heading": "§ 47C-3-110. Voting; proxies. (a) If only one of the multiple owners of a unit is present at a meeting of the association, he is entitled to",
+                    "text_hash": "11f8584766b247911b41252d371d021b4c917182",
+                    "words": 468,
+                    "first_seen": "2026-10-11T21:46:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:46:57-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "47C-3-111": {
+                    "heading": "§ 47C-3-111. Tort and contract liability. (a) Neither the association nor any unit owner except the declarant is liable for that declarant's",
+                    "text_hash": "ddc22d3db409a185e5956a6f6edd4d8e873a205f",
+                    "words": 288,
+                    "first_seen": "2026-10-11T21:46:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "fiduciary/liability_exposure": {
+                            "verdict": "proposed",
+                            "reason": "Sets who is liable for torts and contract wrongs: actions go against the association rather than unit owners, and the declarant is liable to the association for losses from its period of control.",
+                            "at": "2026-10-11T21:47:01-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:46:59-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "47C-3-112": {
+                    "heading": "§ 47C-3-112. Conveyance or encumbrance of common elements. (a) Portions of the common elements may be conveyed or subjected to a security in",
+                    "text_hash": "2611829f2b9c462946636d1bfa26d1ee8722ddf0",
+                    "words": 369,
+                    "first_seen": "2026-10-11T21:46:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:47:01-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "47C-3-113": {
+                    "heading": "§ 47C-3-113. Insurance. (a) Commencing not later than the time of the first conveyance of a unit to a person other than a declarant, the ass",
+                    "text_hash": "b944576b64e34b8cb57f166c4f425aabdadbae76",
+                    "words": 961,
+                    "first_seen": "2026-10-11T21:46:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "The association must promptly notify all unit owners when required insurance is not reasonably available, and insurers must issue certificates of insurance to unit owners on written request.",
+                            "at": "2026-10-11T21:47:07-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:47:03-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "47C-3-117": {
+                    "heading": "§ 47C-3-117. Other liens affecting the condominium. (a) A judgment for money against the association is not a lien on the common elements, b",
+                    "text_hash": "8e08869354ea7f2a8b3f6e62b60aa762364fb703",
+                    "words": 306,
+                    "first_seen": "2026-10-11T21:46:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:47:07-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "47C-3-119": {
+                    "heading": "§ 47C-3-119. Association as trustee. With respect to a third person dealing with the association in the association's capacity as a trustee ",
+                    "text_hash": "8d056dac5491dfe6c4e95248e8910ca13781f178",
+                    "words": 146,
+                    "first_seen": "2026-10-11T21:46:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:47:09-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "47C-3-121": {
+                    "heading": "§ 47C-3-121. American and State flags and political sign displays. Notwithstanding any provision in any declaration of covenants, no restric",
+                    "text_hash": "6d9fc0730d92a6458abcea91b169654e78d16eb0",
+                    "words": 577,
+                    "first_seen": "2026-10-11T21:46:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:47:11-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "47C-3-122": {
+                    "heading": "§ 47C-3-122. Irrigation of landscaping. Notwithstanding any provision in any declaration of covenants, no requirement to irrigate landscapin",
+                    "text_hash": "ab32e52e489a3b0d2ea903308adf7e8b440847b6",
+                    "words": 311,
+                    "first_seen": "2026-10-11T21:46:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "corp_structure/governing_hierarchy": {
+                            "verdict": "proposed",
+                            "reason": "Provides that, notwithstanding any declaration provision, irrigation requirements cannot be construed to require watering during designated drought and water-conservation periods, so the statute overrides the covenants.",
+                            "at": "2026-10-11T21:47:17-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:47:13-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "47C-4-103": {
+                    "heading": "§ 47C-4-103. Public offering statement; general provisions. (a) A public offering statement must contain or fully and accurately disclose: (",
+                    "text_hash": "cfa8385c240bfcf97bbb8a3a4ff54cdc5ba261c5",
+                    "words": 718,
+                    "first_seen": "2026-10-11T21:46:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "Requires the declarant's public offering statement to disclose the declaration, bylaws, rules, budget, fees, liens, warranties, pending suits, insurance and other listed items to purchasers.",
+                            "at": "2026-10-11T21:47:21-07:00"
+                        },
+                        "reserves/disclosures": {
+                            "verdict": "proposed",
+                            "reason": "Requires the projected budget in the public offering statement to state the reserve amount for repairs and replacement, or that none is included, and any other reserves.",
+                            "at": "2026-10-11T21:47:21-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:47:17-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "47C-4-107": {
+                    "heading": "§ 47C-4-107. Same; condominium securities. (a) If an interest in a condominium is registered with the Securities and Exchange Commission of ",
+                    "text_hash": "76e1c42859a0a27e4ae4b579f54f2d673ffe1c8c",
+                    "words": 185,
+                    "first_seen": "2026-10-11T21:46:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:47:21-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "47C-4-110": {
+                    "heading": "§ 47C-4-110. Escrow of deposits. (a) Any deposit made in connection with the purchase or reservation of a unit from a person required to del",
+                    "text_hash": "b4a37e7ab1d2bc28cfa93c0e6010c47e9f3d79dc",
+                    "words": 161,
+                    "first_seen": "2026-10-11T21:46:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:47:24-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "47C-4-111": {
+                    "heading": "§ 47C-4-111. Release of liens or encumbrances. (a) In the case of a sale of a unit where delivery of a public offering statement is required",
+                    "text_hash": "a15c6baad1da006ee10525cc66191dcad3d361c2",
+                    "words": 212,
+                    "first_seen": "2026-10-11T21:46:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:47:26-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "47C-4-115": {
+                    "heading": "§ 47C-4-115. Exclusion of modification of implied warranties of quality. (a) Except as limited by subsection (b) with respect to a purchaser",
+                    "text_hash": "03ba46a2cbc78499757b46d3f74d3f2c1fe9ffa1",
+                    "words": 163,
+                    "first_seen": "2026-10-11T21:46:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:47:28-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "47C-4-120": {
+                    "heading": "§ 47C-4-120. Substantial completion of units. In the case of a sale of a unit where delivery of a public offering statement is required, a c",
+                    "text_hash": "d755c4699cb02653b350349fdd9dafd46beb7eab",
+                    "words": 111,
+                    "first_seen": "2026-10-11T21:46:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:47:30-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                }
+            }
+        },
+        "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/ByArticle/Chapter_47C/Article_1.html": {
+            "designation": "N.C. Gen. Stat.",
+            "read_at": "2026-10-11T21:48:18-07:00",
+            "sections": []
         }
     },
     "parallels": {

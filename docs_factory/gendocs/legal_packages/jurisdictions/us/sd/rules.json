@@ -3,7 +3,7 @@
     "jurisdiction_label": "United States \u2014 South Dakota",
     "version": "0.3",
     "effective_date": "",
-    "last_verified": "2026-10-06T22:51:14-07:00",
+    "last_verified": "2026-10-11T21:55:56-07:00",
     "next_review_due": "2028-01-01",
     "sources": [
         {
@@ -1183,6 +1183,162 @@
             "admission_replaced": null,
             "folded_into": null,
             "authority_tier": "official"
+        },
+        {
+            "citation": "S.D. Codified Laws \u00a7 47-23-13",
+            "url": "https://sdlegislature.gov/api/Statutes/47-23.html?all=true",
+            "last_verified": "2026-10-11T21:55:56-07:00",
+            "last_change_check": "2026-10-11T21:55:56-07:00",
+            "last_verified_method": "",
+            "content_hash": "c93adcfde8519a79fb72519bbc355a82b049f474c936f3743a75b738d9db108f",
+            "notes": "Found by reading the whole document at sdlegislature.gov.",
+            "topic_keys": [
+                "election/candidate_eligibility"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-11T21:55:56-07:00",
+            "topic_discovery": {
+                "election/candidate_eligibility": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: The section is titled 'Qualifications of directors' and says directors need not be members unless the articles or bylaws require it, and that the articles or bylaws may prescribe other qualifications. This directly addresses candidate eligibility for a nonprofit corporation board, which covers HOAs."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-11T21:55:56-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-11T21:55:56-07:00",
+                        "verified_url": "https://sdlegislature.gov/api/Statutes/47-23.html?all=true",
+                        "content_hash": "c93adcfde8519a79fb72519bbc355a82b049f474c936f3743a75b738d9db108f",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "S.D. Codified Laws \u00a7 47-23-13",
+                        "sections_observed": [
+                            "47-23-13"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3994,
+                        "excerpt_opening": "47-23-13. Board of directors--Qualifications of directors.Except as authorized by \u00a7 47-23-22, the affairs of a corporation shall be managed by a board of directors. Directors need not be members of the corporation unless the articles of incorporation or the bylaws so require. The articles of incorporation or the bylaws may prescribe other qualifications for directors. Source: SL 1965, ch 24, \u00a7 19;",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section is titled 'Qualifications of directors' and says directors need not be members unless the articles or bylaws require it, and that the articles or bylaws may prescribe other qualifications. This directly addresses candidate eligibility for a nonprofit corporation board, which covers HOAs."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-11T21:55:56-07:00",
+            "link_content_hash": "c93adcfde8519a79fb72519bbc355a82b049f474c936f3743a75b738d9db108f",
+            "link_url_status": {
+                "https://sdlegislature.gov/api/Statutes/47-23.html?all=true": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-11T21:55:56-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "S.D. Codified Laws \u00a7 47-23-21",
+            "url": "https://sdlegislature.gov/api/Statutes/47-23.html?all=true",
+            "last_verified": "2026-10-11T21:55:56-07:00",
+            "last_change_check": "2026-10-11T21:55:56-07:00",
+            "last_verified_method": "",
+            "content_hash": "a4511f9f743f185a7bb3ee8cc997d769b7a5698c314cb7879f93903975d2139f",
+            "notes": "Found by reading the whole document at sdlegislature.gov.",
+            "topic_keys": [
+                "meetings/notice_requirement"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-11T21:55:56-07:00",
+            "topic_discovery": {
+                "meetings/notice_requirement": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: The section covers board meeting notice: meetings are held upon notice as the bylaws prescribe, attendance waives notice, and the notice need not state the business or purpose. It sets no specific advance period or delivery method, deferring to the bylaws, but it does address board meeting notice requirements."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-11T21:55:56-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-11T21:55:56-07:00",
+                        "verified_url": "https://sdlegislature.gov/api/Statutes/47-23.html?all=true",
+                        "content_hash": "a4511f9f743f185a7bb3ee8cc997d769b7a5698c314cb7879f93903975d2139f",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "S.D. Codified Laws \u00a7 47-23-21",
+                        "sections_observed": [
+                            "47-23-21"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3998,
+                        "excerpt_opening": "47-23-21. Meetings by teleconference.Meetings of the board of directors, regular or special, may be held either within or without this state, and upon such notice as the bylaws may prescribe. Attendance of a director at any meeting shall constitute a waiver of notice of such meeting except where a director attends a meeting for the express purpose of objecting to the transaction of any business be",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section covers board meeting notice: meetings are held upon notice as the bylaws prescribe, attendance waives notice, and the notice need not state the business or purpose. It sets no specific advance period or delivery method, deferring to the bylaws, but it does address board meeting notice re"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-11T21:55:56-07:00",
+            "link_content_hash": "a4511f9f743f185a7bb3ee8cc997d769b7a5698c314cb7879f93903975d2139f",
+            "link_url_status": {
+                "https://sdlegislature.gov/api/Statutes/47-23.html?all=true": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-11T21:55:56-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
         }
     ],
     "topic_status": {
@@ -1355,18 +1511,18 @@
             "attempts": 1
         },
         "election/candidate_eligibility": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified. No code publisher carrying this state's code could be found either, so this was recorded and will not be retried.",
-            "citation_proposed": "S.D. Codified Laws \u00a7 47-23-13 (Nonprofit Corporations\u2014Board of directors; qualifications of directors)",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at sdlegislature.gov.",
+            "citation_proposed": "S.D. Codified Laws \u00a7 47-23-13",
+            "authority_tier": "official",
             "fallback_recommendation": "",
-            "candidates_tried": 8,
+            "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-10-02T21:07:28-07:00",
-            "recheck_after": "2026-11-01T20:07:28-08:00",
-            "attempts": 1
+            "checked_at": "2026-10-11T21:55:56-07:00",
+            "recheck_after": "2026-11-10T20:55:56-08:00",
+            "attempts": 2
         },
         "election/inspector": {
             "status": "no_authority_found",
@@ -1579,18 +1735,18 @@
             "attempts": 1
         },
         "meetings/notice_requirement": {
-            "status": "no_authority_found",
-            "reason_code": "no_authority_found",
-            "detail": "I found no South Dakota statute that sets an advance-notice period or delivery method for HOA or condominium board meetings. The condominium chapter (SDCL ch. 43-15A, retrieved from sdlegislature.gov) covers definitions, master deeds, and developer filings and Real Estate Commission reports, and I saw no board-meeting provisions in it. Where an association is incorporated, the nonprofit corporation act (SDCL ch. 47-22 and 47-23) may apply. I only saw titles for 47-23-26 (notice to members or directors, written waiver) and 47-22-33.1 (method of providing notice to members or directors), not their text. I did not retrieve the codified text of 47-23-7, the member-meeting notice rule. A 2016 session-law page showed it as a 10-to-50-day written notice for members' meetings, delivered personally or by mail unless the articles or bylaws provide otherwise. That rule covers members' meetings, not board meetings, and I could not confirm it as currently codified. The only board-meeting notice period I retrieved was a 3-day mail notice for the first organization meeting of a nonprofit's board (SDCL 47-22-31, seen via sdlegislature.gov/Statutes/Codified_Laws/2069298). That applies only to the first meeting. Any other board-meeting notice rule would come from the association's declaration or bylaws.",
-            "citation_proposed": "",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at sdlegislature.gov.",
+            "citation_proposed": "S.D. Codified Laws \u00a7 47-23-21",
+            "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-10-02T21:10:40-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00",
-            "attempts": 1
+            "checked_at": "2026-10-11T21:55:56-07:00",
+            "recheck_after": "2026-11-10T20:55:56-08:00",
+            "attempts": 2
         },
         "meetings/virtual_meetings": {
             "status": "no_authority_found",
@@ -1686,7 +1842,7 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-10-06T22:50:23-07:00",
+        "checked_at": "2026-10-11T21:56:38-07:00",
         "healthy": true
     },
     "topic_basis": {

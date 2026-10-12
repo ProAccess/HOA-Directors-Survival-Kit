@@ -4305,10 +4305,180 @@
             "admission_replaced": null,
             "folded_into": null,
             "authority_tier": "official"
+        },
+        {
+            "citation": "Ala. Code \u00a7 10A-3-2.32",
+            "url": "https://www.hopb.co/alabama-nonprofit-corporation-law-title-10a-chapter-3",
+            "last_verified": "2026-10-11T20:52:01-07:00",
+            "last_change_check": "2026-10-11T20:52:01-07:00",
+            "last_verified_method": "",
+            "content_hash": "de2eafbc8efcbddc960421305f2ad4f77ab3c903c21ee78ec9d61703be6cec97",
+            "notes": "Found by reading the whole document at www.hopb.co.",
+            "topic_keys": [
+                "meetings/minutes_requirement"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-11T20:52:01-07:00",
+            "topic_discovery": {
+                "meetings/minutes_requirement": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: The section requires nonprofit corporations to keep minutes of proceedings of members, the board, and board committees, and lets members, directors, and officers inspect books and records, which covers both minutes recording and availability."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-11T20:52:01-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-11T20:52:01-07:00",
+                        "verified_url": "https://www.hopb.co/alabama-nonprofit-corporation-law-title-10a-chapter-3",
+                        "content_hash": "de2eafbc8efcbddc960421305f2ad4f77ab3c903c21ee78ec9d61703be6cec97",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Ala. Code \u00a7 10A-3-2.32",
+                        "sections_observed": [
+                            "10A-3-2.32"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 724,
+                        "excerpt_opening": "\u00a7 10A-3-2.32 Books and Records. Each nonprofit corporation shall keep correct and complete books and records of account and shall keep minutes of the proceedings of its members, board of directors and committees having any of the authority of the board of directors; and shall keep at its registered office or principal office in Alabama a record of the names and addresses of its members entitled to",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section requires nonprofit corporations to keep minutes of proceedings of members, the board, and board committees, and lets members, directors, and officers inspect books and records, which covers both minutes recording and availability."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-11T20:52:01-07:00",
+            "link_content_hash": "de2eafbc8efcbddc960421305f2ad4f77ab3c903c21ee78ec9d61703be6cec97",
+            "link_url_status": {
+                "https://www.hopb.co/alabama-nonprofit-corporation-law-title-10a-chapter-3": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-11T20:52:01-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary",
+            "official_upgrade": {
+                "pattern_on": "2026-09-27T15:09:02-07:00",
+                "free_checked_at": "2026-10-11T20:52:06-07:00",
+                "free_result": "official_page_failed: Page could not be retrieved.",
+                "probe_checked_at": "2026-10-11T20:52:12-07:00",
+                "probe_result": "none_found"
+            }
+        },
+        {
+            "citation": "Ala. Code \u00a7 10A-3-2.42",
+            "url": "https://www.hopb.co/alabama-nonprofit-corporation-law-title-10a-chapter-3",
+            "last_verified": "2026-10-11T20:52:01-07:00",
+            "last_change_check": "2026-10-11T20:52:01-07:00",
+            "last_verified_method": "",
+            "content_hash": "4c9acd165b20420f1f02865a2eed16481b2569bd288f5cfb8bd15378692a206c",
+            "notes": "Found by reading the whole document at www.hopb.co.",
+            "topic_keys": [
+                "fiduciary/duty_of_loyalty"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-11T20:52:01-07:00",
+            "topic_discovery": {
+                "fiduciary/duty_of_loyalty": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: The section prohibits nonprofit corporation loans to directors and officers and imposes personal liability on those who assent, which is a self-dealing prohibition that falls within conflict-of-interest avoidance under the duty of loyalty."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-11T20:52:01-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-11T20:52:01-07:00",
+                        "verified_url": "https://www.hopb.co/alabama-nonprofit-corporation-law-title-10a-chapter-3",
+                        "content_hash": "4c9acd165b20420f1f02865a2eed16481b2569bd288f5cfb8bd15378692a206c",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Ala. Code \u00a7 10A-3-2.42",
+                        "sections_observed": [
+                            "10A-3-2.42"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 430,
+                        "excerpt_opening": "\u00a7 10A-3-2.42 Loans to Directors and Officers Prohibited. No loans shall be made by a nonprofit corporation to its directors or officers. Any director or officer who assents to or participates in the making of any loan shall be liable to the nonprofit corporation for the amount of the loan until the repayment thereof. History: (Acts 1984, No. 84-290, p. 502, \u00a730; \u00a710-3A-45; amended and renumbered b",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section prohibits nonprofit corporation loans to directors and officers and imposes personal liability on those who assent, which is a self-dealing prohibition that falls within conflict-of-interest avoidance under the duty of loyalty."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-11T20:52:01-07:00",
+            "link_content_hash": "4c9acd165b20420f1f02865a2eed16481b2569bd288f5cfb8bd15378692a206c",
+            "link_url_status": {
+                "https://www.hopb.co/alabama-nonprofit-corporation-law-title-10a-chapter-3": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-11T20:52:01-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary",
+            "official_upgrade": {
+                "pattern_on": "2026-09-27T15:09:02-07:00",
+                "free_checked_at": "2026-10-11T20:52:06-07:00",
+                "free_result": "official_page_failed: Page could not be retrieved.",
+                "probe_checked_at": "2026-10-11T20:52:32-07:00",
+                "probe_result": "none_found"
+            }
         }
     ],
     "next_review_due": "2028-01-01",
-    "last_verified": "2026-10-03T20:18:59-07:00",
+    "last_verified": "2026-10-11T20:52:01-07:00",
     "version": "1.4",
     "topic_status": {
         "architectural/appeal_rights": {
@@ -4699,22 +4869,22 @@
             "attempts": 4
         },
         "fiduciary/duty_of_loyalty": {
-            "status": "no_authority_found",
-            "reason_code": "no_relevant_section",
-            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
-            "citation_proposed": "",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.hopb.co.",
+            "citation_proposed": "Ala. Code \u00a7 10A-3-2.42",
+            "authority_tier": "secondary",
             "fallback_recommendation": "",
             "candidates_tried": 0,
-            "regime": "community_development_district",
+            "regime": "",
             "acts_searched": [
                 "community_development_district",
                 "condominium",
                 "hoa"
             ],
-            "checked_at": "2026-09-27T15:11:44-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00",
-            "attempts": 4
+            "checked_at": "2026-10-11T20:52:01-07:00",
+            "recheck_after": "2026-11-10T19:52:01-08:00",
+            "attempts": 5
         },
         "fiduciary/liability_exposure": {
             "status": "no_authority_found",
@@ -4786,22 +4956,22 @@
             "attempts": 4
         },
         "meetings/minutes_requirement": {
-            "status": "no_authority_found",
-            "reason_code": "no_relevant_section",
-            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
-            "citation_proposed": "",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.hopb.co.",
+            "citation_proposed": "Ala. Code \u00a7 10A-3-2.32",
+            "authority_tier": "secondary",
             "fallback_recommendation": "",
             "candidates_tried": 0,
-            "regime": "community_development_district",
+            "regime": "",
             "acts_searched": [
                 "community_development_district",
                 "condominium",
                 "hoa"
             ],
-            "checked_at": "2026-09-27T15:11:49-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00",
-            "attempts": 4
+            "checked_at": "2026-10-11T20:52:01-07:00",
+            "recheck_after": "2026-11-10T19:52:01-08:00",
+            "attempts": 5
         },
         "meetings/notice_requirement": {
             "status": "no_authority_found",
@@ -4930,7 +5100,7 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-10-05T15:42:57-07:00",
+        "checked_at": "2026-10-11T20:52:32-07:00",
         "healthy": true
     },
     "source_discovery": {
