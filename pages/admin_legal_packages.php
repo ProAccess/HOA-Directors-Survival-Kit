@@ -13784,6 +13784,19 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '</div>' +
                 '<div class="text-muted" style="font-size:0.84em;margin-top:3px">A source is added automatically when the page actually displays the cited section and its address is secure (HTTPS). Official sources are tried first; a commercial publisher is used only when no official page shows the section, and is then recorded as a secondary source.</div>';
 
+            // What documents already on file, and matching sections of sibling acts, added during this run: the summary
+            // above counts them, this says which.
+            const docAdmissions = Array.isArray(data && data.document_admissions) ? data.document_admissions : [];
+            if (docAdmissions.length) {
+                html += '<div class="mt-2" style="font-size:0.9em"><strong>Added from documents already on file</strong> <span class="text-muted">(' + docAdmissions.length + ')</span></div>' +
+                    '<div style="max-height:170px;overflow:auto;margin-top:4px"><table class="table table-sm table-bordered mb-0" style="font-size:0.84em"><thead class="thead-light"><tr><th>Jurisdiction</th><th>Topic</th><th>Section</th><th>How it was found</th></tr></thead><tbody>' +
+                    docAdmissions.map(a => '<tr><td>' + escapeHtml(String(a.jurisdiction || '')) + '</td><td>' + escapeHtml(String(a.topic_key || '')) + '</td><td>' + escapeHtml(String(a.citation || '')) + '</td><td>' +
+                        (String(a.how || '') === 'sibling' ?
+                            'Matching section of a sibling act' + (a.from ? ' (the same provision as ' + escapeHtml(String(a.from)) + ')' : '') :
+                            'Read in a document already on file') + '</td></tr>').join('') +
+                    '</tbody></table></div>';
+            }
+
             if (outcomes.length) {
                 html += '<div class="mt-2" style="font-size:0.9em"><strong>Located sources and search results</strong></div>' +
                     '<div style="max-height:330px;overflow:auto;margin-top:4px"><table class="table table-sm table-bordered mb-0" style="font-size:0.84em"><thead class="thead-light"><tr><th>Jurisdiction</th><th>Topic</th><th>Status <i class="fa fa-info-circle text-muted" title="Source status shows whether the proposed authority was added, needs human review, cannot be used, was rejected by the reviewer, or should fall back to broader guidance."></i></th><th style="min-width:280px">Proposed source</th><th>Reason</th><th style="width:88px;white-space:nowrap">Review</th></tr></thead><tbody>';
@@ -13864,6 +13877,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         '<span class="text-muted">' + escapeHtml(noProposalMessage) + '</span>';
                     const registeredNote = (status !== 'admitted' && item.registered) ?
                         '<div class="text-muted mt-1" style="font-size:0.85em">Already on record: ' + escapeHtml(String(item.registered_citation || '(no citation)')) + '</div>' : '';
+                    // Sibling-act sections admitted in the same step as this source (Pennsylvania's 68 Pa.C.S. § 3311 with its § 4311 / § 5311).
+                    const parallelsNote = (Array.isArray(item.parallels_admitted) && item.parallels_admitted.length) ?
+                        '<div class="text-muted mt-1" style="font-size:0.85em" title="The same provision in a sibling act, found to say the same thing and admitted with this source.">Also admitted from sibling acts: ' + escapeHtml(item.parallels_admitted.map(String).join(', ')) + '</div>' : '';
                     // "blocked" is always a hard failure here (missing/invalid/unreachable source,
                     // or the AI request itself failed) — never a legitimate candidate to review,
                     // so no Review button is offered for it or for no_authority_found.
@@ -13883,7 +13899,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     html += '<tr id="' + rowKey + '" class="' + (_sourceDiscoveryActiveRowKey === rowKey ? 'table-warning source-discovery-row-active' : '') + '"><td>' + escapeHtml(String(item.jurisdiction || '')) + '</td>' +
                         '<td>' + escapeHtml(String(item.topic_key || '')) + '</td>' +
                         '<td style="font-weight:600;color:' + color + '" title="' + escapeHtml(statusTitle) + '">' + escapeHtml(label) + (isRejected ? '<div class="text-muted" style="font-size:0.85em;font-weight:400" title="This rejected proposal will not be added; continue using fallback guidance for this topic.">Fallback</div>' : '') + '</td>' +
-                        '<td>' + proposal + registeredNote + '</td>' +
+                        '<td>' + proposal + registeredNote + parallelsNote + '</td>' +
                         '<td>' + escapeHtml(reasons.join(' ')) + '</td>' +
                         '<td>' + reviewAction + '</td></tr>';
                 });
@@ -14812,7 +14828,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         function _mergeDiscoveryResults(a, b) {
             if (!a) return Object.assign({}, b, {
                 summary: Object.assign({}, b.summary || {}),
-                outcomes: (b.outcomes || []).slice()
+                outcomes: (b.outcomes || []).slice(),
+                caps_reached: (b.caps_reached || []).slice(),
+                document_admissions: (b.document_admissions || []).slice()
             });
             const summary = Object.assign({}, a.summary || {});
             Object.entries(b.summary || {}).forEach(([k, v]) => {
@@ -14821,6 +14839,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return Object.assign({}, a, {
                 summary,
                 outcomes: (a.outcomes || []).concat(b.outcomes || []),
+                // A later state's safety limit and its admissions from documents on file must not be lost in the merge.
+                caps_reached: (a.caps_reached || []).concat(b.caps_reached || []),
+                document_admissions: (a.document_admissions || []).concat(b.document_admissions || []),
+                sources_saved: Number(a.sources_saved || 0) + Number(b.sources_saved || 0),
                 processed: Number(a.processed || 0) + Number(b.processed || 0),
                 total_requested: Number(a.total_requested || 0) + Number(b.total_requested || 0),
                 run_status: b.run_status === 'canceled' ? 'canceled' : a.run_status,

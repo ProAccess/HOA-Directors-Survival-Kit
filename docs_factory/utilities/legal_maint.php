@@ -8914,7 +8914,18 @@ function fetchUrlDocument(string $url, int $timeoutSecs = 0): array
  */
 function sectionHeadingTailPattern(): string
 {
-    return '(?:\s+[A-Z]|\s*\|\s*[A-Z]|\s*\([a-z0-9]{1,3}\)|\s*\(Effective\b[^)]{0,80}\)|\s*(?:\r?\n|$))';
+    // A spaced dash then a capital is how some publishers join the number to the title ("§ 44-3-76 - Compliance With…");
+    // the title's capital is what keeps a lowercase continuation ("§ 44-3-76 - see also") from reading as a heading.
+    return '(?:\s+[A-Z]|\s+[-–—]\s+[A-Z]|\s*\|\s*[A-Z]|\s*\([a-z0-9]{1,3}\)|\s*\(Effective\b[^)]{0,80}\)|\s*(?:\r?\n|$))';
+}
+
+/**
+ * What a code publisher may print before the section sign: the state and "Code" ("Georgia Code § 44-3-76"), as
+ * onecle.com does. Two capitalised words at most, so a sentence that happens to contain "Code §" is not one.
+ */
+function sectionHeadingPublisherPrefixPattern(): string
+{
+    return '(?:[A-Z][a-z]+\s+){1,2}Code\s+§';
 }
 
 /**
@@ -8941,7 +8952,7 @@ function citedSectionHeadingRegex(string $token, bool $lineAnchored, string $jKe
     // Pure ASCII, no /u modifier: callers rely on byte offsets, and a /u pattern fails
     // to match anywhere in a subject containing any invalid UTF-8 byte.
     // The code prefixes a state's pages print (IC, NRS, ...) come from its citation profile.
-    return '/' . $prefix . '(?:(?:' . citationHeadingPrefixAlternation($jKey) . '(?i:Sec(?:tion)?)\.?|§)\s*)?'
+    return '/' . $prefix . '(?:(?:' . citationHeadingPrefixAlternation($jKey) . '(?i:Sec(?:tion)?)\.?|§|' . sectionHeadingPublisherPrefixPattern() . ')\s*)?'
         . $escaped . '[.:]?' . sectionHeadingTailPattern() . '/';
 }
 
@@ -8964,7 +8975,7 @@ function sectionHeadingTokenAt(string $text, string $jKey = ''): string
 {
     $probe = ltrim($text);
     if ($probe === '') return '';
-    if (!preg_match('/^(?:(?:' . citationHeadingPrefixAlternation($jKey) . 'Sec(?:tion)?\.?|§)\s*)?(\d+[A-Za-z]?(?:[.\-]\d+[A-Za-z]?)+|\d{3,6}[A-Za-z]?)[.:]?' . sectionHeadingTailPattern() . '/', $probe, $m)) {
+    if (!preg_match('/^(?:(?:' . citationHeadingPrefixAlternation($jKey) . 'Sec(?:tion)?\.?|§|' . sectionHeadingPublisherPrefixPattern() . ')\s*)?(\d+[A-Za-z]?(?:[.\-]\d+[A-Za-z]?)+|\d{3,6}[A-Za-z]?)[.:]?' . sectionHeadingTailPattern() . '/', $probe, $m)) {
         return '';
     }
     // A page footer like "Generated 10.20.2025" is a date, not the next section. poppler reads it
@@ -15916,6 +15927,9 @@ switch ($action) {
             $ingestSpentUsd = 0.0;
             // Every limit a run hit, so a person is told when work was left undone for want of room, not for want of law.
             $capsReached = [];
+            // What documents on file and sibling-act comparisons admitted, itemised for the results panel; the summary
+            // counts them but a count alone says nothing about which sections were added.
+            $documentAdmissions = [];
             $topicIndex = 0;
             if ($progressId !== '' && session_status() === PHP_SESSION_ACTIVE) {
                 session_write_close();
@@ -15996,6 +16010,9 @@ switch ($action) {
                         }) as $docReport
                     ) {
                         $savedSources += count((array)($docReport['admitted'] ?? []));
+                        foreach ((array)($docReport['admitted'] ?? []) as $admittedHere) {
+                            $documentAdmissions[] = ['jurisdiction' => (string)$jKey, 'citation' => (string)($admittedHere['citation'] ?? ''), 'topic_key' => (string)($admittedHere['topic_key'] ?? ''), 'how' => 'document', 'from' => ''];
+                        }
                         $spentInputTokens += (int)($docReport['usage']['input_tokens'] ?? 0);
                         $spentOutputTokens += (int)($docReport['usage']['output_tokens'] ?? 0);
                         $spentSearches += (int)($docReport['usage']['search_requests'] ?? 0);
@@ -16014,6 +16031,9 @@ switch ($action) {
                             $reportDiscoveryProgress('Comparing a matching section of a sibling act already on file: ' . $activity);
                         });
                         $savedSources += count($parallels['admitted']);
+                        foreach ($parallels['admitted'] as $admittedHere) {
+                            $documentAdmissions[] = ['jurisdiction' => (string)$jKey, 'citation' => (string)($admittedHere['citation'] ?? ''), 'topic_key' => (string)($admittedHere['topic_key'] ?? ''), 'how' => 'sibling', 'from' => (string)($admittedHere['from'] ?? '')];
+                        }
                         $spentInputTokens += (int)$parallels['usage']['input_tokens'];
                         $spentOutputTokens += (int)$parallels['usage']['output_tokens'];
                         $ingestSpentUsd += estimateAiSpendUsd((int)$parallels['usage']['input_tokens'], (int)$parallels['usage']['output_tokens'], 0, (string)$client->resolveEffectiveModel());
@@ -16252,6 +16272,7 @@ switch ($action) {
                 'summary' => $summary,
                 'sources_saved' => $savedSources,
                 'caps_reached' => $capsReached,
+                'document_admissions' => $documentAdmissions,
                 'outcomes' => $outcomes,
                 'url_patterns' => $urlPatterns,
             ]);

@@ -26,8 +26,9 @@ const SECTION_INDEX_VERSION = 1;
 // Bumped when document reading learns a page shape it could not read, so "too few sections" verdicts are revisited once.
 const SECTION_INDEX_READER_VERSION = 2;
 // Stamped on each section's page-check verdict. Bumped when the check learns to find sections it reported as not on
-// the page (Virginia's "(Effective until January 1, 2027)" headings, 2026-10-11), so those refusals are made again once.
-const SECTION_INDEX_PAGE_CHECK_VERSION = 2;
+// the page, so those refusals are made again once: Virginia's "(Effective until January 1, 2027)" headings (version 2,
+// 2026-10-11) and onecle.com's "Georgia Code § 44-3-76 - Title" (version 3).
+const SECTION_INDEX_PAGE_CHECK_VERSION = 3;
 // Stamped on each section reading. Below 2, a reply cut short by its token limit was filed as "addresses nothing"
 // (Pennsylvania's 68 Pa.C.S. § 5303, 2026-10-04), so such an empty reading of a section of any length is not trusted.
 const SECTION_INDEX_JUDGE_VERSION = 2;

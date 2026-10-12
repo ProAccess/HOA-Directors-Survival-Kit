@@ -130,5 +130,17 @@ $allJudged = ['sections' => ['1' => ['examined' => ['quorum'], 'topics' => [], '
 $check('an ordinary fully-judged record is unaffected', !sectionIndexOwesWork($allJudged, ['quorum'], []));
 $check('a heading list recorded with 0 does not owe within its year', !sectionIndexOwesWork(['heading_only' => true, 'reader' => SECTION_INDEX_READER_VERSION, 'contents_checked' => true] + $empty, ['quorum'], []));
 
+echo "\nG: a code publisher's heading (onecle.com: \"Georgia Code § 44-3-76 - Title\")\n";
+$onecle = 'Georgia Code § 44-3-76 - Compliance With Condominium Instruments, Rules, and Regulations; Means of Enforcement';
+$check('the section it opens is read from the heading', sectionHeadingTokenAt($onecle, 'us/ga') === '44-3-76', sectionHeadingTokenAt($onecle, 'us/ga'));
+$check('the page check finds the cited section by it', (bool)preg_match(citedSectionHeadingRegex('44-3-76', true, 'us/ga'), "Header\n" . $onecle . "\nText of the section."));
+$check('a different number does not match it', !preg_match(citedSectionHeadingRegex('44-3-7', true, 'us/ga'), $onecle));
+$check('a dash and a title without the publisher prefix is a heading too', sectionHeadingTokenAt('§ 44-3-76 - Compliance With Instruments', 'us/ga') === '44-3-76');
+$check('a sentence citing the section is not a heading', sectionHeadingTokenAt('Georgia Code § 44-3-76 provides that the association shall act.', 'us/ga') === '');
+$check('a dash then lowercase text is not a heading', sectionHeadingTokenAt('§ 44-3-76 - see also the rules above', 'us/ga') === '');
+$check('three capitalised words before "Code" are not a publisher prefix', sectionHeadingTokenAt('The Georgia State Code § 44-3-76 - Compliance With', 'us/ga') === '');
+$check('the shared tail and prefix are what both tests use', str_contains(citedSectionHeadingRegex('1-2', true, ''), sectionHeadingTailPattern()) && str_contains(citedSectionHeadingRegex('1-2', true, ''), sectionHeadingPublisherPrefixPattern()));
+$check('the page-check version moved on so old "not locatable" refusals are made again', SECTION_INDEX_PAGE_CHECK_VERSION >= 3);
+
 echo "\n$pass passed, $fail failed\n";
 exit($fail ? 1 : 0);
