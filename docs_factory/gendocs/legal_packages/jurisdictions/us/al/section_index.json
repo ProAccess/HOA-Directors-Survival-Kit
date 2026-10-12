@@ -36,7 +36,7 @@
         "https://law.onecle.com/alabama/title-35/chapter-20/index.html": {
             "kind": "contents",
             "designation": "Ala. Code",
-            "read_at": "2026-10-11T20:49:31-07:00",
+            "read_at": "2026-10-12T07:08:14-07:00",
             "contents": {
                 "35-20-1": {
                     "title": "Short title",
@@ -676,6 +676,479 @@
                 }
             },
             "sections": {
+                "35-20-4": {
+                    "heading": "Section 35-20-4 - Construction and administration of chapter. (a) The principles of law and equity, including, but not limited to, the law o",
+                    "text_hash": "fa4acbd783727b69a905079e88dbd804eee42cfc",
+                    "words": 246,
+                    "first_seen": "2026-10-12T07:08:14-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-12T07:08:14-07:00",
+                        "v": 3
+                    },
+                    "read_by": 2
+                },
+                "35-20-5": {
+                    "heading": "Section 35-20-5 - Organization of associations; filing requirements; rulemaking authority; organizational documents. (a) On or after January",
+                    "text_hash": "a91dfedea90c2f5ede0b45045c2710ce35863110",
+                    "words": 608,
+                    "first_seen": "2026-10-12T07:08:14-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "corp_structure/entity_type": {
+                            "verdict": "proposed",
+                            "reason": "Requires homeowners' associations created under a declaration on or after Jan 1, 2016 to be organized as nonprofit corporations under Chapter 3 of Title 10A and governed as such.",
+                            "at": "2026-10-12T07:08:20-07:00"
+                        },
+                        "disclosures/general_disclosures": {
+                            "verdict": "yes",
+                            "reason": "Section 35-20-5 requires filing governing documents with the Secretary of State and requires organizational documents to provide for member access to financial records, statements of dues and assessments on request, and submission of annual budgets to members. These are disclosure-related requirements, so the section addresses the topic, though it sets no specific deadlines.",
+                            "at": "2026-10-12T07:08:22-07:00",
+                            "admission": {
+                                "ok": true,
+                                "at": "2026-10-12T07:08:45-07:00",
+                                "reason": ""
+                            }
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-12T07:08:18-07:00",
+                        "v": 3
+                    },
+                    "read_by": 2
+                },
+                "35-20-7": {
+                    "heading": "Section 35-20-7 - Election of a board of directors and officers; modification of declaration. A declaration or the governing documents of a ",
+                    "text_hash": "fae675bcc8d293a1eb18776dfa391afd86dc22b2",
+                    "words": 177,
+                    "first_seen": "2026-10-12T07:08:14-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-12T07:08:22-07:00",
+                        "v": 3
+                    },
+                    "read_by": 2
+                },
+                "35-20-8": {
+                    "heading": "Section 35-20-8 - Priority of declaration. If a conflict exists between the declaration and the governing documents of a homeowners' associa",
+                    "text_hash": "315c1bd56c976dae1ee97b8bdad0fff26afea7d9",
+                    "words": 156,
+                    "first_seen": "2026-10-12T07:08:14-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "corp_structure/governing_hierarchy": {
+                            "verdict": "yes",
+                            "reason": "The fetched section establishes that the declaration (CC&Rs) prevails over other governing documents and yields only to inconsistent provisions of the statute chapter, which directly addresses the priority hierarchy among statutes, CC&Rs, and bylaws/rules.",
+                            "at": "2026-10-12T07:08:28-07:00",
+                            "admission": {
+                                "ok": true,
+                                "at": "2026-10-12T07:08:45-07:00",
+                                "reason": ""
+                            }
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-12T07:08:24-07:00",
+                        "v": 3
+                    },
+                    "read_by": 2
+                },
+                "35-20-9": {
+                    "heading": "Section 35-20-9 - Notice of election. (a) Within 120 days of the date the members have the right to elect a board of directors pursuant to t",
+                    "text_hash": "5aa2c741af050dc39f60cc6f6a2bf237bfa3f0bd",
+                    "words": 287,
+                    "first_seen": "2026-10-12T07:08:14-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "election/timeline": {
+                            "verdict": "yes",
+                            "reason": "Ala. Code § 35-20-9 sets the notice and timeline requirements for a board election: the declarant must give written notice of a special meeting within 120 days, and the notice must state the meeting's purpose, provide for nominations, and list the directors. This matches the topic of required election notice and preparation timeline.",
+                            "at": "2026-10-12T07:08:33-07:00",
+                            "admission": {
+                                "ok": true,
+                                "at": "2026-10-12T07:08:45-07:00",
+                                "reason": ""
+                            }
+                        },
+                        "election/candidate_eligibility": {
+                            "verdict": "proposed",
+                            "reason": "Provides that nominations at the meeting require the written consent of at least 10 percent of the membership unless the governing documents provide otherwise.",
+                            "at": "2026-10-12T07:08:31-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-12T07:08:28-07:00",
+                        "v": 3
+                    },
+                    "read_by": 2
+                },
+                "35-20-10": {
+                    "heading": "Section 35-20-10 - Delivery of certain information to the board upon election. Within 90 days of the selection of the board of directors of ",
+                    "text_hash": "534de454b3afdaa96f0e6ef4e52043650422f433",
+                    "words": 275,
+                    "first_seen": "2026-10-12T07:08:14-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-12T07:08:33-07:00",
+                        "v": 3
+                    },
+                    "read_by": 2
+                },
+                "35-20-11": {
+                    "heading": "Section 35-20-11 - Powers of board. (a) The board of directors, to the extent authorized by the declaration and governing documents, may do ",
+                    "text_hash": "89e0ea1d48c7b5b8fbfd234e0505080950cd4a0e",
+                    "words": 363,
+                    "first_seen": "2026-10-12T07:08:14-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "enforcement/due_process": {
+                            "verdict": "yes",
+                            "reason": "The fetched section authorizes the board to assess reasonable penalties only after the member has an opportunity to be heard and represented by counsel, and requires notice and a hearing before penalizing tenants. This directly addresses hearing procedures before imposing fines.",
+                            "at": "2026-10-12T07:08:40-07:00",
+                            "admission": {
+                                "ok": true,
+                                "at": "2026-10-12T07:08:45-07:00",
+                                "reason": ""
+                            }
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-12T07:08:36-07:00",
+                        "v": 3
+                    },
+                    "read_by": 2
+                },
+                "35-20-12": {
+                    "heading": "Section 35-20-12 - Liens for unpaid assessments. (a) Except as may be otherwise provided in the declaration or the governing documents of an",
+                    "text_hash": "62f82cd3d2d1a5b7f5a67e4b6a3bc6dcf8f7e6ba",
+                    "words": 690,
+                    "first_seen": "2026-10-12T07:08:14-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "assessments/general_and_notices": {
+                            "verdict": "yes",
+                            "reason": "Ala. Code § 35-20-12 covers association assessment liens and includes notice requirements: written notice of the assessment and lien to the owner, and 30 days' certified-mail notice before recording a statement of lien. It also refers to the board fixing assessments at an annual meeting after notice. This is on topic for assessments and notices, although it centers on liens rather than the purpose of assessments.",
+                            "at": "2026-10-12T07:08:45-07:00",
+                            "admission": {
+                                "ok": true,
+                                "at": "2026-10-12T07:08:45-07:00",
+                                "reason": ""
+                            }
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-12T07:08:40-07:00",
+                        "v": 3
+                    },
+                    "read_by": 2
+                },
                 "35-20-13": {
                     "heading": "Records",
                     "text_hash": "e51c55255be9007d473b3c04b4553c2a27d6f03b",
@@ -842,7 +1315,7 @@
         "https://law.onecle.com/alabama/title-35/chapter-8a/index.html": {
             "kind": "contents",
             "designation": "Ala. Code",
-            "read_at": "2026-10-11T20:49:40-07:00",
+            "read_at": "2026-10-12T07:08:48-07:00",
             "contents": {
                 "35-8A-101": {
                     "title": "Short title",
@@ -3793,6 +4266,437 @@
                 }
             },
             "sections": {
+                "35-8A-108": {
+                    "heading": "Section 35-8A-108 - Supplemental general principles of law applicable. The principles of law and equity, including the law of corporations, ",
+                    "text_hash": "5fc6e0985777f8f2746fde8136d08cd8688b2fe3",
+                    "words": 192,
+                    "first_seen": "2026-10-12T07:08:48-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-12T07:08:48-07:00",
+                        "v": 3
+                    },
+                    "read_by": 2
+                },
+                "35-8A-211": {
+                    "heading": "Section 35-8A-211 - Alterations of units. Subject to the provisions of the declaration and other provisions of law, a unit owner: (1) May ma",
+                    "text_hash": "7f5c49bf0a60e28cd4ffe49efe58c9b7ecaee319",
+                    "words": 286,
+                    "first_seen": "2026-10-12T07:08:48-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "architectural/approval_authority": {
+                            "verdict": "yes",
+                            "reason": "Section 35-8A-211 says a unit owner may not substantially or adversely change the appearance of common elements or a unit's exterior without the association's permission. This gives the association statutory approval authority over exterior and architectural changes, though it applies to condominiums and is limited in scope.",
+                            "at": "2026-10-12T07:08:56-07:00",
+                            "admission": {
+                                "ok": true,
+                                "at": "2026-10-12T07:09:23-07:00",
+                                "reason": ""
+                            }
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-12T07:08:51-07:00",
+                        "v": 3
+                    },
+                    "read_by": 2
+                },
+                "35-8A-217": {
+                    "heading": "Section 35-8A-217 - Amendment of declaration. (a) Except in cases of amendments that may be executed by a declarant under section 35-8A-209(",
+                    "text_hash": "db327dc40a50c89434233211f0950958405e5f3a",
+                    "words": 514,
+                    "first_seen": "2026-10-12T07:08:48-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-12T07:08:56-07:00",
+                        "v": 3
+                    },
+                    "read_by": 2
+                },
+                "35-8A-302": {
+                    "heading": "Section 35-8A-302 - Powers of unit owners' association. (a) Except as provided in subsection (b), and subject to the provisions of the decla",
+                    "text_hash": "314ef15ed3ebd11a6e89f707304f498258418995",
+                    "words": 554,
+                    "first_seen": "2026-10-12T07:08:48-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "assessments/regular_assessment_procedures": {
+                            "verdict": "yes",
+                            "reason": "Section 35-8A-302(a)(2) gives the association authority to adopt budgets and impose and collect common expense assessments, which is the core authority behind regular assessments. It does not set dues increase percentage limits or member-vote triggers, but it does address assessment authority.",
+                            "at": "2026-10-12T07:09:04-07:00",
+                            "admission": {
+                                "ok": true,
+                                "at": "2026-10-12T07:09:23-07:00",
+                                "reason": ""
+                            }
+                        },
+                        "enforcement/due_process": {
+                            "verdict": "proposed",
+                            "reason": "Permits levying reasonable fines for rule violations only after notice and an opportunity to be heard.",
+                            "at": "2026-10-12T07:09:02-07:00"
+                        },
+                        "rules/amendment_procedures": {
+                            "verdict": "uncertain",
+                            "reason": "Section 35-8A-302(a)(1) says the association may adopt and amend bylaws and rules and regulations, so it touches on rule amendment authority. It sets out no procedural requirements such as notice, voting, or approval thresholds, so it only partly fits a topic about amendment procedures.",
+                            "at": "2026-10-12T07:09:06-07:00"
+                        },
+                        "fiduciary/liability_exposure": {
+                            "verdict": "proposed",
+                            "reason": "Allows indemnification of officers and board and maintenance of directors' and officers' liability insurance.",
+                            "at": "2026-10-12T07:09:02-07:00"
+                        },
+                        "enforcement/fine_schedule": {
+                            "verdict": "yes",
+                            "reason": "Subsection (a)(11) authorizes the association, after notice and an opportunity to be heard, to levy reasonable fines for violations of the declaration, bylaws, and rules. This is statutory guidance on fines, though it sets only a 'reasonable' standard and no specific schedule or amounts.",
+                            "at": "2026-10-12T07:09:08-07:00",
+                            "admission": {
+                                "ok": true,
+                                "at": "2026-10-12T07:09:23-07:00",
+                                "reason": ""
+                            }
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-12T07:08:59-07:00",
+                        "v": 3
+                    },
+                    "read_by": 2
+                },
+                "35-8A-306": {
+                    "heading": "Section 35-8A-306 - Bylaws. (a) The bylaws of the association must provide for: (1) The number of members of the board and the titles of the",
+                    "text_hash": "7e9be189f49ae704a0b62a11a4c9cb2624753367",
+                    "words": 281,
+                    "first_seen": "2026-10-12T07:08:48-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "corp_structure/governing_hierarchy": {
+                            "verdict": "proposed",
+                            "reason": "Bylaws may cover other matters only 'subject to the provisions of the declaration', which makes the declaration take priority over the bylaws.",
+                            "at": "2026-10-12T07:09:13-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-12T07:09:08-07:00",
+                        "v": 3
+                    },
+                    "read_by": 2
+                },
+                "35-8A-307": {
+                    "heading": "Section 35-8A-307 - Upkeep of condominiums. (a) Except to the extent provided by the declaration, subsection (b), or Section 35-8A-313(h), t",
+                    "text_hash": "73316d231b0856c7f1ce5e97792a71e6cddb66a0",
+                    "words": 322,
+                    "first_seen": "2026-10-12T07:08:48-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-12T07:09:13-07:00",
+                        "v": 3
+                    },
+                    "read_by": 2
+                },
+                "35-8A-409": {
+                    "heading": "Section 35-8A-409 - Resales of units. (a) Except in the case of a sale where delivery of an offering statement is required, or unless exempt",
+                    "text_hash": "351b571c2809172c4e34c1afbadbcd1bc3146738",
+                    "words": 581,
+                    "first_seen": "2026-10-12T07:08:48-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "disclosures/resale_disclosure": {
+                            "verdict": "yes",
+                            "reason": "Ala. Code § 35-8A-409 governs resales of units and lists the documents a unit owner must furnish a purchaser (declaration, bylaws, rules, and an association certificate with assessments, budget, financial statements, insurance, and so on). That is the resale disclosure topic.",
+                            "at": "2026-10-12T07:09:20-07:00",
+                            "admission": {
+                                "ok": true,
+                                "at": "2026-10-12T07:09:23-07:00",
+                                "reason": ""
+                            }
+                        },
+                        "reserves/disclosures": {
+                            "verdict": "yes",
+                            "reason": "The section requires the association and unit owner to give resale purchasers a certificate with financial disclosures (balance sheet, income and expense statement, operating budget, assessments, insurance), which is disclosure to prospective buyers. It does not mention reserves explicitly, but the financial and cash-flow reports are closely related to reserve disclosure.",
+                            "at": "2026-10-12T07:09:23-07:00",
+                            "admission": {
+                                "ok": true,
+                                "at": "2026-10-12T07:09:23-07:00",
+                                "reason": ""
+                            }
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-12T07:09:15-07:00",
+                        "v": 3
+                    },
+                    "read_by": 2
+                },
                 "35-8A-303": {
                     "heading": "Board members and officers",
                     "text_hash": "0cfad37e6e26095e75ceda473fca036e4be75838",
@@ -4335,7 +5239,7 @@
         },
         "https://www.hopb.co/alabama-nonprofit-corporation-law-title-10a-chapter-3": {
             "designation": "Ala. Code",
-            "read_at": "2026-10-11T20:49:40-07:00",
+            "read_at": "2026-10-12T07:07:17-07:00",
             "sections": {
                 "10A-3-2.41": {
                     "heading": "§ 10A-3-2.41 Shares of Stock and Dividends Prohibited; Compensation and Benefits Permitted. A nonprofit corporation shall not have or issue ",
@@ -4381,9 +5285,9 @@
                     ],
                     "topics": {
                         "corp_structure/entity_type": {
-                            "verdict": "proposed",
-                            "reason": "Sets defining features of a nonprofit corporation: it may not have or issue stock or pay dividends, and it may pay reasonable compensation and member benefits.",
-                            "at": "2026-10-11T20:49:44-07:00"
+                            "verdict": "uncertain",
+                            "reason": "The section covers nonprofit corporation characteristics (no shares, no dividends, permitted compensation), which bears on nonprofit status. However, it does not classify or define entity types (e.g., mutual benefit vs. nonprofit), so it only partially addresses the entity type topic.",
+                            "at": "2026-10-12T07:07:20-07:00"
                         }
                     },
                     "page": {
@@ -4489,9 +5393,9 @@
                     ],
                     "topics": {
                         "corp_structure/governing_hierarchy": {
-                            "verdict": "proposed",
-                            "reason": "Subsection (c) provides that the certificate of formation controls over inconsistent bylaws, except that a bylaw change in director number controls unless the certificate requires amendment.",
-                            "at": "2026-10-11T20:49:49-07:00"
+                            "verdict": "uncertain",
+                            "reason": "The section covers required certificate of formation provisions for nonprofits, and subsection (c) says the certificate controls over inconsistent bylaws. That addresses only one narrow piece of the hierarchy (certificate over bylaws). It does not set out the full priority order of statutes, CC&Rs, bylaws, and rules.",
+                            "at": "2026-10-12T07:07:25-07:00"
                         }
                     },
                     "page": {
@@ -4852,9 +5756,9 @@
                     ],
                     "topics": {
                         "corp_structure/entity_type": {
-                            "verdict": "proposed",
-                            "reason": "Specifies that the chapter's nonprofit corporation provisions apply to domestic nonprofit corporations organized under it or earlier acts, and to foreign nonprofit corporations conducting affairs in Alabama.",
-                            "at": "2026-10-11T20:50:03-07:00"
+                            "verdict": "uncertain",
+                            "reason": "Section 10A-3-1.03 sets the scope of Alabama's nonprofit corporation chapter, covering domestic and foreign nonprofits. It does not classify entities as mutual benefit or any other type, and it never mentions HOAs. It gives only indirect support for nonprofit status, so it is not a clear match for entity classification.",
+                            "at": "2026-10-12T07:07:28-07:00"
                         }
                     },
                     "page": {
@@ -4909,9 +5813,14 @@
                     ],
                     "topics": {
                         "corp_structure/entity_type": {
-                            "verdict": "proposed",
-                            "reason": "Provides that nonprofit corporations may be organized under the chapter for any lawful purpose, and states which organizations (labor unions, cooperatives, insurers) may not be organized as such.",
-                            "at": "2026-10-11T20:50:06-07:00"
+                            "verdict": "yes",
+                            "reason": "The section sets out the purposes for which Alabama nonprofit corporations may be organized and which entities cannot use the chapter. That bears directly on classifying an HOA's legal entity type as a nonprofit corporation, though it does not mention HOAs specifically.",
+                            "at": "2026-10-12T07:07:30-07:00",
+                            "admission": {
+                                "ok": true,
+                                "at": "2026-10-12T07:08:10-07:00",
+                                "reason": ""
+                            }
                         }
                     },
                     "page": {
@@ -5068,9 +5977,14 @@
                     ],
                     "topics": {
                         "meetings/virtual_meetings": {
-                            "verdict": "proposed",
-                            "reason": "Allows member meetings to be held in whole or in part by remote communication, provided the corporation verifies members and gives them a reasonable opportunity to participate and vote.",
-                            "at": "2026-10-11T20:50:14-07:00"
+                            "verdict": "yes",
+                            "reason": "The section expressly governs remote communication in member meetings, including board authority to hold meetings solely remotely, member verification, participation and voting requirements, which directly addresses virtual and hybrid meetings for a nonprofit corporation such as an HOA.",
+                            "at": "2026-10-12T07:07:33-07:00",
+                            "admission": {
+                                "ok": true,
+                                "at": "2026-10-12T07:08:10-07:00",
+                                "reason": ""
+                            }
                         }
                     },
                     "page": {
@@ -5125,14 +6039,19 @@
                     ],
                     "topics": {
                         "meetings/notice_requirement": {
-                            "verdict": "proposed",
-                            "reason": "Requires notice of members' meetings stating place, day, hour and purpose of special meetings, delivered 10 to 60 days before the meeting to each voting member.",
-                            "at": "2026-10-11T20:50:17-07:00"
+                            "verdict": "no",
+                            "reason": "The section covers notice of members' meetings (10-60 days, delivery to voting members), not notice of board meetings, which is the topic specified.",
+                            "at": "2026-10-12T07:07:36-07:00"
                         },
                         "meetings/virtual_meetings": {
-                            "verdict": "proposed",
-                            "reason": "When the board authorizes remote participation, the meeting notice must describe the means of remote communication to be used.",
-                            "at": "2026-10-11T20:50:17-07:00"
+                            "verdict": "yes",
+                            "reason": "The section covers notice of members' meetings and expressly requires that, when the board has authorized participation by remote communication, the notice must describe the means to be used. It also refers to the remote participation authority in 10A-3A-2.02, so it addresses virtual and hybrid meetings, though only in part.",
+                            "at": "2026-10-12T07:07:40-07:00",
+                            "admission": {
+                                "ok": true,
+                                "at": "2026-10-12T07:08:10-07:00",
+                                "reason": ""
+                            }
                         }
                     },
                     "page": {
@@ -5295,9 +6214,14 @@
                     ],
                     "topics": {
                         "election/quorum": {
-                            "verdict": "proposed",
-                            "reason": "Lets bylaws set the member quorum, defaults to one-tenth of votes entitled to be cast, and requires a majority of votes present at a quorate meeting for action.",
-                            "at": "2026-10-11T20:50:26-07:00"
+                            "verdict": "yes",
+                            "reason": "The fetched section addresses quorum for member meetings, including default quorum thresholds and the vote needed for action, which covers quorum for director elections and owner votes in a nonprofit corporation such as an HOA.",
+                            "at": "2026-10-12T07:07:42-07:00",
+                            "admission": {
+                                "ok": true,
+                                "at": "2026-10-12T07:08:10-07:00",
+                                "reason": ""
+                            }
                         }
                     },
                     "page": {
@@ -5352,9 +6276,9 @@
                     ],
                     "topics": {
                         "corp_structure/governing_hierarchy": {
-                            "verdict": "proposed",
-                            "reason": "Provides that governing document provisions requiring a greater director or member vote than the statute control over the statutory default.",
-                            "at": "2026-10-11T20:50:29-07:00"
+                            "verdict": "no",
+                            "reason": "The section only says governing documents control when they require a greater vote than the statute for member or director actions. It does not set a priority order among statutes, CC&Rs, bylaws, and rules.",
+                            "at": "2026-10-12T07:07:44-07:00"
                         }
                     },
                     "page": {
@@ -5409,14 +6333,19 @@
                     ],
                     "topics": {
                         "election/candidate_eligibility": {
-                            "verdict": "proposed",
-                            "reason": "Directors must be natural persons, need not be Alabama residents unless the governing documents require it, and the governing documents may set other qualifications.",
-                            "at": "2026-10-11T20:50:32-07:00"
+                            "verdict": "yes",
+                            "reason": "The section states that directors must be natural persons, need not be Alabama residents unless governing documents require it, and that governing documents may prescribe other director qualifications. These are candidate eligibility rules, though the section does not address disqualification in detail.",
+                            "at": "2026-10-12T07:07:46-07:00",
+                            "admission": {
+                                "ok": true,
+                                "at": "2026-10-12T07:08:10-07:00",
+                                "reason": ""
+                            }
                         },
                         "fiduciary/liability_exposure": {
-                            "verdict": "proposed",
-                            "reason": "Directors are not, as such, personally liable for the obligations of the corporation.",
-                            "at": "2026-10-11T20:50:32-07:00"
+                            "verdict": "uncertain",
+                            "reason": "The section mainly covers board authority and director qualifications. Subsection (b) says directors are not liable for corporate obligations solely because they are directors, which touches on personal liability. It does not address D&O insurance or broader liability exposure, so it only partly fits the topic.",
+                            "at": "2026-10-12T07:07:49-07:00"
                         }
                     },
                     "page": {
@@ -5675,14 +6604,24 @@
                     ],
                     "topics": {
                         "meetings/notice_requirement": {
-                            "verdict": "proposed",
-                            "reason": "Says regular board and committee meetings may be held with or without notice as the bylaws prescribe, special meetings require bylaw notice, attendance waives notice, and the notice need not state the business unless the bylaws require it.",
-                            "at": "2026-10-11T20:50:43-07:00"
+                            "verdict": "yes",
+                            "reason": "The section governs notice of board and committee meetings, stating that regular meetings may be held with or without notice as the bylaws prescribe and that special meetings require the notice the bylaws prescribe. It also covers waiver of notice. It sets no fixed notice period or delivery method, deferring to the bylaws, but it still addresses the notice requirement for board meetings.",
+                            "at": "2026-10-12T07:07:52-07:00",
+                            "admission": {
+                                "ok": true,
+                                "at": "2026-10-12T07:08:10-07:00",
+                                "reason": ""
+                            }
                         },
                         "meetings/virtual_meetings": {
-                            "verdict": "proposed",
-                            "reason": "Lets directors and committee members take part in meetings by conference telephone or similar equipment if all participants can hear each other, and treats that as presence in person unless the governing documents restrict it.",
-                            "at": "2026-10-11T20:50:43-07:00"
+                            "verdict": "yes",
+                            "reason": "Subsection (c) authorizes directors and committee members to participate in meetings by conference telephone or similar communications equipment where all can hear each other, counting as presence in person, which addresses remote/virtual board meeting authority, though it covers only board and committee meetings, not member meetings.",
+                            "at": "2026-10-12T07:07:54-07:00",
+                            "admission": {
+                                "ok": true,
+                                "at": "2026-10-12T07:08:10-07:00",
+                                "reason": ""
+                            }
                         }
                     },
                     "page": {
@@ -5788,9 +6727,9 @@
                     ],
                     "topics": {
                         "fiduciary/liability_exposure": {
-                            "verdict": "proposed",
-                            "reason": "Subsection (d) states that officers and employees of the nonprofit corporation are not personally liable for the corporation's obligations.",
-                            "at": "2026-10-11T20:50:48-07:00"
+                            "verdict": "uncertain",
+                            "reason": "The section is mainly about officer positions and election. Only subsection (d) touches on liability, saying officers and employees are not liable for corporate obligations. That is a narrow point about personal liability for corporate debts. It says nothing about liability for breach of duty, indemnification, or D&O insurance, so it only weakly addresses the topic.",
+                            "at": "2026-10-12T07:07:56-07:00"
                         }
                     },
                     "page": {
@@ -5896,9 +6835,9 @@
                     ],
                     "topics": {
                         "corp_structure/governing_hierarchy": {
-                            "verdict": "proposed",
-                            "reason": "Bylaws may contain management provisions only if not inconsistent with law or the certificate of formation, which ranks them below both.",
-                            "at": "2026-10-11T20:50:53-07:00"
+                            "verdict": "uncertain",
+                            "reason": "The section covers adoption and amendment of bylaws and says they may not be inconsistent with law or the certificate of formation. That implies a partial hierarchy (statute > certificate > bylaws). It does not address CC&Rs, rules, or a full priority order among governing documents.",
+                            "at": "2026-10-12T07:07:59-07:00"
                         }
                     },
                     "page": {
@@ -6025,9 +6964,9 @@
                             }
                         },
                         "fiduciary/liability_exposure": {
-                            "verdict": "proposed",
-                            "reason": "Makes directors or officers who assent to or participate in a prohibited loan liable to the corporation for the loan amount until repaid.",
-                            "at": "2026-10-11T20:50:59-07:00"
+                            "verdict": "uncertain",
+                            "reason": "The section imposes personal liability on directors and officers who assent to prohibited loans, which touches on personal liability exposure. However, it covers only that narrow situation and does not address general liability risks or D&O insurance.",
+                            "at": "2026-10-12T07:08:02-07:00"
                         }
                     },
                     "page": {
@@ -6082,9 +7021,14 @@
                     ],
                     "topics": {
                         "fiduciary/liability_exposure": {
-                            "verdict": "proposed",
-                            "reason": "Authorizes a nonprofit to indemnify directors and officers for defense expenses, excluding those adjudged liable for negligence or misconduct.",
-                            "at": "2026-10-11T20:51:04-07:00"
+                            "verdict": "yes",
+                            "reason": "The section covers a nonprofit corporation's power to indemnify directors and officers against expenses from lawsuits arising from their roles, which directly concerns personal liability exposure. It does not mention D&O insurance, but indemnification is core to that topic.",
+                            "at": "2026-10-12T07:08:05-07:00",
+                            "admission": {
+                                "ok": true,
+                                "at": "2026-10-12T07:08:10-07:00",
+                                "reason": ""
+                            }
                         }
                     },
                     "page": {
@@ -6241,9 +7185,9 @@
                     ],
                     "topics": {
                         "meetings/notice_requirement": {
-                            "verdict": "proposed",
-                            "reason": "Requires at least three days' mailed notice stating time and place for the directors' organizational meeting, and three days' notice for the first meeting of members.",
-                            "at": "2026-10-11T20:51:10-07:00"
+                            "verdict": "no",
+                            "reason": "The section covers only the organizational meeting of the initial directors and the first members' meeting (three days' notice by mail). It does not set a general advance notice period or delivery method for regular or special board meetings of an HOA.",
+                            "at": "2026-10-12T07:08:07-07:00"
                         }
                     },
                     "page": {
@@ -7675,9 +8619,9 @@
                     ],
                     "topics": {
                         "fiduciary/liability_exposure": {
-                            "verdict": "proposed",
-                            "reason": "Imposes joint and several personal liability for debts of persons who purport to act as a corporation without authority.",
-                            "at": "2026-10-11T20:52:01-07:00"
+                            "verdict": "no",
+                            "reason": "The section imposes joint and several liability only on persons who act as a corporation without authority (e.g., purporting to act for a nonexistent entity). It does not address fiduciary duties, director/officer personal liability within a validly formed HOA, or D&O insurance.",
+                            "at": "2026-10-12T07:08:09-07:00"
                         }
                     },
                     "page": {

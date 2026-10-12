@@ -1,14 +1,14 @@
 {
-    "run_id": "run_11513002b2abd553",
-    "checked_at": "2026-10-06T22:50:32-07:00",
+    "run_id": "run_0c72f0be8f229cbe",
+    "checked_at": "2026-10-12T00:23:34-07:00",
     "jurisdiction": "us/sd",
     "level": "system",
     "category": "all",
     "topic_key": "",
     "source_index": null,
     "context_key": "",
-    "record_count": 280,
-    "completed_count": 10,
+    "record_count": 282,
+    "completed_count": 12,
     "total_count": 35,
     "status": "completed",
     "run_mode": "synthesis_only",
@@ -17888,6 +17888,159 @@
             ]
         },
         {
+            "record_id": "chk_5e281e9969d28ec1419a",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-12T00:23:53-07:00",
+            "jurisdiction": "us/sd",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "election/candidate_eligibility",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/election/candidate_eligibility.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "S.D. Codified Laws \u00a7 47-23-13",
+                    "consulted_at": "2026-10-12T00:23:35-07:00",
+                    "source_index": 11,
+                    "url": "https://sdlegislature.gov/api/Statutes/47-23.html?all=true",
+                    "snapshot_hash": "c93adcfde8519a79fb72519bbc355a82b049f474c936f3743a75b738d9db108f",
+                    "notes": "Found by reading the whole document at sdlegislature.gov.",
+                    "topic_keys": [
+                        "election/candidate_eligibility"
+                    ]
+                }
+            ],
+            "previous_text": "Publish candidate qualifications before nominations open, and apply them uniformly. Qualifications adopted or reinterpreted after the names are known invite the accusation that the board is managing the outcome, which is corrosive even when untrue.\n\nEligibility usually comes from our {docs_abbrev} and bylaws, which may require that a candidate be an owner of record, be current on assessments, or not be a co-owner of a unit already represented on the board. Several states now restrict which disqualifications an association may impose and require that a disqualified candidate receive notice and an opportunity to respond.\n\nHandle disqualification carefully. Notify the candidate in writing, state the specific provision relied on, and give a real opportunity to cure where cure is possible, such as paying a delinquent balance. Record the decision and its basis.\n\nConfirm the current rules in {state} on permitted qualifications, required notice, and any right to be reinstated before rejecting a nomination. In several states this is among the most litigated aspects of association elections.",
+            "canonical_text": "Publish candidate qualifications before nominations open, and apply them uniformly. Qualifications adopted or reinterpreted after the names are known invite the accusation that the board is managing the outcome, which is corrosive even when untrue.\n\nEligibility usually comes from our {docs_abbrev} and bylaws, which may require that a candidate be an owner of record, be current on assessments, or not be a co-owner of a unit already represented on the board. Several states now restrict which disqualifications an association may impose and require that a disqualified candidate receive notice and an opportunity to respond.\n\nHandle disqualification carefully. Notify the candidate in writing, state the specific provision relied on, and give a real opportunity to cure where cure is possible, such as paying a delinquent balance. Record the decision and its basis.\n\nConfirm the current rules in {state} on permitted qualifications, required notice, and any right to be reinstated before rejecting a nomination. In several states this is among the most litigated aspects of association elections.",
+            "superseded_record_id": "",
+            "recommended_text": "Publish candidate qualifications before nominations open, and apply them uniformly. Qualifications adopted or reinterpreted after the names are known invite the accusation that the board is managing the outcome. That accusation is corrosive even when untrue.\n\n{ifThenElse(incorporated, \"As a South Dakota nonprofit corporation, we are subject to S.D. Codified Laws \u00a7 47-23-13. It provides that directors need not be members of the association unless our articles of incorporation or bylaws require it, and that those documents may set other qualifications.\", \"South Dakota's nonprofit corporation statute, S.D. Codified Laws \u00a7 47-23-13, governs incorporated associations, but its approach is a sound guide for us too. Directors need not be members unless the governing documents require it, and those documents may set other qualifications.\")}\n\nIn practice, our eligibility rules come from our {docs_abbrev} and bylaws. Common examples include requiring that a candidate:\n\n- be an owner of record\n- be current on assessments\n- not co-own a {dwelling_type} already represented on the board\n- not have exceeded a term limit\n\nRead the actual text. If our documents do not require directors to be owners, the board should not reject a non-owner on that basis. As a matter of good practice, the board also should not add qualifications by resolution or informal policy that our documents do not contain.\n\nHandle disqualification carefully. Notify the candidate in writing, cite the specific provision relied on, and give a real opportunity to respond. Where a cure is possible, such as paying a delinquent balance, allow time for it. Record the decision and its basis in the board's minutes or election file.\n\nBefore rejecting a nomination, confirm the provision is current and correctly applied. If the candidate disputes the decision, consult the association's attorney.",
+            "accepted_text": "Publish candidate qualifications before nominations open, and apply them uniformly. Qualifications adopted or reinterpreted after the names are known invite the accusation that the board is managing the outcome. That accusation is corrosive even when untrue.\n\n{ifThenElse(incorporated, \"As a South Dakota nonprofit corporation, we are subject to S.D. Codified Laws \u00a7 47-23-13. It provides that directors need not be members of the association unless our articles of incorporation or bylaws require it, and that those documents may set other qualifications.\", \"South Dakota's nonprofit corporation statute, S.D. Codified Laws \u00a7 47-23-13, governs incorporated associations, but its approach is a sound guide for us too. Directors need not be members unless the governing documents require it, and those documents may set other qualifications.\")}\n\nIn practice, our eligibility rules come from our {docs_abbrev} and bylaws. Common examples include requiring that a candidate:\n\n- be an owner of record\n- be current on assessments\n- not co-own a {dwelling_type} already represented on the board\n- not have exceeded a term limit\n\nRead the actual text. If our documents do not require directors to be owners, the board should not reject a non-owner on that basis. As a matter of good practice, the board also should not add qualifications by resolution or informal policy that our documents do not contain.\n\nHandle disqualification carefully. Notify the candidate in writing, cite the specific provision relied on, and give a real opportunity to respond. Where a cure is possible, such as paying a delinquent balance, allow time for it. Record the decision and its basis in the board's minutes or election file.\n\nBefore rejecting a nomination, confirm the provision is current and correctly applied. If the candidate disputes the decision, consult the association's attorney.",
+            "adaptive_topic_parameters": {
+                "target_length_words_max": 300,
+                "search_terms_reference": [
+                    "disqualified from serving",
+                    "eligible to serve as a director",
+                    "nominee for the board",
+                    "self-nomination",
+                    "convicted of a felony",
+                    "co-owner of the same separate interest",
+                    "term limits for directors",
+                    "not eligible for election to the board"
+                ],
+                "topic_description_reference": "Candidate qualification and disqualification rules"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.7,
+            "ai_self_confidence": 0.7,
+            "ai_self_confidence_reason": "The excerpt directly supports the membership and qualifications points, but the notice and cure steps are best practice, and I cannot confirm that chapter 47-23 remains South Dakota's current nonprofit statute.",
+            "grounding_overridden": false,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-10-12T00:23:53-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_5a391b468347463654c4",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-12T00:24:16-07:00",
+            "jurisdiction": "us/sd",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "meetings/notice_requirement",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/meetings/notice_requirement.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "S.D. Codified Laws \u00a7 47-23-21",
+                    "consulted_at": "2026-10-12T00:23:53-07:00",
+                    "source_index": 12,
+                    "url": "https://sdlegislature.gov/api/Statutes/47-23.html?all=true",
+                    "snapshot_hash": "a4511f9f743f185a7bb3ee8cc997d769b7a5698c314cb7879f93903975d2139f",
+                    "notes": "Found by reading the whole document at sdlegislature.gov.",
+                    "topic_keys": [
+                        "meetings/notice_requirement"
+                    ]
+                }
+            ],
+            "previous_text": "A board meeting is valid only if the required notice went out correctly. Notice should state the date, time, and place \u2014 or the electronic access information \u2014 and, in most states, be accompanied by an agenda identifying the items to be considered.\n\nTwo details cause most problems. The first is the delivery method: posting, mail, email, or a website may each be required or merely permitted depending on the statute and our {docs_abbrev}, and a method that is convenient is not necessarily sufficient. The second is the deadline, which is typically counted in days before the meeting and does not bend for scheduling pressure.\n\nEmergency meetings are the recognized exception, and they are narrower than boards assume. An emergency generally means a circumstance requiring immediate action that could not have been reasonably foreseen, not a decision the board would prefer to make quickly. Where we use that route, record the nature of the emergency in the minutes.\n\nKeep proof. A dated copy of the notice and agenda, plus a record of how and when they were delivered, resolves most later challenges. Confirm the current notice period, agenda, and delivery requirements in {state} before scheduling, and follow our {docs_abbrev} where it demands more.",
+            "canonical_text": "A board meeting is valid only if the required notice went out correctly. Notice should state the date, time, and place \u2014 or the electronic access information \u2014 and, in most states, be accompanied by an agenda identifying the items to be considered.\n\nTwo details cause most problems. The first is the delivery method: posting, mail, email, or a website may each be required or merely permitted depending on the statute and our {docs_abbrev}, and a method that is convenient is not necessarily sufficient. The second is the deadline, which is typically counted in days before the meeting and does not bend for scheduling pressure.\n\nEmergency meetings are the recognized exception, and they are narrower than boards assume. An emergency generally means a circumstance requiring immediate action that could not have been reasonably foreseen, not a decision the board would prefer to make quickly. Where we use that route, record the nature of the emergency in the minutes.\n\nKeep proof. A dated copy of the notice and agenda, plus a record of how and when they were delivered, resolves most later challenges. Confirm the current notice period, agenda, and delivery requirements in {state} before scheduling, and follow our {docs_abbrev} where it demands more.",
+            "superseded_record_id": "",
+            "recommended_text": "{ifThenElse(incorporated, \"Because we are a South Dakota nonprofit corporation, S.D. Codified Laws \u00a7 47-23-21 lets our board hold regular or special meetings on whatever notice our bylaws prescribe.\", \"Although S.D. Codified Laws \u00a7 47-23-21 governs nonprofit corporations, it is a sound model for us: board meetings, regular or special, are held on whatever notice our bylaws prescribe.\")} The statute sets no separate notice period or delivery method, so our {docs_abbrev} are the rulebook.\n\nBefore scheduling, confirm three things in our bylaws: how far in advance notice must go out, how it must be delivered (mail, email, posting, or hand delivery), and to whom. A convenient method is not necessarily a sufficient one, and the deadline does not bend for scheduling pressure.\n\nUnder the statute, the notice need not state the business to be transacted or the purpose of the meeting. As best practice, we include the date, time, and place, plus a short agenda, unless our {docs_abbrev} require more.\n\n*Waiver.* A director who attends a meeting waives notice of it. The exception is a director who attends for the express purpose of objecting that the meeting was not lawfully called or convened. When that happens, record the objection in the minutes. The statute also recognizes waivers of notice, so when time is short, get a signed waiver from every director who may not receive proper notice. Do not count on attendance alone to cure a defective notice.\n\n*Remote participation.* Unless our articles or bylaws restrict it, directors may participate by telephone or similar equipment that lets everyone hear each other at the same time. That participation counts as being present in person, so include call-in or video access details in the notice.\n\n*Emergencies.* The statute contains no emergency exception. Follow any emergency procedure in our bylaws, or use signed waivers.\n\n*Keep proof.* Keep a dated copy of each notice and a record of how and when it was delivered. Together with any waivers, these records resolve most later challenges.",
+            "accepted_text": "{ifThenElse(incorporated, \"Because we are a South Dakota nonprofit corporation, S.D. Codified Laws \u00a7 47-23-21 lets our board hold regular or special meetings on whatever notice our bylaws prescribe.\", \"Although S.D. Codified Laws \u00a7 47-23-21 governs nonprofit corporations, it is a sound model for us: board meetings, regular or special, are held on whatever notice our bylaws prescribe.\")} The statute sets no separate notice period or delivery method, so our {docs_abbrev} are the rulebook.\n\nBefore scheduling, confirm three things in our bylaws: how far in advance notice must go out, how it must be delivered (mail, email, posting, or hand delivery), and to whom. A convenient method is not necessarily a sufficient one, and the deadline does not bend for scheduling pressure.\n\nUnder the statute, the notice need not state the business to be transacted or the purpose of the meeting. As best practice, we include the date, time, and place, plus a short agenda, unless our {docs_abbrev} require more.\n\n*Waiver.* A director who attends a meeting waives notice of it. The exception is a director who attends for the express purpose of objecting that the meeting was not lawfully called or convened. When that happens, record the objection in the minutes. The statute also recognizes waivers of notice, so when time is short, get a signed waiver from every director who may not receive proper notice. Do not count on attendance alone to cure a defective notice.\n\n*Remote participation.* Unless our articles or bylaws restrict it, directors may participate by telephone or similar equipment that lets everyone hear each other at the same time. That participation counts as being present in person, so include call-in or video access details in the notice.\n\n*Emergencies.* The statute contains no emergency exception. Follow any emergency procedure in our bylaws, or use signed waivers.\n\n*Keep proof.* Keep a dated copy of each notice and a record of how and when it was delivered. Together with any waivers, these records resolve most later challenges.",
+            "adaptive_topic_parameters": {
+                "target_length_words_max": 300,
+                "search_terms_reference": [
+                    "notice of the meeting",
+                    "notice of a board meeting",
+                    "at least ten days before the meeting",
+                    "days before the meeting",
+                    "hand delivery or first-class mail",
+                    "notice by electronic mail",
+                    "posted on the association website",
+                    "time date and location of the meeting",
+                    "emergency meeting without notice",
+                    "notice shall state",
+                    "affidavit of mailing or posting"
+                ],
+                "topic_description_reference": "Required advance notice period and delivery method for board meetings"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "ai_self_confidence": 0.75,
+            "ai_self_confidence_reason": "The excerpt directly supports the bylaw-controlled notice, attendance waiver, no-purpose-required, and teleconference points, but the applicability of member-notice or HOA-specific statutes is not covered.",
+            "grounding_overridden": false,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-10-12T00:24:16-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
             "record_id": "chk_2c16b04946abcf82abf8",
             "record_stage": "synthesis",
             "source_index": null,
@@ -18730,7 +18883,14 @@
             }
         }
     ],
-    "updated_at": "2026-10-06T22:51:14-07:00",
-    "sources_fingerprint": "68964c6dd73c0289600d81a55864b8b5da308e49e77481892499dc3976139fb1",
-    "evidence_fingerprint": "f0694c02a26e695039008bfef5871aeddc13475ac7cb31087044a375480f64ba"
+    "draft_plan": {
+        "planned": 2,
+        "skipped_current": 10,
+        "skipped_no_source": 23,
+        "drafted": 2,
+        "only_missing": true
+    },
+    "updated_at": "2026-10-12T00:24:16-07:00",
+    "sources_fingerprint": "6f788827cb915d670086be0fc0f5b71928e3c0a307b8c563d29d8b221fb4e761",
+    "evidence_fingerprint": "1bb494c5b397ce6ad5edaa0815cfdc44a9a7fbf8281b13b10161625be11dae9c"
 }

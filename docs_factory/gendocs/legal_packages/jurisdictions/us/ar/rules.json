@@ -9,9 +9,7 @@
         {
             "citation": "Ark. Code Ann. \u00a7 4-33-830 (Arkansas Nonprofit Corporation Act of 1993)",
             "url": "https://arkansasliteracy.org/wp-content/uploads/LegalGuideARNonprofits2009.pdf",
-            "last_verified": "",
             "last_change_check": "2026-10-08T18:09:39-07:00",
-            "last_verified_method": "",
             "content_hash": "88c859fa085ca9e6749e680bb961af58a3ae15ffcf40598b6d164367dfc80e9b",
             "notes": "Arkansas has no separate homeowners association statute; HOAs in Arkansas are typically organized and governed as nonprofit corporations under the Arkansas Nonprofit Corporation Act of 1993 (Ark. Code Ann. \u00a7 4-33-101 et seq.), so this general director standard-of-conduct/business-judgment provision applies to HOA boards formed under that Act. Section 4-33-830 requires directors to act in good faith, with the care an ordinarily prudent person would exercise, and in a manner reasonably believed to be in the corporation's best interests, and states a director who complies is not liable for actions taken or not taken (subsection (d)), effectively codifying business judgment rule protection; it also allows reasonable reliance on officers, experts, and committees, with limits where the director has disqualifying actual knowledge (subsection (c)). Older Arkansas nonprofit corporations formed before 1994 that have not opted into the 1993 Act may instead be governed by the prior Arkansas Nonprofit Corporation Act (Ark. Code Ann. Title 4, Chapter 28), which contains an analogous but separately numbered standards-of-conduct provision; this response addresses the currently operative 1993 Act version, which is the default for newly formed and most modern Arkansas nonprofit corporations, including HOAs.",
             "topic_keys": [
@@ -86,17 +84,15 @@
             },
             "link_status": "section_missing",
             "link_status_detail": "The page loads but no longer displays the cited section.",
-            "link_checked_at": "2026-10-09T15:13:06-07:00",
+            "link_checked_at": "2026-10-12T00:09:17-07:00",
             "link_content_hash": "88c859fa085ca9e6749e680bb961af58a3ae15ffcf40598b6d164367dfc80e9b",
             "link_url_status": {
                 "https://arkansasliteracy.org/wp-content/uploads/LegalGuideARNonprofits2009.pdf": {
                     "status": "section_missing",
                     "detail": "The page loads but no longer displays the cited section.",
-                    "checked_at": "2026-10-09T15:13:06-07:00"
+                    "checked_at": "2026-10-12T00:09:18-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "The page was read and did not contain the cited section, and a replacement search run on Sep 20, 2026 found no page that displays it. Rejected automatically so it is not presented as authority; the citation is kept, general guidance covers its subjects, and it returns by itself if the page displays the section again.",
             "admission_rejected_at": "2026-09-20T17:33:14-07:00",
             "admission_rejected_by": "auto_exhausted",
@@ -120,9 +116,7 @@
         {
             "citation": "Ark. Code Ann. \u00a7 4-33-831 (Arkansas Nonprofit Corporation Act of 1993, Conflict of Interest Transactions)",
             "url": "https://arkansasliteracy.org/wp-content/uploads/LegalGuideARNonprofits2009.pdf",
-            "last_verified": "",
             "last_change_check": "2026-10-08T18:09:39-07:00",
-            "last_verified_method": "",
             "content_hash": "88c859fa085ca9e6749e680bb961af58a3ae15ffcf40598b6d164367dfc80e9b",
             "notes": "Arkansas has no HOA-specific statute; the Arkansas Horizontal Property Act (Title 18, Ch. 13) governs condominiums but contains no self-dealing/loyalty provision. Most Arkansas HOAs are organized as nonprofit corporations under the Arkansas Nonprofit Corporation Act of 1993 (Ark. Code Ann. \u00a7 4-33-101 et seq.), and \u00a7 4-33-831 is the statute governing director conflict-of-interest transactions: a conflict of interest transaction is defined as one in which a director has a direct or indirect interest, and it is not voidable if fair, or if disclosed and approved by the board or members. This section functions as the applicable duty-of-loyalty/self-dealing provision for HOA board directors incorporated as nonprofits, though it is a general corporate-law provision rather than an HOA-specific statute.",
             "topic_keys": [
@@ -166,17 +160,15 @@
             },
             "link_status": "section_missing",
             "link_status_detail": "The page loads but no longer displays the cited section.",
-            "link_checked_at": "2026-10-09T15:13:07-07:00",
+            "link_checked_at": "2026-10-12T00:09:18-07:00",
             "link_content_hash": "88c859fa085ca9e6749e680bb961af58a3ae15ffcf40598b6d164367dfc80e9b",
             "link_url_status": {
                 "https://arkansasliteracy.org/wp-content/uploads/LegalGuideARNonprofits2009.pdf": {
                     "status": "section_missing",
                     "detail": "The page loads but no longer displays the cited section.",
-                    "checked_at": "2026-10-09T15:13:07-07:00"
+                    "checked_at": "2026-10-12T00:09:19-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "The page was read and did not contain the cited section, and a replacement search run on Sep 20, 2026 found no page that displays it. Rejected automatically so it is not presented as authority; the citation is kept, general guidance covers its subjects, and it returns by itself if the page displays the section again.",
             "admission_rejected_at": "2026-09-20T17:33:14-07:00",
             "admission_rejected_by": "auto_exhausted",
@@ -2502,7 +2494,7 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-10-11T18:24:14-07:00",
+        "checked_at": "2026-10-12T00:09:17-07:00",
         "healthy": true
     },
     "topic_basis": {

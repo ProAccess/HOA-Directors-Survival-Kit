@@ -9,8 +9,8 @@
         {
             "citation": "Ind. Code \u00a7 32-25.5-3-3 (Homeowners Associations Act): annual budget, with notice to members of any assessment change, and member inspection of records on request",
             "url": "https://media.hd.pics/1/ajspui0dzk.pdf",
-            "last_verified": "2026-10-05T14:58:38-07:00",
-            "last_change_check": "2026-10-05T14:58:38-07:00",
+            "last_verified": "2026-10-12T00:39:23-07:00",
+            "last_change_check": "2026-10-12T00:39:23-07:00",
             "last_verified_method": "ai",
             "content_hash": "a5ef5c9274f84409a9dae34fefbc864e6f9e2476ae3eb46a958769e6939cc3b1",
             "notes": "Justia and FindLaw are code publishers. I did not retrieve the official Indiana General Assembly page. Under subsection (c), before the budget meeting the association must give each member a copy of the proposed annual budget, or written notice that a free copy is available on request. It must also give written notice of any increase or decrease in the regular annual assessment that approval would cause. Under subsection (g), financial records and board minutes must be available for member inspection on written request. The request must identify the records with reasonable particularity, and inspection cannot be unreasonably denied. Subsection (k) excludes some records, including those created more than two years before the request. Subsection (m) limits search fees. Subsection (i) makes communications about a lot available to its owner. I found no general requirement for an annual financial report, reserve study summary, or insurance summary for HOAs. Article 25.5 applies mainly to HOAs established after June 30, 2009, or to older ones that elect coverage. The records and fee provisions in subsections (g)-(m) apply to all HOAs. Condominiums fall under IC 32-25 and were not analyzed for this topic. The same annual-budget section also sets the budget-meeting and approval rules. A secondary source reports a July 2026 change (HEA 1115) to fees for document requests. I did not verify it against the codified text.",
@@ -50,7 +50,7 @@
                         "excerpt_opening": "32-25.5-3-3 Annual not communications meetings; board attend members to right of members; search fees retention; records disclosure; subject to vote contracts; meeting; of certain 32-25.5-3-4 Approyal members approval by 32-25.5-3-5 Borrowing money; 32-25.5-3-6 Repealbd rights 32-25.5-3-7 Member voting 32-25.5-3-8 Repealed consents required documents; governing 32-25.5-3-9 Amending submission meth",
                         "topic_match": "uncertain",
                         "topic_match_reason": "The fetched text is garbled OCR showing only the table of contents (which lists 32-25.5-3-3 as covering annual budget, records available to members, and search fees) and the start of 3-1 (roster of members). The actual text of 3-3 is not present, so it cannot be confirmed, though the title suggests ",
-                        "last_change_check": "2026-10-02T23:09:32-07:00",
+                        "last_change_check": "2026-10-12T00:37:36-07:00",
                         "baseline_accepted_from": "0d53f666b07eae63ef3138f8043ece43f378cb4770321a68e08bbe0dbf7f02f5",
                         "baseline_auto_accepted": {
                             "at": "2026-10-02T23:09:32-07:00",
@@ -108,7 +108,7 @@
                         "excerpt_opening": "IC 32-25.5-3-3 Indiana Code 2017 Annual budget; budget meeting; budget approval; records available to members; right of members to attend board meetings; communications not subject to disclosure; records retention; search fees Sec. 3. (a) A homeowner\u00a7 association shall prepare an annual budget. (b) The annual budget must reflect: (1) the estimated revernies and expenses for the budget year; and (2",
                         "topic_match": "yes",
                         "topic_match_reason": "IC 32-25.5-3-3 covers the annual budget process, including member notice of any increase or decrease in the regular annual assessment, member approval at a meeting, and a cap of 100% (or 110% if the governing documents allow) of the prior budget when no quorum attends. This directly addresses regula",
-                        "last_change_check": "2026-10-02T19:07:37-07:00"
+                        "last_change_check": "2026-10-12T00:37:36-07:00"
                     },
                     "candidates": []
                 },
@@ -138,7 +138,7 @@
                         "excerpt_opening": "IC 32-25.5-3-3 Indiana Code 2017 Annual budget; budget meeting; budget approval; records available to members; right of members to attend board meetings; communications not subject to disclosure; records retention; search fees Sec. 3. (a) A homeowner\u00a7 association shall prepare an annual budget. (b) The annual budget must reflect: (1) the estimated revernies and expenses for the budget year; and (2",
                         "topic_match": "yes",
                         "topic_match_reason": "Subsection (g) of the fetched section says a homeowners association member has the right to attend any board meeting, including the annual meeting, with limited exceptions for private sessions on delinquent assessments and litigation. That covers the attendance part of the topic. The section does no",
-                        "last_change_check": "2026-10-02T19:07:37-07:00"
+                        "last_change_check": "2026-10-12T00:37:36-07:00"
                     },
                     "candidates": []
                 },
@@ -168,24 +168,22 @@
                         "excerpt_opening": "IC 32-25.5-3-3 Indiana Code 2017 Annual budget; budget meeting; budget approval; records available to members; right of members to attend board meetings; communications not subject to disclosure; records retention; search fees Sec. 3. (a) A homeowner\u00a7 association shall prepare an annual budget. (b) The annual budget must reflect: (1) the estimated revernies and expenses for the budget year; and (2",
                         "topic_match": "yes",
                         "topic_match_reason": "Subsection (g) of the fetched section gives members the right to attend board meetings but lets the board meet in private to discuss delinquent assessments, and with legal counsel on initiating, pending, or threatened litigation. That addresses permitted topics for closed executive sessions.",
-                        "last_change_check": "2026-10-02T19:07:37-07:00"
+                        "last_change_check": "2026-10-12T00:37:36-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T19:07:37-07:00",
+            "link_checked_at": "2026-10-12T00:37:36-07:00",
             "link_content_hash": "a5ef5c9274f84409a9dae34fefbc864e6f9e2476ae3eb46a958769e6939cc3b1",
             "link_url_status": {
                 "https://media.hd.pics/1/ajspui0dzk.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T19:07:39-07:00"
+                    "checked_at": "2026-10-12T00:37:37-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: Ind. Code \u00a7 32-25.5-3-3 (Annual budget; budget meeting; budget approval; records available to members; right of members to attend board meetings; communications not subject to disclosure; records retention; search fees).",
             "admission_rejected_at": "2026-10-01T10:27:09-07:00",
             "admission_rejected_by": "auto_repair",
@@ -221,8 +219,8 @@
         {
             "citation": "Ind. Code \u00a7 32-25.5-3-5 (Borrowing money; approval by members)",
             "url": "https://media.hd.pics/1/ajspui0dzk.pdf",
-            "last_verified": "2026-10-05T14:58:38-07:00",
-            "last_change_check": "2026-10-05T14:58:38-07:00",
+            "last_verified": "2026-10-12T00:39:23-07:00",
+            "last_change_check": "2026-10-12T00:39:23-07:00",
             "last_verified_method": "ai",
             "content_hash": "4d3dfb75743d50ccae59dfab0f03f7056c3097dde2317719a3879bdfa39e6bc0",
             "notes": "I did not retrieve any Indiana provision on secret ballots, double envelopes, or mail ballots for homeowners associations. The closest provision is IC 32-25.5-3-5. It requires a paper ballot for member votes on borrowing above a threshold. It also requires the association to distribute paper ballots at least 30 days before the votes are opened and counted, and to open and count them at a public meeting. IC 32-25.5-3-4 (approval of certain contracts) has a similar paper-ballot rule, but I only saw it in 2011-era or secondary copies. The section does not address ballot secrecy, envelopes, or mailing. Secondary sources say Indiana's HOA statute does not specifically address electronic voting, and I did not verify that against the statute text. I did not find or retrieve condominium (IC 32-25) election-ballot provisions. The pages came from Justia and FindLaw, not iga.in.gov, because I could not retrieve the official site.",
@@ -261,7 +259,7 @@
                         "excerpt_opening": "32-25.5-3-5 Borrbwing money; approval by IC association borrowed by a homeowners not apply to money 5. (a) This section does Sec. that is needed to: against the homeowners act of enforcement settle, or otherwise satisfy an (1) resolve, local law; or association for violating a state or welfare. public health, safety, or (2) address an emergency that affects the year on behalf money during any cale",
                         "topic_match": "no",
                         "topic_match_reason": "The fetched section (Ind. Code \u00a7 32-25.5-3-5) covers limits on borrowing money by a homeowners association and the member vote needed to approve it, not secret ballots, double-envelope procedures, or mail ballot rules for elections.",
-                        "last_change_check": "2026-10-02T23:09:32-07:00",
+                        "last_change_check": "2026-10-12T00:37:36-07:00",
                         "baseline_accepted_from": "4d3dfb75743d50ccae59dfab0f03f7056c3097dde2317719a3879bdfa39e6bc0",
                         "baseline_auto_accepted": {
                             "at": "2026-10-02T23:09:32-07:00",
@@ -317,17 +315,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T19:07:37-07:00",
+            "link_checked_at": "2026-10-12T00:37:36-07:00",
             "link_content_hash": "e1f7edfe340710788a3c42793b659d2ce6813ba98380791e9e2d75af60c14cd2",
             "link_url_status": {
                 "https://media.hd.pics/1/ajspui0dzk.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T19:07:39-07:00"
+                    "checked_at": "2026-10-12T00:37:37-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. A replacement search was run for this subject and confirmed nothing, so the source was rejected rather than left standing as authority.",
             "admission_rejected_at": "2026-10-01T10:27:54-07:00",
             "admission_rejected_by": "auto_repair",
@@ -359,8 +355,8 @@
         {
             "citation": "Ind. Code \u00a7 32-25.5-3-3(g)(2) (Annual budget; budget meeting; budget approval; records available to members; right of members to attend board meetings; communications not subject to disclosure; records retention; search fees)",
             "url": "https://media.hd.pics/1/ajspui0dzk.pdf",
-            "last_verified": "2026-10-05T14:58:38-07:00",
-            "last_change_check": "2026-10-05T14:58:38-07:00",
+            "last_verified": "2026-10-12T00:39:23-07:00",
+            "last_change_check": "2026-10-12T00:39:23-07:00",
             "last_verified_method": "ai",
             "content_hash": "0d53f666b07eae63ef3138f8043ece43f378cb4770321a68e08bbe0dbf7f02f5",
             "notes": "I found no official iga.in.gov page for the section, so the URL is Justia's copy of the 2025 Indiana Code, with FindLaw as an alternate. The FindLaw page quotes subsection (g)(2). It says HOA board meeting minutes, including the annual meeting, must be available for member inspection on request, made in person, in writing or by email. Subsection (g) also gives members the right to attend board meetings. The Justia page confirms that a written inspection request must identify the information requested with reasonable particularity. It also says the member's ability to inspect cannot be unreasonably denied or conditioned on stating a purpose. Neither retrieved page text states an express duty to record minutes, their required content, or a minute-retention period. The availability duty is therefore covered, but the recording duty is only implied. Records older than two years are not required to be produced, and the retention rules appear to apply to communications. Under section 32-25.5-1-1 as summarized by a secondary source, subsections (g)-(m) apply to all HOAs, but I did not retrieve that section. Condominiums have a separate provision, IC 32-25-8-2.5, which I did not retrieve. A 2026 bill (HB 1152) proposed amending this section, but I treated the codified text as the law of record. The Justia page is labeled 2025 and may not reflect any 2026 amendments.",
@@ -398,7 +394,7 @@
                         "excerpt_opening": "32-25.5-3-3 Annual not communications meetings; board attend members to right of members; search fees retention; records disclosure; subject to vote contracts; meeting; of certain 32-25.5-3-4 Approyal members approval by 32-25.5-3-5 Borrowing money; 32-25.5-3-6 Repealbd rights 32-25.5-3-7 Member voting 32-25.5-3-8 Repealed consents required documents; governing 32-25.5-3-9 Amending submission meth",
                         "topic_match": "uncertain",
                         "topic_match_reason": "",
-                        "last_change_check": "2026-10-02T23:09:32-07:00",
+                        "last_change_check": "2026-10-12T00:37:36-07:00",
                         "baseline_accepted_from": "0d53f666b07eae63ef3138f8043ece43f378cb4770321a68e08bbe0dbf7f02f5",
                         "baseline_auto_accepted": {
                             "at": "2026-10-02T23:09:32-07:00",
@@ -440,17 +436,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T19:07:37-07:00",
+            "link_checked_at": "2026-10-12T00:37:36-07:00",
             "link_content_hash": "a5ef5c9274f84409a9dae34fefbc864e6f9e2476ae3eb46a958769e6939cc3b1",
             "link_url_status": {
                 "https://media.hd.pics/1/ajspui0dzk.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T19:07:39-07:00"
+                    "checked_at": "2026-10-12T00:37:37-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. A replacement search was run for this subject and confirmed nothing, so the source was rejected rather than left standing as authority.",
             "admission_rejected_at": "2026-10-01T10:28:30-07:00",
             "admission_rejected_by": "auto_repair",
@@ -482,8 +476,8 @@
         {
             "citation": "Ind. Code \u00a7 32-25.5-3-2 (Homeowners Associations, special meetings)",
             "url": "https://media.hd.pics/1/ajspui0dzk.pdf",
-            "last_verified": "2026-10-05T14:58:38-07:00",
-            "last_change_check": "2026-10-05T14:58:38-07:00",
+            "last_verified": "2026-10-12T00:39:23-07:00",
+            "last_change_check": "2026-10-12T00:39:23-07:00",
             "last_verified_method": "ai",
             "content_hash": "ee4551616fc9603b45cb15cd89f3f245831a5303f399a12e81ae7483510e17c1",
             "notes": "I did not retrieve the current codified text of the section that sets board-meeting notice. The pages I retrieved are older versions of IC 32-25.5-3-2, which covers special meetings on demand by 10% of members. They show only that the board must send notice of the date, time and place within 30 days of a valid demand. They do not set an advance-notice period or a delivery method for board meetings. Secondary sources (law-firm and HOA-guide sites) say 2026 legislation (HB 1115 / HEA 1115, effective July 1, 2026) now requires at least four days' advance written notice of any board meeting, with an agenda. They also say delivery may be by hand, US mail, email or other electronic means. The introduced bill text I retrieved (legiscan, not official codified law) amends IC 32-25.5-3-2, but a secondary source places the rule in IC 32-25.5-3-3. I could not confirm which section holds it, and I did not retrieve it from iga.in.gov or a code publisher. Verify the current text of IC 32-25.5-3-2 and 3-3 on iga.in.gov. Condominiums (IC 32-25-8-2.5) give co-owners a right to attend board meetings but, as far as I retrieved, set no notice period.",
@@ -522,7 +516,7 @@
                         "excerpt_opening": "32-25.5-3-2 Special available to records budget approval; budget meeting; budget; 32-25.5-3-3 Annual not communications meetings; board attend members to right of members; search fees retention; records disclosure; subject to vote contracts; meeting; of certain 32-25.5-3-4 Approyal members approval by 32-25.5-3-5 Borrowing money; 32-25.5-3-6 Repealbd rights 32-25.5-3-7 Member voting 32-25.5-3-8 Re",
                         "topic_match": "no",
                         "topic_match_reason": "The fetched text is a garbled table of contents for IC 32-25.5-3 plus the start of section 3-1 (roster of members and addresses). It does not contain the notice period or delivery method for board meetings, and it does not set out the special meetings provision cited.",
-                        "last_change_check": "2026-10-02T23:09:32-07:00",
+                        "last_change_check": "2026-10-12T00:37:36-07:00",
                         "baseline_accepted_from": "ee4551616fc9603b45cb15cd89f3f245831a5303f399a12e81ae7483510e17c1",
                         "baseline_auto_accepted": {
                             "at": "2026-10-02T23:09:32-07:00",
@@ -599,17 +593,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T19:07:37-07:00",
+            "link_checked_at": "2026-10-12T00:37:36-07:00",
             "link_content_hash": "c10674ee0d657ea630d1193a0b2bb17b4277d27107c27a578697784ab305811c",
             "link_url_status": {
                 "https://media.hd.pics/1/ajspui0dzk.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T19:07:39-07:00"
+                    "checked_at": "2026-10-12T00:37:37-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. A replacement search was run for this subject and confirmed nothing, so the source was rejected rather than left standing as authority.",
             "admission_rejected_at": "2026-10-01T10:28:52-07:00",
             "admission_rejected_by": "auto_repair",
@@ -641,8 +633,8 @@
         {
             "citation": "Ind. Code \u00a7 32-25.5-3-4 (Approval of certain contracts; meeting; vote)",
             "url": "https://media.hd.pics/1/ajspui0dzk.pdf",
-            "last_verified": "2026-10-05T14:58:38-07:00",
-            "last_change_check": "2026-10-05T14:58:38-07:00",
+            "last_verified": "2026-10-12T00:39:23-07:00",
+            "last_change_check": "2026-10-12T00:39:23-07:00",
             "last_verified_method": "ai",
             "content_hash": "cf66c168e36d638fb2386406b60451a8f13de7f5d0e812a9ef6c4bba67c6f9f1",
             "notes": "Indiana has no general statute on secret ballots, double envelopes or mail ballots for HOA elections. The closest provision is IC 32-25.5-3-4. It covers member votes on contracts that raise assessments. Under it, the vote must be by paper ballot, and paper ballots must go out at least 30 days before they are opened and counted. The votes are opened and counted at a public meeting. IC 32-25.5-3-5 (borrowing money) has similar paper-ballot language. I confirmed the paper-ballot, 30-day and public-count text on the 2010 and 2015 Justia versions and the 2015 Justia chapter PDF. The 2025 Justia snippet I retrieved was truncated and did not show those subsections, and I did not retrieve an official Indiana General Assembly page. Proxies are addressed in IC 32-25.5-3-10, and board elections in IC 32-25.5-3-11, but neither sets secret-ballot or mail-ballot rules. I found nothing on voting in the condominium chapters (IC 32-25) that I retrieved. Secondary sources say Indiana does not authorize electronic member voting. Anything beyond the paper-ballot rules is left to the governing documents and the Nonprofit Corporation Act.",
@@ -819,8 +811,8 @@
         {
             "citation": "Ind. Code \u00a7 32-25.5-3-11",
             "url": "https://media.hd.pics/1/ajspui0dzk.pdf",
-            "last_verified": "2026-10-05T14:58:38-07:00",
-            "last_change_check": "2026-10-05T14:58:38-07:00",
+            "last_verified": "2026-10-12T00:39:23-07:00",
+            "last_change_check": "2026-10-12T00:39:23-07:00",
             "last_verified_method": "ai",
             "content_hash": "8d5851e245697c76d2c6b4595b4ba9caf7673b3f26b53f1385182a9b0d0fcaf2",
             "notes": "Found by reading the whole document at media.hd.pics.",
@@ -857,24 +849,22 @@
                         "excerpt_opening": "IC 32-25.5-3-11 Meeting to appoint or elect board members; failure to achieve quorum; authority to enforce governing documents Sec. 11. (a) If: (1) a meeting of a homeowners association is called in accordance with the requirements of the hOmeowners association's governing documents, regardless of whether the meeting (A) an annual meeting; (B) a special meeting; or (C) any other meeting called by ",
                         "topic_match": "yes",
                         "topic_match_reason": "The section addresses what happens when a quorum (as defined in the governing documents) is not reached at a meeting to elect board members, so it directly concerns quorum in director elections. It does not set a numeric threshold, but it does cover the quorum consequences.",
-                        "last_change_check": "2026-10-02T19:07:37-07:00"
+                        "last_change_check": "2026-10-12T00:37:36-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T19:07:37-07:00",
+            "link_checked_at": "2026-10-12T00:37:36-07:00",
             "link_content_hash": "8d5851e245697c76d2c6b4595b4ba9caf7673b3f26b53f1385182a9b0d0fcaf2",
             "link_url_status": {
                 "https://media.hd.pics/1/ajspui0dzk.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T19:07:39-07:00"
+                    "checked_at": "2026-10-12T00:37:37-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -902,8 +892,8 @@
         {
             "citation": "Ind. Code \u00a7 32-25.5-4-2",
             "url": "https://media.hd.pics/1/ajspui0dzk.pdf",
-            "last_verified": "2026-10-05T14:58:38-07:00",
-            "last_change_check": "2026-10-05T14:58:38-07:00",
+            "last_verified": "2026-10-12T00:39:23-07:00",
+            "last_change_check": "2026-10-12T00:39:23-07:00",
             "last_verified_method": "ai",
             "content_hash": "c85182a14d68bb3ac3c5839f7fb788261e4471006945bc47a80ef45d9a370ede",
             "notes": "Found by reading the whole document at media.hd.pics.",
@@ -940,24 +930,22 @@
                         "excerpt_opening": "IC 32-25.5-4-2 in Sec. 2. (a) A court whiCh an action is brought under this chapter may do the following: (1) Issue an injunction. (2) Order the board r4mber to make restitution to the homeowners association or to a member of the homeOwners association. (3) Order a board metiber to be removed from the board. (4) Order a board meOper to reimburse the state for the reasonable costs of the attorney g",
                         "topic_match": "yes",
                         "topic_match_reason": "The section (despite OCR noise) sets out court remedies against HOA board members, including restitution, removal, reimbursement of investigation costs, and civil penalties up to $500 per violation. These are direct personal liability exposures for directors. It does not cover D&O insurance, but it ",
-                        "last_change_check": "2026-10-02T19:07:37-07:00"
+                        "last_change_check": "2026-10-12T00:37:36-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T19:07:37-07:00",
+            "link_checked_at": "2026-10-12T00:37:36-07:00",
             "link_content_hash": "c85182a14d68bb3ac3c5839f7fb788261e4471006945bc47a80ef45d9a370ede",
             "link_url_status": {
                 "https://media.hd.pics/1/ajspui0dzk.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T19:07:39-07:00"
+                    "checked_at": "2026-10-12T00:37:37-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -985,8 +973,8 @@
         {
             "citation": "Ind. Code \u00a7 32-25.5-5-10",
             "url": "https://media.hd.pics/1/ajspui0dzk.pdf",
-            "last_verified": "2026-10-05T14:58:38-07:00",
-            "last_change_check": "2026-10-05T14:58:38-07:00",
+            "last_verified": "2026-10-12T00:39:23-07:00",
+            "last_change_check": "2026-10-12T00:39:23-07:00",
             "last_verified_method": "ai",
             "content_hash": "aa4050fb626121f2907f84cf741bf9f002427d887d21ff35a87f7d302525e1dd",
             "notes": "Found by reading the whole document at media.hd.pics.",
@@ -1023,24 +1011,22 @@
                         "excerpt_opening": "IC 32-25.5-5-10 Sec. 10. A claimant mustlprovide notice of the claim to the respondent, stating plainly and concisely the following information: (1) The nature of the claim, including the date, time, location, persons involved, and the respondent's role in the claim. (2) The basis of the claim, including the provision of the governing documents or other authority out of which the claim arises. (3)",
                         "topic_match": "yes",
                         "topic_match_reason": "IC 32-25.5-5-10 is part of Indiana's pre-litigation dispute resolution process for claims involving governing documents. It sets the required content of the claimant's notice of claim, including the claim's nature and basis, the resolution sought, and the respondent's right to a meeting. This is a r",
-                        "last_change_check": "2026-10-02T19:07:37-07:00"
+                        "last_change_check": "2026-10-12T00:37:36-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T19:07:37-07:00",
+            "link_checked_at": "2026-10-12T00:37:36-07:00",
             "link_content_hash": "aa4050fb626121f2907f84cf741bf9f002427d887d21ff35a87f7d302525e1dd",
             "link_url_status": {
                 "https://media.hd.pics/1/ajspui0dzk.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T19:07:39-07:00"
+                    "checked_at": "2026-10-12T00:37:37-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1068,8 +1054,8 @@
         {
             "citation": "Ind. Code \u00a7 32-25.5-5-11",
             "url": "https://media.hd.pics/1/ajspui0dzk.pdf",
-            "last_verified": "2026-10-05T14:58:38-07:00",
-            "last_change_check": "2026-10-05T14:58:38-07:00",
+            "last_verified": "2026-10-12T00:39:23-07:00",
+            "last_change_check": "2026-10-12T00:39:23-07:00",
             "last_verified_method": "ai",
             "content_hash": "0a28383826962bad02b5f686cb423c114eb84ffde6ae2875bf2dd8941fa62ada",
             "notes": "Found by reading the whole document at media.hd.pics.",
@@ -1106,24 +1092,22 @@
                         "excerpt_opening": "IC 32-25.5-5-11 Sec. 11. (a) This section applies if a respondent has requested a meeting under section 10 of this chapter not later than ten (10) business days after the date of the notice of the claim Indiana Code 2017 given under section 10 of thils chapter. (b) The claimant and the 'respondent shall meet in person to resolve the claim by good faith negotiation, at the time land place agreed to",
                         "topic_match": "yes",
                         "topic_match_reason": "The fetched text (IC 32-25.5-5-11, with adjacent section 12) sets out a pre-litigation claim process: a meeting for good faith negotiation, then mediation or binding arbitration if the parties reach an impasse. That addresses ADR requirements before litigation, though the chapter concerns constructi",
-                        "last_change_check": "2026-10-02T19:07:37-07:00"
+                        "last_change_check": "2026-10-12T00:37:36-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T19:07:37-07:00",
+            "link_checked_at": "2026-10-12T00:37:36-07:00",
             "link_content_hash": "0a28383826962bad02b5f686cb423c114eb84ffde6ae2875bf2dd8941fa62ada",
             "link_url_status": {
                 "https://media.hd.pics/1/ajspui0dzk.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T19:07:39-07:00"
+                    "checked_at": "2026-10-12T00:37:37-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1151,8 +1135,8 @@
         {
             "citation": "Ind. Code \u00a7 32-25.5-5-13",
             "url": "https://media.hd.pics/1/ajspui0dzk.pdf",
-            "last_verified": "2026-10-05T14:58:38-07:00",
-            "last_change_check": "2026-10-05T14:58:38-07:00",
+            "last_verified": "2026-10-12T00:39:23-07:00",
+            "last_change_check": "2026-10-12T00:39:23-07:00",
             "last_verified_method": "ai",
             "content_hash": "d73f405e878a11dc70fcb6c699f66768a3d0824585e543b727c873b5255d6760",
             "notes": "Found by reading the whole document at media.hd.pics.",
@@ -1189,24 +1173,22 @@
                         "excerpt_opening": "IC 32-25.5-5-13 Sec. 13. If an impasse is eached and: (1) neither party requersts mediation or arbitration; or (2) mediation or arbitrlation does not result in a settlement of the claim; the claimant may begin legal proceedings. As added by P.L.141-2015, EC.14. Settl lenient of claim through negotiation, mediation, or arbkration; legal proceedings; recovery of costs Sec. 14. (a) This section appli",
                         "topic_match": "yes",
                         "topic_match_reason": "The fetched section (IC 32-25.5-5-13) is part of a chapter requiring negotiation, mediation, or arbitration steps before a claimant may begin legal proceedings. It states that legal proceedings may start only after an impasse where mediation or arbitration was not requested or did not settle the cla",
-                        "last_change_check": "2026-10-02T19:07:37-07:00"
+                        "last_change_check": "2026-10-12T00:37:36-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T19:07:37-07:00",
+            "link_checked_at": "2026-10-12T00:37:36-07:00",
             "link_content_hash": "d73f405e878a11dc70fcb6c699f66768a3d0824585e543b727c873b5255d6760",
             "link_url_status": {
                 "https://media.hd.pics/1/ajspui0dzk.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T19:07:39-07:00"
+                    "checked_at": "2026-10-12T00:37:37-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1234,8 +1216,8 @@
         {
             "citation": "Ind. Code \u00a7 32-25.5-3-4",
             "url": "https://media.hd.pics/1/ajspui0dzk.pdf",
-            "last_verified": "2026-10-05T14:58:38-07:00",
-            "last_change_check": "2026-10-05T14:58:38-07:00",
+            "last_verified": "2026-10-12T00:39:23-07:00",
+            "last_change_check": "2026-10-12T00:39:23-07:00",
             "last_verified_method": "ai",
             "content_hash": "cf66c168e36d638fb2386406b60451a8f13de7f5d0e812a9ef6c4bba67c6f9f1",
             "notes": "Narrowed on 2026-10-02 from: Ind. Code \u00a7 32-25.5-3-4 (Approval of certain contracts; meeting; vote) \u2014 Indiana has no general statute on secret ballots, double envelopes or mail ballots for HOA elections. The closest provision is IC 32-25.5-3-4. It covers member votes on contracts that raise assessments. Under it, the vote must be by paper ballot, and paper ballots must go out at least 30 days before they are opened and counted. The votes are opened and counted at a public meeting. IC 32-25.5-3-5 (borrowing money) has similar paper-ballot language. I confirmed the paper-ballot, 30-day and public-count text on the 2010 and 2015 Justia versions and the 2015 Justia chapter PDF. The 2025 Justia snippet I retrieved was truncated and did not show those subsections, and I did not retrieve an official Indiana General Assembly page. Proxies are addressed in IC 32-25.5-3-10, and board elections in IC 32-25.5-3-11, but neither sets secret-ballot or mail-ballot rules. I found nothing on voting in the condominium chapters (IC 32-25) that I retrieved. Secondary sources say Indiana does not authorize electronic member voting. Anything beyond the paper-ballot rules is left to the governing documents and the Nonprofit Corporation Act.",
@@ -1273,7 +1255,7 @@
                         "excerpt_opening": "IC 32-25.5-3-4 Sec. 4. (a) This section does not apply to a contract entered into by a board that would resolve, settle, or otherwise satisfy an act of enforcement against a homeowners association for violating a state or local law. (b) A board may not entei\u2022 into any contract that would result in a new assessment or the increase in an existing assessment payable by the affected members of the hom",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 4 limits board contracts that would create or raise assessments above $500 per member per year unless there are two meetings and a two-thirds member vote. It also requires notice to each member at least seven days before the first meeting. That addresses both assessment limits and notice req",
-                        "last_change_check": "2026-10-02T19:07:37-07:00"
+                        "last_change_check": "2026-10-12T00:37:36-07:00"
                     },
                     "candidates": []
                 },
@@ -1303,24 +1285,22 @@
                         "excerpt_opening": "IC 32-25.5-3-4 Sec. 4. (a) This section does not apply to a contract entered into by a board that would resolve, settle, or otherwise satisfy an act of enforcement against a homeowners association for violating a state or local law. (b) A board may not entei\u2022 into any contract that would result in a new assessment or the increase in an existing assessment payable by the affected members of the hom",
                         "topic_match": "yes",
                         "topic_match_reason": "IC 32-25.5-3-4 limits board contracts that would create a new assessment or raise an existing one by more than $500 per member per year. Such contracts require two meetings and a two-thirds member vote, with notice requirements. This is a member-vote trigger and limit on assessment increases, which ",
-                        "last_change_check": "2026-10-02T19:07:37-07:00"
+                        "last_change_check": "2026-10-12T00:37:36-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T19:07:37-07:00",
+            "link_checked_at": "2026-10-12T00:37:36-07:00",
             "link_content_hash": "cf66c168e36d638fb2386406b60451a8f13de7f5d0e812a9ef6c4bba67c6f9f1",
             "link_url_status": {
                 "https://media.hd.pics/1/ajspui0dzk.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T19:07:39-07:00"
+                    "checked_at": "2026-10-12T00:37:37-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1352,9 +1332,9 @@
         {
             "citation": "Ind. Code \u00a7 32-25-5-2",
             "url": "https://www.hopb.co/indiana-condominium-act-title-32-article-25",
-            "last_verified": "2026-10-11T13:44:45-07:00",
-            "last_change_check": "2026-10-11T13:44:45-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-12T00:39:23-07:00",
+            "last_change_check": "2026-10-12T00:39:23-07:00",
+            "last_verified_method": "ai",
             "content_hash": "156b25b6261c21c3d97e911e69979d80c4940e152f965c1e18c3b47c959f7f74",
             "notes": "Found by reading the whole document at www.hopb.co.",
             "topic_keys": [
@@ -1389,24 +1369,23 @@
                         "excerpt_chars": 1702,
                         "excerpt_opening": "IC 32-25-5-2 Unpaid assessments; grantee and grantor jointly and severally liable (a) Except as provided in subsection (b) or (d), in a voluntary conveyance, the grantee of a condominium unit is jointly and severally liable with the grantor for all unpaid assessments against the grantor for the grantor's share of the common expenses incurred before the grant or conveyance, without prejudice to the",
                         "topic_match": "yes",
-                        "topic_match_reason": "The section entitles a grantee in a condominium unit conveyance to a statement of unpaid assessments from the association and sets a 10-business-day deadline, which is a document required at resale. It does not cover a full disclosure packet, but it does address the resale statement."
+                        "topic_match_reason": "The section entitles a grantee in a condominium unit conveyance to a statement of unpaid assessments from the association and sets a 10-business-day deadline, which is a document required at resale. It does not cover a full disclosure packet, but it does address the resale statement.",
+                        "last_change_check": "2026-10-12T00:37:36-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-11T13:44:45-07:00",
+            "link_checked_at": "2026-10-12T00:37:36-07:00",
             "link_content_hash": "156b25b6261c21c3d97e911e69979d80c4940e152f965c1e18c3b47c959f7f74",
             "link_url_status": {
                 "https://www.hopb.co/indiana-condominium-act-title-32-article-25": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-11T13:44:45-07:00"
+                    "checked_at": "2026-10-12T00:37:38-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1430,9 +1409,9 @@
         {
             "citation": "Ind. Code \u00a7 32-25-7-5",
             "url": "https://www.hopb.co/indiana-condominium-act-title-32-article-25",
-            "last_verified": "2026-10-11T13:44:45-07:00",
-            "last_change_check": "2026-10-11T13:44:45-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-12T00:39:23-07:00",
+            "last_change_check": "2026-10-12T00:39:23-07:00",
+            "last_verified_method": "ai",
             "content_hash": "6a652571f27f3bcd41cdf7d13a845b870f0842b4defc9c3745b8b752e779d12d",
             "notes": "Found by reading the whole document at www.hopb.co.",
             "topic_keys": [
@@ -1467,24 +1446,23 @@
                         "excerpt_chars": 2496,
                         "excerpt_opening": "IC 32-25-7-5 Designation; conveyance (a) Each condominium unit in a building shall be designated, on the set of floor plans referred to in section 4 of this chapter, by letter, number, or other appropriate designation. (b) Any instrument recognized by the state for the conveyance or transfer of interests in title, which describes the apartment by using the designation referred to in subsection (a)",
                         "topic_match": "yes",
-                        "topic_match_reason": "The section governs conveyance of condominium units and requires deeds to state use, restrictions, and unpaid assessments. Subsection (f) also requires the association to give a statement of current and delinquent assessments within five days of a request from an owner, prospective grantee, title in"
+                        "topic_match_reason": "The section governs conveyance of condominium units and requires deeds to state use, restrictions, and unpaid assessments. Subsection (f) also requires the association to give a statement of current and delinquent assessments within five days of a request from an owner, prospective grantee, title in",
+                        "last_change_check": "2026-10-12T00:37:36-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-11T13:44:45-07:00",
+            "link_checked_at": "2026-10-12T00:37:36-07:00",
             "link_content_hash": "6a652571f27f3bcd41cdf7d13a845b870f0842b4defc9c3745b8b752e779d12d",
             "link_url_status": {
                 "https://www.hopb.co/indiana-condominium-act-title-32-article-25": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-11T13:44:45-07:00"
+                    "checked_at": "2026-10-12T00:37:38-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1508,9 +1486,9 @@
         {
             "citation": "Ind. Code \u00a7 32-25-9-1",
             "url": "https://www.hopb.co/indiana-condominium-act-title-32-article-25",
-            "last_verified": "2026-10-11T13:44:45-07:00",
-            "last_change_check": "2026-10-11T13:44:45-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-12T00:39:23-07:00",
+            "last_change_check": "2026-10-12T00:39:23-07:00",
+            "last_verified_method": "ai",
             "content_hash": "898330bf75562778d49c2c01e6bfc45821c927fb0f705c9cb4304723c6ae6dd0",
             "notes": "Found by reading the whole document at www.hopb.co.",
             "topic_keys": [
@@ -1545,24 +1523,23 @@
                         "excerpt_chars": 1048,
                         "excerpt_opening": "IC 32-25-9-1 Compliance with articles, bylaws, covenants, etc.; organization of co-owners (a) Each condominium unit owner shall comply with: (1) the articles of incorporation or association; (2) the bylaws; (3) any administrative rules adopted under: (A) the articles of incorporation or association; or (B) the bylaws; and (4) the covenants, conditions, and restrictions set forth in: (A) the declar",
                         "topic_match": "yes",
-                        "topic_match_reason": "Subsection (c) states that the association of co-owners may be organized as a nonprofit corporation under IC 23-17 (or the former IC 23-7-1.1) or as an unincorporated association, which directly addresses the entity type classification. The section covers condominium associations rather than HOAs ge"
+                        "topic_match_reason": "Subsection (c) states that the association of co-owners may be organized as a nonprofit corporation under IC 23-17 (or the former IC 23-7-1.1) or as an unincorporated association, which directly addresses the entity type classification. The section covers condominium associations rather than HOAs ge",
+                        "last_change_check": "2026-10-12T00:37:36-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-11T13:44:45-07:00",
+            "link_checked_at": "2026-10-12T00:37:36-07:00",
             "link_content_hash": "898330bf75562778d49c2c01e6bfc45821c927fb0f705c9cb4304723c6ae6dd0",
             "link_url_status": {
                 "https://www.hopb.co/indiana-condominium-act-title-32-article-25": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-11T13:44:45-07:00"
+                    "checked_at": "2026-10-12T00:37:38-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1586,9 +1563,9 @@
         {
             "citation": "Ind. Code \u00a7 32-25-8-2",
             "url": "https://www.hopb.co/indiana-condominium-act-title-32-article-25",
-            "last_verified": "2026-10-11T13:44:45-07:00",
-            "last_change_check": "2026-10-11T13:44:45-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-12T00:39:23-07:00",
+            "last_change_check": "2026-10-12T00:39:23-07:00",
+            "last_verified_method": "ai",
             "content_hash": "7fd328b79e2770ee1af0931bb2563bfb0b01b97de17afaf3b1fc4dbdb6550c69",
             "notes": "Found by reading the whole document at www.hopb.co.",
             "topic_keys": [
@@ -1623,24 +1600,23 @@
                         "excerpt_chars": 2889,
                         "excerpt_opening": "IC 32-25-8-2 Bylaws; contents The bylaws must provide for the following: (1) With respect to the board of directors: (A) the election of the board from among the co-owners; (B) the number of persons constituting the board; (C) the expiration of the terms of at least one-third (1/3) of the directors annually; (D) the powers and duties of the board, including whether the board may engage the service",
                         "topic_match": "yes",
-                        "topic_match_reason": "The section requires condominium bylaws to provide the method of adopting and amending administrative rules governing operation and use of common areas (subdivision 9), and the percentage of votes needed to amend the bylaws (subdivision 11). Both bear directly on procedures for adopting or amending "
+                        "topic_match_reason": "The section requires condominium bylaws to provide the method of adopting and amending administrative rules governing operation and use of common areas (subdivision 9), and the percentage of votes needed to amend the bylaws (subdivision 11). Both bear directly on procedures for adopting or amending ",
+                        "last_change_check": "2026-10-12T00:37:36-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-11T13:44:45-07:00",
+            "link_checked_at": "2026-10-12T00:37:36-07:00",
             "link_content_hash": "7fd328b79e2770ee1af0931bb2563bfb0b01b97de17afaf3b1fc4dbdb6550c69",
             "link_url_status": {
                 "https://www.hopb.co/indiana-condominium-act-title-32-article-25": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-11T13:44:45-07:00"
+                    "checked_at": "2026-10-12T00:37:38-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1664,9 +1640,9 @@
         {
             "citation": "Ind. Code \u00a7 32-25.5-3-12",
             "url": "https://www.hopb.co/indiana-homeowners-associations-act-title-32-article-255",
-            "last_verified": "2026-10-11T13:45:50-07:00",
-            "last_change_check": "2026-10-11T13:45:50-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-12T00:39:23-07:00",
+            "last_change_check": "2026-10-12T00:39:23-07:00",
+            "last_verified_method": "ai",
             "content_hash": "c35ebdc8032d08ac35acd35164291463b75cf1be585463cc57f4cd40e73f8ca7",
             "notes": "Found by reading the whole document at www.hopb.co.",
             "topic_keys": [
@@ -1702,7 +1678,8 @@
                         "excerpt_chars": 3552,
                         "excerpt_opening": "IC 32-25.5-3-12 Fine for member's violation of covenant; schedule of fines; amending or repealing schedule of fines; notice to member of violation and fine; other remedies not waived (a) A homeowners association may assess a fine for a member's violation of a covenant described in IC 32-25.5-2-3(2) if the board first adopts a schedule of fines that sets forth: (1) the covenant violations that are ",
                         "topic_match": "yes",
-                        "topic_match_reason": "IC 32-25.5-3-12 governs how a homeowners association may set fines. The board must adopt a schedule of fines with amounts per violation and a maximum aggregate amount, and must give notice and follow amendment procedures. This addresses the fine schedule topic directly."
+                        "topic_match_reason": "IC 32-25.5-3-12 governs how a homeowners association may set fines. The board must adopt a schedule of fines with amounts per violation and a maximum aggregate amount, and must give notice and follow amendment procedures. This addresses the fine schedule topic directly.",
+                        "last_change_check": "2026-10-12T00:37:36-07:00"
                     },
                     "candidates": []
                 },
@@ -1731,24 +1708,23 @@
                         "excerpt_chars": 3552,
                         "excerpt_opening": "IC 32-25.5-3-12 Fine for member's violation of covenant; schedule of fines; amending or repealing schedule of fines; notice to member of violation and fine; other remedies not waived (a) A homeowners association may assess a fine for a member's violation of a covenant described in IC 32-25.5-2-3(2) if the board first adopts a schedule of fines that sets forth: (1) the covenant violations that are ",
                         "topic_match": "yes",
-                        "topic_match_reason": "IC 32-25.5-3-12 governs fines by an HOA: it requires an adopted schedule of fines with notice to members and, before a fine is assessed, notice to the member of the violation, amount, and date. These are the required notice procedures. It does not mention a hearing, but it squarely addresses pre-fin"
+                        "topic_match_reason": "IC 32-25.5-3-12 governs fines by an HOA: it requires an adopted schedule of fines with notice to members and, before a fine is assessed, notice to the member of the violation, amount, and date. These are the required notice procedures. It does not mention a hearing, but it squarely addresses pre-fin",
+                        "last_change_check": "2026-10-12T00:37:36-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-11T13:45:50-07:00",
+            "link_checked_at": "2026-10-12T00:37:36-07:00",
             "link_content_hash": "c35ebdc8032d08ac35acd35164291463b75cf1be585463cc57f4cd40e73f8ca7",
             "link_url_status": {
                 "https://www.hopb.co/indiana-homeowners-associations-act-title-32-article-255": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-11T13:45:50-07:00"
+                    "checked_at": "2026-10-12T00:37:39-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1763,7 +1739,11 @@
             "url_rewritten_reason": "",
             "citation_corrections": [],
             "nonexistent_sections": [],
-            "split_checked": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-10-12T00:34:20-07:00",
+                "outcome": "all_subjects_confirmed"
+            },
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
@@ -2271,7 +2251,7 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-10-11T13:47:37-07:00",
+        "checked_at": "2026-10-12T00:34:21-07:00",
         "healthy": true
     },
     "topic_basis": {

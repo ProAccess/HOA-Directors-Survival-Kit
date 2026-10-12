@@ -1,14 +1,14 @@
 {
-    "run_id": "run_a027adafb9ae891b",
-    "checked_at": "2026-10-09T18:49:12-07:00",
+    "run_id": "run_599906d0a37ef384",
+    "checked_at": "2026-10-12T00:22:51-07:00",
     "jurisdiction": "us/ny",
     "level": "system",
     "category": "all",
     "topic_key": "",
     "source_index": null,
     "context_key": "",
-    "record_count": 530,
-    "completed_count": 20,
+    "record_count": 531,
+    "completed_count": 21,
     "total_count": 35,
     "status": "completed",
     "run_mode": "synthesis_only",
@@ -33974,6 +33974,81 @@
             ]
         },
         {
+            "record_id": "chk_fccf7a170c4b51ddfb1a",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-12T00:23:14-07:00",
+            "jurisdiction": "us/ny",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "corp_structure/governing_hierarchy",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/corp_structure/governing_hierarchy.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "N.Y. Not-for-Profit Corporation Law \u00a7 602",
+                    "consulted_at": "2026-10-12T00:22:52-07:00",
+                    "source_index": 17,
+                    "url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_602",
+                    "snapshot_hash": "2eba8d462ba94f252f5aacc74fd6cec236a640d8b1ce0ce1e870ad33d73f6b84",
+                    "notes": "Found from the contents list at newyork.public.law, then the section's own page.",
+                    "topic_keys": [
+                        "corp_structure/governing_hierarchy"
+                    ]
+                }
+            ],
+            "previous_text": "Our governing framework is a hierarchy of authority, which govern in this order of precedence: applicable {state} law first, then our recorded {docs_name}, then {ifThen(incorporated, \"our articles of incorporation, then \")}our bylaws, and finally our operating rules. A provision lower on that list cannot override one above it.\n\nThe practical consequence is that we cannot solve a {docs_abbrev} problem by adopting a rule. If the restriction we want conflicts with our recorded {docs_name}, the remedy is an amendment approved by the owner vote our documents require. Rules fill gaps and add procedural detail; they do not rewrite recorded covenants.",
+            "canonical_text": "Our governing framework is a hierarchy of authority, which govern in this order of precedence: applicable {state} law first, then our recorded {docs_name}, then {ifThen(incorporated, \"our articles of incorporation, then \")}our bylaws, and finally our operating rules. A provision lower on that list cannot override one above it.\n\nThe practical consequence is that we cannot solve a {docs_abbrev} problem by adopting a rule. If the restriction we want conflicts with our recorded {docs_name}, the remedy is an amendment approved by the owner vote our documents require. Rules fill gaps and add procedural detail; they do not rewrite recorded covenants.",
+            "superseded_record_id": "",
+            "recommended_text": "Our governing authority follows a hierarchy, in this order: New York law first, then our recorded {docs_name}, then {ifThen(incorporated, \"our certificate of incorporation, then \")}our bylaws, and finally our operating rules. A provision lower on that list cannot override one above it.{ifThen(incorporated, \" For example, N.Y. Not-for-Profit Corporation Law \u00a7 602(f) permits bylaw provisions only if they are not inconsistent with statute or our certificate of incorporation.\")}\n\nSo we cannot fix a {docs_abbrev} problem by adopting a rule. If a desired restriction conflicts with our recorded {docs_name}, the remedy is an amendment approved by the owner vote our documents require. Rules fill gaps; they do not rewrite recorded covenants.",
+            "accepted_text": "Our governing authority follows a hierarchy, in this order: New York law first, then our recorded {docs_name}, then {ifThen(incorporated, \"our certificate of incorporation, then \")}our bylaws, and finally our operating rules. A provision lower on that list cannot override one above it.{ifThen(incorporated, \" For example, N.Y. Not-for-Profit Corporation Law \u00a7 602(f) permits bylaw provisions only if they are not inconsistent with statute or our certificate of incorporation.\")}\n\nSo we cannot fix a {docs_abbrev} problem by adopting a rule. If a desired restriction conflicts with our recorded {docs_name}, the remedy is an amendment approved by the owner vote our documents require. Rules fill gaps; they do not rewrite recorded covenants.",
+            "adaptive_topic_parameters": {
+                "target_length_words_max": 100,
+                "search_terms_reference": [
+                    "order of priority",
+                    "void to the extent inconsistent with this chapter",
+                    "provisions of this chapter prevail",
+                    "declaration, bylaws, and rules",
+                    "articles of incorporation control over the bylaws",
+                    "amendment inconsistent with this chapter",
+                    "rule that conflicts with the declaration is void",
+                    "bylaws may not conflict"
+                ],
+                "topic_description_reference": "Priority order: Statutes, CC&Rs, Bylaws, Rules"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.55,
+            "ai_self_confidence": 0.55,
+            "ai_self_confidence_reason": "\u00a7 602(f) directly supports statute and certificate over bylaws, but the placement of the declaration and rules in the hierarchy rests on general practice, not the supplied excerpt.",
+            "grounding_overridden": false,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-10-12T00:23:14-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
             "record_id": "chk_e8b821cbd6481f156b8c",
             "record_stage": "synthesis",
             "source_index": null,
@@ -35672,7 +35747,14 @@
             }
         }
     ],
-    "updated_at": "2026-10-09T18:54:57-07:00",
-    "sources_fingerprint": "930c8cb82bde8e9f3955dbb565570b6cf7cb765179e234c45c344fee085e5c6f",
-    "evidence_fingerprint": "32ab0c987991a63c2dbf78fe59b610a1dd053d1073a1d11f324ef810ef565443"
+    "draft_plan": {
+        "planned": 1,
+        "skipped_current": 20,
+        "skipped_no_source": 14,
+        "drafted": 1,
+        "only_missing": true
+    },
+    "updated_at": "2026-10-12T00:23:16-07:00",
+    "sources_fingerprint": "6dc1816d9b64b56df92bd9d757750e8335112844b0c85a94f9ea6ee48287287a",
+    "evidence_fingerprint": "514c20c3cd04bcc4726eb68e98b656021bf0324a39df8b41d29aade5398eacd0"
 }

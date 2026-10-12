@@ -8543,11 +8543,12 @@ function fetchSpecializedSourceContent(string $url, string $citation): string
 
 function fetchAlabamaCodeOfAlabamaSectionText(string $displayId): string
 {
+    // No version argument: the site's own page asks the same way and is given the section in force. An argument it was
+    // once asked with was removed from the schema, and every request then failed (2026-10-12).
     $query = 'query codeOfAlabamaSection($displayId: String!) { '
-        . 'codesOfAlabama(where: { type: { eq: Section }, displayId: { eq: $displayId } }, versions: true) { '
-        . 'data { codeId displayId title content history effectiveDate } } '
-        . 'codeOfAlabamaNeighbors(displayId: $displayId) { previous next } }';
-    $payload = json_encode(['query' => $query, 'variables' => ['displayId' => $displayId]], JSON_UNESCAPED_SLASHES);
+        . 'codesOfAlabama(where: { type: { eq: Section }, displayId: { eq: $displayId } }) { '
+        . 'data { codeId displayId title content history effectiveDate } } }';
+    $payload = json_encode(['operationName' => 'codeOfAlabamaSection', 'query' => $query, 'variables' => ['displayId' => $displayId]], JSON_UNESCAPED_SLASHES);
     if (!is_string($payload)) return '';
 
     $context = stream_context_create([
@@ -8563,15 +8564,22 @@ function fetchAlabamaCodeOfAlabamaSectionText(string $displayId): string
     $raw = @file_get_contents('https://alison.legislature.state.al.us/graphql', false, $context);
     if ($raw === false || trim((string)$raw) === '') return '';
 
-    $decoded = json_decode((string)$raw, true);
-    $entries = $decoded['data']['codesOfAlabama']['data'] ?? null;
+    return alabamaSectionTextFromResponse((string)$raw);
+}
+
+/** The section's title and plain text from an ALISON GraphQL answer, or '' when it carries none (an error, or no such section). */
+function alabamaSectionTextFromResponse(string $raw): string
+{
+    $decoded = json_decode($raw, true);
+    $entries = is_array($decoded) ? ($decoded['data']['codesOfAlabama']['data'] ?? null) : null;
     if (!is_array($entries) || empty($entries[0]) || !is_array($entries[0])) return '';
 
     $title = trim((string)($entries[0]['title'] ?? ''));
     $contentHtml = (string)($entries[0]['content'] ?? '');
     if ($contentHtml === '') return '';
 
-    $text = strip_tags($contentHtml);
+    // Paragraphs are separate lines; stripping tags alone ran "(a) …" and "(b) …" together.
+    $text = strip_tags((string)preg_replace('#</(?:p|div|li|h[1-6])>|<br\s*/?>#i', "\n", $contentHtml));
     $text = html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
     $text = preg_replace('/[ \t]+/', ' ', $text);
     $text = trim((string)preg_replace('/\s*\n\s*/', "\n", (string)$text));
@@ -8967,6 +8975,10 @@ function citedSectionHeadingRegex(string $token, bool $lineAnchored, string $jKe
 function looksLikeDifferentSectionHeading(string $text, string $token, string $jKey = ''): bool
 {
     $opened = sectionHeadingTokenAt($text, $jKey);
+    // Michigan prints "559.206 Default by co-owner; relief." and then, alone on its own line, "Sec. 106." (the section's
+    // number within the Act). In a code numbered like "559.206" a bare "Sec. 106." is that label, not the next section;
+    // read as one, it ended the excerpt at the heading and the page looked like it carried no law.
+    if (preg_match('/^\s*Sec(?:tion)?\.?\s*\d{1,4}[A-Za-z]?\.?\s*$/i', $text) && preg_match('/\d[.\-]\d/', $token)) return false;
     return $opened !== '' && $opened !== $token;
 }
 

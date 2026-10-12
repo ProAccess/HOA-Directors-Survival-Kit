@@ -2280,7 +2280,16 @@
                         "https://law.onecle.com/alabama/title-35/chapter-20/index.html"
                     ],
                     "text_pages_by": "auto",
-                    "text_pages_on": "2026-10-08T22:20:39-07:00"
+                    "text_pages_on": "2026-10-08T22:20:39-07:00",
+                    "evidence_search": {
+                        "attempted_on": "2026-10-12T07:40:21-07:00",
+                        "found": false,
+                        "reason": "The quote was not found on https://alison.legislature.state.al.us/code-of-alabama?section=35-20-3 (page fetched but no section text could be read from it; the site may render its text in the browser). No code publisher's page proved it either: The quote was not found on https://alison.legislature.state.al.us/code-of-alabama?section=35-20-3 (page fetched but no section text could be read from it; the site may render its text in the browser).",
+                        "version": 4,
+                        "transient": false,
+                        "retries": 0,
+                        "for_unreadable_proof": true
+                    }
                 },
                 {
                     "key": "condominium",
@@ -2315,7 +2324,16 @@
                         "https://law.onecle.com/alabama/title-35/chapter-8a/index.html"
                     ],
                     "text_pages_by": "auto",
-                    "text_pages_on": "2026-10-08T22:20:39-07:00"
+                    "text_pages_on": "2026-10-08T22:20:39-07:00",
+                    "evidence_search": {
+                        "attempted_on": "2026-10-12T07:40:39-07:00",
+                        "found": false,
+                        "reason": "The quote was not found on https://alison.legislature.state.al.us/code-of-alabama?section=35-8A-102 (page fetched but no section text could be read from it; the site may render its text in the browser). No code publisher's page proved it either: The quote was not found on https://alison.legislature.state.al.us/code-of-alabama?section=35-8A-102 (page fetched but no section text could be read from it; the site may render its text in the browser).",
+                        "version": 4,
+                        "transient": false,
+                        "retries": 0,
+                        "for_unreadable_proof": true
+                    }
                 },
                 {
                     "key": "community_development_district",
@@ -2340,7 +2358,11 @@
                     "verify_note": "Chapter identified from the official section text on 2026-09-13, not from the stored citation, which mislabelled it. Confirm whether districts of this kind are in scope for this product before using this regime for discovery.",
                     "text_pages_searched_on": "2026-10-11T20:49:23-07:00",
                     "text_pages_probed_on": "2026-10-11T20:49:23-07:00",
-                    "text_pages_finder": 8
+                    "text_pages_finder": 8,
+                    "person_confirmed": {
+                        "by": "person:1",
+                        "on": "2026-10-12T07:38:38-07:00"
+                    }
                 }
             ],
             "overlays": [
@@ -2354,22 +2376,26 @@
                     },
                     "applies_when": "Association is incorporated as a nonprofit corporation.",
                     "evidence_search": {
-                        "attempted_on": "2026-09-26T18:17:22-07:00",
+                        "attempted_on": "2026-10-12T07:40:56-07:00",
                         "found": true,
                         "reason": "",
-                        "version": 3
+                        "version": 4,
+                        "transient": false,
+                        "retries": 0,
+                        "for_unreadable_proof": true
                     },
                     "evidence": [
                         {
                             "claim": "Alabama Nonprofit Corporation Law",
-                            "authority": "§10A-3A-1.01(a), Ala. Code 1975 (\"Short title and application of chapter\")",
-                            "url": "https://alison.legislature.state.al.us/code-of-alabama?section=10A-3A-1.01",
-                            "quote": "This chapter and the provisions of Chapter 1 to the extent applicable to nonprofit corporations may be cited as",
-                            "checked_on": "2026-09-26",
+                            "authority": "§10A-3A-1.01(b)",
+                            "url": "https://alison.legislature.state.al.us/files/pdf/SearchableInstruments/2023RS/HB267-enr.pdf",
+                            "quote": "All nonprofit corporations organized hereunder",
+                            "checked_on": "2026-10-12",
                             "proposed_by": "regime_evidence_search.php (AI proposed; quote confirmed on the page)",
+                            "authority_tier": "official",
                             "verification": {
                                 "status": "ok",
-                                "detail": "quote present in section text"
+                                "detail": "quote present in PDF text"
                             }
                         }
                     ],
@@ -2380,7 +2406,23 @@
                         "https://www.hopb.co/alabama-nonprofit-corporation-law-title-10a-chapter-3"
                     ],
                     "text_pages_by": "auto",
-                    "text_pages_on": "2026-10-09T21:10:00-07:00"
+                    "text_pages_on": "2026-10-09T21:10:00-07:00",
+                    "superseded_evidence": [
+                        {
+                            "claim": "Alabama Nonprofit Corporation Law",
+                            "authority": "§10A-3A-1.01(a), Ala. Code 1975 (\"Short title and application of chapter\")",
+                            "url": "https://alison.legislature.state.al.us/code-of-alabama?section=10A-3A-1.01",
+                            "quote": "This chapter and the provisions of Chapter 1 to the extent applicable to nonprofit corporations may be cited as",
+                            "checked_on": "2026-09-26",
+                            "proposed_by": "regime_evidence_search.php (AI proposed; quote confirmed on the page)",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            },
+                            "superseded_on": "2026-10-12",
+                            "superseded_because": "its page could not be read"
+                        }
+                    ]
                 }
             ],
             "notes": "Only 15 of 35 topics covered. Note 35-8 and 35-8A are distinct acts whose keys differ by one character; the matcher separates them by longest-prefix-first. SOURCE DEFECT FOUND 2026-09-13: the stored source for meetings/minutes_requirement cites 'Ala. Code 35-8B-2 (Alabama Homeowners' Association Act, records)', but 35-8B-2 is 'Establishment of District' in the Community Development District chapter and the Homeowners' Association Act is 35-20. Real section, verified page, wrong act and wrong topic. Needs review.",
@@ -2511,16 +2553,16 @@
                 ]
             },
             "ratify_last": {
-                "at": "2026-09-27T11:06:52-07:00",
+                "at": "2026-10-12T07:41:02-07:00",
                 "transient": false,
                 "blockers_plain": [
-                    "Nothing has been recorded showing where Condominium Ownership Act says which associations it governs."
+                    "Alabama Homeowners' Association Act has a passage on file, but its page could not be read, so the passage could not be checked. Until it can be read, there is no way to tell whether the passage is still good, so this is not yet evidence either way.",
+                    "Alabama Uniform Condominium Act has a passage on file, but its page could not be read, so the passage could not be checked. Until it can be read, there is no way to tell whether the passage is still good, so this is not yet evidence either way."
                 ],
                 "acts": {
-                    "hoa": "confirmed",
-                    "condominium": "confirmed",
-                    "legacy_condominium": "no_evidence",
-                    "community_development_district": "confirmed",
+                    "hoa": "unreadable",
+                    "condominium": "unreadable",
+                    "community_development_district": "person_confirmed",
                     "nonprofit_corp": "confirmed"
                 }
             },
@@ -2548,7 +2590,7 @@
                 }
             ],
             "verified_by": "auto:corroborated",
-            "verified_on": "2026-09-27T11:20:07-07:00"
+            "verified_on": "2026-10-12T07:53:05-07:00"
         },
         "us/ak": {
             "label": "Alaska",

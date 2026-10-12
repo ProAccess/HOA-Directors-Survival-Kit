@@ -1,15 +1,15 @@
 {
-    "run_id": "run_de0695d0d205c428",
-    "checked_at": "2026-10-09T20:19:41-07:00",
+    "run_id": "run_b14ee9a33dca2f26",
+    "checked_at": "2026-10-12T00:22:17-07:00",
     "jurisdiction": "us/nm",
     "level": "system",
-    "category": "reserves",
-    "topic_key": "reserves/disclosures",
+    "category": "all",
+    "topic_key": "",
     "source_index": null,
     "context_key": "",
-    "record_count": 685,
-    "completed_count": 1,
-    "total_count": 1,
+    "record_count": 686,
+    "completed_count": 21,
+    "total_count": 35,
     "status": "completed",
     "run_mode": "synthesis_only",
     "records": [
@@ -44394,6 +44394,81 @@
             ]
         },
         {
+            "record_id": "chk_1b11a48b4cb4ed4d08d5",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-12T00:22:35-07:00",
+            "jurisdiction": "us/nm",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "election/candidate_eligibility",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/election/candidate_eligibility.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "NMSA 1978 \u00a7 47-7C-6",
+                    "consulted_at": "2026-10-12T00:22:18-07:00",
+                    "source_index": 19,
+                    "url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d",
+                    "snapshot_hash": "21bb8cfa49c0684aec7af6494d8f5aaa36386692e61ea229157555713acca1b7",
+                    "notes": "Found by reading the whole document at www.hopb.co.",
+                    "topic_keys": [
+                        "election/candidate_eligibility"
+                    ]
+                }
+            ],
+            "previous_text": "Publish candidate qualifications before nominations open, and apply them uniformly. Qualifications adopted or reinterpreted after the names are known invite the accusation that the board is managing the outcome, which is corrosive even when untrue.\n\nEligibility usually comes from our {docs_abbrev} and bylaws, which may require that a candidate be an owner of record, be current on assessments, or not be a co-owner of a unit already represented on the board. Several states now restrict which disqualifications an association may impose and require that a disqualified candidate receive notice and an opportunity to respond.\n\nHandle disqualification carefully. Notify the candidate in writing, state the specific provision relied on, and give a real opportunity to cure where cure is possible, such as paying a delinquent balance. Record the decision and its basis.\n\nConfirm the current rules in {state} on permitted qualifications, required notice, and any right to be reinstated before rejecting a nomination. In several states this is among the most litigated aspects of association elections.",
+            "canonical_text": "Publish candidate qualifications before nominations open, and apply them uniformly. Qualifications adopted or reinterpreted after the names are known invite the accusation that the board is managing the outcome, which is corrosive even when untrue.\n\nEligibility usually comes from our {docs_abbrev} and bylaws, which may require that a candidate be an owner of record, be current on assessments, or not be a co-owner of a unit already represented on the board. Several states now restrict which disqualifications an association may impose and require that a disqualified candidate receive notice and an opportunity to respond.\n\nHandle disqualification carefully. Notify the candidate in writing, state the specific provision relied on, and give a real opportunity to cure where cure is possible, such as paying a delinquent balance. Record the decision and its basis.\n\nConfirm the current rules in {state} on permitted qualifications, required notice, and any right to be reinstated before rejecting a nomination. In several states this is among the most litigated aspects of association elections.",
+            "superseded_record_id": "",
+            "recommended_text": "Publish candidate qualifications before nominations open, and apply them uniformly. Qualifications adopted or reinterpreted after the names are known invite the accusation that the board is managing the outcome. That accusation is corrosive even when untrue.\n\n{ifThenElse(hasText(assn_type, \"ondo\"), \"The New Mexico Condominium Act (NMSA 1978 \u00a7 47-7C-6) requires our bylaws to set out the qualifications, terms of office, and manner of electing and removing board members. Our bylaws, read together with our declaration, are therefore the controlling source for who may run.\", \"Our declaration and bylaws are the controlling source for who may run.\")} The board should apply the qualifications those documents contain. It should not add new ones by policy or by interpretation in the middle of an election.\n\nTypical requirements include:\n- being an owner of record\n- being current on assessments\n- not co-owning their {dwelling_type} with a sitting director\n- observing any term limits\n\nIf a qualification the board considers important is missing, the proper fix is a bylaw amendment, adopted well before the next election.\n\nHandle disqualification carefully. As a matter of best practice:\n- Notify the candidate in writing, citing the specific provision relied on.\n- Give a real opportunity to cure where cure is possible, such as paying a delinquent balance before a stated deadline.\n- Record the decision and its basis in the board's records.\n\nThe same standard must apply to every candidate, including incumbents.\n\nWhere our documents are silent, ambiguous, or appear to conflict, consult the association's attorney before rejecting a nomination. Wrongly excluding a candidate can cast doubt on the entire election.",
+            "accepted_text": "Publish candidate qualifications before nominations open, and apply them uniformly. Qualifications adopted or reinterpreted after the names are known invite the accusation that the board is managing the outcome. That accusation is corrosive even when untrue.\n\n{ifThenElse(hasText(assn_type, \"ondo\"), \"The New Mexico Condominium Act (NMSA 1978 \u00a7 47-7C-6) requires our bylaws to set out the qualifications, terms of office, and manner of electing and removing board members. Our bylaws, read together with our declaration, are therefore the controlling source for who may run.\", \"Our declaration and bylaws are the controlling source for who may run.\")} The board should apply the qualifications those documents contain. It should not add new ones by policy or by interpretation in the middle of an election.\n\nTypical requirements include:\n- being an owner of record\n- being current on assessments\n- not co-owning their {dwelling_type} with a sitting director\n- observing any term limits\n\nIf a qualification the board considers important is missing, the proper fix is a bylaw amendment, adopted well before the next election.\n\nHandle disqualification carefully. As a matter of best practice:\n- Notify the candidate in writing, citing the specific provision relied on.\n- Give a real opportunity to cure where cure is possible, such as paying a delinquent balance before a stated deadline.\n- Record the decision and its basis in the board's records.\n\nThe same standard must apply to every candidate, including incumbents.\n\nWhere our documents are silent, ambiguous, or appear to conflict, consult the association's attorney before rejecting a nomination. Wrongly excluding a candidate can cast doubt on the entire election.",
+            "adaptive_topic_parameters": {
+                "target_length_words_max": 300,
+                "search_terms_reference": [
+                    "disqualified from serving",
+                    "eligible to serve as a director",
+                    "nominee for the board",
+                    "self-nomination",
+                    "convicted of a felony",
+                    "co-owner of the same separate interest",
+                    "term limits for directors",
+                    "not eligible for election to the board"
+                ],
+                "topic_description_reference": "Candidate qualification and disqualification rules"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.72,
+            "ai_self_confidence": 0.72,
+            "ai_self_confidence_reason": "The excerpt directly supports that condominium bylaws must set board qualifications, but the notice-and-cure steps are best practice rather than statutory requirements, and non-condominium New Mexico associations fall under a statute not supplied.",
+            "grounding_overridden": false,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-10-12T00:22:35-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
             "record_id": "chk_77e209881c3aafb147c6",
             "record_stage": "synthesis",
             "source_index": null,
@@ -46152,8 +46227,14 @@
             }
         }
     ],
-    "last_source_index": null,
-    "updated_at": "2026-10-09T20:19:59-07:00",
-    "sources_fingerprint": "b33c5ae5777c8e24c31b4ae4db95a7612364b16854b282926c46414a28ca9b24",
-    "evidence_fingerprint": "cf009ad37ff9427e4758bc486c1adfcf62d95dd2f4a3977f383925817a246609"
+    "draft_plan": {
+        "planned": 1,
+        "skipped_current": 20,
+        "skipped_no_source": 14,
+        "drafted": 1,
+        "only_missing": true
+    },
+    "updated_at": "2026-10-12T00:22:37-07:00",
+    "sources_fingerprint": "e57f69d002da32b59514f24c9363eceaaa691f057091881cdbe346b56ba9f1bb",
+    "evidence_fingerprint": "c2781e0d70e0ee6fb5ccd742dd92779236aa11a97e12bb2006ab960fc3b81de7"
 }

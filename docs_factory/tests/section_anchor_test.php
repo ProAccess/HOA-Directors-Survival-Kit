@@ -88,6 +88,14 @@ $check('a short section with no body still anchors on its last heading', (functi
 $check('a US date footer is not another section heading', !looksLikeDifferentSectionHeading("10.20.2025\nPage 2", '1603-103'));
 $check('a real neighbouring section still ends the excerpt', looksLikeDifferentSectionHeading("1603-104. Meetings\nText", '1603-103'));
 
+// Michigan prints the Act's own section number alone under the code heading: "559.206 Default…" then "Sec. 106."
+$check('a bare "Sec. 106." under a dotted heading is a label, not the next section', !looksLikeDifferentSectionHeading('Sec. 106.', '559.206'));
+$check('a bare number-only heading is still a section where the code is not dotted', looksLikeDifferentSectionHeading('Sec. 106.', '4040'));
+$mi = '<html><body><h1>559.206 Default by co-owner; relief.</h1><p></p><p>Sec. 106.</p><p>A default by a co-owner shall entitle the association of co-owners to the following relief:</p><p>(a) Failure to comply with the condominium documents is grounds for relief.</p><h1>559.207 Next section.</h1><p>Other text.</p></body></html>';
+$f = [];
+$e = extractSectionExcerptsByDom($mi, ['559.206'], 3000, $f);
+$check('Michigan: the excerpt carries the law, not just the heading', !empty($e) && str_contains((string)$e[0], 'shall entitle the association') && !str_contains((string)$e[0], 'Other text'));
+
 // Ohio (codes.ohio.gov) prints "Section 5311.05 | Title" and names the enacting bill under it.
 $ohio = "Section 5311.05 - Ohio Revised Code | Ohio Laws\nHome\nSection 5311.05 | Condominium declaration.\nEffective:\nSeptember 13, 2022\nLatest Legislation:\nSenate Bill 61 - 134th General Assembly\n(A) A declaration submitting property shall be signed.";
 $f = [];

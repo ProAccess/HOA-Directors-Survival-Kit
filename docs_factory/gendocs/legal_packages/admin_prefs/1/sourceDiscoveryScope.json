@@ -1,38 +1,11 @@
 {
     "value": {
         "jurisdictions": [
-            "us/al",
-            "us/ak",
-            "us/az",
-            "us/co",
             "us/de",
-            "us/dc",
-            "us/fl",
-            "us/id",
-            "us/ks",
-            "us/ky",
-            "us/la",
-            "us/md",
-            "us/mn",
-            "us/ms",
-            "us/mo",
-            "us/ne",
-            "us/nj",
-            "us/nm",
-            "us/ny",
-            "us/nc",
-            "us/oh",
-            "us/pa",
-            "us/ri",
-            "us/sc",
-            "us/sd",
-            "us/tx",
-            "us/ut",
-            "us/vt",
-            "us/wa",
-            "us/wv"
+            "us/il",
+            "us/me"
         ],
         "topics": []
     },
-    "updated_at": "2026-10-11T20:49:09-07:00"
+    "updated_at": "2026-10-12T07:58:48-07:00"
 }
