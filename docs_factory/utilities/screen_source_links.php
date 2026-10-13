@@ -23,11 +23,14 @@
  *              'blocked' verdict means the site refuses robots, not that the source is
  *              wrong, so pruning is a judgment call the operator has to make.
  *   --out      Write the full per-source report to this JSON path.
+ *   --limit-usd=N  Spending limit for the AI excerpt reader's first reads (ai_excerpt.php). At the limit, screening goes
+ *              on with the code's own excerpts and the remaining reads stay owed for the next run. Without it the
+ *              reads are not capped. --dry-run never spends: the AI reader is off for it.
  */
 
 require_once __DIR__ . '/legal_maint.php';
 
-$options = ['jurisdictions' => '', 'out' => ''];
+$options = ['jurisdictions' => '', 'out' => '', 'limit-usd' => ''];
 $flags = ['dry-run' => false, 'prune' => false];
 foreach (array_slice($argv, 1) as $arg) {
     foreach (array_keys($options) as $key) {
@@ -63,6 +66,12 @@ if (strtolower($options['jurisdictions']) === 'all') {
 
 $timeout = max(5, (int)(sourceDiscoveryPolicy()['request_timeout_secs'] ?? 15));
 $checkedAt = date('c');
+// A dry run reports and writes nothing, so it must not pay for AI reads it would then throw away.
+if ($flags['dry-run']) aiExcerptEnabled(false);
+if ($options['limit-usd'] !== '') {
+    $ledger = \HOAKit\AI\AiSpendLedger::open(max(0.0, (float)$options['limit-usd']), 'screen_source_links ' . $options['jurisdictions']);
+    \HOAKit\AI\AiSpendLedger::useScope((string)$ledger['scope']);
+}
 $report = [];
 $grandTotal = [];
 
@@ -127,7 +136,7 @@ foreach ($jurisdictionKeys as $jKey) {
     }
 
     ksort($summary);
-    fwrite(STDOUT, sprintf("%-8s %s\n\n", $jKey, json_encode($summary)));
+    fwrite(STDOUT, sprintf("%-8s %s  (AI reader so far: $%.2f)\n\n", $jKey, json_encode($summary), \HOAKit\AI\AiSpendLedger::requestSpentUsd()));
 }
 
 ksort($grandTotal);

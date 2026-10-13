@@ -10,7 +10,7 @@
             "citation": "Wyo. Stat. \u00a7 17-19-202(a)(ii) (Wyoming Nonprofit Corporation Act, articles of incorporation)",
             "url": "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf",
             "last_verified": "2026-10-12T00:36:56-07:00",
-            "last_change_check": "2026-10-12T00:36:56-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "94419b1abb160be8c8423d9041774e5a37dda66551600853a102c6e5e0ae3007",
             "notes": "Section 17-19-202(a)(ii) says the articles of a Wyoming nonprofit must state that the corporation is a public benefit corporation, a mutual benefit corporation, or a religious corporation. It applies to an HOA or condominium association only if the association incorporates under the Wyoming Nonprofit Corporation Act. I found no Wyoming statute that requires an HOA to incorporate or that assigns it a particular entity type. The Condominium Ownership Act (W.S. 34-20-101 to -104) is a short chapter. A snippet of \u00a7 34-20-103(c) refers only to declarations that require unit owners to belong to 'an association or corporation'. I did not retrieve the full text of the chapter. The Justia page is a code publisher, not the official Wyoming legislature site. The Secretary of State PDF (sos.wyo.gov) is an official source, but the portion I retrieved showed only \u00a7 17-19-202(b), not (a)(ii). The Justia 2022 page's snippet also showed only part of the section, so it supports the section number but not the (a)(ii) text.",
@@ -36,7 +36,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T18:00:01-07:00",
                         "verified_url": "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf",
-                        "content_hash": "94419b1abb160be8c8423d9041774e5a37dda66551600853a102c6e5e0ae3007",
+                        "content_hash": "8713f9d6712a0f0620b9e35a9b2533a89c325ca326e89a7cb9e94b7fb64540c1",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "Wyo. Stat. \u00a7 17-19-202(a)(ii) (Wyoming Nonprofit Corporation Act, articles of incorporation)",
@@ -45,11 +45,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 3999,
-                        "excerpt_opening": "17-19-202. (b) The individual or individuals designated by the court shall deliver to the secretary of state articles of amendment setting forth: court; (i) The name of the corporation; (ii) The text of each amendment approved by the (iii) The date of the court's order or decree approving the articles of amendment; (iv) The title of the reorganization proceeding in which the order or decree was en",
+                        "excerpt_chars": 2544,
+                        "excerpt_opening": "17-19-202. (a) Articles of incorporation. The articles of incorporation shall set forth: (i) A corporate name for the corporation that satisfies the requirements of W.S. 17-19-401; (ii) corporation; corporation; Updated 07.01.2021 One (1) of the following statements: (A) This corporation is a public benefit (B) This corporation is a mutual benefit (C) This corporation is a religious corporation. P",
                         "topic_match": "no",
                         "topic_match_reason": "The fetched text is a section on court-approved articles of amendment in a federal reorganization proceeding (Wyoming's 17-19-1007, shown under a mislabeled 17-19-202 header) plus 17-19-1008 on the effect of amendments. It does not address articles of incorporation content or entity classification s",
-                        "last_change_check": "2026-10-12T00:36:27-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "8713f9d6712a0f0620b9e35a9b2533a89c325ca326e89a7cb9e94b7fb64540c1"
+                        }
                     },
                     "candidates": [
                         {
@@ -64,17 +71,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-12T00:36:27-07:00",
-            "link_content_hash": "94419b1abb160be8c8423d9041774e5a37dda66551600853a102c6e5e0ae3007",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "8713f9d6712a0f0620b9e35a9b2533a89c325ca326e89a7cb9e94b7fb64540c1",
             "link_url_status": {
                 "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-12T00:36:29-07:00"
+                    "checked_at": "2026-10-13T11:24:56-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -93,13 +98,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf": {
+                    "17-19-202": {
+                        "checked_at": "2026-10-13T11:24:56-07:00",
+                        "version": 1,
+                        "token": "17-19-202",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T11:03:00-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 17-19-202 appears on the page (updated 07.01.2021), so it is the version in force.",
+                        "notes": "The section's own text runs from its heading through subsection (e); the quotes join across line breaks in the extracted text, and subsection (a)(ii) is garbled in the source.",
+                        "status": "located",
+                        "start_quote": "17-19-202. (a) Articles of incorporation. The articles of incorporation shall set forth:",
+                        "end_quote": "a written consent to appointment manually signed by the registered agent."
+                    }
+                }
+            }
         },
         {
             "citation": "Wyo. Stat. \u00a7 17-19-1620 (Wyoming Nonprofit Corporation Act, financial statements furnished to members). Related: \u00a7 17-19-1602 (member inspection of records) and \u00a7 17-19-1630 (annual report).",
             "url": "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf",
             "last_verified": "2026-10-12T00:36:56-07:00",
-            "last_change_check": "2026-10-12T00:36:56-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "bf6ed63a9f72d9efdbb603882e5c1dd27aa382ed48a6770c64afa2ec1930c0b8",
             "notes": "Wyoming has no HOA or planned-community act. Its condominium chapter (W.S. 34-20-101 to -104) has no disclosure, budget or records duties, according to secondary sources. Only associations incorporated as nonprofits are covered, through the Nonprofit Corporation Act. I did not retrieve the text of \u00a7 17-19-1620 itself. The URL is the Secretary of State's PDF of the whole Act, not a page for that one section. I know \u00a7 17-19-1620 only from cross-references: a Justia copy of the Act (2010 version, not current) refers to 'financial statements furnished for the past three (3) years under W.S. 17-19-1620'. The SOS PDF shows that members may inspect records on written demand (\u00a7 17-19-1602) and that the president and chief financial officer report on activities and financial condition at the annual meeting. Both are part of the Act's member-disclosure framework. I could not confirm the deadlines or requirements in \u00a7 17-19-1620, such as an annual financial statement within a set time after year-end. No annual budget, assessment-notice or reserve-study disclosure requirement was found. Verify the current text of \u00a7 17-19-1620 on the official Wyoming Legislature site (wyoleg.gov).",
@@ -124,7 +146,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T18:01:09-07:00",
                         "verified_url": "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf",
-                        "content_hash": "bf6ed63a9f72d9efdbb603882e5c1dd27aa382ed48a6770c64afa2ec1930c0b8",
+                        "content_hash": "c9978c56fccdebe2d63d0ad73eca8e6ad2e7f44027089ece81c1eba8a60d369a",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "Wyo. Stat. \u00a7 17-19-1620 (Wyoming Nonprofit Corporation Act, financial statements furnished to members). Related: \u00a7 17-19-1602 (member inspection of records) and \u00a7 17-19-1630 (annual report).",
@@ -135,11 +157,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 7999,
-                        "excerpt_opening": "17-19-1602. Inspection of records by members. (a) Subject to subsection (e) of this section and W.S. 1719-1603(c), a member is entitled to inspect and copy, at a reasonable time and location specified by the corporation, any of the records of the corporation described in W.S. 17-191601(e) if the member gives the corporation written notice or a written demand at least five (5) business days before ",
+                        "excerpt_chars": 4003,
+                        "excerpt_opening": "17-19-1620. Financial statements for members. (a) Except as provided in the articles or bylaws of a religious corporation, a corporation upon written demand from a member shall furnish that member its latest annual financial statements, which may be consolidated or combined statements of the corporation and one (1) or more of its subsidiaries or affiliates, as appropriate, that include a balance s",
                         "topic_match": "yes",
                         "topic_match_reason": "The fetched section, Wyo. Stat. \u00a7 17-19-1602, covers member inspection and copying of corporate records, including accounting records, with a five-business-day notice requirement. This is a member-requested disclosure and fits the topic. It is one of the related sections cited, though not the primar",
-                        "last_change_check": "2026-10-12T00:36:27-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "c9978c56fccdebe2d63d0ad73eca8e6ad2e7f44027089ece81c1eba8a60d369a"
+                        }
                     },
                     "candidates": [
                         {
@@ -154,17 +183,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-12T00:36:27-07:00",
-            "link_content_hash": "bf6ed63a9f72d9efdbb603882e5c1dd27aa382ed48a6770c64afa2ec1930c0b8",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "c9978c56fccdebe2d63d0ad73eca8e6ad2e7f44027089ece81c1eba8a60d369a",
             "link_url_status": {
                 "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-12T00:36:29-07:00"
+                    "checked_at": "2026-10-13T11:24:56-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -183,13 +210,56 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf": {
+                    "17-19-1620": {
+                        "checked_at": "2026-10-13T11:24:56-07:00",
+                        "version": 1,
+                        "token": "17-19-1620",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T11:03:04-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 17-19-1620 appears on the page (text marked Updated 07.01.2021), so it is the version in force.",
+                        "notes": "The page prints the full text of \u00a7 17-19-1620 between \u00a7\u00a7 17-19-1605 and 17-19-1621, with subsections (a) and (b).",
+                        "status": "located",
+                        "start_quote": "17-19-1620. Financial statements for members. (a) Except as provided in the articles or bylaws",
+                        "end_quote": "accounting consistent with the statements prepared for the preceding year."
+                    },
+                    "17-19-1602": {
+                        "checked_at": "2026-10-13T11:24:56-07:00",
+                        "version": 1,
+                        "token": "17-19-1602",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T11:03:10-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 17-19-1602 appears on the page (updated 07.01.2021), so it is the version in force.",
+                        "notes": "The page prints the full text of \u00a7 17-19-1602 across subsections (a) through (f); the citation's primary target, \u00a7 17-19-1620, also appears on the page but the section_number given is 1602.",
+                        "status": "located",
+                        "start_quote": "17-19-1602. Inspection of records by members. (a) Subject to subsection (e) of this section",
+                        "end_quote": "which are generally considered by law to be confidential or privileged."
+                    },
+                    "17-19-1630": {
+                        "checked_at": "2026-10-13T11:24:56-07:00",
+                        "version": 1,
+                        "token": "17-19-1630",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T11:03:16-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version appears, marked 'Updated 07.01.2021'; it is treated as the version in force on October 13, 2026, though the page does not confirm currency.",
+                        "notes": "The page prints the full text of \u00a7 17-19-1630 (subsections (a) through (g)) within the Wyoming Nonprofit Corporation Act compilation.",
+                        "status": "located",
+                        "start_quote": "17-19-1630. Filing of reports. (a) Every Wyoming nonprofit corporation organized under the laws",
+                        "end_quote": "transacting business in Wyoming without qualifying is subject to the penalties provided by W.S. 17-16-1502(d)."
+                    }
+                }
+            }
         },
         {
             "citation": "Wyo. Stat. \u00a7 17-19-708 (Wyoming Nonprofit Corporation Act \u2013 Action by written ballot)",
             "url": "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf",
             "last_verified": "2026-10-12T00:36:56-07:00",
-            "last_change_check": "2026-10-12T00:36:56-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "c07d98590c9407f4a947eee070bcf461c86f7bf51f2bd48b21776ed9a3463b0b",
             "notes": "Wyoming has no HOA or planned-community act. Its Condominium Ownership Act (W.S. 34-20-101 to -104) has no voting or ballot provisions, based on secondary summaries only. The closest authority is the Nonprofit Corporation Act, which applies only if the association is incorporated as a nonprofit. The search snippets show that \u00a7 17-19-708 lets members act without a meeting by written ballot delivered by the corporation, unless the articles or bylaws prohibit or limit it. I could not retrieve the full text of the section. I therefore could not confirm any secret-ballot or double-envelope rule, and I found none. The URL is the Secretary of State's compiled Act PDF, not a page showing only \u00a7 17-19-708. The alternate URL is a Justia article index for Article 7 that lists the section but does not display its text.",
@@ -214,7 +284,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T18:01:36-07:00",
                         "verified_url": "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf",
-                        "content_hash": "c07d98590c9407f4a947eee070bcf461c86f7bf51f2bd48b21776ed9a3463b0b",
+                        "content_hash": "b32a101743903a3d58abeed8f571ddd39f1dea29d13b91f0efcd4279078ab6ca",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "Wyo. Stat. \u00a7 17-19-708 (Wyoming Nonprofit Corporation Act \u2013 Action by written ballot)",
@@ -223,11 +293,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 3999,
+                        "excerpt_chars": 1343,
                         "excerpt_opening": "17-19-708. Action by written ballot. (a) Unless prohibited or limited by the articles or bylaws, any action that may be taken at any annual, regular or special meeting of members may be taken without a meeting if the corporation delivers a written ballot to every member entitled to vote on the matter. (b) A written ballot shall: Updated 07.01.2021 Page 34 of 121 (i) Set forth each proposed action;",
                         "topic_match": "yes",
                         "topic_match_reason": "The section governs written (mail-type) ballots for member action without a meeting, covering ballot contents, quorum and approval thresholds, and solicitation requirements. This is directly relevant to mail ballot rules, though it does not address secret ballots or double envelopes specifically.",
-                        "last_change_check": "2026-10-12T00:36:27-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "b32a101743903a3d58abeed8f571ddd39f1dea29d13b91f0efcd4279078ab6ca"
+                        }
                     },
                     "candidates": [
                         {
@@ -242,17 +319,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-12T00:36:27-07:00",
-            "link_content_hash": "c07d98590c9407f4a947eee070bcf461c86f7bf51f2bd48b21776ed9a3463b0b",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "b32a101743903a3d58abeed8f571ddd39f1dea29d13b91f0efcd4279078ab6ca",
             "link_url_status": {
                 "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-12T00:36:29-07:00"
+                    "checked_at": "2026-10-13T11:24:56-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -271,13 +346,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf": {
+                    "17-19-708": {
+                        "checked_at": "2026-10-13T11:24:56-07:00",
+                        "version": 1,
+                        "token": "17-19-708",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T11:03:21-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version appears on the page (marked 'Updated 07.01.2021'), so it is the version used.",
+                        "notes": "The page prints the full text of \u00a7 17-19-708 with subsections (a) through (e), ending before \u00a7 17-19-720.",
+                        "status": "located",
+                        "start_quote": "17-19-708.\nAction by written ballot.\n(a) Unless prohibited or limited by the articles",
+                        "end_quote": "bylaws, a written ballot shall not be revoked."
+                    }
+                }
+            }
         },
         {
             "citation": "Wyo. Stat. \u00a7 17-19-802 (Wyoming Nonprofit Corporation Act, Qualifications of directors)",
             "url": "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf",
             "last_verified": "2026-10-12T00:36:56-07:00",
-            "last_change_check": "2026-10-12T00:36:56-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "6c5e0e5eb36e429637b943d325186d48a0747792743900c71756b3ca5b1de9f0",
             "notes": "Wyoming has no HOA or planned-community act, and the four-section Condominium Ownership Act (W.S. 34-20-101 to -104) has no director-eligibility rule. Secondary sources say no Wyoming statute addresses HOA candidate eligibility, so this is a general nonprofit-corporation rule and not an HOA-specific one. Per the retrieved text, \u00a7 17-19-802 requires directors to be individuals and lets the articles or bylaws prescribe additional qualifications. It sets no rules on felony disqualification, term limits, co-owners or self-nomination. The URL is the Secretary of State's PDF of the Act, not a page for the single section, and I could not confirm it is the current version. I did not retrieve the section on the legislature's site (wyoleg.gov); the Justia page I found showed only the section heading.",
@@ -302,7 +394,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T18:01:50-07:00",
                         "verified_url": "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf",
-                        "content_hash": "6c5e0e5eb36e429637b943d325186d48a0747792743900c71756b3ca5b1de9f0",
+                        "content_hash": "90b0d01987430c11b957e1bf11043d6e72894dab041b24a2fd44c93770e12fab",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "Wyo. Stat. \u00a7 17-19-802 (Wyoming Nonprofit Corporation Act, Qualifications of directors)",
@@ -311,11 +403,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 4000,
-                        "excerpt_opening": "17-19-802. Qualifications of directors. All directors shall be individuals. The articles or bylaws may prescribe additional qualifications for directors. Updated 07.01.2021 Page 41 of 121 17-19-803. Number of directors. (a) A board of directors shall consist of three (3) or more individuals, with the number specified in or fixed in accordance with the articles or bylaws. (b) The number of director",
+                        "excerpt_chars": 153,
+                        "excerpt_opening": "17-19-802. Qualifications of directors. All directors shall be individuals. The articles or bylaws may prescribe additional qualifications for directors.",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 17-19-802 sets director qualifications: directors must be individuals, and the articles or bylaws may prescribe additional qualifications. This directly addresses candidate eligibility, though it says nothing about disqualification grounds.",
-                        "last_change_check": "2026-10-12T00:36:27-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "90b0d01987430c11b957e1bf11043d6e72894dab041b24a2fd44c93770e12fab"
+                        }
                     },
                     "candidates": [
                         {
@@ -330,17 +429,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-12T00:36:27-07:00",
-            "link_content_hash": "6c5e0e5eb36e429637b943d325186d48a0747792743900c71756b3ca5b1de9f0",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "90b0d01987430c11b957e1bf11043d6e72894dab041b24a2fd44c93770e12fab",
             "link_url_status": {
                 "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-12T00:36:29-07:00"
+                    "checked_at": "2026-10-13T11:24:56-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -359,13 +456,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf": {
+                    "17-19-802": {
+                        "checked_at": "2026-10-13T11:24:56-07:00",
+                        "version": 1,
+                        "token": "17-19-802",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T11:03:24-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 17-19-802 appears on the page, so no version choice was needed.",
+                        "notes": "The page prints the full operative text of \u00a7 17-19-802, which runs two sentences before the 'Updated 07.01.2021' page footer. The quotes join text across a line break.",
+                        "status": "located",
+                        "start_quote": "17-19-802. Qualifications of directors. All directors shall be individuals.",
+                        "end_quote": "The articles or bylaws may prescribe additional qualifications for directors."
+                    }
+                }
+            }
         },
         {
             "citation": "Wyo. Stat. \u00a7 17-19-722 (Wyoming Nonprofit Corporation Act, quorum requirements)",
             "url": "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf",
             "last_verified": "2026-10-12T00:36:56-07:00",
-            "last_change_check": "2026-10-12T00:36:56-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "425653bdcd4ca4f0f09dd64dd266736df500f17d970a7f0dfce42ce0116693a1",
             "notes": "Wyoming has no HOA or planned-community act. Its Condominium Ownership Act (W.S. 34-20-101 to -104) has no quorum or voting provisions, according to secondary summaries. Quorum for member meetings comes from the Nonprofit Corporation Act, which applies only to associations incorporated as nonprofits. Subsection (a) of \u00a7 17-19-722 says that, unless the Act, the articles or the bylaws set a higher or lower quorum, 10% of the votes entitled to be cast on a matter must be represented at a members' meeting to make a quorum on that matter. The URL is the Secretary of State's PDF of the whole Act. It is an official source but not a page for the single section. Only the opening text of \u00a7 17-19-722(a) was visible in the search excerpts. I did not see the rest of the section, including any adjourned-meeting rule. I also did not retrieve the section on a legislature or Justia page that shows it alone. Justia's 2021 Article 7 index lists \u00a7 17-19-722 and was not opened. Quorum rules for the election of directors specifically were not separately confirmed. Other sections, such as \u00a7 17-19-723 on voting requirements and \u00a7 17-19-724 on proxies, may also be relevant. Unincorporated associations and non-condominium communities are governed only by their recorded documents.",
@@ -390,7 +504,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T18:02:17-07:00",
                         "verified_url": "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf",
-                        "content_hash": "425653bdcd4ca4f0f09dd64dd266736df500f17d970a7f0dfce42ce0116693a1",
+                        "content_hash": "8abc6790f477b8dcd05fc9384a0ea98fc62dbc65e309743fa392abaede92f903",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "Wyo. Stat. \u00a7 17-19-722 (Wyoming Nonprofit Corporation Act, quorum requirements)",
@@ -399,11 +513,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 4000,
+                        "excerpt_chars": 751,
                         "excerpt_opening": "17-19-722. Quorum requirements. (a) Unless this act, the articles or bylaws provide for a higher or lower quorum, ten percent (10%) of the votes entitled to be cast on a matter shall be represented at a meeting of members to constitute a quorum on that matter. (b) A bylaw amendment to decrease the quorum for any member action may be approved by the members or, unless prohibited by the bylaws, by t",
                         "topic_match": "yes",
                         "topic_match_reason": "Wyo. Stat. \u00a7 17-19-722 sets the default quorum for member meetings (10% of votes entitled to be cast, unless the articles or bylaws say otherwise). That quorum applies to member votes, including director elections and owner votes, so it addresses the topic.",
-                        "last_change_check": "2026-10-12T00:36:27-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "8abc6790f477b8dcd05fc9384a0ea98fc62dbc65e309743fa392abaede92f903"
+                        }
                     },
                     "candidates": [
                         {
@@ -418,17 +539,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-12T00:36:27-07:00",
-            "link_content_hash": "425653bdcd4ca4f0f09dd64dd266736df500f17d970a7f0dfce42ce0116693a1",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "8abc6790f477b8dcd05fc9384a0ea98fc62dbc65e309743fa392abaede92f903",
             "link_url_status": {
                 "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-12T00:36:29-07:00"
+                    "checked_at": "2026-10-13T11:24:56-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -447,13 +566,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf": {
+                    "17-19-722": {
+                        "checked_at": "2026-10-13T11:24:56-07:00",
+                        "version": 1,
+                        "token": "17-19-722",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T11:03:29-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of 17-19-722 is printed on the page, marked 'Updated 07.01.2021'; no other version to choose between.",
+                        "notes": "The page prints the full text of W.S. 17-19-722, including subsections (a) through (d), within a longer compilation of the Wyoming Nonprofit Corporation Act.",
+                        "status": "located",
+                        "start_quote": "17-19-722.\nQuorum requirements.\n(a) Unless this act, the articles or bylaws provide for a higher",
+                        "end_quote": "regular meeting of members are those matters that are described in the meeting notice."
+                    }
+                }
+            }
         },
         {
             "citation": "Wyo. Stat. \u00a7 17-19-705 (Wyoming Nonprofit Corporation Act, notice of meeting of members)",
             "url": "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf",
             "last_verified": "2026-10-12T00:36:56-07:00",
-            "last_change_check": "2026-10-12T00:36:56-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "96a2ad60ec432b135e539d0d8acf70f6e4b78be55d91900a903734be93160830",
             "notes": "Wyoming has no HOA or planned-community act. The Condominium Ownership Act (W.S. 34-20-101 to 104) is secondary-source described as silent on meetings and elections, but I did not retrieve its text. Incorporated associations fall under the Nonprofit Corporation Act. Section 17-19-705(c)(i) makes notice fair and reasonable if members get the place, date and time of each annual, regular and special meeting no fewer than 10 and no more than 60 days before the meeting. That is the only statutory timeline I found that reaches an election meeting. Nothing I retrieved sets a first/second election notice, a candidate nomination period, a ballot-return deadline or a candidate-list mailing, so those are left to bylaws. The primary URL is the Secretary of State's PDF of the whole Act, not a page for the single section, and the search snippet showed only the 10-to-60-day language. The Justia page is the section-specific page, but it is the 2018 edition. I did not confirm the current text of the section, and Justia's later-year editions were not retrieved.",
@@ -478,7 +614,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T18:02:33-07:00",
                         "verified_url": "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf",
-                        "content_hash": "96a2ad60ec432b135e539d0d8acf70f6e4b78be55d91900a903734be93160830",
+                        "content_hash": "c4800b54e64fc1d1b70b89c51605c467fcb391fae7d59485387f2a7162d12020",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "Wyo. Stat. \u00a7 17-19-705 (Wyoming Nonprofit Corporation Act, notice of meeting of members)",
@@ -487,11 +623,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 4000,
+                        "excerpt_chars": 2044,
                         "excerpt_opening": "17-19-705. Notice of meeting. (a) A corporation shall give notice consistent with its bylaws of meetings of members in a fair and reasonable manner. (b) Any notice that conforms to the requirements of subsection (c) of this section is fair and reasonable, but other means of giving notice may also be fair and reasonable when all the circumstances are considered; provided, however, that notice of ma",
                         "topic_match": "yes",
                         "topic_match_reason": "The fetched section sets notice requirements for member meetings, including annual meetings where directors are elected: notice of place, date and time 10 to 60 days before the meeting. That is a required notice timeline relevant to election preparation, although it does not address election procedu",
-                        "last_change_check": "2026-10-12T00:36:27-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "c4800b54e64fc1d1b70b89c51605c467fcb391fae7d59485387f2a7162d12020"
+                        }
                     },
                     "candidates": [
                         {
@@ -506,17 +649,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-12T00:36:27-07:00",
-            "link_content_hash": "96a2ad60ec432b135e539d0d8acf70f6e4b78be55d91900a903734be93160830",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "c4800b54e64fc1d1b70b89c51605c467fcb391fae7d59485387f2a7162d12020",
             "link_url_status": {
                 "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-12T00:36:29-07:00"
+                    "checked_at": "2026-10-13T11:24:56-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -535,13 +676,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf": {
+                    "17-19-705": {
+                        "checked_at": "2026-10-13T11:24:56-07:00",
+                        "version": 1,
+                        "token": "17-19-705",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T11:03:34-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "The page prints a single version of 17-19-705, marked 'Updated 07.01.2021', so that version is used.",
+                        "notes": "The full text of 17-19-705 (subsections (a) through (e)) appears on the page, ending before the heading for 17-19-706.",
+                        "status": "located",
+                        "start_quote": "17-19-705.\nNotice of meeting.\n(a) A corporation shall give notice consistent with its bylaws",
+                        "end_quote": "at least ten (10) days before the corporation gives notice of the meeting."
+                    }
+                }
+            }
         },
         {
             "citation": "Wyo. Stat. \u00a7 17-19-621 (Wyoming Nonprofit Corporation Act) \u2013 Termination, expulsion and suspension",
             "url": "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf",
             "last_verified": "2026-10-12T00:36:56-07:00",
-            "last_change_check": "2026-10-12T00:36:56-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "04f32afaad819479d065acd70280c760e8d9e20e6f4ff66c21f9d454ee7682e5",
             "notes": "I found no Wyoming statute that sets notice-and-hearing procedures for HOA fines. The Condominium Ownership Act (W.S. 34-20-101 to 104) does not address fines or hearings, and secondary sources say Wyoming has no planned-community act. The closest provision is \u00a7 17-19-621. It applies only to incorporated associations organized as public benefit or mutual benefit nonprofits. It covers expulsion, suspension or termination of members, not fines as such. Under \u00a7 17-19-621, the procedure must be fair and reasonable and carried out in good faith. It is treated as fair and reasonable if the articles or bylaws provide at least 15 days' written notice with reasons, plus a chance to be heard (orally or in writing) at least 5 days before the effective date. Alternatively, it is fair and reasonable if it meets that standard under all the facts and circumstances. Mailed notice must go by first class mail, return receipt requested, to the member's address on record. Challenges must be brought within one year. The statute does not specify a hearing date, time or place, a statement of the provision violated, or a written decision. I read the section text mainly from the Wyoming Secretary of State's PDF of the Act and from the 2016 Justia page. The 2024 Justia page's retrieved text showed only the heading and subsection (e), so I did not check the current wording there. I did not retrieve the wyoleg.gov page for this section.",
@@ -566,7 +724,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T18:03:00-07:00",
                         "verified_url": "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf",
-                        "content_hash": "04f32afaad819479d065acd70280c760e8d9e20e6f4ff66c21f9d454ee7682e5",
+                        "content_hash": "50f61c0a4177dd4f3dae4e21084b5274a5e1b8564858f99733e964496be12a29",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "Wyo. Stat. \u00a7 17-19-621 (Wyoming Nonprofit Corporation Act) \u2013 Termination, expulsion and suspension",
@@ -575,11 +733,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 4000,
+                        "excerpt_chars": 1601,
                         "excerpt_opening": "17-19-621. Termination, expulsion and suspension. (a) No member of a public benefit or mutual benefit corporation may be expelled or suspended, and no membership or memberships in such corporations may be terminated or suspended except pursuant to a procedure that is fair and reasonable and is carried out in good faith. (b) provides: A procedure is fair and reasonable when either: (i) The articles",
                         "topic_match": "uncertain",
                         "topic_match_reason": "The section sets notice (15 days) and hearing (5 days) requirements for expelling, suspending, or terminating members, which is related due process. The fetched text does not mention fines, so it does not clearly cover procedures for imposing fines.",
-                        "last_change_check": "2026-10-12T00:36:27-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "50f61c0a4177dd4f3dae4e21084b5274a5e1b8564858f99733e964496be12a29"
+                        }
                     },
                     "candidates": [
                         {
@@ -594,17 +759,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-12T00:36:27-07:00",
-            "link_content_hash": "04f32afaad819479d065acd70280c760e8d9e20e6f4ff66c21f9d454ee7682e5",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "50f61c0a4177dd4f3dae4e21084b5274a5e1b8564858f99733e964496be12a29",
             "link_url_status": {
                 "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-12T00:36:29-07:00"
+                    "checked_at": "2026-10-13T11:24:56-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -623,13 +786,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf": {
+                    "17-19-621": {
+                        "checked_at": "2026-10-13T11:24:56-07:00",
+                        "version": 1,
+                        "token": "17-19-621",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T11:18:38-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "The page shows a single version of the section (Updated 07.01.2021), so no version choice was needed.",
+                        "notes": "The full text of \u00a7 17-19-621, subsections (a) through (e), appears on the page, though subsection (b)'s lead-in is garbled in the extraction.",
+                        "status": "located",
+                        "start_quote": "17-19-621.\nTermination, expulsion and suspension.\n(a) No member of a public benefit or mutual benefit",
+                        "end_quote": "liable to the corporation for dues, assessments or fees as a result of obligations incurred or commitments made prior to expulsion or suspension."
+                    }
+                }
+            }
         },
         {
             "citation": "Wyo. Stat. \u00a7 17-19-830(b) (Wyoming Nonprofit Corporation Act, Directors' Standards and Liabilities)",
             "url": "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf",
             "last_verified": "2026-10-12T00:36:56-07:00",
-            "last_change_check": "2026-10-12T00:36:56-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "9783ce1ea34889dc4abd2f3f35a0520bfd015dd0102bb896f57a6c88cb763e6e",
             "notes": "The search results did not show a codified business judgment rule for Wyoming nonprofit or HOA directors. Section 17-19-830(b) is the closest provision. It says board members of a nonprofit corporation are not individually liable for the corporation's actions, inactions or omissions. It keeps individual liability for intentional torts and illegal acts. The FindLaw page adds that it does not prevent court-ordered removal under W.S. 17-19-810. This is a liability shield with limits, not a good-faith or prudent-person standard for directors. The only codified prudent-person standard I retrieved is W.S. 17-19-842, and it covers employee-officers with discretionary authority, not directors. Wyoming has no HOA-specific act. Condominiums are covered separately in Title 34, Chapter 20. I found these pages through search snippets only, from Justia and FindLaw, which are code publishers. I did not retrieve the official wyoleg.gov page, and I could not see the full text of subsection (a) of \u00a7 17-19-830.",
@@ -654,7 +834,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T18:03:30-07:00",
                         "verified_url": "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf",
-                        "content_hash": "9783ce1ea34889dc4abd2f3f35a0520bfd015dd0102bb896f57a6c88cb763e6e",
+                        "content_hash": "643169bac57b76d6789e1dbffa324a460ebbf048681dbe49a70d0080e694651d",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "Wyo. Stat. \u00a7 17-19-830(b) (Wyoming Nonprofit Corporation Act, Directors' Standards and Liabilities)",
@@ -663,11 +843,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 3999,
+                        "excerpt_chars": 701,
                         "excerpt_opening": "17-19-830. Directors' standards and liabilities. (a) A director shall not be deemed to be a trustee with respect to the corporation or with respect to any property held or administered by the corporation, including without limit, property that may be subject to restrictions imposed by the donor or transferor of such property. (b) Members of a board of any nonprofit corporation organized under this",
                         "topic_match": "uncertain",
                         "topic_match_reason": "Section 17-19-830(b) shields board members from individual liability for the corporation's actions, with exceptions for intentional torts and illegal acts. That is a related liability protection, but it is not a business judgment rule. The text has no good-faith or reasonable-care standard and no pr",
-                        "last_change_check": "2026-10-12T00:36:27-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "643169bac57b76d6789e1dbffa324a460ebbf048681dbe49a70d0080e694651d"
+                        }
                     },
                     "candidates": [
                         {
@@ -682,17 +869,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-12T00:36:27-07:00",
-            "link_content_hash": "9783ce1ea34889dc4abd2f3f35a0520bfd015dd0102bb896f57a6c88cb763e6e",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "643169bac57b76d6789e1dbffa324a460ebbf048681dbe49a70d0080e694651d",
             "link_url_status": {
                 "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-12T00:36:29-07:00"
+                    "checked_at": "2026-10-13T11:24:56-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -711,13 +896,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf": {
+                    "17-19-830": {
+                        "checked_at": "2026-10-13T11:24:56-07:00",
+                        "version": 1,
+                        "token": "17-19-830",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T11:03:44-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version appears on the page, marked 'Updated 07.01.2021'; no other version is printed.",
+                        "notes": "The page prints the full text of \u00a7 17-19-830, including subsections (a) and (b), before \u00a7 17-19-831 begins.",
+                        "status": "located",
+                        "start_quote": "17-19-830. Directors' standards and liabilities. (a) A director shall not be deemed to be",
+                        "end_quote": "does not prevent removal of a board member by court order pursuant to W.S. 17-19-810."
+                    }
+                }
+            }
         },
         {
             "citation": "Wyo. Stat. \u00a7 17-19-830 (Wyoming Nonprofit Corporation Act, Directors' standards and liabilities)",
             "url": "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf",
             "last_verified": "2026-10-12T00:36:56-07:00",
-            "last_change_check": "2026-10-12T00:36:56-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "9783ce1ea34889dc4abd2f3f35a0520bfd015dd0102bb896f57a6c88cb763e6e",
             "notes": "I could not retrieve the full text of \u00a7 17-19-830 or any official wyoleg.gov page, so this is unconfirmed. The retrieved excerpts of the Justia 2025 page show only a subsection on board members not being individually liable for the corporation's actions. They do not show any language on reasonable inquiry, informed decisions, or reliance on reports or experts. An excerpt of the 2010 Justia page mentions an officer who is an employee being entitled to rely on information, opinions, reports or statements, but I cannot tell which section that sits in. It may be a separate officers' section such as \u00a7 17-19-842. An Independent Sector summary says director standards of conduct are in \u00a7\u00a7 17-19-830 through 832, so \u00a7 17-19-831 or 832 might hold the reliance and inquiry language. I did not retrieve either. Because the text is not verified, this may be the wrong section, and the duty of inquiry may be only partly covered or not covered at all. A Wyoming HOA is usually a nonprofit corporation, so this Act is the likely home for the duty, but I did not confirm that. I did not search the Wyoming condominium or planned-community statutes.",
@@ -744,7 +946,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T18:03:52-07:00",
                         "verified_url": "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf",
-                        "content_hash": "9783ce1ea34889dc4abd2f3f35a0520bfd015dd0102bb896f57a6c88cb763e6e",
+                        "content_hash": "643169bac57b76d6789e1dbffa324a460ebbf048681dbe49a70d0080e694651d",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "Wyo. Stat. \u00a7 17-19-830 (Wyoming Nonprofit Corporation Act, Directors' standards and liabilities)",
@@ -753,11 +955,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 3999,
+                        "excerpt_chars": 701,
                         "excerpt_opening": "17-19-830. Directors' standards and liabilities. (a) A director shall not be deemed to be a trustee with respect to the corporation or with respect to any property held or administered by the corporation, including without limit, property that may be subject to restrictions imposed by the donor or transferor of such property. (b) Members of a board of any nonprofit corporation organized under this",
                         "topic_match": "no",
                         "topic_match_reason": "The fetched section (\u00a7 17-19-830) says directors are not trustees and are not individually liable for the corporation's actions, with exceptions for intentional torts and illegal acts. It contains no requirement to investigate or make informed decisions. The conflict-of-interest text that follows is",
-                        "last_change_check": "2026-10-12T00:36:27-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "643169bac57b76d6789e1dbffa324a460ebbf048681dbe49a70d0080e694651d"
+                        }
                     },
                     "candidates": [
                         {
@@ -783,7 +992,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T18:04:23-07:00",
                         "verified_url": "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf",
-                        "content_hash": "9783ce1ea34889dc4abd2f3f35a0520bfd015dd0102bb896f57a6c88cb763e6e",
+                        "content_hash": "643169bac57b76d6789e1dbffa324a460ebbf048681dbe49a70d0080e694651d",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "Wyo. Stat. \u00a7 17-19-830 (Wyoming Nonprofit Corporation Act, Directors' standards and liabilities)",
@@ -792,11 +1001,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 3999,
+                        "excerpt_chars": 701,
                         "excerpt_opening": "17-19-830. Directors' standards and liabilities. (a) A director shall not be deemed to be a trustee with respect to the corporation or with respect to any property held or administered by the corporation, including without limit, property that may be subject to restrictions imposed by the donor or transferor of such property. (b) Members of a board of any nonprofit corporation organized under this",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 17-19-830 addresses directors' personal liability, stating board members are not individually liable for the corporation's actions, with exceptions for intentional torts and illegal acts, and that directors are not trustees. This directly relates to personal liability exposure, though it doe",
-                        "last_change_check": "2026-10-12T00:36:27-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "643169bac57b76d6789e1dbffa324a460ebbf048681dbe49a70d0080e694651d"
+                        }
                     },
                     "candidates": [
                         {
@@ -811,17 +1027,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-12T00:36:27-07:00",
-            "link_content_hash": "9783ce1ea34889dc4abd2f3f35a0520bfd015dd0102bb896f57a6c88cb763e6e",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "643169bac57b76d6789e1dbffa324a460ebbf048681dbe49a70d0080e694651d",
             "link_url_status": {
                 "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-12T00:36:29-07:00"
+                    "checked_at": "2026-10-13T11:24:56-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "This source was filed under subjects its own text had never been checked against. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: Wyo. Stat \u00a7 17-19-830. No cited section addresses fiduciary/due_diligence, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-10-02T18:06:54-07:00",
             "admission_rejected_by": "auto_split",
@@ -851,13 +1065,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf": {
+                    "17-19-830": {
+                        "checked_at": "2026-10-13T11:24:56-07:00",
+                        "version": 1,
+                        "token": "17-19-830",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T11:03:48-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "The page shows one version of \u00a7 17-19-830, marked 'Updated 07.01.2021'; no other version is printed.",
+                        "notes": "The section's full operative text (subsections (a) and (b)) appears on the page, with a line break after the section number that I normalized to a space in the start quote.",
+                        "status": "located",
+                        "start_quote": "17-19-830. Directors' standards and liabilities. (a) A director shall not be deemed to be a trustee",
+                        "end_quote": "removal of a board member by court order pursuant to W.S. 17-19-810."
+                    }
+                }
+            }
         },
         {
             "citation": "Wyo. Stat. \u00a7 17-19-831 (Wyoming Nonprofit Corporation Act, Director conflict of interest)",
             "url": "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf",
             "last_verified": "2026-10-12T00:36:56-07:00",
-            "last_change_check": "2026-10-12T00:36:56-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "f14b44aa907f4f9c0ef4ec61db5ee135f59e88bdb2846594239b2f27711c3cc8",
             "notes": "The retrieved pages show that \u00a7 17-19-831 defines a conflict of interest transaction as a transaction with the corporation in which a director has a direct or indirect interest. Such a transaction is not voidable if it was fair when entered into or was approved under subsection (b) or (c). Subsection (b) covers public benefit and religious corporations. It allows approval by the board or a board committee when the material facts and the director's interest are disclosed or known. Subsection (c) covers mutual benefit corporations. The page text I retrieved for (b) and (c) was only partial. I did not see the full text of the approval procedures, including the attorney general route. The URL is the Wyoming Secretary of State's PDF of the whole Act, so the section is inside a long document. The FindLaw page shows the section by itself but is a commercial code publisher, not an official site. I did not verify that either copy is the current version. This is a general nonprofit-corporation provision, so it applies to an HOA only if the HOA is incorporated as a Wyoming nonprofit corporation. I did not retrieve the Wyoming Planned Community Act and did not confirm whether it has its own conflict-of-interest provision.",
@@ -881,7 +1112,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T18:04:07-07:00",
                         "verified_url": "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf",
-                        "content_hash": "f14b44aa907f4f9c0ef4ec61db5ee135f59e88bdb2846594239b2f27711c3cc8",
+                        "content_hash": "302c0bfb7c5b0632e402e1ff00e5115378500cc0e6109a408d7df4b02c03be25",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "Wyo. Stat. \u00a7 17-19-831 (Wyoming Nonprofit Corporation Act, Director conflict of interest)",
@@ -890,11 +1121,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 4000,
+                        "excerpt_chars": 3994,
                         "excerpt_opening": "17-19-831. Director conflict of interest. (a) A conflict of interest transaction is a transaction with the corporation in which a director of the corporation has a direct or indirect interest. A conflict of interest transaction is not voidable if the transaction was fair at the time it was entered into or is approved as provided in subsection (b) or (c) of this section. (b) A transaction in which ",
                         "topic_match": "yes",
                         "topic_match_reason": "Wyo. Stat. \u00a7 17-19-831 addresses director conflict-of-interest transactions, defining them and setting the conditions (fairness, disclosure, disinterested approval) under which they are not voidable. This directly covers the topic of conflict-of-interest avoidance and self-dealing.",
-                        "last_change_check": "2026-10-12T00:36:27-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "302c0bfb7c5b0632e402e1ff00e5115378500cc0e6109a408d7df4b02c03be25"
+                        }
                     },
                     "candidates": [
                         {
@@ -909,17 +1147,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-12T00:36:27-07:00",
-            "link_content_hash": "f14b44aa907f4f9c0ef4ec61db5ee135f59e88bdb2846594239b2f27711c3cc8",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "302c0bfb7c5b0632e402e1ff00e5115378500cc0e6109a408d7df4b02c03be25",
             "link_url_status": {
                 "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-12T00:36:29-07:00"
+                    "checked_at": "2026-10-13T11:24:56-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -938,13 +1174,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf": {
+                    "17-19-831": {
+                        "checked_at": "2026-10-13T11:24:56-07:00",
+                        "version": 1,
+                        "token": "17-19-831",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T11:03:53-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 17-19-831 appears on the page, marked 'Updated 07.01.2021', so it is the version used.",
+                        "notes": "The full text of \u00a7 17-19-831 (subsections (a) through (g)) is printed on the page, interrupted only by PDF footers, and is followed by \u00a7 17-19-832.",
+                        "status": "located",
+                        "start_quote": "17-19-831.\nDirector conflict of interest.\n(a) A conflict of interest transaction is a transaction",
+                        "end_quote": "resolution of the board may impose additional requirements on conflict of interest transactions."
+                    }
+                }
+            }
         },
         {
             "citation": "Wyo. Stat. \u00a7 17-19-1601 (Wyoming Nonprofit Corporation Act, Corporate Records)",
             "url": "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf",
             "last_verified": "2026-10-12T00:36:56-07:00",
-            "last_change_check": "2026-10-12T00:36:56-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "007151345a7d86fdbe6867bb3073913a338adaf758703a41580bf5dcbd719ec7",
             "notes": "Subsection (a) requires a nonprofit corporation to keep minutes of all member and board meetings as permanent records. Subsection (e)(iv) requires it to keep member-meeting minutes for the past three years at its principal office. The page I retrieved is Justia's 2022 version, not the official wyoleg.gov page, so I could not confirm the current text. The section covers minute-keeping and retention only. I did not retrieve the member-inspection provisions, so the availability side of the topic is unconfirmed. It applies only to associations incorporated as Wyoming nonprofit corporations. Secondary sources say the Condominium Ownership Act (W.S. 34-20-101 to -104) is a four-section act with no minutes or records rules, and that Wyoming has no general planned-community act. I did not retrieve that act, so this is unverified.",
@@ -982,7 +1235,7 @@
                         "excerpt_opening": "17-19-1601. Updated 07.01.2021 Corporate records. Page 107 of 121 (a) A corporation shall keep as permanent records minutes of all meetings of its members and board of directors, a record of all actions taken by the members or directors without a meeting, and a record of all actions taken by committees of the board of directors as authorized by W.S. 17-19-825(d). (b) records. A corporation shall m",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 17-19-1601(a) requires a corporation to keep minutes of all member and board meetings as permanent records, and the section covers record maintenance and storage, which addresses minutes recording and availability obligations.",
-                        "last_change_check": "2026-10-12T00:36:27-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00"
                     },
                     "candidates": [
                         {
@@ -997,17 +1250,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-12T00:36:27-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "007151345a7d86fdbe6867bb3073913a338adaf758703a41580bf5dcbd719ec7",
             "link_url_status": {
                 "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-12T00:36:29-07:00"
+                    "checked_at": "2026-10-13T11:24:56-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1026,13 +1277,28 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf": {
+                    "17-19-1601": {
+                        "version": 1,
+                        "token": "17-19-1601",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T11:18:43-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of 17-19-1601 is printed, in a compilation updated 07.01.2021. It is treated as the version in force.",
+                        "notes": "The section's number and heading are split by page footers, so the start quote begins at the section's first subsection; the end quote is the last item, (e)(vii).",
+                        "status": "unverified",
+                        "retry_after": "2027-01-11T10:18:38-08:00"
+                    }
+                }
+            }
         },
         {
             "citation": "Wyo. Stat. \u00a7 17-19-822 (Wyoming Nonprofit Corporation Act, Call and Notice of Meetings)",
             "url": "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf",
             "last_verified": "2026-10-12T00:36:56-07:00",
-            "last_change_check": "2026-10-12T00:36:56-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "20fc34a2cd2e4a73c897f65a187c40371e4dcf31709fcf569b783aed16d72db3",
             "notes": "Wyoming has no HOA-specific or planned-community act. The four-section Condominium Ownership Act (W.S. 34-20) is reported by secondary sources to say nothing on meetings, and I did not retrieve it. Incorporated associations fall under the Nonprofit Corporation Act. The Justia article page that I retrieved lists Section 17-19-822 as 'Call and Notice of Meetings' but does not show its text. I did not retrieve the text of 17-19-822, so I cannot confirm the notice period or delivery method. The official sos.wyo.gov PDF of the Act came back only as search snippets, and none covered 17-19-822. The retrieved text of \u00a7 17-19-820 covers board meetings held by remote communication, not notice. Retrieved \u00a7 17-19-141 covers general notice methods under the Act. The only board-notice text I saw is the emergency provision in the Act (notice need only go to directors it is practicable to reach). The retrieved text of W.S. 17-16-822 (Business Corporation Act) sets a two-day default for special board meetings, but that is a different statute and may not apply to nonprofits. Because the page is an article index and not a section page, the notice period and delivery method are unverified. Confirm \u00a7 17-19-822 on wyoleg.gov or a section-level page before relying on it.",
@@ -1058,7 +1324,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T18:05:27-07:00",
                         "verified_url": "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf",
-                        "content_hash": "20fc34a2cd2e4a73c897f65a187c40371e4dcf31709fcf569b783aed16d72db3",
+                        "content_hash": "e6cf378eb702a8499ca22429b759c3c0ee962e00f2e51b4729c8e7da46b92cc6",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "Wyo. Stat. \u00a7 17-19-822 (Wyoming Nonprofit Corporation Act, Call and Notice of Meetings)",
@@ -1067,11 +1333,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 4000,
-                        "excerpt_opening": "17-19-822(c). The notice shall also state that the purpose, or one (1) of the purposes, of the meeting is to consider dissolution of the corporation and contain or be accompanied by a copy or summary of the plan of dissolution. (c) The board may condition its submission of the proposed dissolution, and the members may condition their approval of the dissolution on receipt of a higher percentage of",
+                        "excerpt_chars": 1050,
+                        "excerpt_opening": "17-19-822. Call and notice of meetings. (a) Unless the articles, bylaws or subsection (c) of this section provide otherwise, regular meetings of the board may be held without notice. (b) Unless the articles, bylaws or subsection (c) of this section provide otherwise, special meetings of the board shall Updated 07.01.2021 Page 47 of 121 be preceded by at least two (2) days notice to each director o",
                         "topic_match": "no",
                         "topic_match_reason": "The fetched text is about notice and approval of corporate dissolution (members' meeting on a plan of dissolution), not the general advance notice period and delivery method for board meetings. It does not address board meeting notice.",
-                        "last_change_check": "2026-10-12T00:36:27-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "e6cf378eb702a8499ca22429b759c3c0ee962e00f2e51b4729c8e7da46b92cc6"
+                        }
                     },
                     "candidates": [
                         {
@@ -1086,17 +1359,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-12T00:36:27-07:00",
-            "link_content_hash": "20fc34a2cd2e4a73c897f65a187c40371e4dcf31709fcf569b783aed16d72db3",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "e6cf378eb702a8499ca22429b759c3c0ee962e00f2e51b4729c8e7da46b92cc6",
             "link_url_status": {
                 "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-12T00:36:29-07:00"
+                    "checked_at": "2026-10-13T11:24:56-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1115,13 +1386,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf": {
+                    "17-19-822": {
+                        "checked_at": "2026-10-13T11:24:56-07:00",
+                        "version": 1,
+                        "token": "17-19-822",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T11:04:05-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version is printed (marked Updated 07.01.2021), so it is the version in force.",
+                        "notes": "The page reproduces Wyo. Stat. \u00a7 17-19-822 in full as part of a multi-section compilation; the quotes span line breaks as printed.",
+                        "status": "located",
+                        "start_quote": "17-19-822.\nCall and notice of meetings.\n(a) Unless the articles, bylaws or subsection (c)",
+                        "end_quote": "office may call and give notice of a meeting of the board."
+                    }
+                }
+            }
         },
         {
             "citation": "Wyo. Stat. \u00a7 17-19-820 (Wyoming Nonprofit Corporation Act), Regular and special meetings, subsection (c)",
             "url": "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf",
             "last_verified": "2026-10-12T00:36:56-07:00",
-            "last_change_check": "2026-10-12T00:36:56-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "b169f2c17ace9d705b3a92fe83c0b11f8de9b70bfe0ae49c38e37c12c606a45e",
             "notes": "Wyoming has no HOA-specific or virtual-meeting statute. The Condominium Ownership Act (W.S. 34-20) is reported by secondary sources to be silent on meetings. For HOAs and condo associations incorporated as nonprofits, \u00a7 17-19-820(c) is the closest provision. Unless the articles or bylaws say otherwise, it lets a board allow directors to take part in a meeting by any means of communication that lets all participating directors communicate simultaneously. A director taking part this way is deemed present in person. That wording comes from the 2018 text as quoted by CAI and reproduced on Justia. The FindLaw page (current as of Jan 2024) appeared in my results only as a snippet showing subsection (a). I did not retrieve the wyoleg.gov official page. The provision covers directors' meetings only, not member or owner meetings. It has no hybrid-meeting, identity-verification or owner-voting requirements. Members' remote participation depends on the bylaws. Secondary sources say the Nonprofit Corporation Act's member-meeting provisions (Art. 7) do not address remote member meetings.",
@@ -1146,7 +1434,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T18:05:54-07:00",
                         "verified_url": "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf",
-                        "content_hash": "b169f2c17ace9d705b3a92fe83c0b11f8de9b70bfe0ae49c38e37c12c606a45e",
+                        "content_hash": "47208a57d0fd0a1109b914243ff535d46bd7973825e2443d5e9f345d431c3294",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "Wyo. Stat. \u00a7 17-19-820 (Wyoming Nonprofit Corporation Act), Regular and special meetings, subsection (c)",
@@ -1155,11 +1443,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 4000,
+                        "excerpt_chars": 709,
                         "excerpt_opening": "17-19-820. Regular and special meetings. (a) If the time and place of a directors' meeting is fixed by the bylaws or the board, the meeting is a regular meeting. All other meetings are special meetings. (b) A board of directors may hold regular or special meetings in or out of this state. (c) Unless the articles or bylaws provide otherwise, a board may permit any or all directors to participate in",
                         "topic_match": "yes",
                         "topic_match_reason": "Subsection (c) of \u00a7 17-19-820 allows a board, unless the articles or bylaws provide otherwise, to let directors participate in or conduct meetings by any means of communication that lets all participants communicate simultaneously, and treats them as present in person. This directly covers virtual a",
-                        "last_change_check": "2026-10-12T00:36:27-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "47208a57d0fd0a1109b914243ff535d46bd7973825e2443d5e9f345d431c3294"
+                        }
                     },
                     "candidates": [
                         {
@@ -1188,17 +1483,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-12T00:36:27-07:00",
-            "link_content_hash": "b169f2c17ace9d705b3a92fe83c0b11f8de9b70bfe0ae49c38e37c12c606a45e",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "47208a57d0fd0a1109b914243ff535d46bd7973825e2443d5e9f345d431c3294",
             "link_url_status": {
                 "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-12T00:36:29-07:00"
+                    "checked_at": "2026-10-13T11:24:56-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1217,13 +1510,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf": {
+                    "17-19-820": {
+                        "checked_at": "2026-10-13T11:24:56-07:00",
+                        "version": 1,
+                        "token": "17-19-820",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T11:04:09-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 17-19-820 appears on the page (text updated 07.01.2021), so it is the version used.",
+                        "notes": "The page prints the full text of \u00a7 17-19-820 with subsections (a) through (c), and the quotes bracket that text before \u00a7 17-19-821.",
+                        "status": "located",
+                        "start_quote": "17-19-820. Regular and special meetings. (a) If the time and place of a directors' meeting",
+                        "end_quote": "by this means is deemed to be present in person at the meeting."
+                    }
+                }
+            }
         },
         {
             "citation": "Wyo. Stat. \u00a7 17-19-1021",
             "url": "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf",
             "last_verified": "2026-10-12T00:36:56-07:00",
-            "last_change_check": "2026-10-12T00:36:56-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "3bd33ed0f35b92fca203826b776d6fe731c33860e38cc1c6322eefee05bfab3a",
             "notes": "Found by reading the whole document at sos.wyo.gov.",
@@ -1247,7 +1557,7 @@
                     "verification": {
                         "verified_at": "2026-10-11T19:11:11-07:00",
                         "verified_url": "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf",
-                        "content_hash": "3bd33ed0f35b92fca203826b776d6fe731c33860e38cc1c6322eefee05bfab3a",
+                        "content_hash": "d07b364db6eb026e8059b7ff418f4506340cb0a2f907db804c2ec21dccaa3304",
                         "method": "document_read",
                         "authority_tier": "official",
                         "citation_claimed": "Wyo. Stat. \u00a7 17-19-1021",
@@ -1256,28 +1566,33 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 4000,
+                        "excerpt_chars": 2028,
                         "excerpt_opening": "17-19-1021. Amendment by directors and members. (a) For corporations with directors and members, unless this act, the articles, bylaws, the members, (acting pursuant to subsection (b) of this section), or the board of directors (acting pursuant to subsection (c) of this section) require a greater vote or voting by class, an amendment to a corporation's bylaws to be adopted shall be approved: (i) B",
                         "topic_match": "yes",
                         "topic_match_reason": "The section sets out procedural requirements for amending a nonprofit corporation's bylaws (board and member approval thresholds, conditions, and notice and content requirements for meetings or written consent), which is the amendment procedure for governing rules of an HOA organized as a nonprofit ",
-                        "last_change_check": "2026-10-12T00:36:27-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "d07b364db6eb026e8059b7ff418f4506340cb0a2f907db804c2ec21dccaa3304"
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-12T00:36:27-07:00",
-            "link_content_hash": "3bd33ed0f35b92fca203826b776d6fe731c33860e38cc1c6322eefee05bfab3a",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "d07b364db6eb026e8059b7ff418f4506340cb0a2f907db804c2ec21dccaa3304",
             "link_url_status": {
                 "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-12T00:36:29-07:00"
+                    "checked_at": "2026-10-13T11:24:56-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1296,7 +1611,24 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf": {
+                    "17-19-1021": {
+                        "checked_at": "2026-10-13T11:24:56-07:00",
+                        "version": 1,
+                        "token": "17-19-1021",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T11:04:13-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version is printed, marked 'Updated 07.01.2021'; no alternative effective-date text appears.",
+                        "notes": "The full text of \u00a7 17-19-1021, subsections (a) through (e), appears on the page before the heading of \u00a7 17-19-1022.",
+                        "status": "located",
+                        "start_quote": "17-19-1021.\nAmendment by directors and members.\n(a) For corporations with directors and members, unless",
+                        "end_quote": "approval shall contain or be accompanied by a copy or summary of the amendment."
+                    }
+                }
+            }
         }
     ],
     "topic_status": {

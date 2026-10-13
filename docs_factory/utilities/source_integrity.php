@@ -603,6 +603,26 @@ function sourceIntegrityFindings(string $jKey, string $layer = 'system'): array
                 );
             }
         }
+
+        // The AI excerpt reader judged that this page does not hold the section's own words (a manual that paraphrases the
+        // law, an opinion letter quoting it, a contents page), where the code's reader had found the number. The code's
+        // verdict stands, so the source is still in use; a person decides (ai_excerpt.php).
+        foreach (aiExcerptOpenDisputes($source) as $dispute) {
+            $kind = match ($dispute['page_kind']) {
+                'summary' => 'a summary or explanation of the law',
+                'citation_list' => 'a page that only cites the section',
+                'contents', 'heading_list' => 'a contents list or list of headings',
+                default => 'a page without the section\'s own text',
+            };
+            $add(
+                'review',
+                'ai_disputes_page',
+                '',
+                'The AI excerpt reader judged that this page is ' . $kind . ', not the text of § ' . $dispute['token']
+                    . ($dispute['notes'] !== '' ? ' (' . rtrim($dispute['notes'], '.') . ')' : '') . '. The code\'s reader found the section number on it, so the source is still in use.',
+                'Open \'Show me\'. If the page does print the section\'s own words, click \'Keep this source\'. If it only explains or cites the law, use Review to replace or reject the source, or run \'New Search for Official Sources\' for its subjects.'
+            );
+        }
     }
 
     foreach (sourceIntegrityCoverageGaps($jKey, $rules, $isParallel, $isParallel ? sourceIntegrityReadingOwed($jKey, $layer, $rules) : []) as $gap) {
@@ -1650,7 +1670,7 @@ function sourceReadinessSummary(string $jKey, string $layer = 'system'): array
         'last_check' => $lastAny !== '' ? $lastAny : (string)($last['checked_at'] ?? ''),
         'healthy' => isset($last['healthy']) ? (bool)$last['healthy'] : null,
         // Sources whose page the AI excerpt reader has not yet read (a one-time small AI check each, ai_excerpt.php).
-        'ai_reads_owed' => count(array_filter((array)($rules['sources'] ?? []), static fn($s): bool => is_array($s) && aiExcerptReadOwed($s))),
+        'ai_reads_owed' => array_sum(array_map(static fn($s): int => is_array($s) ? aiExcerptReadsOwed($s) : 0, (array)($rules['sources'] ?? []))),
     ];
 }
 

@@ -1,0 +1,94 @@
+{
+    "incidents": {
+        "eca660d06d21": {
+            "id": "eca660d06d21",
+            "jurisdiction": "us/ca",
+            "layer": "system",
+            "host": "leginfo.legislature.ca.gov",
+            "signature": "mass_flip",
+            "verdict": "blocked",
+            "status": "open",
+            "opened_at": "2026-10-13T10:32:58-07:00",
+            "counts": {
+                "flipped": 18,
+                "site_sources_reading_before": 22
+            },
+            "samples": [
+                {
+                    "index": 0,
+                    "citation": "Cal. Civ. Code \u00a7 4765(a)(4)-(5)",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4765",
+                    "status": "blocked",
+                    "detail": "HTTP 403 \u2014 the site refuses automated requests, so this source cannot be screened automatically."
+                },
+                {
+                    "index": 1,
+                    "citation": "Cal. Civ. Code \u00a7 5600",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5600.",
+                    "status": "blocked",
+                    "detail": "HTTP 403 \u2014 the site refuses automated requests, so this source cannot be screened automatically."
+                },
+                {
+                    "index": 2,
+                    "citation": "Cal. Civ. Code \u00a7 5605",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5605.&lawCode=CIV",
+                    "status": "blocked",
+                    "detail": "HTTP 403 \u2014 the site refuses automated requests, so this source cannot be screened automatically."
+                }
+            ],
+            "history": [
+                {
+                    "at": "2026-10-13T10:32:58-07:00",
+                    "event": "opened",
+                    "detail": "18 of 22 sources on leginfo.legislature.ca.gov that were reading fine changed to \"blocked\" within a day. That pattern points to how the site is read, not to the law, so their last good results are kept until this is resolved."
+                }
+            ],
+            "updated_at": "2026-10-13T10:32:58-07:00"
+        },
+        "da6c4e1235cd": {
+            "id": "da6c4e1235cd",
+            "jurisdiction": "us/ca",
+            "layer": "system",
+            "host": "california.public.law",
+            "signature": "mass_flip",
+            "verdict": "section_missing",
+            "status": "open",
+            "opened_at": "2026-10-13T10:32:58-07:00",
+            "counts": {
+                "flipped": 3,
+                "site_sources_reading_before": 3
+            },
+            "samples": [
+                {
+                    "index": 7,
+                    "citation": "Cal. Civ. Code \u00a7 5300",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5300.",
+                    "status": "section_missing",
+                    "detail": "The page loads but no longer displays the cited section."
+                },
+                {
+                    "index": 8,
+                    "citation": "Cal. Civ. Code \u00a7 4525",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4525.",
+                    "status": "section_missing",
+                    "detail": "The page loads but no longer displays the cited section."
+                },
+                {
+                    "index": 12,
+                    "citation": "Cal. Civ. Code \u00a7 5115",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5115.",
+                    "status": "section_missing",
+                    "detail": "The page loads but no longer displays the cited section."
+                }
+            ],
+            "history": [
+                {
+                    "at": "2026-10-13T10:32:58-07:00",
+                    "event": "opened",
+                    "detail": "3 of 3 sources on california.public.law that were reading fine changed to \"section_missing\" within a day. That pattern points to how the site is read, not to the law, so their last good results are kept until this is resolved."
+                }
+            ],
+            "updated_at": "2026-10-13T10:32:58-07:00"
+        }
+    }
+}

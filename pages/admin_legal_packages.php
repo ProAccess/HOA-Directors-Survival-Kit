@@ -8403,6 +8403,29 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
         }
 
+        // A person keeps a source the AI excerpt reader disputed (ai_excerpt.php): the page does print the section's words.
+        async function _srcKeepDisputedSource(jKey, sourceIndex, btn) {
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa fa-spinner fa-spin verify-spinner"></i> Keeping…';
+            }
+            try {
+                await call('aiExcerptKeepSource', {
+                    jurisdiction: jKey,
+                    layer: document.getElementById('sourcesLayer').value,
+                    source_index: sourceIndex
+                });
+                await _loadJurisdictionSources(jKey);
+                await _runSourceIntegrityCheck(jKey);
+            } catch (e) {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fa fa-check"></i> Keep this source';
+                }
+                alert('The source could not be kept: ' + (e && e.message ? e.message : String(e)));
+            }
+        }
+
         // A source's subjects whose cited wording changed since it was accepted, with what the comparison found.
         function _srcOpenTextChanges(source) {
             const td = (source && source.topic_discovery && typeof source.topic_discovery === 'object') ? source.topic_discovery : {};
@@ -10974,6 +10997,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                             ' <button type="button" class="btn btn-sm btn-outline-info py-0 px-1 ml-1" style="font-size:0.85em" ' +
                             'title="Record that you have read the current wording and accept it as the passage this source is measured against from now on. This does not change the citation or the link." ' +
                             'onclick="_srcAcceptChangedText(\'' + jKey + '\', ' + exIndex + ', this)"><i class="fa fa-check"></i> Accept new text</button>' : '') +
+                        ((g.code === 'ai_disputes_page' && exIndex !== null) ?
+                            ' <button type="button" class="btn btn-sm btn-outline-info py-0 px-1 ml-1" style="font-size:0.85em" ' +
+                            'title="Record that you have looked at this page and it does print the section\'s own words. The AI reader will not ask about it again." ' +
+                            'onclick="_srcKeepDisputedSource(\'' + jKey + '\', ' + exIndex + ', this)"><i class="fa fa-check"></i> Keep this source</button>' : '') +
                         '</div>';
                 });
                 // Offered before the paid repair below, because it costs nothing and fixes
@@ -15253,7 +15280,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (document.getElementById('estateCheckLinks')?.checked) {
                 const owed = _estateAiReadsOwed();
                 if (owed.count > 0 || owed.unknown > 0) {
-                    costText = '. <i class="fa fa-coins ml-1"></i> Screening reads <strong>' + owed.count + '</strong> source' + (owed.count === 1 ? '' : 's') +
+                    costText = '. <i class="fa fa-coins ml-1"></i> Screening reads <strong>' + owed.count + '</strong> cited section' + (owed.count === 1 ? '' : 's') +
                         ' for the first time with the AI excerpt reader (about $' + (owed.count * AI_EXCERPT_COST_PER_READ_USD).toFixed(2) + ', once; later screenings reuse what it found)' +
                         (owed.unknown ? '; ' + owed.unknown + ' jurisdiction' + (owed.unknown === 1 ? '' : 's') + ' not yet counted' : '') + '.';
                 }

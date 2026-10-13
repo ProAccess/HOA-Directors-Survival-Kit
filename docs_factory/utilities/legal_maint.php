@@ -3493,6 +3493,27 @@ function recordScreenedSourceProof(array &$source, array $proof, string $jKey, s
         $topicDiscovery[$topicKey]['verification']['last_change_check'] = $recordedAt;
         $touched = true;
 
+        // A passage read from another of the source's pages is not the same passage. California's official site refused
+        // requests (2026-10-13) and screening read the source's public.law copy instead; comparing that with the leginfo
+        // baseline reported layout differences as changes in the law. While the baseline's page is still one of the
+        // source's pages, the comparison waits for it. A page no longer listed (repointed to an official page, or a link
+        // replaced) will never be read again, so the current reading becomes the baseline.
+        $proofUrl = sourceUrlStripSessionToken(trim((string)($proof['url'] ?? '')));
+        $baselineReadFrom = sourceUrlStripSessionToken(trim((string)($baseline['excerpt_url'] ?? '')));
+        if ($proofUrl !== '' && $baselineReadFrom !== '' && $baselineReadFrom !== $proofUrl) {
+            $listed = array_map(static fn($u) => sourceUrlStripSessionToken(trim($u)), explode('|', (string)($source['url'] ?? '')));
+            if (in_array($baselineReadFrom, $listed, true)) continue;
+            storeSourceEvidence($jKey, $layer, $currentHash, $currentExcerpt);
+            $topicDiscovery[$topicKey]['verification']['content_hash'] = $currentHash;
+            $topicDiscovery[$topicKey]['verification']['excerpt_url'] = $proofUrl;
+            $topicDiscovery[$topicKey]['verification']['excerpt_method'] = (string)($proof['excerpt_method'] ?? 'code');
+            $topicDiscovery[$topicKey]['verification']['excerpt_chars'] = mb_strlen($currentExcerpt);
+            $topicDiscovery[$topicKey]['verification']['excerpt_opening'] = mb_substr(trim((string)preg_replace('/\s+/', ' ', $currentExcerpt)), 0, 400);
+            $topicDiscovery[$topicKey]['verification']['rebaselined'] = ['at' => $recordedAt, 'from_url' => $baselineReadFrom, 'to_url' => $proofUrl, 'previous_content_hash' => $baselineHash];
+            unset($topicDiscovery[$topicKey]['verification']['change']);
+            continue;
+        }
+
         // A passage cut by a different reader is not a change in the law. The AI reader stops where the section ends,
         // where the code's reader often ran on into the next sections or the page footer, so the first AI reading of
         // every source would otherwise be reported as "changed". The new reading becomes the baseline quietly, except
@@ -3504,6 +3525,7 @@ function recordScreenedSourceProof(array &$source, array $proof, string $jKey, s
             storeSourceEvidence($jKey, $layer, $currentHash, $currentExcerpt);
             $topicDiscovery[$topicKey]['verification']['content_hash'] = $currentHash;
             $topicDiscovery[$topicKey]['verification']['excerpt_method'] = $currentMethod;
+            if ($proofUrl !== '') $topicDiscovery[$topicKey]['verification']['excerpt_url'] = $proofUrl;
             $topicDiscovery[$topicKey]['verification']['excerpt_chars'] = mb_strlen($currentExcerpt);
             $topicDiscovery[$topicKey]['verification']['excerpt_opening'] = mb_substr(trim((string)preg_replace('/\s+/', ' ', $currentExcerpt)), 0, 400);
             $topicDiscovery[$topicKey]['verification']['rebaselined'] = ['at' => $recordedAt, 'from_method' => $baselineMethod, 'to_method' => $currentMethod, 'previous_content_hash' => $baselineHash];
@@ -3512,6 +3534,7 @@ function recordScreenedSourceProof(array &$source, array $proof, string $jKey, s
         }
 
         if ($baselineHash === $currentHash) {
+            if ($proofUrl !== '') $topicDiscovery[$topicKey]['verification']['excerpt_url'] = $proofUrl;
             unset($topicDiscovery[$topicKey]['verification']['change']);
             continue;
         }
@@ -3521,6 +3544,7 @@ function recordScreenedSourceProof(array &$source, array $proof, string $jKey, s
             // Reflowed whitespace or a rotated footer. Rebaselining silently is the point:
             // an alert here would fire constantly and train the operator to dismiss it.
             $topicDiscovery[$topicKey]['verification']['content_hash'] = $currentHash;
+            if ($proofUrl !== '') $topicDiscovery[$topicKey]['verification']['excerpt_url'] = $proofUrl;
             unset($topicDiscovery[$topicKey]['verification']['change']);
             storeSourceEvidence($jKey, $layer, $currentHash, $currentExcerpt);
             continue;
@@ -3533,6 +3557,7 @@ function recordScreenedSourceProof(array &$source, array $proof, string $jKey, s
             'detected_at' => $recordedAt,
             'baseline_content_hash' => $baselineHash,
             'current_content_hash' => $currentHash,
+            'current_url' => $proofUrl,
             'words_added' => $diff['words_added'],
             'words_removed' => $diff['words_removed'],
             'current_excerpt_opening' => mb_substr(trim((string)preg_replace('/\s+/', ' ', $currentExcerpt)), 0, 400),
@@ -3566,6 +3591,7 @@ function acceptSourceTextChanges(array &$source, string $jKey, string $layer, st
         if ($newHash === '') continue;
 
         $topicDiscovery[$topicKey]['verification']['content_hash'] = $newHash;
+        if (trim((string)($change['current_url'] ?? '')) !== '') $topicDiscovery[$topicKey]['verification']['excerpt_url'] = (string)$change['current_url'];
         $topicDiscovery[$topicKey]['verification']['verified_at'] = $acceptedAt;
         $topicDiscovery[$topicKey]['verification']['last_change_check'] = $acceptedAt;
         $topicDiscovery[$topicKey]['verification']['excerpt_opening'] = (string)($change['current_excerpt_opening'] ?? ($entry['verification']['excerpt_opening'] ?? ''));
@@ -3700,6 +3726,7 @@ function sourceReviewTextChanges($client, string $jKey, string $layer): array
             unset($verification['change']['ai_review_failed_at']);
             if ($v['verdict'] === 'not_a_law_change' || $v['verdict'] === 'earlier_not_the_section') {
                 $verification['content_hash'] = $to;
+                if (trim((string)($change['current_url'] ?? '')) !== '') $verification['excerpt_url'] = (string)$change['current_url'];
                 $verification['last_change_check'] = $now;
                 $verification['baseline_accepted_from'] = $from;
                 $verification['baseline_auto_accepted'] = ['at' => $now, 'by' => 'ai_comparison', 'reason' => $v['summary']];
@@ -4923,6 +4950,13 @@ function compareSourceEvidenceText(string $storedExcerpt, string $currentExcerpt
 
     $result['comparable'] = true;
     if ($stored === $current) return $result;
+    // The same characters with spaces in other places ("directors.A. A director" read as plain text, "directors. A. A
+    // director" read as block text) split into different words, but nothing in the law differs.
+    if (implode('', $stored) === implode('', $current)) {
+        $result['changed'] = true;
+        $result['cosmetic'] = true;
+        return $result;
+    }
 
     // Multiset difference, not array_diff: a word repeated a different number of times is a
     // real edit, and array_diff would report nothing because the value still appears.
@@ -4967,6 +5001,9 @@ function buildSourceVerificationRecord(string $jKey, string $layer, array $verif
         // and then unreachable, which is why loadSourceEvidence() had no callers and no
         // change could ever be detected.
         'content_hash' => $contentHash,
+        // The page the stored passage was read from. verified_url is where the source was proven at admission and is not
+        // moved by a re-baseline, so it cannot say which page the current baseline came from.
+        'excerpt_url' => (string)($verification['url'] ?? $fallbackUrl),
         'method' => (string)($verification['method'] ?? 'section_containment'),
         // Which reader cut the stored passage: 'code', or the AI excerpt reader (AI_EXCERPT_METHOD).
         'excerpt_method' => (string)($verification['excerpt_method'] ?? 'code'),
@@ -9428,13 +9465,14 @@ function fetchSourceExcerptForRecommendation(array $source, int $maxCharsPerUrl 
             if ($decided) {
                 $urlFetchOkCache[$url] = !empty($document['ok']);
                 $urlTextCache[$url] = (string)$document['text'];
-                // The AI excerpt reader reads the same text, without a second request.
-                sourceFetchedPageText($url, (string)$document['text']);
                 $urlHtmlCache[$url] = (string)$document['html'];
             }
         }
 
         $text = (string)($urlTextCache[$url] ?? '');
+        // The AI excerpt reader reads the same page, without a second request. Recorded on every use, not only at the
+        // fetch, because many sources share one cached chapter page.
+        if ($text !== '') sourceFetchedPageText($url, $text, (string)($urlHtmlCache[$url] ?? ''));
         if ($text === '') {
             // Distinguishes a genuinely unreachable/blocked URL (network error, bot-
             // blocking WAF, dead link) from a source that simply has no URL at all,
@@ -12082,6 +12120,23 @@ switch ($action) {
             requireSystemLegalMaint();
             $id = preg_replace('/[^a-f0-9]/', '', (string)($params['id'] ?? ''));
             jsonExit(readerReleaseHeld($id, (string)($_SESSION['user_email'] ?? 'admin')));
+        }
+
+    // A person's decision that a page the AI excerpt reader disputed does hold the section's own words.
+    case 'aiExcerptKeepSource': {
+            requireLegalMaint();
+            $jKey  = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
+            $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
+            if ($layer === 'system') requireSystemLegalMaint();
+            $index = (int)($params['source_index'] ?? -1);
+            if (!$jKey || $index < 0) jsonExit(['error' => 'Missing jurisdiction or source.'], 400);
+            $by = (string)($_SESSION['user_email'] ?? 'admin');
+            $kept = updateRulesJson($jKey, $layer, static function (array &$rules) use ($index, $by) {
+                if (!is_array($rules['sources'][$index] ?? null)) return false;
+                return aiExcerptKeepDisputedSource($rules['sources'][$index], $by);
+            });
+            appendAuditLog('aiExcerptKeepSource', ['jurisdiction' => $jKey, 'layer' => $layer, 'source_index' => $index, 'kept' => (int)$kept, 'by' => $by]);
+            jsonExit(['ok' => (int)$kept > 0, 'kept' => (int)$kept]);
         }
 
     case 'readerDismiss': {

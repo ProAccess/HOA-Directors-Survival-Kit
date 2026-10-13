@@ -10,7 +10,7 @@
             "citation": "S.C. Code Ann. \u00a7 27-30-120(7) (definitions of 'Rules and regulations' under the South Carolina Homeowners Association Act)",
             "url": "https://www.scstatehouse.gov/code/t27c030.php",
             "last_verified": "2026-09-29T13:45:10-07:00",
-            "last_change_check": "2026-10-13T10:04:02-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "cabd0b0213068be41940295232622ddc66cd69d95bae7853dc4eac391caf2614",
             "notes": "South Carolina has no standalone statute creating or empowering an architectural review board/committee or a formal approval procedure for exterior modifications. The South Carolina Homeowners Association Act (Title 27, Chapter 30) only touches the topic indirectly: \u00a7 27-30-120 defines 'rules and regulations' as provisions 'adopted by the board pursuant to the authority of the governing documents' that 'create or impose obligations upon the ownership, occupancy, or use of a homeowner's unit including, but not limited to, architectural requirements' (per the retrieved statehouse.gov chapter text and the 2021 archived version). This confirms the statute presupposes but does not itself grant architectural approval authority \u2014 that authority is derived from, and governed by, the recorded declaration/CC&Rs, with the Act mainly layering on recording (\u00a727-30-130) and disclosure requirements. Because the actual approval authority/process is a matter of the governing documents rather than a legislative grant, this is reported as 'partial' rather than 'yes' for governs_topic.",
@@ -47,13 +47,13 @@
                         "page_age": "",
                         "excerpt_chars": 2167,
                         "excerpt_opening": "SECTION 27-30-120. Definitions. As used in this article: (1) \"Board\" means the representative body, regardless of name, designated in the governing documents to act on behalf of a homeowners association and govern the association. (2) \"Declarant\" means a person or group of persons acting in concert who: (a) as part of a common promotional plan, subdivide and offer to dispose of an interest the per",
-                        "last_change_check": "2026-10-13T10:04:02-07:00",
-                        "excerpt_method": "ai_reader_v1",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
-                            "at": "2026-10-13T10:04:02-07:00",
-                            "from_method": "code",
-                            "to_method": "ai_reader_v1",
-                            "previous_content_hash": "cabd0b0213068be41940295232622ddc66cd69d95bae7853dc4eac391caf2614"
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "cdcb406e874fe0465bef70830e6966b6e7a6b802fcd7e28c183d7968d012c773"
                         }
                     },
                     "candidates": [
@@ -69,13 +69,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T10:04:02-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "cdcb406e874fe0465bef70830e6966b6e7a6b802fcd7e28c183d7968d012c773",
             "link_url_status": {
                 "https://www.scstatehouse.gov/code/t27c030.php": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T10:04:07-07:00"
+                    "checked_at": "2026-10-13T11:23:43-07:00"
                 }
             },
             "admission_rejected_reason": "",
@@ -99,15 +99,18 @@
             "authority_tier": "official",
             "excerpt_anchors": {
                 "https://www.scstatehouse.gov/code/t27c030.php": {
-                    "version": 1,
-                    "token": "27-30-120",
-                    "model": "claude-haiku-5",
-                    "at": "2026-10-13T10:04:07-07:00",
-                    "page_kind": "section_text",
-                    "version_note": "Only one version is printed, with a 2019 amendment to subsection (6) noted; it is the version in force.",
-                    "status": "located",
-                    "start_quote": "SECTION 27-30-120. Definitions. As used in this article: (1) \"Board\" means the representative body, regardless of name",
-                    "end_quote": "means an apartment in a horizontal property regime, or a lot in a subdivision."
+                    "27-30-120": {
+                        "checked_at": "2026-10-13T11:23:43-07:00",
+                        "version": 1,
+                        "token": "27-30-120",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:04:07-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version is printed, with a 2019 amendment to subsection (6) noted; it is the version in force.",
+                        "status": "located",
+                        "start_quote": "SECTION 27-30-120. Definitions. As used in this article: (1) \"Board\" means the representative body, regardless of name",
+                        "end_quote": "means an apartment in a horizontal property regime, or a lot in a subdivision."
+                    }
                 }
             }
         },
@@ -115,7 +118,7 @@
             "citation": "S.C. Code Ann. \u00a7 27-30-140 (Annual budget increases; notice requirements)",
             "url": "https://www.scstatehouse.gov/code/t27c030.php",
             "last_verified": "2026-09-29T13:45:10-07:00",
-            "last_change_check": "2026-10-13T10:04:02-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "e09b4b4da0f6dfd10603869669a54c63fea298633d0e346d52c0d0da1b419060",
             "notes": "South Carolina's Homeowners Association Act (Title 27, Chapter 30) does not contain a comprehensive statute on assessment purpose, allocation, or general billing notice like the Uniform Common Interest Ownership Act. The closest directly governing provision is \u00a7 27-30-140, which provides that 'Before a homeowners association may take action to increase an annual budget in any single year, the homeowners association must provide notice to homeowners at least forty-eight hours in advance of the meeting in which a decision to raise the annual budget is made' (retrieved from https://www.scstatehouse.gov/code/t27c030.php, matching text also found on Justia's section-specific page). This section addresses notice for budget/assessment increases but does not separately state an 'assessments purpose' clause or general delinquency-notice regime found in other states' statutes. Note also that \u00a7 27-30-140(2) exempts associations incorporated under the S.C. Nonprofit Corporation Act from this notice requirement (per Justia text), meaning the duty does not apply universally to all HOAs in the state. A related but narrower provision, \u00a7 27-30-145, requires an association to furnish a unit owner a statement of unpaid assessments upon request, but that section was found in bill text (H.3568/S.118) and could not be confirmed as codified on the official site during this search, so it was not used as the primary citation.",
@@ -155,13 +158,13 @@
                         "page_age": "",
                         "excerpt_chars": 809,
                         "excerpt_opening": "SECTION 27-30-140. Annual budget increases; notice requirements. (1) Before a homeowners association may take action to increase an annual budget in any single year, the homeowners association must provide notice to homeowners at least forty-eight hours in advance of the meeting in which a decision to raise the annual budget is made. Notice of the meeting may be through posting notice: (a) in a co",
-                        "last_change_check": "2026-10-13T10:04:02-07:00",
-                        "excerpt_method": "ai_reader_v1",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
-                            "at": "2026-10-13T10:04:02-07:00",
-                            "from_method": "code",
-                            "to_method": "ai_reader_v1",
-                            "previous_content_hash": "e09b4b4da0f6dfd10603869669a54c63fea298633d0e346d52c0d0da1b419060"
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "4c1072002d180e37fe657f93b4717753930f5f2b5fe251a358c7322f429de6a5"
                         }
                     },
                     "candidates": [
@@ -199,13 +202,13 @@
                         "page_age": "",
                         "excerpt_chars": 809,
                         "excerpt_opening": "SECTION 27-30-140. Annual budget increases; notice requirements. (1) Before a homeowners association may take action to increase an annual budget in any single year, the homeowners association must provide notice to homeowners at least forty-eight hours in advance of the meeting in which a decision to raise the annual budget is made. Notice of the meeting may be through posting notice: (a) in a co",
-                        "last_change_check": "2026-10-13T10:04:02-07:00",
-                        "excerpt_method": "ai_reader_v1",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
-                            "at": "2026-10-13T10:04:02-07:00",
-                            "from_method": "code",
-                            "to_method": "ai_reader_v1",
-                            "previous_content_hash": "e09b4b4da0f6dfd10603869669a54c63fea298633d0e346d52c0d0da1b419060"
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "4c1072002d180e37fe657f93b4717753930f5f2b5fe251a358c7322f429de6a5"
                         }
                     },
                     "candidates": [
@@ -244,13 +247,13 @@
                         "page_age": "",
                         "excerpt_chars": 809,
                         "excerpt_opening": "SECTION 27-30-140. Annual budget increases; notice requirements. (1) Before a homeowners association may take action to increase an annual budget in any single year, the homeowners association must provide notice to homeowners at least forty-eight hours in advance of the meeting in which a decision to raise the annual budget is made. Notice of the meeting may be through posting notice: (a) in a co",
-                        "last_change_check": "2026-10-13T10:04:02-07:00",
-                        "excerpt_method": "ai_reader_v1",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
-                            "at": "2026-10-13T10:04:02-07:00",
-                            "from_method": "code",
-                            "to_method": "ai_reader_v1",
-                            "previous_content_hash": "e09b4b4da0f6dfd10603869669a54c63fea298633d0e346d52c0d0da1b419060"
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "4c1072002d180e37fe657f93b4717753930f5f2b5fe251a358c7322f429de6a5"
                         }
                     },
                     "candidates": [
@@ -289,13 +292,13 @@
                         "page_age": "",
                         "excerpt_chars": 809,
                         "excerpt_opening": "SECTION 27-30-140. Annual budget increases; notice requirements. (1) Before a homeowners association may take action to increase an annual budget in any single year, the homeowners association must provide notice to homeowners at least forty-eight hours in advance of the meeting in which a decision to raise the annual budget is made. Notice of the meeting may be through posting notice: (a) in a co",
-                        "last_change_check": "2026-10-13T10:04:02-07:00",
-                        "excerpt_method": "ai_reader_v1",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
-                            "at": "2026-10-13T10:04:02-07:00",
-                            "from_method": "code",
-                            "to_method": "ai_reader_v1",
-                            "previous_content_hash": "e09b4b4da0f6dfd10603869669a54c63fea298633d0e346d52c0d0da1b419060"
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "4c1072002d180e37fe657f93b4717753930f5f2b5fe251a358c7322f429de6a5"
                         }
                     },
                     "candidates": [
@@ -334,13 +337,13 @@
                         "page_age": "",
                         "excerpt_chars": 809,
                         "excerpt_opening": "SECTION 27-30-140. Annual budget increases; notice requirements. (1) Before a homeowners association may take action to increase an annual budget in any single year, the homeowners association must provide notice to homeowners at least forty-eight hours in advance of the meeting in which a decision to raise the annual budget is made. Notice of the meeting may be through posting notice: (a) in a co",
-                        "last_change_check": "2026-10-13T10:04:02-07:00",
-                        "excerpt_method": "ai_reader_v1",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
-                            "at": "2026-10-13T10:04:02-07:00",
-                            "from_method": "code",
-                            "to_method": "ai_reader_v1",
-                            "previous_content_hash": "e09b4b4da0f6dfd10603869669a54c63fea298633d0e346d52c0d0da1b419060"
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "4c1072002d180e37fe657f93b4717753930f5f2b5fe251a358c7322f429de6a5"
                         }
                     },
                     "candidates": [
@@ -356,13 +359,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T10:04:02-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "4c1072002d180e37fe657f93b4717753930f5f2b5fe251a358c7322f429de6a5",
             "link_url_status": {
                 "https://www.scstatehouse.gov/code/t27c030.php": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T10:04:11-07:00"
+                    "checked_at": "2026-10-13T11:23:43-07:00"
                 }
             },
             "admission_rejected_reason": "",
@@ -391,15 +394,18 @@
             "authority_tier": "official",
             "excerpt_anchors": {
                 "https://www.scstatehouse.gov/code/t27c030.php": {
-                    "version": 1,
-                    "token": "27-30-140",
-                    "model": "claude-haiku-5",
-                    "at": "2026-10-13T10:04:11-07:00",
-                    "page_kind": "section_text",
-                    "version_note": "Only one version of \u00a7 27-30-140 is printed, with a 2018 effective date and no later amendments shown.",
-                    "status": "located",
-                    "start_quote": "SECTION 27-30-140. Annual budget increases; notice requirements. (1) Before a homeowners association may take action",
-                    "end_quote": "Corporation Act found in Chapter 31, Title 33."
+                    "27-30-140": {
+                        "checked_at": "2026-10-13T11:23:43-07:00",
+                        "version": 1,
+                        "token": "27-30-140",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:04:11-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 27-30-140 is printed, with a 2018 effective date and no later amendments shown.",
+                        "status": "located",
+                        "start_quote": "SECTION 27-30-140. Annual budget increases; notice requirements. (1) Before a homeowners association may take action",
+                        "end_quote": "Corporation Act found in Chapter 31, Title 33."
+                    }
                 }
             }
         },
@@ -407,7 +413,7 @@
             "citation": "S.C. Code Ann. \u00a7 27-30-170",
             "url": "https://www.scstatehouse.gov/code/t27c030.php",
             "last_verified": "2026-09-29T13:45:10-07:00",
-            "last_change_check": "2026-10-13T10:04:02-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "d6250ef45339737d3369262cf989a2af5fc9320839c924707bfa588beecffd84",
             "notes": "South Carolina's Homeowners Association Act (Title 27, Chapter 30) does not set out a comprehensive statutory hierarchy of Statutes > Declaration/CC&Rs > Bylaws > Rules the way some other states' common-interest-ownership acts do. The only provision addressing precedence/conflict within the Act is \u00a7 27-30-170, 'Construction of article,' which states that no provision of the Homeowners Association Act 'may be construed to be in conflict with the provisions of the South Carolina Nonprofit Corporation Act,' establishing that the Nonprofit Corporation Act (Title 33, Chapter 31) controls over the HOA Act in case of conflict. Section 27-30-130 separately addresses recording/enforceability of declarations, bylaws, and rules but does not state a priority order among them. No section found in Chapter 30 or the Horizontal Property Act (Chapter 31) expressly ranks statute > declaration > bylaws > rules for HOAs generally, so this is reported as only a partial match to the topic.",
@@ -444,13 +450,13 @@
                         "page_age": "",
                         "excerpt_chars": 176,
                         "excerpt_opening": "SECTION 27-30-170. Construction of article. No provision of this article may be construed to be in conflict with the provisions of the South Carolina Nonprofit Corporation Act.",
-                        "last_change_check": "2026-10-13T10:04:02-07:00",
-                        "excerpt_method": "ai_reader_v1",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
-                            "at": "2026-10-13T10:04:02-07:00",
-                            "from_method": "code",
-                            "to_method": "ai_reader_v1",
-                            "previous_content_hash": "d6250ef45339737d3369262cf989a2af5fc9320839c924707bfa588beecffd84"
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "5e53b3e4e881d31b41a5de98ff22ad00f91ad9cf24ceeb9c6fb9d9eb2897cef4"
                         }
                     },
                     "candidates": [
@@ -466,13 +472,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T10:04:02-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "5e53b3e4e881d31b41a5de98ff22ad00f91ad9cf24ceeb9c6fb9d9eb2897cef4",
             "link_url_status": {
                 "https://www.scstatehouse.gov/code/t27c030.php": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T10:04:14-07:00"
+                    "checked_at": "2026-10-13T11:23:43-07:00"
                 }
             },
             "admission_rejected_reason": "",
@@ -496,15 +502,18 @@
             "authority_tier": "official",
             "excerpt_anchors": {
                 "https://www.scstatehouse.gov/code/t27c030.php": {
-                    "version": 1,
-                    "token": "27-30-170",
-                    "model": "claude-haiku-5",
-                    "at": "2026-10-13T10:04:14-07:00",
-                    "page_kind": "section_text",
-                    "version_note": "Only one version of the section appears on the page, so no version selection was needed.",
-                    "status": "located",
-                    "start_quote": "SECTION 27-30-170. Construction of article. No provision of this article may be construed to be",
-                    "end_quote": "be in conflict with the provisions of the South Carolina Nonprofit Corporation Act."
+                    "27-30-170": {
+                        "checked_at": "2026-10-13T11:23:43-07:00",
+                        "version": 1,
+                        "token": "27-30-170",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:04:14-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of the section appears on the page, so no version selection was needed.",
+                        "status": "located",
+                        "start_quote": "SECTION 27-30-170. Construction of article. No provision of this article may be construed to be",
+                        "end_quote": "be in conflict with the provisions of the South Carolina Nonprofit Corporation Act."
+                    }
                 }
             }
         },
@@ -512,7 +521,7 @@
             "citation": "S.C. Code Ann. \u00a7 27-30-130 (South Carolina Homeowners Association Act, Article 1, Title 27, Chapter 30)",
             "url": "https://www.scstatehouse.gov/code/t27c030.php",
             "last_verified": "2026-09-29T13:45:10-07:00",
-            "last_change_check": "2026-10-13T10:04:02-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "662ac9fa5850defef2200256896f9cf319dc4606b0db572cfb80e9d641ff6c9e",
             "notes": "South Carolina's Homeowners Association Act (Title 27, Ch. 30) is comparatively thin relative to other states' 'mini-government' statutes for common-interest communities. Section 27-30-130 is the core provision governing the association's rule-making/enforcement authority: it provides that <cite index=\"10-2,10-3\">a homeowners association's governing documents must be recorded in the clerk of court's, Register of Mesne Conveyance (RMC), or register of deeds office in the county where the property is located, and any governing document not recorded prior to the effective date must be recorded by January tenth of the year following</cite> to remain enforceable, and it requires that rules, regulations, and amendments <cite index=\"18-5\">must be made accessible to a homeowners association member upon the request of that member... unless they are posted in a conspicuous place in a common area in the community; or available on an Internet website maintained by the homeowners association</cite>. However, unlike condominium/co-op 'mini-government' statutes in many other states, current SC HOA Act does not itself set out a general enumerated-powers list, a statutory notice-and-hearing procedure before fines, a uniform-enforcement mandate, open-meeting requirements for all member meetings, or sign-display restriction procedures within Chapter 30 (other than a narrow 48-hour budget-increase notice rule in \u00a727-30-140 and a solar-restriction limit in \u00a727-30-145). Secondary compliance sites disagree on whether a hearing-before-fine requirement exists in this chapter, and the official chapter table of contents (\u00a7\u00a727-30-110 through 170) confirms no such section is currently codified there; one such site expressly states the Act 'does not contain a statutory section that caps HOA fine amounts or specifies fine procedures.' Given the dispersed and incomplete statutory coverage, \u00a727-30-130 (the enforceability/rule-making section) is reported as the single most directly applicable provision, but it only partially addresses the full quasi-government topic described.",
@@ -551,13 +560,13 @@
                         "page_age": "",
                         "excerpt_chars": 2108,
                         "excerpt_opening": "SECTION 27-30-130. Enforceability of governing documents; recording requirements; rules, regulations, and amendments. (A)(1) Except as otherwise provided in this section, in order to be enforceable, a homeowners association's governing documents must be recorded in the clerk of court's, Register of Mesne Conveyance (RMC), or register of deeds office in the county where the property is located. (2)",
-                        "last_change_check": "2026-10-13T10:04:02-07:00",
-                        "excerpt_method": "ai_reader_v1",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
-                            "at": "2026-10-13T10:04:02-07:00",
-                            "from_method": "code",
-                            "to_method": "ai_reader_v1",
-                            "previous_content_hash": "662ac9fa5850defef2200256896f9cf319dc4606b0db572cfb80e9d641ff6c9e"
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "e0e40ed0830b2bf448118f34b24229da81e8ed94d0401f0493303cc7b245da52"
                         }
                     },
                     "candidates": [
@@ -596,13 +605,13 @@
                         "page_age": "",
                         "excerpt_chars": 2108,
                         "excerpt_opening": "SECTION 27-30-130. Enforceability of governing documents; recording requirements; rules, regulations, and amendments. (A)(1) Except as otherwise provided in this section, in order to be enforceable, a homeowners association's governing documents must be recorded in the clerk of court's, Register of Mesne Conveyance (RMC), or register of deeds office in the county where the property is located. (2)",
-                        "last_change_check": "2026-10-13T10:04:02-07:00",
-                        "excerpt_method": "ai_reader_v1",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
-                            "at": "2026-10-13T10:04:02-07:00",
-                            "from_method": "code",
-                            "to_method": "ai_reader_v1",
-                            "previous_content_hash": "662ac9fa5850defef2200256896f9cf319dc4606b0db572cfb80e9d641ff6c9e"
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "e0e40ed0830b2bf448118f34b24229da81e8ed94d0401f0493303cc7b245da52"
                         }
                     },
                     "candidates": [
@@ -640,13 +649,13 @@
                         "page_age": "",
                         "excerpt_chars": 2108,
                         "excerpt_opening": "SECTION 27-30-130. Enforceability of governing documents; recording requirements; rules, regulations, and amendments. (A)(1) Except as otherwise provided in this section, in order to be enforceable, a homeowners association's governing documents must be recorded in the clerk of court's, Register of Mesne Conveyance (RMC), or register of deeds office in the county where the property is located. (2)",
-                        "last_change_check": "2026-10-13T10:04:02-07:00",
-                        "excerpt_method": "ai_reader_v1",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
-                            "at": "2026-10-13T10:04:02-07:00",
-                            "from_method": "code",
-                            "to_method": "ai_reader_v1",
-                            "previous_content_hash": "662ac9fa5850defef2200256896f9cf319dc4606b0db572cfb80e9d641ff6c9e"
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "e0e40ed0830b2bf448118f34b24229da81e8ed94d0401f0493303cc7b245da52"
                         }
                     },
                     "candidates": [
@@ -662,13 +671,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T10:04:02-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "e0e40ed0830b2bf448118f34b24229da81e8ed94d0401f0493303cc7b245da52",
             "link_url_status": {
                 "https://www.scstatehouse.gov/code/t27c030.php": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T10:04:17-07:00"
+                    "checked_at": "2026-10-13T11:23:43-07:00"
                 }
             },
             "admission_rejected_reason": "",
@@ -697,15 +706,18 @@
             "authority_tier": "official",
             "excerpt_anchors": {
                 "https://www.scstatehouse.gov/code/t27c030.php": {
-                    "version": 1,
-                    "token": "27-30-130",
-                    "model": "claude-haiku-5",
-                    "at": "2026-10-13T10:04:17-07:00",
-                    "page_kind": "section_text",
-                    "version_note": "Only one version of \u00a7 27-30-130 is printed on the page (2018 Act No. 245), so it is the version in force.",
-                    "status": "located",
-                    "start_quote": "SECTION 27-30-130. Enforceability of governing documents; recording requirements; rules, regulations, and amendments.",
-                    "end_quote": "are not subject to the requirements of witnesses and acknowledgements required under Section 30-5-30."
+                    "27-30-130": {
+                        "checked_at": "2026-10-13T11:23:43-07:00",
+                        "version": 1,
+                        "token": "27-30-130",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:04:17-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 27-30-130 is printed on the page (2018 Act No. 245), so it is the version in force.",
+                        "status": "located",
+                        "start_quote": "SECTION 27-30-130. Enforceability of governing documents; recording requirements; rules, regulations, and amendments.",
+                        "end_quote": "are not subject to the requirements of witnesses and acknowledgements required under Section 30-5-30."
+                    }
                 }
             }
         },
@@ -713,7 +725,7 @@
             "citation": "S.C. Code Ann. \u00a7 33-8-102 (Qualifications of directors)",
             "url": "https://www.scstatehouse.gov/code/t33c008.php",
             "last_verified": "2026-09-29T13:45:10-07:00",
-            "last_change_check": "2026-10-13T10:04:02-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "f64c785311d13b62e1336a931184e9890d48d0a0ba31a0afe48631331d594f48",
             "notes": "South Carolina's HOA-specific statute (Title 27, Chapter 30, the S.C. Homeowners Association Act) contains no provision addressing director/candidate eligibility, disqualification, term limits, or felony-conviction bars; a review of its section index (27-30-110 through 27-30-170) shows only short title, definitions, enforceability of governing documents, budget-increase notice, document access, and magistrates-court jurisdiction provisions. Because most SC HOAs are organized as nonprofit corporations, the closest generally applicable statutory rule is S.C. Code Ann. \u00a7 33-8-102, which was retrieved from the official Legislature site and states that 'the articles of incorporation or bylaws may prescribe qualifications for directors' and that 'a director need not be a resident of this State or a shareholder of the corporation unless the articles of incorporation or bylaws so prescribe.' This section is codified in Title 33, Chapters 1-20 (the Business Corporation Act); I could not confirm during this search whether the separate Nonprofit Corporation Act (Title 33, Chapter 31, which more directly governs HOAs organized as nonprofits) contains its own parallel qualifications section, so applicability to nonprofit HOA corporations is inferred rather than directly confirmed. In substance, South Carolina imposes no statutory candidate-eligibility or disqualification rules of its own (no felony bar, no co-owner restriction, no mandatory term limits) and instead delegates that authority entirely to each association's articles/bylaws, which is why governs_topic is marked 'partial' rather than 'yes.'",
@@ -738,7 +750,7 @@
                     "verification": {
                         "verified_at": "2026-09-23T14:17:28-07:00",
                         "verified_url": "https://www.scstatehouse.gov/code/t33c008.php",
-                        "content_hash": "0b9ae44dfd3dcf3fdbf4ca55f42c1acc11e54fd14c3a464115293c9c02382c09",
+                        "content_hash": "f64c785311d13b62e1336a931184e9890d48d0a0ba31a0afe48631331d594f48",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "S.C. Code Ann. \u00a7 33-8-102 (Qualifications of directors)",
@@ -747,15 +759,15 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 275,
-                        "excerpt_opening": "SECTION 33-8-102. Qualifications of directors. The articles of incorporation or bylaws may prescribe qualifications for directors. A director need not be a resident of this State or a shareholder of the corporation unless the articles of incorporation or bylaws so prescribe.",
-                        "last_change_check": "2026-10-13T10:04:02-07:00",
-                        "excerpt_method": "ai_reader_v1",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "SECTION 33-8-102. Qualifications of directors. The articles of incorporation or bylaws may prescribe qualifications for directors. A director need not be a resident of this State or a shareholder of the corporation unless the articles of incorporation or bylaws so prescribe. HISTORY: Derived from 1976 Code SECTION 33-13-20 [1962 Code SECTION 12-18.2; 1962 (52) 1996; 1981 Act No. 146, SECTION 2; Re",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "code",
                         "rebaselined": {
-                            "at": "2026-10-13T10:04:02-07:00",
-                            "from_method": "code",
-                            "to_method": "ai_reader_v1",
-                            "previous_content_hash": "f64c785311d13b62e1336a931184e9890d48d0a0ba31a0afe48631331d594f48"
+                            "at": "2026-10-13T10:32:08-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "code",
+                            "previous_content_hash": "0b9ae44dfd3dcf3fdbf4ca55f42c1acc11e54fd14c3a464115293c9c02382c09"
                         }
                     },
                     "candidates": [
@@ -771,13 +783,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T10:04:02-07:00",
-            "link_content_hash": "0b9ae44dfd3dcf3fdbf4ca55f42c1acc11e54fd14c3a464115293c9c02382c09",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "f64c785311d13b62e1336a931184e9890d48d0a0ba31a0afe48631331d594f48",
             "link_url_status": {
                 "https://www.scstatehouse.gov/code/t33c008.php": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T10:04:22-07:00"
+                    "checked_at": "2026-10-13T11:23:43-07:00"
                 }
             },
             "admission_rejected_reason": "",
@@ -801,15 +813,17 @@
             "authority_tier": "official",
             "excerpt_anchors": {
                 "https://www.scstatehouse.gov/code/t33c008.php": {
-                    "version": 1,
-                    "token": "33-8-102",
-                    "model": "claude-haiku-5",
-                    "at": "2026-10-13T10:04:22-07:00",
-                    "page_kind": "section_text",
-                    "version_note": "Only one version of the section is printed on the page, so no version choice was needed.",
-                    "status": "located",
-                    "start_quote": "SECTION 33-8-102. Qualifications of directors. The articles of incorporation or bylaws may",
-                    "end_quote": "unless the articles of incorporation or bylaws so prescribe."
+                    "33-8-102": {
+                        "version": 1,
+                        "token": "33-8-102",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:04:22-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of the section is printed on the page, so no version choice was needed.",
+                        "status": "located",
+                        "start_quote": "SECTION 33-8-102. Qualifications of directors. The articles of incorporation or bylaws may",
+                        "end_quote": "unless the articles of incorporation or bylaws so prescribe."
+                    }
                 }
             }
         },
@@ -817,7 +831,7 @@
             "citation": "S.C. Code Ann. \u00a7 33-31-722(a): \"Unless this chapter, the articles, or bylaws provide for a higher or lower quorum, ten percent of the votes entitled to be cast on a matter must be represented at a meeting of members to constitute a quorum on that matter.\"",
             "url": "https://www.scstatehouse.gov/code/t33c031.php",
             "last_verified": "2026-09-29T13:45:10-07:00",
-            "last_change_check": "2026-10-13T10:04:02-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "a26790bfb67ca444042e05efd5214a0db70e65c88c468bc84a992a8d222cb0bb",
             "notes": "South Carolina's Homeowners Association Act (Title 27, Ch. 30) does not itself set quorum rules for member meetings/elections; because most HOAs are organized as nonprofit corporations, the default quorum threshold for member votes (including director elections held at the annual/member meeting) comes from the South Carolina Nonprofit Corporation Act of 1994, \u00a7 33-31-722, which sets a default 10% quorum unless articles/bylaws set a higher or lower threshold. The official South Carolina Legislature site (scstatehouse.gov) publishes this section only within the full Chapter 31 text page (no standalone per-section URL is offered by the Statehouse site), so the chapter page is cited as the official source; Justia and Lawserver reproduce the identical section text as alternates. A separate provision, \u00a7 33-31-824, sets quorum specifically for board-of-directors meetings (majority of directors in office, with a floor of the greater of one-third or two directors), which may also be relevant depending on whether the question concerns board meetings versus membership/election meetings.",
@@ -852,13 +866,13 @@
                         "page_age": "",
                         "excerpt_chars": 630,
                         "excerpt_opening": "SECTION 33-31-722. Quorum requirements. (a) Unless this chapter, the articles, or bylaws provide for a higher or lower quorum, ten percent of the votes entitled to be cast on a matter must be represented at a meeting of members to constitute a quorum on that matter. (b) A bylaw amendment to change the quorum for a member action may be approved by the members and, if required, be approved as provid",
-                        "last_change_check": "2026-10-13T10:04:02-07:00",
-                        "excerpt_method": "ai_reader_v1",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
-                            "at": "2026-10-13T10:04:02-07:00",
-                            "from_method": "code",
-                            "to_method": "ai_reader_v1",
-                            "previous_content_hash": "a26790bfb67ca444042e05efd5214a0db70e65c88c468bc84a992a8d222cb0bb"
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "6606f3e08d6a5bb32ae5650c1b20f8510eef05a3ef46627afba2ec4143330305"
                         }
                     },
                     "candidates": [
@@ -874,13 +888,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T10:04:02-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "6606f3e08d6a5bb32ae5650c1b20f8510eef05a3ef46627afba2ec4143330305",
             "link_url_status": {
                 "https://www.scstatehouse.gov/code/t33c031.php": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T10:04:27-07:00"
+                    "checked_at": "2026-10-13T11:23:44-07:00"
                 }
             },
             "admission_rejected_reason": "",
@@ -904,15 +918,18 @@
             "authority_tier": "official",
             "excerpt_anchors": {
                 "https://www.scstatehouse.gov/code/t33c031.php": {
-                    "version": 1,
-                    "token": "33-31-722",
-                    "model": "claude-haiku-5",
-                    "at": "2026-10-13T10:04:27-07:00",
-                    "page_kind": "section_text",
-                    "version_note": "Only one version of \u00a7 33-31-722 appears on the page, so no choice between versions was needed.",
-                    "status": "located",
-                    "start_quote": "SECTION 33-31-722. Quorum requirements. (a) Unless this chapter, the articles, or bylaws provide",
-                    "end_quote": "quorum then in effect or proposed to be adopted, whichever is greater."
+                    "33-31-722": {
+                        "checked_at": "2026-10-13T11:23:44-07:00",
+                        "version": 1,
+                        "token": "33-31-722",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:04:27-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 33-31-722 appears on the page, so no choice between versions was needed.",
+                        "status": "located",
+                        "start_quote": "SECTION 33-31-722. Quorum requirements. (a) Unless this chapter, the articles, or bylaws provide",
+                        "end_quote": "quorum then in effect or proposed to be adopted, whichever is greater."
+                    }
                 }
             }
         },
@@ -920,7 +937,7 @@
             "citation": "S.C. Code Ann. \u00a7 33-31-830 (General standards for directors), South Carolina Nonprofit Corporation Act",
             "url": "https://www.scstatehouse.gov/code/t33c031.php",
             "last_verified": "2026-09-29T13:45:10-07:00",
-            "last_change_check": "2026-10-13T10:04:02-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "a946ff466e9f282dc1e5114492af904084940b86dd6a2cf8f0e59c4f99fa1cfa",
             "notes": "South Carolina's Nonprofit Corporation Act (Title 33, Chapter 31), which governs South Carolina HOAs incorporated as nonprofit corporations, codifies the business-judgment standard in \u00a7 33-31-830. The statute requires a director to discharge duties in good faith, with the care an ordinarily prudent person in a like position would exercise, and in a manner reasonably believed to be in the corporation's best interests; it also sets out permissible reliance on officers, counsel, accountants, and committees, states that a director acting in compliance with the section is not liable, and specifies limits/exceptions (e.g., a director is not acting in good faith if he has knowledge making reliance unwarranted, and there is a statute-of-limitations provision in subsection (f)). The official scstatehouse.gov page publishes the full text of Chapter 31 (including \u00a7 33-31-830) as a single continuous chapter page rather than isolated per-section URLs, which is why the same URL is used for the whole chapter; the Justia mirror is provided as an alternate that isolates the specific section text.",
@@ -957,13 +974,13 @@
                         "page_age": "",
                         "excerpt_chars": 2462,
                         "excerpt_opening": "SECTION 33-31-830. General standards for directors. (a) A director shall discharge his duties as a director, including his duties as a member of a committee: (1) in good faith; (2) with the care an ordinarily prudent person in a like position would exercise under similar circumstances; and (3) in a manner the director reasonably believes to be in the best interests of the corporation. (b) In disch",
-                        "last_change_check": "2026-10-13T10:04:02-07:00",
-                        "excerpt_method": "ai_reader_v1",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
-                            "at": "2026-10-13T10:04:02-07:00",
-                            "from_method": "code",
-                            "to_method": "ai_reader_v1",
-                            "previous_content_hash": "a946ff466e9f282dc1e5114492af904084940b86dd6a2cf8f0e59c4f99fa1cfa"
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "70c8e5fc3cf3a03f4aea47edea7c8591079a9b27b9e1fc6b89c5e42545174302"
                         }
                     },
                     "candidates": [
@@ -1000,13 +1017,13 @@
                         "page_age": "",
                         "excerpt_chars": 2462,
                         "excerpt_opening": "SECTION 33-31-830. General standards for directors. (a) A director shall discharge his duties as a director, including his duties as a member of a committee: (1) in good faith; (2) with the care an ordinarily prudent person in a like position would exercise under similar circumstances; and (3) in a manner the director reasonably believes to be in the best interests of the corporation. (b) In disch",
-                        "last_change_check": "2026-10-13T10:04:02-07:00",
-                        "excerpt_method": "ai_reader_v1",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
-                            "at": "2026-10-13T10:04:02-07:00",
-                            "from_method": "code",
-                            "to_method": "ai_reader_v1",
-                            "previous_content_hash": "a946ff466e9f282dc1e5114492af904084940b86dd6a2cf8f0e59c4f99fa1cfa"
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "70c8e5fc3cf3a03f4aea47edea7c8591079a9b27b9e1fc6b89c5e42545174302"
                         }
                     },
                     "candidates": [
@@ -1043,13 +1060,13 @@
                         "page_age": "",
                         "excerpt_chars": 2462,
                         "excerpt_opening": "SECTION 33-31-830. General standards for directors. (a) A director shall discharge his duties as a director, including his duties as a member of a committee: (1) in good faith; (2) with the care an ordinarily prudent person in a like position would exercise under similar circumstances; and (3) in a manner the director reasonably believes to be in the best interests of the corporation. (b) In disch",
-                        "last_change_check": "2026-10-13T10:04:02-07:00",
-                        "excerpt_method": "ai_reader_v1",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
-                            "at": "2026-10-13T10:04:02-07:00",
-                            "from_method": "code",
-                            "to_method": "ai_reader_v1",
-                            "previous_content_hash": "a946ff466e9f282dc1e5114492af904084940b86dd6a2cf8f0e59c4f99fa1cfa"
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "70c8e5fc3cf3a03f4aea47edea7c8591079a9b27b9e1fc6b89c5e42545174302"
                         }
                     },
                     "candidates": [
@@ -1065,13 +1082,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T10:04:02-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "70c8e5fc3cf3a03f4aea47edea7c8591079a9b27b9e1fc6b89c5e42545174302",
             "link_url_status": {
                 "https://www.scstatehouse.gov/code/t33c031.php": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T10:04:31-07:00"
+                    "checked_at": "2026-10-13T11:23:44-07:00"
                 }
             },
             "admission_rejected_reason": "",
@@ -1100,15 +1117,18 @@
             "authority_tier": "official",
             "excerpt_anchors": {
                 "https://www.scstatehouse.gov/code/t33c031.php": {
-                    "version": 1,
-                    "token": "33-31-830",
-                    "model": "claude-haiku-5",
-                    "at": "2026-10-13T10:04:31-07:00",
-                    "page_kind": "section_text",
-                    "version_note": "Only one version of \u00a7 33-31-830 appears on the page (HISTORY: 1994 Act No. 384), so it is the version in force.",
-                    "status": "located",
-                    "start_quote": "SECTION 33-31-830. General standards for directors. (a) A director shall discharge his duties",
-                    "end_quote": "failure to act in compliance with this section has been fraudulently concealed."
+                    "33-31-830": {
+                        "checked_at": "2026-10-13T11:23:44-07:00",
+                        "version": 1,
+                        "token": "33-31-830",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:04:31-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 33-31-830 appears on the page (HISTORY: 1994 Act No. 384), so it is the version in force.",
+                        "status": "located",
+                        "start_quote": "SECTION 33-31-830. General standards for directors. (a) A director shall discharge his duties",
+                        "end_quote": "failure to act in compliance with this section has been fraudulently concealed."
+                    }
                 }
             }
         },
@@ -1116,7 +1136,7 @@
             "citation": "S.C. Code Ann. \u00a7 33-31-831 (South Carolina Nonprofit Corporation Act, Director Conflict of Interest)",
             "url": "https://www.scstatehouse.gov/code/t33c031.php",
             "last_verified": "2026-09-29T13:45:10-07:00",
-            "last_change_check": "2026-10-13T10:04:02-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "3cef577c431173b696f3ca1c72872e96647288125a9d9b08701b750cb924c750",
             "notes": "South Carolina has no HOA-specific fiduciary/conflict-of-interest statute; South Carolina homeowners associations are typically organized as nonprofit corporations under Title 33, Chapter 31 (the South Carolina Nonprofit Corporation Act), and director conflict-of-interest/self-dealing is governed by S.C. Code \u00a7 33-31-831, which defines 'conflict of interest transactions,' requires disclosure of the director's interest, and sets procedures (disinterested board or member approval, or fairness to the corporation) for such transactions not to be voidable or a basis for director liability. The official South Carolina Legislature site (scstatehouse.gov) publishes this section as part of the full chapter text of Title 33, Chapter 31; the Justia mirror was used as an alternate source displaying the isolated section text. No section-specific anchored URL was found on the official site, so the chapter-level official page (which contains the full current text of \u00a733-31-831) is cited as the primary source.",
@@ -1151,13 +1171,13 @@
                         "page_age": "",
                         "excerpt_chars": 3952,
                         "excerpt_opening": "SECTION 33-31-831. Director conflict of interest. (a) A conflict of interest transaction is a transaction with the corporation in which a director of the corporation has a direct or indirect interest. A conflict of interest transaction is not voidable or the basis for imposing liability on the director if the transaction was fair to the corporation at the time it was entered into or is approved as",
-                        "last_change_check": "2026-10-13T10:04:02-07:00",
-                        "excerpt_method": "ai_reader_v1",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
-                            "at": "2026-10-13T10:04:02-07:00",
-                            "from_method": "code",
-                            "to_method": "ai_reader_v1",
-                            "previous_content_hash": "3cef577c431173b696f3ca1c72872e96647288125a9d9b08701b750cb924c750"
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "de7ff687689fe08641b22498318984a31c68ca7cecd49958ddf4cdcdbe5c1f2b"
                         }
                     },
                     "candidates": [
@@ -1173,13 +1193,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T10:04:02-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "de7ff687689fe08641b22498318984a31c68ca7cecd49958ddf4cdcdbe5c1f2b",
             "link_url_status": {
                 "https://www.scstatehouse.gov/code/t33c031.php": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T10:04:37-07:00"
+                    "checked_at": "2026-10-13T11:23:44-07:00"
                 }
             },
             "admission_rejected_reason": "",
@@ -1203,15 +1223,18 @@
             "authority_tier": "official",
             "excerpt_anchors": {
                 "https://www.scstatehouse.gov/code/t33c031.php": {
-                    "version": 1,
-                    "token": "33-31-831",
-                    "model": "claude-haiku-5",
-                    "at": "2026-10-13T10:04:37-07:00",
-                    "page_kind": "section_text",
-                    "version_note": "Only one version of \u00a7 33-31-831 is printed on the page, so no choice between versions was needed.",
-                    "status": "located",
-                    "start_quote": "SECTION 33-31-831. Director conflict of interest. (a) A conflict of interest transaction is a transaction",
-                    "end_quote": "may impose additional requirements on conflict of interest transactions."
+                    "33-31-831": {
+                        "checked_at": "2026-10-13T11:23:44-07:00",
+                        "version": 1,
+                        "token": "33-31-831",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:04:37-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 33-31-831 is printed on the page, so no choice between versions was needed.",
+                        "status": "located",
+                        "start_quote": "SECTION 33-31-831. Director conflict of interest. (a) A conflict of interest transaction is a transaction",
+                        "end_quote": "may impose additional requirements on conflict of interest transactions."
+                    }
                 }
             }
         },
@@ -1219,7 +1242,7 @@
             "citation": "S.C. Code Ann. \u00a7 33-31-834 (Immunity from suit)",
             "url": "https://www.scstatehouse.gov/code/t33c031.php",
             "last_verified": "2026-09-29T13:45:10-07:00",
-            "last_change_check": "2026-10-13T10:04:02-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "fd71ed1912edbdb7056df20f0380771ff2c2a373bc3e277dc8de9f76b9fb59e4",
             "notes": "South Carolina has no HOA-specific statute addressing director/officer personal liability; SC HOAs are almost always organized as nonprofit corporations under the South Carolina Nonprofit Corporation Act of 1994 (Title 33, Ch. 31), so this Act's liability/immunity provisions govern. Section 33-31-834(a) provides that directors, trustees, or governing-body members of qualifying not-for-profit corporations 'are immune from suit arising from the conduct of the affairs of these cooperatives, corporations, associations, or organizations,' but this immunity is removed for willful, wanton, or gross negligence, and the immunity does not extend to the organization itself. A related complementary provision, \u00a7 33-31-830(b), separately limits directors' personal monetary-damages liability for breach of duty absent contrary articles language, and \u00a7\u00a7 33-31-850 to -858 govern indemnification and D&O insurance authority; \u00a7 33-31-834 was selected as the single most directly applicable section because it is titled 'Immunity from suit' and squarely addresses personal liability exposure. The South Carolina Legislature's official site (scstatehouse.gov) publishes the whole chapter as one page rather than a per-section URL, so the Justia mirror displaying only the specific section text was used as the primary citation, with the official chapter page listed as an alternate.",
@@ -1254,13 +1277,13 @@
                         "page_age": "",
                         "excerpt_chars": 867,
                         "excerpt_opening": "SECTION 33-31-834. Immunity from suit. (a) All directors, trustees, or members of the governing bodies of not-for-profit cooperatives, corporations, associations, and organizations described in subsection (b) are immune from suit arising from the conduct of the affairs of these cooperatives, corporations, associations, or organizations. This immunity from suit is removed when the conduct amounts t",
-                        "last_change_check": "2026-10-13T10:04:02-07:00",
-                        "excerpt_method": "ai_reader_v1",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
-                            "at": "2026-10-13T10:04:02-07:00",
-                            "from_method": "code",
-                            "to_method": "ai_reader_v1",
-                            "previous_content_hash": "fd71ed1912edbdb7056df20f0380771ff2c2a373bc3e277dc8de9f76b9fb59e4"
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "e704350c6207d4a8f048530fc859e536ed76af8032a7a97f60def0ae681cbd09"
                         }
                     },
                     "candidates": [
@@ -1276,13 +1299,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T10:04:02-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "e704350c6207d4a8f048530fc859e536ed76af8032a7a97f60def0ae681cbd09",
             "link_url_status": {
                 "https://www.scstatehouse.gov/code/t33c031.php": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T10:04:40-07:00"
+                    "checked_at": "2026-10-13T11:23:44-07:00"
                 }
             },
             "admission_rejected_reason": "",
@@ -1306,15 +1329,18 @@
             "authority_tier": "official",
             "excerpt_anchors": {
                 "https://www.scstatehouse.gov/code/t33c031.php": {
-                    "version": 1,
-                    "token": "33-31-834",
-                    "model": "claude-haiku-5",
-                    "at": "2026-10-13T10:04:40-07:00",
-                    "page_kind": "section_text",
-                    "version_note": "The page prints only one version of \u00a7 33-31-834, with no effective-date variants, so it is taken as the version in force.",
-                    "status": "located",
-                    "start_quote": "SECTION 33-31-834. Immunity from suit. (a) All directors, trustees, or members of",
-                    "end_quote": "exempted from taxation under Federal Income Tax Code Section 501(c)(3), (c)(6), or (c)(12)."
+                    "33-31-834": {
+                        "checked_at": "2026-10-13T11:23:44-07:00",
+                        "version": 1,
+                        "token": "33-31-834",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:04:40-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "The page prints only one version of \u00a7 33-31-834, with no effective-date variants, so it is taken as the version in force.",
+                        "status": "located",
+                        "start_quote": "SECTION 33-31-834. Immunity from suit. (a) All directors, trustees, or members of",
+                        "end_quote": "exempted from taxation under Federal Income Tax Code Section 501(c)(3), (c)(6), or (c)(12)."
+                    }
                 }
             }
         },
@@ -1371,13 +1397,13 @@
             },
             "link_status": "section_missing",
             "link_status_detail": "The page loads but no longer displays the cited section.",
-            "link_checked_at": "2026-10-13T10:04:02-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "78a4a9ca3b24456a2b245243d829c169db87098c6e68e51d8526dc5f7b646188",
             "link_url_status": {
                 "https://www.scag.gov/wp-content/uploads/2016/02/Davis-T.-OS-9885-FINAL-Opinion-1-26-2016-00852084xD2C78.pdf": {
                     "status": "section_missing",
                     "detail": "The page loads but no longer displays the cited section.",
-                    "checked_at": "2026-10-13T10:04:46-07:00"
+                    "checked_at": "2026-10-13T11:23:44-07:00"
                 }
             },
             "admission_rejected_reason": "",
@@ -1401,14 +1427,17 @@
             "authority_tier": "official",
             "excerpt_anchors": {
                 "https://www.scag.gov/wp-content/uploads/2016/02/Davis-T.-OS-9885-FINAL-Opinion-1-26-2016-00852084xD2C78.pdf": {
-                    "version": 1,
-                    "token": "33-31-1601",
-                    "model": "claude-haiku-5",
-                    "at": "2026-10-13T10:04:46-07:00",
-                    "page_kind": "section_text",
-                    "version_note": "Only one version appears: the text is quoted in a January 26, 2016 Attorney General opinion letter, not a current code page. It may not reflect amendments in force on October 13, 2026.",
-                    "status": "unverified",
-                    "retry_after": "2027-01-11T09:04:41-08:00"
+                    "33-31-1601": {
+                        "version": 1,
+                        "token": "33-31-1601",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T11:17:32-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version appears: the text quoted in a January 26, 2016 Attorney General opinion letter, which is not the current codified text. It is the version quoted in the letter, so it may differ from the statute in force on October 13, 2026.",
+                        "notes": "The page is an AG opinion letter that quotes \u00a7 33-31-1601 in full, subsections (a) through (e)(1)-(7); the quotes mark the start of (a) and the end of (e)(7).",
+                        "status": "unverified",
+                        "retry_after": "2027-01-11T10:17:26-08:00"
+                    }
                 }
             },
             "reader_flip": {
@@ -1438,7 +1467,7 @@
             "citation": "S.C. Code Ann. \u00a7 33-31-701(g) (South Carolina Nonprofit Corporation Act of 1994, as amended)",
             "url": "https://www.scstatehouse.gov/code/t33c031.php",
             "last_verified": "2026-09-29T13:45:10-07:00",
-            "last_change_check": "2026-10-13T10:04:02-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "adccb9d3618efbe6279145acebe4bec43e4955b4b28795cc1eead6ff4447e22a",
             "notes": "Most South Carolina HOAs are organized as nonprofit corporations and are therefore governed by the South Carolina Nonprofit Corporation Act of 1994 for corporate-governance matters such as meeting format; the standalone SC Homeowners Association Act (Title 27, Ch. 30) does not itself address virtual/hybrid meetings. Section 33-31-701(g), as amended in 2023 (H.4049), provides that <cite index=\"11-2\">if authorized by the board of directors, and subject to the guidelines and procedures the board of directors may adopt, members not physically present at annual or regular membership meetings may, by means of remote communication: (1) participate in an annual or regular membership meeting; (2) be deemed present in person and vote at an annual or regular membership meeting, whether such meeting is to be held at a designated place or solely by means of remote communication, provided that the corporation implements reasonable measures to verify that each person deemed present and permitted to vote at the annual or regular membership meeting is a member of the corporation or proxy holder.</cite> A related provision, Section 33-31-820(c), separately allows directors to participate in board meetings by any means of communication by which all directors can hear each other simultaneously, deeming them present in person, per <cite index=\"10-5,10-6\">(c) Unless the articles or bylaws provide otherwise, a board may permit any or all directors to participate in a regular or special meeting by, or conduct the meeting through the use of, any means of communication by which all directors participating may hear each other simultaneously during the meeting. A director participating in a meeting by this means is deemed to be present in person at the meeting.</cite> The official scstatehouse.gov page displays the full chapter text (including \u00a733-31-701) rather than a single-section URL, but is the authoritative government source; the citation above also derives from a South Carolina legal-update source confirming that <cite index=\"14-9\">the South Carolina Legislature also amended the South Carolina Nonprofit Corporation Act of 1994 to allow for a virtual meeting of members of SC-chartered nonprofit corporations</cite>. Applicability depends on the association being organized under the Nonprofit Corporation Act rather than solely under the HOA Act; associations should confirm entity type and that their bylaws do not restrict remote participation.",
@@ -1474,13 +1503,13 @@
                         "page_age": "",
                         "excerpt_chars": 2033,
                         "excerpt_opening": "SECTION 33-31-701. Annual and regular meetings. (a) A corporation with members shall hold a membership meeting annually at a time stated in or fixed in accordance with the bylaws. (b) A corporation with members may hold regular membership meetings at the times stated in or fixed in accordance with the bylaws. (c) Annual and regular membership meetings may be held in or out of this State at the pla",
-                        "last_change_check": "2026-10-13T10:04:02-07:00",
-                        "excerpt_method": "ai_reader_v1",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
-                            "at": "2026-10-13T10:04:02-07:00",
-                            "from_method": "code",
-                            "to_method": "ai_reader_v1",
-                            "previous_content_hash": "adccb9d3618efbe6279145acebe4bec43e4955b4b28795cc1eead6ff4447e22a"
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "fc662d4e861af4f48c9ee477376cb5c574a7899f2554e4aeb1c31a74f0c9eba7"
                         }
                     },
                     "candidates": [
@@ -1496,13 +1525,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T10:04:02-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "fc662d4e861af4f48c9ee477376cb5c574a7899f2554e4aeb1c31a74f0c9eba7",
             "link_url_status": {
                 "https://www.scstatehouse.gov/code/t33c031.php": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T10:04:50-07:00"
+                    "checked_at": "2026-10-13T11:23:44-07:00"
                 }
             },
             "admission_rejected_reason": "",
@@ -1526,15 +1555,18 @@
             "authority_tier": "official",
             "excerpt_anchors": {
                 "https://www.scstatehouse.gov/code/t33c031.php": {
-                    "version": 1,
-                    "token": "33-31-701",
-                    "model": "claude-haiku-5",
-                    "at": "2026-10-13T10:04:50-07:00",
-                    "page_kind": "section_text",
-                    "version_note": "Only one version is printed. It includes subsection (g), added by 2023 Act No. 68, effective May 19, 2023, so it is the version in force on October 13, 2026.",
-                    "status": "located",
-                    "start_quote": "SECTION 33-31-701. Annual and regular meetings.",
-                    "end_quote": "the annual or regular membership meeting is a member of the corporation or proxy holder."
+                    "33-31-701": {
+                        "checked_at": "2026-10-13T11:23:44-07:00",
+                        "version": 1,
+                        "token": "33-31-701",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:04:50-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version is printed. It includes subsection (g), added by 2023 Act No. 68, effective May 19, 2023, so it is the version in force on October 13, 2026.",
+                        "status": "located",
+                        "start_quote": "SECTION 33-31-701. Annual and regular meetings.",
+                        "end_quote": "the annual or regular membership meeting is a member of the corporation or proxy holder."
+                    }
                 }
             }
         }

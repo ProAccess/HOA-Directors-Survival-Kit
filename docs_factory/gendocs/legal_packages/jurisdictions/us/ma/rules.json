@@ -9,9 +9,7 @@
         {
             "citation": "M.G.L. c. 183A, \u00a7 12(d) (By-laws; additional provisions)",
             "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter140/Section183A",
-            "last_verified": "2026-10-08T20:28:15-07:00",
             "last_change_check": "2026-10-08T20:28:15-07:00",
-            "last_verified_method": "ai",
             "content_hash": "e20867ef8573206789a1fddc92d9ec400a4a3144ceaae56477dc634d76bd424d",
             "notes": "Massachusetts has no single section that sets out the full priority order of statute, declaration, bylaws and rules. Section 12(d) lets condominium by-laws contain other management and regulation provisions only if they are \"not inconsistent with this chapter and the master deed\". That puts the statute and the master deed above the by-laws, but it does not address rules and regulations. Other sections of c. 183A say the statute controls over the master deed, trust or by-laws in specific areas. Section 5(c) and \u00a7 6(a) do this, and so does \u00a7 23, which I saw only through the 2014 session law, not the codified text. I did not retrieve the Justia page for \u00a7 12 in full. Only a fragment appeared in the search result, so the alternate URL is lower-confidence. c. 183A covers condominiums only. Other association types, such as planned communities, have no comparable statute. On 2026-10-08 its subjects were moved to source [2], which cites the same section.",
             "topic_keys": [
@@ -125,19 +123,17 @@
                     ]
                 }
             },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T19:21:30-07:00",
+            "link_status": "section_missing",
+            "link_status_detail": "The page loads but no longer displays the cited section.",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "e20867ef8573206789a1fddc92d9ec400a4a3144ceaae56477dc634d76bd424d",
             "link_url_status": {
                 "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter140/Section183A": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T19:21:31-07:00"
+                    "status": "section_missing",
+                    "detail": "The page loads but no longer displays the cited section.",
+                    "checked_at": "2026-10-13T11:22:43-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. A replacement search was run for this subject and confirmed nothing, so the source was rejected rather than left standing as authority.",
             "admission_rejected_at": "2026-09-30T20:58:59-07:00",
             "admission_rejected_by": "auto_repair",
@@ -160,14 +156,34 @@
             },
             "admission_replaced": null,
             "folded_into": 2,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "reader_flip": {
+                "at": "2026-10-13T10:32:08-07:00",
+                "host": "malegislature.gov",
+                "status": "section_missing",
+                "detail": "The page loads but no longer displays the cited section.",
+                "prior": {
+                    "link_status": "ok",
+                    "link_status_detail": "Cited section is still displayed on this page.",
+                    "link_checked_at": "2026-10-02T19:21:30-07:00",
+                    "link_url_status": {
+                        "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter140/Section183A": {
+                            "status": "ok",
+                            "detail": "Cited section is still displayed on this page.",
+                            "checked_at": "2026-10-02T19:21:31-07:00"
+                        }
+                    },
+                    "link_content_hash": "e20867ef8573206789a1fddc92d9ec400a4a3144ceaae56477dc634d76bd424d",
+                    "last_verified": "2026-10-08T20:28:15-07:00",
+                    "last_verified_method": "ai",
+                    "citation": "M.G.L. c. 183A, \u00a7 12(d) (By-laws; additional provisions)"
+                }
+            }
         },
         {
             "citation": "M.G.L. c. 180, \u00a7 6C (Directors, officers or incorporators; good faith performance of duties; liability)",
             "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6/Section180",
-            "last_verified": "2026-10-08T20:28:15-07:00",
             "last_change_check": "2026-10-08T20:28:15-07:00",
-            "last_verified_method": "ai",
             "content_hash": "4d514166f849aa8345635c87b77f52e549dbc7ba06e96364fd400a8184897a1b",
             "notes": "The retrieved page for \u00a7 6C sets the standard for directors, officers and incorporators of Chapter 180 nonprofit corporations. They must act in good faith, in a manner they reasonably believe is in the corporation's best interests, and with the care of an ordinarily prudent person in a like position. They may rely on information from officers, employees, counsel, accountants and board committees, subject to a limit on that reliance. The section also says a person who acts in compliance with it is not liable for performing those duties. The page text I retrieved was truncated in the reliance paragraph, so I did not see the full limit. The statute does not use the phrase 'business judgment rule.' It applies to an HOA only if the HOA is organized as a c. 180 corporation. Condominium associations are governed by c. 183A, which I did not retrieve. Associations organized under other laws, such as c. 156D business corporations or trusts, are not covered by this section.",
             "topic_keys": [
@@ -298,19 +314,17 @@
                     ]
                 }
             },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T20:55:18-07:00",
+            "link_status": "section_missing",
+            "link_status_detail": "The page loads but no longer displays the cited section.",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "4d514166f849aa8345635c87b77f52e549dbc7ba06e96364fd400a8184897a1b",
             "link_url_status": {
                 "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6/Section180": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T20:55:18-07:00"
+                    "status": "section_missing",
+                    "detail": "The page loads but no longer displays the cited section.",
+                    "checked_at": "2026-10-13T11:22:44-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "This source was filed under subjects its own text had never been checked against. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: \u00a7 180 (its own text does not address fiduciary/business_judgment, fiduciary/due_diligence). No cited section addresses fiduciary/business_judgment, fiduciary/due_diligence, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-30T20:58:41-07:00",
             "admission_rejected_by": "auto_split",
@@ -334,14 +348,34 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "reader_flip": {
+                "at": "2026-10-13T10:32:08-07:00",
+                "host": "malegislature.gov",
+                "status": "section_missing",
+                "detail": "The page loads but no longer displays the cited section.",
+                "prior": {
+                    "link_status": "ok",
+                    "link_status_detail": "Cited section is still displayed on this page.",
+                    "link_checked_at": "2026-09-30T20:55:18-07:00",
+                    "link_url_status": {
+                        "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6/Section180": {
+                            "status": "ok",
+                            "detail": "Cited section is still displayed on this page.",
+                            "checked_at": "2026-09-30T20:55:18-07:00"
+                        }
+                    },
+                    "link_content_hash": "4d514166f849aa8345635c87b77f52e549dbc7ba06e96364fd400a8184897a1b",
+                    "last_verified": "2026-10-08T20:28:15-07:00",
+                    "last_verified_method": "ai",
+                    "citation": "M.G.L. c. 180, \u00a7 6C (Directors, officers or incorporators; good faith performance of duties; liability)"
+                }
+            }
         },
         {
             "citation": "Mass. Gen. Laws ch. 183A, \u00a7 12(d) (By-laws; additional provisions)",
             "url": "https://malegislature.gov/Laws/GeneralLaws/Chapter183A/Section12",
-            "last_verified": "2026-10-08T20:28:15-07:00",
             "last_change_check": "2026-10-08T20:28:15-07:00",
-            "last_verified_method": "ai",
             "content_hash": "cbf1bfd48c159f770c6be82997a31cd90ce1440c0a694285ed82d96932909483",
             "notes": "The retrieved page says condominium by-laws may contain other management and regulation provisions only if they are 'not inconsistent with this chapter and the master deed'. That puts the statute above the master deed (the CC&R equivalent), and the master deed above the by-laws. The page does not mention administrative rules. Section 11(d) only says the by-laws must set out the method for adopting and amending rules. I found no single Massachusetts section that sets out the full order of statutes, master deed, by-laws and rules, so this covers only part of the topic. Sections 5 and 23 of ch. 183A also say the chapter controls over the master deed, trust or by-laws, but only for those sections' own subjects. I did not retrieve \u00a7 4, which may address compliance with by-laws and rules.",
             "topic_keys": [
@@ -391,19 +425,17 @@
                     ]
                 }
             },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-08T19:34:44-07:00",
+            "link_status": "no_section_token",
+            "link_status_detail": "This citation carries no section number, so the page cannot be screened automatically.",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "cbf1bfd48c159f770c6be82997a31cd90ce1440c0a694285ed82d96932909483",
             "link_url_status": {
                 "https://malegislature.gov/Laws/GeneralLaws/Chapter183A/Section12": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-08T19:34:45-07:00"
+                    "status": "no_section_token",
+                    "detail": "This citation carries no section number, so the page cannot be screened automatically.",
+                    "checked_at": "2026-10-13T11:22:44-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -428,7 +460,7 @@
             "citation": "M.G.L. c. 183A, \u00a7 6",
             "url": "https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter183A/Section6",
             "last_verified": "2026-10-08T20:28:15-07:00",
-            "last_change_check": "2026-10-08T20:28:15-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "a18da0cd9e3e2ff3797c8807aff9701337aa983c0a489bbaf227ec3522c6d810",
             "notes": "Found from the contents list at malegislature.gov, then the section's own page.",
@@ -453,7 +485,7 @@
                     "verification": {
                         "verified_at": "2026-10-08T19:09:14-07:00",
                         "verified_url": "https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter183A/Section6",
-                        "content_hash": "a18da0cd9e3e2ff3797c8807aff9701337aa983c0a489bbaf227ec3522c6d810",
+                        "content_hash": "2f1b92e575e41060c3ef8119c20f67c55351e75476c411ad152cd4ad0851b88b",
                         "method": "document_read",
                         "authority_tier": "official",
                         "citation_claimed": "M.G.L. c. 183A, \u00a7 6",
@@ -462,11 +494,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 984,
+                        "excerpt_chars": 3999,
                         "excerpt_opening": "Section 6. (a) (i) Except as provided in paragraph (ii), all common expenses shall be assessed against all units either in accordance with their respective percentages of undivided interest in the common areas and facilities or, if stated in the master deed or an amendment thereto duly recorded in the approximate relation that the area of the unit bears to the aggregate area of all the units, whic",
                         "topic_match": "yes",
                         "topic_match_reason": "M.G.L. c. 183A, \u00a7 6 addresses how common expenses are assessed against units, the lien for unpaid assessments, and the requirement that assessments be made at least annually based on an adopted budget, which covers the purpose and general basis of assessments. The fetched text does not discuss notic",
-                        "last_change_check": "2026-10-08T19:34:44-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "2f1b92e575e41060c3ef8119c20f67c55351e75476c411ad152cd4ad0851b88b"
+                        }
                     },
                     "candidates": []
                 },
@@ -483,7 +522,7 @@
                     "verification": {
                         "verified_at": "2026-10-08T19:09:14-07:00",
                         "verified_url": "https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter183A/Section6",
-                        "content_hash": "a18da0cd9e3e2ff3797c8807aff9701337aa983c0a489bbaf227ec3522c6d810",
+                        "content_hash": "2f1b92e575e41060c3ef8119c20f67c55351e75476c411ad152cd4ad0851b88b",
                         "method": "document_read",
                         "authority_tier": "official",
                         "citation_claimed": "M.G.L. c. 183A, \u00a7 6",
@@ -492,28 +531,33 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 984,
+                        "excerpt_chars": 3999,
                         "excerpt_opening": "Section 6. (a) (i) Except as provided in paragraph (ii), all common expenses shall be assessed against all units either in accordance with their respective percentages of undivided interest in the common areas and facilities or, if stated in the master deed or an amendment thereto duly recorded in the approximate relation that the area of the unit bears to the aggregate area of all the units, whic",
                         "topic_match": "yes",
                         "topic_match_reason": "M.G.L. c. 183A, \u00a7 6(a) covers how common expense assessments are levied against units, the lien for unpaid assessments, and the requirement that assessments be made at least annually based on an adopted budget. This is the authority and process for regular assessments. The excerpt sets no dues-incre",
-                        "last_change_check": "2026-10-08T19:34:44-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "2f1b92e575e41060c3ef8119c20f67c55351e75476c411ad152cd4ad0851b88b"
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-08T19:34:44-07:00",
-            "link_content_hash": "a18da0cd9e3e2ff3797c8807aff9701337aa983c0a489bbaf227ec3522c6d810",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "2f1b92e575e41060c3ef8119c20f67c55351e75476c411ad152cd4ad0851b88b",
             "link_url_status": {
                 "https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter183A/Section6": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-08T19:34:46-07:00"
+                    "checked_at": "2026-10-13T11:22:45-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -537,13 +581,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter183A/Section6": {
+                    "6": {
+                        "checked_at": "2026-10-13T11:22:45-07:00",
+                        "version": 1,
+                        "token": "6",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:40:52-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of Section 6 appears on the page, so it is treated as the version in force on October 13, 2026.",
+                        "notes": "The page prints the full operative text of c. 183A, \u00a7 6 (subsections (a) through (d)) with no other version shown.",
+                        "status": "located",
+                        "start_quote": "Section 6. (a) (i) Except as provided in paragraph (ii), all common expenses shall be assessed",
+                        "end_quote": "has given the organization notice of its intention to foreclose a mortgage upon the unit."
+                    }
+                }
+            }
         },
         {
             "citation": "M.G.L. c. 183A, \u00a7 11",
             "url": "https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter183A/Section11",
             "last_verified": "2026-10-08T20:28:15-07:00",
-            "last_change_check": "2026-10-08T20:28:15-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "a66cbb2ac186a7b68cbdcdacd56df18a9e71c4ef3200e0e628bd7d704d9a2757",
             "notes": "Found from the contents list at malegislature.gov, then the section's own page.",
@@ -567,7 +628,7 @@
                     "verification": {
                         "verified_at": "2026-10-08T19:09:14-07:00",
                         "verified_url": "https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter183A/Section11",
-                        "content_hash": "a66cbb2ac186a7b68cbdcdacd56df18a9e71c4ef3200e0e628bd7d704d9a2757",
+                        "content_hash": "a9cbf4d8837fb82ab5cbefc48eae483a3f8c88fb824223149aa62c7ba9907472",
                         "method": "document_read",
                         "authority_tier": "official",
                         "citation_claimed": "M.G.L. c. 183A, \u00a7 11",
@@ -576,28 +637,33 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 2667,
+                        "excerpt_chars": 1069,
                         "excerpt_opening": "Section 11. In addition to other provisions required or permitted by law, the by-laws of the organization of unit owners shall provide at all times for at least the following:- (a) The method of providing for the necessary work of maintenance, repair and replacement of the common areas and facilities and payments therefor, including the method of approving payment vouchers. (b) The manner of colle",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 11(d) of M.G.L. c. 183A requires condominium by-laws to provide the method of adopting and amending administrative rules and regulations governing operation and use of common areas, which directly addresses procedures for adopting or amending operating rules.",
-                        "last_change_check": "2026-10-08T19:34:44-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "a9cbf4d8837fb82ab5cbefc48eae483a3f8c88fb824223149aa62c7ba9907472"
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-08T19:34:44-07:00",
-            "link_content_hash": "a66cbb2ac186a7b68cbdcdacd56df18a9e71c4ef3200e0e628bd7d704d9a2757",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "a9cbf4d8837fb82ab5cbefc48eae483a3f8c88fb824223149aa62c7ba9907472",
             "link_url_status": {
                 "https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter183A/Section11": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-08T19:34:46-07:00"
+                    "checked_at": "2026-10-13T11:22:45-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -616,13 +682,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter183A/Section11": {
+                    "11": {
+                        "checked_at": "2026-10-13T11:22:45-07:00",
+                        "version": 1,
+                        "token": "11",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:40:56-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of Section 11 appears on the page, so it is the version in force on October 13, 2026.",
+                        "notes": "The page prints the full text of M.G.L. c. 183A, \u00a7 11 (by-laws; mandatory provisions), clauses (a) through (e).",
+                        "status": "located",
+                        "start_quote": "Section 11. In addition to other provisions required or permitted by law, the by-laws",
+                        "end_quote": "of the common areas and facilities by the several unit owners."
+                    }
+                }
+            }
         },
         {
             "citation": "M.G.L. c. 183A, \u00a7 23",
             "url": "https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter183A/Section23",
             "last_verified": "2026-10-08T20:28:15-07:00",
-            "last_change_check": "2026-10-08T20:28:15-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "e9f0580d615740a513def9981586d3dc13f64137c37163879d56233e9d745e89",
             "notes": "Found from the contents list at malegislature.gov, then the section's own page.",
@@ -659,24 +742,29 @@
                         "excerpt_opening": "Section 23. Where the master deed, declaration of trust or bylaws of a condominium submitted under this chapter requires the consent of mortgagees prior to amending said deed, trust or bylaws, consent shall be deemed given if the following conditions are satisfied: (i) written notice of the proposed amendment to the master deed, declaration of trust or bylaws, was provided to each mortgagee who ho",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 23 sets a procedural requirement (notice to first mortgagees by first class and certified mail, with deemed consent after 60 days) for amending a condominium's master deed, trust, or bylaws. That is an amendment procedure for governing documents. It does not cover operating rules specificall",
-                        "last_change_check": "2026-10-08T19:34:44-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "e9f0580d615740a513def9981586d3dc13f64137c37163879d56233e9d745e89"
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-08T19:34:44-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "e9f0580d615740a513def9981586d3dc13f64137c37163879d56233e9d745e89",
             "link_url_status": {
                 "https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter183A/Section23": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-08T19:34:47-07:00"
+                    "checked_at": "2026-10-13T11:22:46-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -695,13 +783,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter183A/Section23": {
+                    "23": {
+                        "checked_at": "2026-10-13T11:22:46-07:00",
+                        "version": 1,
+                        "token": "23",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:41:00-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "The page prints only one version of Section 23, so that version is used.",
+                        "notes": "The page contains the full operative text of M.G.L. c. 183A, \u00a7 23 on prior mortgagee consent to amendments.",
+                        "status": "located",
+                        "start_quote": "Section 23. Where the master deed, declaration of trust or bylaws of a condominium",
+                        "end_quote": "or other governing documents of the condominium, this section shall control."
+                    }
+                }
+            }
         },
         {
             "citation": "M.G.L. c. 183A, \u00a7 13",
             "url": "https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter183A/Section13",
             "last_verified": "2026-10-08T20:28:15-07:00",
-            "last_change_check": "2026-10-08T20:28:15-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "90e4f4d8cf80a8dbab0d9302b7671c2de04a3c2d66d576d61cdec0f4087d6f1f",
             "notes": "Found from the contents list at malegislature.gov, then the section's own page.",
@@ -738,24 +843,29 @@
                         "excerpt_opening": "Section 13. All claims involving the common areas and facilities shall be brought against the organization of unit owners, and all attachments and executions related to such claims shall be made only against common funds or property held by the organization of unit owners and not against the common areas and facilities themselves other than the leasehold of any lease included therein. After such c",
                         "topic_match": "yes",
                         "topic_match_reason": "M.G.L. c. 183A, \u00a7 13 addresses liability exposure: claims over common areas go against the unit owners' organization, with individual owners liable only after common funds are exhausted and capped at their percentage interest. This covers owner liability risk, though it does not mention D&O insuranc",
-                        "last_change_check": "2026-10-08T19:34:44-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "90e4f4d8cf80a8dbab0d9302b7671c2de04a3c2d66d576d61cdec0f4087d6f1f"
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-08T19:34:44-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "90e4f4d8cf80a8dbab0d9302b7671c2de04a3c2d66d576d61cdec0f4087d6f1f",
             "link_url_status": {
                 "https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter183A/Section13": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-08T19:34:47-07:00"
+                    "checked_at": "2026-10-13T11:22:46-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -774,13 +884,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter183A/Section13": {
+                    "13": {
+                        "checked_at": "2026-10-13T11:22:46-07:00",
+                        "version": 1,
+                        "token": "13",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:41:04-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of Section 13 is printed on the page, so it is taken as the version in force on October 13, 2026.",
+                        "notes": "The page prints the full operative text of M.G.L. c. 183A, \u00a7 13 on claims involving common areas and facilities.",
+                        "status": "located",
+                        "start_quote": "Section 13. All claims involving the common areas and facilities shall be brought",
+                        "end_quote": "percentage interest in the common areas and facilities times the balance due."
+                    }
+                }
+            }
         },
         {
             "citation": "M.G.L. c. 183A, \u00a7 24",
             "url": "https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter183A/Section24",
             "last_verified": "2026-10-08T20:28:15-07:00",
-            "last_change_check": "2026-10-08T20:28:15-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "1c14a6a78428d21cff4b115b09f9f9ac3494cf9f72dc67d626387b4c532adc0e",
             "notes": "Found from the contents list at malegislature.gov, then the section's own page.",
@@ -804,7 +931,7 @@
                     "verification": {
                         "verified_at": "2026-10-08T19:09:14-07:00",
                         "verified_url": "https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter183A/Section24",
-                        "content_hash": "1c14a6a78428d21cff4b115b09f9f9ac3494cf9f72dc67d626387b4c532adc0e",
+                        "content_hash": "613c34b9ca00de1eb252c85af9eab94fb0338ff6111e5cfe0a6937a70cd25db5",
                         "method": "document_read",
                         "authority_tier": "official",
                         "citation_claimed": "M.G.L. c. 183A, \u00a7 24",
@@ -813,28 +940,33 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 735,
+                        "excerpt_chars": 2060,
                         "excerpt_opening": "Section 24. (a) Notwithstanding any provisions in a master deed, declaration of trust or by-laws of a condominium submitted pursuant to this chapter to the contrary, the governing body of the organization of unit owners may conduct regularly scheduled or special meetings by telephonic or video conference call or other interactive electronic communication process; provided, however, that all partic",
                         "topic_match": "yes",
                         "topic_match_reason": "The fetched section authorizes the condominium governing body to hold regular or special meetings by telephone, video conference, or other interactive electronic means, requires simultaneous communication, and counts electronic presence toward quorum, which directly addresses virtual meeting authori",
-                        "last_change_check": "2026-10-08T19:34:44-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "613c34b9ca00de1eb252c85af9eab94fb0338ff6111e5cfe0a6937a70cd25db5"
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-08T19:34:44-07:00",
-            "link_content_hash": "1c14a6a78428d21cff4b115b09f9f9ac3494cf9f72dc67d626387b4c532adc0e",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "613c34b9ca00de1eb252c85af9eab94fb0338ff6111e5cfe0a6937a70cd25db5",
             "link_url_status": {
                 "https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter183A/Section24": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-08T19:34:48-07:00"
+                    "checked_at": "2026-10-13T11:22:47-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -853,13 +985,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter183A/Section24": {
+                    "24": {
+                        "checked_at": "2026-10-13T11:22:47-07:00",
+                        "version": 1,
+                        "token": "24",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:41:08-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "The page shows a single version of Section 24 with no alternative or effective-date text, so that version is used.",
+                        "notes": "The full operative text of subsections (a) through (c) appears on the page, and the quotes are taken from its start and end.",
+                        "status": "located",
+                        "start_quote": "Section 24. (a) Notwithstanding any provisions in a master deed, declaration of trust",
+                        "end_quote": "electronically submit their signatures or written consent as determined by the governing body."
+                    }
+                }
+            }
         },
         {
             "citation": "M.G.L. c. 180, \u00a7 6C",
             "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter180/Section6C",
             "last_verified": "2026-10-08T20:28:15-07:00",
-            "last_change_check": "2026-10-08T20:28:15-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "abd00a22271c3401061ca29a8abf0327872c8ef4f8ea199cec69ff0242e5b70a",
             "notes": "Found from the contents list at malegislature.gov, then the section's own page.",
@@ -898,7 +1047,14 @@
                         "excerpt_opening": "Section 6C. A director, officer or incorporator of a corporation shall perform his duties as such, including, in the case of a director, his duties as a member of a committee of the board upon which he may serve, in good faith and in a manner he reasonably believes to be in the best interests of the corporation, and with such care as an ordinarily prudent person in a like position with respect to ",
                         "topic_match": "yes",
                         "topic_match_reason": "M.G.L. c. 180, \u00a7 6C sets the standard of conduct for directors and officers of Massachusetts nonprofit corporations: good faith, a reasonable belief that the action serves the corporation's best interests, and the care of an ordinarily prudent person in a like position. It also covers reliance on ot",
-                        "last_change_check": "2026-10-08T19:34:44-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "abd00a22271c3401061ca29a8abf0327872c8ef4f8ea199cec69ff0242e5b70a"
+                        }
                     },
                     "candidates": []
                 },
@@ -928,7 +1084,14 @@
                         "excerpt_opening": "Section 6C. A director, officer or incorporator of a corporation shall perform his duties as such, including, in the case of a director, his duties as a member of a committee of the board upon which he may serve, in good faith and in a manner he reasonably believes to be in the best interests of the corporation, and with such care as an ordinarily prudent person in a like position with respect to ",
                         "topic_match": "yes",
                         "topic_match_reason": "M.G.L. c. 180, \u00a7 6C sets the standard of conduct for nonprofit corporation directors and officers: good faith, reasonable belief in the corporation's best interests, and ordinary prudence. It permits reliance on officers, counsel, accountants and committees, and provides that no liability attaches f",
-                        "last_change_check": "2026-10-08T19:34:44-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "abd00a22271c3401061ca29a8abf0327872c8ef4f8ea199cec69ff0242e5b70a"
+                        }
                     },
                     "candidates": []
                 },
@@ -958,24 +1121,29 @@
                         "excerpt_opening": "Section 6C. A director, officer or incorporator of a corporation shall perform his duties as such, including, in the case of a director, his duties as a member of a committee of the board upon which he may serve, in good faith and in a manner he reasonably believes to be in the best interests of the corporation, and with such care as an ordinarily prudent person in a like position with respect to ",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 6C sets a standard of care (ordinarily prudent person) for directors and officers and addresses reliance on information, reports, and experts, but not reliance that is unwarranted given known facts. This directly covers the duty to be informed and make informed decisions.",
-                        "last_change_check": "2026-10-08T19:34:44-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "abd00a22271c3401061ca29a8abf0327872c8ef4f8ea199cec69ff0242e5b70a"
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-08T19:34:44-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "abd00a22271c3401061ca29a8abf0327872c8ef4f8ea199cec69ff0242e5b70a",
             "link_url_status": {
                 "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter180/Section6C": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-08T19:34:48-07:00"
+                    "checked_at": "2026-10-13T11:22:48-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -999,13 +1167,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter180/Section6C": {
+                    "6C": {
+                        "checked_at": "2026-10-13T11:22:48-07:00",
+                        "version": 1,
+                        "token": "6C",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:41:11-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "The page prints only one version of Section 6C, so no version choice was needed.",
+                        "notes": "The page holds the full operative text of M.G.L. c. 180, \u00a7 6C, followed by unrelated site navigation.",
+                        "status": "located",
+                        "start_quote": "Section 6C. A director, officer or incorporator of a corporation shall perform his duties",
+                        "end_quote": "liable for the performance of his duties if he acts in compliance with this section."
+                    }
+                }
+            }
         },
         {
             "citation": "M.G.L. c. 180, \u00a7 19",
             "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter180/Section19",
             "last_verified": "2026-10-08T20:28:15-07:00",
-            "last_change_check": "2026-10-08T20:28:15-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "4c48f55a0be1007ff4057f5ad4b42bc17f7b59c4a23987074059a15d0fdd2298",
             "notes": "Found from the contents list at malegislature.gov, then the section's own page.",
@@ -1042,24 +1227,29 @@
                         "excerpt_opening": "Section 19. No fine or notice of intention to impose a fine by any union or any other association, incorporated or unincorporated, or by any authorized representative thereof, upon any member, according to the rules to which such member has agreed to conform, shall be held to be unlawful or coercive as to such member or as to any other person; provided, that such fine is reasonable in amount and i",
                         "topic_match": "yes",
                         "topic_match_reason": "M.G.L. c. 180, \u00a7 19 provides that fines imposed by an association on its members under rules they agreed to are not unlawful or coercive provided the fine is reasonable in amount and for a legal purpose. This is a statutory limit on fine amounts, though it sets a general reasonableness standard rath",
-                        "last_change_check": "2026-10-08T19:34:44-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "4c48f55a0be1007ff4057f5ad4b42bc17f7b59c4a23987074059a15d0fdd2298"
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-08T19:34:44-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "4c48f55a0be1007ff4057f5ad4b42bc17f7b59c4a23987074059a15d0fdd2298",
             "link_url_status": {
                 "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter180/Section19": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-08T19:34:49-07:00"
+                    "checked_at": "2026-10-13T11:22:48-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1078,13 +1268,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter180/Section19": {
+                    "19": {
+                        "checked_at": "2026-10-13T11:22:48-07:00",
+                        "version": 1,
+                        "token": "19",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:41:15-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of Section 19 is printed, and the page is dated October 13, 2026, so that text is the version in force.",
+                        "notes": "The page prints the full operative text of M.G.L. c. 180, \u00a7 19 on fines imposed on union members.",
+                        "status": "located",
+                        "start_quote": "Section 19. No fine or notice of intention to impose a fine by any union",
+                        "end_quote": "provided, that such fine is reasonable in amount and is for a legal purpose."
+                    }
+                }
+            }
         },
         {
             "citation": "M.G.L. c. 183A, \u00a7 10A (Installation of electric vehicle supply equipment)",
             "url": "https://malegislature.gov/Laws/GeneralLaws/Chapter183A/Section10A",
             "last_verified": "2026-10-08T20:28:15-07:00",
-            "last_change_check": "2026-10-08T20:28:15-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "05fb842e9f4f7cf00f4e85488c4046e644ad3e076e18f20663fe7ec26592de6a",
             "notes": "Massachusetts has no general statute setting a decision deadline for condominium or HOA architectural review. The nearest provision is c. 183A, \u00a7 10A, which covers only applications to install electric vehicle supply equipment. Under it, approval or denial must be in writing. An application not denied in writing within 60 days of receipt is deemed approved, unless the delay results from a reasonable request for additional information. The section also says an EV application is processed like an architectural modification application when the association requires both, and that it must not be willfully avoided or delayed. The retrieved page text was fragmentary. The section applies to condominiums under c. 183A. I found no statutory timeframe for other architectural applications, and any such deadline would come from the governing documents. I did not retrieve any official source for non-condominium HOAs.",
@@ -1109,7 +1316,7 @@
                     "verification": {
                         "verified_at": "2026-10-08T19:27:04-07:00",
                         "verified_url": "https://malegislature.gov/Laws/GeneralLaws/Chapter183A/Section10A",
-                        "content_hash": "05fb842e9f4f7cf00f4e85488c4046e644ad3e076e18f20663fe7ec26592de6a",
+                        "content_hash": "14f47ecd40846522f01e8af11465565a3c6fe8eaa26a37a8de933fcdeb3052c7",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "M.G.L. c. 183A, \u00a7 10A (Installation of electric vehicle supply equipment)",
@@ -1122,7 +1329,14 @@
                         "excerpt_opening": "Section 10A. (a) As used in this section, the following words shall have the following meanings unless the context clearly requires otherwise:- ''Association'', a condominium association, homeowners' association, community association, cooperative, trust or other nongovernmental entity with covenants, by-laws and administrative provisions with which the compliance of a homeowner or unit owner is r",
                         "topic_match": "uncertain",
                         "topic_match_reason": "",
-                        "last_change_check": "2026-10-08T19:34:44-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "14f47ecd40846522f01e8af11465565a3c6fe8eaa26a37a8de933fcdeb3052c7"
+                        }
                     },
                     "candidates": [
                         {
@@ -1137,17 +1351,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-08T19:34:44-07:00",
-            "link_content_hash": "05fb842e9f4f7cf00f4e85488c4046e644ad3e076e18f20663fe7ec26592de6a",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "14f47ecd40846522f01e8af11465565a3c6fe8eaa26a37a8de933fcdeb3052c7",
             "link_url_status": {
                 "https://malegislature.gov/Laws/GeneralLaws/Chapter183A/Section10A": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-08T19:34:50-07:00"
+                    "checked_at": "2026-10-13T11:22:49-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1166,14 +1378,29 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://malegislature.gov/Laws/GeneralLaws/Chapter183A/Section10A": {
+                    "10A": {
+                        "checked_at": "2026-10-13T11:22:49-07:00",
+                        "version": 1,
+                        "token": "10A",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:41:19-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of Section 10A is printed on the page, so it is the version in force on October 13, 2026.",
+                        "notes": "The page prints the full text of Section 10A, subsections (a) through (g), with no effective-date variants.",
+                        "status": "located",
+                        "start_quote": "Section 10A. (a) As used in this section, the following words shall have",
+                        "end_quote": "housing and livable communities may promulgate regulations as necessary to implement this section."
+                    }
+                }
+            }
         },
         {
             "citation": "Mass. Gen. Laws ch. 183A, \u00a7 6 (Common profits and expenses; lien)",
             "url": "https://malegislature.gov/Laws/GeneralLaws/Chapter183A/Section6",
-            "last_verified": "2026-10-08T20:28:15-07:00",
             "last_change_check": "2026-10-08T20:28:15-07:00",
-            "last_verified_method": "ai",
             "content_hash": "a18da0cd9e3e2ff3797c8807aff9701337aa983c0a489bbaf227ec3522c6d810",
             "notes": "Section 6 covers how common expenses are assessed. They are allocated by percentage interest or by unit area. Assessments must be made at least annually, based on a budget adopted at least annually. Section 6 also covers the lien that arises when an assessment becomes due, assessments against individual owners for violations or limited common areas, and delinquency notices to owners and mortgagees (subsection (c)). It does not set out a general requirement to give owners notice of each assessment or to state the purpose of each assessment. Budget and notice procedures are left largely to the master deed, trust or by-laws. The pages I retrieved showed only part of the text, so I did not confirm the full subsection (c) notice wording. This applies to condominiums only; cooperatives fall under c. 157B.",
             "topic_keys": [
@@ -1263,19 +1490,17 @@
                     ]
                 }
             },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-08T19:34:44-07:00",
+            "link_status": "no_section_token",
+            "link_status_detail": "This citation carries no section number, so the page cannot be screened automatically.",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "a18da0cd9e3e2ff3797c8807aff9701337aa983c0a489bbaf227ec3522c6d810",
             "link_url_status": {
                 "https://malegislature.gov/Laws/GeneralLaws/Chapter183A/Section6": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-08T19:34:51-07:00"
+                    "status": "no_section_token",
+                    "detail": "This citation carries no section number, so the page cannot be screened automatically.",
+                    "checked_at": "2026-10-13T11:22:50-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1299,9 +1524,7 @@
         {
             "citation": "Mass. Gen. Laws ch. 183A, \u00a7 6(a)(i) (Common profits and expenses; lien)",
             "url": "https://malegislature.gov/Laws/GeneralLaws/Chapter183A/Section6",
-            "last_verified": "2026-10-08T20:28:15-07:00",
             "last_change_check": "2026-10-08T20:28:15-07:00",
-            "last_verified_method": "ai",
             "content_hash": "a18da0cd9e3e2ff3797c8807aff9701337aa983c0a489bbaf227ec3522c6d810",
             "notes": "Applies to condominiums only (ch. 183A). Massachusetts has no general HOA statute for non-condominium associations. Section 6(a)(i) says common expense assessments must be made at least annually, based on a budget adopted at least annually under the master deed, trust, or by-laws. It also gives the organization a lien for assessments. The pages I retrieved show no cap on assessment increases, no statutory member-vote trigger and no budget ratification requirement. Those matters are left to the master deed, trust and by-laws. The retrieved snippets of \u00a7 10 cover records and financial reports, not the assessment process.",
             "topic_keys": [
@@ -1351,19 +1574,17 @@
                     ]
                 }
             },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-08T19:34:44-07:00",
+            "link_status": "no_section_token",
+            "link_status_detail": "This citation carries no section number, so the page cannot be screened automatically.",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "a18da0cd9e3e2ff3797c8807aff9701337aa983c0a489bbaf227ec3522c6d810",
             "link_url_status": {
                 "https://malegislature.gov/Laws/GeneralLaws/Chapter183A/Section6": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-08T19:34:51-07:00"
+                    "status": "no_section_token",
+                    "detail": "This citation carries no section number, so the page cannot be screened automatically.",
+                    "checked_at": "2026-10-13T11:22:50-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1388,7 +1609,7 @@
             "citation": "M.G.L. c. 183A, \u00a7 10 (Corporation, trust or unincorporated association; owner's interest; powers and duties; management)",
             "url": "https://malegislature.gov/Laws/GeneralLaws/Chapter183A/Section10",
             "last_verified": "2026-10-08T20:28:15-07:00",
-            "last_change_check": "2026-10-08T20:28:15-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "4b8652c70cfd3b9976aa52b5cdb87254df34c7aef09832b4787e0f43b619b138",
             "notes": "Section 10 says a condominium is managed through a 'corporation, trust or unincorporated association' named in the master deed. Section 1 defines the 'organization of unit owners' as the corporation, trust or association used to manage the condominium. Massachusetts therefore allows several entity forms for condominium associations. It does not require a particular classification such as 'mutual benefit corporation'. If the association is incorporated, the corporate form is governed by other statutes (c. 156D or c. 180), which I did not retrieve. The mass.gov page is marked unofficial. I did not search for the cooperative-housing statute (c. 157B) or for non-condominium HOAs, which have no general statute.",
@@ -1415,7 +1636,7 @@
                     "verification": {
                         "verified_at": "2026-10-08T19:27:47-07:00",
                         "verified_url": "https://malegislature.gov/Laws/GeneralLaws/Chapter183A/Section10",
-                        "content_hash": "4b8652c70cfd3b9976aa52b5cdb87254df34c7aef09832b4787e0f43b619b138",
+                        "content_hash": "1af14544ea7888456681582372767a8f1701641871acb8a22384c574f90c5f9f",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "M.G.L. c. 183A, \u00a7 10 (Corporation, trust or unincorporated association; owner's interest; powers and duties; management)",
@@ -1424,11 +1645,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 527,
+                        "excerpt_chars": 4000,
                         "excerpt_opening": "Section 10. (a) Each unit owner shall have the same percentage interest in the corporation, trust or unincorporated association provided for in the master deed for the management and regulation of the condominium as his proportionate interest in the common areas and facilities. Such interest shall not be separated from ownership in the unit to which it appertains and shall be deemed conveyed or en",
                         "topic_match": "yes",
                         "topic_match_reason": "M.G.L. c. 183A, \u00a7 10 addresses the organizational form through which a condominium is managed (corporation, trust, or unincorporated association) and owners' interests in it, which relates to entity classification. The fetched text covers only part (a) on owner interest, but it confirms the entity-t",
-                        "last_change_check": "2026-10-08T19:34:44-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "1af14544ea7888456681582372767a8f1701641871acb8a22384c574f90c5f9f"
+                        }
                     },
                     "candidates": [
                         {
@@ -1454,7 +1682,7 @@
                     "verification": {
                         "verified_at": "2026-10-08T19:28:10-07:00",
                         "verified_url": "https://malegislature.gov/Laws/GeneralLaws/Chapter183A/Section10",
-                        "content_hash": "4b8652c70cfd3b9976aa52b5cdb87254df34c7aef09832b4787e0f43b619b138",
+                        "content_hash": "1af14544ea7888456681582372767a8f1701641871acb8a22384c574f90c5f9f",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "M.G.L. c. 183A, \u00a7 10 (Corporation, trust or unincorporated association; owner's interest; powers and duties; management)",
@@ -1463,11 +1691,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 527,
+                        "excerpt_chars": 4000,
                         "excerpt_opening": "Section 10. (a) Each unit owner shall have the same percentage interest in the corporation, trust or unincorporated association provided for in the master deed for the management and regulation of the condominium as his proportionate interest in the common areas and facilities. Such interest shall not be separated from ownership in the unit to which it appertains and shall be deemed conveyed or en",
                         "topic_match": "uncertain",
                         "topic_match_reason": "The fetched text of M.G.L. c. 183A, \u00a7 10(a) only says each unit owner's percentage interest in the managing corporation, trust or association equals their proportionate interest in the common areas, and that it cannot be separated from the unit. This touches the organizational structure of a condomi",
-                        "last_change_check": "2026-10-08T19:34:44-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "1af14544ea7888456681582372767a8f1701641871acb8a22384c574f90c5f9f"
+                        }
                     },
                     "candidates": [
                         {
@@ -1494,7 +1729,7 @@
                     "verification": {
                         "verified_at": "2026-10-08T19:32:00-07:00",
                         "verified_url": "https://malegislature.gov/Laws/GeneralLaws/Chapter183A/Section10",
-                        "content_hash": "4b8652c70cfd3b9976aa52b5cdb87254df34c7aef09832b4787e0f43b619b138",
+                        "content_hash": "1af14544ea7888456681582372767a8f1701641871acb8a22384c574f90c5f9f",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "M.G.L. c. 183A, \u00a7 10 (subsections (c)(4)(ii), (f) and (i))",
@@ -1503,11 +1738,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 527,
+                        "excerpt_chars": 4000,
                         "excerpt_opening": "Section 10. (a) Each unit owner shall have the same percentage interest in the corporation, trust or unincorporated association provided for in the master deed for the management and regulation of the condominium as his proportionate interest in the common areas and facilities. Such interest shall not be separated from ownership in the unit to which it appertains and shall be deemed conveyed or en",
                         "topic_match": "no",
                         "topic_match_reason": "The fetched text is only M.G.L. c. 183A, \u00a7 10(a), which deals with each unit owner's percentage interest in the managing entity and its inseparability from the unit. It says nothing about reserves or disclosure to members or buyers. The claimed subsections (c)(4)(ii), (f), and (i) are not in the fet",
-                        "last_change_check": "2026-10-08T19:34:44-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "1af14544ea7888456681582372767a8f1701641871acb8a22384c574f90c5f9f"
+                        }
                     },
                     "candidates": [
                         {
@@ -1522,17 +1764,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-08T19:34:44-07:00",
-            "link_content_hash": "4b8652c70cfd3b9976aa52b5cdb87254df34c7aef09832b4787e0f43b619b138",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "1af14544ea7888456681582372767a8f1701641871acb8a22384c574f90c5f9f",
             "link_url_status": {
                 "https://malegislature.gov/Laws/GeneralLaws/Chapter183A/Section10": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-08T19:34:51-07:00"
+                    "checked_at": "2026-10-13T11:22:50-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1556,13 +1796,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://malegislature.gov/Laws/GeneralLaws/Chapter183A/Section10": {
+                    "10": {
+                        "checked_at": "2026-10-13T11:22:50-07:00",
+                        "version": 1,
+                        "token": "10",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:41:25-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of Section 10 is printed on the page, so it is the version in force on October 13, 2026.",
+                        "notes": "The page prints the full operative text of G.L. c. 183A, \u00a7 10, subsections (a) through (n), with navigation and site matter after it.",
+                        "status": "located",
+                        "start_quote": "Section 10. (a) Each unit owner shall have the same percentage interest in the",
+                        "end_quote": "trustees or members of the managing board and of any changes therein."
+                    }
+                }
+            }
         },
         {
             "citation": "M.G.L. c. 183A, \u00a7 12 (By-laws; additional provisions), clause (d)",
             "url": "https://malegislature.gov/Laws/GeneralLaws/Chapter183A/Section12",
             "last_verified": "2026-10-08T20:28:15-07:00",
-            "last_change_check": "2026-10-08T20:28:15-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "cbf1bfd48c159f770c6be82997a31cd90ce1440c0a694285ed82d96932909483",
             "notes": "Massachusetts has no single section that sets the full order of Statutes, then CC&Rs, then Bylaws, then Rules. Section 12(d) lets the by-laws contain other management provisions only if they are 'not inconsistent with this chapter and the master deed'. That puts the statute and the master deed (Massachusetts's equivalent of the declaration) above the by-laws. I did not retrieve anything that ranks rules and regulations below the by-laws. Several sections say the statute controls over the master deed, trust or by-laws if they conflict: \u00a7 5 (limited common area and easement consents), \u00a7 6 (lien provisions) and \u00a7 23. Those cover only the subjects they address. Section 11(d) separately covers how rules and regulations are adopted. The page text I saw came from search-result excerpts rather than a full page view.",
@@ -1587,7 +1844,7 @@
                     "verification": {
                         "verified_at": "2026-10-08T19:27:58-07:00",
                         "verified_url": "https://malegislature.gov/Laws/GeneralLaws/Chapter183A/Section12",
-                        "content_hash": "cbf1bfd48c159f770c6be82997a31cd90ce1440c0a694285ed82d96932909483",
+                        "content_hash": "7fd903b604cc5fdbf90b98ca21c703280702989b4b953367894a2fdee2e749de",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "M.G.L. c. 183A, \u00a7 12 (By-laws; additional provisions), clause (d)",
@@ -1596,11 +1853,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 2734,
+                        "excerpt_chars": 1136,
                         "excerpt_opening": "Section 12. The by-laws may also provide:- (a) A method for determining the fair market value of the unit and of the condominium in cases arising under sections seventeen and eighteen by submitting the matter to arbitration by a board consisting of one member chosen by the dissenting unit owner, one member chosen by the organization of unit owners, and one member chosen by the two members so selec",
                         "topic_match": "yes",
                         "topic_match_reason": "Clause (d) allows by-laws to contain provisions for management and regulation 'not inconsistent with this chapter and the master deed,' which establishes the hierarchy of statute and master deed (CC&Rs) over by-laws. It does not mention rules, so the hierarchy is only partly covered.",
-                        "last_change_check": "2026-10-08T19:34:44-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "7fd903b604cc5fdbf90b98ca21c703280702989b4b953367894a2fdee2e749de"
+                        }
                     },
                     "candidates": [
                         {
@@ -1615,17 +1879,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-08T19:34:44-07:00",
-            "link_content_hash": "cbf1bfd48c159f770c6be82997a31cd90ce1440c0a694285ed82d96932909483",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "7fd903b604cc5fdbf90b98ca21c703280702989b4b953367894a2fdee2e749de",
             "link_url_status": {
                 "https://malegislature.gov/Laws/GeneralLaws/Chapter183A/Section12": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-08T19:34:51-07:00"
+                    "checked_at": "2026-10-13T11:22:50-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1644,13 +1906,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://malegislature.gov/Laws/GeneralLaws/Chapter183A/Section12": {
+                    "12": {
+                        "checked_at": "2026-10-13T11:22:50-07:00",
+                        "version": 1,
+                        "token": "12",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:41:31-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of Section 12 is printed on the page, so it is the version in force on October 13, 2026.",
+                        "notes": "The page prints the full text of Section 12, including clause (d), with the other clauses (a) through (c) shown before it.",
+                        "status": "located",
+                        "start_quote": "Section 12. The by-laws may also provide:- (a) A method for determining",
+                        "end_quote": "or the condominium not inconsistent with this chapter and the master deed."
+                    }
+                }
+            }
         },
         {
             "citation": "M.G.L. c. 183A, \u00a7 10(c)\u2013(d) (Massachusetts Condominium Act). Subsection (d) requires an annual financial report, completed within 120 days of fiscal year-end, with a copy made available to all unit owners within 30 days of completion. Subsection (c) gives unit owners the right to inspect the association's records.",
             "url": "https://malegislature.gov/Laws/GeneralLaws/Chapter183A/Section10",
             "last_verified": "2026-10-08T20:28:15-07:00",
-            "last_change_check": "2026-10-08T20:28:15-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "4b8652c70cfd3b9976aa52b5cdb87254df34c7aef09832b4787e0f43b619b138",
             "notes": "The retrieved malegislature.gov text shows the \u00a7 10(c) record-keeping and inspection duty and the opening of \u00a7 10(d): a financial report within 120 days of fiscal year-end. The sentence requiring the report to be made available to all unit owners within 30 days of completion appeared only in the Justia 2018 reproduction. Secondary sources describe the same 30-day rule. Section 10(d) also requires a CPA review for condominiums with 50 or more units. A CAI FAQ says Chapter 183A has no specific provision requiring a budget, and I found no statutory duty for annual budget delivery, assessment-increase notice, reserve study summaries or insurance summaries. So the section covers only part of the topic. It applies to condominiums only. HOAs outside Chapter 183A are not covered by it.",
@@ -1676,7 +1955,7 @@
                     "verification": {
                         "verified_at": "2026-10-08T19:28:21-07:00",
                         "verified_url": "https://malegislature.gov/Laws/GeneralLaws/Chapter183A/Section10",
-                        "content_hash": "4b8652c70cfd3b9976aa52b5cdb87254df34c7aef09832b4787e0f43b619b138",
+                        "content_hash": "1af14544ea7888456681582372767a8f1701641871acb8a22384c574f90c5f9f",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "M.G.L. c. 183A, \u00a7 10(c)\u2013(d) (Massachusetts Condominium Act). Subsection (d) requires an annual financial report, completed within 120 days of fiscal year-end, with a copy made available to all unit owners within 30 days of completion. Subsection (c) gives unit owners the right to inspect the association's records.",
@@ -1685,11 +1964,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 527,
+                        "excerpt_chars": 4000,
                         "excerpt_opening": "Section 10. (a) Each unit owner shall have the same percentage interest in the corporation, trust or unincorporated association provided for in the master deed for the management and regulation of the condominium as his proportionate interest in the common areas and facilities. Such interest shall not be separated from ownership in the unit to which it appertains and shall be deemed conveyed or en",
                         "topic_match": "no",
                         "topic_match_reason": "The fetched text is only \u00a7 10(a), which covers each unit owner's percentage interest in the management organization and says nothing about annual financial reports, record inspection, or disclosure deadlines. The claimed subsections (c) and (d) are not in the fetched text.",
-                        "last_change_check": "2026-10-08T19:34:44-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "1af14544ea7888456681582372767a8f1701641871acb8a22384c574f90c5f9f"
+                        }
                     },
                     "candidates": [
                         {
@@ -1704,17 +1990,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-08T19:34:44-07:00",
-            "link_content_hash": "4b8652c70cfd3b9976aa52b5cdb87254df34c7aef09832b4787e0f43b619b138",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "1af14544ea7888456681582372767a8f1701641871acb8a22384c574f90c5f9f",
             "link_url_status": {
                 "https://malegislature.gov/Laws/GeneralLaws/Chapter183A/Section10": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-08T19:34:51-07:00"
+                    "checked_at": "2026-10-13T11:22:50-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1738,13 +2022,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://malegislature.gov/Laws/GeneralLaws/Chapter183A/Section10": {
+                    "10": {
+                        "checked_at": "2026-10-13T11:22:50-07:00",
+                        "version": 1,
+                        "token": "10",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:41:35-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "The page prints a single version of Section 10, with no separate effective-date text, so it is treated as the version in force on October 13, 2026.",
+                        "notes": "The full text of Section 10 is printed, including subsection (d)'s 120-day report and 30-day copy requirements and subsection (c)'s inspection right.",
+                        "status": "located",
+                        "start_quote": "Section 10. (a) Each unit owner shall have the same percentage interest in the corporation",
+                        "end_quote": "trustees or members of the managing board and of any changes therein."
+                    }
+                }
+            }
         },
         {
             "citation": "M.G.L. c. 183A, \u00a7 6(d) (Common profits and expenses; lien)",
             "url": "https://malegislature.gov/Laws/GeneralLaws/Chapter183A/Section6",
             "last_verified": "2026-10-08T20:28:15-07:00",
-            "last_change_check": "2026-10-08T20:28:15-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "a18da0cd9e3e2ff3797c8807aff9701337aa983c0a489bbaf227ec3522c6d810",
             "notes": "The search excerpts of the official page did not display the text of subsection (d). My description of it comes from secondary sources, such as law-firm pages, which say that (d) requires the organization of unit owners to give a recordable statement of unpaid common expenses and other sums due for a unit within about ten days of a written request. They also say the statement discharges the unit from any lien for sums not stated. Those sources disagree on whether the deadline is ten days or ten business days. This appears to be the only resale-related document duty in c. 183A that I found. I did not find a full resale disclosure package (budget, rules, litigation, violations) in c. 183A. Section 6 has no subsection-specific URL, so the page shows the whole section. The mass.gov and Justia pages came up in search results but I did not retrieve them in full. Justia's page is the 2018 edition, so it may not match the current text.",
@@ -1770,7 +2071,7 @@
                     "verification": {
                         "verified_at": "2026-10-08T19:28:33-07:00",
                         "verified_url": "https://malegislature.gov/Laws/GeneralLaws/Chapter183A/Section6",
-                        "content_hash": "a18da0cd9e3e2ff3797c8807aff9701337aa983c0a489bbaf227ec3522c6d810",
+                        "content_hash": "2f1b92e575e41060c3ef8119c20f67c55351e75476c411ad152cd4ad0851b88b",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "M.G.L. c. 183A, \u00a7 6(d) (Common profits and expenses; lien)",
@@ -1779,11 +2080,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 984,
+                        "excerpt_chars": 3999,
                         "excerpt_opening": "Section 6. (a) (i) Except as provided in paragraph (ii), all common expenses shall be assessed against all units either in accordance with their respective percentages of undivided interest in the common areas and facilities or, if stated in the master deed or an amendment thereto duly recorded in the approximate relation that the area of the unit bears to the aggregate area of all the units, whic",
                         "topic_match": "no",
                         "topic_match_reason": "The fetched text is Section 6(a) on assessing common expenses and the lien for assessments. It says nothing about resale disclosure or documents required when a unit is resold, and the claimed subsection (d) is not shown in the fetched text.",
-                        "last_change_check": "2026-10-08T19:34:44-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "2f1b92e575e41060c3ef8119c20f67c55351e75476c411ad152cd4ad0851b88b"
+                        }
                     },
                     "candidates": [
                         {
@@ -1798,17 +2106,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-08T19:34:44-07:00",
-            "link_content_hash": "a18da0cd9e3e2ff3797c8807aff9701337aa983c0a489bbaf227ec3522c6d810",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "2f1b92e575e41060c3ef8119c20f67c55351e75476c411ad152cd4ad0851b88b",
             "link_url_status": {
                 "https://malegislature.gov/Laws/GeneralLaws/Chapter183A/Section6": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-08T19:34:51-07:00"
+                    "checked_at": "2026-10-13T11:22:50-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1827,13 +2133,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://malegislature.gov/Laws/GeneralLaws/Chapter183A/Section6": {
+                    "6": {
+                        "checked_at": "2026-10-13T11:22:50-07:00",
+                        "version": 1,
+                        "token": "6",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:41:39-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "The page prints a single current version of Section 6 with no alternative or effective-date variants.",
+                        "notes": "The page is the official MyLegislature text of G.L. c. 183A, \u00a7 6, covering subsections (a) through (d); the end quote is the final sentence of subsection (d).",
+                        "status": "located",
+                        "start_quote": "Section 6. (a) (i) Except as provided in paragraph (ii), all common expenses shall be assessed",
+                        "end_quote": "has given the organization notice of its intention to foreclose a mortgage upon the unit."
+                    }
+                }
+            }
         },
         {
             "citation": "M.G.L. c. 183A, \u00a7 24 (Regularly scheduled or special meetings conducted by governing body of the organization of unit owners; participation by electronic means; voting)",
             "url": "https://malegislature.gov/Laws/GeneralLaws/Chapter183A/Section24",
             "last_verified": "2026-10-08T20:28:15-07:00",
-            "last_change_check": "2026-10-08T20:28:15-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "1c14a6a78428d21cff4b115b09f9f9ac3494cf9f72dc67d626387b4c532adc0e",
             "notes": "Chapter 183A sets no numeric quorum threshold for director elections or owner votes. Section 24 only addresses quorum indirectly. Electronic participation in annual or special unit owner meetings satisfies quorum requirements. Mail-in or electronic voting on a matter requires that a quorum of unit owners be present for the vote. The quorum figure itself is left to the condominium's governing documents (by-laws), and I did not retrieve any by-law provision that sets one. A bill proposing no quorum for elections (H.1423) was a proposal, not law. Cooperative housing corporations (c. 157B) were not searched.",
@@ -1859,7 +2182,7 @@
                     "verification": {
                         "verified_at": "2026-10-08T19:29:05-07:00",
                         "verified_url": "https://malegislature.gov/Laws/GeneralLaws/Chapter183A/Section24",
-                        "content_hash": "1c14a6a78428d21cff4b115b09f9f9ac3494cf9f72dc67d626387b4c532adc0e",
+                        "content_hash": "613c34b9ca00de1eb252c85af9eab94fb0338ff6111e5cfe0a6937a70cd25db5",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "M.G.L. c. 183A, \u00a7 24 (Regularly scheduled or special meetings conducted by governing body of the organization of unit owners; participation by electronic means; voting)",
@@ -1868,11 +2191,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 735,
+                        "excerpt_chars": 2060,
                         "excerpt_opening": "Section 24. (a) Notwithstanding any provisions in a master deed, declaration of trust or by-laws of a condominium submitted pursuant to this chapter to the contrary, the governing body of the organization of unit owners may conduct regularly scheduled or special meetings by telephonic or video conference call or other interactive electronic communication process; provided, however, that all partic",
                         "topic_match": "uncertain",
                         "topic_match_reason": "Section 24 says presence by electronic means satisfies quorum requirements, but only for meetings of the governing body (board). It sets no quorum thresholds and does not cover director elections or unit owner votes, so it only touches the topic.",
-                        "last_change_check": "2026-10-08T19:34:44-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "613c34b9ca00de1eb252c85af9eab94fb0338ff6111e5cfe0a6937a70cd25db5"
+                        }
                     },
                     "candidates": [
                         {
@@ -1897,7 +2227,7 @@
                     "verification": {
                         "verified_at": "2026-10-08T19:31:44-07:00",
                         "verified_url": "https://malegislature.gov/Laws/GeneralLaws/Chapter183A/Section24",
-                        "content_hash": "1c14a6a78428d21cff4b115b09f9f9ac3494cf9f72dc67d626387b4c532adc0e",
+                        "content_hash": "613c34b9ca00de1eb252c85af9eab94fb0338ff6111e5cfe0a6937a70cd25db5",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "M.G.L. c. 183A, \u00a7 24 (Regularly scheduled or special meetings conducted by governing body of the organization of unit owners; participation by electronic means; voting)",
@@ -1906,11 +2236,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 735,
+                        "excerpt_chars": 2060,
                         "excerpt_opening": "Section 24. (a) Notwithstanding any provisions in a master deed, declaration of trust or by-laws of a condominium submitted pursuant to this chapter to the contrary, the governing body of the organization of unit owners may conduct regularly scheduled or special meetings by telephonic or video conference call or other interactive electronic communication process; provided, however, that all partic",
                         "topic_match": "yes",
                         "topic_match_reason": "The fetched section expressly authorizes the condominium governing body to hold regular or special meetings by telephone, video conference, or other interactive electronic means, with simultaneous communication, quorum by electronic presence, and electronic voting. This directly addresses virtual me",
-                        "last_change_check": "2026-10-08T19:34:44-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "613c34b9ca00de1eb252c85af9eab94fb0338ff6111e5cfe0a6937a70cd25db5"
+                        }
                     },
                     "candidates": [
                         {
@@ -1925,17 +2262,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-08T19:34:44-07:00",
-            "link_content_hash": "1c14a6a78428d21cff4b115b09f9f9ac3494cf9f72dc67d626387b4c532adc0e",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "613c34b9ca00de1eb252c85af9eab94fb0338ff6111e5cfe0a6937a70cd25db5",
             "link_url_status": {
                 "https://malegislature.gov/Laws/GeneralLaws/Chapter183A/Section24": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-08T19:34:52-07:00"
+                    "checked_at": "2026-10-13T11:22:51-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1959,14 +2294,29 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://malegislature.gov/Laws/GeneralLaws/Chapter183A/Section24": {
+                    "24": {
+                        "checked_at": "2026-10-13T11:22:51-07:00",
+                        "version": 1,
+                        "token": "24",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:41:43-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of Section 24 appears on the page, so it is the version in force on October 13, 2026.",
+                        "notes": "The page prints the full text of Section 24 (subsections (a) through (c)) with no competing version shown.",
+                        "status": "located",
+                        "start_quote": "Section 24. (a) Notwithstanding any provisions in a master deed, declaration of trust or by-laws",
+                        "end_quote": "submit their signatures or written consent as determined by the governing body."
+                    }
+                }
+            }
         },
         {
             "citation": "Mass. Gen. Laws ch. 183A, \u00a7 10(b)(5)",
             "url": "https://malegislature.gov/Laws/GeneralLaws/Chapter183A/Section10",
-            "last_verified": "2026-10-08T20:28:15-07:00",
             "last_change_check": "2026-10-08T20:28:15-07:00",
-            "last_verified_method": "ai",
             "content_hash": "4b8652c70cfd3b9976aa52b5cdb87254df34c7aef09832b4787e0f43b619b138",
             "notes": "Section 10(b)(5) is the provision that authorizes a condominium organization to levy reasonable fines for violations of the master deed, trust, by-laws, restrictions, rules or regulations. The pages I retrieved show no statutory notice-and-hearing requirement for fines, and no minimum notice period, written decision or right to present a defense. Any such procedure would come from the condominium's own governing documents, which I did not check. I did not find a general HOA fining statute for non-condominium associations in the retrieved results. I did not open a separate Chapter 183A provision on fine procedure. Section 6(a)(ii) mentions a written appeal to the organization's board of an assessment of certain costs. The retrieved text does not make clear that it covers fines, so I did not use it as the source.",
             "topic_keys": [
@@ -2058,19 +2408,17 @@
                     ]
                 }
             },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-08T19:34:44-07:00",
+            "link_status": "no_section_token",
+            "link_status_detail": "This citation carries no section number, so the page cannot be screened automatically.",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "4b8652c70cfd3b9976aa52b5cdb87254df34c7aef09832b4787e0f43b619b138",
             "link_url_status": {
                 "https://malegislature.gov/Laws/GeneralLaws/Chapter183A/Section10": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-08T19:34:52-07:00"
+                    "status": "no_section_token",
+                    "detail": "This citation carries no section number, so the page cannot be screened automatically.",
+                    "checked_at": "2026-10-13T11:22:51-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2094,9 +2442,7 @@
         {
             "citation": "Mass. Gen. Laws ch. 180, \u00a7 6C (Directors, officers or incorporators; good faith performance of duties; liability)",
             "url": "https://malegislature.gov/Laws/GeneralLaws/Chapter180/Section6C",
-            "last_verified": "2026-10-08T20:28:15-07:00",
             "last_change_check": "2026-10-08T20:28:15-07:00",
-            "last_verified_method": "ai",
             "content_hash": "abd00a22271c3401061ca29a8abf0327872c8ef4f8ea199cec69ff0242e5b70a",
             "notes": "The retrieved page shows the statutory standard and safe harbor. A director, officer or incorporator must act in good faith, in a manner he reasonably believes to be in the corporation's best interests, and with the care an ordinarily prudent person would use in a like position. The section also allows reliance on information from officers, employees, counsel, accountants and board committees. That reliance is lost if the person knows facts that make it unwarranted. A person who complies with the section is not liable for performing his duties. This is the closest statutory counterpart to a business judgment rule. It is a statutory standard and safe harbor, not a common-law business judgment rule. The provision applies to corporations organized under ch. 180. An HOA organized as a ch. 180 nonprofit would be covered. An HOA organized under another chapter, such as a ch. 156B business corporation, or a condominium trust under ch. 183A, may fall under different rules. I did not retrieve any provision covering those cases, so that is not confirmed. Ch. 180, \u00a7 3 separately allows articles of organization to limit director liability for monetary damages. It cannot limit liability for breach of the duty of loyalty, bad-faith acts, intentional misconduct, knowing violations of law, or improper personal benefit. That limit appeared only in a search snippet from a non-official source (ICNL), not on an official page I retrieved.",
             "topic_keys": [
@@ -2227,19 +2573,17 @@
                     ]
                 }
             },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-08T19:34:44-07:00",
+            "link_status": "no_section_token",
+            "link_status_detail": "This citation carries no section number, so the page cannot be screened automatically.",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "abd00a22271c3401061ca29a8abf0327872c8ef4f8ea199cec69ff0242e5b70a",
             "link_url_status": {
                 "https://malegislature.gov/Laws/GeneralLaws/Chapter180/Section6C": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-08T19:34:53-07:00"
+                    "status": "no_section_token",
+                    "detail": "This citation carries no section number, so the page cannot be screened automatically.",
+                    "checked_at": "2026-10-13T11:22:52-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2264,7 +2608,7 @@
             "citation": "M.G.L. c. 183A, \u00a7 10(c)(3) (Massachusetts Condominium Act)",
             "url": "https://malegislature.gov/Laws/GeneralLaws/Chapter183A/Section10",
             "last_verified": "2026-10-08T20:28:15-07:00",
-            "last_change_check": "2026-10-08T20:28:15-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "4b8652c70cfd3b9976aa52b5cdb87254df34c7aef09832b4787e0f43b619b138",
             "notes": "Section 10(c) requires the organization of unit owners, or its managing agent, to keep a complete copy of the minute book 'to the extent such minutes are kept'. It also makes the records available for reasonable inspection by unit owners and first mortgagees. The search snippets of the official page only partly showed subsection (c). The minutes language and the inspection and photocopy rights come from the snippet of the legislature page together with the bill text and secondary sources (CAI FAQ, law-firm articles). The statute does not appear to require that minutes be taken at all, and it sets no deadline for producing them. Those points rest on the CAI FAQ and an attorney's comment in a trade article, so I treat them as secondary-source readings and did not confirm them from the full statutory text. Pending bills (e.g., H.700, HD.4984, S.980) would add mandatory minutes, but they are not law. This applies to condominiums; I did not locate a comparable provision for non-condominium HOAs. Cooperatives under c. 157B were not searched.",
@@ -2290,7 +2634,7 @@
                     "verification": {
                         "verified_at": "2026-10-08T19:31:27-07:00",
                         "verified_url": "https://malegislature.gov/Laws/GeneralLaws/Chapter183A/Section10",
-                        "content_hash": "4b8652c70cfd3b9976aa52b5cdb87254df34c7aef09832b4787e0f43b619b138",
+                        "content_hash": "1af14544ea7888456681582372767a8f1701641871acb8a22384c574f90c5f9f",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "M.G.L. c. 183A, \u00a7 10(c)(3) (Massachusetts Condominium Act)",
@@ -2299,11 +2643,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 527,
+                        "excerpt_chars": 4000,
                         "excerpt_opening": "Section 10. (a) Each unit owner shall have the same percentage interest in the corporation, trust or unincorporated association provided for in the master deed for the management and regulation of the condominium as his proportionate interest in the common areas and facilities. Such interest shall not be separated from ownership in the unit to which it appertains and shall be deemed conveyed or en",
                         "topic_match": "no",
                         "topic_match_reason": "The fetched text of c. 183A \u00a7 10 (only subsection (a) shown) covers unit owners' percentage interest in the managing entity and says nothing about minutes recording or availability. The claimed subsection (c)(3) is not present in the fetched text.",
-                        "last_change_check": "2026-10-08T19:34:44-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "1af14544ea7888456681582372767a8f1701641871acb8a22384c574f90c5f9f"
+                        }
                     },
                     "candidates": [
                         {
@@ -2318,17 +2669,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-08T19:34:44-07:00",
-            "link_content_hash": "4b8652c70cfd3b9976aa52b5cdb87254df34c7aef09832b4787e0f43b619b138",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "1af14544ea7888456681582372767a8f1701641871acb8a22384c574f90c5f9f",
             "link_url_status": {
                 "https://malegislature.gov/Laws/GeneralLaws/Chapter183A/Section10": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-08T19:34:53-07:00"
+                    "checked_at": "2026-10-13T11:22:52-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2347,13 +2696,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://malegislature.gov/Laws/GeneralLaws/Chapter183A/Section10": {
+                    "10": {
+                        "checked_at": "2026-10-13T11:22:52-07:00",
+                        "version": 1,
+                        "token": "10",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:42:02-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "The page prints a single version of Section 10, with no alternative effective dates, so it is treated as the version in force on October 13, 2026.",
+                        "notes": "The page prints the full text of Section 10, which includes subsection (c)(3) cited in the request; the quotes span the whole section from subsection (a) through (n).",
+                        "status": "located",
+                        "start_quote": "Section 10. (a) Each unit owner shall have the same percentage interest in the corporation",
+                        "end_quote": "said trustees or members of the managing board and of any changes therein."
+                    }
+                }
+            }
         },
         {
             "citation": "M.G.L. c. 183A, \u00a7 10(i)",
             "url": "https://malegislature.gov/Laws/GeneralLaws/Chapter183A/Section10",
             "last_verified": "2026-10-08T20:28:15-07:00",
-            "last_change_check": "2026-10-08T20:28:15-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "4b8652c70cfd3b9976aa52b5cdb87254df34c7aef09832b4787e0f43b619b138",
             "notes": "The official legislature page says all condominiums must maintain an adequate replacement reserve fund. The fund is collected as part of the common expenses and kept in separate, segregated accounts. The statute sets no minimum percentage or dollar amount, and no defined funding threshold. Only the word 'adequate' sets the level. Secondary sources (the mbmllc practice note and propfusion) confirm there is no statutory threshold; I did not find this stated in the statute text itself. Bills S.980 and H.4826 would add a 10% minimum contribution, but they are only proposals and not current law. The section's text is long, and subsection (i) sits inside Section 10. Some secondary sources mention a two-thirds owner vote not to maintain the fund, but I did not confirm that wording on the official page. Section 1 defines 'replacement reserve fund'. This applies to condominiums only. Non-condominium HOAs are not covered by c. 183A.",
@@ -2379,7 +2745,7 @@
                     "verification": {
                         "verified_at": "2026-10-08T19:32:10-07:00",
                         "verified_url": "https://malegislature.gov/Laws/GeneralLaws/Chapter183A/Section10",
-                        "content_hash": "4b8652c70cfd3b9976aa52b5cdb87254df34c7aef09832b4787e0f43b619b138",
+                        "content_hash": "1af14544ea7888456681582372767a8f1701641871acb8a22384c574f90c5f9f",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "M.G.L. c. 183A, \u00a7 10(i)",
@@ -2388,11 +2754,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 527,
+                        "excerpt_chars": 4000,
                         "excerpt_opening": "Section 10. (a) Each unit owner shall have the same percentage interest in the corporation, trust or unincorporated association provided for in the master deed for the management and regulation of the condominium as his proportionate interest in the common areas and facilities. Such interest shall not be separated from ownership in the unit to which it appertains and shall be deemed conveyed or en",
                         "topic_match": "no",
                         "topic_match_reason": "The fetched text is c. 183A, \u00a7 10(a), which covers each unit owner's percentage interest in the managing organization and its inseparability from the unit. It says nothing about reserve funding levels or percentages, and the claimed subsection (i) is not shown.",
-                        "last_change_check": "2026-10-08T19:34:44-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "1af14544ea7888456681582372767a8f1701641871acb8a22384c574f90c5f9f"
+                        }
                     },
                     "candidates": [
                         {
@@ -2407,17 +2780,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-08T19:34:44-07:00",
-            "link_content_hash": "4b8652c70cfd3b9976aa52b5cdb87254df34c7aef09832b4787e0f43b619b138",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "1af14544ea7888456681582372767a8f1701641871acb8a22384c574f90c5f9f",
             "link_url_status": {
                 "https://malegislature.gov/Laws/GeneralLaws/Chapter183A/Section10": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-08T19:34:53-07:00"
+                    "checked_at": "2026-10-13T11:22:52-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2436,13 +2807,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://malegislature.gov/Laws/GeneralLaws/Chapter183A/Section10": {
+                    "10": {
+                        "checked_at": "2026-10-13T11:22:52-07:00",
+                        "version": 1,
+                        "token": "10",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:42:06-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "The page shows one unrevised version of Section 10, with no 'effective until' variants, so it is the version in force on October 13, 2026.",
+                        "notes": "The page prints the full text of Section 10, including subsection (i) on the replacement reserve fund, which is the cited subsection.",
+                        "status": "located",
+                        "start_quote": "Section 10. (a) Each unit owner shall have the same percentage interest in the corporation",
+                        "end_quote": "said trustees or members of the managing board and of any changes therein."
+                    }
+                }
+            }
         },
         {
             "citation": "M.G.L. c. 183A, \u00a7 11(d) (By-laws; mandatory provisions)",
             "url": "https://malegislature.gov/Laws/GeneralLaws/Chapter183A/Section11",
             "last_verified": "2026-10-08T20:28:15-07:00",
-            "last_change_check": "2026-10-08T20:28:15-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "a66cbb2ac186a7b68cbdcdacd56df18a9e71c4ef3200e0e628bd7d704d9a2757",
             "notes": "Section 11 requires the condominium by-laws to provide at all times for a set list of items. Clause (d) is the method of adopting and amending administrative rules and regulations governing the details of operating and using the common areas and facilities. I could not see clause (d)'s text in the retrieved snippet of the official page. I took it from a secondary source quoting G.L. c. 183A, \u00a7 11(d) (nislick.com) and a practice note (mbmllc.com) that lists the requirement. The statute sets no procedure of its own, such as a notice period, a vote threshold, or an owner petition right. It leaves the procedure to each condominium's by-laws. Section 12 allows additional by-law provisions. This applies to condominiums only. The c. 157B cooperative reference in the query was not researched.",
@@ -2467,7 +2855,7 @@
                     "verification": {
                         "verified_at": "2026-10-08T19:32:29-07:00",
                         "verified_url": "https://malegislature.gov/Laws/GeneralLaws/Chapter183A/Section11",
-                        "content_hash": "a66cbb2ac186a7b68cbdcdacd56df18a9e71c4ef3200e0e628bd7d704d9a2757",
+                        "content_hash": "a9cbf4d8837fb82ab5cbefc48eae483a3f8c88fb824223149aa62c7ba9907472",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "M.G.L. c. 183A, \u00a7 11(d) (By-laws; mandatory provisions)",
@@ -2476,11 +2864,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 2667,
+                        "excerpt_chars": 1069,
                         "excerpt_opening": "Section 11. In addition to other provisions required or permitted by law, the by-laws of the organization of unit owners shall provide at all times for at least the following:- (a) The method of providing for the necessary work of maintenance, repair and replacement of the common areas and facilities and payments therefor, including the method of approving payment vouchers. (b) The manner of colle",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 11(d) of M.G.L. c. 183A requires condominium by-laws to provide the method of adopting and amending administrative rules and regulations governing operation and use of common areas, which directly addresses procedures for adopting or amending operating rules.",
-                        "last_change_check": "2026-10-08T19:34:44-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "a9cbf4d8837fb82ab5cbefc48eae483a3f8c88fb824223149aa62c7ba9907472"
+                        }
                     },
                     "candidates": [
                         {
@@ -2495,17 +2890,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-08T19:34:44-07:00",
-            "link_content_hash": "a66cbb2ac186a7b68cbdcdacd56df18a9e71c4ef3200e0e628bd7d704d9a2757",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "a9cbf4d8837fb82ab5cbefc48eae483a3f8c88fb824223149aa62c7ba9907472",
             "link_url_status": {
                 "https://malegislature.gov/Laws/GeneralLaws/Chapter183A/Section11": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-08T19:34:54-07:00"
+                    "checked_at": "2026-10-13T11:22:52-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2524,7 +2917,24 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://malegislature.gov/Laws/GeneralLaws/Chapter183A/Section11": {
+                    "11": {
+                        "checked_at": "2026-10-13T11:22:52-07:00",
+                        "version": 1,
+                        "token": "11",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:42:11-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of Section 11 is printed on the page, so it is the version in force on October 13, 2026.",
+                        "notes": "The page prints the full text of Section 11, which contains subsection (d) as cited; the quotes span the whole section.",
+                        "status": "located",
+                        "start_quote": "Section 11. In addition to other provisions required or permitted by law, the by-laws of the organization",
+                        "end_quote": "and of the common areas and facilities by the several unit owners."
+                    }
+                }
+            }
         }
     ],
     "topic_status": {

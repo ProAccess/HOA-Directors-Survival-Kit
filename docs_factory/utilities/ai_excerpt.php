@@ -27,8 +27,12 @@
 /** Bump to have every section located again (a changed prompt or rule). */
 const AI_EXCERPT_VERSION = 1;
 
-/** What the stored excerpt's reading method is recorded as. A change of method re-baselines quietly. */
-const AI_EXCERPT_METHOD = 'ai_reader_v1';
+/**
+ * What the stored excerpt's reading method is recorded as. A change of method re-baselines quietly. v2 reads block text
+ * from the page's markup; v1 read the plain text, which lost or garbled text on some sites, so every v1 passage is taken
+ * again as the baseline rather than reported as changed (2026-10-13). Anchors are not affected (AI_EXCERPT_VERSION).
+ */
+const AI_EXCERPT_METHOD = 'ai_reader_v2';
 
 /** How long an answer of "not found" or a failed quote is trusted before the AI is asked again. */
 const AI_EXCERPT_RETRY_DAYS = 90;
@@ -60,18 +64,49 @@ function aiExcerptClient($override = null, bool $set = false)
 }
 
 /**
- * The page text fetched for a URL in this process, recorded when the code's reader fetched it, so the AI reads the
- * same text without a second request. Pass $text to record.
+ * The page the code's reader used for a URL in this process (text, and markup when it had any), recorded each time the
+ * code reads it, so the AI reads the same page without a second request. Many sources share one chapter page (69 of
+ * Nevada's on NRS 116), and the code fetches it once: recording only at that fetch let a busy run forget it.
  */
-function sourceFetchedPageText(string $url, ?string $text = null): string
+function sourceFetchedPage(string $url, ?array $set = null): array
 {
     static $pages = [];
-    if ($text !== null) {
-        $pages[$url] = $text;
+    if ($set !== null) {
+        unset($pages[$url]);
+        $pages[$url] = $set;
         // A whole-title PDF runs to 2.4 MB of text; a dozen pages is plenty for one source's screening.
         if (count($pages) > 12) array_shift($pages);
     }
-    return (string)($pages[$url] ?? '');
+    return (array)($pages[$url] ?? []);
+}
+
+/** Records (with $text) or returns the page text the code's reader used for $url. */
+function sourceFetchedPageText(string $url, ?string $text = null, ?string $html = null): string
+{
+    if ($text !== null) sourceFetchedPage($url, ['text' => $text, 'html' => (string)$html]);
+    return (string)(sourceFetchedPage($url)['text'] ?? '');
+}
+
+/** The markup recorded with sourceFetchedPageText(), or ''. */
+function sourceFetchedPageHtml(string $url): string
+{
+    return (string)(sourceFetchedPage($url)['html'] ?? '');
+}
+
+/**
+ * The text the AI reads for a page: block text from the markup when there is markup (a line break at every block
+ * element, and no tag stripping that one apostrophe in an attribute can derail), else the plain text. The plain text
+ * lost most of Virginia's section pages to that apostrophe and dropped Arizona's statute body (2026-10-13 estate run).
+ */
+function aiExcerptPageText(string $url): string
+{
+    $html = sourceFetchedPageHtml($url);
+    if ($html !== '') {
+        require_once __DIR__ . '/document_ingest.php';
+        $block = documentIngestBlockText($html);
+        if (trim($block) !== '') return $block;
+    }
+    return sourceFetchedPageText($url);
 }
 
 /** Text as it is compared: entities decoded, typographic spaces, dashes and quotes folded, whitespace collapsed. */
@@ -91,16 +126,16 @@ function aiExcerptNorm(string $s): string
 function aiExcerptPageForModel(string $text, string $token, int $max = AI_EXCERPT_MAX_PAGE_CHARS): array
 {
     if (strlen($text) <= $max) return [$text, false];
+    // The number on its own: "116.3109" is not "116.31095".
     $heading = [];
     $other = [];
-    $offset = 0;
-    while (($pos = strpos($text, $token, $offset)) !== false) {
+    preg_match_all('/(?<![0-9A-Za-z])' . preg_quote($token, '/') . '(?![0-9A-Za-z])/', $text, $m, PREG_OFFSET_CAPTURE);
+    foreach ($m[0] as [, $pos]) {
         $lineStart = strrpos(substr($text, 0, $pos), "\n");
         $from = $lineStart === false ? 0 : $lineStart + 1;
         $lead = trim(substr($text, $from, $pos - $from));
-        if (preg_match('/^(?:§+|Sec(?:tion)?\.?|SECTION)?$/i', $lead)) $heading[] = $pos;
+        if (preg_match('/^(?:§+|Sec(?:tion)?\.?|SECTION|NRS|RCW|ORS|MCL)?$/i', $lead)) $heading[] = $pos;
         else $other[] = $pos;
-        $offset = $pos + strlen($token);
     }
     // Each window gets an equal share of the limit, so trimming the joined text can never drop the heading's window.
     $chosen = array_slice(array_merge($heading, $other), 0, 6);
@@ -136,6 +171,27 @@ function aiExcerptSystemPrompt(string $today): string
 }
 
 /**
+ * Where $quote occurs in $norm (both as aiExcerptNorm() gives them) at or after $from: [position, length], or null.
+ * Exact first; then allowing a space to be present or absent between any two characters, because the same page read
+ * as plain text and as block text differs only in where breaks fall ("directors.A. A director" / "directors. A. A
+ * director"). Case is ignored on the second try.
+ */
+function aiExcerptFind(string $norm, string $quote, int $from = 0): ?array
+{
+    if ($quote === '' || $from > strlen($norm)) return null;
+    $pos = strpos($norm, $quote, $from);
+    if ($pos !== false) return [$pos, strlen($quote)];
+    $chars = preg_split('//u', str_replace(' ', '', $quote), -1, PREG_SPLIT_NO_EMPTY) ?: [];
+    if (!$chars || count($chars) > 400) return null;
+    $pattern = '/' . implode(' ?', array_map(static fn($c) => preg_quote($c, '/'), $chars)) . '/iu';
+    $previous = ini_get('pcre.backtrack_limit');
+    ini_set('pcre.backtrack_limit', '1000000');
+    $ok = @preg_match($pattern, $norm, $m, PREG_OFFSET_CAPTURE, $from);
+    ini_set('pcre.backtrack_limit', (string)$previous);
+    return $ok === 1 ? [(int)$m[0][1], strlen($m[0][0])] : null;
+}
+
+/**
  * Finds the quotes in the page and cuts the span between them. The start is the occurrence nearest before the end,
  * because a chapter page prints the same heading in its contents list first.
  *
@@ -147,14 +203,12 @@ function aiExcerptLocate(string $page, string $startQuote, string $endQuote): ar
     $start = aiExcerptNorm($startQuote);
     $end = aiExcerptNorm($endQuote);
     if ($start === '' || $norm === '') return ['start_ok' => false, 'end_ok' => false, 'span' => ''];
-    $s = strpos($norm, $start);
-    if ($s === false) $s = stripos($norm, $start);
-    if ($s === false) return ['start_ok' => false, 'end_ok' => false, 'span' => ''];
-    $e = $end !== '' ? strpos($norm, $end, $s) : false;
-    if ($e === false && $end !== '') $e = stripos($norm, $end, $s);
-    if ($e === false) return ['start_ok' => true, 'end_ok' => false, 'span' => ''];
-    while (($next = strpos($norm, $start, $s + 1)) !== false && $next < $e) $s = $next;
-    return ['start_ok' => true, 'end_ok' => true, 'span' => substr($norm, $s, $e + strlen($end) - $s)];
+    $s = aiExcerptFind($norm, $start);
+    if ($s === null) return ['start_ok' => false, 'end_ok' => false, 'span' => ''];
+    $e = $end !== '' ? aiExcerptFind($norm, $end, $s[0]) : null;
+    if ($e === null) return ['start_ok' => true, 'end_ok' => false, 'span' => ''];
+    while (($next = aiExcerptFind($norm, $start, $s[0] + 1)) !== null && $next[0] < $e[0]) $s = $next;
+    return ['start_ok' => true, 'end_ok' => true, 'span' => substr($norm, $s[0], $e[0] + $e[1] - $s[0])];
 }
 
 /** Whether a span is plausibly the cited section: its number appears near the start. */
@@ -171,7 +225,7 @@ function aiExcerptSpanNamesSection(string $span, string $token): bool
  */
 function aiExcerptAsk($client, string $citation, string $token, string $pageText): array
 {
-    $out = ['found' => false, 'page_kind' => '', 'start_quote' => '', 'end_quote' => '', 'version_note' => '', 'span' => '', 'verified' => false, 'error' => ''];
+    $out = ['found' => false, 'page_kind' => '', 'start_quote' => '', 'end_quote' => '', 'version_note' => '', 'notes' => '', 'span' => '', 'verified' => false, 'error' => ''];
     [$forModel] = aiExcerptPageForModel($pageText, $token);
     $system = aiExcerptSystemPrompt(date('F j, Y'));
     $ask = static function (array $extra) use ($client, $system, $citation, $token, $forModel, &$err) {
@@ -198,6 +252,7 @@ function aiExcerptAsk($client, string $citation, string $token, string $pageText
     $out['start_quote'] = mb_substr((string)($answer['start_quote'] ?? ''), 0, 300);
     $out['end_quote'] = mb_substr((string)($answer['end_quote'] ?? ''), 0, 300);
     $out['version_note'] = mb_substr((string)($answer['version_note'] ?? ''), 0, 300);
+    $out['notes'] = mb_substr((string)($answer['notes'] ?? ''), 0, 300);
     if ($located && $located['start_ok'] && $located['end_ok'] && aiExcerptSpanNamesSection($located['span'], $token)) {
         $out['span'] = $located['span'];
         $out['verified'] = true;
@@ -248,106 +303,198 @@ function aiExcerptLogDisagreement(string $url, string $citation, string $kind, s
     @file_put_contents(aiExcerptLogPath(), $line . "\n", FILE_APPEND | LOCK_EX);
 }
 
+/** Citations naming more sections than this keep the code's excerpt. */
+const AI_EXCERPT_MAX_SECTIONS = 6;
+
 /** Whether this source's citation and page are ones the AI reader decides. */
 function aiExcerptApplies(string $url, string $citation): bool
 {
-    return aiExcerptEnabled()
-        && count(citationVerificationTokens($citation)) === 1
-        && !sourceUrlUsesSpecializedContentFetcher($url);
+    $n = count(citationVerificationTokens($citation));
+    return aiExcerptEnabled() && $n >= 1 && $n <= AI_EXCERPT_MAX_SECTIONS && !sourceUrlUsesSpecializedContentFetcher($url);
+}
+
+/**
+ * The anchors on file for one page of a source, by section number. The first version stored one anchor per page (it
+ * read single-section citations only); that shape is read as a map of one.
+ */
+function aiExcerptAnchorsFor(array $source, string $url): array
+{
+    $raw = $source['excerpt_anchors'][$url] ?? [];
+    if (!is_array($raw)) return [];
+    if (isset($raw['token'])) return [(string)$raw['token'] => $raw];
+    return array_filter($raw, 'is_array');
+}
+
+/**
+ * One section on one page: reuse its anchor for free, or ask the model unless a recent "not found" is on file.
+ * Returns span ('' when not located), anchor (a new anchor, or null to keep the one on file), and status.
+ *
+ * @return array{span:string,anchor:?array,status:string}
+ */
+function aiExcerptSection(array $prior, string $url, string $page, string $citation, string $token, bool $codeFound, string $codeExcerpt, bool $compare): array
+{
+    $sameRead = (int)($prior['version'] ?? 0) === AI_EXCERPT_VERSION && (string)($prior['token'] ?? '') === $token;
+    $now = time();
+
+    // Free: the quotes found before are still on the page.
+    if ($sameRead && (string)($prior['status'] ?? '') === 'located') {
+        $loc = aiExcerptLocate($page, (string)$prior['start_quote'], (string)$prior['end_quote']);
+        if ($loc['start_ok'] && $loc['end_ok'] && aiExcerptSpanNamesSection($loc['span'], $token)) {
+            return ['span' => $loc['span'], 'anchor' => ['checked_at' => date('c')] + $prior, 'status' => 'located'];
+        }
+    }
+    // A recent "not found" or failed quote is not paid for again until it is due.
+    if ($sameRead && in_array((string)($prior['status'] ?? ''), ['not_found', 'unverified'], true) && (strtotime((string)($prior['retry_after'] ?? '')) ?: 0) > $now) {
+        return ['span' => '', 'anchor' => null, 'status' => (string)$prior['status']];
+    }
+    if (\HOAKit\AI\AiSpendLedger::exhausted()) return ['span' => '', 'anchor' => null, 'status' => 'skipped'];
+    $client = aiExcerptClient();
+    if ($client === null) return ['span' => '', 'anchor' => null, 'status' => 'skipped'];
+
+    $answer = aiExcerptAsk($client, $citation, $token, $page);
+    if ($answer['error'] !== '' && !$answer['found'] && $answer['page_kind'] === '') return ['span' => '', 'anchor' => null, 'status' => 'skipped'];
+
+    $base = [
+        'version' => AI_EXCERPT_VERSION, 'token' => $token, 'model' => defined('AI_EXCERPT_MODEL') ? AI_EXCERPT_MODEL : '',
+        'at' => date('c'), 'page_kind' => $answer['page_kind'], 'version_note' => $answer['version_note'], 'notes' => $answer['notes'],
+    ];
+    $cap = (int)sourceValidationPolicy()['excerpt_chars_per_url'];
+    if ($answer['verified']) {
+        if (!$codeFound) {
+            aiExcerptLogDisagreement($url, $citation, 'found_by_ai_only', $codeExcerpt, $answer['span']);
+        } elseif ($compare) {
+            $cmp = aiExcerptCompare($codeExcerpt, $answer['span'], $cap);
+            if ($cmp['kind'] !== 'agree') aiExcerptLogDisagreement($url, $citation, $cmp['kind'], $codeExcerpt, $answer['span']);
+        }
+        return ['span' => $answer['span'], 'anchor' => $base + ['status' => 'located', 'start_quote' => $answer['start_quote'], 'end_quote' => $answer['end_quote']], 'status' => 'located'];
+    }
+    $retryAfter = date('c', $now + AI_EXCERPT_RETRY_DAYS * 86400);
+    if (!$answer['found']) {
+        if ($codeFound) aiExcerptLogDisagreement($url, $citation, 'found_by_code_only:' . $answer['page_kind'], $codeExcerpt, '');
+        return ['span' => '', 'anchor' => $base + ['status' => 'not_found', 'retry_after' => $retryAfter, 'disputes_code' => $codeFound], 'status' => 'not_found'];
+    }
+    return ['span' => '', 'anchor' => $base + ['status' => 'unverified', 'retry_after' => $retryAfter], 'status' => 'unverified'];
 }
 
 /**
  * The AI reader's decision for one page of one source, given the code's page check ($check, as returned by
- * verifyCandidateContainsSection). Returns the check to use (its excerpt replaced by the AI's span when located), the
- * anchor to keep on the source for this page, and the excerpt method.
+ * verifyCandidateContainsSection). Returns the check to use (its excerpt replaced by the AI's reading when every section
+ * is located), the anchors to keep for this page (by section number; null when nothing is new), and the excerpt method.
  *
- *  - A stored anchor whose quotes are still on the page is reused, free.
- *  - Otherwise the AI is asked, unless a recent answer of "not found" or a failed quote is on file.
- *  - Found by the AI, verified, and naming the section: its span is the excerpt (also when the code had missed it).
- *  - Found by the code only: the code's verdict stands, the disagreement is noted on the anchor and logged.
+ *  - A citation of one section: the AI's span is the excerpt, also when the code had missed the section.
+ *  - A citation of several: each section the code found on this page is located and the spans joined, in order. If
+ *    any is not located, the code's excerpt is kept for now (the located ones are remembered). A section the code did
+ *    not find here is not asked about: on a source with several pages it is usually on another one.
+ *  - Found by the code only: the code's verdict stands; the anchor records the dispute and it is logged.
  *
  * @return array{check:array,anchor:?array,method:string}
  */
 function aiExcerptReview(array $source, string $url, string $citation, array $check): array
 {
     $unchanged = ['check' => $check, 'anchor' => null, 'method' => 'code'];
-    if (!aiExcerptApplies($url, $citation)) return $unchanged;
-    $page = sourceFetchedPageText($url);
+    // A rejected source is not used as authority, so its page is not worth paying to read.
+    if ((string)($source['admission_status'] ?? '') === 'rejected' || !aiExcerptApplies($url, $citation)) return $unchanged;
+    $page = aiExcerptPageText($url);
     if (trim($page) === '') return $unchanged;
 
-    $token = sourceExtractPrimarySectionToken($citation);
-    $cap = (int)sourceValidationPolicy()['excerpt_chars_per_url'];
-    $prior = (array)($source['excerpt_anchors'][$url] ?? []);
-    $sameRead = (int)($prior['version'] ?? 0) === AI_EXCERPT_VERSION && (string)($prior['token'] ?? '') === $token;
-    $now = time();
+    $tokens = citationVerificationTokens($citation);
+    $single = count($tokens) === 1;
     $codeFound = !empty($check['contains']);
     $codeExcerpt = (string)($check['excerpt'] ?? '');
+    $targets = $single ? $tokens : array_values(array_intersect($tokens, (array)($check['found_sections'] ?? [])));
+    if (!$targets || (!$single && !$codeFound)) return $unchanged;
 
-    $useSpan = static function (string $span, array $anchor) use ($check, $cap, $token): array {
-        $excerpt = mb_substr($span, 0, $cap);
-        return [
-            'check' => [
-                'contains' => true,
-                'reason' => '',
-                'excerpt' => $excerpt,
-                'found_sections' => [$token],
-                'missing_sections' => [],
-                'content_hash' => hash('sha256', $excerpt),
-            ] + $check,
-            'anchor' => $anchor,
-            'method' => AI_EXCERPT_METHOD,
-        ];
-    };
-
-    // Free: the quotes found before are still on the page.
-    if ($sameRead && (string)($prior['status'] ?? '') === 'located') {
-        $loc = aiExcerptLocate($page, (string)$prior['start_quote'], (string)$prior['end_quote']);
-        if ($loc['start_ok'] && $loc['end_ok'] && aiExcerptSpanNamesSection($loc['span'], $token)) {
-            return $useSpan($loc['span'], ['checked_at' => date('c')] + $prior);
+    $priorAll = aiExcerptAnchorsFor($source, $url);
+    $anchors = $priorAll;
+    $changed = false;
+    $spans = [];
+    foreach ($targets as $token) {
+        $r = aiExcerptSection((array)($priorAll[$token] ?? []), $url, $page, $citation, (string)$token, $codeFound, $codeExcerpt, $single);
+        if ($r['anchor'] !== null) {
+            $anchors[$token] = $r['anchor'];
+            $changed = true;
+        }
+        if ($r['status'] === 'located') $spans[$token] = $r['span'];
+    }
+    // A section the code did not find on this page is noted as such, so it is not counted as owed here; it is asked
+    // about if the code finds it on this page later.
+    if (!$single) {
+        foreach (array_diff(array_map('strval', $tokens), array_map('strval', $targets)) as $token) {
+            if ((string)($anchors[$token]['status'] ?? '') === 'not_on_page' || (string)($anchors[$token]['status'] ?? '') === 'located') continue;
+            $anchors[$token] = ['version' => AI_EXCERPT_VERSION, 'token' => $token, 'status' => 'not_on_page', 'at' => date('c')];
+            $changed = true;
         }
     }
-    // A recent "not found" or failed quote is not paid for again until it is due.
-    if ($sameRead && in_array((string)($prior['status'] ?? ''), ['not_found', 'unverified'], true) && (strtotime((string)($prior['retry_after'] ?? '')) ?: 0) > $now) {
-        return ['check' => $check, 'anchor' => null, 'method' => 'code'];
-    }
-    if (\HOAKit\AI\AiSpendLedger::exhausted()) return $unchanged;
+    // Only the sections this citation names now; a number dropped from the citation is not kept.
+    $anchors = array_intersect_key($anchors, array_flip(array_map('strval', $tokens)));
+    $anchorOut = ($changed || count($anchors) !== count($priorAll)) ? $anchors : null;
+    if (count($spans) !== count($targets)) return ['check' => $check, 'anchor' => $anchorOut, 'method' => 'code'];
 
-    $client = aiExcerptClient();
-    if ($client === null) return $unchanged;
-    $answer = aiExcerptAsk($client, $citation, $token, $page);
-    if ($answer['error'] !== '' && !$answer['found'] && $answer['page_kind'] === '') return $unchanged;
-
-    $base = [
-        'version' => AI_EXCERPT_VERSION, 'token' => $token, 'model' => defined('AI_EXCERPT_MODEL') ? AI_EXCERPT_MODEL : '',
-        'at' => date('c'), 'page_kind' => $answer['page_kind'], 'version_note' => $answer['version_note'],
+    $cap = (int)sourceValidationPolicy()['excerpt_chars_per_url'];
+    $share = $single ? $cap : max(600, intdiv($cap, count($spans)));
+    $excerpt = trim(implode("\n\n", array_map(static fn($s) => mb_substr($s, 0, $share), $spans)));
+    return [
+        'check' => [
+            'contains' => true,
+            'reason' => '',
+            'excerpt' => $excerpt,
+            'found_sections' => array_values(array_map('strval', array_keys($spans))),
+            'missing_sections' => array_values(array_diff(array_map('strval', $tokens), array_map('strval', array_keys($spans)))),
+            'content_hash' => hash('sha256', $excerpt),
+        ] + $check,
+        'anchor' => $anchorOut,
+        'method' => AI_EXCERPT_METHOD,
     ];
-    if ($answer['verified']) {
-        if ($codeFound) {
-            $cmp = aiExcerptCompare($codeExcerpt, $answer['span'], $cap);
-            if ($cmp['kind'] !== 'agree') aiExcerptLogDisagreement($url, $citation, $cmp['kind'], $codeExcerpt, $answer['span']);
-        } else {
-            aiExcerptLogDisagreement($url, $citation, 'found_by_ai_only', $codeExcerpt, $answer['span']);
-        }
-        return $useSpan($answer['span'], $base + ['status' => 'located', 'start_quote' => $answer['start_quote'], 'end_quote' => $answer['end_quote']]);
-    }
-
-    $retryAfter = date('c', $now + AI_EXCERPT_RETRY_DAYS * 86400);
-    if (!$answer['found']) {
-        if ($codeFound) aiExcerptLogDisagreement($url, $citation, 'found_by_code_only:' . $answer['page_kind'], $codeExcerpt, '');
-        return ['check' => $check, 'anchor' => $base + ['status' => 'not_found', 'retry_after' => $retryAfter, 'disputes_code' => $codeFound], 'method' => 'code'];
-    }
-    return ['check' => $check, 'anchor' => $base + ['status' => 'unverified', 'retry_after' => $retryAfter], 'method' => 'code'];
 }
 
-/** Whether a source still owes an AI read for its first page: it qualifies, and no current anchor is on file. */
-function aiExcerptReadOwed(array $source): bool
+/** How many section reads a source still owes the AI reader for its first page (for the cost estimate). */
+function aiExcerptReadsOwed(array $source): int
 {
-    if (!is_array($source) || (string)($source['admission_status'] ?? '') === 'rejected') return false;
+    if ((string)($source['admission_status'] ?? '') === 'rejected') return 0;
     $url = trim((string)(explode('|', (string)($source['url'] ?? ''))[0] ?? ''));
     $citation = (string)($source['citation'] ?? '');
-    if ($url === '' || !aiExcerptApplies($url, $citation)) return false;
-    $anchor = (array)($source['excerpt_anchors'][$url] ?? []);
-    if ((int)($anchor['version'] ?? 0) !== AI_EXCERPT_VERSION || (string)($anchor['token'] ?? '') !== sourceExtractPrimarySectionToken($citation)) return true;
-    if ((string)($anchor['status'] ?? '') === 'located') return false;
-    return (strtotime((string)($anchor['retry_after'] ?? '')) ?: 0) <= time();
+    if ($url === '' || !aiExcerptApplies($url, $citation)) return 0;
+    $anchors = aiExcerptAnchorsFor($source, $url);
+    $owed = 0;
+    foreach (citationVerificationTokens($citation) as $token) {
+        $a = (array)($anchors[$token] ?? []);
+        if ((int)($a['version'] ?? 0) !== AI_EXCERPT_VERSION) $owed++;
+        elseif (!in_array((string)($a['status'] ?? ''), ['located', 'not_on_page'], true) && (strtotime((string)($a['retry_after'] ?? '')) ?: 0) <= time()) $owed++;
+    }
+    return $owed;
+}
+
+/**
+ * Pages where the AI reader judged the cited section absent while the code's reader found it, and no person has said
+ * to keep the source. For the source health report. @return array<int,array{url:string,token:string,page_kind:string,notes:string}>
+ */
+function aiExcerptOpenDisputes(array $source): array
+{
+    $out = [];
+    foreach ((array)($source['excerpt_anchors'] ?? []) as $url => $_) {
+        foreach (aiExcerptAnchorsFor($source, (string)$url) as $token => $a) {
+            if ((string)($a['status'] ?? '') !== 'not_found' || empty($a['disputes_code']) || !empty($a['dispute_kept'])) continue;
+            $out[] = ['url' => (string)$url, 'token' => (string)$token, 'page_kind' => (string)($a['page_kind'] ?? ''), 'notes' => (string)($a['notes'] ?? '')];
+        }
+    }
+    return $out;
+}
+
+/** A person's decision that a disputed page does hold the law: the dispute is closed on every page of the source. */
+function aiExcerptKeepDisputedSource(array &$source, string $by): int
+{
+    $kept = 0;
+    foreach ((array)($source['excerpt_anchors'] ?? []) as $url => $_) {
+        $anchors = aiExcerptAnchorsFor($source, (string)$url);
+        foreach ($anchors as $token => $a) {
+            if ((string)($a['status'] ?? '') === 'not_found' && !empty($a['disputes_code']) && empty($a['dispute_kept'])) {
+                $anchors[$token]['dispute_kept'] = ['by' => $by, 'at' => date('c')];
+                // A person decided; do not ask the model about this page again until it is re-read for another reason.
+                $anchors[$token]['retry_after'] = date('c', time() + 3650 * 86400);
+                $kept++;
+            }
+        }
+        $source['excerpt_anchors'][(string)$url] = $anchors;
+    }
+    return $kept;
 }

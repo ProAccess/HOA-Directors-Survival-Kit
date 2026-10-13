@@ -10,7 +10,7 @@
             "citation": "O.C.G.A. \u00a7 44-3-231(a)(3) (Georgia Property Owners' Association Act, Powers and duties of association)",
             "url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
             "last_verified": "2026-10-09T20:29:41-07:00",
-            "last_change_check": "2026-10-09T20:29:41-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "a7c42fabfb25cf09950f1fb9035b93cb6a66afeab876f0e6ed2a03467fb42d67",
             "notes": "I did not retrieve the official Georgia General Assembly site, so the URL is a code publisher (Justia, 2024 code). The Justia snippet I retrieved confirms \u00a7 44-3-231(a) lists association powers 'except to the extent prohibited by the instrument'. It did not display the text of subsection (a)(3). That text appears only in a non-official PDF (Gaddis Lanier) of the Act. It says the association may grant or withhold approval of owner actions that would change the exterior appearance of any lot, structure or other part of the development, or provide for an architectural control committee to grant or withhold that approval. Because the power applies only where the instrument doesn't prohibit it, it is a default statutory power and not a mandate. The Act applies only to associations that opted in under \u00a7 44-3-222. For condominiums, the parallel provision is O.C.G.A. \u00a7 44-3-106(a)(3) (retrieved at https://law.justia.com/codes/georgia/title-44/chapter-3/article-3/section-44-3-106/). Communities not governed by the Act rely on their recorded covenants.",
@@ -34,7 +34,7 @@
                     "verification": {
                         "verified_at": "2026-09-29T13:24:30-07:00",
                         "verified_url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
-                        "content_hash": "a7c42fabfb25cf09950f1fb9035b93cb6a66afeab876f0e6ed2a03467fb42d67",
+                        "content_hash": "bf75c0ef559b006ab68cd3d882e4b357ff32e879d0f4174145ac26931b9c6ffe",
                         "method": "section_containment",
                         "authority_tier": "secondary",
                         "citation_claimed": "O.C.G.A. \u00a7 44-3-231(a)(3) (Georgia Property Owners' Association Act, Powers and duties of association)",
@@ -43,11 +43,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 3998,
+                        "excerpt_chars": 4000,
                         "excerpt_opening": "\u00a7 44-3-231 Powers and duties of association; legal actions against agent or employee of association (a) Except to the extent prohibited by the instrument and subject to any restrictions and limitations specified therein, the association shall have the power to: (1) Employ, retain, dismiss, and replace agents and employees to exercise and discharge the powers and responsibilities of the association",
                         "topic_match": "yes",
                         "topic_match_reason": "The fetched \u00a7 44-3-231(a)(3) expressly gives the association power to grant or withhold approval of actions changing the exterior appearance of a lot or structure, or to appoint an architectural control committee to do so, which is statutory architectural approval authority.",
-                        "last_change_check": "2026-10-02T18:26:06-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "bf75c0ef559b006ab68cd3d882e4b357ff32e879d0f4174145ac26931b9c6ffe"
+                        }
                     },
                     "candidates": [
                         {
@@ -104,17 +111,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:26:06-07:00",
-            "link_content_hash": "a7c42fabfb25cf09950f1fb9035b93cb6a66afeab876f0e6ed2a03467fb42d67",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "bf75c0ef559b006ab68cd3d882e4b357ff32e879d0f4174145ac26931b9c6ffe",
             "link_url_status": {
                 "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:26:06-07:00"
+                    "checked_at": "2026-10-13T11:22:18-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -137,13 +142,30 @@
             "official_upgrade": {
                 "probe_checked_at": "2026-10-02T17:16:51-07:00",
                 "probe_result": "none_found"
+            },
+            "excerpt_anchors": {
+                "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6": {
+                    "44-3-231": {
+                        "checked_at": "2026-10-13T11:22:18-07:00",
+                        "version": 1,
+                        "token": "44-3-231",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:38:26-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "The page prints no alternate versions of \u00a7 44-3-231, so the single printed text was used.",
+                        "notes": "The full operative text of \u00a7 44-3-231 appears under 'Full text'; the plain-language summaries elsewhere on the page were not used for the quotes.",
+                        "status": "located",
+                        "start_quote": "\u00a7 44-3-231 Powers and duties of association; legal actions against agent or employee of association",
+                        "end_quote": "common area which the association has the responsibility to administer, repair, or maintain."
+                    }
+                }
             }
         },
         {
             "citation": "O.C.G.A. \u00a7 44-3-225 (Georgia Property Owners' Association Act) \u2013 Assessment of Expenses; Exemption From Liability; Liability for Unpaid Assessments",
             "url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
             "last_verified": "2026-10-09T20:29:41-07:00",
-            "last_change_check": "2026-10-09T20:29:41-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "59ba14f70a68b0acce9704c063a154ea4c29d158dd85ecbfde14ad398ea613b3",
             "notes": "Section 44-3-225 covers how common-expense assessments are allocated: special assessments for expenses that benefit fewer than all lots, and for expenses caused by particular owners. It also says no owner is exempt from assessment liability, and it covers grantee liability. The retrieved pages did not show a general notice-of-assessment requirement. The Act applies only to communities that opted in by recording a declaration. Related provisions I did not retrieve in full are \u00a7 44-3-232 (lien, late charges, statement of amounts due) and, for condominiums, \u00a7 44-3-80. The Justia page I retrieved is the 2022 version. Justia's 2025 Code index shows \u00a7 44-3-225 with an effective date of July 1, 2026, and I did not open that version, so the current wording may differ. The FindLaw page is an undated reproduction of the section.",
@@ -168,7 +190,7 @@
                     "verification": {
                         "verified_at": "2026-09-29T13:24:58-07:00",
                         "verified_url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
-                        "content_hash": "59ba14f70a68b0acce9704c063a154ea4c29d158dd85ecbfde14ad398ea613b3",
+                        "content_hash": "a3eb06f82dc1be47f6272834bd32694edbe2875acd9158638b6cfb7f76cd7b5f",
                         "method": "section_containment",
                         "authority_tier": "secondary",
                         "citation_claimed": "O.C.G.A. \u00a7 44-3-225 (Georgia Property Owners' Association Act) \u2013 Assessment of Expenses; Exemption From Liability; Liability for Unpaid Assessments",
@@ -177,11 +199,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 3826,
+                        "excerpt_chars": 3665,
                         "excerpt_opening": "\u00a7 44-3-225 Assessment of expenses; exemption from liability; liability for unpaid assessments This section has more than one version. The text below is the version effective July 1, 2026. (a) To the extent that the instrument expressly so provides: (1) Any common expenses benefiting less than all of the lots shall be specially assessed equitably among all of the lots so benefited, as determined by",
                         "topic_match": "yes",
                         "topic_match_reason": "O.C.G.A. \u00a7 44-3-225 is the Georgia POA Act section on assessing common expenses and liability for unpaid assessments. The fetched text covers how assessments are allocated, so it addresses the general assessments topic. The visible excerpt does not show notice requirements, and it is truncated.",
-                        "last_change_check": "2026-10-02T18:26:06-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "a3eb06f82dc1be47f6272834bd32694edbe2875acd9158638b6cfb7f76cd7b5f"
+                        }
                     },
                     "candidates": [
                         {
@@ -217,17 +246,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:26:06-07:00",
-            "link_content_hash": "59ba14f70a68b0acce9704c063a154ea4c29d158dd85ecbfde14ad398ea613b3",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "a3eb06f82dc1be47f6272834bd32694edbe2875acd9158638b6cfb7f76cd7b5f",
             "link_url_status": {
                 "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:26:06-07:00"
+                    "checked_at": "2026-10-13T11:22:18-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -250,13 +277,30 @@
             "official_upgrade": {
                 "probe_checked_at": "2026-10-02T17:17:09-07:00",
                 "probe_result": "none_found"
+            },
+            "excerpt_anchors": {
+                "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6": {
+                    "44-3-225": {
+                        "checked_at": "2026-10-13T11:22:18-07:00",
+                        "version": 1,
+                        "token": "44-3-225",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:38:31-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "The page prints one version of \u00a7 44-3-225, labeled effective July 1, 2026, with no later version shown, so it is the version in force on October 13, 2026.",
+                        "notes": "The full operative text of \u00a7 44-3-225 (subsections (a) through (d)) appears on the page, and the quotes bracket subsections (a) to (d) without the history note.",
+                        "status": "located",
+                        "start_quote": "\u00a7 44-3-225 Assessment of expenses; exemption from liability; liability for unpaid assessments",
+                        "end_quote": "including such holder or other person and his or her successors, successors-in-title, and assigns."
+                    }
+                }
             }
         },
         {
             "citation": "O.C.G.A. \u00a7 44-3-101 (Georgia Condominium Act)",
             "url": "https://www.hopb.co/georgia-condominium-act-title-44-chapter-3-title-3",
             "last_verified": "2026-10-09T20:29:41-07:00",
-            "last_change_check": "2026-10-09T20:29:41-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "cbf4f4c467a1e24c19bebcbf0008a020ae51ae5f21164ad9bff1d55765fbac36",
             "notes": "The retrieved FindLaw text of \u00a7 44-3-101 lists a condominium association duty to prepare an annual operating budget, set the annual assessment, and send the budget and notice of assessment to owners no later than 30 days after the fiscal year begins. The snippet I retrieved was fragmentary, and I did not retrieve the full section text. The section does not set a percentage cap on assessment increases or a member-vote trigger for regular assessments. I did not find a Georgia statute that does either. This covers condominiums only. I retrieved \u00a7 44-3-225 of the Property Owners' Association Act, which covers only the allocation of common expenses (special assessments), liability for assessments, and exemptions. From that page I saw no annual-budget, increase-cap or ratification requirement for HOAs, but I did not retrieve the whole Act. Under the Condominium Act, \u00a7 44-3-80(g) reportedly limits board-imposed special assessments to one-sixth of the annual assessment, but I only saw this in secondary sources and case annotations. I did not retrieve an official legislative page (legis.ga.gov), only code publishers. Some sections carry future effective dates (July 1, 2026 and January 1, 2027), so confirm the current text.",
@@ -282,7 +326,7 @@
                     "verification": {
                         "verified_at": "2026-09-29T13:25:28-07:00",
                         "verified_url": "https://www.hopb.co/georgia-condominium-act-title-44-chapter-3-title-3",
-                        "content_hash": "cbf4f4c467a1e24c19bebcbf0008a020ae51ae5f21164ad9bff1d55765fbac36",
+                        "content_hash": "64bb7d3b1eaf2ccf594352a46ecc96e30c1491c983e92c9c46be319283d5f503",
                         "method": "section_containment",
                         "authority_tier": "secondary",
                         "citation_claimed": "O.C.G.A. \u00a7 44-3-101 (Georgia Condominium Act)",
@@ -291,11 +335,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 3998,
+                        "excerpt_chars": 4000,
                         "excerpt_opening": "\u00a7 44-3-101 Control of association by declarant; surrender of control to unit owners; liability for books and records; cancellation of leases and contracts (a) If provided for in the condominium instruments and subject to any limitations contained in the condominium instruments, the association's articles of incorporation, the association's bylaws, or this article with respect thereto, the declaran",
                         "topic_match": "no",
                         "topic_match_reason": "The fetched section, O.C.G.A. \u00a7 44-3-101, covers declarant control of the association board and the turnover of control to unit owners. It says nothing about annual regular assessments, dues increase limits, or member-vote triggers for assessments.",
-                        "last_change_check": "2026-10-02T18:26:06-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "64bb7d3b1eaf2ccf594352a46ecc96e30c1491c983e92c9c46be319283d5f503"
+                        }
                     },
                     "candidates": [
                         {
@@ -338,17 +389,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:26:06-07:00",
-            "link_content_hash": "cbf4f4c467a1e24c19bebcbf0008a020ae51ae5f21164ad9bff1d55765fbac36",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "64bb7d3b1eaf2ccf594352a46ecc96e30c1491c983e92c9c46be319283d5f503",
             "link_url_status": {
                 "https://www.hopb.co/georgia-condominium-act-title-44-chapter-3-title-3": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:26:07-07:00"
+                    "checked_at": "2026-10-13T11:22:18-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -371,13 +420,30 @@
             "official_upgrade": {
                 "probe_checked_at": "2026-10-02T17:17:23-07:00",
                 "probe_result": "none_found"
+            },
+            "excerpt_anchors": {
+                "https://www.hopb.co/georgia-condominium-act-title-44-chapter-3-title-3": {
+                    "44-3-101": {
+                        "checked_at": "2026-10-13T11:22:18-07:00",
+                        "version": 1,
+                        "token": "44-3-101",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:38:36-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "The page prints a single version of \u00a7 44-3-101 with no 'effective until' split, so that text is the one in force on October 13, 2026.",
+                        "notes": "The section's full operative text (subsections (a) through (d)) appears on the page, followed by its history note; the quotes bracket that text.",
+                        "status": "located",
+                        "start_quote": "\u00a7 44-3-101 Control of association by declarant; surrender of control to unit owners;",
+                        "end_quote": "following the expiration of such control period, expressly ratified and approved the same."
+                    }
+                }
             }
         },
         {
             "citation": "O.C.G.A. \u00a7 44-3-223 (Georgia Property Owners' Association Act) \u2014 compliance with the instrument and with rules and regulations; penalties for noncompliance",
             "url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
             "last_verified": "2026-10-09T20:29:41-07:00",
-            "last_change_check": "2026-10-09T20:29:41-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "2606a458877e4a097ef70321be8693c8ca91032c3f39ffb59c8c8cc30b242f23",
             "notes": "The search snippets I retrieved did not show a Georgia statute that requires general 'mini-government' due process for associations. That would include a mandatory notice-and-hearing before fines, uniform enforcement, open meetings, or limits on sign display. Section 44-3-223 is the closest provision. It requires owners to follow the instrument and reasonable rules. It says the association may impose fines and suspend voting or common-area use only if and to the extent the instrument provides. It says fines cannot impact voting rights. It lets the association seek injunctive relief after notice under the instrument, or 10 days' written notice if the instrument is silent. The Justia snippet was cut off partway through the fines sentence, so I did not see the full current text, including any hearing language. The condominium counterpart is \u00a7 44-3-76: https://law.justia.com/codes/georgia/title-44/chapter-3/article-3/section-44-3-76/. I did not verify the pages on the official Georgia General Assembly site. Justia and FindLaw are code publishers. The FindLaw snippet appears to show an older version of the text. I did not retrieve the other POA Act sections, such as 44-3-231 on association powers, in full.",
@@ -416,7 +482,8 @@
                         "excerpt_chars": 2234,
                         "excerpt_opening": "\u00a7 44-3-223 Compliance with provisions of instrument and with rules and regulations; penalties for noncompliance Every lot owner and all those entitled to occupy a lot shall comply with all lawful provisions of the property owners' association instrument. In addition, any lot owner and all those entitled to occupy a lot shall comply with any reasonable rules or regulations adopted by the associatio",
                         "topic_match": "uncertain",
-                        "topic_match_reason": "The section covers owner compliance with the association's instrument and rules, and the association's enforcement remedies, which is one aspect of quasi-governmental rule-making and enforcement power. It does not directly address the dual business/mini-government nature or its consequences, so the "
+                        "topic_match_reason": "The section covers owner compliance with the association's instrument and rules, and the association's enforcement remedies, which is one aspect of quasi-governmental rule-making and enforcement power. It does not directly address the dual business/mini-government nature or its consequences, so the ",
+                        "last_change_check": "2026-10-13T11:21:32-07:00"
                     },
                     "candidates": [
                         {
@@ -475,7 +542,8 @@
                         "excerpt_chars": 2234,
                         "excerpt_opening": "\u00a7 44-3-223 Compliance with provisions of instrument and with rules and regulations; penalties for noncompliance Every lot owner and all those entitled to occupy a lot shall comply with all lawful provisions of the property owners' association instrument. In addition, any lot owner and all those entitled to occupy a lot shall comply with any reasonable rules or regulations adopted by the associatio",
                         "topic_match": "uncertain",
-                        "topic_match_reason": ""
+                        "topic_match_reason": "",
+                        "last_change_check": "2026-10-13T11:21:32-07:00"
                     },
                     "candidates": [
                         {
@@ -542,7 +610,8 @@
                         "excerpt_chars": 2234,
                         "excerpt_opening": "\u00a7 44-3-223 Compliance with provisions of instrument and with rules and regulations; penalties for noncompliance Every lot owner and all those entitled to occupy a lot shall comply with all lawful provisions of the property owners' association instrument. In addition, any lot owner and all those entitled to occupy a lot shall comply with any reasonable rules or regulations adopted by the associatio",
                         "topic_match": "no",
-                        "topic_match_reason": "The section requires owners to comply with lawful instrument provisions and reasonable rules, and lists remedies for noncompliance. It says nothing about uniform, non-arbitrary, or non-capricious enforcement by the association. The word 'reasonable' modifies the rules, not how they are enforced."
+                        "topic_match_reason": "The section requires owners to comply with lawful instrument provisions and reasonable rules, and lists remedies for noncompliance. It says nothing about uniform, non-arbitrary, or non-capricious enforcement by the association. The word 'reasonable' modifies the rules, not how they are enforced.",
+                        "last_change_check": "2026-10-13T11:21:32-07:00"
                     },
                     "candidates": [
                         {
@@ -571,17 +640,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-29T13:31:57-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "2606a458877e4a097ef70321be8693c8ca91032c3f39ffb59c8c8cc30b242f23",
             "link_url_status": {
                 "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-29T13:31:57-07:00"
+                    "checked_at": "2026-10-13T11:22:18-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "This source was filed under subjects its own text had never been checked against. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: \u00a7 44-3-223. No cited section addresses rules/enforcement_consistency, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-29T13:33:04-07:00",
             "admission_rejected_by": "auto_split",
@@ -611,7 +678,7 @@
             "citation": "O.C.G.A. \u00a7 14-3-1602 (Georgia Nonprofit Corporation Code) \u2013 Members' right to copy and inspect records",
             "url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
             "last_verified": "2026-10-09T20:29:41-07:00",
-            "last_change_check": "2026-10-09T20:29:41-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "ead4cd36b4ba2e9650186ad1fb4f14a07b1b0a6d29d6b5a29e301c9bb474e329",
             "notes": "Georgia has no single HOA statute on general disclosures. Under \u00a7 14-3-1602, a member may inspect and copy the corporation's core records (articles, bylaws, minutes, member communications) on written demand at least five business days ahead. Accounting records and the membership list are also available, but only with a good-faith, proper-purpose demand described with particularity. This applies to HOAs incorporated as nonprofits. The Property Owners' Association Act, \u00a7 44-3-231(d), only requires the association to keep minutes, financial records and other books. It does not create an inspection or disclosure right. I found no Georgia requirement for an annual budget delivery, reserve study summary or insurance summary. \u00a7 14-3-1620 (annual financial statements to members) is referenced in the retrieved text but I did not retrieve that section, so I cannot confirm it. The Justia copy I retrieved is the 2010 version. The FindLaw and Syfert pages show more recent text.",
@@ -648,7 +715,8 @@
                         "excerpt_chars": 3881,
                         "excerpt_opening": "\u00a7 14-3-1602 Members' right to copy and inspect records (a) A corporation shall keep a copy of the following records: (1) Its articles or restated articles of incorporation and all amendments to them currently in effect; (2) Its bylaws or restated bylaws and all amendments to them currently in effect; (3) Resolutions adopted by either its members or board of directors increasing or decreasing the n",
                         "topic_match": "yes",
-                        "topic_match_reason": "O.C.G.A. \u00a7 14-3-1602 sets out the records a nonprofit corporation must keep and make available for member inspection and copying, including communications to members and financial statements. That is a member-requested disclosure, which fits the general disclosures topic and is not a resale disclosu"
+                        "topic_match_reason": "O.C.G.A. \u00a7 14-3-1602 sets out the records a nonprofit corporation must keep and make available for member inspection and copying, including communications to members and financial statements. That is a member-requested disclosure, which fits the general disclosures topic and is not a resale disclosu",
+                        "last_change_check": "2026-10-13T11:21:32-07:00"
                     },
                     "candidates": [
                         {
@@ -698,17 +766,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-29T13:26:29-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "ead4cd36b4ba2e9650186ad1fb4f14a07b1b0a6d29d6b5a29e301c9bb474e329",
             "link_url_status": {
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-29T13:26:29-07:00"
+                    "checked_at": "2026-10-13T11:22:19-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: O.C.G.A. \u00a7 44-3-231(d) (Georgia Property Owners' Association Act), powers and duties of the association, including record-keeping.",
             "admission_rejected_at": "2026-09-29T13:33:30-07:00",
             "admission_rejected_by": "auto_repair",
@@ -737,7 +803,7 @@
             "citation": "O.C.G.A. \u00a7 44-3-228 (Georgia Property Owners' Association Act) \u2014 Presence of quorums at meetings",
             "url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
             "last_verified": "2026-10-09T20:29:41-07:00",
-            "last_change_check": "2026-10-09T20:29:41-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "a4593ca7df5abbf04f52b8e7e7f8f04e7c3abbe6fd3d6e3ff648777b0f0ac5a7",
             "notes": "I could not retrieve the official Georgia General Assembly page, so this is the Justia 2024 code page. It says that, unless the instrument or bylaws provide otherwise, a quorum is present throughout a members' meeting if persons entitled to cast more than one-third of the votes are present at the beginning. The Justia snippet showed only the member-meeting sentence. The board-quorum sentence (one-half of board votes unless a larger percentage is specified) comes from the eLaws and Trellis copies. The section sets one quorum rule for all member meetings, so it covers director elections and owner votes alike. It has no separate rule for director elections and no adjourned-meeting quorum rule. The Act applies only to communities that have opted in (O.C.G.A. \u00a7 44-3-222). For condominiums, the parallel provision is O.C.G.A. \u00a7 44-3-103 (Georgia Condominium Act), which I saw only in the 2010 Justia copy. Nonprofit-corporation defaults may apply if the association is incorporated. I did not retrieve that statute, so I am not citing it.",
@@ -761,7 +827,7 @@
                     "verification": {
                         "verified_at": "2026-09-29T13:27:43-07:00",
                         "verified_url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
-                        "content_hash": "a4593ca7df5abbf04f52b8e7e7f8f04e7c3abbe6fd3d6e3ff648777b0f0ac5a7",
+                        "content_hash": "48c4cb7bad1d97b3ea9a9841c2bebecf26d9d62a4fb813ed42caa983c3f0869f",
                         "method": "section_containment",
                         "authority_tier": "secondary",
                         "citation_claimed": "O.C.G.A. \u00a7 44-3-228 (Georgia Property Owners' Association Act) \u2014 Presence of quorums at meetings",
@@ -770,11 +836,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 623,
+                        "excerpt_chars": 526,
                         "excerpt_opening": "\u00a7 44-3-228 Presence of quorums at meetings Unless the instrument or bylaws provide otherwise, a quorum shall be deemed present throughout any meeting of the members of the association if persons entitled to cast more than one-third of the votes are present at the beginning of the meeting. Unless the instrument or bylaws specify a larger percentage, the presence of persons entitled to cast one-half",
                         "topic_match": "yes",
                         "topic_match_reason": "The fetched section sets quorum thresholds for member meetings (more than one-third of votes, unless the instrument or bylaws provide otherwise) and for board meetings, which is what the election/quorum topic covers for director elections and owner votes.",
-                        "last_change_check": "2026-10-02T18:26:06-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "48c4cb7bad1d97b3ea9a9841c2bebecf26d9d62a4fb813ed42caa983c3f0869f"
+                        }
                     },
                     "candidates": [
                         {
@@ -831,17 +904,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:26:06-07:00",
-            "link_content_hash": "a4593ca7df5abbf04f52b8e7e7f8f04e7c3abbe6fd3d6e3ff648777b0f0ac5a7",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "48c4cb7bad1d97b3ea9a9841c2bebecf26d9d62a4fb813ed42caa983c3f0869f",
             "link_url_status": {
                 "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:26:07-07:00"
+                    "checked_at": "2026-10-13T11:22:19-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -864,13 +935,30 @@
             "official_upgrade": {
                 "probe_checked_at": "2026-10-02T17:17:40-07:00",
                 "probe_result": "none_found"
+            },
+            "excerpt_anchors": {
+                "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6": {
+                    "44-3-228": {
+                        "checked_at": "2026-10-13T11:22:19-07:00",
+                        "version": 1,
+                        "token": "44-3-228",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:38:42-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Section 44-3-228 is printed in a single version with no effective-date variants, so that text is used.",
+                        "notes": "The page prints the full operative text of \u00a7 44-3-228 under its heading, followed by its history note.",
+                        "status": "located",
+                        "start_quote": "\u00a7 44-3-228 Presence of quorums at meetings Unless the instrument or bylaws provide otherwise,",
+                        "end_quote": "shall constitute a quorum for the transaction of business at any meeting of the board."
+                    }
+                }
             }
         },
         {
             "citation": "O.C.G.A. \u00a7 44-3-231(d)(1) (Georgia Property Owners' Association Act)",
             "url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
             "last_verified": "2026-10-09T20:29:41-07:00",
-            "last_change_check": "2026-10-09T20:29:41-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "a7c42fabfb25cf09950f1fb9035b93cb6a66afeab876f0e6ed2a03467fb42d67",
             "notes": "The retrieved text of subsection (d) requires the association to keep detailed minutes of all meetings of the members and of the board of directors. It also requires detailed financial records and any other books and records the law requires. The pages I retrieved do not say how quickly minutes must be made available or how long they must be kept, so the section covers only the recording duty. The POAA applies only to communities that have opted in by recording a declaration. Condominiums have a parallel provision, O.C.G.A. \u00a7 44-3-106(d) (https://law.justia.com/codes/georgia/title-44/chapter-3/article-3/section-44-3-106/). Nonprofit associations are also subject to O.C.G.A. \u00a7 14-3-1602, which I did not retrieve from an official or code-publisher page. I could not retrieve the official Georgia legislative site. The URL is a Justia code-publisher page.",
@@ -896,7 +984,7 @@
                     "verification": {
                         "verified_at": "2026-09-29T13:30:44-07:00",
                         "verified_url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
-                        "content_hash": "a7c42fabfb25cf09950f1fb9035b93cb6a66afeab876f0e6ed2a03467fb42d67",
+                        "content_hash": "bf75c0ef559b006ab68cd3d882e4b357ff32e879d0f4174145ac26931b9c6ffe",
                         "method": "section_containment",
                         "authority_tier": "secondary",
                         "citation_claimed": "O.C.G.A. \u00a7 44-3-231(d)(1) (Georgia Property Owners' Association Act)",
@@ -905,11 +993,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 3998,
+                        "excerpt_chars": 4000,
                         "excerpt_opening": "\u00a7 44-3-231 Powers and duties of association; legal actions against agent or employee of association (a) Except to the extent prohibited by the instrument and subject to any restrictions and limitations specified therein, the association shall have the power to: (1) Employ, retain, dismiss, and replace agents and employees to exercise and discharge the powers and responsibilities of the association",
                         "topic_match": "no",
                         "topic_match_reason": "The fetched text of \u00a7 44-3-231 covers association powers (employing agents, improvements, architectural approval, enforcement), not minutes recording or availability. The excerpt shows no subsection (d)(1) or any minutes provision.",
-                        "last_change_check": "2026-10-02T18:26:06-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "bf75c0ef559b006ab68cd3d882e4b357ff32e879d0f4174145ac26931b9c6ffe"
+                        }
                     },
                     "candidates": [
                         {
@@ -945,17 +1040,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:26:06-07:00",
-            "link_content_hash": "a7c42fabfb25cf09950f1fb9035b93cb6a66afeab876f0e6ed2a03467fb42d67",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "bf75c0ef559b006ab68cd3d882e4b357ff32e879d0f4174145ac26931b9c6ffe",
             "link_url_status": {
                 "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:26:07-07:00"
+                    "checked_at": "2026-10-13T11:22:19-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -974,13 +1067,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary"
+            "authority_tier": "secondary",
+            "excerpt_anchors": {
+                "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6": {
+                    "44-3-231": {
+                        "checked_at": "2026-10-13T11:22:19-07:00",
+                        "version": 1,
+                        "token": "44-3-231",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:38:47-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "The page prints a single version of \u00a7 44-3-231 with no effective-date variant, so that text was used.",
+                        "notes": "The full operative text of \u00a7 44-3-231, including subsection (d)(1) on minutes, appears on the page, and the page also includes a plain-language summary of it.",
+                        "status": "located",
+                        "start_quote": "\u00a7 44-3-231 Powers and duties of association; legal actions against agent or employee",
+                        "end_quote": "common area which the association has the responsibility to administer, repair, or maintain."
+                    }
+                }
+            }
         },
         {
             "citation": "O.C.G.A. \u00a7 44-3-111 (Georgia Condominium Act) \u2013 Sales of residential condominium units for residential occupancy; information required to be furnished by seller",
             "url": "https://www.hopb.co/georgia-condominium-act-title-44-chapter-3-title-3",
             "last_verified": "2026-10-09T20:29:41-07:00",
-            "last_change_check": "2026-10-09T20:29:41-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "80330fbba4d8eb5eb0c3a9d6a4a36393945ecead6abfd5b2390620f6cdf257a7",
             "notes": "The retrieved text of \u00a7 44-3-111 applies only to the first bona fide sale of a residential condominium unit. Among the items the seller must furnish is a budget that includes reserve line items: reserve for deferred maintenance, reserve for depreciation, and other reserves. It does not require a reserve study, a reserve balance statement, or a resale disclosure. I found no Georgia provision that requires reserve disclosure to members generally or on resales, and the Property Owners' Association Act (44-3-220 et seq.) has none that I retrieved. The only reserve-related member reporting I saw is \u00a7 44-3-230, which requires 'comprehensive reports' of finances and budget projections at the annual meeting. Pages retrieved were Justia and FindLaw code publishers, not the official Georgia site, and I did not retrieve the full text of subsection (b).",
@@ -1005,7 +1115,7 @@
                     "verification": {
                         "verified_at": "2026-09-29T13:31:13-07:00",
                         "verified_url": "https://www.hopb.co/georgia-condominium-act-title-44-chapter-3-title-3",
-                        "content_hash": "80330fbba4d8eb5eb0c3a9d6a4a36393945ecead6abfd5b2390620f6cdf257a7",
+                        "content_hash": "ab1f85c90e1f83186f3f672b76360ecae9846b788319d2eda5e6686e7ac41b46",
                         "method": "section_containment",
                         "authority_tier": "secondary",
                         "citation_claimed": "O.C.G.A. \u00a7 44-3-111 (Georgia Condominium Act) \u2013 Sales of residential condominium units for residential occupancy; information required to be furnished by seller",
@@ -1014,11 +1124,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 3999,
+                        "excerpt_chars": 4000,
                         "excerpt_opening": "\u00a7 44-3-111 Sales of residential condominium units for residential occupancy; information required to be furnished by seller; buyer's right to void contract; limitations period; attorney's fees; penalty for willful violation (a) This Code section shall apply only to the first bona fide sale of each residential condominium unit for residential occupancy by the buyer, any member of the buyer's family",
                         "topic_match": "uncertain",
                         "topic_match_reason": "",
-                        "last_change_check": "2026-10-02T18:26:06-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "ab1f85c90e1f83186f3f672b76360ecae9846b788319d2eda5e6686e7ac41b46"
+                        }
                     },
                     "candidates": [
                         {
@@ -1068,17 +1185,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:26:06-07:00",
-            "link_content_hash": "80330fbba4d8eb5eb0c3a9d6a4a36393945ecead6abfd5b2390620f6cdf257a7",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "ab1f85c90e1f83186f3f672b76360ecae9846b788319d2eda5e6686e7ac41b46",
             "link_url_status": {
                 "https://www.hopb.co/georgia-condominium-act-title-44-chapter-3-title-3": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:26:07-07:00"
+                    "checked_at": "2026-10-13T11:22:19-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1097,13 +1212,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary"
+            "authority_tier": "secondary",
+            "excerpt_anchors": {
+                "https://www.hopb.co/georgia-condominium-act-title-44-chapter-3-title-3": {
+                    "44-3-111": {
+                        "checked_at": "2026-10-13T11:22:19-07:00",
+                        "version": 1,
+                        "token": "44-3-111",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:38:51-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "No alternative versions of \u00a7 44-3-111 are printed on the page; the only version shown is the one used here. The page's index list also names the section, but the quoted text comes from the body.",
+                        "notes": "The page prints the full operative text of \u00a7 44-3-111, from subsection (a) through (k), and the quotes are taken from that body text rather than the index entry.",
+                        "status": "located",
+                        "start_quote": "\u00a7 44-3-111 Sales of residential condominium units for residential occupancy; information required to be furnished by seller",
+                        "end_quote": "any sales agent or broker, or any other person shall constitute a misdemeanor."
+                    }
+                }
+            }
         },
         {
             "citation": "O.C.G.A. \u00a7 44-3-223",
             "url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
             "last_verified": "2026-10-09T20:29:41-07:00",
-            "last_change_check": "2026-10-09T20:29:41-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "2606a458877e4a097ef70321be8693c8ca91032c3f39ffb59c8c8cc30b242f23",
             "notes": "Narrowed on 2026-09-29 from: O.C.G.A. \u00a7 44-3-223 (Georgia Property Owners' Association Act) \u2014 compliance with the instrument and with rules and regulations; penalties for noncompliance \u2014 The search snippets I retrieved did not show a Georgia statute that requires general 'mini-government' due process for associations. That would include a mandatory notice-and-hearing before fines, uniform enforcement, open meetings, or limits on sign display. Section 44-3-223 is the closest provision. It requires owners to follow the instrument and reasonable rules. It says the association may impose fines and suspend voting or common-area use only if and to the extent the instrument provides. It says fines cannot impact voting rights. It lets the association seek injunctive relief after notice under the instrument, or 10 days' written notice if the instrument is silent. The Justia snippet was cut off partway through the fines sentence, so I did not see the full current text, including any hearing language. The condominium counterpart is \u00a7 44-3-76: https://law.justia.com/codes/georgia/title-44/chapter-3/article-3/section-44-3-76/. I did not verify the pages on the official Georgia General Assembly site. Justia and FindLaw are code publishers. The FindLaw snippet appears to show an older version of the text. I did not retrieve the other POA Act sections, such as 44-3-231 on association powers, in full.",
@@ -1128,7 +1260,7 @@
                     "verification": {
                         "verified_at": "2026-09-29T13:33:04-07:00",
                         "verified_url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
-                        "content_hash": "2606a458877e4a097ef70321be8693c8ca91032c3f39ffb59c8c8cc30b242f23",
+                        "content_hash": "51928b0cd9ee8b79baef9f67233b5d33ec3fca432c8aaa515d222656f0c558c8",
                         "method": "section_containment",
                         "authority_tier": "secondary",
                         "citation_claimed": "\u00a7 44-3-223",
@@ -1137,11 +1269,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 2234,
+                        "excerpt_chars": 2108,
                         "excerpt_opening": "\u00a7 44-3-223 Compliance with provisions of instrument and with rules and regulations; penalties for noncompliance Every lot owner and all those entitled to occupy a lot shall comply with all lawful provisions of the property owners' association instrument. In addition, any lot owner and all those entitled to occupy a lot shall comply with any reasonable rules or regulations adopted by the associatio",
                         "topic_match": "yes",
                         "topic_match_reason": "The section covers the association's quasi-governmental powers over members, including rulemaking, enforcement, fines, and suspension of voting and use rights, with limits on those powers. This speaks to the mini-government role beyond an ordinary business, though it does not address the business/go",
-                        "last_change_check": "2026-10-02T18:26:06-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "51928b0cd9ee8b79baef9f67233b5d33ec3fca432c8aaa515d222656f0c558c8"
+                        }
                     },
                     "candidates": []
                 },
@@ -1158,7 +1297,7 @@
                     "verification": {
                         "verified_at": "2026-09-29T13:33:04-07:00",
                         "verified_url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
-                        "content_hash": "2606a458877e4a097ef70321be8693c8ca91032c3f39ffb59c8c8cc30b242f23",
+                        "content_hash": "51928b0cd9ee8b79baef9f67233b5d33ec3fca432c8aaa515d222656f0c558c8",
                         "method": "section_containment",
                         "authority_tier": "secondary",
                         "citation_claimed": "\u00a7 44-3-223",
@@ -1167,28 +1306,33 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 2234,
+                        "excerpt_chars": 2108,
                         "excerpt_opening": "\u00a7 44-3-223 Compliance with provisions of instrument and with rules and regulations; penalties for noncompliance Every lot owner and all those entitled to occupy a lot shall comply with all lawful provisions of the property owners' association instrument. In addition, any lot owner and all those entitled to occupy a lot shall comply with any reasonable rules or regulations adopted by the associatio",
                         "topic_match": "yes",
                         "topic_match_reason": "The section authorizes associations to impose and assess fines if and to the extent provided in the instrument, and limits the effect of fines (no impact on voting rights, no denial of lot access). It does not set specific fine amounts, but it does address statutory limits and guidance on fines.",
-                        "last_change_check": "2026-10-02T18:26:06-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "51928b0cd9ee8b79baef9f67233b5d33ec3fca432c8aaa515d222656f0c558c8"
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:26:06-07:00",
-            "link_content_hash": "2606a458877e4a097ef70321be8693c8ca91032c3f39ffb59c8c8cc30b242f23",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "51928b0cd9ee8b79baef9f67233b5d33ec3fca432c8aaa515d222656f0c558c8",
             "link_url_status": {
                 "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:26:07-07:00"
+                    "checked_at": "2026-10-13T11:22:19-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1219,13 +1363,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary"
+            "authority_tier": "secondary",
+            "excerpt_anchors": {
+                "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6": {
+                    "44-3-223": {
+                        "checked_at": "2026-10-13T11:22:19-07:00",
+                        "version": 1,
+                        "token": "44-3-223",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:38:55-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "The page prints no alternative version of \u00a7 44-3-223; the single text shown is the one in force on October 13, 2026.",
+                        "notes": "The full operative text of \u00a7 44-3-223 appears on the page, followed by its history note, which is excluded from the end quote.",
+                        "status": "located",
+                        "start_quote": "\u00a7 44-3-223 Compliance with provisions of instrument and with rules and regulations; penalties for noncompliance",
+                        "end_quote": "the right to vote in board elections based on failure to pay outstanding fines."
+                    }
+                }
+            }
         },
         {
             "citation": "O.C.G.A. \u00a7 44-3-231(d) (Georgia Property Owners' Association Act), powers and duties of the association, including record-keeping",
             "url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
             "last_verified": "2026-10-09T20:29:41-07:00",
-            "last_change_check": "2026-10-09T20:29:41-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "a7c42fabfb25cf09950f1fb9035b93cb6a66afeab876f0e6ed2a03467fb42d67",
             "notes": "The retrieved pages show that subsection (d) requires the association to keep detailed minutes of member and board meetings. It also requires detailed, accurate financial records with itemized receipts and expenditures, and any other books and records needed to reflect the association's affairs. This is a record-keeping duty only. The pages I retrieved did not show a POA Act requirement for annual budget or financial disclosures, assessment-increase notices, reserve study or insurance summaries, or a member inspection right with deadlines. One secondary source (hopb.co, not official) says member inspection rights for incorporated associations come from O.C.G.A. \u00a7 14-3-1602 (five business days' written notice), and that \u00a7 44-3-227(c) requires copies of the articles and bylaws on request. I did not retrieve either section, so I have not verified them. Both URLs are Justia and FindLaw code-publisher pages, not the official Georgia legislative or LexisNexis site, which I did not retrieve. The Georgia Condominium Act (e.g., \u00a7 44-3-106) is a separate regime for condominiums and is not covered here.",
@@ -1251,7 +1412,7 @@
                     "verification": {
                         "verified_at": "2026-09-29T13:33:30-07:00",
                         "verified_url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
-                        "content_hash": "a7c42fabfb25cf09950f1fb9035b93cb6a66afeab876f0e6ed2a03467fb42d67",
+                        "content_hash": "bf75c0ef559b006ab68cd3d882e4b357ff32e879d0f4174145ac26931b9c6ffe",
                         "method": "section_containment",
                         "authority_tier": "secondary",
                         "citation_claimed": "O.C.G.A. \u00a7 44-3-231(d) (Georgia Property Owners' Association Act), powers and duties of the association, including record-keeping",
@@ -1260,11 +1421,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 3998,
+                        "excerpt_chars": 4000,
                         "excerpt_opening": "\u00a7 44-3-231 Powers and duties of association; legal actions against agent or employee of association (a) Except to the extent prohibited by the instrument and subject to any restrictions and limitations specified therein, the association shall have the power to: (1) Employ, retain, dismiss, and replace agents and employees to exercise and discharge the powers and responsibilities of the association",
                         "topic_match": "no",
                         "topic_match_reason": "The fetched text of \u00a7 44-3-231 covers association powers (hiring agents, improvements, architectural approval, enforcement). The visible portion does not address required disclosures, deadlines, or member record requests, and subsection (d) does not appear in the excerpt.",
-                        "last_change_check": "2026-10-02T18:26:06-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "bf75c0ef559b006ab68cd3d882e4b357ff32e879d0f4174145ac26931b9c6ffe"
+                        }
                     },
                     "candidates": [
                         {
@@ -1314,17 +1482,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:26:06-07:00",
-            "link_content_hash": "a7c42fabfb25cf09950f1fb9035b93cb6a66afeab876f0e6ed2a03467fb42d67",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "bf75c0ef559b006ab68cd3d882e4b357ff32e879d0f4174145ac26931b9c6ffe",
             "link_url_status": {
                 "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:26:07-07:00"
+                    "checked_at": "2026-10-13T11:22:19-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1343,13 +1509,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary"
+            "authority_tier": "secondary",
+            "excerpt_anchors": {
+                "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6": {
+                    "44-3-231": {
+                        "checked_at": "2026-10-13T11:22:19-07:00",
+                        "version": 1,
+                        "token": "44-3-231",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:39:01-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "The page shows a single version of \u00a7 44-3-231 with no multiple-version notice, so no version choice was needed.",
+                        "notes": "The full section text appears under 'Full text', including subsection (d) on record-keeping; the plain-language summary is separate.",
+                        "status": "located",
+                        "start_quote": "\u00a7 44-3-231 Powers and duties of association; legal actions against agent or employee of association",
+                        "end_quote": "which the association has the responsibility to administer, repair, or maintain."
+                    }
+                }
+            }
         },
         {
             "citation": "O.C.G.A. \u00a7 44-3-227",
             "url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
             "last_verified": "2026-10-09T20:29:41-07:00",
-            "last_change_check": "2026-10-09T20:29:41-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "9bee4ab38a39813c6c4bed3af39473c1041e538d36eb786eb0db6154095b4dcf",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -1373,7 +1556,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T13:31:13-07:00",
                         "verified_url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
-                        "content_hash": "9bee4ab38a39813c6c4bed3af39473c1041e538d36eb786eb0db6154095b4dcf",
+                        "content_hash": "15d486f9a872e297710b17711b1802e4e321c5ef0e7b0b43958bb4c952ce42e2",
                         "method": "document_read",
                         "authority_tier": "secondary",
                         "citation_claimed": "O.C.G.A. \u00a7 44-3-227",
@@ -1382,28 +1565,33 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 1928,
+                        "excerpt_chars": 1831,
                         "excerpt_opening": "\u00a7 44-3-227 Incorporation as prerequisite to submission to article; requirements as to corporate documents; board of directors (a) Prior to submission to this article, the association shall be duly incorporated either as a business corporation under Chapter 2 of Title 14 or as a nonprofit membership corporation under Chapter 3 of Title 14, as amended. The corporate name of the association shall inc",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 44-3-227(a) requires the association to be incorporated as either a business corporation or a nonprofit membership corporation before submission to the Georgia Property Owners' Association Act, which directly addresses the legal entity type.",
-                        "last_change_check": "2026-10-02T18:26:06-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "15d486f9a872e297710b17711b1802e4e321c5ef0e7b0b43958bb4c952ce42e2"
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:26:06-07:00",
-            "link_content_hash": "9bee4ab38a39813c6c4bed3af39473c1041e538d36eb786eb0db6154095b4dcf",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "15d486f9a872e297710b17711b1802e4e321c5ef0e7b0b43958bb4c952ce42e2",
             "link_url_status": {
                 "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:26:07-07:00"
+                    "checked_at": "2026-10-13T11:22:19-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1422,13 +1610,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary"
+            "authority_tier": "secondary",
+            "excerpt_anchors": {
+                "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6": {
+                    "44-3-227": {
+                        "checked_at": "2026-10-13T11:22:19-07:00",
+                        "version": 1,
+                        "token": "44-3-227",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:39:05-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "The page shows a single text for \u00a7 44-3-227 with no alternate versions flagged, so that text was used.",
+                        "notes": "The full operative text of \u00a7 44-3-227(a) through (c) appears on the page, followed by its history note, which is excluded from the quotes.",
+                        "status": "located",
+                        "start_quote": "\u00a7 44-3-227 Incorporation as prerequisite to submission to article; requirements as to corporate documents;",
+                        "end_quote": "lot owner on request upon payment of a reasonable charge therefor."
+                    }
+                }
+            }
         },
         {
             "citation": "O.C.G.A. \u00a7 44-3-232",
             "url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
             "last_verified": "2026-10-09T20:29:41-07:00",
-            "last_change_check": "2026-10-09T20:29:41-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "b5caaf9f6ae2b933b345de230546c0733c07587d0e819de6ec659c5e36f33cb6",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -1452,7 +1657,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T13:31:13-07:00",
                         "verified_url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
-                        "content_hash": "b5caaf9f6ae2b933b345de230546c0733c07587d0e819de6ec659c5e36f33cb6",
+                        "content_hash": "66bad926171d263c9ea7c20ab5421882dc2aea34ab5adbe78c97dc07295ebb28",
                         "method": "document_read",
                         "authority_tier": "secondary",
                         "citation_claimed": "O.C.G.A. \u00a7 44-3-232",
@@ -1461,28 +1666,33 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 3999,
+                        "excerpt_chars": 4000,
                         "excerpt_opening": "\u00a7 44-3-232 Assessments against lot owners as constituting lien in favor of association; additional charges against lot owners; procedure for foreclosing lien; obligation to provide statement of amounts due This section has more than one version. The text below is the version applying until January 1, 2027. (a) All sums lawfully assessed by the association against any lot owner or property owners' ",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 44-3-232 includes subsection (d), which entitles owners, purchasers under contract, and lenders to a statement of amounts due on request. This is the payoff/assessment statement used in unit resales. The fetched text is cut off, but the section title confirms the obligation. The section does",
-                        "last_change_check": "2026-10-02T18:26:06-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "66bad926171d263c9ea7c20ab5421882dc2aea34ab5adbe78c97dc07295ebb28"
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:26:06-07:00",
-            "link_content_hash": "b5caaf9f6ae2b933b345de230546c0733c07587d0e819de6ec659c5e36f33cb6",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "66bad926171d263c9ea7c20ab5421882dc2aea34ab5adbe78c97dc07295ebb28",
             "link_url_status": {
                 "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:26:07-07:00"
+                    "checked_at": "2026-10-13T11:22:19-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1501,13 +1711,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary"
+            "authority_tier": "secondary",
+            "excerpt_anchors": {
+                "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6": {
+                    "44-3-232": {
+                        "checked_at": "2026-10-13T11:22:19-07:00",
+                        "version": 1,
+                        "token": "44-3-232",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:39:10-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "The page labels \u00a7 44-3-232 as having more than one version, and the text shown is the one applying until January 1, 2027. That version is in force on October 13, 2026, and the page prints no other version of this section.",
+                        "notes": "The full operative text of \u00a7 44-3-232 (subsections (a) through (e)) appears on the page, with its history note following.",
+                        "status": "located",
+                        "start_quote": "\u00a7 44-3-232 Assessments against lot owners as constituting lien in favor of association",
+                        "end_quote": "to recover sums for which subsection (a) of this Code section creates a lien."
+                    }
+                }
+            }
         },
         {
             "citation": "O.C.G.A. \u00a7 44-3-229",
             "url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
             "last_verified": "2026-10-09T20:29:41-07:00",
-            "last_change_check": "2026-10-09T20:29:41-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "39babe39aa01aafce9126beaa56d74bfc2b93c2e58d6b35b9a2ca1ce1f6bc426",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -1531,7 +1758,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T13:31:13-07:00",
                         "verified_url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
-                        "content_hash": "39babe39aa01aafce9126beaa56d74bfc2b93c2e58d6b35b9a2ca1ce1f6bc426",
+                        "content_hash": "2173e4761c6cdef65edea77b8bcdddfa3364f4489c140080a1dc8bafc15e5b24",
                         "method": "document_read",
                         "authority_tier": "secondary",
                         "citation_claimed": "O.C.G.A. \u00a7 44-3-229",
@@ -1540,28 +1767,33 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 911,
+                        "excerpt_chars": 841,
                         "excerpt_opening": "\u00a7 44-3-229 Persons deemed to be \"lot owner.\" If the instrument provides that any member of the board of directors or any officer of the association must be a lot owner, then, notwithstanding Code Section 44-3-221, the term \"lot owner\" in such context shall, unless the instrument otherwise provides, be deemed to include, without limitation, any shareholder, director, officer, partner in, or trustee",
                         "topic_match": "yes",
                         "topic_match_reason": "The section addresses who qualifies as a 'lot owner' for board and officer eligibility when the instrument requires lot ownership, and it states that an individual who loses the qualifying affiliation is disqualified from continuing in office. These are candidate qualification and disqualification r",
-                        "last_change_check": "2026-10-02T18:26:06-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "2173e4761c6cdef65edea77b8bcdddfa3364f4489c140080a1dc8bafc15e5b24"
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:26:06-07:00",
-            "link_content_hash": "39babe39aa01aafce9126beaa56d74bfc2b93c2e58d6b35b9a2ca1ce1f6bc426",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "2173e4761c6cdef65edea77b8bcdddfa3364f4489c140080a1dc8bafc15e5b24",
             "link_url_status": {
                 "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:26:07-07:00"
+                    "checked_at": "2026-10-13T11:22:19-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1580,13 +1812,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary"
+            "authority_tier": "secondary",
+            "excerpt_anchors": {
+                "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6": {
+                    "44-3-229": {
+                        "checked_at": "2026-10-13T11:22:19-07:00",
+                        "version": 1,
+                        "token": "44-3-229",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:39:15-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "The page prints a single version of \u00a7 44-3-229 with no effective-date variants, so that text is the version in force on October 13, 2026.",
+                        "notes": "The page prints the full operative text of \u00a7 44-3-229 under its heading, followed by its history note, which is excluded from the quote.",
+                        "status": "located",
+                        "start_quote": "\u00a7 44-3-229 Persons deemed to be \"lot owner.\"",
+                        "end_quote": "if he or she ceases to have any such affiliation with that person."
+                    }
+                }
+            }
         },
         {
             "citation": "O.C.G.A. \u00a7 14-3-842",
             "url": "https://gov.georgia.gov/document/2023-signed-legislation/sb-148/download|https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
             "last_verified": "2026-10-09T20:29:41-07:00",
-            "last_change_check": "2026-10-09T20:29:41-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "692801f609d5a7c9eb92cba8292446a69fbb4d0bd66c371c65b33f8d6357a834",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -1625,7 +1874,7 @@
                         "excerpt_opening": "14-3-842. 1981 (a) Unless a different standard is prescribed by law, an officer shall perform his or her 1982 duties as an officer in good faith and with the degree of care an ordinarily prudent person 1983 in a like position would exercise under similar circumstances. 1984 (b) In performing his or her duties, an officer may rely upon: 1985 (1) Officers Other officers, employees, or agents of the ",
                         "topic_match": "yes",
                         "topic_match_reason": "The section sets officers' standards of conduct under the Georgia Nonprofit Corporation Code. It creates a presumption of good faith and ordinary care that can be rebutted by gross negligence, and it expressly preserves the business judgment rule. This addresses business judgment protection and its ",
-                        "last_change_check": "2026-10-02T18:26:06-07:00",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
                         "baseline_accepted_from": "692801f609d5a7c9eb92cba8292446a69fbb4d0bd66c371c65b33f8d6357a834"
                     },
                     "candidates": []
@@ -1656,7 +1905,7 @@
                         "excerpt_opening": "14-3-842. 1981 (a) Unless a different standard is prescribed by law, an officer shall perform his or her 1982 duties as an officer in good faith and with the degree of care an ordinarily prudent person 1983 in a like position would exercise under similar circumstances. 1984 (b) In performing his or her duties, an officer may rely upon: 1985 (1) Officers Other officers, employees, or agents of the ",
                         "topic_match": "yes",
                         "topic_match_reason": "The section sets the officer standard of care (good faith, ordinary prudence) and addresses reliance on reports and experts and the process used in reaching decisions. This is the informed-decision-making and due diligence concept. It covers officers of nonprofit corporations, which includes HOAs, r",
-                        "last_change_check": "2026-10-02T18:26:06-07:00",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
                         "baseline_accepted_from": "692801f609d5a7c9eb92cba8292446a69fbb4d0bd66c371c65b33f8d6357a834"
                     },
                     "candidates": []
@@ -1687,7 +1936,7 @@
                         "excerpt_opening": "14-3-842. 1981 (a) Unless a different standard is prescribed by law, an officer shall perform his or her 1982 duties as an officer in good faith and with the degree of care an ordinarily prudent person 1983 in a like position would exercise under similar circumstances. 1984 (b) In performing his or her duties, an officer may rely upon: 1985 (1) Officers Other officers, employees, or agents of the ",
                         "topic_match": "yes",
                         "topic_match_reason": "The section sets officers' standards of conduct (good faith, ordinary care), the good-faith presumption and its gross negligence rebuttal, and preserves liability rules and immunity protections (\u00a7 51-1-20). These are central to the personal liability exposure of HOA officers (nonprofit corporation),",
-                        "last_change_check": "2026-10-02T18:26:06-07:00",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
                         "baseline_accepted_from": "692801f609d5a7c9eb92cba8292446a69fbb4d0bd66c371c65b33f8d6357a834"
                     },
                     "candidates": []
@@ -1695,13 +1944,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:26:06-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "b8660ed324437f693318b0a7a041bc39066b76b1105976b6e972d925840437b7",
             "link_url_status": {
                 "https://gov.georgia.gov/document/2023-signed-legislation/sb-148/download": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:26:08-07:00"
+                    "checked_at": "2026-10-13T11:22:20-07:00"
                 },
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
                     "status": "ok",
@@ -1709,8 +1958,6 @@
                     "checked_at": "2026-10-02T17:17:03-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1737,6 +1984,21 @@
             "official_upgrade": {
                 "probe_checked_at": "2026-10-02T17:17:03-07:00",
                 "probe_result": "upgraded"
+            },
+            "excerpt_anchors": {
+                "https://gov.georgia.gov/document/2023-signed-legislation/sb-148/download": {
+                    "14-3-842": {
+                        "version": 1,
+                        "token": "14-3-842",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T11:12:10-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "The page is a bill (S.B. 148) with line numbers and redline-style edits, not a codified version. The section text is shown with proposed changes, such as 'Officers Other officers' in (b)(1), so the quoted boundaries avoid the edited passages.",
+                        "notes": "The start quote matches the page once the interleaved line numbers are removed; the section runs through subsection (d)(5) and ends before Code Section 14-3-843.",
+                        "status": "unverified",
+                        "retry_after": "2027-01-11T10:11:55-08:00"
+                    }
+                }
             }
         },
         {
@@ -1754,17 +2016,15 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T13:39:50-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "447538c5857c01a6cbeda9701922c1bc3675c55aa917bedc5905c80fdb2cdade",
             "link_url_status": {
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T13:39:50-07:00"
+                    "checked_at": "2026-10-13T11:22:20-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "Folded into O.C.G.A. \u00a7\u00a7 14-3-851 to 14-3-859, which covers this section and its neighbours for the same subject.",
             "admission_rejected_at": "2026-10-02T14:30:07-07:00",
             "admission_rejected_by": "auto_consolidated",
@@ -1800,17 +2060,15 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T14:29:01-07:00",
-            "link_content_hash": "d5aa8432134433d4b7ced96815c4a11aa756a7695858aada964bec973d2e9c16",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "9cd7a2bd80882bb3f939be133f59d14d949b796816e953fbf49f3d0294467992",
             "link_url_status": {
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T14:29:01-07:00"
+                    "checked_at": "2026-10-13T11:22:21-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "Folded into O.C.G.A. \u00a7\u00a7 14-3-861 to 14-3-863, which covers this section and its neighbours for the same subject.",
             "admission_rejected_at": "2026-10-02T14:30:07-07:00",
             "admission_rejected_by": "auto_consolidated",
@@ -1846,17 +2104,15 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T13:39:50-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "1f44eaaba86e2d6e0625a83f42ec5403104eec637dc3416f0325c88d978be4ed",
             "link_url_status": {
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T13:39:50-07:00"
+                    "checked_at": "2026-10-13T11:22:21-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "Folded into O.C.G.A. \u00a7\u00a7 14-3-861 to 14-3-863, which covers this section and its neighbours for the same subject.",
             "admission_rejected_at": "2026-10-02T14:30:07-07:00",
             "admission_rejected_by": "auto_consolidated",
@@ -1881,7 +2137,7 @@
             "citation": "O.C.G.A. \u00a7 14-3-870",
             "url": "https://gov.georgia.gov/document/2023-signed-legislation/sb-148/download|https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
             "last_verified": "2026-10-09T20:29:41-07:00",
-            "last_change_check": "2026-10-09T20:29:41-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "c856577e7e8bfc7ae82e6bea95e737fc9b450c31a33fde559f434b9a472fcf1d",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -1918,7 +2174,7 @@
                         "excerpt_opening": "14-3-870. 2523 (a) A corporation may disclaim, in its articles of incorporation or bylaws or by action of 2524 its members or board of directors, any interest of the corporation in, or in being offered, or 2525 in excluding directors or officers from taking advantage of or participating in, specific 2526 business opportunities or classes or categories of business opportunities that are, have been,",
                         "topic_match": "yes",
                         "topic_match_reason": "O.C.G.A. \u00a7 14-3-870 governs disclaimer of corporate business opportunities by directors and officers (corporate opportunity doctrine), which is part of the duty of loyalty and conflict-of-interest framework. It cross-references the director conflicting interest transaction rules, so it addresses sel",
-                        "last_change_check": "2026-10-02T18:26:06-07:00",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
                         "baseline_accepted_from": "c856577e7e8bfc7ae82e6bea95e737fc9b450c31a33fde559f434b9a472fcf1d"
                     },
                     "candidates": []
@@ -1926,13 +2182,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:26:06-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "e40291c3d5c7ec1bf81cbf4a241cff1d76dd0e5894de816074bf7a549ca0fe3f",
             "link_url_status": {
                 "https://gov.georgia.gov/document/2023-signed-legislation/sb-148/download": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:26:08-07:00"
+                    "checked_at": "2026-10-13T11:22:21-07:00"
                 },
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
                     "status": "ok",
@@ -1940,8 +2196,6 @@
                     "checked_at": "2026-10-02T17:17:18-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1964,13 +2218,28 @@
             "official_upgrade": {
                 "probe_checked_at": "2026-10-02T17:17:17-07:00",
                 "probe_result": "upgraded"
+            },
+            "excerpt_anchors": {
+                "https://gov.georgia.gov/document/2023-signed-legislation/sb-148/download": {
+                    "14-3-870": {
+                        "version": 1,
+                        "token": "14-3-870",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T11:12:25-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of O.C.G.A. \u00a7 14-3-870 appears on the page, a bill text (S.B. 148), so no version choice was needed.",
+                        "notes": "The start quote omits the heading '14-3-870.' because it sits on the previous line, separated by a line number, and the end quote is taken from a single line to avoid a line-number break.",
+                        "status": "unverified",
+                        "retry_after": "2027-01-11T10:12:10-08:00"
+                    }
+                }
             }
         },
         {
             "citation": "O.C.G.A. \u00a7 14-3-202",
             "url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
             "last_verified": "2026-10-09T20:29:41-07:00",
-            "last_change_check": "2026-10-09T20:29:41-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "501482dc8e7ee89ed947494bb2be8a1162a6309c4489a9eeaaeca0296e04af15",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -1994,7 +2263,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T13:39:50-07:00",
                         "verified_url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
-                        "content_hash": "501482dc8e7ee89ed947494bb2be8a1162a6309c4489a9eeaaeca0296e04af15",
+                        "content_hash": "e1f215801e74bac20e1536e526db3b1475c3d3baeddad85a4a9ba1551c462abe",
                         "method": "document_read",
                         "authority_tier": "secondary",
                         "citation_claimed": "O.C.G.A. \u00a7 14-3-202",
@@ -2003,28 +2272,33 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 2992,
+                        "excerpt_chars": 2809,
                         "excerpt_opening": "\u00a7 14-3-202 Articles of incorporation (a) The articles of incorporation must set forth: (1) A corporate name for the corporation that satisfies the requirements of Code Section 14-3-401; (2) The street address and county of the corporation's initial registered office and the name of its initial registered agent at that office; (3) The name and address of each incorporator; (4) Whether or not the co",
                         "topic_match": "yes",
                         "topic_match_reason": "The section's subsection (b)(4) allows articles to eliminate or limit directors' personal liability for monetary damages, and (b)(5) allows indemnification of directors. Both bear directly on personal liability exposure, though the section does not mention D&O insurance and is mainly about articles ",
-                        "last_change_check": "2026-10-02T18:26:06-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "e1f215801e74bac20e1536e526db3b1475c3d3baeddad85a4a9ba1551c462abe"
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:26:06-07:00",
-            "link_content_hash": "501482dc8e7ee89ed947494bb2be8a1162a6309c4489a9eeaaeca0296e04af15",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "e1f215801e74bac20e1536e526db3b1475c3d3baeddad85a4a9ba1551c462abe",
             "link_url_status": {
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:26:09-07:00"
+                    "checked_at": "2026-10-13T11:22:21-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2047,13 +2321,30 @@
             "official_upgrade": {
                 "probe_checked_at": "2026-10-02T17:17:32-07:00",
                 "probe_result": "none_found"
+            },
+            "excerpt_anchors": {
+                "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
+                    "14-3-202": {
+                        "checked_at": "2026-10-13T11:22:21-07:00",
+                        "version": 1,
+                        "token": "14-3-202",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:39:56-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version is printed, with a history note saying it is effective July 1, 2023, so it is the version in force on October 13, 2026.",
+                        "notes": "The page prints the full operative text of O.C.G.A. \u00a7 14-3-202 under Article 2, Incorporation, ending at subsection (d) before the next section's heading.",
+                        "status": "located",
+                        "start_quote": "\u00a7 14-3-202 Articles of incorporation (a) The articles of incorporation must set forth:",
+                        "end_quote": "need not set forth any of the corporate powers enumerated in this chapter."
+                    }
+                }
             }
         },
         {
             "citation": "O.C.G.A. \u00a7 14-3-701",
             "url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
             "last_verified": "2026-10-09T20:29:41-07:00",
-            "last_change_check": "2026-10-09T20:29:41-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "7b22252eef3ad4406b3bbfec67f5d718343dd3e6ef8b4fcc8e643dd886fbf57b",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -2077,7 +2368,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T13:39:51-07:00",
                         "verified_url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
-                        "content_hash": "7b22252eef3ad4406b3bbfec67f5d718343dd3e6ef8b4fcc8e643dd886fbf57b",
+                        "content_hash": "d780335971e597b508b8c59dc9ab5fb3f522c77c38d95c0cd8297ad97d919eb4",
                         "method": "document_read",
                         "authority_tier": "secondary",
                         "citation_claimed": "O.C.G.A. \u00a7 14-3-701",
@@ -2086,28 +2377,33 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 1803,
+                        "excerpt_chars": 1642,
                         "excerpt_opening": "\u00a7 14-3-701 Annual meeting and regular meetings (a) A membership corporation shall hold a meeting of members annually at a time stated in or fixed in accordance with the bylaws. (b) A membership corporation may hold regular meetings of members at the times stated in or fixed in accordance with the bylaws. (c) (1) Except as provided for in paragraph (2) of this subsection, annual and regular meeting",
                         "topic_match": "yes",
                         "topic_match_reason": "Subsection (c)(2) expressly authorizes the board to hold annual and regular member meetings wholly or partially by remote communication (referencing \u00a7 14-3-709), which directly addresses virtual and hybrid meeting authority, though the section is mainly about annual and regular meetings.",
-                        "last_change_check": "2026-10-02T18:26:06-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "d780335971e597b508b8c59dc9ab5fb3f522c77c38d95c0cd8297ad97d919eb4"
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:26:06-07:00",
-            "link_content_hash": "7b22252eef3ad4406b3bbfec67f5d718343dd3e6ef8b4fcc8e643dd886fbf57b",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "d780335971e597b508b8c59dc9ab5fb3f522c77c38d95c0cd8297ad97d919eb4",
             "link_url_status": {
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:26:09-07:00"
+                    "checked_at": "2026-10-13T11:22:21-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2130,13 +2426,30 @@
             "official_upgrade": {
                 "probe_checked_at": "2026-10-02T17:17:48-07:00",
                 "probe_result": "none_found"
+            },
+            "excerpt_anchors": {
+                "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
+                    "14-3-701": {
+                        "checked_at": "2026-10-13T11:22:21-07:00",
+                        "version": 1,
+                        "token": "14-3-701",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:40:01-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "The page prints only one version, the text as amended by Ga. L. 2023, p. 419 (SB 148, effective July 1, 2023), which is the version in force on October 13, 2026.",
+                        "notes": "The full section text appears in the page's Full text portion, though the surrounding commentary paraphrases it.",
+                        "status": "located",
+                        "start_quote": "\u00a7 14-3-701 Annual meeting and regular meetings (a) A membership corporation shall hold a meeting",
+                        "end_quote": "a corporation's bylaws does not affect the validity of any corporate action."
+                    }
+                }
             }
         },
         {
             "citation": "O.C.G.A. \u00a7 14-3-702",
             "url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
             "last_verified": "2026-10-09T20:29:41-07:00",
-            "last_change_check": "2026-10-09T20:29:41-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "a16f143fef1c6d4953878d744296d631953430f6b7cfb4c4e838b05598d0d398",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -2160,7 +2473,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T13:39:51-07:00",
                         "verified_url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
-                        "content_hash": "a16f143fef1c6d4953878d744296d631953430f6b7cfb4c4e838b05598d0d398",
+                        "content_hash": "68237fdf1cf7e435696f44f4621c3c8fe2dc7d2061d4e80fc0880caba0a51c8a",
                         "method": "document_read",
                         "authority_tier": "secondary",
                         "citation_claimed": "O.C.G.A. \u00a7 14-3-702",
@@ -2169,28 +2482,33 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 2700,
+                        "excerpt_chars": 2512,
                         "excerpt_opening": "\u00a7 14-3-702 Special meetings; remote communication (a) A membership corporation shall hold a special meeting of members: (1) On call of its board or the person or persons authorized to do so by the articles or bylaws; or (2) If the holders of at least 5 percent of the voting power of the corporation, or such other amount as the articles of incorporation or bylaws shall specify (but such articles or",
                         "topic_match": "yes",
                         "topic_match_reason": "Subsection (d)(2) expressly lets the board decide that a special meeting of members be held wholly or partially by remote communication under \u00a7 14-3-709, unless the articles or bylaws provide otherwise. This directly addresses authority for virtual and hybrid meetings, though only for special meetin",
-                        "last_change_check": "2026-10-02T18:26:06-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "68237fdf1cf7e435696f44f4621c3c8fe2dc7d2061d4e80fc0880caba0a51c8a"
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:26:06-07:00",
-            "link_content_hash": "a16f143fef1c6d4953878d744296d631953430f6b7cfb4c4e838b05598d0d398",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "68237fdf1cf7e435696f44f4621c3c8fe2dc7d2061d4e80fc0880caba0a51c8a",
             "link_url_status": {
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:26:09-07:00"
+                    "checked_at": "2026-10-13T11:22:21-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2209,13 +2527,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary"
+            "authority_tier": "secondary",
+            "excerpt_anchors": {
+                "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
+                    "14-3-702": {
+                        "checked_at": "2026-10-13T11:22:21-07:00",
+                        "version": 1,
+                        "token": "14-3-702",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:40:06-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 14-3-702 is printed, with a history note citing Ga. L. 2023, p. 419, SB 148, effective July 1, 2023.",
+                        "notes": "The full text of \u00a7 14-3-702 appears on the page, so the quotes are taken from its operative subsections (a) through (g).",
+                        "status": "located",
+                        "start_quote": "\u00a7 14-3-702 Special meetings; remote communication (a) A membership corporation shall hold a special meeting",
+                        "end_quote": "to call special meetings is not a quorum or voting requirement."
+                    }
+                }
+            }
         },
         {
             "citation": "O.C.G.A. \u00a7 14-3-707",
             "url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
             "last_verified": "2026-10-09T20:29:41-07:00",
-            "last_change_check": "2026-10-09T20:29:41-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "a116f559714c3502f0e1cd94d758a9993a534d3d49e6d952f352170606f771d3",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -2239,7 +2574,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T13:39:51-07:00",
                         "verified_url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
-                        "content_hash": "a116f559714c3502f0e1cd94d758a9993a534d3d49e6d952f352170606f771d3",
+                        "content_hash": "1ea38a30aa522c505f66587a0aca62c032bf221d9b7e8fc7847d7bf7e4fc81d6",
                         "method": "document_read",
                         "authority_tier": "secondary",
                         "citation_claimed": "O.C.G.A. \u00a7 14-3-707",
@@ -2248,28 +2583,33 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 1790,
+                        "excerpt_chars": 1593,
                         "excerpt_opening": "\u00a7 14-3-707 Action by written ballot (a) Unless prohibited or limited by the articles or bylaws, any action that may be taken at any annual, regular, or special meeting of members may be taken without a meeting if the corporation delivers a ballot in writing or by electronic transmission to every member entitled to vote on the matter. (b) A ballot in writing or by electronic transmission shall: (1)",
                         "topic_match": "yes",
                         "topic_match_reason": "The section governs action by written or electronic ballot for member votes (ballot content, quorum, solicitation, deadlines, revocation), which is mail/written ballot rules for corporations including HOAs. It does not mention secret ballots or double envelopes, but it substantially addresses the ma",
-                        "last_change_check": "2026-10-02T18:26:06-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "1ea38a30aa522c505f66587a0aca62c032bf221d9b7e8fc7847d7bf7e4fc81d6"
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:26:06-07:00",
-            "link_content_hash": "a116f559714c3502f0e1cd94d758a9993a534d3d49e6d952f352170606f771d3",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "1ea38a30aa522c505f66587a0aca62c032bf221d9b7e8fc7847d7bf7e4fc81d6",
             "link_url_status": {
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:26:09-07:00"
+                    "checked_at": "2026-10-13T11:22:21-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2288,13 +2628,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary"
+            "authority_tier": "secondary",
+            "excerpt_anchors": {
+                "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
+                    "14-3-707": {
+                        "checked_at": "2026-10-13T11:22:21-07:00",
+                        "version": 1,
+                        "token": "14-3-707",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:40:13-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 14-3-707 appears on the page, the text effective July 1, 2023, so it is the version in force on October 13, 2026.",
+                        "notes": "The full text of \u00a7 14-3-707 (subsections (a) through (e)) is printed under its heading; the start quote joins the heading and subsection (a) across a line break.",
+                        "status": "located",
+                        "start_quote": "\u00a7 14-3-707 Action by written ballot (a) Unless prohibited or limited by the articles or bylaws",
+                        "end_quote": "a ballot in writing or by electronic transmission may not be revoked."
+                    }
+                }
+            }
         },
         {
             "citation": "O.C.G.A. \u00a7 14-3-709",
             "url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
             "last_verified": "2026-10-09T20:29:41-07:00",
-            "last_change_check": "2026-10-09T20:29:41-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "c9f518bb31eed272e70d3d0ac4efa1212f5335f1c7da10e4fc4922336715d683",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -2318,7 +2675,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T13:39:51-07:00",
                         "verified_url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
-                        "content_hash": "c9f518bb31eed272e70d3d0ac4efa1212f5335f1c7da10e4fc4922336715d683",
+                        "content_hash": "7b72f0a245d60327539078e36a176626d022ef71f052ec572dfeb0c72b3dd72a",
                         "method": "document_read",
                         "authority_tier": "secondary",
                         "citation_claimed": "O.C.G.A. \u00a7 14-3-709",
@@ -2327,28 +2684,33 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 1027,
+                        "excerpt_chars": 857,
                         "excerpt_opening": "\u00a7 14-3-709 Remote communication by members When authorized by the board of directors, and subject to such guidelines and procedures as such board of directors may adopt, members not physically present at a meeting of the corporation may, by means of remote communication: (1) Participate in a meeting of members; and (2) Be deemed present in person and vote at a meeting of members, whether such meet",
                         "topic_match": "yes",
                         "topic_match_reason": "O.C.G.A. \u00a7 14-3-709 authorizes members of a nonprofit corporation to participate, be deemed present, and vote at meetings by remote communication, including meetings held wholly remotely, subject to board-adopted guidelines, verification procedures, and vote records. This directly addresses authorit",
-                        "last_change_check": "2026-10-02T18:26:06-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "7b72f0a245d60327539078e36a176626d022ef71f052ec572dfeb0c72b3dd72a"
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:26:06-07:00",
-            "link_content_hash": "c9f518bb31eed272e70d3d0ac4efa1212f5335f1c7da10e4fc4922336715d683",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "7b72f0a245d60327539078e36a176626d022ef71f052ec572dfeb0c72b3dd72a",
             "link_url_status": {
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:26:10-07:00"
+                    "checked_at": "2026-10-13T11:22:22-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2367,13 +2729,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary"
+            "authority_tier": "secondary",
+            "excerpt_anchors": {
+                "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
+                    "14-3-709": {
+                        "checked_at": "2026-10-13T11:22:22-07:00",
+                        "version": 1,
+                        "token": "14-3-709",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:40:18-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 14-3-709 is printed on the page (history note cites Ga. L. 2023, effective July 1, 2023), so it is the version in force on October 13, 2026.",
+                        "notes": "The page prints the full operative text of \u00a7 14-3-709 within the Full text section, followed by its history note. The start quote joins the heading and first sentence across a line break.",
+                        "status": "located",
+                        "start_quote": "\u00a7 14-3-709 Remote communication by members When authorized by the board of directors",
+                        "end_quote": "a record of such vote or such other action shall be maintained by the corporation."
+                    }
+                }
+            }
         },
         {
             "citation": "O.C.G.A. \u00a7 14-3-820",
             "url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
             "last_verified": "2026-10-09T20:29:41-07:00",
-            "last_change_check": "2026-10-09T20:29:41-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "0aa30e6e64d4a5a879cc7d55cb8c40087db4238f796d87df28070e0f80563151",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -2397,7 +2776,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T13:39:51-07:00",
                         "verified_url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
-                        "content_hash": "0aa30e6e64d4a5a879cc7d55cb8c40087db4238f796d87df28070e0f80563151",
+                        "content_hash": "a1ec27fcbab054c6dde63fd7b634a74eff30fca23e927ccd5804ee97f556519c",
                         "method": "document_read",
                         "authority_tier": "secondary",
                         "citation_claimed": "O.C.G.A. \u00a7 14-3-820",
@@ -2406,28 +2785,33 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 1092,
+                        "excerpt_chars": 964,
                         "excerpt_opening": "\u00a7 14-3-820 Meetings of directors (a) A board of directors may hold regular or special meetings in or out of this state. If the time and place of a directors' meeting is fixed by the bylaws or the board, the meeting shall be a regular meeting. All other directors' meetings shall be special meetings. (b) Unless the articles of incorporation or bylaws provide otherwise, the chair of the board or the ",
                         "topic_match": "yes",
                         "topic_match_reason": "Subsection (c) expressly allows a board to hold regular or special meetings by any communication means through which all participating directors can simultaneously hear each other, with participants deemed present in person. That is authority for virtual and hybrid board meetings under the Georgia N",
-                        "last_change_check": "2026-10-02T18:26:06-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "a1ec27fcbab054c6dde63fd7b634a74eff30fca23e927ccd5804ee97f556519c"
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:26:06-07:00",
-            "link_content_hash": "0aa30e6e64d4a5a879cc7d55cb8c40087db4238f796d87df28070e0f80563151",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "a1ec27fcbab054c6dde63fd7b634a74eff30fca23e927ccd5804ee97f556519c",
             "link_url_status": {
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:26:10-07:00"
+                    "checked_at": "2026-10-13T11:22:22-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2446,13 +2830,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary"
+            "authority_tier": "secondary",
+            "excerpt_anchors": {
+                "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
+                    "14-3-820": {
+                        "checked_at": "2026-10-13T11:22:22-07:00",
+                        "version": 1,
+                        "token": "14-3-820",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:40:24-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version appears on the page, the text effective July 1, 2023 under Ga. L. 2023, p. 419; no other version is printed.",
+                        "notes": "The page prints the full operative text of \u00a7 14-3-820 in its Full text section, separate from the plain-language summary of the same topic.",
+                        "status": "located",
+                        "start_quote": "\u00a7 14-3-820 Meetings of directors (a) A board of directors may hold regular or special meetings",
+                        "end_quote": "by this means is deemed to be present in person at the meeting."
+                    }
+                }
+            }
         },
         {
             "citation": "O.C.G.A. \u00a7 14-3-822",
             "url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
             "last_verified": "2026-10-09T20:29:41-07:00",
-            "last_change_check": "2026-10-09T20:29:41-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "930b2225bd5b07335b45254099f1ac5f934d8315e09e1df14b7533a3a69d9ecb",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -2476,7 +2877,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T13:39:51-07:00",
                         "verified_url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
-                        "content_hash": "930b2225bd5b07335b45254099f1ac5f934d8315e09e1df14b7533a3a69d9ecb",
+                        "content_hash": "14594332cc3a92711b0e6ed1a2e4fcab7c107ed5f95e4d79559572456d1e42da",
                         "method": "document_read",
                         "authority_tier": "secondary",
                         "citation_claimed": "O.C.G.A. \u00a7 14-3-822",
@@ -2485,28 +2886,33 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 931,
+                        "excerpt_chars": 803,
                         "excerpt_opening": "\u00a7 14-3-822 Notice (a) Unless the articles or bylaws provide otherwise, regular meetings of the board may be held without notice of the date, time, place, or purpose of the meeting. (b) Unless the articles or bylaws provide otherwise, special meetings of the board must be preceded by at least two days' notice to each director of the date, time, and place, but not the purpose, of the meeting. (c) Un",
                         "topic_match": "yes",
                         "topic_match_reason": "O.C.G.A. \u00a7 14-3-822 sets notice rules for board meetings: regular meetings need no notice, special meetings need at least two days' notice to each director, and notice is required for meetings on bylaw amendments or director removal. It also allows oral notice, which covers both the notice period an",
-                        "last_change_check": "2026-10-02T18:26:06-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "14594332cc3a92711b0e6ed1a2e4fcab7c107ed5f95e4d79559572456d1e42da"
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:26:06-07:00",
-            "link_content_hash": "930b2225bd5b07335b45254099f1ac5f934d8315e09e1df14b7533a3a69d9ecb",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "14594332cc3a92711b0e6ed1a2e4fcab7c107ed5f95e4d79559572456d1e42da",
             "link_url_status": {
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:26:10-07:00"
+                    "checked_at": "2026-10-13T11:22:22-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2525,13 +2931,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary"
+            "authority_tier": "secondary",
+            "excerpt_anchors": {
+                "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
+                    "14-3-822": {
+                        "checked_at": "2026-10-13T11:22:22-07:00",
+                        "version": 1,
+                        "token": "14-3-822",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:40:29-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version appears in the Full text, with history noting Ga. L. 2023, p. 419, effective July 1, 2023, which is in force on October 13, 2026.",
+                        "notes": "The section's operative text (subsections (a) through (d)) is printed in the Full text area, and the quotes are taken from that printed text rather than the summary paragraphs.",
+                        "status": "located",
+                        "start_quote": "\u00a7 14-3-822 Notice (a) Unless the articles or bylaws provide otherwise, regular meetings of the board",
+                        "end_quote": "may authorize oral notice of meetings of the board of directors."
+                    }
+                }
+            }
         },
         {
             "citation": "O.C.G.A. \u00a7 14-3-830",
             "url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
             "last_verified": "2026-10-09T20:29:41-07:00",
-            "last_change_check": "2026-10-09T20:29:41-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "f79d7a62b42cffd86cf8713a291eef7d24b6a7b80bd960553a13784f1de61265",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -2558,7 +2981,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T13:39:51-07:00",
                         "verified_url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
-                        "content_hash": "f79d7a62b42cffd86cf8713a291eef7d24b6a7b80bd960553a13784f1de61265",
+                        "content_hash": "636467ac9a7dea35eeef39c25d5764996be5b4d5dafc02ec7879244a6a2ccd50",
                         "method": "document_read",
                         "authority_tier": "secondary",
                         "citation_claimed": "O.C.G.A. \u00a7 14-3-830",
@@ -2567,11 +2990,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 2719,
+                        "excerpt_chars": 2559,
                         "excerpt_opening": "\u00a7 14-3-830 Standards of conduct for directors (a) Unless a different standard is prescribed by law, a director shall perform his or her duties as a director in good faith and with the degree of care an ordinarily prudent person in a like position would exercise under similar circumstances. (b) In performing his or her duties, a director may rely upon: (1) Officers, employees, or agents of the corp",
                         "topic_match": "yes",
                         "topic_match_reason": "O.C.G.A. \u00a7 14-3-830 sets the standard of conduct for nonprofit corporation directors, including good faith and the care of an ordinarily prudent person in a like position. This is the duty of care standard, and it applies to HOA directors where the HOA is a Georgia nonprofit corporation.",
-                        "last_change_check": "2026-10-02T18:26:06-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "636467ac9a7dea35eeef39c25d5764996be5b4d5dafc02ec7879244a6a2ccd50"
+                        }
                     },
                     "candidates": []
                 },
@@ -2588,7 +3018,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T13:39:52-07:00",
                         "verified_url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
-                        "content_hash": "f79d7a62b42cffd86cf8713a291eef7d24b6a7b80bd960553a13784f1de61265",
+                        "content_hash": "636467ac9a7dea35eeef39c25d5764996be5b4d5dafc02ec7879244a6a2ccd50",
                         "method": "document_read",
                         "authority_tier": "secondary",
                         "citation_claimed": "O.C.G.A. \u00a7 14-3-830",
@@ -2597,11 +3027,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 2719,
+                        "excerpt_chars": 2559,
                         "excerpt_opening": "\u00a7 14-3-830 Standards of conduct for directors (a) Unless a different standard is prescribed by law, a director shall perform his or her duties as a director in good faith and with the degree of care an ordinarily prudent person in a like position would exercise under similar circumstances. (b) In performing his or her duties, a director may rely upon: (1) Officers, employees, or agents of the corp",
                         "topic_match": "yes",
                         "topic_match_reason": "O.C.G.A. \u00a7 14-3-830 sets the director standard of care (good faith, ordinarily prudent person) and addresses reliance on reliable information, reports, and experts, plus a presumption about the decision-making process. This covers the duty to investigate and make informed decisions, and it applies t",
-                        "last_change_check": "2026-10-02T18:26:06-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "636467ac9a7dea35eeef39c25d5764996be5b4d5dafc02ec7879244a6a2ccd50"
+                        }
                     },
                     "candidates": []
                 },
@@ -2618,7 +3055,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T13:39:52-07:00",
                         "verified_url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
-                        "content_hash": "f79d7a62b42cffd86cf8713a291eef7d24b6a7b80bd960553a13784f1de61265",
+                        "content_hash": "636467ac9a7dea35eeef39c25d5764996be5b4d5dafc02ec7879244a6a2ccd50",
                         "method": "document_read",
                         "authority_tier": "secondary",
                         "citation_claimed": "O.C.G.A. \u00a7 14-3-830",
@@ -2627,11 +3064,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 2719,
+                        "excerpt_chars": 2559,
                         "excerpt_opening": "\u00a7 14-3-830 Standards of conduct for directors (a) Unless a different standard is prescribed by law, a director shall perform his or her duties as a director in good faith and with the degree of care an ordinarily prudent person in a like position would exercise under similar circumstances. (b) In performing his or her duties, a director may rely upon: (1) Officers, employees, or agents of the corp",
                         "topic_match": "yes",
                         "topic_match_reason": "O.C.G.A. \u00a7 14-3-830 sets the director standard of conduct for nonprofit corporations, including HOAs. It creates a good-faith presumption that can be rebutted by gross negligence, and subsection (d)(4) expressly preserves business judgment rule protection. That covers both the protection and its lim",
-                        "last_change_check": "2026-10-02T18:26:06-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "636467ac9a7dea35eeef39c25d5764996be5b4d5dafc02ec7879244a6a2ccd50"
+                        }
                     },
                     "candidates": []
                 },
@@ -2648,7 +3092,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T13:39:52-07:00",
                         "verified_url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
-                        "content_hash": "f79d7a62b42cffd86cf8713a291eef7d24b6a7b80bd960553a13784f1de61265",
+                        "content_hash": "636467ac9a7dea35eeef39c25d5764996be5b4d5dafc02ec7879244a6a2ccd50",
                         "method": "document_read",
                         "authority_tier": "secondary",
                         "citation_claimed": "O.C.G.A. \u00a7 14-3-830",
@@ -2657,28 +3101,33 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 2719,
+                        "excerpt_chars": 2559,
                         "excerpt_opening": "\u00a7 14-3-830 Standards of conduct for directors (a) Unless a different standard is prescribed by law, a director shall perform his or her duties as a director in good faith and with the degree of care an ordinarily prudent person in a like position would exercise under similar circumstances. (b) In performing his or her duties, a director may rely upon: (1) Officers, employees, or agents of the corp",
                         "topic_match": "yes",
                         "topic_match_reason": "The section sets the standard of conduct for nonprofit corporation directors (including HOA boards), covering good faith, reliance on experts, the business judgment rule presumption, and the link to director liability under \u00a7 51-1-20. This bears directly on personal liability exposure, though it doe",
-                        "last_change_check": "2026-10-02T18:26:06-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "636467ac9a7dea35eeef39c25d5764996be5b4d5dafc02ec7879244a6a2ccd50"
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:26:06-07:00",
-            "link_content_hash": "f79d7a62b42cffd86cf8713a291eef7d24b6a7b80bd960553a13784f1de61265",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "636467ac9a7dea35eeef39c25d5764996be5b4d5dafc02ec7879244a6a2ccd50",
             "link_url_status": {
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:26:10-07:00"
+                    "checked_at": "2026-10-13T11:22:22-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2701,13 +3150,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary"
+            "authority_tier": "secondary",
+            "excerpt_anchors": {
+                "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
+                    "14-3-830": {
+                        "checked_at": "2026-10-13T11:22:22-07:00",
+                        "version": 1,
+                        "token": "14-3-830",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:40:37-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version is printed, with history through Ga. L. 2023, p. 419 (SB 148), effective July 1, 2023, so it is the version in force on October 13, 2026.",
+                        "notes": "The page is mainly a plain-language explainer, but its Full text section prints \u00a7 14-3-830's operative text. The start quote joins the heading and subsection (a), which sit on separate lines in the source.",
+                        "status": "located",
+                        "start_quote": "\u00a7 14-3-830 Standards of conduct for directors (a) Unless a different standard is prescribed",
+                        "end_quote": "may be subject to restrictions imposed by the donor or transferor of such property."
+                    }
+                }
+            }
         },
         {
             "citation": "O.C.G.A. \u00a7 14-3-831",
             "url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
             "last_verified": "2026-10-09T20:29:41-07:00",
-            "last_change_check": "2026-10-09T20:29:41-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "8f7fbd3755464a89828e7b01591d6136695540cf570143707a86e7c99d51e927",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -2731,7 +3197,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T13:39:52-07:00",
                         "verified_url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
-                        "content_hash": "8f7fbd3755464a89828e7b01591d6136695540cf570143707a86e7c99d51e927",
+                        "content_hash": "f9303603364b4f1e28490fc1da7e6f2ac254ffa103d96bc2348c51b8f2ac8c72",
                         "method": "document_read",
                         "authority_tier": "secondary",
                         "citation_claimed": "O.C.G.A. \u00a7 14-3-831",
@@ -2740,28 +3206,33 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 1020,
+                        "excerpt_chars": 892,
                         "excerpt_opening": "\u00a7 14-3-831 Liability for unlawful distribution (a) Unless a director complies with the applicable standards of conduct described in Code Section 14-3- 830, a director who votes for or assents to a distribution made in violation of this chapter is personally liable to the corporation for the amount of the distribution that exceeds what could have been distributed without violating this chapter. (b)",
                         "topic_match": "yes",
                         "topic_match_reason": "The section sets out personal liability of directors of a Georgia nonprofit corporation for unlawful distributions, along with contribution rights. This is a direct example of director personal liability exposure, so it fits the topic, although it covers only one narrow type of liability and does no",
-                        "last_change_check": "2026-10-02T18:26:06-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "f9303603364b4f1e28490fc1da7e6f2ac254ffa103d96bc2348c51b8f2ac8c72"
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:26:06-07:00",
-            "link_content_hash": "8f7fbd3755464a89828e7b01591d6136695540cf570143707a86e7c99d51e927",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "f9303603364b4f1e28490fc1da7e6f2ac254ffa103d96bc2348c51b8f2ac8c72",
             "link_url_status": {
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:26:10-07:00"
+                    "checked_at": "2026-10-13T11:22:22-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2780,7 +3251,24 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary"
+            "authority_tier": "secondary",
+            "excerpt_anchors": {
+                "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
+                    "14-3-831": {
+                        "checked_at": "2026-10-13T11:22:22-07:00",
+                        "version": 1,
+                        "token": "14-3-831",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:40:42-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "No multiple versions of \u00a7 14-3-831 are printed on the page; only the \u00a7 14-3-810 entry notes a July 1, 2026 version.",
+                        "notes": "The full text of \u00a7 14-3-831 appears in the Full text section, with subsections (a) and (b) followed by its history note.",
+                        "status": "located",
+                        "start_quote": "\u00a7 14-3-831 Liability for unlawful distribution (a) Unless a director complies with the applicable",
+                        "end_quote": "receiving the distribution knew it was made in violation of this chapter."
+                    }
+                }
+            }
         },
         {
             "citation": "O.C.G.A. \u00a7 14-3-851",
@@ -2797,17 +3285,15 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T14:29:01-07:00",
-            "link_content_hash": "57f5da097f00b38ef9a3ace7f0a67dca1546f344962b71432a4268ce93247a73",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "fffe76026c6196fff5b48ede37f9de507d51b50a6cc91a06fa44bdcf3d98f264",
             "link_url_status": {
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T14:29:01-07:00"
+                    "checked_at": "2026-10-13T11:22:23-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "Folded into O.C.G.A. \u00a7\u00a7 14-3-851 to 14-3-859, which covers this section and its neighbours for the same subject.",
             "admission_rejected_at": "2026-10-02T14:30:07-07:00",
             "admission_rejected_by": "auto_consolidated",
@@ -2843,17 +3329,15 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T13:39:52-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "7c8c020e23ee3c3bb00a000079becca9725090e53f853efcf02e17c9f4c07338",
             "link_url_status": {
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T13:39:52-07:00"
+                    "checked_at": "2026-10-13T11:22:23-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "Folded into O.C.G.A. \u00a7\u00a7 14-3-851 to 14-3-859, which covers this section and its neighbours for the same subject.",
             "admission_rejected_at": "2026-10-02T14:30:07-07:00",
             "admission_rejected_by": "auto_consolidated",
@@ -2889,17 +3373,15 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T13:39:52-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "8694f5bf0f9b2c8a572ee847b1961bca8a85fe3f9bc8cc73cb2c56fdbc2e6c1b",
             "link_url_status": {
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T13:39:52-07:00"
+                    "checked_at": "2026-10-13T11:22:23-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "Folded into O.C.G.A. \u00a7\u00a7 14-3-851 to 14-3-859, which covers this section and its neighbours for the same subject.",
             "admission_rejected_at": "2026-10-02T14:30:07-07:00",
             "admission_rejected_by": "auto_consolidated",
@@ -2935,17 +3417,15 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T13:39:53-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "1c01f11feecf7da90077e885870247c511ce6f47a81010e360be8f653059639d",
             "link_url_status": {
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T13:39:53-07:00"
+                    "checked_at": "2026-10-13T11:22:23-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "Folded into O.C.G.A. \u00a7\u00a7 14-3-851 to 14-3-859, which covers this section and its neighbours for the same subject.",
             "admission_rejected_at": "2026-10-02T14:30:07-07:00",
             "admission_rejected_by": "auto_consolidated",
@@ -2981,17 +3461,15 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T13:39:53-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "25e28928b4825aee960adc77eea8057f69cdd9b7bd8e11f703ba87357d842711",
             "link_url_status": {
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T13:39:53-07:00"
+                    "checked_at": "2026-10-13T11:22:23-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "Folded into O.C.G.A. \u00a7\u00a7 14-3-851 to 14-3-859, which covers this section and its neighbours for the same subject.",
             "admission_rejected_at": "2026-10-02T14:30:07-07:00",
             "admission_rejected_by": "auto_consolidated",
@@ -3027,17 +3505,15 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T13:39:53-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "ba7414d93b2d6f3b0a58808a2bacfd44c99748e0cf6dacf3b877d88174a57522",
             "link_url_status": {
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T13:39:53-07:00"
+                    "checked_at": "2026-10-13T11:22:23-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "Folded into O.C.G.A. \u00a7\u00a7 14-3-851 to 14-3-859, which covers this section and its neighbours for the same subject.",
             "admission_rejected_at": "2026-10-02T14:30:07-07:00",
             "admission_rejected_by": "auto_consolidated",
@@ -3073,17 +3549,15 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T13:39:53-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "5dc5df57e6778a3cafd8cb690f416eac0be3c57a38c15caddbb1949be9d2df46",
             "link_url_status": {
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T13:39:53-07:00"
+                    "checked_at": "2026-10-13T11:22:23-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "Folded into O.C.G.A. \u00a7\u00a7 14-3-851 to 14-3-859, which covers this section and its neighbours for the same subject.",
             "admission_rejected_at": "2026-10-02T14:30:07-07:00",
             "admission_rejected_by": "auto_consolidated",
@@ -3119,17 +3593,15 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T13:39:53-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "98008b9c5ed2e3fd2c4d1bb7364c18508008fe135528e259b449e4cd84766aa2",
             "link_url_status": {
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T13:39:53-07:00"
+                    "checked_at": "2026-10-13T11:22:24-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "Folded into O.C.G.A. \u00a7\u00a7 14-3-851 to 14-3-859, which covers this section and its neighbours for the same subject.",
             "admission_rejected_at": "2026-10-02T14:30:07-07:00",
             "admission_rejected_by": "auto_consolidated",
@@ -3165,17 +3637,15 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T13:39:53-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "33aadfc8b4d5702965ef4bb674dc8adecc56e75c3d16883140048a6b1c4d7f75",
             "link_url_status": {
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T13:39:53-07:00"
+                    "checked_at": "2026-10-13T11:22:24-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "Folded into O.C.G.A. \u00a7\u00a7 14-3-861 to 14-3-863, which covers this section and its neighbours for the same subject.",
             "admission_rejected_at": "2026-10-02T14:30:07-07:00",
             "admission_rejected_by": "auto_consolidated",
@@ -3200,7 +3670,7 @@
             "citation": "O.C.G.A. \u00a7 14-3-865",
             "url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
             "last_verified": "2026-10-09T20:29:41-07:00",
-            "last_change_check": "2026-10-09T20:29:41-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "8b7bac60d3ccac42628ac3366d32175d7ed9f1eb63e9f1e8f9b97b87f949c5c9",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -3224,7 +3694,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T13:39:54-07:00",
                         "verified_url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
-                        "content_hash": "8b7bac60d3ccac42628ac3366d32175d7ed9f1eb63e9f1e8f9b97b87f949c5c9",
+                        "content_hash": "522d327915f406c18062efc5252857abd572f42a57bf2463f5b61eaa55e6d0d5",
                         "method": "document_read",
                         "authority_tier": "secondary",
                         "citation_claimed": "O.C.G.A. \u00a7 14-3-865",
@@ -3233,28 +3703,33 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 2400,
+                        "excerpt_chars": 2245,
                         "excerpt_opening": "\u00a7 14-3-865 Officer's conflicting interest transactions (a) As used in this Code section, the term: (1) \"Officer\" means a person who is not a director and who is holding an office described in the bylaws of the corporation or appointed by the board of directors in accordance with the bylaws of the corporation. (2) \"Officer's conflicting interest transaction\" means any transaction, other than a dire",
                         "topic_match": "yes",
                         "topic_match_reason": "The section governs officers' conflicting interest transactions in a Georgia nonprofit corporation, including disclosure, approval, and fairness safe harbors against challenges to self-dealing. This directly addresses conflict-of-interest and self-dealing, though it covers officers rather than direc",
-                        "last_change_check": "2026-10-02T18:26:06-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "522d327915f406c18062efc5252857abd572f42a57bf2463f5b61eaa55e6d0d5"
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:26:06-07:00",
-            "link_content_hash": "8b7bac60d3ccac42628ac3366d32175d7ed9f1eb63e9f1e8f9b97b87f949c5c9",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "522d327915f406c18062efc5252857abd572f42a57bf2463f5b61eaa55e6d0d5",
             "link_url_status": {
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:26:10-07:00"
+                    "checked_at": "2026-10-13T11:22:24-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3273,13 +3748,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary"
+            "authority_tier": "secondary",
+            "excerpt_anchors": {
+                "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
+                    "14-3-865": {
+                        "checked_at": "2026-10-13T11:22:24-07:00",
+                        "version": 1,
+                        "token": "14-3-865",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:40:48-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 14-3-865 appears on the page, so it is the version in force on October 13, 2026.",
+                        "notes": "The page prints the full operative text of \u00a7 14-3-865, which ends at subsection (c)(4) before the History note.",
+                        "status": "located",
+                        "start_quote": "\u00a7 14-3-865 Officer's conflicting interest transactions (a) As used in this Code section, the term:",
+                        "end_quote": "established to have been fair to the corporation."
+                    }
+                }
+            }
         },
         {
             "citation": "O.C.G.A. \u00a7 14-3-1021",
             "url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
             "last_verified": "2026-10-09T20:29:41-07:00",
-            "last_change_check": "2026-10-09T20:29:41-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "841749c36fb4df95286297e0b61c67e5b4811ca590d054f347faa90bd9668892",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -3303,7 +3795,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T13:39:54-07:00",
                         "verified_url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
-                        "content_hash": "841749c36fb4df95286297e0b61c67e5b4811ca590d054f347faa90bd9668892",
+                        "content_hash": "0cc0f09c19da4c8441ecba692b6915d237d45efa9749d0f50b313b220b5782f3",
                         "method": "document_read",
                         "authority_tier": "secondary",
                         "citation_claimed": "O.C.G.A. \u00a7 14-3-1021",
@@ -3312,28 +3804,33 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 1845,
+                        "excerpt_chars": 1716,
                         "excerpt_opening": "\u00a7 14-3-1021 Amendment where vote of members required (a) To adopt an amendment to a corporation's bylaws if there are members required to vote thereon: (1) The board of directors must recommend the amendment to the members unless the board of directors elects, because of a conflict of interest or other special circumstances, to make no recommendation and communicates the basis for its election to ",
                         "topic_match": "yes",
                         "topic_match_reason": "The section sets out procedural requirements for amending a nonprofit corporation's bylaws (board recommendation, member vote threshold, notice, written ballot), which govern an HOA's operating rules. It covers bylaws rather than rules and regulations in general, but it still addresses amendment pro",
-                        "last_change_check": "2026-10-02T18:26:06-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "0cc0f09c19da4c8441ecba692b6915d237d45efa9749d0f50b313b220b5782f3"
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:26:06-07:00",
-            "link_content_hash": "841749c36fb4df95286297e0b61c67e5b4811ca590d054f347faa90bd9668892",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "0cc0f09c19da4c8441ecba692b6915d237d45efa9749d0f50b313b220b5782f3",
             "link_url_status": {
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:26:11-07:00"
+                    "checked_at": "2026-10-13T11:22:24-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3352,13 +3849,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary"
+            "authority_tier": "secondary",
+            "excerpt_anchors": {
+                "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
+                    "14-3-1021": {
+                        "checked_at": "2026-10-13T11:22:24-07:00",
+                        "version": 1,
+                        "token": "14-3-1021",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:40:53-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 14-3-1021 is printed (Ga. L. 2023, SB 148, effective July 1, 2023), so it is the version in force on October 13, 2026.",
+                        "notes": "The full text of \u00a7 14-3-1021, subsections (a) through (e), appears under the page's Full text section.",
+                        "status": "located",
+                        "start_quote": "\u00a7 14-3-1021 Amendment where vote of members required (a) To adopt an amendment to a corporation's bylaws",
+                        "end_quote": "shall contain or be accompanied by a copy or summary of the amendment."
+                    }
+                }
+            }
         },
         {
             "citation": "O.C.G.A. \u00a7 44-3-75",
             "url": "https://www.hopb.co/georgia-condominium-act-title-44-chapter-3-title-3",
             "last_verified": "2026-10-09T20:29:41-07:00",
-            "last_change_check": "2026-10-09T20:29:41-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "52ecee2cf605906a970c83a75b8330dc7e40a159ba93896b5ce72db37d30a6cc",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -3382,7 +3896,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T13:41:40-07:00",
                         "verified_url": "https://www.hopb.co/georgia-condominium-act-title-44-chapter-3-title-3",
-                        "content_hash": "52ecee2cf605906a970c83a75b8330dc7e40a159ba93896b5ce72db37d30a6cc",
+                        "content_hash": "381879e0f24536409e5d85c3294fe8e18bd4dcfd078f0a1b4b897398389e4d34",
                         "method": "document_read",
                         "authority_tier": "secondary",
                         "citation_claimed": "O.C.G.A. \u00a7 44-3-75",
@@ -3391,28 +3905,33 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 3305,
+                        "excerpt_chars": 3243,
                         "excerpt_opening": "\u00a7 44-3-75 Construction and validity of condominium instruments; conflicts and inconsistencies; severability (a) Except to the extent otherwise provided by the condominium instruments: (1) The terms defined in Code Section 44-3-71 shall be deemed to have the meanings therein specified wherever they appear in the condominium instruments unless the context otherwise requires; (2) To the extent that w",
                         "topic_match": "yes",
                         "topic_match_reason": "Subsection (c) sets a priority order: the Condominium Act controls over any inconsistent declaration, and the declaration controls over inconsistent bylaws unless otherwise provided. This directly addresses the statute > CC&Rs > bylaws hierarchy, though it covers condominiums only and says nothing a",
-                        "last_change_check": "2026-10-02T18:26:06-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "381879e0f24536409e5d85c3294fe8e18bd4dcfd078f0a1b4b897398389e4d34"
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:26:06-07:00",
-            "link_content_hash": "52ecee2cf605906a970c83a75b8330dc7e40a159ba93896b5ce72db37d30a6cc",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "381879e0f24536409e5d85c3294fe8e18bd4dcfd078f0a1b4b897398389e4d34",
             "link_url_status": {
                 "https://www.hopb.co/georgia-condominium-act-title-44-chapter-3-title-3": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:26:11-07:00"
+                    "checked_at": "2026-10-13T11:22:24-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3431,13 +3950,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary"
+            "authority_tier": "secondary",
+            "excerpt_anchors": {
+                "https://www.hopb.co/georgia-condominium-act-title-44-chapter-3-title-3": {
+                    "44-3-75": {
+                        "checked_at": "2026-10-13T11:22:24-07:00",
+                        "version": 1,
+                        "token": "44-3-75",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:40:59-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Section 44-3-75 shows no multiple-version notice, so the single printed text is the version in force on October 13, 2026.",
+                        "notes": "The page prints the full operative text of \u00a7 44-3-75 in its Full text section, subsections (a) through (e).",
+                        "status": "located",
+                        "start_quote": "\u00a7 44-3-75 Construction and validity of condominium instruments; conflicts and inconsistencies; severability",
+                        "end_quote": "sentence, clause, phrase, or word in other circumstances shall not be affected thereby."
+                    }
+                }
+            }
         },
         {
             "citation": "O.C.G.A. \u00a7\u00a7 14-3-851 to 14-3-859",
             "url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
             "last_verified": "2026-10-09T20:29:41-07:00",
-            "last_change_check": "2026-10-09T20:29:41-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "57f5da097f00b38ef9a3ace7f0a67dca1546f344962b71432a4268ce93247a73",
             "notes": "Adjacent sections of one document folded into one source.",
@@ -3461,7 +3997,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T14:30:07-07:00",
                         "verified_url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
-                        "content_hash": "57f5da097f00b38ef9a3ace7f0a67dca1546f344962b71432a4268ce93247a73",
+                        "content_hash": "da256ecc584ba7595a19f452ae918e8b968ac7903654d42aa00af4d0de6ca68d",
                         "method": "document_read",
                         "authority_tier": "secondary",
                         "citation_claimed": "O.C.G.A. \u00a7\u00a7 14-3-851 to 14-3-859",
@@ -3471,28 +4007,33 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 5777,
+                        "excerpt_chars": 3880,
                         "excerpt_opening": "\u00a7 14-3-851 Authority to indemnify director involved in legal proceeding (a) Except as otherwise provided in this Code section, a corporation may indemnify an individual who is a party to a proceeding because the individual is or was a director against liability incurred in the proceeding if: (1) He or she conducted himself or herself in good faith; and (2) He or she reasonably believed: (A) In the",
                         "topic_match": "yes",
                         "topic_match_reason": "Each of 9 adjacent sections addresses the subject.",
-                        "last_change_check": "2026-10-02T18:26:06-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "da256ecc584ba7595a19f452ae918e8b968ac7903654d42aa00af4d0de6ca68d"
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:26:06-07:00",
-            "link_content_hash": "57f5da097f00b38ef9a3ace7f0a67dca1546f344962b71432a4268ce93247a73",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "da256ecc584ba7595a19f452ae918e8b968ac7903654d42aa00af4d0de6ca68d",
             "link_url_status": {
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:26:11-07:00"
+                    "checked_at": "2026-10-13T11:22:25-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3511,13 +4052,43 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary"
+            "authority_tier": "secondary",
+            "excerpt_anchors": {
+                "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
+                    "14-3-851": {
+                        "checked_at": "2026-10-13T11:22:25-07:00",
+                        "version": 1,
+                        "token": "14-3-851",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:41:05-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 14-3-851 is printed (history note: Ga. L. 2023, p. 419, effective July 1, 2023), so it is the version in force on October 13, 2026.",
+                        "notes": "The page prints the full text of \u00a7 14-3-851 under its 'Full text' heading, and the quotes bracket that section's own text.",
+                        "status": "located",
+                        "start_quote": "\u00a7 14-3-851 Authority to indemnify director involved in legal proceeding (a) Except as otherwise provided",
+                        "end_quote": "received by the director, whether or not involving action in the director's official capacity."
+                    },
+                    "14-3-859": {
+                        "checked_at": "2026-10-13T11:22:25-07:00",
+                        "version": 1,
+                        "token": "14-3-859",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:41:10-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 14-3-859 appears on the page, and it is the version in force as of the page's 2023 effective date.",
+                        "notes": "The full text of \u00a7 14-3-859 (subsections (a) through (g)) is printed under the Full text section, though the page's middle is truncated elsewhere.",
+                        "status": "located",
+                        "start_quote": "\u00a7 14-3-859 Applicability of indemnification provisions (a) A corporation may, by a provision in its articles",
+                        "end_quote": "conform with any amendments to this part, unless such provision otherwise expressly provides."
+                    }
+                }
+            }
         },
         {
             "citation": "O.C.G.A. \u00a7\u00a7 14-3-861 to 14-3-863",
             "url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
             "last_verified": "2026-10-09T20:29:41-07:00",
-            "last_change_check": "2026-10-09T20:29:41-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "d5aa8432134433d4b7ced96815c4a11aa756a7695858aada964bec973d2e9c16",
             "notes": "Adjacent sections of one document folded into one source.",
@@ -3541,7 +4112,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T14:30:07-07:00",
                         "verified_url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
-                        "content_hash": "d5aa8432134433d4b7ced96815c4a11aa756a7695858aada964bec973d2e9c16",
+                        "content_hash": "cc66fb9c1154d39ca310e230d897fdb9549cd39e8d2f41c6577a600a162bb2df",
                         "method": "document_read",
                         "authority_tier": "secondary",
                         "citation_claimed": "O.C.G.A. \u00a7\u00a7 14-3-861 to 14-3-863",
@@ -3551,28 +4122,33 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 4851,
+                        "excerpt_chars": 3637,
                         "excerpt_opening": "\u00a7 14-3-861 Transactions not subject to being enjoined, set aside, or other sanctions (a) A transaction effected or proposed to be effected by a corporation (or by a subsidiary of the corporation or by any other entity in which the corporation has a controlling interest) that is not a director's conflicting interest transaction may not be enjoined, set aside, or give rise to an award of damages or ",
                         "topic_match": "yes",
                         "topic_match_reason": "Each of 3 adjacent sections addresses the subject.",
-                        "last_change_check": "2026-10-02T18:26:06-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "cc66fb9c1154d39ca310e230d897fdb9549cd39e8d2f41c6577a600a162bb2df"
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:26:06-07:00",
-            "link_content_hash": "d5aa8432134433d4b7ced96815c4a11aa756a7695858aada964bec973d2e9c16",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "cc66fb9c1154d39ca310e230d897fdb9549cd39e8d2f41c6577a600a162bb2df",
             "link_url_status": {
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:26:11-07:00"
+                    "checked_at": "2026-10-13T11:22:25-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3591,7 +4167,37 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary"
+            "authority_tier": "secondary",
+            "excerpt_anchors": {
+                "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
+                    "14-3-861": {
+                        "checked_at": "2026-10-13T11:22:25-07:00",
+                        "version": 1,
+                        "token": "14-3-861",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:41:16-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 14-3-861 appears on the page, with a history note citing Ga. L. 2023, p. 419 (SB 148), effective July 1, 2023.",
+                        "notes": "The full text of \u00a7 14-3-861(a) and (b)(1)-(4) is printed in the 'Full text' section of the page, so the operative text is present.",
+                        "status": "located",
+                        "start_quote": "\u00a7 14-3-861 Transactions not subject to being enjoined, set aside, or other sanctions",
+                        "end_quote": "time of commitment, is established to have been fair to the corporation."
+                    },
+                    "14-3-863": {
+                        "checked_at": "2026-10-13T11:22:25-07:00",
+                        "version": 1,
+                        "token": "14-3-863",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:41:21-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 14-3-863 appears on the page (Ga. L. 2023, SB 148, effective July 1, 2023), so it is the version in force on October 13, 2026.",
+                        "notes": "The page is a summary guide, but it also reproduces the full operative text of \u00a7 14-3-863 in its Full text section, which is what is quoted here.",
+                        "status": "located",
+                        "start_quote": "\u00a7 14-3-863 Members' action following disclosure of conflict (a) Members' action respecting a transaction",
+                        "end_quote": "such effect, if any, to the members' vote, as it considers appropriate in the circumstances."
+                    }
+                }
+            }
         }
     ],
     "topic_status": {

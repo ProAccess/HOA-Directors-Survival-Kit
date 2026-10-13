@@ -10,7 +10,7 @@
             "citation": "765 ILCS 160/1-45 (Common Interest Community Association Act, Finances)",
             "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/076501600K1-45.htm",
             "last_verified": "2026-10-12T00:33:30-07:00",
-            "last_change_check": "2026-10-12T00:33:30-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "0eb97e40698005b996a5b05358f179f1e4ee7321361f248079786a35efc66374",
             "notes": "Section 1-45(a) requires each member to receive the proposed annual budget by a prescribed delivery method 30 to 60 days before the board adopts it. The budget must show which portions are for reserves, capital expenditures or repairs, or real estate taxes. The board must give members notice of any meeting on the budget, regular assessments, or a separate or special assessment 10 to 60 days ahead. Subsection (c) lets members petition for a members' meeting if total assessments would exceed 115% of the prior year's. Subsection (e) lets the board adopt separate assessments for emergencies or legally mandated expenditures without member approval. Subsection (g) lets the board adopt separate assessments payable over more than one fiscal year. The ilga.gov page shows more than one text version of the section (for example, one labeled P.A. 100-292 and another P.A. 104-797). I could not confirm which version is currently in force. The Act exempts small associations, such as those with 10 or fewer units or annual budgeted assessments of $100,000 or less, unless they opt in.",
@@ -51,7 +51,7 @@
                         "excerpt_opening": "765 ILCS 160/1-45 (765 ILCS 160/1-45) (Text of Section from P.A. 100-292) Sec. 1-45. Finances. (a) Each member shall receive through a prescribed delivery method, at least 30 days but not more than 60 days prior to the adoption thereof by the board, a copy of the proposed annual budget together with an indication of which portions are intended for reserves, capital expenditures or repairs or payme",
                         "topic_match": "yes",
                         "topic_match_reason": "765 ILCS 160/1-45 addresses association finances, including notice to members of the proposed annual budget (30-60 days before adoption) and the assessment-related budget disclosures and accounting, and its later subsections cover separate assessments. This fits the topic of assessments and notice r",
-                        "last_change_check": "2026-10-05T15:45:28-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00"
                     },
                     "candidates": [
                         {
@@ -92,7 +92,7 @@
                         "excerpt_opening": "765 ILCS 160/1-45 (765 ILCS 160/1-45) (Text of Section from P.A. 100-292) Sec. 1-45. Finances. (a) Each member shall receive through a prescribed delivery method, at least 30 days but not more than 60 days prior to the adoption thereof by the board, a copy of the proposed annual budget together with an indication of which portions are intended for reserves, capital expenditures or repairs or payme",
                         "topic_match": "uncertain",
                         "topic_match_reason": "",
-                        "last_change_check": "2026-10-05T15:45:28-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00"
                     },
                     "candidates": [
                         {
@@ -107,17 +107,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-05T15:45:28-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "0eb97e40698005b996a5b05358f179f1e4ee7321361f248079786a35efc66374",
             "link_url_status": {
                 "https://www.ilga.gov/Documents/legislation/ilcs/documents/076501600K1-45.htm": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-05T15:45:28-07:00"
+                    "checked_at": "2026-10-13T11:23:17-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: \u00a7 765. Not carried over: \u00a7 160 (no page could be found that displays it); \u00a7 1-45 (no page could be found that displays it).",
             "admission_rejected_at": "2026-09-30T13:44:48-07:00",
             "admission_rejected_by": "auto_split",
@@ -141,13 +139,40 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://www.ilga.gov/Documents/legislation/ilcs/documents/076501600K1-45.htm": {
+                    "765": {
+                        "version": 1,
+                        "token": "765",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T11:13:20-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "The page prints three versions: P.A. 100-292 (eff. 1-1-18), P.A. 104-734 (eff. 1-1-27), and P.A. 104-797 (eff. 1-1-27). The two P.A. 104 versions are not effective until January 1, 2027, so on October 13, 2026 the P.A. 100-292 text is in force. The quotes come from that version, which ends at subsec",
+                        "notes": "The page prints the operative text of 765 ILCS 160/1-45, and the quotes are taken from the P.A. 100-292 version that was in force on the stated date.",
+                        "status": "unverified",
+                        "retry_after": "2027-01-11T10:13:16-08:00"
+                    },
+                    "160": {
+                        "version": 1,
+                        "token": "160",
+                        "status": "not_on_page",
+                        "at": "2026-10-13T11:13:20-07:00"
+                    },
+                    "1-45": {
+                        "version": 1,
+                        "token": "1-45",
+                        "status": "not_on_page",
+                        "at": "2026-10-13T11:13:20-07:00"
+                    }
+                }
+            }
         },
         {
             "citation": "\u00a7 765",
             "url": "https://www.ilga.gov/legislation/ILCS/details?MajorTopic=&Chapter=&ActName=Common+Interest+Community+Association+Act.&ActID=3273&ChapterID=62&ChapAct=765+ILCS+160/&SeqStart=100000&SeqEnd=1831250&Print=True",
             "last_verified": "2026-10-12T00:33:30-07:00",
-            "last_change_check": "2026-10-12T00:33:30-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "16b7b0ec3ef16891897163ef5264f285c33c437c5a4c0e55a3af58361761f4ca",
             "notes": "Split on 2026-09-30 from: 765 ILCS 160/1-5 (Common Interest Community Association Act, Definitions) \u2014 Illinois does not appear to require any single entity type for HOAs. Section 1-5 recognizes several forms. A 'board of directors' applies where the community is incorporated as an Illinois not-for-profit corporation. A 'board of managers' applies where it is an unincorporated association or a limited liability company. Section 1-10 applies the Act to all common interest community associations unless it says otherwise. Section 1-75 gives exemptions to small associations. The FindLaw page displays 1-5 alone. The ilga.gov link is the full-act print page, not a single-section page. I did not retrieve a separate ilga.gov page for 1-5 alone. I did not retrieve the General Not For Profit Corporation Act, which governs associations that choose to incorporate. Unusable split piece: '\u00a7 765' is the ILCS chapter number, not a section (parser corrected 2026-10-01).",
@@ -183,24 +208,23 @@
                         "excerpt_chars": 3999,
                         "excerpt_opening": "765 ILCS 160/ Common Interest Community Association Act. Illinois Compiled Statutes (ILCS) Updating the database of the Illinois Compiled Statutes (ILCS) is an ongoing process. Recent laws may not yet be included in the ILCS database, but they are found on this site as Public Acts soon after they become law. For information concerning the relationship between statutes and Public Acts, refer to the",
                         "topic_match": "uncertain",
-                        "topic_match_reason": "The fetched text is the start of Illinois' Common Interest Community Association Act (765 ILCS 160). Its definitions refer to associations incorporated as not-for-profit corporations, unincorporated associations, or LLCs, which touches on entity type. But the excerpt stops before any substantive pro"
+                        "topic_match_reason": "The fetched text is the start of Illinois' Common Interest Community Association Act (765 ILCS 160). Its definitions refer to associations incorporated as not-for-profit corporations, unincorporated associations, or LLCs, which touches on entity type. But the excerpt stops before any substantive pro",
+                        "last_change_check": "2026-10-13T11:21:32-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T13:45:41-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "16b7b0ec3ef16891897163ef5264f285c33c437c5a4c0e55a3af58361761f4ca",
             "link_url_status": {
                 "https://www.ilga.gov/legislation/ILCS/details?MajorTopic=&Chapter=&ActName=Common+Interest+Community+Association+Act.&ActID=3273&ChapterID=62&ChapAct=765+ILCS+160/&SeqStart=100000&SeqEnd=1831250&Print=True": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T13:45:41-07:00"
+                    "checked_at": "2026-10-13T11:23:18-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. A replacement search was run for this subject and confirmed nothing, so the source was rejected rather than left standing as authority.",
             "admission_rejected_at": "2026-09-30T13:55:48-07:00",
             "admission_rejected_by": "auto_repair",
@@ -233,7 +257,7 @@
             "citation": "765 ILCS 160/1-20(a) (Illinois Common Interest Community Association Act)",
             "url": "https://ilga.gov/documents/legislation/ilcs/documents/076501600K1-20.htm",
             "last_verified": "2026-10-12T00:33:30-07:00",
-            "last_change_check": "2026-10-12T00:33:30-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "0877238e174416ef43b167b52a3e384baa9691ff2407cc9e70d233fbcb2a5cd1",
             "notes": "The Act has no provision that ranks statute, declaration, bylaws and rules in order. Section 1-15(b), where that kind of conflict clause might sit, is shown as \"(Blank)\" on the ilga.gov page I retrieved. The closest provision is 1-20(a), which says the administration of every property is governed by the declaration and bylaws or operating agreement. It also says amendments are valid only if recorded. The retrieved search excerpt of 1-20(a) is truncated. The ilga.gov pages I retrieved did not show the full text of 1-20. Section 1-60 (numbered 1-55 in some lists), on errors, omissions and inconsistencies, lets a board amend community instruments by a two-thirds board vote to conform them to the Act or other law. That implies the Act and other law override inconsistent instruments, but it is not an express priority ranking. The Act does not address the relative rank of bylaws and rules, or of articles of incorporation and bylaws. I did not retrieve any other statute, such as the General Not For Profit Corporation Act, that might address this. The kind of hierarchy the topic describes is not expressly stated anywhere in the Act.",
@@ -275,7 +299,7 @@
                         "excerpt_opening": "765 ILCS 160/1-20 (765 ILCS 160/1-20) Sec. 1-20. Amendments to the declaration, bylaws, or operating agreement. (a) The administration of every property shall be governed by the declaration and bylaws or operating agreement, which may either be embodied in the declaration or in a separate instrument, a true copy of which shall be appended to and recorded with the declaration. No modification or am",
                         "topic_match": "no",
                         "topic_match_reason": "Section 1-20(a) says the declaration and bylaws govern administration of the property and that amendments must be recorded. It sets no priority order among statutes, CC&Rs, bylaws, and rules, so it does not address a governing hierarchy.",
-                        "last_change_check": "2026-10-05T15:45:28-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00"
                     },
                     "candidates": [
                         {
@@ -290,17 +314,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-05T15:45:28-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "0877238e174416ef43b167b52a3e384baa9691ff2407cc9e70d233fbcb2a5cd1",
             "link_url_status": {
                 "https://ilga.gov/documents/legislation/ilcs/documents/076501600K1-20.htm": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-05T15:45:29-07:00"
+                    "checked_at": "2026-10-13T11:23:18-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: \u00a7 765 (its own text does not address corp_structure/governing_hierarchy); \u00a7 160 (no page could be found that displays it); \u00a7 1-20 (no page could be found that displays it). No cited section addresses corp_structure/governing_hierarchy, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-30T13:46:01-07:00",
             "admission_rejected_by": "auto_split",
@@ -319,13 +341,40 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://ilga.gov/documents/legislation/ilcs/documents/076501600K1-20.htm": {
+                    "765": {
+                        "version": 1,
+                        "token": "765",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T11:13:25-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of 765 ILCS 160/1-20 is printed on the page, with source notes P.A. 99-41 and P.A. 100-292 (eff. 1-1-18).",
+                        "notes": "The page prints the full text of Section 1-20, including subsections (a) through (e), so the section is found.",
+                        "status": "unverified",
+                        "retry_after": "2027-01-11T10:13:21-08:00"
+                    },
+                    "160": {
+                        "version": 1,
+                        "token": "160",
+                        "status": "not_on_page",
+                        "at": "2026-10-13T11:13:25-07:00"
+                    },
+                    "1-20": {
+                        "version": 1,
+                        "token": "1-20",
+                        "status": "not_on_page",
+                        "at": "2026-10-13T11:13:25-07:00"
+                    }
+                }
+            }
         },
         {
             "citation": "765 ILCS 160/1-30 (Illinois Common Interest Community Association Act, Board duties and obligations; records)",
             "url": "https://www.ilga.gov/documents/legislation/ilcs/documents/076501600K1-30.htm",
             "last_verified": "2026-10-12T00:33:30-07:00",
-            "last_change_check": "2026-10-12T00:33:30-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "336058c1ab1deacfd0e5041c4e0f85dd2e5b451ef514e81f852d253e668502e2",
             "notes": "Section 1-30 is the most directly applicable single section. It sets government-like procedural duties for the board: it must meet at least 4 times a year, and subsection (g) gives it power to levy and collect reasonable fines only after notice and an opportunity to be heard. The page text also deals with contracts with board members. The Act does not say in one place that an association must operate like a mini-government. Related duties are in other sections, which I did not retrieve in full. These include 1-25 (elections), 1-40 (meetings) and 1-65 (display of flags). One ilga.gov result labels the 1-30 text as the version before amendment by P.A. 104-797, so a pending or recent amendment may change the wording. The Act's own text for the uniform-enforcement and sign-restriction points in the query was not confirmed in the retrieved snippets.",
@@ -367,7 +416,7 @@
                         "excerpt_opening": "765 ILCS 160/1-30 (765 ILCS 160/1-30) (Text of Section before amendment by P.A. 104-797) Sec. 1-30. Board duties and obligations; records. (a) The board shall meet at least 4 times annually. (b) A common interest community association may not enter into a contract with a current board member, or with a corporation, limited liability company, or partnership in which a board member or a member of hi",
                         "topic_match": "uncertain",
                         "topic_match_reason": "Section 1-30 covers board duties such as meeting frequency, conflict-of-interest contract rules, and records, which are government-like transparency obligations. The fetched text never discusses the dual business and quasi-government nature of associations. The fit is only indirect.",
-                        "last_change_check": "2026-10-05T15:45:28-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00"
                     },
                     "candidates": [
                         {
@@ -409,7 +458,7 @@
                         "excerpt_opening": "765 ILCS 160/1-30 (765 ILCS 160/1-30) (Text of Section before amendment by P.A. 104-797) Sec. 1-30. Board duties and obligations; records. (a) The board shall meet at least 4 times annually. (b) A common interest community association may not enter into a contract with a current board member, or with a corporation, limited liability company, or partnership in which a board member or a member of hi",
                         "topic_match": "uncertain",
                         "topic_match_reason": "",
-                        "last_change_check": "2026-10-05T15:45:28-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00"
                     },
                     "candidates": [
                         {
@@ -431,17 +480,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-05T15:45:28-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "336058c1ab1deacfd0e5041c4e0f85dd2e5b451ef514e81f852d253e668502e2",
             "link_url_status": {
                 "https://www.ilga.gov/documents/legislation/ilcs/documents/076501600K1-30.htm": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-05T15:45:30-07:00"
+                    "checked_at": "2026-10-13T11:23:18-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: \u00a7 765 (its own text does not address corp_structure/quasi_government); \u00a7 160 (no page could be found that displays it); \u00a7 1-30 (no page could be found that displays it). No cited section addresses corp_structure/quasi_government, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-30T13:46:16-07:00",
             "admission_rejected_by": "auto_split",
@@ -465,13 +512,40 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://www.ilga.gov/documents/legislation/ilcs/documents/076501600K1-30.htm": {
+                    "765": {
+                        "version": 1,
+                        "token": "765",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T11:13:32-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "The page prints two versions. I used the 'Text of Section before amendment by P.A. 104-797' because the amendment takes effect 1-1-27, so the earlier text is in force on October 13, 2026. The end quote is from that version, which ends at subsection (k).",
+                        "notes": "The quoted text is the pre-amendment version of 765 ILCS 160/1-30, which ends at subsection (k).",
+                        "status": "unverified",
+                        "retry_after": "2027-01-11T10:13:26-08:00"
+                    },
+                    "160": {
+                        "version": 1,
+                        "token": "160",
+                        "status": "not_on_page",
+                        "at": "2026-10-13T11:13:32-07:00"
+                    },
+                    "1-30": {
+                        "version": 1,
+                        "token": "1-30",
+                        "status": "not_on_page",
+                        "at": "2026-10-13T11:13:32-07:00"
+                    }
+                }
+            }
         },
         {
             "citation": "765 ILCS 160/1-35(d) (Common Interest Community Association Act, Member powers, duties, and obligations)",
             "url": "https://ilga.gov/documents/legislation/ilcs/documents/076501600K1-35.htm",
             "last_verified": "2026-10-12T00:33:30-07:00",
-            "last_change_check": "2026-10-12T00:33:30-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "20bed9d9953865a1c735efbb9570c8b801e3566811c99b8e70158f4ad28a9d17",
             "notes": "On a resale by an owner other than the developer, subsection (d) requires the board to make documents available for inspection to the prospective purchaser on demand. These include the declaration, other instruments and rules; a statement of liens and unpaid assessments on the unit; and the collection policy under 1-45(j). The retrieved text also covers anticipated capital expenditures and other items, but those parts were truncated in my results. The principal officer or a designated officer must furnish the information within 30 days after a written request. The association may charge the seller a reasonable fee for the direct out-of-pocket cost of copying and providing the information. The page I retrieved is labeled as the text before amendment by P.A. 104-734, which amends 1-35 and 1-45. I did not retrieve the amended text, so check that act's effective date. The Condominium Property Act (765 ILCS 605/22.1) covers condominiums and is a separate provision. Illinois' Act gives inspection rights only. My results did not show a resale certificate or a purchaser right to cancel.",
@@ -511,7 +585,7 @@
                         "excerpt_opening": "765 ILCS 160/1-35 (765 ILCS 160/1-35) (Text of Section before amendment by P.A. 104-734) Sec. 1-35. Member powers, duties, and obligations. (a) The provisions of this Act, the declaration, bylaws, other community instruments, and rules and regulations that relate to the use of an individual unit or the common areas shall be applicable to any person leasing a unit and shall be deemed to be incorpor",
                         "topic_match": "uncertain",
                         "topic_match_reason": "The fetched text cuts off at the start of subsection (d) (\"In the event of a\"), so it doesn't show what (d) covers. Subsections (a)-(c) deal with leases, multiple owners, and board member removal, not resale disclosure. Resale disclosure is normally in 765 ILCS 160/1-35(d)-(e) in some versions, but ",
-                        "last_change_check": "2026-10-05T15:45:28-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00"
                     },
                     "candidates": [
                         {
@@ -526,17 +600,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-05T15:45:28-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "20bed9d9953865a1c735efbb9570c8b801e3566811c99b8e70158f4ad28a9d17",
             "link_url_status": {
                 "https://ilga.gov/documents/legislation/ilcs/documents/076501600K1-35.htm": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-05T15:45:30-07:00"
+                    "checked_at": "2026-10-13T11:23:19-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: \u00a7 765. Not carried over: \u00a7 160 (no page could be found that displays it); \u00a7 1-35 (no page could be found that displays it).",
             "admission_rejected_at": "2026-09-30T13:46:54-07:00",
             "admission_rejected_by": "auto_split",
@@ -555,13 +627,40 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://ilga.gov/documents/legislation/ilcs/documents/076501600K1-35.htm": {
+                    "765": {
+                        "version": 1,
+                        "token": "765",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T11:13:38-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "The page prints two versions. The pre-amendment text (before P.A. 104-734) is the one in force on October 13, 2026, because the amendment takes effect 1-1-27. The quotes are from that version, and the subsection (d) text ends with the copying-fee sentence.",
+                        "notes": "The page prints the full Section 1-35, which includes subsection (d) on resale information, so the quotes span the whole section.",
+                        "status": "unverified",
+                        "retry_after": "2027-01-11T10:13:33-08:00"
+                    },
+                    "160": {
+                        "version": 1,
+                        "token": "160",
+                        "status": "not_on_page",
+                        "at": "2026-10-13T11:13:38-07:00"
+                    },
+                    "1-35": {
+                        "version": 1,
+                        "token": "1-35",
+                        "status": "not_on_page",
+                        "at": "2026-10-13T11:13:38-07:00"
+                    }
+                }
+            }
         },
         {
             "citation": "\u00a7 765",
             "url": "https://ilga.gov/documents/legislation/ilcs/documents/076501600K1-35.htm",
             "last_verified": "2026-10-12T00:33:30-07:00",
-            "last_change_check": "2026-10-12T00:33:30-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "20bed9d9953865a1c735efbb9570c8b801e3566811c99b8e70158f4ad28a9d17",
             "notes": "Split on 2026-09-30 from: 765 ILCS 160/1-35(d) (Common Interest Community Association Act, Member powers, duties, and obligations) \u2014 On a resale by an owner other than the developer, subsection (d) requires the board to make documents available for inspection to the prospective purchaser on demand. These include the declaration, other instruments and rules; a statement of liens and unpaid assessments on the unit; and the collection policy under 1-45(j). The retrieved text also covers anticipated capital expenditures and other items, but those parts were truncated in my results. The principal officer or a designated officer must furnish the information within 30 days after a written request. The association may charge the seller a reasonable fee for the direct out-of-pocket cost of copying and providing the information. The page I retrieved is labeled as the text before amendment by P.A. 104-734, which amends 1-35 and 1-45. I did not retrieve the amended text, so check that act's effective date. The Condominium Property Act (765 ILCS 605/22.1) covers condominiums and is a separate provision. Illinois' Act gives inspection rights only. My results did not show a resale certificate or a purchaser right to cancel. Unusable split piece: '\u00a7 765' is the ILCS chapter number, not a section (parser corrected 2026-10-01).",
@@ -597,24 +696,23 @@
                         "excerpt_chars": 4000,
                         "excerpt_opening": "765 ILCS 160/1-35 (765 ILCS 160/1-35) (Text of Section before amendment by P.A. 104-734) Sec. 1-35. Member powers, duties, and obligations. (a) The provisions of this Act, the declaration, bylaws, other community instruments, and rules and regulations that relate to the use of an individual unit or the common areas shall be applicable to any person leasing a unit and shall be deemed to be incorpor",
                         "topic_match": "yes",
-                        "topic_match_reason": "765 ILCS 160/1-35(d) requires the board to make documents available to a prospective purchaser on resale of a unit, including the declaration, rules, lien and assessment statements, reserve status, financial statements, pending suits, and insurance coverage. This is the resale disclosure topic."
+                        "topic_match_reason": "765 ILCS 160/1-35(d) requires the board to make documents available to a prospective purchaser on resale of a unit, including the declaration, rules, lien and assessment statements, reserve status, financial statements, pending suits, and insurance coverage. This is the resale disclosure topic.",
+                        "last_change_check": "2026-10-13T11:21:32-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T13:46:54-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "20bed9d9953865a1c735efbb9570c8b801e3566811c99b8e70158f4ad28a9d17",
             "link_url_status": {
                 "https://ilga.gov/documents/legislation/ilcs/documents/076501600K1-35.htm": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T13:46:54-07:00"
+                    "checked_at": "2026-10-13T11:23:19-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. A replacement search was run for this subject and confirmed nothing, so the source was rejected rather than left standing as authority.",
             "admission_rejected_at": "2026-09-30T13:56:06-07:00",
             "admission_rejected_by": "auto_repair",
@@ -647,7 +745,7 @@
             "citation": "765 ILCS 160/1-25 (Illinois Common Interest Community Association Act, Board of managers, board of directors, duties, elections, and voting)",
             "url": "https://ilga.gov/documents/legislation/ilcs/documents/076501600K1-25.htm",
             "last_verified": "2026-10-12T00:33:30-07:00",
-            "last_change_check": "2026-10-12T00:33:30-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "73f18bc0a683ca846ec93caa73525fd023b6d6258f5cac238ee91f019d941e20",
             "notes": "Retrieved page excerpts show that 1-25 bars proxy voting in board elections. Under subsection (h-5), members may vote in person, by an association-issued ballot submitted in person or by mail or other specified delivery, or by electronic means, and these votes count toward quorum. Under subsection (i), the board may adopt rules for electronic voting and must distribute instructions 10 to 30 days before the election. A member who votes electronically may still cast an in-person ballot, which voids the earlier vote. The excerpts did not show any requirement for a secret ballot, a double envelope, or ballot anonymity, and I found no such requirement in the Act. Ballot retention appears elsewhere in the Act: the excerpts show a one-year retention rule in the records provision, which one secondary source cites as 1-30. I did not retrieve the full text of 1-25, so these points rest on excerpts and on the absence of any such provision in what I saw.",
@@ -689,7 +787,7 @@
                         "excerpt_opening": "765 ILCS 160/1-25 (765 ILCS 160/1-25) Sec. 1-25. Board of managers, board of directors, duties, elections, and voting. (a) Elections shall be held in accordance with the community instruments, provided that an election shall be held no less frequently than once every 24 months, for the board of managers or board of directors from among the membership of a common interest community association. (b)",
                         "topic_match": "no",
                         "topic_match_reason": "The fetched text of 765 ILCS 160/1-25 covers election frequency, board terms, compensation, and vacancies. It does not address secret ballots, double-envelope procedures, or mail ballot rules, at least in the portion shown.",
-                        "last_change_check": "2026-10-05T15:45:28-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00"
                     },
                     "candidates": [
                         {
@@ -704,17 +802,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-05T15:45:28-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "73f18bc0a683ca846ec93caa73525fd023b6d6258f5cac238ee91f019d941e20",
             "link_url_status": {
                 "https://ilga.gov/documents/legislation/ilcs/documents/076501600K1-25.htm": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-05T15:45:30-07:00"
+                    "checked_at": "2026-10-13T11:23:19-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: \u00a7 765. Not carried over: \u00a7 160 (no page could be found that displays it); \u00a7 1-25 (no page could be found that displays it).",
             "admission_rejected_at": "2026-09-30T13:47:10-07:00",
             "admission_rejected_by": "auto_split",
@@ -733,13 +829,40 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://ilga.gov/documents/legislation/ilcs/documents/076501600K1-25.htm": {
+                    "765": {
+                        "version": 1,
+                        "token": "765",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T11:13:41-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of the section is printed, with source notes P.A. 98-1042 and P.A. 99-41, so it is the version used.",
+                        "notes": "The page prints the full operative text of 765 ILCS 160/1-25 (subsections (a) through (j)) and ends before the source note.",
+                        "status": "unverified",
+                        "retry_after": "2027-01-11T10:13:38-08:00"
+                    },
+                    "160": {
+                        "version": 1,
+                        "token": "160",
+                        "status": "not_on_page",
+                        "at": "2026-10-13T11:13:41-07:00"
+                    },
+                    "1-25": {
+                        "version": 1,
+                        "token": "1-25",
+                        "status": "not_on_page",
+                        "at": "2026-10-13T11:13:41-07:00"
+                    }
+                }
+            }
         },
         {
             "citation": "\u00a7 765",
             "url": "https://ilga.gov/documents/legislation/ilcs/documents/076501600K1-25.htm",
             "last_verified": "2026-10-12T00:33:30-07:00",
-            "last_change_check": "2026-10-12T00:33:30-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "73f18bc0a683ca846ec93caa73525fd023b6d6258f5cac238ee91f019d941e20",
             "notes": "Split on 2026-09-30 from: 765 ILCS 160/1-25 (Illinois Common Interest Community Association Act, Board of managers, board of directors, duties, elections, and voting) \u2014 Retrieved page excerpts show that 1-25 bars proxy voting in board elections. Under subsection (h-5), members may vote in person, by an association-issued ballot submitted in person or by mail or other specified delivery, or by electronic means, and these votes count toward quorum. Under subsection (i), the board may adopt rules for electronic voting and must distribute instructions 10 to 30 days before the election. A member who votes electronically may still cast an in-person ballot, which voids the earlier vote. The excerpts did not show any requirement for a secret ballot, a double envelope, or ballot anonymity, and I found no such requirement in the Act. Ballot retention appears elsewhere in the Act: the excerpts show a one-year retention rule in the records provision, which one secondary source cites as 1-30. I did not retrieve the full text of 1-25, so these points rest on excerpts and on the absence of any such provision in what I saw. Unusable split piece: '\u00a7 765' is the ILCS chapter number, not a section (parser corrected 2026-10-01).",
@@ -776,7 +899,8 @@
                         "excerpt_chars": 4000,
                         "excerpt_opening": "765 ILCS 160/1-25 (765 ILCS 160/1-25) Sec. 1-25. Board of managers, board of directors, duties, elections, and voting. (a) Elections shall be held in accordance with the community instruments, provided that an election shall be held no less frequently than once every 24 months, for the board of managers or board of directors from among the membership of a common interest community association. (b)",
                         "topic_match": "yes",
-                        "topic_match_reason": "765 ILCS 160/1-25 covers board elections and voting methods, including association-issued ballots by mail or in person, electronic voting, and instructions for voting. These are ballot requirements, though the visible text does not mention secret ballots or double envelopes."
+                        "topic_match_reason": "765 ILCS 160/1-25 covers board elections and voting methods, including association-issued ballots by mail or in person, electronic voting, and instructions for voting. These are ballot requirements, though the visible text does not mention secret ballots or double envelopes.",
+                        "last_change_check": "2026-10-13T11:21:32-07:00"
                     },
                     "candidates": []
                 },
@@ -809,7 +933,8 @@
                         "excerpt_chars": 4000,
                         "excerpt_opening": "765 ILCS 160/1-25 (765 ILCS 160/1-25) Sec. 1-25. Board of managers, board of directors, duties, elections, and voting. (a) Elections shall be held in accordance with the community instruments, provided that an election shall be held no less frequently than once every 24 months, for the board of managers or board of directors from among the membership of a common interest community association. (b)",
                         "topic_match": "uncertain",
-                        "topic_match_reason": ""
+                        "topic_match_reason": "",
+                        "last_change_check": "2026-10-13T11:21:32-07:00"
                     },
                     "candidates": [
                         {
@@ -824,17 +949,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T13:48:37-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "73f18bc0a683ca846ec93caa73525fd023b6d6258f5cac238ee91f019d941e20",
             "link_url_status": {
                 "https://ilga.gov/documents/legislation/ilcs/documents/076501600K1-25.htm": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T13:48:37-07:00"
+                    "checked_at": "2026-10-13T11:23:19-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. A replacement search was run for this subject and confirmed nothing, so the source was rejected rather than left standing as authority.",
             "admission_rejected_at": "2026-09-30T13:56:23-07:00",
             "admission_rejected_by": "auto_repair",
@@ -867,7 +990,7 @@
             "citation": "765 ILCS 160/1-35(b) (Illinois Common Interest Community Association Act)",
             "url": "https://idfpr.illinois.gov/content/dam/soi/en/web/idfpr/ccico/pdfs/cicaa-full-act-2022-effective-may-27-2022.pdf",
             "last_verified": "2026-10-12T00:33:30-07:00",
-            "last_change_check": "2026-10-12T00:33:30-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "ce22d6f9fd8c92cd7708fac3084483462e6904068850860470cb0114b593e320",
             "notes": "I could not retrieve the official ilga.gov page for 1-35, so the URL is a code publisher (Onecle). Its snippet may not be the current text. Section 1-35(b) says that when a single unit has multiple owners, only one of them may serve on the board at a time, unless that owner independently owns another unit. The IDFPR full-act PDF (effective May 27, 2022) contains the same text, but I did not see its section number on that page. The Act has no general candidate qualification or disqualification scheme. It has no felony bar, no delinquency bar and no nomination procedure. Section 1-25 covers elections and terms: board terms are capped at 4 years, and members may succeed themselves (1-25(d)). Other eligibility rules are left to the community instruments. The topic is therefore only partly governed.",
@@ -892,7 +1015,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T13:47:47-07:00",
                         "verified_url": "https://idfpr.illinois.gov/content/dam/soi/en/web/idfpr/ccico/pdfs/cicaa-full-act-2022-effective-may-27-2022.pdf",
-                        "content_hash": "ce22d6f9fd8c92cd7708fac3084483462e6904068850860470cb0114b593e320",
+                        "content_hash": "16354c73ffbd17b5601b874662c942ae28278673231f2d9ba310e9a1bd027119",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "765 ILCS 160/1-35(b) (Illinois Common Interest Community Association Act)",
@@ -907,7 +1030,8 @@
                         "excerpt_chars": 4000,
                         "excerpt_opening": "Sec. 1-35. Member powers, duties, and obligations. (a) The provisions of this Act, the declaration, bylaws, other community instruments, and rules and regulations that relate to the use of an individual unit or the common areas shall be applicable to any person leasing a unit and shall be deemed to be incorporated in any lease executed or renewed on or after the effective date of this Act. Unless ",
                         "topic_match": "yes",
-                        "topic_match_reason": "Section 1-35(b) limits board eligibility when a unit has multiple owners: only one of them may serve on the board at a time, unless the owner independently owns another unit. This is a candidate qualification rule."
+                        "topic_match_reason": "Section 1-35(b) limits board eligibility when a unit has multiple owners: only one of them may serve on the board at a time, unless the owner independently owns another unit. This is a candidate qualification rule.",
+                        "last_change_check": "2026-10-13T11:21:32-07:00"
                     },
                     "candidates": [
                         {
@@ -922,17 +1046,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T13:47:47-07:00",
-            "link_content_hash": "ce22d6f9fd8c92cd7708fac3084483462e6904068850860470cb0114b593e320",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "16354c73ffbd17b5601b874662c942ae28278673231f2d9ba310e9a1bd027119",
             "link_url_status": {
                 "https://idfpr.illinois.gov/content/dam/soi/en/web/idfpr/ccico/pdfs/cicaa-full-act-2022-effective-may-27-2022.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T13:47:47-07:00"
+                    "checked_at": "2026-10-13T11:23:20-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: \u00a7 1-35. Not carried over: \u00a7 765 (no page could be found that displays it); \u00a7 160 (no page could be found that displays it).",
             "admission_rejected_at": "2026-09-30T13:47:50-07:00",
             "admission_rejected_by": "auto_split",
@@ -962,7 +1084,7 @@
             "citation": "765 ILCS 160/1-35",
             "url": "https://idfpr.illinois.gov/content/dam/soi/en/web/idfpr/ccico/pdfs/cicaa-full-act-2022-effective-may-27-2022.pdf",
             "last_verified": "2026-10-12T00:33:29-07:00",
-            "last_change_check": "2026-10-12T00:33:29-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "16354c73ffbd17b5601b874662c942ae28278673231f2d9ba310e9a1bd027119",
             "notes": "Split on 2026-09-30 from: 765 ILCS 160/1-35(b) (Illinois Common Interest Community Association Act) \u2014 I could not retrieve the official ilga.gov page for 1-35, so the URL is a code publisher (Onecle). Its snippet may not be the current text. Section 1-35(b) says that when a single unit has multiple owners, only one of them may serve on the board at a time, unless that owner independently owns another unit. The IDFPR full-act PDF (effective May 27, 2022) contains the same text, but I did not see its section number on that page. The Act has no general candidate qualification or disqualification scheme. It has no felony bar, no delinquency bar and no nomination procedure. Section 1-25 covers elections and terms: board terms are capped at 4 years, and members may succeed themselves (1-25(d)). Other eligibility rules are left to the community instruments. The topic is therefore only partly governed.",
@@ -996,7 +1118,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T13:47:50-07:00",
                         "verified_url": "https://idfpr.illinois.gov/content/dam/soi/en/web/idfpr/ccico/pdfs/cicaa-full-act-2022-effective-may-27-2022.pdf",
-                        "content_hash": "16354c73ffbd17b5601b874662c942ae28278673231f2d9ba310e9a1bd027119",
+                        "content_hash": "30186ef9a7bf8bb9efbf9bf5eb95bf9cae82e9fe5bc59bfe0e648addf616a9a3",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "\u00a7 1-35",
@@ -1005,11 +1127,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 4000,
+                        "excerpt_chars": 2629,
                         "excerpt_opening": "Sec. 1-35. Member powers, duties, and obligations. (a) The provisions of this Act, the declaration, bylaws, other community instruments, and rules and regulations that relate to the use of an individual unit or the common areas shall be applicable to any person leasing a unit and shall be deemed to be incorporated in any lease executed or renewed on or after the effective date of this Act. Unless ",
                         "topic_match": "yes",
                         "topic_match_reason": "Sec. 1-35(b) addresses board candidate eligibility: where a unit has multiple owners, only one may serve on the board at a time unless the owner independently owns another unit. This is a qualification/disqualification rule, although it is narrow and the rest of the section covers other topics.",
-                        "last_change_check": "2026-10-05T15:45:28-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "30186ef9a7bf8bb9efbf9bf5eb95bf9cae82e9fe5bc59bfe0e648addf616a9a3"
+                        }
                     },
                     "candidates": []
                 },
@@ -1026,7 +1155,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T11:10:38-07:00",
                         "verified_url": "https://idfpr.illinois.gov/content/dam/soi/en/web/idfpr/ccico/pdfs/cicaa-full-act-2022-effective-may-27-2022.pdf",
-                        "content_hash": "16354c73ffbd17b5601b874662c942ae28278673231f2d9ba310e9a1bd027119",
+                        "content_hash": "30186ef9a7bf8bb9efbf9bf5eb95bf9cae82e9fe5bc59bfe0e648addf616a9a3",
                         "method": "document_read",
                         "authority_tier": "official",
                         "citation_claimed": "\u00a7 1-35",
@@ -1035,28 +1164,33 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 4000,
+                        "excerpt_chars": 2629,
                         "excerpt_opening": "Sec. 1-35. Member powers, duties, and obligations. (a) The provisions of this Act, the declaration, bylaws, other community instruments, and rules and regulations that relate to the use of an individual unit or the common areas shall be applicable to any person leasing a unit and shall be deemed to be incorporated in any lease executed or renewed on or after the effective date of this Act. Unless ",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 1-35(d) requires the board, on resale, to make available to a prospective purchaser a statement of the status and amount of any reserve or replacement fund, along with anticipated capital expenditures and financial statements, which is reserve disclosure to prospective buyers.",
-                        "last_change_check": "2026-10-05T15:45:28-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "30186ef9a7bf8bb9efbf9bf5eb95bf9cae82e9fe5bc59bfe0e648addf616a9a3"
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-05T15:45:28-07:00",
-            "link_content_hash": "16354c73ffbd17b5601b874662c942ae28278673231f2d9ba310e9a1bd027119",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "30186ef9a7bf8bb9efbf9bf5eb95bf9cae82e9fe5bc59bfe0e648addf616a9a3",
             "link_url_status": {
                 "https://idfpr.illinois.gov/content/dam/soi/en/web/idfpr/ccico/pdfs/cicaa-full-act-2022-effective-may-27-2022.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-05T15:45:31-07:00"
+                    "checked_at": "2026-10-13T11:23:20-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1089,13 +1223,42 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://idfpr.illinois.gov/content/dam/soi/en/web/idfpr/ccico/pdfs/cicaa-full-act-2022-effective-may-27-2022.pdf": {
+                    "1-35": {
+                        "checked_at": "2026-10-13T11:23:20-07:00",
+                        "version": 1,
+                        "token": "1-35",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:45:14-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "The page is labeled 'As Effective May 27, 2022' and prints only that version of Sec. 1-35, so it is the version in force on October 13, 2026 as far as this page shows.",
+                        "notes": "The page prints the full operative text of Sec. 1-35, from the heading through subsection (d), with no later version shown. The start quote joins the heading and first line with a space rather than the page's line break.",
+                        "status": "located",
+                        "start_quote": "Sec. 1-35. Member powers, duties, and obligations. (a) The provisions of this Act, the declaration, bylaws,",
+                        "end_quote": "by the association or the board to the unit seller for providing the information."
+                    },
+                    "765": {
+                        "version": 1,
+                        "token": "765",
+                        "status": "not_on_page",
+                        "at": "2026-10-13T11:13:42-07:00"
+                    },
+                    "160": {
+                        "version": 1,
+                        "token": "160",
+                        "status": "not_on_page",
+                        "at": "2026-10-13T11:13:42-07:00"
+                    }
+                }
+            }
         },
         {
             "citation": "765 ILCS 160/1-40(b)(1) (Common Interest Community Association Act, Meetings)",
             "url": "https://ilga.gov/Documents/legislation/ilcs/documents/076501600K1-40.htm",
             "last_verified": "2026-10-12T00:33:30-07:00",
-            "last_change_check": "2026-10-12T00:33:30-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "48a8a7fd3b93b7db0c4dfd961e317e8029c23cef9c9a19ed4099a2abf58bb3eb",
             "notes": "Section 1-40(b)(1) says 20% of the membership is a quorum unless the community instruments set a lesser amount. The quorum rule covers membership meetings generally, so it applies to director elections and owner votes. 1-25(h-5) separately says proxy and ballot votes count toward establishing a quorum. 1-25(g) says the election deadline rule does not apply if an election is not held solely for lack of a quorum. The Act exempts small associations (10 or fewer units or annual budgetary assessments of $100,000 or less) unless they opt in. Condominiums fall under the Condominium Property Act instead. I saw the 1-40 text on the ILGA page and on FindLaw, and I took the 1-25 details from search-result snippets rather than a full page.",
@@ -1135,7 +1298,7 @@
                         "excerpt_opening": "765 ILCS 160/1-40 (765 ILCS 160/1-40) Sec. 1-40. Meetings. (a) Notice of any membership meeting shall be given detailing the time, place, and purpose of such meeting no less than 10 and no more than 30 days prior to the meeting through a prescribed delivery method. (b) Meetings. (1) Twenty percent of the membership shall constitute a quorum, unless the community instruments indicate a lesser amoun",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 1-40(b)(1) of the Common Interest Community Association Act sets the membership quorum at 20% unless the community instruments specify a lesser amount, which is a quorum threshold for owner meetings and votes, including director elections held at the annual meeting.",
-                        "last_change_check": "2026-10-05T15:45:28-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00"
                     },
                     "candidates": [
                         {
@@ -1150,17 +1313,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-05T15:45:28-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "48a8a7fd3b93b7db0c4dfd961e317e8029c23cef9c9a19ed4099a2abf58bb3eb",
             "link_url_status": {
                 "https://ilga.gov/Documents/legislation/ilcs/documents/076501600K1-40.htm": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-05T15:45:31-07:00"
+                    "checked_at": "2026-10-13T11:23:20-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: \u00a7 765. Not carried over: \u00a7 160 (no page could be found that displays it); \u00a7 1-40 (no page could be found that displays it).",
             "admission_rejected_at": "2026-09-30T13:48:18-07:00",
             "admission_rejected_by": "auto_split",
@@ -1179,13 +1340,40 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://ilga.gov/Documents/legislation/ilcs/documents/076501600K1-40.htm": {
+                    "765": {
+                        "version": 1,
+                        "token": "765",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T11:13:46-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version is printed, with source note P.A. 99-567, eff. 1-1-17, so it is the version in force on October 13, 2026 as far as the page shows.",
+                        "notes": "The page prints the full text of Section 1-40, which contains subsection (b)(1) that the citation targets.",
+                        "status": "unverified",
+                        "retry_after": "2027-01-11T10:13:42-08:00"
+                    },
+                    "160": {
+                        "version": 1,
+                        "token": "160",
+                        "status": "not_on_page",
+                        "at": "2026-10-13T11:13:46-07:00"
+                    },
+                    "1-40": {
+                        "version": 1,
+                        "token": "1-40",
+                        "status": "not_on_page",
+                        "at": "2026-10-13T11:13:46-07:00"
+                    }
+                }
+            }
         },
         {
             "citation": "\u00a7 765",
             "url": "https://ilga.gov/Documents/legislation/ilcs/documents/076501600K1-40.htm",
             "last_verified": "2026-10-12T00:33:30-07:00",
-            "last_change_check": "2026-10-12T00:33:30-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "48a8a7fd3b93b7db0c4dfd961e317e8029c23cef9c9a19ed4099a2abf58bb3eb",
             "notes": "Split on 2026-09-30 from: 765 ILCS 160/1-40(b)(1) (Common Interest Community Association Act, Meetings) \u2014 Section 1-40(b)(1) says 20% of the membership is a quorum unless the community instruments set a lesser amount. The quorum rule covers membership meetings generally, so it applies to director elections and owner votes. 1-25(h-5) separately says proxy and ballot votes count toward establishing a quorum. 1-25(g) says the election deadline rule does not apply if an election is not held solely for lack of a quorum. The Act exempts small associations (10 or fewer units or annual budgetary assessments of $100,000 or less) unless they opt in. Condominiums fall under the Condominium Property Act instead. I saw the 1-40 text on the ILGA page and on FindLaw, and I took the 1-25 details from search-result snippets rather than a full page. Unusable split piece: '\u00a7 765' is the ILCS chapter number, not a section (parser corrected 2026-10-01).",
@@ -1221,24 +1409,23 @@
                         "excerpt_chars": 3090,
                         "excerpt_opening": "765 ILCS 160/1-40 (765 ILCS 160/1-40) Sec. 1-40. Meetings. (a) Notice of any membership meeting shall be given detailing the time, place, and purpose of such meeting no less than 10 and no more than 30 days prior to the meeting through a prescribed delivery method. (b) Meetings. (1) Twenty percent of the membership shall constitute a quorum, unless the community instruments indicate a lesser amoun",
                         "topic_match": "yes",
-                        "topic_match_reason": "765 ILCS 160/1-40(b)(1) sets the membership quorum at 20% unless the community instruments specify a lesser amount, and (b)(2) covers the annual meeting where directors may be elected. This addresses quorum for owner meetings and director elections."
+                        "topic_match_reason": "765 ILCS 160/1-40(b)(1) sets the membership quorum at 20% unless the community instruments specify a lesser amount, and (b)(2) covers the annual meeting where directors may be elected. This addresses quorum for owner meetings and director elections.",
+                        "last_change_check": "2026-10-13T11:21:32-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T13:48:18-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "48a8a7fd3b93b7db0c4dfd961e317e8029c23cef9c9a19ed4099a2abf58bb3eb",
             "link_url_status": {
                 "https://ilga.gov/Documents/legislation/ilcs/documents/076501600K1-40.htm": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T13:48:18-07:00"
+                    "checked_at": "2026-10-13T11:23:20-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. A replacement search was run for this subject and confirmed nothing, so the source was rejected rather than left standing as authority.",
             "admission_rejected_at": "2026-09-30T13:56:54-07:00",
             "admission_rejected_by": "auto_repair",
@@ -1271,7 +1458,7 @@
             "citation": "765 ILCS 160/1-30(g) (Illinois Common Interest Community Association Act, Board duties and obligations; records)",
             "url": "https://www.ilga.gov/legislation/ilcs/fulltext?DocName=076501600K1-30",
             "last_verified": "2026-10-12T00:33:30-07:00",
-            "last_change_check": "2026-10-12T00:33:30-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "336058c1ab1deacfd0e5041c4e0f85dd2e5b451ef514e81f852d253e668502e2",
             "notes": "Subsection (g) says the board may levy and collect reasonable fines from members or unit owners for violations of the declaration, bylaws, operating agreement and rules, but only 'after notice and an opportunity to be heard.' The pages I retrieved show no detailed procedure. They do not set a ten-day notice period, hearing contents, or a written-decision requirement. Those details would come from the association's governing documents. Under 1-75(b), small associations and associations that don't use courts or arbitration are exempt from 1-30(a), but the retrieved text does not exempt them from (g). The ilga.gov page carries both the current text and a version amended by P.A. 104-797, which may not yet be in effect. I did not confirm any change to subsection (g) in that amended version. The search excerpts of the ilga.gov pages did not show the full text. Subsection (g) appears there with the same wording as in the IDFPR copy of the Act effective May 27, 2022. On 2026-10-01 its subject was moved to source [7], the same section, which was restored instead.",
@@ -1311,7 +1498,8 @@
                         "excerpt_chars": 4000,
                         "excerpt_opening": "765 ILCS 160/1-30 (765 ILCS 160/1-30) (Text of Section before amendment by P.A. 104-797) Sec. 1-30. Board duties and obligations; records. (a) The board shall meet at least 4 times annually. (b) A common interest community association may not enter into a contract with a current board member, or with a corporation, limited liability company, or partnership in which a board member or a member of hi",
                         "topic_match": "uncertain",
-                        "topic_match_reason": ""
+                        "topic_match_reason": "",
+                        "last_change_check": "2026-10-13T11:21:32-07:00"
                     },
                     "candidates": [
                         {
@@ -1333,17 +1521,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T13:49:09-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "336058c1ab1deacfd0e5041c4e0f85dd2e5b451ef514e81f852d253e668502e2",
             "link_url_status": {
                 "https://www.ilga.gov/legislation/ilcs/fulltext?DocName=076501600K1-30": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T13:49:09-07:00"
+                    "checked_at": "2026-10-13T11:23:21-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: \u00a7 765. Not carried over: \u00a7 160 (no page could be found that displays it); \u00a7 1-30 (no page could be found that displays it).",
             "admission_rejected_at": "2026-09-30T13:49:11-07:00",
             "admission_rejected_by": "auto_split",
@@ -1373,7 +1559,7 @@
             "citation": "\u00a7 765",
             "url": "https://www.ilga.gov/legislation/ilcs/fulltext?DocName=076501600K1-30",
             "last_verified": "2026-10-12T00:33:30-07:00",
-            "last_change_check": "2026-10-12T00:33:30-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "336058c1ab1deacfd0e5041c4e0f85dd2e5b451ef514e81f852d253e668502e2",
             "notes": "Split on 2026-09-30 from: 765 ILCS 160/1-30(g) (Illinois Common Interest Community Association Act, Board duties and obligations; records) \u2014 Subsection (g) says the board may levy and collect reasonable fines from members or unit owners for violations of the declaration, bylaws, operating agreement and rules, but only 'after notice and an opportunity to be heard.' The pages I retrieved show no detailed procedure. They do not set a ten-day notice period, hearing contents, or a written-decision requirement. Those details would come from the association's governing documents. Under 1-75(b), small associations and associations that don't use courts or arbitration are exempt from 1-30(a), but the retrieved text does not exempt them from (g). The ilga.gov page carries both the current text and a version amended by P.A. 104-797, which may not yet be in effect. I did not confirm any change to subsection (g) in that amended version. The search excerpts of the ilga.gov pages did not show the full text. Subsection (g) appears there with the same wording as in the IDFPR copy of the Act effective May 27, 2022. Unusable split piece: '\u00a7 765' is the ILCS chapter number, not a section (parser corrected 2026-10-01).",
@@ -1409,24 +1595,23 @@
                         "excerpt_chars": 4000,
                         "excerpt_opening": "765 ILCS 160/1-30 (765 ILCS 160/1-30) (Text of Section before amendment by P.A. 104-797) Sec. 1-30. Board duties and obligations; records. (a) The board shall meet at least 4 times annually. (b) A common interest community association may not enter into a contract with a current board member, or with a corporation, limited liability company, or partnership in which a board member or a member of hi",
                         "topic_match": "yes",
-                        "topic_match_reason": "Subsection (g) of 765 ILCS 160/1-30 authorizes the board to levy and collect reasonable fines only 'after notice and an opportunity to be heard,' which directly addresses notice and hearing before fines. The claimed citation '\u00a7 765' is incomplete, but the fetched section covers the topic."
+                        "topic_match_reason": "Subsection (g) of 765 ILCS 160/1-30 authorizes the board to levy and collect reasonable fines only 'after notice and an opportunity to be heard,' which directly addresses notice and hearing before fines. The claimed citation '\u00a7 765' is incomplete, but the fetched section covers the topic.",
+                        "last_change_check": "2026-10-13T11:21:32-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T13:49:11-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "336058c1ab1deacfd0e5041c4e0f85dd2e5b451ef514e81f852d253e668502e2",
             "link_url_status": {
                 "https://www.ilga.gov/legislation/ilcs/fulltext?DocName=076501600K1-30": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T13:49:11-07:00"
+                    "checked_at": "2026-10-13T11:23:21-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. A replacement search was run for this subject and confirmed nothing, so the source was rejected rather than left standing as authority.",
             "admission_rejected_at": "2026-09-30T13:57:13-07:00",
             "admission_rejected_by": "auto_repair",
@@ -1459,7 +1644,7 @@
             "citation": "Illinois Common Interest Community Association Act, 765 ILCS 160 (chapter page only; the specific section text was not retrieved)",
             "url": "https://www.hopb.co/illinois-common-interest-community-association-act-765-ilcs-160",
             "last_verified": "2026-10-12T00:33:30-07:00",
-            "last_change_check": "2026-10-12T00:33:30-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "8733cd34f7a97aa8c3a20c2908d35af36730fdd3db60100a026a22da9122f399",
             "notes": "The search results for www.hopb.co returned only chapter-level landing pages. The page for 765 ILCS 160 was the closest, and its snippets did not show any section text. I found no page on that domain that displays a section on internal dispute resolution. I did not confirm the dispute-resolution wording (informal procedure, binding written agreement, no fee, either party may refuse) or the annual-disclosure explanation. The section number is left blank because I could not verify it from a retrieved page. The Condominium Property Act (765 ILCS 605) may contain a parallel provision for condominium associations, but I did not verify that either. The chapter page is labeled 'Current through the 2022 Regular Session', so it may not reflect the current text.",
@@ -1498,7 +1683,8 @@
                         "excerpt_chars": 3948,
                         "excerpt_opening": "765 ILCS 160 - the 2010 Act for townhome, villa and single-family communities that are not condominiums. Who it exempts and the condition most summaries leave out, four-year board terms, the 115% budget petition and its 14-day clock, records on thirty days, and the Ombudsperson carve-out condominiums do not get. Full text of all 22 sections, with a plain-language guide. Illinois Compiled Statutes ",
                         "topic_match": "uncertain",
-                        "topic_match_reason": "The fetched text is only a chapter overview of 765 ILCS 160 (budget petition, records, Ombudsperson carve-out) and does not include any section text on internal dispute resolution. The Act does contain a dispute-related provision (\u00a71-50, which addresses internal dispute resolution), but the retrieve"
+                        "topic_match_reason": "The fetched text is only a chapter overview of 765 ILCS 160 (budget petition, records, Ombudsperson carve-out) and does not include any section text on internal dispute resolution. The Act does contain a dispute-related provision (\u00a71-50, which addresses internal dispute resolution), but the retrieve",
+                        "last_change_check": "2026-10-13T11:21:32-07:00"
                     },
                     "candidates": [
                         {
@@ -1513,17 +1699,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T13:49:53-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "8733cd34f7a97aa8c3a20c2908d35af36730fdd3db60100a026a22da9122f399",
             "link_url_status": {
                 "https://www.hopb.co/illinois-common-interest-community-association-act-765-ilcs-160": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T13:49:53-07:00"
+                    "checked_at": "2026-10-13T11:23:21-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: Illinois Common Interest Community Association Act \u00a7 765. Not carried over: Illinois Common Interest Community Association Act \u00a7 160 (no page could be found that displays it).",
             "admission_rejected_at": "2026-09-30T13:49:58-07:00",
             "admission_rejected_by": "auto_split",
@@ -1553,7 +1737,7 @@
             "citation": "765 ILCS 160 (Illinois Common Interest Community Association Act)",
             "url": "https://www.hopb.co/illinois-common-interest-community-association-act-765-ilcs-160",
             "last_verified": "2026-10-12T00:33:30-07:00",
-            "last_change_check": "2026-10-12T00:33:30-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "8733cd34f7a97aa8c3a20c2908d35af36730fdd3db60100a026a22da9122f399",
             "notes": "Split on 2026-09-30 from: Illinois Common Interest Community Association Act, 765 ILCS 160 (chapter page only; the specific section text was not retrieved) \u2014 The search results for www.hopb.co returned only chapter-level landing pages. The page for 765 ILCS 160 was the closest, and its snippets did not show any section text. I found no page on that domain that displays a section on internal dispute resolution. I did not confirm the dispute-resolution wording (informal procedure, binding written agreement, no fee, either party may refuse) or the annual-disclosure explanation. The section number is left blank because I could not verify it from a retrieved page. The Condominium Property Act (765 ILCS 605) may contain a parallel provision for condominium associations, but I did not verify that either. The chapter page is labeled 'Current through the 2022 Regular Session', so it may not reflect the current text. Unusable split piece: '\u00a7 765' is the ILCS chapter number, not a section (parser corrected 2026-10-01).",
@@ -1601,7 +1785,7 @@
                         "excerpt_opening": "765 ILCS 160 - the 2010 Act for townhome, villa and single-family communities that are not condominiums. Who it exempts and the condition most summaries leave out, four-year board terms, the 115% budget petition and its 14-day clock, records on thirty days, and the Ombudsperson carve-out condominiums do not get. Full text of all 22 sections, with a plain-language guide. Illinois Compiled Statutes ",
                         "topic_match": "uncertain",
                         "topic_match_reason": "",
-                        "last_change_check": "2026-10-05T15:45:28-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00"
                     },
                     "candidates": []
                 },
@@ -1635,7 +1819,7 @@
                         "excerpt_opening": "765 ILCS 160 - the 2010 Act for townhome, villa and single-family communities that are not condominiums. Who it exempts and the condition most summaries leave out, four-year board terms, the 115% budget petition and its 14-day clock, records on thirty days, and the Ombudsperson carve-out condominiums do not get. Full text of all 22 sections, with a plain-language guide. Illinois Compiled Statutes ",
                         "topic_match": "no",
                         "topic_match_reason": "The fetched text is only a chapter-level summary of 765 ILCS 160 (scope, board terms, budget petition, records). It includes no section or language on the business judgment rule or its limits, and the specific section was not retrieved.",
-                        "last_change_check": "2026-10-05T15:45:28-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00"
                     },
                     "candidates": [
                         {
@@ -1677,7 +1861,7 @@
                         "excerpt_opening": "765 ILCS 160 - the 2010 Act for townhome, villa and single-family communities that are not condominiums. Who it exempts and the condition most summaries leave out, four-year board terms, the 115% budget petition and its 14-day clock, records on thirty days, and the Ombudsperson carve-out condominiums do not get. Full text of all 22 sections, with a plain-language guide. Illinois Compiled Statutes ",
                         "topic_match": "no",
                         "topic_match_reason": "The fetched text is only an act-level overview of the Common Interest Community Association Act (exemptions, board terms, budget petition, records). It does not include any specific provision on fiduciary due diligence or informed decision-making, and the specific section was not retrieved.",
-                        "last_change_check": "2026-10-05T15:45:28-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00"
                     },
                     "candidates": [
                         {
@@ -1718,7 +1902,7 @@
                         "excerpt_opening": "765 ILCS 160 - the 2010 Act for townhome, villa and single-family communities that are not condominiums. Who it exempts and the condition most summaries leave out, four-year board terms, the 115% budget petition and its 14-day clock, records on thirty days, and the Ombudsperson carve-out condominiums do not get. Full text of all 22 sections, with a plain-language guide. Illinois Compiled Statutes ",
                         "topic_match": "uncertain",
                         "topic_match_reason": "The fetched text is only an act-level overview of 765 ILCS 160 and does not include the section on director fiduciary duty (likely 160/1-50), so it doesn't show the standard of care.",
-                        "last_change_check": "2026-10-05T15:45:28-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00"
                     },
                     "candidates": [
                         {
@@ -1758,7 +1942,7 @@
                         "excerpt_opening": "765 ILCS 160 - the 2010 Act for townhome, villa and single-family communities that are not condominiums. Who it exempts and the condition most summaries leave out, four-year board terms, the 115% budget petition and its 14-day clock, records on thirty days, and the Ombudsperson carve-out condominiums do not get. Full text of all 22 sections, with a plain-language guide. Illinois Compiled Statutes ",
                         "topic_match": "uncertain",
                         "topic_match_reason": "The fetched text is only a summary and intro of the Act (board terms, budget petition, records) and does not show any executive session provision. The Act's section 1-40 does cover closed board meetings, but the fetched excerpt is truncated and doesn't include it.",
-                        "last_change_check": "2026-10-05T15:45:28-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00"
                     },
                     "candidates": [
                         {
@@ -1798,7 +1982,7 @@
                         "excerpt_opening": "765 ILCS 160 - the 2010 Act for townhome, villa and single-family communities that are not condominiums. Who it exempts and the condition most summaries leave out, four-year board terms, the 115% budget petition and its 14-day clock, records on thirty days, and the Ombudsperson carve-out condominiums do not get. Full text of all 22 sections, with a plain-language guide. Illinois Compiled Statutes ",
                         "topic_match": "uncertain",
                         "topic_match_reason": "The fetched text is only a chapter-level summary of 765 ILCS 160 (budget petitions, board terms, records, Ombudsperson) and does not include the section on open meetings or member attendance and speaking rights (likely 160/1-40). The Act probably covers this topic, but the retrieved text does not co",
-                        "last_change_check": "2026-10-05T15:45:28-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00"
                     },
                     "candidates": [
                         {
@@ -1839,7 +2023,7 @@
                         "excerpt_opening": "765 ILCS 160 - the 2010 Act for townhome, villa and single-family communities that are not condominiums. Who it exempts and the condition most summaries leave out, four-year board terms, the 115% budget petition and its 14-day clock, records on thirty days, and the Ombudsperson carve-out condominiums do not get. Full text of all 22 sections, with a plain-language guide. Illinois Compiled Statutes ",
                         "topic_match": "uncertain",
                         "topic_match_reason": "The fetched text is only an overview of 765 ILCS 160 (CICAA) and is truncated; it does not display the board meeting or minutes provisions (e.g., \u00a71-25), so it cannot confirm the minutes requirement, though the Act likely contains it.",
-                        "last_change_check": "2026-10-05T15:45:28-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00"
                     },
                     "candidates": [
                         {
@@ -1880,7 +2064,7 @@
                         "excerpt_opening": "765 ILCS 160 - the 2010 Act for townhome, villa and single-family communities that are not condominiums. Who it exempts and the condition most summaries leave out, four-year board terms, the 115% budget petition and its 14-day clock, records on thirty days, and the Ombudsperson carve-out condominiums do not get. Full text of all 22 sections, with a plain-language guide. Illinois Compiled Statutes ",
                         "topic_match": "uncertain",
                         "topic_match_reason": "",
-                        "last_change_check": "2026-10-05T15:49:03-07:00",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
                         "baseline_accepted_from": "ee71d86571d8a191f7c0ed1f7036e215ecd04f7dba23cfa800c73cae97000f3b",
                         "baseline_auto_accepted": {
                             "at": "2026-10-05T15:49:03-07:00",
@@ -1927,7 +2111,7 @@
                         "excerpt_opening": "765 ILCS 160 - the 2010 Act for townhome, villa and single-family communities that are not condominiums. Who it exempts and the condition most summaries leave out, four-year board terms, the 115% budget petition and its 14-day clock, records on thirty days, and the Ombudsperson carve-out condominiums do not get. Full text of all 22 sections, with a plain-language guide. Illinois Compiled Statutes ",
                         "topic_match": "uncertain",
                         "topic_match_reason": "",
-                        "last_change_check": "2026-10-05T15:49:03-07:00",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
                         "baseline_accepted_from": "18fda02ad499406039b6414e5b7c480b1043dd6591b9263adaad658362141be4",
                         "baseline_auto_accepted": {
                             "at": "2026-10-05T15:49:03-07:00",
@@ -1974,7 +2158,7 @@
                         "excerpt_opening": "765 ILCS 160 - the 2010 Act for townhome, villa and single-family communities that are not condominiums. Who it exempts and the condition most summaries leave out, four-year board terms, the 115% budget petition and its 14-day clock, records on thirty days, and the Ombudsperson carve-out condominiums do not get. Full text of all 22 sections, with a plain-language guide. Illinois Compiled Statutes ",
                         "topic_match": "uncertain",
                         "topic_match_reason": "The fetched text is only an act-level overview of 765 ILCS 160 (CICAA). It mentions budget petitions and records access but shows no specific section on reserve disclosure to members or prospective buyers. The Act may address this elsewhere (for example, the budget and resale disclosure provisions),",
-                        "last_change_check": "2026-10-05T15:45:28-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00"
                     },
                     "candidates": [
                         {
@@ -2015,7 +2199,7 @@
                         "excerpt_opening": "765 ILCS 160 - the 2010 Act for townhome, villa and single-family communities that are not condominiums. Who it exempts and the condition most summaries leave out, four-year board terms, the 115% budget petition and its 14-day clock, records on thirty days, and the Ombudsperson carve-out condominiums do not get. Full text of all 22 sections, with a plain-language guide. Illinois Compiled Statutes ",
                         "topic_match": "uncertain",
                         "topic_match_reason": "The fetched text is only an overview of 765 ILCS 160 (CICAA) and does not include the rulemaking or amendment-procedure section, so it cannot confirm that any provision addresses procedures for adopting or amending rules.",
-                        "last_change_check": "2026-10-05T15:45:28-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00"
                     },
                     "candidates": [
                         {
@@ -2056,7 +2240,7 @@
                         "excerpt_opening": "765 ILCS 160 - the 2010 Act for townhome, villa and single-family communities that are not condominiums. Who it exempts and the condition most summaries leave out, four-year board terms, the 115% budget petition and its 14-day clock, records on thirty days, and the Ombudsperson carve-out condominiums do not get. Full text of all 22 sections, with a plain-language guide. Illinois Compiled Statutes ",
                         "topic_match": "uncertain",
                         "topic_match_reason": "The fetched text is a truncated third-party overview of the whole Act, not an official section. It mentions the budget petition but does not show assessment purpose or notice requirements, which the Act covers in \u00a71-45, so the match cannot be confirmed.",
-                        "last_change_check": "2026-10-05T15:45:28-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00"
                     },
                     "candidates": [
                         {
@@ -2071,17 +2255,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-05T15:45:28-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "8733cd34f7a97aa8c3a20c2908d35af36730fdd3db60100a026a22da9122f399",
             "link_url_status": {
                 "https://www.hopb.co/illinois-common-interest-community-association-act-765-ilcs-160": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-05T15:45:32-07:00"
+                    "checked_at": "2026-10-13T11:23:21-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2107,13 +2289,35 @@
             },
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary"
+            "authority_tier": "secondary",
+            "excerpt_anchors": {
+                "https://www.hopb.co/illinois-common-interest-community-association-act-765-ilcs-160": {
+                    "765": {
+                        "version": 1,
+                        "token": "765",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T11:13:51-07:00",
+                        "page_kind": "other",
+                        "version_note": "",
+                        "notes": "The cited section number \"765\" is the ILCS chapter number, not a section of Act 160, and no section numbered 765 appears on the page, which holds sections 1-1 through 99-5 along with HOPB summaries.",
+                        "status": "not_found",
+                        "retry_after": "2027-01-11T10:13:47-08:00",
+                        "disputes_code": true
+                    },
+                    "160": {
+                        "version": 1,
+                        "token": "160",
+                        "status": "not_on_page",
+                        "at": "2026-10-13T11:13:51-07:00"
+                    }
+                }
+            }
         },
         {
             "citation": "Illinois General Not For Profit Corporation Act of 1986, 805 ILCS 105 (chapter-level page only; I could not retrieve the director conflict-of-interest section text)",
             "url": "https://www.hopb.co/illinois-general-not-for-profit-corporation-act-of-1986-805-ilcs-105",
             "last_verified": "2026-10-12T00:33:30-07:00",
-            "last_change_check": "2026-10-12T00:33:30-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "0510525721b1336e4eae782af1d35739007df7f00037b60f290285d3f3208da3",
             "notes": "The search results only showed hopb.co's chapter-level pages for Illinois: 805 ILCS 105 (Not For Profit Corporation Act), 765 ILCS 160 (Common Interest Community Association Act) and 765 ILCS 605 (Condominium Property Act). The retrieved snippets showed an article index, not the text of any section on director conflicts of interest or self-dealing. I did not retrieve a page that displays a specific section on this topic, so I am not naming one. hopb.co's Illinois hub says the Not For Profit Corporation Act applies to non-condominium associations that are incorporated and exempt from the Common Interest Community Association Act. It also says condominium associations have the powers and duties of that Act where not inconsistent with the Condominium Property Act (765 ILCS 605/18.3). The Not For Profit Corporation Act is therefore the likeliest place for the director conflict-of-interest rule, but the section text still has to be checked on hopb.co. The hopb.co pages are labeled 'Current through the 2022 Regular Session', so they may not reflect later amendments.",
@@ -2154,7 +2358,8 @@
                         "excerpt_chars": 419,
                         "excerpt_opening": "805 ILCS 105 - the corporate rulebook most incorporated Illinois community associations run on. The one-tenth default quorum, eleven-month proxies, a board of at least three, removal by two-thirds on notice naming the director, and a records burden of proof that switches depending on whether you ask for the accounts or the minutes. Full text of all 144 sections across seventeen Articles, with a pl",
                         "topic_match": "no",
-                        "topic_match_reason": "The fetched text is only a chapter-level summary of 805 ILCS 105 (quorum, proxies, board size, removal, records). It contains no conflict-of-interest or self-dealing provision, such as section 108.60, so it does not verify the topic."
+                        "topic_match_reason": "The fetched text is only a chapter-level summary of 805 ILCS 105 (quorum, proxies, board size, removal, records). It contains no conflict-of-interest or self-dealing provision, such as section 108.60, so it does not verify the topic.",
+                        "last_change_check": "2026-10-13T11:21:32-07:00"
                     },
                     "candidates": [
                         {
@@ -2195,7 +2400,8 @@
                         "excerpt_chars": 419,
                         "excerpt_opening": "805 ILCS 105 - the corporate rulebook most incorporated Illinois community associations run on. The one-tenth default quorum, eleven-month proxies, a board of at least three, removal by two-thirds on notice naming the director, and a records burden of proof that switches depending on whether you ask for the accounts or the minutes. Full text of all 144 sections across seventeen Articles, with a pl",
                         "topic_match": "uncertain",
-                        "topic_match_reason": "The fetched text is a general description of the Illinois Not For Profit Corporation Act (quorum, proxies, board size, removal, records) and does not contain the text of any indemnification or director liability provision (e.g., Section 108.70 or 108.75) or D&O insurance. The Act likely does address"
+                        "topic_match_reason": "The fetched text is a general description of the Illinois Not For Profit Corporation Act (quorum, proxies, board size, removal, records) and does not contain the text of any indemnification or director liability provision (e.g., Section 108.70 or 108.75) or D&O insurance. The Act likely does address",
+                        "last_change_check": "2026-10-13T11:21:32-07:00"
                     },
                     "candidates": [
                         {
@@ -2210,17 +2416,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T13:51:15-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "0510525721b1336e4eae782af1d35739007df7f00037b60f290285d3f3208da3",
             "link_url_status": {
                 "https://www.hopb.co/illinois-general-not-for-profit-corporation-act-of-1986-805-ilcs-105": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T13:51:15-07:00"
+                    "checked_at": "2026-10-13T11:23:22-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "This source was filed under subjects its own text had never been checked against. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: Illinois General Not For Profit Corporation Act of 1986 \u00a7 805 (its own text does not address fiduciary/duty_of_loyalty, fiduciary/liability_exposure); Illinois General Not For Profit Corporation Act of 1986 \u00a7 105 (no page could be found that displays it). No cited section addresses fiduciary/duty_of_loyalty, fiduciary/liability_exposure, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-30T13:54:05-07:00",
             "admission_rejected_by": "auto_split",
@@ -2250,7 +2454,7 @@
             "citation": "Illinois Common Interest Community Association Act, 765 ILCS 160 (chapter-level page only; no section text retrieved)",
             "url": "https://www.hopb.co/illinois-condominium-and-common-interest-community-ombudsperson-act-765-ilcs-615",
             "last_verified": "2026-10-12T00:33:30-07:00",
-            "last_change_check": "2026-10-12T00:33:30-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "5fd06886dea5590f2c00d2caae0c295dc3bc5727af13a974d3b724c6520bed89",
             "notes": "The hopb.co page for the Act was found, but the search snippets showed only general HOA commentary. They did not show the text of any section on special assessments. I could not retrieve a page that displays a specific section, so I can't confirm which section governs special assessment authority, process, limits or member-vote triggers. The finances section (1-45) is the likely location, but I did not see it on any retrieved page, so I am not reporting it as verified. The Act applies only to common interest communities that meet its size and budget thresholds (see the hopb.co Illinois page). Smaller associations fall under the General Not For Profit Corporation Act of 1986, unless they opt in to this Act. Condominiums are covered separately by the Condominium Property Act, 765 ILCS 605. The hopb.co chapter page for that Act was also found, but no section text was displayed.",
@@ -2290,7 +2494,8 @@
                         "excerpt_chars": 3938,
                         "excerpt_opening": "765 ILCS 615 - the Act behind the state Ombudsperson\u2019s office, the written complaint policy your association must have, and the request for assistance an owner can make once a complaint comes back marked \u201cfinal\u201d. What the Ombudsperson can do, what it cannot, and the 1 January 2029 repeal date written into the Act. Full text of all 18 sections, with a plain-language guide. Illinois Compiled Statute",
                         "topic_match": "no",
-                        "topic_match_reason": "The fetched text is about 765 ILCS 615, the Condominium and Common Interest Community Ombudsperson Act (complaint policies, Ombudsperson role, repeal date), not special assessment authority or procedures. The claimed citation, 765 ILCS 160, was a chapter-level page with no section text retrieved."
+                        "topic_match_reason": "The fetched text is about 765 ILCS 615, the Condominium and Common Interest Community Ombudsperson Act (complaint policies, Ombudsperson role, repeal date), not special assessment authority or procedures. The claimed citation, 765 ILCS 160, was a chapter-level page with no section text retrieved.",
+                        "last_change_check": "2026-10-13T11:21:32-07:00"
                     },
                     "candidates": [
                         {
@@ -2319,17 +2524,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T13:54:40-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "5fd06886dea5590f2c00d2caae0c295dc3bc5727af13a974d3b724c6520bed89",
             "link_url_status": {
                 "https://www.hopb.co/illinois-condominium-and-common-interest-community-ombudsperson-act-765-ilcs-615": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T13:54:40-07:00"
+                    "checked_at": "2026-10-13T11:23:22-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: Illinois Common Interest Community Association Act \u00a7 765 (its own text does not address assessments/special_assessment_procedures); Illinois Common Interest Community Association Act \u00a7 160 (no page could be found that displays it). No cited section addresses assessments/special_assessment_procedures, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-30T13:54:43-07:00",
             "admission_rejected_by": "auto_split",
@@ -2359,7 +2562,7 @@
             "citation": "Illinois Common Interest Community Association Act, 765 ILCS 160 (Sec. 1-45, Finances). The section text was not confirmed on the retrieved page.",
             "url": "https://www.hopb.co/illinois-condominium-property-act-765-ilcs-605",
             "last_verified": "2026-10-12T00:33:30-07:00",
-            "last_change_check": "2026-10-12T00:33:30-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "4f92c076c5245f7130fccee69a0ac1d2b9bb42e32ff7475d87ac54ec6c93cf82",
             "notes": "The only code-publisher page I retrieved was the hopb.co page for the whole Act. The search excerpts from it were HOA guide and commentary text, not statutory text, and I could not open a page for a single section. I did not see the text of Sec. 1-45 (budget, assessments, owner-rejection or ratification rules) or any percentage cap on assessment increases. I am naming 1-45 from general knowledge of the Act, not from a page I retrieved, so treat that section number as unverified. The hopb.co Illinois overview page confirms that the Act covers non-condominium common interest communities. It exempts small ones (10 units or fewer, or an annual budget of $100,000 or less) unless they opt in, citing 765 ILCS 160/1-75. Condominiums are governed by the separate Condominium Property Act, 765 ILCS 605. I set governs_topic to partial because the Act's financial provisions probably cover budget adoption and owner notice but may not cover every part of this topic. Please check the Sec. 1-45 text on the page directly.",
@@ -2400,7 +2603,8 @@
                         "excerpt_chars": 416,
                         "excerpt_opening": "765 ILCS 605 - the Act that governs every condominium in Illinois, and voids any condominium instrument that conflicts with it. The unit owners\u2019 association and its board, reserves and the 115% budget rule, the assessment lien and its priority, ten categories of records deemed denied after ten business days, and the Ombudsperson duty that expires in 2029. Full text of all 61 sections, with a plain",
                         "topic_match": "no",
-                        "topic_match_reason": "The fetched text is about the Illinois Condominium Property Act (765 ILCS 605), not the Common Interest Community Association Act (765 ILCS 160, Sec. 1-45). It is a general summary rather than the claimed section, and the page does not confirm the cited text on regular assessment procedures for HOAs"
+                        "topic_match_reason": "The fetched text is about the Illinois Condominium Property Act (765 ILCS 605), not the Common Interest Community Association Act (765 ILCS 160, Sec. 1-45). It is a general summary rather than the claimed section, and the page does not confirm the cited text on regular assessment procedures for HOAs",
+                        "last_change_check": "2026-10-13T11:21:32-07:00"
                     },
                     "candidates": [
                         {
@@ -2429,17 +2633,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T13:55:01-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "4f92c076c5245f7130fccee69a0ac1d2b9bb42e32ff7475d87ac54ec6c93cf82",
             "link_url_status": {
                 "https://www.hopb.co/illinois-condominium-property-act-765-ilcs-605": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T13:55:01-07:00"
+                    "checked_at": "2026-10-13T11:23:23-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: Illinois Common Interest Community Association Act \u00a7 765 (its own text does not address assessments/regular_assessment_procedures); Illinois Common Interest Community Association Act \u00a7 160 (no page could be found that displays it); Illinois Common Interest Community Association Act \u00a7 1-45 (no page could be found that displays it). No cited section addresses assessments/regular_assessment_procedures, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-30T13:55:04-07:00",
             "admission_rejected_by": "auto_split",
@@ -2469,7 +2671,7 @@
             "citation": "765 ILCS 160/1-30 (Illinois Common Interest Community Association Act), association records and inspection",
             "url": "https://www.hopb.co/illinois-homeowners-energy-policy-statement-act-765-ilcs-165",
             "last_verified": "2026-10-12T00:33:30-07:00",
-            "last_change_check": "2026-10-12T00:33:30-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "cbee10d88fb411f5e4bd21faa41e0b12b1d3325aae3c6b8516936e2dc61118ae",
             "notes": "I could not retrieve a page on hopb.co that shows the text of a single section. The only Act-specific page I retrieved is the chapter-level page for 765 ILCS 160, and its search snippet showed general commentary, not section text. A separate hopb.co Illinois overview page (https://www.hopb.co/illinois) says members have a right to inspect and copy association records on written request and proper purpose, and it points to 765 ILCS 160/1-30 for common interest associations. That page is a summary, not codified text, so I'm not treating it as the source. I did not retrieve the text of the budget, assessment-notice, reserve-study or insurance-disclosure provisions. I believe the finances provision is 1-45, but I did not verify that on a retrieved page. The 1-30 section number comes only from the overview page's reference. The same overview page says the Act covers non-condominium common interest communities with at least 11 units that collect more than $100,000 a year, and it excludes condominiums and cooperatives. The section's exact content, currency and deadlines are unverified, so 'partial' reflects that the records right covers only part of the topic.",
@@ -2510,7 +2712,8 @@
                         "excerpt_chars": 454,
                         "excerpt_opening": "765 ILCS 165 - the Act that stops an Illinois community association prohibiting rooftop solar, rewritten in 2021 and again in 2023. The 10% production ceiling on what a board may dictate, the energy policy statement it owes you within 90 days, the 30-day application clock and what happens when it is missed - and the shared-roof exclusion that takes many condominiums out of the Act altogether. Full",
                         "topic_match": "no",
-                        "topic_match_reason": "The fetched text is about 765 ILCS 165 (rooftop solar restrictions), not 765 ILCS 160/1-30 on association records and inspection. It does not address required disclosures or member record requests."
+                        "topic_match_reason": "The fetched text is about 765 ILCS 165 (rooftop solar restrictions), not 765 ILCS 160/1-30 on association records and inspection. It does not address required disclosures or member record requests.",
+                        "last_change_check": "2026-10-13T11:21:32-07:00"
                     },
                     "candidates": [
                         {
@@ -2553,17 +2756,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T13:55:25-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "cbee10d88fb411f5e4bd21faa41e0b12b1d3325aae3c6b8516936e2dc61118ae",
             "link_url_status": {
                 "https://www.hopb.co/illinois-homeowners-energy-policy-statement-act-765-ilcs-165": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T13:55:25-07:00"
+                    "checked_at": "2026-10-13T11:23:23-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: \u00a7 765 (its own text does not address disclosures/general_disclosures); \u00a7 160 (no page could be found that displays it); \u00a7 1-30 (no page could be found that displays it). No cited section addresses disclosures/general_disclosures, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-30T13:55:27-07:00",
             "admission_rejected_by": "auto_split",
@@ -2593,7 +2794,7 @@
             "citation": "765 ILCS 160/1-75 (Illinois Common Interest Community Association Act), exemption provision that refers to associations organized as not-for-profit corporations",
             "url": "https://www.hopb.co/illinois-community-association-manager-licensing-and-disciplinary-act-225-ilcs-427",
             "last_verified": "2026-10-12T00:33:30-07:00",
-            "last_change_check": "2026-10-12T00:33:30-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "8e8a272ac364e4a96da2dad6ac8f87f9df3269889cbf72962700796665c9ffb0",
             "notes": "I could not retrieve a page showing the codified text of any section. The hopb.co URL is the act-level page for 765 ILCS 160, not a section page. The search snippets from it did not include statutory text. The hopb.co Illinois overview page is a summary, not codified text. It cites 765 ILCS 160/1-5 and 1-75 and says the General Not For Profit Corporation Act of 1986 (805 ILCS 105) applies to non-condominium common interest associations organized as not-for-profit corporations. That applies to those with 10 units or fewer, or an annual budget of $100,000 or less, unless a majority of directors or members elect to be governed by the Illinois Common Interest Community Association Act (CICAA). The same page says condominium associations may incorporate as not-for-profit corporations under 765 ILCS 605/18.1. It says that most Illinois HOAs and condominiums are incorporated as nonprofits. From these pages, I found no CICAA section that requires a particular entity type. The entity-type rules appear to sit in the Not For Profit Corporation Act and the Condominium Property Act, and I did not retrieve those section texts. Verify 765 ILCS 160/1-5 and 1-75, and 765 ILCS 605/18.1, against the published section text.",
@@ -2634,7 +2835,8 @@
                         "excerpt_chars": 787,
                         "excerpt_opening": "\u00a7 160 Illinois Administrative Procedure ActExpires January 1, 2027 The Illinois Administrative Procedure Act is expressly adopted and incorporated in this Act as if all of the provisions of that Act were included in this Act, except that the provision of paragraph (d) of Section 10-65 of the Illinois Administrative Procedure Act, which provides that at hearings the license holder has the right to ",
                         "topic_match": "no",
-                        "topic_match_reason": "The fetched text concerns the incorporation of the Illinois Administrative Procedure Act (notice and hearing procedures, Department mailing) and says nothing about association entity classification or not-for-profit corporation status or exemptions under 765 ILCS 160/1-75."
+                        "topic_match_reason": "The fetched text concerns the incorporation of the Illinois Administrative Procedure Act (notice and hearing procedures, Department mailing) and says nothing about association entity classification or not-for-profit corporation status or exemptions under 765 ILCS 160/1-75.",
+                        "last_change_check": "2026-10-13T11:21:32-07:00"
                     },
                     "candidates": [
                         {
@@ -2684,17 +2886,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T13:55:45-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "8e8a272ac364e4a96da2dad6ac8f87f9df3269889cbf72962700796665c9ffb0",
             "link_url_status": {
                 "https://www.hopb.co/illinois-community-association-manager-licensing-and-disciplinary-act-225-ilcs-427": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T13:55:45-07:00"
+                    "checked_at": "2026-10-13T11:23:24-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: \u00a7 765 (no page could be found that displays it); \u00a7 160 (its own text does not address corp_structure/entity_type); \u00a7 1-75 (no page could be found that displays it). No cited section addresses corp_structure/entity_type, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-30T13:55:48-07:00",
             "admission_rejected_by": "auto_split",
@@ -2724,7 +2924,7 @@
             "citation": "Illinois General Not For Profit Corporation Act of 1986, 805 ILCS 105 (Act-level page only; the specific director-standard section text was not retrieved)",
             "url": "https://www.hopb.co/illinois-common-interest-community-association-act-765-ilcs-160",
             "last_verified": "2026-10-12T00:33:30-07:00",
-            "last_change_check": "2026-10-12T00:33:30-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "509928653871cb0fec6dbb5caabf0494a7e04adb6e1ee8a8710942251a499a9e",
             "notes": "The hopb.co pages I retrieved for the three Illinois statutes show only chapter-level or landing content. None displayed the text of a section on the business judgment rule or director standard of conduct, so I could not verify a section number or quote any codified language. The Illinois overview page says many Illinois HOAs are incorporated as not-for-profits. It also says the General Not For Profit Corporation Act covers associations outside the Common Interest Community Association Act, and that Condominium Property Act associations have the powers and responsibilities of that Act (765 ILCS 605/18.3). I did not confirm that Illinois codifies a business judgment rule or a limit on it for HOA boards. I did not find a section page on this domain for any provision that does. Do not treat the URL above as a verified source for the topic. A further search for the specific section page on this publisher is needed.",
@@ -2765,7 +2965,8 @@
                         "excerpt_chars": 3970,
                         "excerpt_opening": "805 ILCS 105. Managers are licensed separately, under the Community Association Manager Licensing and Disciplinary Act, 225 ILCS 427 - a different question from the trust and separate-account duties \u00a7 160/1-65 puts on a management company holding association money. Discrimination is outside this Act, with the one exception in \u00a7 1-15(c) above. The substantive law is the Illinois Human Rights Act, 7",
                         "topic_match": "no",
-                        "topic_match_reason": "The fetched text is a page for the Illinois Common Interest Community Association Act (765 ILCS 160) with a table of contents and cross-references. It only mentions 805 ILCS 105 in passing and contains no business judgment rule or director standard-of-conduct language, so it does not address the top"
+                        "topic_match_reason": "The fetched text is a page for the Illinois Common Interest Community Association Act (765 ILCS 160) with a table of contents and cross-references. It only mentions 805 ILCS 105 in passing and contains no business judgment rule or director standard-of-conduct language, so it does not address the top",
+                        "last_change_check": "2026-10-13T11:21:32-07:00"
                     },
                     "candidates": [
                         {
@@ -2813,7 +3014,8 @@
                         "excerpt_chars": 3970,
                         "excerpt_opening": "805 ILCS 105. Managers are licensed separately, under the Community Association Manager Licensing and Disciplinary Act, 225 ILCS 427 - a different question from the trust and separate-account duties \u00a7 160/1-65 puts on a management company holding association money. Discrimination is outside this Act, with the one exception in \u00a7 1-15(c) above. The substantive law is the Illinois Human Rights Act, 7",
                         "topic_match": "no",
-                        "topic_match_reason": "The fetched text is not the Not For Profit Corporation Act (805 ILCS 105) section text. It is a summary page for the Common Interest Community Association Act (765 ILCS 160) with a table of contents and no language on investigation or informed decision-making, so it cannot support the claimed fiduci"
+                        "topic_match_reason": "The fetched text is not the Not For Profit Corporation Act (805 ILCS 105) section text. It is a summary page for the Common Interest Community Association Act (765 ILCS 160) with a table of contents and no language on investigation or informed decision-making, so it cannot support the claimed fiduci",
+                        "last_change_check": "2026-10-13T11:21:32-07:00"
                     },
                     "candidates": [
                         {
@@ -2835,17 +3037,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T13:58:07-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "509928653871cb0fec6dbb5caabf0494a7e04adb6e1ee8a8710942251a499a9e",
             "link_url_status": {
                 "https://www.hopb.co/illinois-common-interest-community-association-act-765-ilcs-160": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T13:58:07-07:00"
+                    "checked_at": "2026-10-13T11:23:24-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "This source was filed under subjects its own text had never been checked against. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: Illinois General Not For Profit Corporation Act of 1986 \u00a7 805 (its own text does not address fiduciary/business_judgment, fiduciary/due_diligence); Illinois General Not For Profit Corporation Act of 1986 \u00a7 105 (no page could be found that displays it). No cited section addresses fiduciary/business_judgment, fiduciary/due_diligence, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-30T20:02:35-07:00",
             "admission_rejected_by": "auto_split",
@@ -2875,7 +3075,7 @@
             "citation": "765 ILCS 605/22.1 (Illinois Condominium Property Act, Section 22.1, resale disclosure to a prospective purchaser)",
             "url": "https://www.hopb.co/illinois-condominium-property-act-765-ilcs-605#s22-1",
             "last_verified": "2026-10-12T00:33:30-07:00",
-            "last_change_check": "2026-10-12T00:33:30-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "7183c760c390663da319660019a455d51a592d7dd1d26628efb59e2fa2a5ad90",
             "notes": "The retrieved hopb.co page for the Condominium Property Act lists '\u00a7 22.1' as a section anchor. Its description says the Act covers 'resale disclosure to a prospective purchaser'. My searches returned only the page's table of contents and metadata, not the text of \u00a722.1. I could not check the section's contents (documents, timing, fee) against the printed text, and the section heading is shown only as 'Section 22.1'. The url points to the section anchor on the full-Act page. I rated governs_topic 'partial' because \u00a722.1 sits in the Condominium Property Act, which hopb.co says governs condominiums only. hopb.co also says the Common Interest Community Association Act (765 ILCS 160) does not apply to condominiums. I did not retrieve the text of 765 ILCS 160, so I could not confirm whether it has a comparable resale-disclosure duty for non-condominium HOAs. \u00a722 ('Full disclosure before sale') is a related section that I also did not read.",
@@ -2915,7 +3115,8 @@
                         "excerpt_chars": 3918,
                         "excerpt_opening": "765 ILCS 605 - the Act that governs every condominium in Illinois, and voids any condominium instrument that conflicts with it. The unit owners\u2019 association and its board, reserves and the 115% budget rule, the assessment lien and its priority, ten categories of records deemed denied after ten business days, and the Ombudsperson duty that expires in 2029. Full text of all 61 sections, with a plain",
                         "topic_match": "yes",
-                        "topic_match_reason": "The fetched text is Section 22.1 of the Illinois Condominium Property Act, which requires a reselling unit owner to obtain from the Board and give a prospective purchaser the declaration, by-laws, rules, lien and assessment statements, and capital expenditure statements. This is the resale disclosur"
+                        "topic_match_reason": "The fetched text is Section 22.1 of the Illinois Condominium Property Act, which requires a reselling unit owner to obtain from the Board and give a prospective purchaser the declaration, by-laws, rules, lien and assessment statements, and capital expenditure statements. This is the resale disclosur",
+                        "last_change_check": "2026-10-13T11:21:32-07:00"
                     },
                     "candidates": [
                         {
@@ -2930,17 +3131,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T20:03:46-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "7183c760c390663da319660019a455d51a592d7dd1d26628efb59e2fa2a5ad90",
             "link_url_status": {
                 "https://www.hopb.co/illinois-condominium-property-act-765-ilcs-605#s22-1": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T20:03:46-07:00"
+                    "checked_at": "2026-10-13T11:23:25-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: \u00a7 22.1. Not carried over: \u00a7 605 (no page could be found that displays it).",
             "admission_rejected_at": "2026-09-30T20:03:50-07:00",
             "admission_rejected_by": "auto_split",
@@ -2970,7 +3169,7 @@
             "citation": "\u00a7 22.1",
             "url": "https://www.hopb.co/illinois-condominium-property-act-765-ilcs-605#s22-1",
             "last_verified": "2026-10-12T00:33:30-07:00",
-            "last_change_check": "2026-10-12T00:33:30-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "ede5aa343852df510e44be13fbf20a6871851c3141f0957252e1dbca1db24bea",
             "notes": "Split on 2026-09-30 from: 765 ILCS 605/22.1 (Illinois Condominium Property Act, Section 22.1, resale disclosure to a prospective purchaser) \u2014 The retrieved hopb.co page for the Condominium Property Act lists '\u00a7 22.1' as a section anchor. Its description says the Act covers 'resale disclosure to a prospective purchaser'. My searches returned only the page's table of contents and metadata, not the text of \u00a722.1. I could not check the section's contents (documents, timing, fee) against the printed text, and the section heading is shown only as 'Section 22.1'. The url points to the section anchor on the full-Act page. I rated governs_topic 'partial' because \u00a722.1 sits in the Condominium Property Act, which hopb.co says governs condominiums only. hopb.co also says the Common Interest Community Association Act (765 ILCS 160) does not apply to condominiums. I did not retrieve the text of 765 ILCS 160, so I could not confirm whether it has a comparable resale-disclosure duty for non-condominium HOAs. \u00a722 ('Full disclosure before sale') is a related section that I also did not read.",
@@ -3006,24 +3205,23 @@
                         "excerpt_chars": 3500,
                         "excerpt_opening": "\u00a7 22.1 (a) In the event of any resale of a condominium unit by a unit owner other than the developer such owner shall obtain from the Board of Managers and shall make available for inspection to the prospective purchaser, upon demand, the following: (1) A copy of the Declaration, by-laws, other condominium instruments, and any rules and regulations. (2) A statement of any liens, including a statem",
                         "topic_match": "yes",
-                        "topic_match_reason": "The fetched section (\u00a7 22.1) specifically lists the documents a unit owner must obtain from the board and provide to a prospective purchaser on resale, including governing documents, lien and assessment statements, reserves, financials, and insurance, which is the resale disclosure topic."
+                        "topic_match_reason": "The fetched section (\u00a7 22.1) specifically lists the documents a unit owner must obtain from the board and provide to a prospective purchaser on resale, including governing documents, lien and assessment statements, reserves, financials, and insurance, which is the resale disclosure topic.",
+                        "last_change_check": "2026-10-13T11:21:32-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T20:03:50-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "ede5aa343852df510e44be13fbf20a6871851c3141f0957252e1dbca1db24bea",
             "link_url_status": {
                 "https://www.hopb.co/illinois-condominium-property-act-765-ilcs-605#s22-1": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T20:03:50-07:00"
+                    "checked_at": "2026-10-13T11:23:25-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. A replacement search was run for this subject and confirmed nothing, so the source was rejected rather than left standing as authority.",
             "admission_rejected_at": "2026-09-30T20:08:02-07:00",
             "admission_rejected_by": "auto_repair",
@@ -3056,7 +3254,7 @@
             "citation": "765 ILCS 605/9.1",
             "url": "https://www.hopb.co/illinois-condominium-property-act-765-ilcs-605",
             "last_verified": "2026-10-12T00:33:30-07:00",
-            "last_change_check": "2026-10-12T00:33:30-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "ae5f3b42bda2bccf52653e7b9a0982ae99565bb8adec59359ee5a9d9bb53c413",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -3097,7 +3295,7 @@
                         "excerpt_opening": "765 ILCS 605 - the Act that governs every condominium in Illinois, and voids any condominium instrument that conflicts with it. The unit owners\u2019 association and its board, reserves and the 115% budget rule, the assessment lien and its priority, ten categories of records deemed denied after ten business days, and the Ombudsperson duty that expires in 2029. Full text of all 61 sections, with a plain",
                         "topic_match": "yes",
                         "topic_match_reason": "The section addresses liability exposure: it limits unit owners' liability for board or association claims, damages, and judgments to their proportionate share, and shields owners and non-developer board members from liability for developer actions. It does not cover D&O insurance or directors' pers",
-                        "last_change_check": "2026-10-05T15:45:28-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00"
                     },
                     "candidates": []
                 },
@@ -3129,24 +3327,31 @@
                         "excerpt_chars": 1506,
                         "excerpt_opening": "765 ILCS 605 - the Act that governs every condominium in Illinois, and voids any condominium instrument that conflicts with it. The unit owners\u2019 association and its board, reserves and the 115% budget rule, the assessment lien and its priority, ten categories of records deemed denied after ten business days, and the Ombudsperson duty that expires in 2029. Full text of all 61 sections, with a plain",
                         "topic_match": "yes",
-                        "topic_match_reason": "Section 18.3 describes the unit owners' association as an organization (incorporated or not) with powers under the General Not For Profit Corporation Act of 1986, which bears on its legal entity classification as a not-for-profit entity."
+                        "topic_match_reason": "Section 18.3 describes the unit owners' association as an organization (incorporated or not) with powers under the General Not For Profit Corporation Act of 1986, which bears on its legal entity classification as a not-for-profit entity.",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "change": {
+                            "detected_at": "2026-10-13T11:21:32-07:00",
+                            "baseline_content_hash": "ae5f3b42bda2bccf52653e7b9a0982ae99565bb8adec59359ee5a9d9bb53c413",
+                            "current_content_hash": "f0d0719704407db12e50f57c13bff819538eb836c89909fbbf7a0936982bd7cd",
+                            "words_added": 571,
+                            "words_removed": 66,
+                            "current_excerpt_opening": "765 ILCS 605 - the Act that governs every condominium in Illinois, and voids any condominium instrument that conflicts with it. The unit owners\u2019 association and its board, reserves and the 115% budget rule, the assessment lien and its priority, ten categories of records deemed denied after ten business days, and the Ombudsperson duty that expires in 2029. Full text of all 61 sections, with a plain"
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-11T14:09:28-07:00",
-            "link_content_hash": "ae5f3b42bda2bccf52653e7b9a0982ae99565bb8adec59359ee5a9d9bb53c413",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "f0d0719704407db12e50f57c13bff819538eb836c89909fbbf7a0936982bd7cd",
             "link_url_status": {
                 "https://www.hopb.co/illinois-condominium-property-act-765-ilcs-605": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-11T14:09:28-07:00"
+                    "checked_at": "2026-10-13T11:23:25-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "This source was filed under subjects its own text had never been checked against. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: ILCS \u00a7 9.1. No cited section addresses corp_structure/entity_type, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-10-12T00:33:36-07:00",
             "admission_rejected_by": "auto_split",
@@ -3176,7 +3381,7 @@
             "citation": "ILCS \u00a7 9.1",
             "url": "https://www.hopb.co/illinois-condominium-property-act-765-ilcs-605",
             "last_verified": "2026-10-12T00:33:36-07:00",
-            "last_change_check": "2026-10-12T00:33:36-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "",
             "content_hash": "77460733eea3dc3205b02584f106d2c7df4c445927354e61214e2b997e893203",
             "notes": "Narrowed on 2026-10-12 from: 765 ILCS 605/9.1 \u2014 Found by reading the whole document at www.hopb.co.",
@@ -3212,24 +3417,23 @@
                         "excerpt_chars": 3999,
                         "excerpt_opening": "\u00a7 9.1 (a) Other liens; attachment and satisfaction. Subsequent to the recording of the declaration, no liens of any nature shall be created or arise against any portion of the property except against an individual unit or units. No labor performed or materials furnished with the consent or at the request of a particular unit owner shall be the basis for the filing of a mechanics' lien claim agains",
                         "topic_match": "yes",
-                        "topic_match_reason": "Section 9.1(a) of the Illinois Condominium Property Act addresses liability exposure. It says unit owners are not liable for claims or judgments arising from board action or inaction beyond mechanics' liens, and that board members other than the developer are not liable for the developer's actions. "
+                        "topic_match_reason": "Section 9.1(a) of the Illinois Condominium Property Act addresses liability exposure. It says unit owners are not liable for claims or judgments arising from board action or inaction beyond mechanics' liens, and that board members other than the developer are not liable for the developer's actions. ",
+                        "last_change_check": "2026-10-13T11:21:32-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-12T00:33:36-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "77460733eea3dc3205b02584f106d2c7df4c445927354e61214e2b997e893203",
             "link_url_status": {
                 "https://www.hopb.co/illinois-condominium-property-act-765-ilcs-605": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-12T00:33:36-07:00"
+                    "checked_at": "2026-10-13T11:23:25-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: 765 ILCS 605/12 (Illinois Condominium Property Act, Insurance).",
             "admission_rejected_at": "2026-10-12T00:33:55-07:00",
             "admission_rejected_by": "auto_repair",
@@ -3263,7 +3467,7 @@
             "citation": "765 ILCS 605/12 (Illinois Condominium Property Act, Insurance)",
             "url": "https://www.hopb.co/illinois-condominium-property-act-765-ilcs-605#s12",
             "last_verified": "2026-10-12T00:33:55-07:00",
-            "last_change_check": "2026-10-12T00:33:55-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "",
             "content_hash": "4f92c076c5245f7130fccee69a0ac1d2b9bb42e32ff7475d87ac54ec6c93cf82",
             "notes": "The retrieved hopb.co page for the Condominium Property Act contains text requiring directors and officers liability coverage at a level the board deems reasonable, if the declaration or bylaws don't set one. That coverage must extend to contracts and other actions the board takes. I could not confirm which section that passage sits under, because the search excerpts did not show the heading. The page's table of contents lists \u00a7 12 as Insurance, so I am assuming it falls there. This covers only condominium associations. It addresses D&O insurance, not personal liability, volunteer immunity or indemnification. I could not retrieve the text of the director-liability and indemnification sections of the General Not For Profit Corporation Act (805 ILCS 105). That act is already set aside at chapter level. Its hopb.co page, https://www.hopb.co/illinois-general-not-for-profit-corporation-act-of-1986-805-ilcs-105, describes those sections but did not display their text in my results.",
@@ -3302,7 +3506,8 @@
                         "excerpt_chars": 416,
                         "excerpt_opening": "765 ILCS 605 - the Act that governs every condominium in Illinois, and voids any condominium instrument that conflicts with it. The unit owners\u2019 association and its board, reserves and the 115% budget rule, the assessment lien and its priority, ten categories of records deemed denied after ten business days, and the Ombudsperson duty that expires in 2029. Full text of all 61 sections, with a plain",
                         "topic_match": "uncertain",
-                        "topic_match_reason": "The fetched text is only a general summary of the whole Illinois Condominium Property Act (765 ILCS 605) and does not reproduce Section 12 or its insurance provisions. It mentions the association and board but not personal liability or D&O insurance, so it cannot confirm that Section 12 covers this "
+                        "topic_match_reason": "The fetched text is only a general summary of the whole Illinois Condominium Property Act (765 ILCS 605) and does not reproduce Section 12 or its insurance provisions. It mentions the association and board but not personal liability or D&O insurance, so it cannot confirm that Section 12 covers this ",
+                        "last_change_check": "2026-10-13T11:21:32-07:00"
                     },
                     "candidates": [
                         {
@@ -3317,17 +3522,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-12T00:33:55-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "4f92c076c5245f7130fccee69a0ac1d2b9bb42e32ff7475d87ac54ec6c93cf82",
             "link_url_status": {
                 "https://www.hopb.co/illinois-condominium-property-act-765-ilcs-605#s12": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-12T00:33:55-07:00"
+                    "checked_at": "2026-10-13T11:23:26-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3346,7 +3549,29 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary"
+            "authority_tier": "secondary",
+            "excerpt_anchors": {
+                "https://www.hopb.co/illinois-condominium-property-act-765-ilcs-605#s12": {
+                    "765": {
+                        "version": 1,
+                        "token": "765",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T11:13:59-07:00",
+                        "page_kind": "heading_list",
+                        "version_note": "No version of Section 12 appears on the page; the text is cut off at Section 7.",
+                        "notes": "The page lists \"\u00a7 12 Insurance\" in its contents and summarizes the Act, but the operative text of Section 12 is not printed (the full text stops at \u00a7 7).",
+                        "status": "not_found",
+                        "retry_after": "2027-01-11T10:13:56-08:00",
+                        "disputes_code": true
+                    },
+                    "605": {
+                        "version": 1,
+                        "token": "605",
+                        "status": "not_on_page",
+                        "at": "2026-10-13T11:13:59-07:00"
+                    }
+                }
+            }
         }
     ],
     "topic_status": {

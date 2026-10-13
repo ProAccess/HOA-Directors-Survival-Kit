@@ -10,7 +10,7 @@
             "citation": "W. Va. Code \u00a7 36B-2-111 (Alterations of units), subsection (2): a unit owner may not change the appearance of the common elements or the exterior appearance of a unit or other portion of the common interest community without the association's permission, subject to the declaration.",
             "url": "https://code.wvlegislature.gov/36B-2-111/",
             "last_verified": "2026-10-06T22:58:49-07:00",
-            "last_change_check": "2026-10-06T22:58:49-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "74512ebb094935b47fc6d247f45510638bd05075080c821399dba152567f52b1",
             "notes": "Section 36B-2-111(2) is the only retrieved provision that makes the association the approving body for exterior changes. It does not set up an architectural review committee, design guidelines, or approval procedures and deadlines. Those are left to the declaration and bylaws. Section 36B-3-102 (powers of the association, including adopting rules and regulations) supports the authority generally but does not mention architectural approval. Under \u00a7 36B-1-204, \u00a7 36B-2-111 may not apply to some preexisting communities, and small communities may be exempt under \u00a7 36B-1-203. I did not retrieve those sections' full text, so applicability is unconfirmed.",
@@ -35,7 +35,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T17:48:02-07:00",
                         "verified_url": "https://code.wvlegislature.gov/36B-2-111/",
-                        "content_hash": "74512ebb094935b47fc6d247f45510638bd05075080c821399dba152567f52b1",
+                        "content_hash": "d8e09c938dbf1c752dbb04f05ab0309fa8c5a574d8c0a7000c1de4c29c5b04f5",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "W. Va. Code \u00a7 36B-2-111 (Alterations of units), subsection (2): a unit owner may not change the appearance of the common elements or the exterior appearance of a unit or other portion of the common interest community without the association's permission, subject to the declaration.",
@@ -44,11 +44,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 969,
-                        "excerpt_opening": "\u00a736B-2-111. Alterations of units. Subject to the provisions of the declaration and other provisions of law, a unit owner:(1) May make any improvements or alterations to his unit that do not impair the structural integrity or mechanical systems or lessen the support of any portion of the common interest community;(2) May not change the appearance of the common elements or the exterior appearance of",
+                        "excerpt_chars": 972,
+                        "excerpt_opening": "\u00a736B-2-111. Alterations of units. Subject to the provisions of the declaration and other provisions of law, a unit owner: (1) May make any improvements or alterations to his unit that do not impair the structural integrity or mechanical systems or lessen the support of any portion of the common interest community; (2) May not change the appearance of the common elements or the exterior appearance ",
                         "topic_match": "yes",
                         "topic_match_reason": "The fetched section, W. Va. Code \u00a7 36B-2-111(2), says a unit owner may not change the appearance of the common elements or a unit's exterior without the association's permission, subject to the declaration. This matches the claimed citation and is a statutory basis for the association's architectura",
-                        "last_change_check": "2026-10-06T22:55:52-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "d8e09c938dbf1c752dbb04f05ab0309fa8c5a574d8c0a7000c1de4c29c5b04f5"
+                        }
                     },
                     "candidates": [
                         {
@@ -63,17 +70,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T22:55:52-07:00",
-            "link_content_hash": "74512ebb094935b47fc6d247f45510638bd05075080c821399dba152567f52b1",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "d8e09c938dbf1c752dbb04f05ab0309fa8c5a574d8c0a7000c1de4c29c5b04f5",
             "link_url_status": {
                 "https://code.wvlegislature.gov/36B-2-111/": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T22:55:54-07:00"
+                    "checked_at": "2026-10-13T11:24:12-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -92,13 +97,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://code.wvlegislature.gov/36B-2-111/": {
+                    "36B-2-111": {
+                        "checked_at": "2026-10-13T11:24:12-07:00",
+                        "version": 1,
+                        "token": "36B-2-111",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:55:57-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of the section is printed on the page, so it is the version in force on October 13, 2026.",
+                        "notes": "The page prints the full text of \u00a7 36B-2-111, including subsection (2) on changing the appearance of common elements or exterior appearance without association permission.",
+                        "status": "located",
+                        "start_quote": "\u00a736B-2-111. Alterations of units. Subject to the provisions of the declaration",
+                        "end_quote": "creation of apertures under this paragraph is not an alteration of boundaries."
+                    }
+                }
+            }
         },
         {
             "citation": "W. Va. Code \u00a7 36B-3-115 (Assessments for common expenses), Uniform Common Interest Ownership Act",
             "url": "https://code.wvlegislature.gov/36B-3-115/",
             "last_verified": "2026-10-06T22:58:49-07:00",
-            "last_change_check": "2026-10-06T22:58:49-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "fa43d0bd02c0f8f7a2d86b9e891d8a0301c100c3fb6a5b2f69c0ca90729695a4",
             "notes": "The retrieved page covers the purpose and mechanics of assessments. The declarant pays common expenses until the association makes an assessment. After that, assessments must be made at least annually, based on a budget the association adopts at least annually. Common expenses are assessed by the allocations in the declaration. Past-due amounts bear interest at the association's rate, capped at 18% per year. Special allocation rules cover limited common elements, benefited units, insurance and utilities, judgments, and owner misconduct. The page has no express requirement to give unit owners notice of an assessment, so the notice part of the topic is not covered here. The retrieved pages did not show any other 36B-3 section that addresses it. Related sections I saw only as snippets, not full text: 36B-3-114 (surplus funds) and 36B-3-102 (association powers). I did not check how the Act applies to older communities.",
@@ -125,7 +147,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T17:48:24-07:00",
                         "verified_url": "https://code.wvlegislature.gov/36B-3-115/",
-                        "content_hash": "fa43d0bd02c0f8f7a2d86b9e891d8a0301c100c3fb6a5b2f69c0ca90729695a4",
+                        "content_hash": "dc2d0667b3e628197dbb21dd64cfebb26a4c73905623c50b515269f3b4d517bd",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "W. Va. Code \u00a7 36B-3-115 (Assessments for common expenses), Uniform Common Interest Ownership Act",
@@ -134,11 +156,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 1845,
-                        "excerpt_opening": "\u00a736B-3-115. Assessments for common expenses. (a) Until the association makes a common expense assessment, the declarant shall pay all common expenses. After an assessment has been made by the association, assessments must be made at least annually, based on a budget adopted at least annually by the association.(b) Except for assessments under subsections (c), (d) and (e), all common expenses must ",
+                        "excerpt_chars": 1853,
+                        "excerpt_opening": "\u00a736B-3-115. Assessments for common expenses. (a) Until the association makes a common expense assessment, the declarant shall pay all common expenses. After an assessment has been made by the association, assessments must be made at least annually, based on a budget adopted at least annually by the association. (b) Except for assessments under subsections (c), (d) and (e), all common expenses must",
                         "topic_match": "yes",
                         "topic_match_reason": "W. Va. Code \u00a7 36B-3-115 governs assessments for common expenses, including the purpose (funding common expenses via an annual budget), allocation, and interest on past-due assessments, so it addresses the general assessments topic. The fetched text does not visibly cover notice requirements, but the",
-                        "last_change_check": "2026-10-06T22:55:52-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "dc2d0667b3e628197dbb21dd64cfebb26a4c73905623c50b515269f3b4d517bd"
+                        }
                     },
                     "candidates": [
                         {
@@ -164,7 +193,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T17:48:51-07:00",
                         "verified_url": "https://code.wvlegislature.gov/36B-3-115/",
-                        "content_hash": "fa43d0bd02c0f8f7a2d86b9e891d8a0301c100c3fb6a5b2f69c0ca90729695a4",
+                        "content_hash": "dc2d0667b3e628197dbb21dd64cfebb26a4c73905623c50b515269f3b4d517bd",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "W. Va. Code \u00a7 36B-3-115 (Assessments for common expenses), Uniform Common Interest Ownership Act",
@@ -173,11 +202,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 1845,
-                        "excerpt_opening": "\u00a736B-3-115. Assessments for common expenses. (a) Until the association makes a common expense assessment, the declarant shall pay all common expenses. After an assessment has been made by the association, assessments must be made at least annually, based on a budget adopted at least annually by the association.(b) Except for assessments under subsections (c), (d) and (e), all common expenses must ",
+                        "excerpt_chars": 1853,
+                        "excerpt_opening": "\u00a736B-3-115. Assessments for common expenses. (a) Until the association makes a common expense assessment, the declarant shall pay all common expenses. After an assessment has been made by the association, assessments must be made at least annually, based on a budget adopted at least annually by the association. (b) Except for assessments under subsections (c), (d) and (e), all common expenses must",
                         "topic_match": "uncertain",
                         "topic_match_reason": "",
-                        "last_change_check": "2026-10-06T22:55:52-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "dc2d0667b3e628197dbb21dd64cfebb26a4c73905623c50b515269f3b4d517bd"
+                        }
                     },
                     "candidates": [
                         {
@@ -202,7 +238,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T17:55:00-07:00",
                         "verified_url": "https://code.wvlegislature.gov/36B-3-115/",
-                        "content_hash": "fa43d0bd02c0f8f7a2d86b9e891d8a0301c100c3fb6a5b2f69c0ca90729695a4",
+                        "content_hash": "dc2d0667b3e628197dbb21dd64cfebb26a4c73905623c50b515269f3b4d517bd",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "W. Va. Code \u00a7 36B-3-115",
@@ -211,28 +247,33 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 1845,
-                        "excerpt_opening": "\u00a736B-3-115. Assessments for common expenses. (a) Until the association makes a common expense assessment, the declarant shall pay all common expenses. After an assessment has been made by the association, assessments must be made at least annually, based on a budget adopted at least annually by the association.(b) Except for assessments under subsections (c), (d) and (e), all common expenses must ",
+                        "excerpt_chars": 1853,
+                        "excerpt_opening": "\u00a736B-3-115. Assessments for common expenses. (a) Until the association makes a common expense assessment, the declarant shall pay all common expenses. After an assessment has been made by the association, assessments must be made at least annually, based on a budget adopted at least annually by the association. (b) Except for assessments under subsections (c), (d) and (e), all common expenses must",
                         "topic_match": "yes",
                         "topic_match_reason": "The section covers common expense assessments, including the requirement that they be made at least annually based on an annually adopted budget, how they are allocated, and interest on late assessments. It sets no percentage cap or member-vote trigger for increases, but it does address regular asse",
-                        "last_change_check": "2026-10-06T22:55:52-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "dc2d0667b3e628197dbb21dd64cfebb26a4c73905623c50b515269f3b4d517bd"
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T22:55:52-07:00",
-            "link_content_hash": "fa43d0bd02c0f8f7a2d86b9e891d8a0301c100c3fb6a5b2f69c0ca90729695a4",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "dc2d0667b3e628197dbb21dd64cfebb26a4c73905623c50b515269f3b4d517bd",
             "link_url_status": {
                 "https://code.wvlegislature.gov/36B-3-115/": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T22:55:55-07:00"
+                    "checked_at": "2026-10-13T11:24:14-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -255,13 +296,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://code.wvlegislature.gov/36B-3-115/": {
+                    "36B-3-115": {
+                        "checked_at": "2026-10-13T11:24:14-07:00",
+                        "version": 1,
+                        "token": "36B-3-115",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:56:02-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of the section is printed on the page, so no competing version applies.",
+                        "notes": "The page prints the full text of W. Va. Code \u00a7 36B-3-115 with subsections (a) through (f) and no alternate effective-date versions.",
+                        "status": "located",
+                        "start_quote": "\u00a736B-3-115. Assessments for common expenses. (a) Until the association makes a common expense assessment,",
+                        "end_quote": "must be recalculated in accordance with the reallocated common expense liabilities."
+                    }
+                }
+            }
         },
         {
             "citation": "W. Va. Code \u00a7 36B-3-103(c) (Uniform Common Interest Ownership Act, Executive board members and officers). Budget summary and ratification meeting. Read with \u00a7 36B-3-115(a), which requires annual assessments based on an annually adopted budget.",
             "url": "https://code.wvlegislature.gov/36B-3-103/",
             "last_verified": "2026-10-06T22:58:49-07:00",
-            "last_change_check": "2026-10-06T22:58:49-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "6b48a57c2c3ecc18c1957298ad7c49ed7c7eed0dace9c389225b2aeb585e8b52",
             "notes": "Subsection (c) requires the executive board to send owners a budget summary within 30 days after adopting a proposed budget. It must also set an owners' meeting to consider ratification 14 to 30 days after the summary is mailed. The budget is ratified unless a majority of all unit owners, or any larger vote in the declaration, reject it at that meeting. A quorum is not needed. If the budget is rejected, the last ratified budget continues until owners ratify a later one. Section 36B-3-115(a) says assessments must be made at least annually, based on a budget adopted at least annually. Section 36B-3-102(a)(2) gives the association power to adopt budgets and collect assessments. The retrieved pages show no cap on the percentage a regular assessment may increase. The only numeric limit found is an 18% per year cap on interest on past-due assessments in \u00a7 36B-3-115(b). I did not check how far the Act applies to communities created before it took effect. The declaration may also add requirements.",
@@ -301,7 +359,8 @@
                         "excerpt_chars": 3999,
                         "excerpt_opening": "\u00a736B-3-103. Executive board members and officers. (a) Except as provided in the declaration, the bylaws, subsection (b), or other provisions of this chapter, the executive board may act in all instances on behalf of the association. In the performance of their duties, the officers and members of the executive board are required to exercise (i) if appointed by the declarant, the care required of fi",
                         "topic_match": "uncertain",
-                        "topic_match_reason": ""
+                        "topic_match_reason": "",
+                        "last_change_check": "2026-10-13T11:21:32-07:00"
                     },
                     "candidates": [
                         {
@@ -339,7 +398,8 @@
                         "excerpt_chars": 3999,
                         "excerpt_opening": "\u00a736B-3-103. Executive board members and officers. (a) Except as provided in the declaration, the bylaws, subsection (b), or other provisions of this chapter, the executive board may act in all instances on behalf of the association. In the performance of their duties, the officers and members of the executive board are required to exercise (i) if appointed by the declarant, the care required of fi",
                         "topic_match": "yes",
-                        "topic_match_reason": "Section 36B-3-103(c) requires the executive board, within 30 days after adopting a proposed budget, to give unit owners a budget summary and set a ratification meeting. This is a required disclosure with a deadline. The fetched text is cut off before the 14-30 day meeting window, but the rest matche"
+                        "topic_match_reason": "Section 36B-3-103(c) requires the executive board, within 30 days after adopting a proposed budget, to give unit owners a budget summary and set a ratification meeting. This is a required disclosure with a deadline. The fetched text is cut off before the 14-30 day meeting window, but the rest matche",
+                        "last_change_check": "2026-10-13T11:21:32-07:00"
                     },
                     "candidates": [
                         {
@@ -354,17 +414,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T17:49:39-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "6b48a57c2c3ecc18c1957298ad7c49ed7c7eed0dace9c389225b2aeb585e8b52",
             "link_url_status": {
                 "https://code.wvlegislature.gov/36B-3-103/": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T17:49:39-07:00"
+                    "checked_at": "2026-10-13T11:24:15-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "This source was filed under subjects its own text had never been checked against. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 2 source(s), each kept only for the subjects its own text addresses: W. Va. Code \u00a7 36B-3-103; W. Va. Code \u00a7 36B-3-115.",
             "admission_rejected_at": "2026-10-02T17:55:00-07:00",
             "admission_rejected_by": "auto_split",
@@ -394,7 +452,7 @@
             "citation": "W. Va. Code \u00a7 36B-3-101 (Organization of unit owners' association)",
             "url": "https://code.wvlegislature.gov/36B-3-101/",
             "last_verified": "2026-10-06T22:58:49-07:00",
-            "last_change_check": "2026-10-06T22:58:49-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "c8122e30d926b7aff9f13163d4cca1aaa94034ec40f74976f61570f20f0ec439",
             "notes": "The page says the association must be organized as a profit or nonprofit corporation, trust, partnership, or unincorporated association. It does not require a mutual benefit corporation or any single entity type. It also requires the association to be organized by the date the first unit is conveyed, and says its membership consists exclusively of all unit owners. The UCIOA (Chapter 36B) does not apply to every West Virginia HOA, because preexisting communities are only partly covered under \u00a7 36B-1-204.",
@@ -431,7 +489,14 @@
                         "excerpt_opening": "\u00a736B-3-101. Organization of unit owners' association. A unit owners' association must be organized no later than the date the first unit in the common interest community is conveyed. The membership of the association at all times consists exclusively of all unit owners or, following termination of the common interest community, of all former unit owners entitled to distributions of proceeds under ",
                         "topic_match": "yes",
                         "topic_match_reason": "The fetched section states that the unit owners' association must be organized as a profit or nonprofit corporation, trust, partnership, or unincorporated association, which directly addresses the legal entity type classification.",
-                        "last_change_check": "2026-10-06T22:55:52-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "c8122e30d926b7aff9f13163d4cca1aaa94034ec40f74976f61570f20f0ec439"
+                        }
                     },
                     "candidates": [
                         {
@@ -446,17 +511,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T22:55:52-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "c8122e30d926b7aff9f13163d4cca1aaa94034ec40f74976f61570f20f0ec439",
             "link_url_status": {
                 "https://code.wvlegislature.gov/36B-3-101/": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T22:55:56-07:00"
+                    "checked_at": "2026-10-13T11:24:16-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -475,13 +538,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://code.wvlegislature.gov/36B-3-101/": {
+                    "36B-3-101": {
+                        "checked_at": "2026-10-13T11:24:16-07:00",
+                        "version": 1,
+                        "token": "36B-3-101",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:56:09-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of the section appears on the page, so it is the version in force on October 13, 2026.",
+                        "notes": "The page prints the full text of \u00a736B-3-101 with its legislative history listed separately, and the section is not repealed.",
+                        "status": "located",
+                        "start_quote": "\u00a736B-3-101. Organization of unit owners' association. A unit owners' association must be organized",
+                        "end_quote": "as a profit or nonprofit corporation, trust, partnership, or as an unincorporated association."
+                    }
+                }
+            }
         },
         {
             "citation": "W. Va. Code \u00a7 36B-2-103(c) (Uniform Common Interest Ownership Act), construction and validity of declaration and bylaws",
             "url": "https://code.wvlegislature.gov/pdf/36B-2-103/",
             "last_verified": "2026-10-06T22:58:49-07:00",
-            "last_change_check": "2026-10-06T22:58:49-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "0fb8b38a1495b2f5ca2d09a7b28bc204169cb69a62cd780a44e538b76dac5b89",
             "notes": "Subsection (c) says that if the declaration and bylaws conflict, the declaration prevails, except to the extent the declaration is inconsistent with Chapter 36B. That sets statute over declaration over bylaws. Section 36B-1-104 adds that the Act's provisions generally cannot be varied by agreement. Section 36B-3-106(b) makes the bylaws subject to the declaration. The sections I retrieved do not set a priority for rules or for articles of incorporation. The plain-text page at code.wvlegislature.gov/36B-2-103/ showed only the later restrictive-covenant paragraphs of the section, not subsection (c). The PDF page and the full-chapter PDF both show subsection (c). Section 36B-1-203 exempts small and limited-expense planned communities from most of the Act unless the declaration opts in. Section 36B-1-204 limits how much of the Act applies to communities created before it took effect.",
@@ -506,7 +586,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T17:49:15-07:00",
                         "verified_url": "https://code.wvlegislature.gov/pdf/36B-2-103/",
-                        "content_hash": "ae2cc97d9c831a6e8c61e3abd38fe2e3e73168246ba3364e1304cc051e459e8d",
+                        "content_hash": "56755654dfd5a76712cdaff54d8aaf6184c339e406e79adb2618e7e30f461f66",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "W. Va. Code \u00a7 36B-2-103(c) (Uniform Common Interest Ownership Act), construction and validity of declaration and bylaws",
@@ -515,11 +595,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 1693,
+                        "excerpt_chars": 1654,
                         "excerpt_opening": "\u00a736B-2-103. Construction and validity of declaration and bylaws. (a) All provisions of the declaration and bylaws are severable. la tu re (b) The rule against perpetuities does not apply to defeat any provision of the declaration, bylaws, rules or regulations adopted pursuant to section 3-102(a)(1). (c) In the event of a conflict between the provisions of the declaration and the bylaws, the declar",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 36B-2-103(c) says the declaration prevails over the bylaws in a conflict, except where the declaration is inconsistent with the chapter (statute). This establishes a priority order of statute, then declaration (CC&Rs), then bylaws, which fits the governing hierarchy topic. It does not mentio",
-                        "last_change_check": "2026-10-06T22:55:52-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "56755654dfd5a76712cdaff54d8aaf6184c339e406e79adb2618e7e30f461f66"
+                        }
                     },
                     "candidates": [
                         {
@@ -534,17 +621,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T22:55:52-07:00",
-            "link_content_hash": "ae2cc97d9c831a6e8c61e3abd38fe2e3e73168246ba3364e1304cc051e459e8d",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "56755654dfd5a76712cdaff54d8aaf6184c339e406e79adb2618e7e30f461f66",
             "link_url_status": {
                 "https://code.wvlegislature.gov/pdf/36B-2-103/": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T22:55:58-07:00"
+                    "checked_at": "2026-10-13T11:24:18-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -563,13 +648,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://code.wvlegislature.gov/pdf/36B-2-103/": {
+                    "36B-2-103": {
+                        "checked_at": "2026-10-13T11:24:18-07:00",
+                        "version": 1,
+                        "token": "36B-2-103",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:56:14-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of the section is printed, with a page date of October 13, 2026.",
+                        "notes": "The page prints the full text of \u00a7 36B-2-103, with stray watermark letters interleaved that are excluded from the quotes.",
+                        "status": "located",
+                        "start_quote": "\u00a736B-2-103. Construction and validity of declaration and bylaws.",
+                        "end_quote": "restrictive covenants which contain provisions authorizing amendment when those provisions for amendment are duly followed."
+                    }
+                }
+            }
         },
         {
             "citation": "W. Va. Code \u00a7 36B-3-102 (Powers of unit owners' association)",
             "url": "https://code.wvlegislature.gov/36B-3-102/",
             "last_verified": "2026-10-06T22:58:49-07:00",
-            "last_change_check": "2026-10-06T22:58:49-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "cfe60e695c1df7687ade2f16d956426dca2a3f3508fb823e9c863a07a7a853ff",
             "notes": "Section 36B-3-102 lists the association's governmental-style powers, even if it is unincorporated. They include adopting bylaws and rules (a)(1), regulating common elements (a)(6), and, under (a)(11), levying reasonable fines after notice and an opportunity to be heard. Section 36B-3-101 allows the association to be organized as a profit or nonprofit corporation, trust, partnership, or unincorporated association. The retrieved pages do not show any requirement in this section for open meetings, uniform enforcement, member records access, or limits on signs. Those topics, and the business-versus-government framing, are not covered here. Records access appears to be in \u00a7 36B-3-118, which I did not retrieve. The (a)(11) fines text came from an excerpt on code.wvlegislature.gov/email/36B/, not from the single-section page. The FindLaw page was dated January 2024. West Virginia's UCIOA applies fully only to post-1986 communities. Its \u00a7 36B-1-204 applies only selected sections, including 3-102(a)(1)-(6) and (11)-(16), to older communities.",
@@ -594,7 +696,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T17:49:27-07:00",
                         "verified_url": "https://code.wvlegislature.gov/36B-3-102/",
-                        "content_hash": "cfe60e695c1df7687ade2f16d956426dca2a3f3508fb823e9c863a07a7a853ff",
+                        "content_hash": "2a1e56a6905db261e77258c2277cc999ea5563c77c9bb4132e759d26f3ac9bd3",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "W. Va. Code \u00a7 36B-3-102 (Powers of unit owners' association)",
@@ -603,11 +705,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 3130,
-                        "excerpt_opening": "\u00a736B-3-102. Powers of unit owners' association. (a) Except as provided in subsection (b), and subject to the provisions of the declaration, the association, even if unincorporated, may:(1) Adopt and amend bylaws and rules and regulations;(2) Adopt and amend budgets for revenues, expenditures, and reserves and collect assessments for common expenses from unit owners;(3) Hire and discharge managing ",
+                        "excerpt_chars": 3149,
+                        "excerpt_opening": "\u00a736B-3-102. Powers of unit owners' association. (a) Except as provided in subsection (b), and subject to the provisions of the declaration, the association, even if unincorporated, may: (1) Adopt and amend bylaws and rules and regulations; (2) Adopt and amend budgets for revenues, expenditures, and reserves and collect assessments for common expenses from unit owners; (3) Hire and discharge managi",
                         "topic_match": "yes",
                         "topic_match_reason": "The section lists the association's powers (adopting rules, levying assessments, contracting, owning property, suing), which shows the dual business and mini-government role that the topic concerns.",
-                        "last_change_check": "2026-10-06T22:55:52-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "2a1e56a6905db261e77258c2277cc999ea5563c77c9bb4132e759d26f3ac9bd3"
+                        }
                     },
                     "candidates": [
                         {
@@ -622,17 +731,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T22:55:52-07:00",
-            "link_content_hash": "cfe60e695c1df7687ade2f16d956426dca2a3f3508fb823e9c863a07a7a853ff",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "2a1e56a6905db261e77258c2277cc999ea5563c77c9bb4132e759d26f3ac9bd3",
             "link_url_status": {
                 "https://code.wvlegislature.gov/36B-3-102/": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T22:56:00-07:00"
+                    "checked_at": "2026-10-13T11:24:20-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -651,13 +758,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://code.wvlegislature.gov/36B-3-102/": {
+                    "36B-3-102": {
+                        "checked_at": "2026-10-13T11:24:20-07:00",
+                        "version": 1,
+                        "token": "36B-3-102",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:56:19-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of the section is printed on the page, so it is treated as the version in force on October 13, 2026.",
+                        "notes": "The page prints the full operative text of \u00a7 36B-3-102, including subsections (a)(1) through (18) and (b), followed by navigation and bill history.",
+                        "status": "located",
+                        "start_quote": "\u00a736B-3-102. Powers of unit owners' association. (a) Except as provided in subsection (b), and subject",
+                        "end_quote": "imposed on the power of the association to deal with other persons."
+                    }
+                }
+            }
         },
         {
             "citation": "W. Va. Code \u00a7 36B-4-109 (Resales of units)",
             "url": "https://code.wvlegislature.gov/36B-4-109/",
             "last_verified": "2026-10-06T22:58:49-07:00",
-            "last_change_check": "2026-10-06T22:58:49-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "9397ca3ef3f8363cacb4d34306770bdf14fa0d8ef115cab99a5cca8d9c8115b4",
             "notes": "Under subsection (a), a unit owner must give the purchaser the declaration (without plats and plans), bylaws, association rules and a certificate before any sale contract is signed, or otherwise before conveyance. The certificate covers: right of first refusal; assessments and unpaid amounts; other fees; anticipated capital expenditures; reserves; financial statements; budget; judgments and pending suits; insurance; alteration violations; code violations; leasehold term; and sale-proceeds restrictions. Under subsection (b), the association must furnish the certificate within 10 days of the owner's request. The owner is not liable for erroneous association-supplied information. Section 36B-3-102(12) lets the association charge reasonable fees for resale certificates. This applies to communities subject to the Uniform Common Interest Ownership Act (UCIOA, Chapter 36B). Exemptions are in \u00a7 36B-4-101(b). Sales that require a public offering statement are excluded from this section. I did not retrieve the full text of subsections (a)(13)\u2013(14) or the end of (b) from the official page. The search results cut the page off.",
@@ -682,7 +806,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T17:49:50-07:00",
                         "verified_url": "https://code.wvlegislature.gov/36B-4-109/",
-                        "content_hash": "9397ca3ef3f8363cacb4d34306770bdf14fa0d8ef115cab99a5cca8d9c8115b4",
+                        "content_hash": "22cc3b54394259c2d179f450932aedbd16153dd324ac66ae0fbbebacb695e0cc",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "W. Va. Code \u00a7 36B-4-109 (Resales of units)",
@@ -691,11 +815,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 3417,
+                        "excerpt_chars": 3433,
                         "excerpt_opening": "\u00a736B-4-109. Resales of units. (a) Except in the case of a sale in which delivery of a public offering statement is required, or unless exempt under section 4-101(b), a unit owner shall furnish to a purchaser before execution of any contract for sale of a unit, or otherwise before conveyance, a copy of the declaration (other than any plats and plans), the bylaws, the rules or regulations of the ass",
                         "topic_match": "yes",
                         "topic_match_reason": "The fetched section, W. Va. Code \u00a7 36B-4-109 (Resales of units), requires a unit owner to give the purchaser the declaration, bylaws, association rules, and a certificate with assessment, fee, reserve, and financial information before the contract or conveyance. This directly addresses the documents",
-                        "last_change_check": "2026-10-06T22:55:52-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "22cc3b54394259c2d179f450932aedbd16153dd324ac66ae0fbbebacb695e0cc"
+                        }
                     },
                     "candidates": [
                         {
@@ -721,7 +852,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T17:53:46-07:00",
                         "verified_url": "https://code.wvlegislature.gov/36B-4-109/",
-                        "content_hash": "9397ca3ef3f8363cacb4d34306770bdf14fa0d8ef115cab99a5cca8d9c8115b4",
+                        "content_hash": "22cc3b54394259c2d179f450932aedbd16153dd324ac66ae0fbbebacb695e0cc",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "W. Va. Code \u00a7 36B-4-109 (Resales of units)",
@@ -730,11 +861,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 3417,
+                        "excerpt_chars": 3433,
                         "excerpt_opening": "\u00a736B-4-109. Resales of units. (a) Except in the case of a sale in which delivery of a public offering statement is required, or unless exempt under section 4-101(b), a unit owner shall furnish to a purchaser before execution of any contract for sale of a unit, or otherwise before conveyance, a copy of the declaration (other than any plats and plans), the bylaws, the rules or regulations of the ass",
                         "topic_match": "yes",
                         "topic_match_reason": "The fetched section (W. Va. Code \u00a7 36B-4-109) requires a unit owner to give a prospective purchaser a certificate stating the amount of association reserves for capital expenditures, any portions designated for specific projects, and anticipated capital expenditures. This is reserve disclosure to pr",
-                        "last_change_check": "2026-10-06T22:55:52-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "22cc3b54394259c2d179f450932aedbd16153dd324ac66ae0fbbebacb695e0cc"
+                        }
                     },
                     "candidates": [
                         {
@@ -749,17 +887,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T22:55:52-07:00",
-            "link_content_hash": "9397ca3ef3f8363cacb4d34306770bdf14fa0d8ef115cab99a5cca8d9c8115b4",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "22cc3b54394259c2d179f450932aedbd16153dd324ac66ae0fbbebacb695e0cc",
             "link_url_status": {
                 "https://code.wvlegislature.gov/36B-4-109/": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T22:56:01-07:00"
+                    "checked_at": "2026-10-13T11:24:21-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -782,13 +918,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://code.wvlegislature.gov/36B-4-109/": {
+                    "36B-4-109": {
+                        "checked_at": "2026-10-13T11:24:21-07:00",
+                        "version": 1,
+                        "token": "36B-4-109",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:56:25-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 36B-4-109 is printed on the page, so it is the version in force as of October 13, 2026.",
+                        "notes": "The page prints the full operative text of \u00a7 36B-4-109 (subsections (a) through (c)) between the Article 4 heading and the next section link.",
+                        "status": "located",
+                        "start_quote": "\u00a736B-4-109. Resales of units. (a) Except in the case of a sale",
+                        "end_quote": "has been provided and for five days thereafter or until conveyance, whichever first occurs."
+                    }
+                }
+            }
         },
         {
             "citation": "W. Va. Code \u00a7 36B-3-103(f) (Uniform Common Interest Ownership Act, Executive board members and officers)",
             "url": "https://code.wvlegislature.gov/36B-3-103/",
             "last_verified": "2026-10-06T22:58:49-07:00",
-            "last_change_check": "2026-10-06T22:58:49-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "6b48a57c2c3ecc18c1957298ad7c49ed7c7eed0dace9c389225b2aeb585e8b52",
             "notes": "Subsection (f), as shown on the official page, requires the unit owners to elect an executive board of at least three members once declarant control ends, and at least a majority of those members must be unit owners. Subsection (b) bars the executive board from setting the qualifications or terms of office of its own members. The statute sets no other candidate qualifications or disqualifications. It has no felony bar, no self-nomination rule, and no term limits. Section 36B-3-106(a)(3) (https://code.wvlegislature.gov/36B-3-106/) requires the bylaws to state the qualifications, terms of office, and manner of electing and removing board members. So detailed eligibility rules come from the association's bylaws or declaration, not the statute. I did not retrieve the full text of subsection (f) beyond the search excerpts.",
@@ -813,7 +966,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T17:50:10-07:00",
                         "verified_url": "https://code.wvlegislature.gov/36B-3-103/",
-                        "content_hash": "6b48a57c2c3ecc18c1957298ad7c49ed7c7eed0dace9c389225b2aeb585e8b52",
+                        "content_hash": "f51914f77ba37d1ddb372176af26e750815a2ea3e7778b70137aad84fdad4537",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "W. Va. Code \u00a7 36B-3-103(f) (Uniform Common Interest Ownership Act, Executive board members and officers)",
@@ -822,11 +975,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 3999,
+                        "excerpt_chars": 4000,
                         "excerpt_opening": "\u00a736B-3-103. Executive board members and officers. (a) Except as provided in the declaration, the bylaws, subsection (b), or other provisions of this chapter, the executive board may act in all instances on behalf of the association. In the performance of their duties, the officers and members of the executive board are required to exercise (i) if appointed by the declarant, the care required of fi",
                         "topic_match": "uncertain",
                         "topic_match_reason": "",
-                        "last_change_check": "2026-10-06T22:55:52-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "900a35669e4b25cf15d62d6e57e883e4640a792dfe40a09dbb25f5756da11fff"
+                        }
                     },
                     "candidates": [
                         {
@@ -841,17 +1001,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T22:55:52-07:00",
-            "link_content_hash": "6b48a57c2c3ecc18c1957298ad7c49ed7c7eed0dace9c389225b2aeb585e8b52",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "f51914f77ba37d1ddb372176af26e750815a2ea3e7778b70137aad84fdad4537",
             "link_url_status": {
                 "https://code.wvlegislature.gov/36B-3-103/": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T22:56:03-07:00"
+                    "checked_at": "2026-10-13T11:24:21-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -870,13 +1028,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://code.wvlegislature.gov/36B-3-103/": {
+                    "36B-3-103": {
+                        "checked_at": "2026-10-13T11:24:21-07:00",
+                        "version": 1,
+                        "token": "36B-3-103",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:56:30-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 36B-3-103 is printed on the page, with no effective-date variants, so it is the version relied on.",
+                        "notes": "The full text of \u00a7 36B-3-103 (subsections (a) through (g)) appears on the page; the start quote joins the heading and opening line across a line break with a space.",
+                        "status": "located",
+                        "start_quote": "\u00a736B-3-103. Executive board members and officers. (a) Except as provided in the declaration",
+                        "end_quote": "with or without cause, other than a member appointed by the declarant."
+                    }
+                }
+            }
         },
         {
             "citation": "W. Va. Code \u00a7 31E-7-728 (West Virginia Nonprofit Corporation Act \u2014 Inspectors of election)",
             "url": "https://code.wvlegislature.gov/31E-7-728/",
             "last_verified": "2026-10-06T22:58:49-07:00",
-            "last_change_check": "2026-10-06T22:58:49-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "402f3c12502e6a606b8337f4adb9ba9ded6cecfa2c379b1794e9103353997b4b",
             "notes": "The retrieved page says a corporation 'may' appoint one or more inspectors to act at a member meeting and make a written report. Each inspector signs an oath to act with strict impartiality. The inspectors ascertain the number of members entitled to vote and each member's voting power, and determine which members are represented. They also determine the validity of proxies and ballots, count all votes, and determine the result. Under subsection (c), an inspector may be an officer or employee of the corporation, so no independent or third-party inspector is required. This applies only to HOAs organized as nonprofit corporations. The appointment is permissive. The page does not mention ballot custody, retention of election materials, or signing a certification of results. I found no inspector-of-elections provision in the West Virginia Uniform Common Interest Ownership Act (ch. 36B). The ch. 36B sections I retrieved (36B-3-108, 109 and 110) cover meetings, quorums and voting or proxies, and none mentions inspectors. I did not retrieve every ch. 36B section, so a provision elsewhere in the chapter is not ruled out. The ch. 3 state-election results are public elections and do not apply to HOAs.",
@@ -901,7 +1076,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T17:55:42-07:00",
                         "verified_url": "https://code.wvlegislature.gov/31E-7-728/",
-                        "content_hash": "402f3c12502e6a606b8337f4adb9ba9ded6cecfa2c379b1794e9103353997b4b",
+                        "content_hash": "f2f1616c7356921acd101c161fa95f93895ce579ab0e2b81738fdc1e62b2afd9",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "W. Va. Code \u00a7 31E-7-728 (West Virginia Nonprofit Corporation Act, Inspectors of election)",
@@ -910,11 +1085,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 677,
+                        "excerpt_chars": 678,
                         "excerpt_opening": "\u00a731E-7-728. Inspectors of election. (a) A corporation may appoint one or more inspectors to act at a meeting of members and make a written report of the inspectors' determinations. Each inspector shall take and sign an oath faithfully to execute the duties of inspector with strict impartiality and according to the best of the inspector's ability. (b) The inspectors shall: (1) Ascertain the number ",
                         "topic_match": "yes",
                         "topic_match_reason": "The fetched section is titled 'Inspectors of election' and covers the appointment of inspectors, their oath of impartiality, and their duties (determining voting power, proxies and ballots, counting votes, and determining results), which directly addresses the topic. It also addresses who may serve ",
-                        "last_change_check": "2026-10-06T22:55:52-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "f2f1616c7356921acd101c161fa95f93895ce579ab0e2b81738fdc1e62b2afd9"
+                        }
                     },
                     "candidates": [
                         {
@@ -929,17 +1111,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T22:55:52-07:00",
-            "link_content_hash": "402f3c12502e6a606b8337f4adb9ba9ded6cecfa2c379b1794e9103353997b4b",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "f2f1616c7356921acd101c161fa95f93895ce579ab0e2b81738fdc1e62b2afd9",
             "link_url_status": {
                 "https://code.wvlegislature.gov/31E-7-728/": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T22:56:04-07:00"
+                    "checked_at": "2026-10-13T11:24:22-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -961,13 +1141,30 @@
             },
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://code.wvlegislature.gov/31E-7-728/": {
+                    "31E-7-728": {
+                        "checked_at": "2026-10-13T11:24:22-07:00",
+                        "version": 1,
+                        "token": "31E-7-728",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:56:35-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 31E-7-728 is printed on the page, with a 2002 bill history (HB2899); no later amendment or effective-date note appears, so this text is treated as the version in force on October 13, 2026.",
+                        "notes": "The page prints the full operative text of \u00a7 31E-7-728 (subsections (a) through (c)) within the Article 7 navigation and footer matter.",
+                        "status": "located",
+                        "start_quote": "\u00a731E-7-728. Inspectors of election. (a) A corporation may appoint one or more inspectors to act",
+                        "end_quote": "An inspector may be an officer or employee of the corporation."
+                    }
+                }
+            }
         },
         {
             "citation": "W. Va. Code \u00a7 36B-3-109 (Quorums)",
             "url": "https://code.wvlegislature.gov/36B-3-109/",
             "last_verified": "2026-10-06T22:58:49-07:00",
-            "last_change_check": "2026-10-06T22:58:49-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "c375d0ea39562d0299b5b4892992d6e8e84dbb8232137c96ef28ce83f50c6f5d",
             "notes": "Subsection (a) says that, unless the bylaws provide otherwise, a quorum exists at an association meeting if persons entitled to cast 20% of the votes for electing the executive board are present in person or by proxy at the start of the meeting. Subsection (b) sets the executive board quorum at 50% of board votes unless the bylaws specify a larger percentage. The section applies to common interest communities under the Uniform Common Interest Ownership Act (Ch. 36B). Section 36B-3-103(c) adds that a budget is ratified unless a majority of all unit owners reject it, whether or not a quorum is present. I did not check the Act's applicability to older or smaller communities.",
@@ -991,7 +1188,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T17:50:34-07:00",
                         "verified_url": "https://code.wvlegislature.gov/36B-3-109/",
-                        "content_hash": "c375d0ea39562d0299b5b4892992d6e8e84dbb8232137c96ef28ce83f50c6f5d",
+                        "content_hash": "f3671253c0136a813f72f25cfe0aa4d1d23a288e97d5a3315b24ed750c412085",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "W. Va. Code \u00a7 36B-3-109 (Quorums)",
@@ -1000,11 +1197,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 536,
-                        "excerpt_opening": "\u00a736B-3-109. Quorums. (a) Unless the bylaws provide otherwise, a quorum is present throughout any meeting of the association if persons entitled to cast twenty percent of the votes that may be cast for election of the executive board are present in person or by proxy at the beginning of the meeting.(b) Unless the bylaws specify a larger percentage, a quorum is deemed present throughout any meeting ",
+                        "excerpt_chars": 537,
+                        "excerpt_opening": "\u00a736B-3-109. Quorums. (a) Unless the bylaws provide otherwise, a quorum is present throughout any meeting of the association if persons entitled to cast twenty percent of the votes that may be cast for election of the executive board are present in person or by proxy at the beginning of the meeting. (b) Unless the bylaws specify a larger percentage, a quorum is deemed present throughout any meeting",
                         "topic_match": "yes",
                         "topic_match_reason": "The fetched section, W. Va. Code \u00a7 36B-3-109, sets quorum thresholds for association meetings (20% of votes for electing the executive board, present in person or by proxy) and for executive board meetings (50%), which directly addresses quorum for director elections and owner votes.",
-                        "last_change_check": "2026-10-06T22:55:52-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "f3671253c0136a813f72f25cfe0aa4d1d23a288e97d5a3315b24ed750c412085"
+                        }
                     },
                     "candidates": [
                         {
@@ -1019,17 +1223,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T22:55:52-07:00",
-            "link_content_hash": "c375d0ea39562d0299b5b4892992d6e8e84dbb8232137c96ef28ce83f50c6f5d",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "f3671253c0136a813f72f25cfe0aa4d1d23a288e97d5a3315b24ed750c412085",
             "link_url_status": {
                 "https://code.wvlegislature.gov/36B-3-109/": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T22:56:05-07:00"
+                    "checked_at": "2026-10-13T11:24:24-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1048,13 +1250,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://code.wvlegislature.gov/36B-3-109/": {
+                    "36B-3-109": {
+                        "checked_at": "2026-10-13T11:24:24-07:00",
+                        "version": 1,
+                        "token": "36B-3-109",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:56:41-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 36B-3-109 is printed, so it is treated as the version in force on October 13, 2026.",
+                        "notes": "The start quote joins the heading and subsection (a) across a line break on the page; the page's Previous/Next navigation and bill history are excluded.",
+                        "status": "located",
+                        "start_quote": "\u00a736B-3-109. Quorums. (a) Unless the bylaws provide otherwise, a quorum is present throughout",
+                        "end_quote": "votes on that board are present at the beginning of the meeting."
+                    }
+                }
+            }
         },
         {
             "citation": "W. Va. Code \u00a7 36B-3-108 (Meetings)",
             "url": "https://code.wvlegislature.gov/36B-3-108/",
             "last_verified": "2026-10-06T22:58:49-07:00",
-            "last_change_check": "2026-10-06T22:58:49-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "796a0894de69642144c2ce2279b77b9744b5cd239b52ddaac938cbdc6f1448f2",
             "notes": "West Virginia's UCIOA sets no election-specific notice or preparation timeline (no candidate nomination period, two-notice process, or ballot deadlines). The closest provision is \u00a7 36B-3-108. It requires an association meeting at least once a year. Notice must be hand-delivered or mailed not less than 10 and not more than 60 days before any meeting, and must state the time, place and agenda items. This covers meetings where elections are held, but it does not address candidate lists or ballots. The Justia 2010 page is an older version of the section and I did not check it against the current text. The Act applies to common interest communities. Other HOAs are governed by their own bylaws.",
@@ -1093,7 +1312,8 @@
                         "excerpt_chars": 903,
                         "excerpt_opening": "\u00a736B-3-108. Meetings. A meeting of the association must be held at least once each year. Special meetings of the association may be called by the president, a majority of the executive board, or by unit owners having twenty percent, or any lower percentage specified in the bylaws, of the votes in the association. Not less than ten nor more than sixty days in advance of any meeting, the secretary o",
                         "topic_match": "yes",
-                        "topic_match_reason": "The section sets the notice window (10-60 days before any meeting), delivery method, and required notice contents, which govern notice and timing for association meetings, including election meetings. It does not mention elections specifically, but it supplies the general notice timeline."
+                        "topic_match_reason": "The section sets the notice window (10-60 days before any meeting), delivery method, and required notice contents, which govern notice and timing for association meetings, including election meetings. It does not mention elections specifically, but it supplies the general notice timeline.",
+                        "last_change_check": "2026-10-13T11:21:32-07:00"
                     },
                     "candidates": [
                         {
@@ -1132,7 +1352,8 @@
                         "excerpt_chars": 903,
                         "excerpt_opening": "\u00a736B-3-108. Meetings. A meeting of the association must be held at least once each year. Special meetings of the association may be called by the president, a majority of the executive board, or by unit owners having twenty percent, or any lower percentage specified in the bylaws, of the votes in the association. Not less than ten nor more than sixty days in advance of any meeting, the secretary o",
                         "topic_match": "no",
-                        "topic_match_reason": "The fetched section covers annual and special meetings, who may call them, and notice requirements, but it says nothing about members' rights to attend or speak at open meetings."
+                        "topic_match_reason": "The fetched section covers annual and special meetings, who may call them, and notice requirements, but it says nothing about members' rights to attend or speak at open meetings.",
+                        "last_change_check": "2026-10-13T11:21:32-07:00"
                     },
                     "candidates": [
                         {
@@ -1170,7 +1391,8 @@
                         "excerpt_chars": 903,
                         "excerpt_opening": "\u00a736B-3-108. Meetings. A meeting of the association must be held at least once each year. Special meetings of the association may be called by the president, a majority of the executive board, or by unit owners having twenty percent, or any lower percentage specified in the bylaws, of the votes in the association. Not less than ten nor more than sixty days in advance of any meeting, the secretary o",
                         "topic_match": "uncertain",
-                        "topic_match_reason": ""
+                        "topic_match_reason": "",
+                        "last_change_check": "2026-10-13T11:21:32-07:00"
                     },
                     "candidates": [
                         {
@@ -1185,17 +1407,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T17:53:19-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "796a0894de69642144c2ce2279b77b9744b5cd239b52ddaac938cbdc6f1448f2",
             "link_url_status": {
                 "https://code.wvlegislature.gov/36B-3-108/": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T17:53:19-07:00"
+                    "checked_at": "2026-10-13T11:24:25-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "This source was filed under subjects its own text had never been checked against. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: W. Va. Code \u00a7 36B-3-108. No cited section addresses meetings/member_participation, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-10-02T17:55:14-07:00",
             "admission_rejected_by": "auto_split",
@@ -1225,7 +1445,7 @@
             "citation": "W. Va. Code \u00a7 36B-3-102(a)(11)",
             "url": "https://code.wvlegislature.gov/36B-3-102/",
             "last_verified": "2026-10-06T22:58:49-07:00",
-            "last_change_check": "2026-10-06T22:58:49-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "cfe60e695c1df7687ade2f16d956426dca2a3f3508fb823e9c863a07a7a853ff",
             "notes": "Section 36B-3-102(a)(11) lets the association levy reasonable fines for violations of the declaration, bylaws, rules and regulations only 'after notice and an opportunity to be heard.' The retrieved text sets no procedural specifics. It has no minimum notice period (such as ten days), no required hearing contents, and no written-decision requirement. For that reason I rated it 'partial'. The retrieved text of the official wvlegislature.gov page was a partial excerpt, and the findlaw page showed the same (a)(11) language. I did not retrieve any other West Virginia section that sets more detailed fine-hearing procedures. I did not verify whether Chapter 31E (nonprofit corporations) or an association's own governing documents add detail.",
@@ -1251,7 +1471,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T17:51:03-07:00",
                         "verified_url": "https://code.wvlegislature.gov/36B-3-102/",
-                        "content_hash": "cfe60e695c1df7687ade2f16d956426dca2a3f3508fb823e9c863a07a7a853ff",
+                        "content_hash": "2a1e56a6905db261e77258c2277cc999ea5563c77c9bb4132e759d26f3ac9bd3",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "W. Va. Code \u00a7 36B-3-102(a)(11)",
@@ -1260,11 +1480,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 3130,
-                        "excerpt_opening": "\u00a736B-3-102. Powers of unit owners' association. (a) Except as provided in subsection (b), and subject to the provisions of the declaration, the association, even if unincorporated, may:(1) Adopt and amend bylaws and rules and regulations;(2) Adopt and amend budgets for revenues, expenditures, and reserves and collect assessments for common expenses from unit owners;(3) Hire and discharge managing ",
+                        "excerpt_chars": 3149,
+                        "excerpt_opening": "\u00a736B-3-102. Powers of unit owners' association. (a) Except as provided in subsection (b), and subject to the provisions of the declaration, the association, even if unincorporated, may: (1) Adopt and amend bylaws and rules and regulations; (2) Adopt and amend budgets for revenues, expenditures, and reserves and collect assessments for common expenses from unit owners; (3) Hire and discharge managi",
                         "topic_match": "uncertain",
                         "topic_match_reason": "",
-                        "last_change_check": "2026-10-06T22:55:52-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "2a1e56a6905db261e77258c2277cc999ea5563c77c9bb4132e759d26f3ac9bd3"
+                        }
                     },
                     "candidates": [
                         {
@@ -1290,7 +1517,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T17:51:12-07:00",
                         "verified_url": "https://code.wvlegislature.gov/36B-3-102/",
-                        "content_hash": "cfe60e695c1df7687ade2f16d956426dca2a3f3508fb823e9c863a07a7a853ff",
+                        "content_hash": "2a1e56a6905db261e77258c2277cc999ea5563c77c9bb4132e759d26f3ac9bd3",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "W. Va. Code \u00a7 36B-3-102(a)(11) (Powers of unit owners' association)",
@@ -1299,11 +1526,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 3130,
-                        "excerpt_opening": "\u00a736B-3-102. Powers of unit owners' association. (a) Except as provided in subsection (b), and subject to the provisions of the declaration, the association, even if unincorporated, may:(1) Adopt and amend bylaws and rules and regulations;(2) Adopt and amend budgets for revenues, expenditures, and reserves and collect assessments for common expenses from unit owners;(3) Hire and discharge managing ",
+                        "excerpt_chars": 3149,
+                        "excerpt_opening": "\u00a736B-3-102. Powers of unit owners' association. (a) Except as provided in subsection (b), and subject to the provisions of the declaration, the association, even if unincorporated, may: (1) Adopt and amend bylaws and rules and regulations; (2) Adopt and amend budgets for revenues, expenditures, and reserves and collect assessments for common expenses from unit owners; (3) Hire and discharge managi",
                         "topic_match": "uncertain",
                         "topic_match_reason": "The fetched text is cut off after subsection (a)(8), so (a)(11) cannot be seen. The visible items (1)-(8) cover general powers such as rulemaking, budgets and contracts, and say nothing about fine amounts. In the full W. Va. Code \u00a7 36B-3-102(a), the power to impose charges for late payment and to le",
-                        "last_change_check": "2026-10-06T22:55:52-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "2a1e56a6905db261e77258c2277cc999ea5563c77c9bb4132e759d26f3ac9bd3"
+                        }
                     },
                     "candidates": [
                         {
@@ -1318,17 +1552,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T22:55:52-07:00",
-            "link_content_hash": "cfe60e695c1df7687ade2f16d956426dca2a3f3508fb823e9c863a07a7a853ff",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "2a1e56a6905db261e77258c2277cc999ea5563c77c9bb4132e759d26f3ac9bd3",
             "link_url_status": {
                 "https://code.wvlegislature.gov/36B-3-102/": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T22:56:05-07:00"
+                    "checked_at": "2026-10-13T11:24:25-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1351,13 +1583,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://code.wvlegislature.gov/36B-3-102/": {
+                    "36B-3-102": {
+                        "checked_at": "2026-10-13T11:24:25-07:00",
+                        "version": 1,
+                        "token": "36B-3-102",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:56:47-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of the section appears on the page, with source notes for 1980, 1984, 1986, and 2011 bills; no effective-date split is shown.",
+                        "notes": "The page prints the full text of \u00a7 36B-3-102, including subsection (a)(11) on late-payment charges and fines.",
+                        "status": "located",
+                        "start_quote": "\u00a736B-3-102. Powers of unit owners' association. (a) Except as provided in subsection (b),",
+                        "end_quote": "the limitations imposed on the power of the association to deal with other persons."
+                    }
+                }
+            }
         },
         {
             "citation": "W. Va. Code \u00a7 31E-8-831 (West Virginia Nonprofit Corporation Act), Standards of liability for directors",
             "url": "https://code.wvlegislature.gov/31E-8-831/",
             "last_verified": "2026-10-06T22:58:49-07:00",
-            "last_change_check": "2026-10-06T22:58:49-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "235ef1de4944251cc255916d2417524d5c92af1d54389154861605178e2c5e1c",
             "notes": "Section 31E-8-831 is the nonprofit-corporation liability standard. A director is not liable for a decision or failure to act unless the claimant shows bad faith, a decision not reasonably believed to be in the corporation's best interests, or a decision made without being adequately informed. The claimant can also show a lack of objectivity or independence, a sustained failure of oversight, or receipt of an improper financial benefit or other breach of the duty to deal fairly. The claimant also carries the burden on harm and causation. This works as a statutory business-judgment-type protection, and it lists its limits, but it does not use the term 'business judgment rule'. It applies to HOAs organized as West Virginia nonprofit corporations. The companion conduct standard is \u00a7 31E-8-830 (https://code.wvlegislature.gov/31E-8-830/): good faith, reasonable belief in the corporation's best interests, and the care a person in a like position would reasonably believe appropriate. For common interest communities under the Uniform Common Interest Ownership Act, \u00a7 36B-3-103 (https://code.wvlegislature.gov/36B-3-103/) sets the care standard. Declarant-appointed board members owe the care required of fiduciaries, and elected members owe ordinary and reasonable care. I did not retrieve the full text of \u00a7 36B-3-103, and it has no business judgment provision. The Justia alternate is the 2012 version, so it may be outdated. The official page was retrieved only as partial text, with subsection (c) and other parts not displayed.",
@@ -1382,7 +1631,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T17:55:59-07:00",
                         "verified_url": "https://code.wvlegislature.gov/31E-8-831/",
-                        "content_hash": "235ef1de4944251cc255916d2417524d5c92af1d54389154861605178e2c5e1c",
+                        "content_hash": "1f55834a3fd85eb5225a04fbdbe45abbfc3aabdc4903148dc8f5f729425ed99f",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "W. Va. Code \u00a7 31E-8-831 (Standards of liability for directors), West Virginia Nonprofit Corporation Act",
@@ -1391,11 +1640,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 3715,
-                        "excerpt_opening": "\u00a731E-8-831. Standards of liability for directors. (a) A director is not liable to the corporation or its members for any decision to take or not to take action, or any failure to take any action, as a director, unless the party asserting liability in a proceeding establishes that:(1) Any provision in the articles of incorporation authorized by subdivision (4), subsection (b), section two hundred t",
+                        "excerpt_chars": 3729,
+                        "excerpt_opening": "\u00a731E-8-831. Standards of liability for directors. (a) A director is not liable to the corporation or its members for any decision to take or not to take action, or any failure to take any action, as a director, unless the party asserting liability in a proceeding establishes that: (1) Any provision in the articles of incorporation authorized by subdivision (4), subsection (b), section two hundred ",
                         "topic_match": "yes",
                         "topic_match_reason": "The fetched section sets the standard of liability for directors, shielding them from liability for decisions made in good faith, on a reasonable belief about the corporation's best interests, and with adequate information. It also lists the limits: bad faith, uninformed decisions, and lack of objec",
-                        "last_change_check": "2026-10-06T22:55:52-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "1f55834a3fd85eb5225a04fbdbe45abbfc3aabdc4903148dc8f5f729425ed99f"
+                        }
                     },
                     "candidates": [
                         {
@@ -1421,7 +1677,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T17:52:18-07:00",
                         "verified_url": "https://code.wvlegislature.gov/31E-8-831/",
-                        "content_hash": "235ef1de4944251cc255916d2417524d5c92af1d54389154861605178e2c5e1c",
+                        "content_hash": "1f55834a3fd85eb5225a04fbdbe45abbfc3aabdc4903148dc8f5f729425ed99f",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "W. Va. Code \u00a7 31E-8-831 (West Virginia Nonprofit Corporation Act, Standards of liability for directors)",
@@ -1430,11 +1686,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 3715,
-                        "excerpt_opening": "\u00a731E-8-831. Standards of liability for directors. (a) A director is not liable to the corporation or its members for any decision to take or not to take action, or any failure to take any action, as a director, unless the party asserting liability in a proceeding establishes that:(1) Any provision in the articles of incorporation authorized by subdivision (4), subsection (b), section two hundred t",
+                        "excerpt_chars": 3729,
+                        "excerpt_opening": "\u00a731E-8-831. Standards of liability for directors. (a) A director is not liable to the corporation or its members for any decision to take or not to take action, or any failure to take any action, as a director, unless the party asserting liability in a proceeding establishes that: (1) Any provision in the articles of incorporation authorized by subdivision (4), subsection (b), section two hundred ",
                         "topic_match": "yes",
                         "topic_match_reason": "The fetched section sets out the standards under which a nonprofit director can be held liable to the corporation or its members, which directly addresses personal liability exposure for HOA directors. It does not mention D&O insurance, but personal liability risk is the core of the topic.",
-                        "last_change_check": "2026-10-06T22:55:52-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "1f55834a3fd85eb5225a04fbdbe45abbfc3aabdc4903148dc8f5f729425ed99f"
+                        }
                     },
                     "candidates": [
                         {
@@ -1449,17 +1712,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T22:55:52-07:00",
-            "link_content_hash": "235ef1de4944251cc255916d2417524d5c92af1d54389154861605178e2c5e1c",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "1f55834a3fd85eb5225a04fbdbe45abbfc3aabdc4903148dc8f5f729425ed99f",
             "link_url_status": {
                 "https://code.wvlegislature.gov/31E-8-831/": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T22:56:07-07:00"
+                    "checked_at": "2026-10-13T11:24:26-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1485,13 +1746,30 @@
             },
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://code.wvlegislature.gov/31E-8-831/": {
+                    "31E-8-831": {
+                        "checked_at": "2026-10-13T11:24:26-07:00",
+                        "version": 1,
+                        "token": "31E-8-831",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:56:53-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of the section is printed on the page, with no effective-date variants, so it is the version in force on October 13, 2026.",
+                        "notes": "The page prints the full operative text of \u00a7 31E-8-831 (subsections (a) through (c)) followed by navigation and bill-history material, which is excluded from the quotes.",
+                        "status": "located",
+                        "start_quote": "\u00a731E-8-831. Standards of liability for directors. (a) A director is not liable to the corporation",
+                        "end_quote": "entitled under another provision of this code or the United States code."
+                    }
+                }
+            }
         },
         {
             "citation": "W. Va. Code \u00a7 31E-8-830 (Standards of conduct for directors), West Virginia Nonprofit Corporation Act",
             "url": "https://code.wvlegislature.gov/31E-8-830/",
             "last_verified": "2026-10-06T22:58:49-07:00",
-            "last_change_check": "2026-10-06T22:58:49-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "1c05e70fb61db95b86c3e4a9db31bd31cb43ab726e22671e1e720fbd53ae5b02",
             "notes": "The retrieved page for subsection (b) says directors, when becoming informed for decision-making or oversight, must act with the care a person in a like position would reasonably believe appropriate. Subsections (c) and (d) let a director without knowledge making reliance unwarranted rely on delegates and on information, opinions, reports or financial statements. Subsection (e), shown on the FindLaw copy, lists the permitted sources: reliable officers or employees, legal counsel and accountants, and board committees. This applies to HOAs organized as West Virginia nonprofit corporations. For associations under the Uniform Common Interest Ownership Act, \u00a7 36B-3-103 (https://code.wvlegislature.gov/36B-3-103/) sets only a general standard of care. It requires fiduciary care for declarant-appointed board members and ordinary and reasonable care for elected members. It has no express investigation or reliance language. I did not retrieve the full text of \u00a7 31E-8-830(a), and I did not verify that the FindLaw copy is current.",
@@ -1515,7 +1793,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T17:56:42-07:00",
                         "verified_url": "https://code.wvlegislature.gov/31E-8-830/",
-                        "content_hash": "1c05e70fb61db95b86c3e4a9db31bd31cb43ab726e22671e1e720fbd53ae5b02",
+                        "content_hash": "49dfbea82afa40c5fa460b9b3bfcc8f66725e140627307817e481e003c323324",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "W. Va. Code \u00a7 31E-8-830 (West Virginia Nonprofit Corporation Act, Standards of conduct for directors)",
@@ -1524,11 +1802,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 118,
-                        "excerpt_opening": "\u00a731E-8-830. Standards of conduct for directors. Next\u00a731E-8-831. Standards of liability for directors. Loading Articles",
+                        "excerpt_chars": 2143,
+                        "excerpt_opening": "\u00a731E-8-830. Standards of conduct for directors. (a) Each member of the board of directors, when discharging the duties of a director, shall act: (1) In good faith; and (2) in a manner the director reasonably believes to be in the best interests of the corporation. (b) The members of the board of directors or a committee of the board, when becoming informed in connection with their decision-making ",
                         "topic_match": "uncertain",
                         "topic_match_reason": "The fetched text contains only the section heading 'Standards of conduct for directors' (with navigation and a loading message), not the statutory text. The title suggests the section covers director conduct, which typically includes acting with care and making informed decisions, but the fetched co",
-                        "last_change_check": "2026-10-06T22:55:52-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "49dfbea82afa40c5fa460b9b3bfcc8f66725e140627307817e481e003c323324"
+                        }
                     },
                     "candidates": [
                         {
@@ -1543,17 +1828,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T22:55:52-07:00",
-            "link_content_hash": "1c05e70fb61db95b86c3e4a9db31bd31cb43ab726e22671e1e720fbd53ae5b02",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "49dfbea82afa40c5fa460b9b3bfcc8f66725e140627307817e481e003c323324",
             "link_url_status": {
                 "https://code.wvlegislature.gov/31E-8-830/": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T22:56:08-07:00"
+                    "checked_at": "2026-10-13T11:24:28-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1575,13 +1858,30 @@
             },
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://code.wvlegislature.gov/31E-8-830/": {
+                    "31E-8-830": {
+                        "checked_at": "2026-10-13T11:24:28-07:00",
+                        "version": 1,
+                        "token": "31E-8-830",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:56:59-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 31E-8-830 is printed on the page (from the 2002 HB2899 enactment), so it is the version in force on October 13, 2026 as shown.",
+                        "notes": "The page prints the full operative text of \u00a7 31E-8-830, including subsections (a) through (e).",
+                        "status": "located",
+                        "start_quote": "\u00a731E-8-830. Standards of conduct for directors. (a) Each member of the board of directors,",
+                        "end_quote": "member if the director reasonably believes the committee merits confidence."
+                    }
+                }
+            }
         },
         {
             "citation": "W. Va. Code \u00a7 31E-8-860 (West Virginia Nonprofit Corporation Act, Directors' conflicting interest transactions)",
             "url": "https://code.wvlegislature.gov/31E-8-860/",
             "last_verified": "2026-10-06T22:58:49-07:00",
-            "last_change_check": "2026-10-06T22:58:49-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "ef3d7419c5aece21666f5acfc7c66ddbe0be6cba19f535b7a5c41306f5f97d43",
             "notes": "This is the official WV Legislature page for the section. It applies to incorporated nonprofit associations, which includes HOAs organized under Chapter 31E. It is a safe-harbor rule, not an outright ban on self-dealing. A contract between the corporation and a director or officer, or an entity in which one has a financial interest, is not void or voidable solely for that reason. This holds if the material facts are disclosed and a majority of disinterested directors approves, or the members approve, or the transaction is fair to the corporation. I retrieved only part of the page text, so subsection (b) onward is not confirmed. The related provision \u00a7 36B-3-103(a), in the Uniform Common Interest Ownership Act, sets the standard of care for executive board members and officers. It requires fiduciary care for declarant-appointed members and ordinary and reasonable care for owner-elected members. It has no express conflict-of-interest or self-dealing rule in the text I retrieved. Whether UCIOA applies depends on the community's creation date and form. I did not retrieve the WV Code section on the Nonprofit Corporation Act's general director standards of conduct (\u00a7 31E-8-830).",
@@ -1606,7 +1906,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T17:57:00-07:00",
                         "verified_url": "https://code.wvlegislature.gov/31E-8-860/",
-                        "content_hash": "ef3d7419c5aece21666f5acfc7c66ddbe0be6cba19f535b7a5c41306f5f97d43",
+                        "content_hash": "f672d2c2e00a02707e41db916db6882bbb705681e36ff1ab91fd0bcb6b951650",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "W. Va. Code \u00a7 31E-8-860 (West Virginia Nonprofit Corporation Act, Directors' conflicting interest transactions)",
@@ -1615,11 +1915,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 112,
-                        "excerpt_opening": "\u00a731E-8-860. Directors' conflicting interest transactions. Next\u00a731E-10-1001. Authority to amend. Loading Articles",
+                        "excerpt_chars": 1785,
+                        "excerpt_opening": "\u00a731E-8-860. Directors' conflicting interest transactions. (a) No contract or transaction between a corporation and one or more of its directors or officers, or between a corporation and any other corporation, partnership, association, or other organization in which one or more of its directors or officers are directors or officers, or have a financial interest, is void or voidable solely for this ",
                         "topic_match": "uncertain",
                         "topic_match_reason": "The fetched text contains only the heading '\u00a731E-8-860. Directors' conflicting interest transactions' with no substantive content (the rest is navigation text). The title suggests the section concerns conflict-of-interest and self-dealing, but the body is missing, so this cannot be confirmed.",
-                        "last_change_check": "2026-10-06T22:55:52-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "f672d2c2e00a02707e41db916db6882bbb705681e36ff1ab91fd0bcb6b951650"
+                        }
                     },
                     "candidates": [
                         {
@@ -1634,17 +1941,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T22:55:52-07:00",
-            "link_content_hash": "ef3d7419c5aece21666f5acfc7c66ddbe0be6cba19f535b7a5c41306f5f97d43",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "f672d2c2e00a02707e41db916db6882bbb705681e36ff1ab91fd0bcb6b951650",
             "link_url_status": {
                 "https://code.wvlegislature.gov/31E-8-860/": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T22:56:09-07:00"
+                    "checked_at": "2026-10-13T11:24:29-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1669,13 +1974,30 @@
             },
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://code.wvlegislature.gov/31E-8-860/": {
+                    "31E-8-860": {
+                        "checked_at": "2026-10-13T11:24:29-07:00",
+                        "version": 1,
+                        "token": "31E-8-860",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:57:04-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "The page prints a single version of \u00a731E-8-860, tied to the 2002 Regular Session (HB2899), with no alternate effective-date text.",
+                        "notes": "The full operative text of \u00a731E-8-860, including subsections (a) and (b), appears on the page, so the section is found.",
+                        "status": "located",
+                        "start_quote": "\u00a731E-8-860. Directors' conflicting interest transactions. (a) No contract or transaction between a corporation",
+                        "end_quote": "or of a committee which authorizes the contract or transaction."
+                    }
+                }
+            }
         },
         {
             "citation": "W. Va. Code \u00a7 36B-3-103 (Uniform Common Interest Ownership Act, Executive board members and officers)",
             "url": "https://code.wvlegislature.gov/36B-3-103/",
             "last_verified": "2026-10-06T22:58:49-07:00",
-            "last_change_check": "2026-10-06T22:58:49-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "6b48a57c2c3ecc18c1957298ad7c49ed7c7eed0dace9c389225b2aeb585e8b52",
             "notes": "Subsection (a) says officers and executive board members must exercise 'ordinary and reasonable care' if elected by the unit owners. If the declarant appointed them, they must exercise the care required of fiduciaries of the unit owners. The retrieved page text did not show the subsection label for this sentence. The Act may apply only in part to older communities. I did not retrieve the applicability provision, so that is unverified. If the HOA is incorporated as a nonprofit, W. Va. Code \u00a7 31E-8-830 (https://code.wvlegislature.gov/31E-8-830/) also applies. Subsection (b) of that section sets the duty of care as the care a person in a like position would reasonably believe appropriate under similar circumstances. Subsection (a) adds the duties of good faith and reasonable belief in the corporation's best interests. That section would be the better fit if the user wants the general nonprofit-director standard.",
@@ -1701,7 +2023,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T17:52:31-07:00",
                         "verified_url": "https://code.wvlegislature.gov/36B-3-103/",
-                        "content_hash": "6b48a57c2c3ecc18c1957298ad7c49ed7c7eed0dace9c389225b2aeb585e8b52",
+                        "content_hash": "f51914f77ba37d1ddb372176af26e750815a2ea3e7778b70137aad84fdad4537",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "W. Va. Code \u00a7 36B-3-103 (Uniform Common Interest Ownership Act, Executive board members and officers)",
@@ -1710,11 +2032,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 3999,
+                        "excerpt_chars": 4000,
                         "excerpt_opening": "\u00a736B-3-103. Executive board members and officers. (a) Except as provided in the declaration, the bylaws, subsection (b), or other provisions of this chapter, the executive board may act in all instances on behalf of the association. In the performance of their duties, the officers and members of the executive board are required to exercise (i) if appointed by the declarant, the care required of fi",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 36B-3-103(a) sets the standard of care for executive board members and officers: fiduciary care for declarant-appointed members and ordinary and reasonable care for owner-elected members. This is the director duty of care standard.",
-                        "last_change_check": "2026-10-06T22:55:52-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "900a35669e4b25cf15d62d6e57e883e4640a792dfe40a09dbb25f5756da11fff"
+                        }
                     },
                     "candidates": [
                         {
@@ -1739,7 +2068,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T17:55:00-07:00",
                         "verified_url": "https://code.wvlegislature.gov/36B-3-103/",
-                        "content_hash": "6b48a57c2c3ecc18c1957298ad7c49ed7c7eed0dace9c389225b2aeb585e8b52",
+                        "content_hash": "f51914f77ba37d1ddb372176af26e750815a2ea3e7778b70137aad84fdad4537",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "W. Va. Code \u00a7 36B-3-103",
@@ -1748,11 +2077,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 3999,
+                        "excerpt_chars": 4000,
                         "excerpt_opening": "\u00a736B-3-103. Executive board members and officers. (a) Except as provided in the declaration, the bylaws, subsection (b), or other provisions of this chapter, the executive board may act in all instances on behalf of the association. In the performance of their duties, the officers and members of the executive board are required to exercise (i) if appointed by the declarant, the care required of fi",
                         "topic_match": "yes",
                         "topic_match_reason": "Subsection (c) of the fetched section covers the budget process: the board adopts a budget, gives owners a summary, and holds a ratification meeting where a majority of all owners can reject it. This bears on annual assessment procedures and member-vote triggers, though it sets no dues-increase perc",
-                        "last_change_check": "2026-10-06T22:55:52-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "900a35669e4b25cf15d62d6e57e883e4640a792dfe40a09dbb25f5756da11fff"
+                        }
                     },
                     "candidates": []
                 },
@@ -1769,7 +2105,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T17:55:00-07:00",
                         "verified_url": "https://code.wvlegislature.gov/36B-3-103/",
-                        "content_hash": "6b48a57c2c3ecc18c1957298ad7c49ed7c7eed0dace9c389225b2aeb585e8b52",
+                        "content_hash": "f51914f77ba37d1ddb372176af26e750815a2ea3e7778b70137aad84fdad4537",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "W. Va. Code \u00a7 36B-3-103",
@@ -1778,28 +2114,33 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 3999,
+                        "excerpt_chars": 4000,
                         "excerpt_opening": "\u00a736B-3-103. Executive board members and officers. (a) Except as provided in the declaration, the bylaws, subsection (b), or other provisions of this chapter, the executive board may act in all instances on behalf of the association. In the performance of their duties, the officers and members of the executive board are required to exercise (i) if appointed by the declarant, the care required of fi",
                         "topic_match": "yes",
                         "topic_match_reason": "Subsection (c) requires the executive board to send all unit owners a budget summary within thirty days of adopting a proposed budget and to set a ratification meeting 14-30 days after mailing. This is a required disclosure with a deadline, so it fits the general disclosures topic, though the rest o",
-                        "last_change_check": "2026-10-06T22:55:52-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "900a35669e4b25cf15d62d6e57e883e4640a792dfe40a09dbb25f5756da11fff"
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T22:55:52-07:00",
-            "link_content_hash": "6b48a57c2c3ecc18c1957298ad7c49ed7c7eed0dace9c389225b2aeb585e8b52",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "f51914f77ba37d1ddb372176af26e750815a2ea3e7778b70137aad84fdad4537",
             "link_url_status": {
                 "https://code.wvlegislature.gov/36B-3-103/": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T22:56:09-07:00"
+                    "checked_at": "2026-10-13T11:24:29-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1822,13 +2163,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://code.wvlegislature.gov/36B-3-103/": {
+                    "36B-3-103": {
+                        "checked_at": "2026-10-13T11:24:29-07:00",
+                        "version": 1,
+                        "token": "36B-3-103",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:57:08-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of the section is printed on the page, so it is the version in force on October 13, 2026.",
+                        "notes": "The page prints the full text of \u00a7 36B-3-103 (subsections (a) through (g)); the bill history and signed-bill lists after it are not part of the section.",
+                        "status": "located",
+                        "start_quote": "\u00a736B-3-103. Executive board members and officers. (a) Except as provided in the declaration,",
+                        "end_quote": "with or without cause, other than a member appointed by the declarant."
+                    }
+                }
+            }
         },
         {
             "citation": "W. Va. Code \u00a7 36B-3-118 (Association records)",
             "url": "https://code.wvlegislature.gov/pdf/36b-3-118/",
             "last_verified": "2026-10-06T22:58:49-07:00",
-            "last_change_check": "2026-10-06T22:58:49-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "84a22eb7eb219c9da4a255da720c6e4cc8e9175c51caa85d89a50bb1915fa334",
             "notes": "The section requires the association to keep financial records detailed enough to comply with \u00a7 4-109. It also says all financial and other records must be reasonably available for examination by any unit owner and the owner's authorized agents. Minutes are not named, so they are covered only as 'other records'. The pages I retrieved show no express duty to keep minutes, no retention period and no deadline for providing copies. \u00a7 36B-3-108 (Meetings), the only other section I retrieved, appeared in the results only as notice and meeting-timing text. I did not find any minutes requirement in it, but I did not retrieve its full text. The Justia page is the 2021 edition of the same section, not the current code.",
@@ -1853,7 +2211,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T17:53:04-07:00",
                         "verified_url": "https://code.wvlegislature.gov/pdf/36b-3-118/",
-                        "content_hash": "e97f1a22cc18a08598a41af27bfe9c9c2246fd767365725886385938b96ca423",
+                        "content_hash": "0b9d73404cbdc0e2bb5b8b8ac99752cebe4c9e555efecca12502267d8a20e015",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "W. Va. Code \u00a7 36B-3-118 (Association records)",
@@ -1866,7 +2224,7 @@
                         "excerpt_opening": "\u00a736B-3-118. Association records. W V Le g is la tu re The association shall keep financial records sufficiently detailed to enable the association to comply with section 4-109. All financial and other records must be made reasonably available for examination by any unit owner and his authorized agents. October 3, 2026 Page 1 of 1 \u00a736b-3-118",
                         "topic_match": "uncertain",
                         "topic_match_reason": "The section requires keeping financial records and making \"all financial and other records\" reasonably available for owner examination. That could cover minutes by implication, but it never mentions minutes or a duty to record meetings, so it only partly addresses the topic.",
-                        "last_change_check": "2026-10-06T22:55:52-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00"
                     },
                     "candidates": [
                         {
@@ -1881,17 +2239,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T22:55:52-07:00",
-            "link_content_hash": "e97f1a22cc18a08598a41af27bfe9c9c2246fd767365725886385938b96ca423",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "0b9d73404cbdc0e2bb5b8b8ac99752cebe4c9e555efecca12502267d8a20e015",
             "link_url_status": {
                 "https://code.wvlegislature.gov/pdf/36b-3-118/": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T22:56:11-07:00"
+                    "checked_at": "2026-10-13T11:24:30-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1910,13 +2266,28 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://code.wvlegislature.gov/pdf/36b-3-118/": {
+                    "36B-3-118": {
+                        "version": 1,
+                        "token": "36B-3-118",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T11:18:21-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of the section is printed, and the page is dated October 13, 2026, so that version is treated as in force.",
+                        "notes": "The heading line is separated from the body by stray garbled letters, so the start quote begins at the operative text rather than the heading.",
+                        "status": "unverified",
+                        "retry_after": "2027-01-11T10:18:16-08:00"
+                    }
+                }
+            }
         },
         {
             "citation": "W. Va. Code \u00a7 31E-7-708(e)-(g) (West Virginia Nonprofit Corporation Act, conduct of member meetings; remote communication)",
             "url": "https://code.wvlegislature.gov/31E-7-708/",
             "last_verified": "2026-10-06T22:58:49-07:00",
-            "last_change_check": "2026-10-06T22:58:49-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "12f2c3ad363e29540fbad77e4bc1d0b08d1d5a241b9a8e72410fb656493df9a8",
             "notes": "The retrieved text of the UCIOA meetings section, W. Va. Code \u00a7 36B-3-108, says nothing about virtual or hybrid meetings. It requires annual and special meetings and 10-60 days' mailed or hand-delivered notice stating the time and place. I did not retrieve every UCIOA section, so I can't say no other UCIOA section covers this. Remote participation appears in the Nonprofit Corporation Act, which applies only if the HOA is incorporated as a nonprofit. Under \u00a7 31E-7-708(e)-(g), members may participate remotely if the board authorizes it and adopts guidelines. Remote participants are deemed present and may vote if the corporation has reasonable measures to verify that each participant is a member or proxy. Those measures must also give a reasonable opportunity to participate, vote, and read or hear the proceedings substantially concurrently. Unless the articles or bylaws prohibit it, the board may hold a meeting solely by remote communication. Section 31E-7-705(f) separately lets members take part by any means that lets all participants hear each other simultaneously, unless the articles or bylaws provide otherwise. Participants are then deemed present in person. The search results do not address hybrid meetings specifically or board-meeting rules. An unincorporated association governed only by UCIOA has no express statutory authority in the pages I retrieved, so bylaws govern.",
@@ -1941,7 +2312,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T17:57:18-07:00",
                         "verified_url": "https://code.wvlegislature.gov/31E-7-708/",
-                        "content_hash": "12f2c3ad363e29540fbad77e4bc1d0b08d1d5a241b9a8e72410fb656493df9a8",
+                        "content_hash": "76932726814f4c4a4253df497dfd9176eeab60246dd1a516be82aad5eacce14c",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "W. Va. Code \u00a7 31E-7-708(e)-(g) (West Virginia Nonprofit Corporation Act, Conduct of the meeting)",
@@ -1950,11 +2321,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 2198,
-                        "excerpt_opening": "\u00a731E-7-708. Conduct of the meeting (a) At each meeting of members, a chair must preside. The chair is to be appointed as provided in the bylaws or, in the absence of a provision in the bylaws, by the board of directors.(b) The chairperson, unless the articles of incorporation or bylaws provide otherwise, shall determine the order of business and has the authority to establish rules for the conduct",
+                        "excerpt_chars": 2207,
+                        "excerpt_opening": "\u00a731E-7-708. Conduct of the meeting (a) At each meeting of members, a chair must preside. The chair is to be appointed as provided in the bylaws or, in the absence of a provision in the bylaws, by the board of directors. (b) The chairperson, unless the articles of incorporation or bylaws provide otherwise, shall determine the order of business and has the authority to establish rules for the conduc",
                         "topic_match": "yes",
                         "topic_match_reason": "Subsection (e) of the fetched section lets members participate in meetings by remote communication if the board authorizes it, subject to board-adopted guidelines. That directly addresses virtual and hybrid meetings. The text cuts off at (f), but the cited subsections clearly concern remote particip",
-                        "last_change_check": "2026-10-06T22:55:52-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "76932726814f4c4a4253df497dfd9176eeab60246dd1a516be82aad5eacce14c"
+                        }
                     },
                     "candidates": [
                         {
@@ -1969,17 +2347,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T22:55:52-07:00",
-            "link_content_hash": "12f2c3ad363e29540fbad77e4bc1d0b08d1d5a241b9a8e72410fb656493df9a8",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "76932726814f4c4a4253df497dfd9176eeab60246dd1a516be82aad5eacce14c",
             "link_url_status": {
                 "https://code.wvlegislature.gov/31E-7-708/": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T22:56:13-07:00"
+                    "checked_at": "2026-10-13T11:24:32-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2001,13 +2377,30 @@
             },
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://code.wvlegislature.gov/31E-7-708/": {
+                    "31E-7-708": {
+                        "checked_at": "2026-10-13T11:24:32-07:00",
+                        "version": 1,
+                        "token": "31E-7-708",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:57:22-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 31E-7-708 is printed on the page, so it is the version in force on October 13, 2026.",
+                        "notes": "The page prints the full text of \u00a7 31E-7-708 with subsections (a) through (h), and the quotes span its opening and closing language.",
+                        "status": "located",
+                        "start_quote": "\u00a731E-7-708. Conduct of the meeting (a) At each meeting of members, a chair must preside.",
+                        "end_quote": "apply to all such member meetings held on or after March 1, 2020."
+                    }
+                }
+            }
         },
         {
             "citation": "W. Va. Code \u00a7 36B-3-102(a)(1) (Powers of unit owners' association)",
             "url": "https://code.wvlegislature.gov/36B-3-102/",
             "last_verified": "2026-10-06T22:58:49-07:00",
-            "last_change_check": "2026-10-06T22:58:49-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "cfe60e695c1df7687ade2f16d956426dca2a3f3508fb823e9c863a07a7a853ff",
             "notes": "The retrieved text of \u00a7 36B-3-102(a)(1) says the association, subject to the declaration, may adopt and amend bylaws and rules and regulations. That is the authority to adopt and amend rules. The pages I retrieved show no procedural requirements for doing so. They show no advance notice period, no open-meeting requirement, and no owner petition to reverse a rule. The procedure is therefore left to the declaration and bylaws. Section 36B-3-103(a) lets the executive board act for the association except as the declaration, bylaws or the Act provide otherwise. I did not retrieve the full text of \u00a7 36B-3-103, so that point comes from a search snippet. I did not find a more specific West Virginia section on rule-adoption procedure.",
@@ -2032,7 +2425,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T17:54:14-07:00",
                         "verified_url": "https://code.wvlegislature.gov/36B-3-102/",
-                        "content_hash": "cfe60e695c1df7687ade2f16d956426dca2a3f3508fb823e9c863a07a7a853ff",
+                        "content_hash": "2a1e56a6905db261e77258c2277cc999ea5563c77c9bb4132e759d26f3ac9bd3",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "W. Va. Code \u00a7 36B-3-102(a)(1) (Powers of unit owners' association)",
@@ -2041,11 +2434,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 3130,
-                        "excerpt_opening": "\u00a736B-3-102. Powers of unit owners' association. (a) Except as provided in subsection (b), and subject to the provisions of the declaration, the association, even if unincorporated, may:(1) Adopt and amend bylaws and rules and regulations;(2) Adopt and amend budgets for revenues, expenditures, and reserves and collect assessments for common expenses from unit owners;(3) Hire and discharge managing ",
+                        "excerpt_chars": 3149,
+                        "excerpt_opening": "\u00a736B-3-102. Powers of unit owners' association. (a) Except as provided in subsection (b), and subject to the provisions of the declaration, the association, even if unincorporated, may: (1) Adopt and amend bylaws and rules and regulations; (2) Adopt and amend budgets for revenues, expenditures, and reserves and collect assessments for common expenses from unit owners; (3) Hire and discharge managi",
                         "topic_match": "uncertain",
                         "topic_match_reason": "Section 36B-3-102(a)(1) confirms the association may adopt and amend bylaws and rules and regulations, so it touches the power to amend rules. But it sets out no procedural requirements (notice, voting, approval thresholds), which is what the topic asks for. It is only a partial match.",
-                        "last_change_check": "2026-10-06T22:55:52-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "2a1e56a6905db261e77258c2277cc999ea5563c77c9bb4132e759d26f3ac9bd3"
+                        }
                     },
                     "candidates": [
                         {
@@ -2060,17 +2460,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T22:55:52-07:00",
-            "link_content_hash": "cfe60e695c1df7687ade2f16d956426dca2a3f3508fb823e9c863a07a7a853ff",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "2a1e56a6905db261e77258c2277cc999ea5563c77c9bb4132e759d26f3ac9bd3",
             "link_url_status": {
                 "https://code.wvlegislature.gov/36B-3-102/": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T22:56:13-07:00"
+                    "checked_at": "2026-10-13T11:24:32-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2089,13 +2487,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://code.wvlegislature.gov/36B-3-102/": {
+                    "36B-3-102": {
+                        "checked_at": "2026-10-13T11:24:32-07:00",
+                        "version": 1,
+                        "token": "36B-3-102",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:57:26-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "The page shows a single version of \u00a736B-3-102 with no separate effective-date text; the bill history lists amendments in 2011, 1986, 1984, and 1980. The printed text is taken as the version in force on October 13, 2026.",
+                        "notes": "The page prints the full operative text of \u00a736B-3-102, including subsections (a)(1) through (a)(18) and (b).",
+                        "status": "located",
+                        "start_quote": "\u00a736B-3-102. Powers of unit owners' association. (a) Except as provided in subsection (b), and subject to the provisions of the declaration,",
+                        "end_quote": "limitations imposed on the power of the association to deal with other persons."
+                    }
+                }
+            }
         },
         {
             "citation": "W. Va. Code \u00a7 36B-1-112 (Obligation of good faith)",
             "url": "https://code.wvlegislature.gov/36B-1-112/",
             "last_verified": "2026-10-06T22:58:49-07:00",
-            "last_change_check": "2026-10-06T22:58:49-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "207184062c8a1634bbded13b8c1aad4c834e176a2f703426c236ae3f4414bc8a",
             "notes": "West Virginia's UCIOA has no section that expressly requires uniform, non-arbitrary, non-capricious enforcement of association rules. The closest provision I retrieved is \u00a7 36B-1-112. It says every contract or duty governed by the chapter carries an obligation of good faith in its performance or enforcement. That covers enforcement only in general terms. It does not mention uniformity, selective enforcement, or arbitrary or capricious action. Any stronger anti-selective-enforcement rule would come from case law or the association's own governing documents, and I did not search for either. I also did not retrieve any Chapter 36B section that addresses waiver by non-enforcement. The alternate URL is the official code PDF of Chapter 36B, which also reproduces \u00a7 36B-1-112.",
@@ -2120,7 +2535,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T17:54:28-07:00",
                         "verified_url": "https://code.wvlegislature.gov/36B-1-112/",
-                        "content_hash": "207184062c8a1634bbded13b8c1aad4c834e176a2f703426c236ae3f4414bc8a",
+                        "content_hash": "469093243dfd3970c3f8688e65663fcc99ffde44684a4d554d1e31ddd7735c62",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "W. Va. Code \u00a7 36B-1-112 (Obligation of good faith)",
@@ -2129,11 +2544,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 332,
-                        "excerpt_opening": "\u00a736B-1-112. Obligation of good faith. Every contract or duty governed by this chapter imposes an obligation of good faith in its performance or enforcement. Previous\u00a736B-1-111. Unconscionable agreement or term of contract. \u00a736B-1-112. Obligation of good faith. Next\u00a736B-1-113. Remedies to be liberally administered. Loading Articles",
+                        "excerpt_chars": 156,
+                        "excerpt_opening": "\u00a736B-1-112. Obligation of good faith. Every contract or duty governed by this chapter imposes an obligation of good faith in its performance or enforcement.",
                         "topic_match": "uncertain",
                         "topic_match_reason": "The section only imposes a general obligation of good faith in performing or enforcing any contract or duty under the Act. It does not expressly require uniform, non-arbitrary, or non-capricious enforcement of association rules. It could support such a requirement only by implication, so it is an in",
-                        "last_change_check": "2026-10-06T22:55:52-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "469093243dfd3970c3f8688e65663fcc99ffde44684a4d554d1e31ddd7735c62"
+                        }
                     },
                     "candidates": [
                         {
@@ -2148,17 +2570,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T22:55:52-07:00",
-            "link_content_hash": "207184062c8a1634bbded13b8c1aad4c834e176a2f703426c236ae3f4414bc8a",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "469093243dfd3970c3f8688e65663fcc99ffde44684a4d554d1e31ddd7735c62",
             "link_url_status": {
                 "https://code.wvlegislature.gov/36B-1-112/": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T22:56:15-07:00"
+                    "checked_at": "2026-10-13T11:24:33-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2177,13 +2597,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://code.wvlegislature.gov/36B-1-112/": {
+                    "36B-1-112": {
+                        "checked_at": "2026-10-13T11:24:33-07:00",
+                        "version": 1,
+                        "token": "36B-1-112",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:57:30-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of the section is printed on the page, so it is the version in force on October 13, 2026.",
+                        "notes": "The page prints the operative text of W. Va. Code \u00a7 36B-1-112, a single-sentence section, with legislative history listed separately.",
+                        "status": "located",
+                        "start_quote": "\u00a736B-1-112. Obligation of good faith. Every contract or duty governed",
+                        "end_quote": "imposes an obligation of good faith in its performance or enforcement."
+                    }
+                }
+            }
         },
         {
             "citation": "W. Va. Code \u00a7 36B-3-108",
             "url": "https://code.wvlegislature.gov/36B-3-108/",
             "last_verified": "2026-10-06T22:58:49-07:00",
-            "last_change_check": "2026-10-06T22:58:49-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "796a0894de69642144c2ce2279b77b9744b5cd239b52ddaac938cbdc6f1448f2",
             "notes": "Narrowed on 2026-10-02 from: W. Va. Code \u00a7 36B-3-108 (Meetings) \u2014 West Virginia's UCIOA sets no election-specific notice or preparation timeline (no candidate nomination period, two-notice process, or ballot deadlines). The closest provision is \u00a7 36B-3-108. It requires an association meeting at least once a year. Notice must be hand-delivered or mailed not less than 10 and not more than 60 days before any meeting, and must state the time, place and agenda items. This covers meetings where elections are held, but it does not address candidate lists or ballots. The Justia 2010 page is an older version of the section and I did not check it against the current text. The Act applies to common interest communities. Other HOAs are governed by their own bylaws.",
@@ -2221,7 +2658,14 @@
                         "excerpt_opening": "\u00a736B-3-108. Meetings. A meeting of the association must be held at least once each year. Special meetings of the association may be called by the president, a majority of the executive board, or by unit owners having twenty percent, or any lower percentage specified in the bylaws, of the votes in the association. Not less than ten nor more than sixty days in advance of any meeting, the secretary o",
                         "topic_match": "yes",
                         "topic_match_reason": "The section sets the notice timeline for association meetings (10 to 60 days in advance, by hand delivery or mail, stating time, place, and agenda). That is the notice and preparation timeline that governs meetings where board elections are held, so it addresses the topic, though it does not give el",
-                        "last_change_check": "2026-10-06T22:55:52-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "796a0894de69642144c2ce2279b77b9744b5cd239b52ddaac938cbdc6f1448f2"
+                        }
                     },
                     "candidates": []
                 },
@@ -2251,24 +2695,29 @@
                         "excerpt_opening": "\u00a736B-3-108. Meetings. A meeting of the association must be held at least once each year. Special meetings of the association may be called by the president, a majority of the executive board, or by unit owners having twenty percent, or any lower percentage specified in the bylaws, of the votes in the association. Not less than ten nor more than sixty days in advance of any meeting, the secretary o",
                         "topic_match": "yes",
                         "topic_match_reason": "The section sets a notice period (not less than 10 nor more than 60 days), delivery methods (hand-delivery or prepaid U.S. mail), and required notice contents for association meetings. It speaks of meetings of the association (unit owners), not board meetings specifically, but it addresses the notic",
-                        "last_change_check": "2026-10-06T22:55:52-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "796a0894de69642144c2ce2279b77b9744b5cd239b52ddaac938cbdc6f1448f2"
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T22:55:52-07:00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
             "link_content_hash": "796a0894de69642144c2ce2279b77b9744b5cd239b52ddaac938cbdc6f1448f2",
             "link_url_status": {
                 "https://code.wvlegislature.gov/36B-3-108/": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T22:56:16-07:00"
+                    "checked_at": "2026-10-13T11:24:33-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2291,13 +2740,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://code.wvlegislature.gov/36B-3-108/": {
+                    "36B-3-108": {
+                        "checked_at": "2026-10-13T11:24:33-07:00",
+                        "version": 1,
+                        "token": "36B-3-108",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:57:34-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of the section is printed on the page, so no version choice was needed.",
+                        "notes": "The page prints the full operative text of W. Va. Code \u00a7 36B-3-108 (Meetings), followed by navigation and bill history.",
+                        "status": "located",
+                        "start_quote": "\u00a736B-3-108. Meetings. A meeting of the association must be held at least once each year.",
+                        "end_quote": "and any proposal to remove an officer or member of the executive board."
+                    }
+                }
+            }
         },
         {
             "citation": "W. Va. Code \u00a7 36B-3-102(a)(13) (Uniform Common Interest Ownership Act, powers of unit owners' association)",
             "url": "https://code.wvlegislature.gov/36B-3-102/",
             "last_verified": "2026-10-06T22:58:49-07:00",
-            "last_change_check": "2026-10-06T22:58:49-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "cfe60e695c1df7687ade2f16d956426dca2a3f3508fb823e9c863a07a7a853ff",
             "notes": "Subsection (a)(13) lets the association provide for indemnification of its officers and executive board and maintain directors' and officers' liability insurance. It is a permissive power. It does not require D&O coverage or indemnification, and it does not set out personal-liability rules. The official page's snippet did not show (a)(13). The official email-version page and FindLaw both show it. The UCIOA applies in full to communities created after its effective date, and only in part to preexisting ones. 36B-1-204 limits which parts of 3-102 apply to preexisting communities; I saw only a fragment of that text. Related provisions: 36B-3-103 sets the standard of care, which is ordinary and reasonable care for board members elected by unit owners and fiduciary care for declarant-appointed members. W. Va. Code 55-7C-3 (https://code.wvlegislature.gov/55-7C-3/) says an uncompensated 'qualified director' of a volunteer nonprofit is not personally liable for negligence, but is liable for gross negligence. I did not confirm that HOAs fall within that article's definition of volunteer organization.",
@@ -2322,7 +2788,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T17:56:22-07:00",
                         "verified_url": "https://code.wvlegislature.gov/36B-3-102/",
-                        "content_hash": "cfe60e695c1df7687ade2f16d956426dca2a3f3508fb823e9c863a07a7a853ff",
+                        "content_hash": "2a1e56a6905db261e77258c2277cc999ea5563c77c9bb4132e759d26f3ac9bd3",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "W. Va. Code \u00a7 36B-3-102(a)(13) (Uniform Common Interest Ownership Act, powers of unit owners' association)",
@@ -2331,11 +2797,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 3130,
-                        "excerpt_opening": "\u00a736B-3-102. Powers of unit owners' association. (a) Except as provided in subsection (b), and subject to the provisions of the declaration, the association, even if unincorporated, may:(1) Adopt and amend bylaws and rules and regulations;(2) Adopt and amend budgets for revenues, expenditures, and reserves and collect assessments for common expenses from unit owners;(3) Hire and discharge managing ",
+                        "excerpt_chars": 3149,
+                        "excerpt_opening": "\u00a736B-3-102. Powers of unit owners' association. (a) Except as provided in subsection (b), and subject to the provisions of the declaration, the association, even if unincorporated, may: (1) Adopt and amend bylaws and rules and regulations; (2) Adopt and amend budgets for revenues, expenditures, and reserves and collect assessments for common expenses from unit owners; (3) Hire and discharge managi",
                         "topic_match": "uncertain",
                         "topic_match_reason": "",
-                        "last_change_check": "2026-10-06T22:55:52-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "2a1e56a6905db261e77258c2277cc999ea5563c77c9bb4132e759d26f3ac9bd3"
+                        }
                     },
                     "candidates": [
                         {
@@ -2350,17 +2823,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T22:55:52-07:00",
-            "link_content_hash": "cfe60e695c1df7687ade2f16d956426dca2a3f3508fb823e9c863a07a7a853ff",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "2a1e56a6905db261e77258c2277cc999ea5563c77c9bb4132e759d26f3ac9bd3",
             "link_url_status": {
                 "https://code.wvlegislature.gov/36B-3-102/": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T22:56:16-07:00"
+                    "checked_at": "2026-10-13T11:24:33-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2379,7 +2850,24 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://code.wvlegislature.gov/36B-3-102/": {
+                    "36B-3-102": {
+                        "checked_at": "2026-10-13T11:24:33-07:00",
+                        "version": 1,
+                        "token": "36B-3-102",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:57:37-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of the section is printed on the page, so it is the version in force on October 13, 2026.",
+                        "notes": "The page prints the full text of \u00a7 36B-3-102, including subsection (a)(13) on indemnification and liability insurance.",
+                        "status": "located",
+                        "start_quote": "\u00a736B-3-102. Powers of unit owners' association. (a) Except as provided in subsection (b),",
+                        "end_quote": "imposed on the power of the association to deal with other persons."
+                    }
+                }
+            }
         }
     ],
     "topic_status": {

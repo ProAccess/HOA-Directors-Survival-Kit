@@ -10,7 +10,7 @@
             "citation": "N.Y. Not-for-Profit Corporation Law \u00a7 605 (Notice of meeting of members)",
             "url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_605",
             "last_verified": "2026-10-12T00:23:16-07:00",
-            "last_change_check": "2026-10-12T00:23:16-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "e1c5022f6651aae30c0c9f18a008801fddfff7437b207b46cef0e708f123e5e3",
             "notes": "New York has no statute with a dedicated HOA election timeline. That means no first and second election notices, no candidate nomination period, and no ballot-return deadline. For an HOA incorporated under the N-PCL, \u00a7 605 is the general notice rule for member meetings, including annual meetings where directors are elected. Notice must state the place, date and hour. Under the Justia text, notice given personally, by first-class mail, fax or email must go out not less than 10 nor more than 50 days before the meeting. Notice sent by any other class of mail must go out not less than 30 nor more than 60 days before. The nysenate.gov search snippet was truncated, so I read the 10\u201350 and 30\u201360 day periods on the Justia pages (2014, 2019 and 2022 editions), not on the official page. Other timing and nomination procedures, such as ballot deadlines and candidate lists, come from the corporation's bylaws. N-PCL \u00a7 611 (record date) and \u00a7 610 (inspectors of election) also bear on election preparation. Condominiums (Real Property Law Art. 9-B) and cooperatives (Business Corporation Law) are governed by different statutes, which I did not retrieve.",
@@ -35,7 +35,7 @@
                     "verification": {
                         "verified_at": "2026-10-01T00:12:44-07:00",
                         "verified_url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_605",
-                        "content_hash": "072d9670458e19feb3255d616028d5b2c6576d02a1984e5cba1a874510b9e525",
+                        "content_hash": "e9735be8bd1a1be5020efad43af63701ae5619416e43c1dc08cec0e791fe8412",
                         "method": "section_containment",
                         "authority_tier": "secondary",
                         "citation_claimed": "N.Y. Not-for-Profit Corporation Law \u00a7 605 (Notice of meeting of members)",
@@ -44,16 +44,23 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 1687,
-                        "excerpt_opening": "\u00a7 605. Notice of meeting of members's source at nysenate\u200b.gov Link Style Pragmatic Pedantic Stay Connected Join thousands of people who receive monthly site updates. Subscribe Get Legal Help The New York State Bar Association runs a service for finding an attorney in good standing. Initial consultations are usually free or discounted: Lawyer Referral Service Committed to Public Service We will alw",
+                        "excerpt_chars": 3999,
+                        "excerpt_opening": "\u00a7 605. Notice of meeting of members. (a) Whenever under the provisions of this chapter members are required or permitted to take any action at a meeting, written notice shall state the place, date and hour of the meeting, the means of electronic communication, if any, by which members may participate in the proceedings of the meeting pursuant to paragraph (a) of \u00a7 603 (Meetings of members)section ",
                         "topic_match": "uncertain",
                         "topic_match_reason": "",
-                        "last_change_check": "2026-10-12T00:22:40-07:00",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
                         "baseline_accepted_from": "500889ddcf552a430bb641e4b3adbe107585e5f694456af306769dd0f24321f5",
                         "baseline_auto_accepted": {
                             "at": "2026-10-09T18:20:34-07:00",
                             "by": "ai_comparison",
                             "reason": "The earlier reading holds only page boilerplate (site navigation, footer, and an explanatory note about outline levels) with none of \u00a7 605's own text. The later reading contains the full section text, so it is the first good capture and there is nothing to compare."
+                        },
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "e9735be8bd1a1be5020efad43af63701ae5619416e43c1dc08cec0e791fe8412"
                         }
                     },
                     "candidates": [
@@ -104,17 +111,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-12T00:22:40-07:00",
-            "link_content_hash": "072d9670458e19feb3255d616028d5b2c6576d02a1984e5cba1a874510b9e525",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "e9735be8bd1a1be5020efad43af63701ae5619416e43c1dc08cec0e791fe8412",
             "link_url_status": {
                 "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_605": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-12T00:22:41-07:00"
+                    "checked_at": "2026-10-13T11:23:36-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -137,13 +142,30 @@
             "official_upgrade": {
                 "probe_checked_at": "2026-10-02T20:55:12-07:00",
                 "probe_result": "none_found"
+            },
+            "excerpt_anchors": {
+                "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_605": {
+                    "605": {
+                        "checked_at": "2026-10-13T11:23:36-07:00",
+                        "version": 1,
+                        "token": "605",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:52:28-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "The page prints two versions. The first contains COVID-era language that applied only for the state disaster emergency period, which ended by December 31, 2021, so it is not in force on October 13, 2026. The second version, which appears after the 'NB Separately amended' note and lacks that language",
+                        "notes": "The quoted text is the second, current version of \u00a7 605; the page's own NB note confirms the two versions were separately amended.",
+                        "status": "located",
+                        "start_quote": "\u00a7 605. Notice of meeting of members. (a) Whenever under the provisions of this chapter",
+                        "end_quote": "section shall limit, restrict or supersede other forms of voting and participation."
+                    }
+                }
             }
         },
         {
             "citation": "N.Y. Not-for-Profit Corporation Law \u00a7 726 (Insurance for indemnification of directors and officers)",
             "url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_726",
             "last_verified": "2026-10-12T00:23:16-07:00",
-            "last_change_check": "2026-10-12T00:23:16-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "6fec60b6eb696d1cd2592f74d20916f65002be2e1545829489caa4cb6a311814",
             "notes": "Section 726 lets a not-for-profit corporation buy and maintain D&O insurance. That insurance can cover the corporation's indemnification obligations, directors and officers where the corporation may indemnify them, and (with a retention amount and co-insurance) cases where it may not. It also requires the corporation to mail members a statement about the insurance. This covers only the D&O insurance part of the topic. New York has no HOA-specific statute on director liability, so \u00a7 726 applies only if the HOA is incorporated under the N-PCL. The personal-liability side sits in N-PCL \u00a7\u00a7 719, 720 and 720-a. Search results describe \u00a7 720-a as limiting liability for unpaid directors and officers of 501(c)(3) organizations, mainly against third-party claims. Many HOAs would not qualify, and I did not retrieve the official \u00a7 720-a text. The nysenate.gov page appeared in search results with the \u00a7 726 text. The alternate URLs show the same section text.",
@@ -168,7 +190,7 @@
                     "verification": {
                         "verified_at": "2026-10-01T00:14:12-07:00",
                         "verified_url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_726",
-                        "content_hash": "7f52611da6858734c5a651237492d1e977ea7f053830098ef840b59077cc3e26",
+                        "content_hash": "7d4e464781a2aaa20aba0afaaf9d24dd69942e6e4bbf7f52bd223f127cbd1a1f",
                         "method": "section_containment",
                         "authority_tier": "secondary",
                         "citation_claimed": "N.Y. Not-for-Profit Corporation Law \u00a7 726 (Insurance for indemnification of directors and officers)",
@@ -177,16 +199,23 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 1734,
-                        "excerpt_opening": "\u00a7 726. Ins. for indemnification of directors & officers's source at nysenate\u200b.gov Link Style Pragmatic Pedantic Stay Connected Join thousands of people who receive monthly site updates. Subscribe Get Legal Help The New York State Bar Association runs a service for finding an attorney in good standing. Initial consultations are usually free or discounted: Lawyer Referral Service Committed to Public",
+                        "excerpt_chars": 3787,
+                        "excerpt_opening": "\u00a7 726. Insurance for indemnification of directors and officers (a) Subject to paragraph (b), a corporation shall have power to purchase and maintain insurance: (1) To indemnify the corporation for any obligation which it incurs as a result of the indemnification of directors and officers under the provisions of this article, and (2) To indemnify directors and officers in instances in which they ma",
                         "topic_match": "uncertain",
                         "topic_match_reason": "The fetched text shows only the title of NY N-PCL \u00a7 726 (Insurance for indemnification of directors and officers) plus site boilerplate, with no statutory text. The title fits the D&O insurance topic, but the actual provisions are not in the fetched content, so I can't confirm it.",
-                        "last_change_check": "2026-10-12T00:22:40-07:00",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
                         "baseline_accepted_from": "6fec60b6eb696d1cd2592f74d20916f65002be2e1545829489caa4cb6a311814",
                         "baseline_auto_accepted": {
                             "at": "2026-10-09T18:20:34-07:00",
                             "by": "ai_comparison",
                             "reason": "The earlier reading holds only page boilerplate from the public.law site (navigation, donation text, source link, outline-level note) and none of \u00a7 726's text. The later reading contains the full section, so it is simply the first good capture and there is nothing to compare."
+                        },
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "7d4e464781a2aaa20aba0afaaf9d24dd69942e6e4bbf7f52bd223f127cbd1a1f"
                         }
                     },
                     "candidates": [
@@ -272,17 +301,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-12T00:22:40-07:00",
-            "link_content_hash": "7f52611da6858734c5a651237492d1e977ea7f053830098ef840b59077cc3e26",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "7d4e464781a2aaa20aba0afaaf9d24dd69942e6e4bbf7f52bd223f127cbd1a1f",
             "link_url_status": {
                 "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_726": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-12T00:22:42-07:00"
+                    "checked_at": "2026-10-13T11:23:36-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -305,13 +332,30 @@
             "official_upgrade": {
                 "probe_checked_at": "2026-10-02T20:55:32-07:00",
                 "probe_result": "none_found"
+            },
+            "excerpt_anchors": {
+                "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_726": {
+                    "726": {
+                        "checked_at": "2026-10-13T11:23:36-07:00",
+                        "version": 1,
+                        "token": "726",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:52:31-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 726 appears on the page, so no version choice was needed.",
+                        "notes": "The page prints the full operative text of N.Y. Not-for-Profit Corporation Law \u00a7 726, including subsections (a) through (e).",
+                        "status": "located",
+                        "start_quote": "\u00a7 726. Insurance for indemnification of directors and officers",
+                        "end_quote": "or of any other jurisdiction, including the federal government."
+                    }
+                }
             }
         },
         {
             "citation": "N.Y. Not-for-Profit Corporation Law \u00a7 621(a)-(b) (Books and records; right of inspection; prima facie evidence)",
             "url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_621",
             "last_verified": "2026-10-12T00:23:16-07:00",
-            "last_change_check": "2026-10-12T00:23:16-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "126e475690578dacbc93b2d5af4a6a562d36160620e707686de443f054b94e0e",
             "notes": "Subdivision (a) requires every not-for-profit corporation to keep minutes of the proceedings of its members, board and executive committee at its office. The minutes may be kept in written form or in a form that can be converted to written form within a reasonable time. Subdivision (b) lets a member of record for at least six months examine the minutes of member proceedings and make extracts. The demand must be in writing, with at least five days' notice. The page I retrieved at nysenate.gov showed only subdivision (a). I took the text of (b) from the Justia copy. The Attorney General's HOA guidance says most HOAs are incorporated under this law. The section therefore applies to HOAs only if they are N-PCL corporations. The statutory inspection right covers member-meeting minutes, not board minutes. It sets no deadline for producing copies and no retention period. Condominiums and cooperatives are governed separately (Real Property Law Art. 9-B for condominiums, Business Corporation Law \u00a7 624 for cooperative corporations), and I did not retrieve those provisions.",
@@ -336,7 +380,7 @@
                     "verification": {
                         "verified_at": "2026-10-01T00:14:57-07:00",
                         "verified_url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_621",
-                        "content_hash": "ad8c37ffd97d173cb987110439cc16232def2a2a27d46f67c7cfaefb6eee4d35",
+                        "content_hash": "100a3bfca9cc84a95fb007efc1409a358df712fcf7d576e87c1eae28d373a69f",
                         "method": "section_containment",
                         "authority_tier": "secondary",
                         "citation_claimed": "N.Y. Not-for-Profit Corporation Law \u00a7 621(a)-(b) (Books and records; right of inspection; prima facie evidence)",
@@ -345,16 +389,23 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 1706,
-                        "excerpt_opening": "\u00a7 621. Books & records's source at nysenate\u200b.gov Link Style Pragmatic Pedantic Stay Connected Join thousands of people who receive monthly site updates. Subscribe Get Legal Help The New York State Bar Association runs a service for finding an attorney in good standing. Initial consultations are usually free or discounted: Lawyer Referral Service Committed to Public Service We will always provide f",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "\u00a7 621. Books and records right of inspection prima facie evidence (a) Except as otherwise provided herein, every corporation shall keep, at the office of the corporation, correct and complete books and records of account and minutes of the proceedings of its members, board and executive committee, if any, and shall keep at such office or at the office of its transfer agent or registrar in this sta",
                         "topic_match": "uncertain",
                         "topic_match_reason": "",
-                        "last_change_check": "2026-10-12T00:22:40-07:00",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
                         "baseline_accepted_from": "126e475690578dacbc93b2d5af4a6a562d36160620e707686de443f054b94e0e",
                         "baseline_auto_accepted": {
                             "at": "2026-10-09T18:20:34-07:00",
                             "by": "ai_comparison",
                             "reason": "The earlier reading holds only the public.law page boilerplate (navigation, links, a note on outline levels) and none of \u00a7 621's own text. The later reading has the actual text of subsections (a) through (e-1), so it is the first good capture and there is nothing to compare."
+                        },
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "100a3bfca9cc84a95fb007efc1409a358df712fcf7d576e87c1eae28d373a69f"
                         }
                     },
                     "candidates": [
@@ -433,17 +484,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-12T00:22:40-07:00",
-            "link_content_hash": "ad8c37ffd97d173cb987110439cc16232def2a2a27d46f67c7cfaefb6eee4d35",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "100a3bfca9cc84a95fb007efc1409a358df712fcf7d576e87c1eae28d373a69f",
             "link_url_status": {
                 "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_621": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-12T00:22:42-07:00"
+                    "checked_at": "2026-10-13T11:23:37-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -466,13 +515,30 @@
             "official_upgrade": {
                 "probe_checked_at": "2026-10-02T20:55:32-07:00",
                 "probe_result": "none_found"
+            },
+            "excerpt_anchors": {
+                "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_621": {
+                    "621": {
+                        "checked_at": "2026-10-13T11:23:37-07:00",
+                        "version": 1,
+                        "token": "621",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:52:36-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 621 appears on the page, so it is the version in force on October 13, 2026.",
+                        "notes": "The page prints the full text of \u00a7 621 (a) through (h); the start quote spans the printed heading lines, which are separated by line breaks on the page.",
+                        "status": "located",
+                        "start_quote": "\u00a7 621. Books and records right of inspection prima facie evidence",
+                        "end_quote": "to disclose the home address of any member or former member of such organization."
+                    }
+                }
             }
         },
         {
             "citation": "13 NYCRR \u00a7 20.3(z) (Condominium offering plans: Format and content, reserve fund and/or working capital fund disclosure)",
             "url": "https://www.law.cornell.edu/regulations/new-york/13-NYCRR-20.3",
             "last_verified": "2026-10-12T00:23:16-07:00",
-            "last_change_check": "2026-10-12T00:23:16-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "acc596d62afa46692d5669a606bd11ac381d76351f39580309cb01f5317dbc00",
             "notes": "This is the closest authority I found. It requires a sponsor's condominium offering plan to state whether there are reserve or working-capital funds. If there are, the plan must give the amount, who contributes, any restrictions on use, and when the funds become available. It must also discuss whether the reserve will cover capital items likely to be needed in the first five years, and state that the Department of Law has not passed on the fund's adequacy. It covers only initial sponsor offerings, not resales or ongoing disclosure to members. The retrieved pages did not show a general New York statute requiring a reserve-study or reserve-balance disclosure to members or resale buyers. Related rules: 13 NYCRR 23.3(ac) for condominium conversions, 13 NYCRR 18.3(y) and 21.3(t) for cooperatives, and the NYC Reserve Fund Law (Admin. Code 26-701 et seq.), which applies to NYC conversions. I did not retrieve RPL Art. 9-B \u00a7 339-mm, which concerns reserve funds only for certain affordable-housing conversions. The AG PDF is on a zh.ag.ny.gov subdomain, which appears to mirror the AG's regulatory documents. The Cornell LII page reproduces the same section.",
@@ -498,7 +564,7 @@
                     "verification": {
                         "verified_at": "2026-10-01T00:15:55-07:00",
                         "verified_url": "https://www.law.cornell.edu/regulations/new-york/13-NYCRR-20.3",
-                        "content_hash": "acc596d62afa46692d5669a606bd11ac381d76351f39580309cb01f5317dbc00",
+                        "content_hash": "68241c64ad57ed588465ee22c3635de2464b2c2c4793192daee19b2a321f7c92",
                         "method": "section_containment",
                         "authority_tier": "secondary",
                         "citation_claimed": "13 NYCRR \u00a7 20.3(z) (Condominium offering plans: Format and content, reserve fund and/or working capital fund disclosure)",
@@ -508,10 +574,17 @@
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 4000,
-                        "excerpt_opening": "20.3(p) of this Part. (4) State whether a purchaser is required to pay any portion of the fee of sponsor's attorney or the fee of the lender's attorneys, and estimate such fees. (5) If units have not been separately assessed for real estate tax purposes prior to the closing of title to the first unit, sponsor may place in escrow, in the name of the board of managers, an amount equal to the unpaid ",
+                        "excerpt_opening": "N.Y. Comp. Codes R. & Regs. Tit. 13 \u00a7 20.3 - Format and content State Regulations Compare Plans subject to this Part must comply with the format and minimum disclosure requirements set forth herein in addition to the requirements of provisions of article 23-A of the General Business Law and article 9B of the Real Property Law or the laws regulating condominiums in the State where the property is l",
                         "topic_match": "no",
                         "topic_match_reason": "The fetched text is about closing costs, attorney fees, and escrow of real estate taxes before units are separately assessed. It does not address reserve fund or working capital fund disclosure to members or buyers, and the claimed citation (20.3(z)) is not the section shown.",
-                        "last_change_check": "2026-10-12T00:22:40-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "68241c64ad57ed588465ee22c3635de2464b2c2c4793192daee19b2a321f7c92"
+                        }
                     },
                     "candidates": [
                         {
@@ -568,17 +641,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-12T00:22:40-07:00",
-            "link_content_hash": "acc596d62afa46692d5669a606bd11ac381d76351f39580309cb01f5317dbc00",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "68241c64ad57ed588465ee22c3635de2464b2c2c4793192daee19b2a321f7c92",
             "link_url_status": {
                 "https://www.law.cornell.edu/regulations/new-york/13-NYCRR-20.3": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-12T00:22:43-07:00"
+                    "checked_at": "2026-10-13T11:23:37-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -601,13 +672,30 @@
             "official_upgrade": {
                 "probe_checked_at": "2026-10-02T20:55:23-07:00",
                 "probe_result": "none_found"
+            },
+            "excerpt_anchors": {
+                "https://www.law.cornell.edu/regulations/new-york/13-NYCRR-20.3": {
+                    "20.3": {
+                        "checked_at": "2026-10-13T11:23:37-07:00",
+                        "version": 1,
+                        "token": "20.3",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:52:42-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "The page prints one text of \u00a7 20.3, with amendment notes dated 2016 and 2018 and no separate prior version shown; that text is treated as the version in force.",
+                        "notes": "The page prints the full \u00a7 20.3, including subdivision (z) on reserve and working capital funds, so the cited section's operative text is present.",
+                        "status": "located",
+                        "start_quote": "N.Y. Comp. Codes R. & Regs. Tit. 13 \u00a7 20.3 - Format and content",
+                        "end_quote": "whether the sponsor will comply with such laws and regulations promulgated thereunder."
+                    }
+                }
             }
         },
         {
             "citation": "N.Y. Not-for-Profit Corporation Law \u00a7 610",
             "url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_610",
             "last_verified": "2026-10-12T00:23:16-07:00",
-            "last_change_check": "2026-10-12T00:23:16-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "f22fd8fdfee8730a66bd9b7af821f821367fe9afe487d5011aa20fc6e1096894",
             "notes": "Found from the contents list at newyork.public.law, then the section's own page.",
@@ -631,7 +719,7 @@
                     "verification": {
                         "verified_at": "2026-10-09T17:39:02-07:00",
                         "verified_url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_610",
-                        "content_hash": "aa28bdddf51424745c5a6fcfecfd6c6c7717290e58804c576158d66818e75c65",
+                        "content_hash": "a64c9b551e8b3908071278ae314c2633c11592dfd86e13d68d61423757693ef2",
                         "method": "document_read",
                         "authority_tier": "secondary",
                         "citation_claimed": "N.Y. Not-for-Profit Corporation Law \u00a7 610",
@@ -640,16 +728,23 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 1730,
-                        "excerpt_opening": "\u00a7 610. Selection of inspectors at meetings of members's source at nysenate\u200b.gov Link Style Pragmatic Pedantic Stay Connected Join thousands of people who receive monthly site updates. Subscribe Get Legal Help The New York State Bar Association runs a service for finding an attorney in good standing. Initial consultations are usually free or discounted: Lawyer Referral Service Committed to Public S",
+                        "excerpt_chars": 1991,
+                        "excerpt_opening": "\u00a7 610. Selection of inspectors at meetings of members duties (a) If the by-laws require inspectors at any meeting of members, such requirement is waived unless compliance therewith is requested by a member present in person or by proxy and entitled to vote at such meeting. Unless otherwise provided in the by-laws, the board, in advance of any meeting of members, may appoint one or more inspectors ",
                         "topic_match": "yes",
                         "topic_match_reason": "The fetched page is N.Y. Not-for-Profit Corporation Law \u00a7 610, titled 'Selection of inspectors at meetings of members; duties,' which is the statute on inspectors of elections. The statutory body text was not captured, but the title confirms the section addresses the inspector's selection and duties",
-                        "last_change_check": "2026-10-12T00:22:40-07:00",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
                         "baseline_accepted_from": "f22fd8fdfee8730a66bd9b7af821f821367fe9afe487d5011aa20fc6e1096894",
                         "baseline_auto_accepted": {
                             "at": "2026-10-09T18:20:34-07:00",
                             "by": "ai_comparison",
                             "reason": "The earlier reading holds only the section heading and page boilerplate (site navigation, source links, an outline-levels note) with none of \u00a7 610's statutory text. The later reading contains the full text of subsections (a) and (b), so it is the first good capture and there is nothing to compare."
+                        },
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "a64c9b551e8b3908071278ae314c2633c11592dfd86e13d68d61423757693ef2"
                         }
                     },
                     "candidates": []
@@ -657,17 +752,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-12T00:22:40-07:00",
-            "link_content_hash": "aa28bdddf51424745c5a6fcfecfd6c6c7717290e58804c576158d66818e75c65",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "a64c9b551e8b3908071278ae314c2633c11592dfd86e13d68d61423757693ef2",
             "link_url_status": {
                 "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_610": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-12T00:22:43-07:00"
+                    "checked_at": "2026-10-13T11:23:38-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -686,13 +779,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary"
+            "authority_tier": "secondary",
+            "excerpt_anchors": {
+                "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_610": {
+                    "610": {
+                        "checked_at": "2026-10-13T11:23:38-07:00",
+                        "version": 1,
+                        "token": "610",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:52:47-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 610 appears on the page, so it is the version in force.",
+                        "notes": "The page prints the full text of \u00a7 610 (subsections (a) and (b)) under its heading, with no later version shown.",
+                        "status": "located",
+                        "start_quote": "\u00a7 610. Selection of inspectors at meetings of members",
+                        "end_quote": "of the facts stated and of the vote as certified by them."
+                    }
+                }
+            }
         },
         {
             "citation": "N.Y. Real Property Law \u00a7 339-ll",
             "url": "https://newyork.public.law/laws/n.y._real_property_law_section_339-ll",
             "last_verified": "2026-10-12T00:23:16-07:00",
-            "last_change_check": "2026-10-12T00:23:16-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "d147ae9fa47dc1d1c5f3f6a24f281106eaa7ef287d79dc1260f6e0391fe6222d",
             "notes": "Found from the contents list at newyork.public.law, then the section's own page.",
@@ -716,7 +826,7 @@
                     "verification": {
                         "verified_at": "2026-10-09T17:55:20-07:00",
                         "verified_url": "https://newyork.public.law/laws/n.y._real_property_law_section_339-ll",
-                        "content_hash": "d147ae9fa47dc1d1c5f3f6a24f281106eaa7ef287d79dc1260f6e0391fe6222d",
+                        "content_hash": "75ef2d77e287a1c5368af0bca90ac10c148ad9feb65fd4e8b2c99b863d8b20ed",
                         "method": "document_read",
                         "authority_tier": "secondary",
                         "citation_claimed": "N.Y. Real Property Law \u00a7 339-ll",
@@ -725,28 +835,33 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 3983,
-                        "excerpt_opening": "\u00a7 339-LL. Electric vehicle charging station installation 1. As used in this section: (a) \u201cReasonable restrictions\u201d means restrictions that do not significantly increase the cost of the station or significantly decrease its efficiency or specified performance. (b) \u201cElectric vehicle charging station\u201d means a station that delivers electricity from a source outside an electric vehicle into one or more",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "\u00a7 339-LL. Electric vehicle charging station installation 1. As used in this section: (a) \"Reasonable restrictions\" means restrictions that do not significantly increase the cost of the station or significantly decrease its efficiency or specified performance. (b) \"Electric vehicle charging station\" means a station that delivers electricity from a source outside an electric vehicle into one or more",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 339-LL(2)(d) sets a decision timeframe: an application for an EV charging station must be approved or denied in writing, and is deemed approved if not denied within sixty days of receipt, unless the delay stems from a reasonable request for additional information. This addresses the decision",
-                        "last_change_check": "2026-10-12T00:22:40-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "75ef2d77e287a1c5368af0bca90ac10c148ad9feb65fd4e8b2c99b863d8b20ed"
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-12T00:22:40-07:00",
-            "link_content_hash": "d147ae9fa47dc1d1c5f3f6a24f281106eaa7ef287d79dc1260f6e0391fe6222d",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "75ef2d77e287a1c5368af0bca90ac10c148ad9feb65fd4e8b2c99b863d8b20ed",
             "link_url_status": {
                 "https://newyork.public.law/laws/n.y._real_property_law_section_339-ll": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-12T00:22:45-07:00"
+                    "checked_at": "2026-10-13T11:23:38-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -765,13 +880,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary"
+            "authority_tier": "secondary",
+            "excerpt_anchors": {
+                "https://newyork.public.law/laws/n.y._real_property_law_section_339-ll": {
+                    "339-ll": {
+                        "checked_at": "2026-10-13T11:23:38-07:00",
+                        "version": 1,
+                        "token": "339-ll",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:52:50-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of the section is printed on the page, so no choice between versions was needed.",
+                        "notes": "The page prints the full operative text of N.Y. Real Property Law \u00a7 339-ll, from its heading through subdivision (j).",
+                        "status": "located",
+                        "start_quote": "\u00a7 339-LL. Electric vehicle charging station installation 1. As used in this section:",
+                        "end_quote": "the unit owner shall be awarded reasonable attorney\u2019s fees if he or she prevails."
+                    }
+                }
+            }
         },
         {
             "citation": "N.Y. Real Property Law \u00a7 339-mm",
             "url": "https://newyork.public.law/laws/n.y._real_property_law_section_339-mm",
             "last_verified": "2026-10-12T00:23:16-07:00",
-            "last_change_check": "2026-10-12T00:23:16-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "2d96299887a2be40f0457783a577cb4a386acdf3cb129b051b9e72826110c667",
             "notes": "Found from the contents list at newyork.public.law, then the section's own page.",
@@ -795,7 +927,7 @@
                     "verification": {
                         "verified_at": "2026-10-09T17:55:20-07:00",
                         "verified_url": "https://newyork.public.law/laws/n.y._real_property_law_section_339-mm",
-                        "content_hash": "2d96299887a2be40f0457783a577cb4a386acdf3cb129b051b9e72826110c667",
+                        "content_hash": "707e640e3fb51639eb3b965ee1492d4778b608b177efc33a60466f88d6f1aec5",
                         "method": "document_read",
                         "authority_tier": "secondary",
                         "citation_claimed": "N.Y. Real Property Law \u00a7 339-mm",
@@ -804,28 +936,33 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 3997,
-                        "excerpt_opening": "\u00a7 339-MM. Establishment of reserve fund and dedicated capital fund for buildings converting to condominium ownership under section three hundred fi... * \u00a7 339-mm. Establishment of reserve fund and dedicated capital fund for buildings converting to condominium ownership under General Business Law \u00a7 352-EEEEE (Conversions to condominium ownership for the preservation of expiring affordable housing i",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "\u00a7 339-mm. Establishment of reserve fund and dedicated capital fund for buildings converting to condominium ownership under General Business Law \u00a7 352-EEEEE (Conversions to condominium ownership for the preservation of expiring affordable housing in the city of New York)section three hundred fifty-two-eeeee of the general business law. 1. Within thirty days after the consummation of a preservation ",
                         "topic_match": "yes",
                         "topic_match_reason": "The section sets required reserve fund levels (e.g., three percent of total price, one percent minimum, supplemental contributions) for condominium conversions under a preservation plan, which addresses a required funding level or percentage, though only for a specific conversion context.",
-                        "last_change_check": "2026-10-12T00:22:40-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "707e640e3fb51639eb3b965ee1492d4778b608b177efc33a60466f88d6f1aec5"
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-12T00:22:40-07:00",
-            "link_content_hash": "2d96299887a2be40f0457783a577cb4a386acdf3cb129b051b9e72826110c667",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "707e640e3fb51639eb3b965ee1492d4778b608b177efc33a60466f88d6f1aec5",
             "link_url_status": {
                 "https://newyork.public.law/laws/n.y._real_property_law_section_339-mm": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-12T00:22:45-07:00"
+                    "checked_at": "2026-10-13T11:23:39-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -844,13 +981,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary"
+            "authority_tier": "secondary",
+            "excerpt_anchors": {
+                "https://newyork.public.law/laws/n.y._real_property_law_section_339-mm": {
+                    "339-mm": {
+                        "checked_at": "2026-10-13T11:23:39-07:00",
+                        "version": 1,
+                        "token": "339-mm",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:52:56-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "The page prints a single version of the section, marked 'NB Repealed November 5, 2031', so it is the version in force on October 13, 2026.",
+                        "notes": "The page holds the full operative text of N.Y. Real Property Law \u00a7 339-mm, with subdivisions 1 through 7.",
+                        "status": "located",
+                        "start_quote": "\u00a7 339-mm. Establishment of reserve fund and dedicated capital fund for buildings",
+                        "end_quote": "regard to the funding of the reserve fund and capital fund under this section."
+                    }
+                }
+            }
         },
         {
             "citation": "N.Y. Real Property Law \u00a7 339-v",
             "url": "https://newyork.public.law/laws/n.y._real_property_law_section_339-v",
             "last_verified": "2026-10-12T00:23:16-07:00",
-            "last_change_check": "2026-10-12T00:23:16-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "1f15c826190c5dc2b3f0d20dac446c562bd81efd8bc540e9dfe1988092b7931d",
             "notes": "Found from the contents list at newyork.public.law, then the section's own page.",
@@ -876,7 +1030,7 @@
                     "verification": {
                         "verified_at": "2026-10-09T17:55:20-07:00",
                         "verified_url": "https://newyork.public.law/laws/n.y._real_property_law_section_339-v",
-                        "content_hash": "1f15c826190c5dc2b3f0d20dac446c562bd81efd8bc540e9dfe1988092b7931d",
+                        "content_hash": "a17fe96133a02ff355e053b143fabe704bba7cc1a6b031881b5455cb75ba7ebd",
                         "method": "document_read",
                         "authority_tier": "secondary",
                         "citation_claimed": "N.Y. Real Property Law \u00a7 339-v",
@@ -885,11 +1039,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 3999,
+                        "excerpt_chars": 4000,
                         "excerpt_opening": "\u00a7 339-V. Contents of by-laws 1. The by-laws shall provide for at least the following: (a) The nomination and election of a board of managers, the number of persons constituting the same, and that the terms of at least one-third of the members of such board shall expire annually; the powers and duties of the board; the compensation, if any, of the members of the board; the method of removal from of",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 339-v(1)(h) requires condominium by-laws to state the method of adopting and amending administrative rules and regulations governing operation and use of common elements, and (1)(j) sets the percentage needed to amend the by-laws. Both are procedural requirements for adopting or amending ope",
-                        "last_change_check": "2026-10-12T00:22:40-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "a17fe96133a02ff355e053b143fabe704bba7cc1a6b031881b5455cb75ba7ebd"
+                        }
                     },
                     "candidates": []
                 },
@@ -906,7 +1067,7 @@
                     "verification": {
                         "verified_at": "2026-10-09T17:55:20-07:00",
                         "verified_url": "https://newyork.public.law/laws/n.y._real_property_law_section_339-v",
-                        "content_hash": "1f15c826190c5dc2b3f0d20dac446c562bd81efd8bc540e9dfe1988092b7931d",
+                        "content_hash": "a17fe96133a02ff355e053b143fabe704bba7cc1a6b031881b5455cb75ba7ebd",
                         "method": "document_read",
                         "authority_tier": "secondary",
                         "citation_claimed": "N.Y. Real Property Law \u00a7 339-v",
@@ -915,11 +1076,18 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 3999,
+                        "excerpt_chars": 4000,
                         "excerpt_opening": "\u00a7 339-V. Contents of by-laws 1. The by-laws shall provide for at least the following: (a) The nomination and election of a board of managers, the number of persons constituting the same, and that the terms of at least one-third of the members of such board shall expire annually; the powers and duties of the board; the compensation, if any, of the members of the board; the method of removal from of",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 339-v(1)(b) expressly allows the board of managers to hold unit owner meetings solely or partially by electronic communication, and to offer a hybrid option of attending in person or electronically. This directly addresses virtual and hybrid meeting authority.",
-                        "last_change_check": "2026-10-12T00:22:40-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "a17fe96133a02ff355e053b143fabe704bba7cc1a6b031881b5455cb75ba7ebd"
+                        }
                     },
                     "candidates": []
                 },
@@ -936,7 +1104,7 @@
                     "verification": {
                         "verified_at": "2026-10-09T17:55:20-07:00",
                         "verified_url": "https://newyork.public.law/laws/n.y._real_property_law_section_339-v",
-                        "content_hash": "1f15c826190c5dc2b3f0d20dac446c562bd81efd8bc540e9dfe1988092b7931d",
+                        "content_hash": "a17fe96133a02ff355e053b143fabe704bba7cc1a6b031881b5455cb75ba7ebd",
                         "method": "document_read",
                         "authority_tier": "secondary",
                         "citation_claimed": "N.Y. Real Property Law \u00a7 339-v",
@@ -945,28 +1113,33 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 3999,
+                        "excerpt_chars": 4000,
                         "excerpt_opening": "\u00a7 339-V. Contents of by-laws 1. The by-laws shall provide for at least the following: (a) The nomination and election of a board of managers, the number of persons constituting the same, and that the terms of at least one-third of the members of such board shall expire annually; the powers and duties of the board; the compensation, if any, of the members of the board; the method of removal from of",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 339-v(1)(b) requires the by-laws to state what percentage of unit owners, if other than a majority, constitutes a quorum, and what percentage is needed to adopt binding decisions. Section 339-v(1)(a) covers nomination and election of the board. Both bear on quorum for director elections and ",
-                        "last_change_check": "2026-10-12T00:22:40-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "a17fe96133a02ff355e053b143fabe704bba7cc1a6b031881b5455cb75ba7ebd"
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-12T00:22:40-07:00",
-            "link_content_hash": "1f15c826190c5dc2b3f0d20dac446c562bd81efd8bc540e9dfe1988092b7931d",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "a17fe96133a02ff355e053b143fabe704bba7cc1a6b031881b5455cb75ba7ebd",
             "link_url_status": {
                 "https://newyork.public.law/laws/n.y._real_property_law_section_339-v": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-12T00:22:46-07:00"
+                    "checked_at": "2026-10-13T11:23:39-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -989,13 +1162,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary"
+            "authority_tier": "secondary",
+            "excerpt_anchors": {
+                "https://newyork.public.law/laws/n.y._real_property_law_section_339-v": {
+                    "339-v": {
+                        "checked_at": "2026-10-13T11:23:39-07:00",
+                        "version": 1,
+                        "token": "339-v",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:52:59-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of the section is printed on the page, so it is taken as the version in force.",
+                        "notes": "The page prints the full text of N.Y. Real Property Law \u00a7 339-v, including subdivisions 1 and 2 (a)\u2013(d).",
+                        "status": "located",
+                        "start_quote": "\u00a7 339-V. Contents of by-laws 1. The by-laws shall provide for at least",
+                        "end_quote": "not inconsistent with the provisions of this article, relating to the operation of the property."
+                    }
+                }
+            }
         },
         {
             "citation": "N.Y. Real Property Law \u00a7 339-w",
             "url": "https://newyork.public.law/laws/n.y._real_property_law_section_339-w",
             "last_verified": "2026-10-12T00:23:16-07:00",
-            "last_change_check": "2026-10-12T00:23:16-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "b3b8d30b8b8398721615282b8485cb8ffacc8af94061570ad4b84899ff3aae54",
             "notes": "Found from the contents list at newyork.public.law, then the section's own page.",
@@ -1019,7 +1209,7 @@
                     "verification": {
                         "verified_at": "2026-10-09T17:55:20-07:00",
                         "verified_url": "https://newyork.public.law/laws/n.y._real_property_law_section_339-w",
-                        "content_hash": "b3b8d30b8b8398721615282b8485cb8ffacc8af94061570ad4b84899ff3aae54",
+                        "content_hash": "1f3aa56c46bce3ca3542dbbde48cfb93e0c7e85d095d40cfcdab721894f584d5",
                         "method": "document_read",
                         "authority_tier": "secondary",
                         "citation_claimed": "N.Y. Real Property Law \u00a7 339-w",
@@ -1032,24 +1222,29 @@
                         "excerpt_opening": "\u00a7 339-W. Books of receipts and expenditures availability for examination The manager or board of managers, as the case may be, shall keep detailed, accurate records, in chronological order, of the receipts and expenditures arising from the operation of the property. Such records and the vouchers authorizing the payments shall be available for examination by the unit owners at convenient hours of w",
                         "topic_match": "yes",
                         "topic_match_reason": "The section requires the board to keep records of receipts and expenditures, make them available for owner examination, and give all unit owners an annual written summary report. These are general disclosure obligations covering annual reports and member-requested records access, and it is not a res",
-                        "last_change_check": "2026-10-12T00:22:40-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "1f3aa56c46bce3ca3542dbbde48cfb93e0c7e85d095d40cfcdab721894f584d5"
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-12T00:22:40-07:00",
-            "link_content_hash": "b3b8d30b8b8398721615282b8485cb8ffacc8af94061570ad4b84899ff3aae54",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "1f3aa56c46bce3ca3542dbbde48cfb93e0c7e85d095d40cfcdab721894f584d5",
             "link_url_status": {
                 "https://newyork.public.law/laws/n.y._real_property_law_section_339-w": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-12T00:22:46-07:00"
+                    "checked_at": "2026-10-13T11:23:40-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1068,13 +1263,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary"
+            "authority_tier": "secondary",
+            "excerpt_anchors": {
+                "https://newyork.public.law/laws/n.y._real_property_law_section_339-w": {
+                    "339-w": {
+                        "checked_at": "2026-10-13T11:23:40-07:00",
+                        "version": 1,
+                        "token": "339-w",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T11:14:42-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of the section appears on the page, so it is used as the version in force.",
+                        "notes": "The page prints the full text of \u00a7 339-W, including its heading, and it ends with the annual written report requirement.",
+                        "status": "located",
+                        "start_quote": "\u00a7 339-W. Books of receipts and expenditures availability for examination",
+                        "end_quote": "rendered by the board of managers to all unit owners at least once annually."
+                    }
+                }
+            }
         },
         {
             "citation": "N.Y. Real Property Law \u00a7 339-z",
             "url": "https://newyork.public.law/laws/n.y._real_property_law_section_339-z",
             "last_verified": "2026-10-12T00:23:16-07:00",
-            "last_change_check": "2026-10-12T00:23:16-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "6f0d5fe019b97c2f32a18c94653613f7c8322d06c6b1f8d1da5548e46cb6f415",
             "notes": "Found from the contents list at newyork.public.law, then the section's own page.",
@@ -1098,7 +1310,7 @@
                     "verification": {
                         "verified_at": "2026-10-09T17:55:20-07:00",
                         "verified_url": "https://newyork.public.law/laws/n.y._real_property_law_section_339-z",
-                        "content_hash": "6f0d5fe019b97c2f32a18c94653613f7c8322d06c6b1f8d1da5548e46cb6f415",
+                        "content_hash": "5a01c8b83b77a0929a2d00f9569ed97536a99d8d31a5cf446eff644d00d966c5",
                         "method": "document_read",
                         "authority_tier": "secondary",
                         "citation_claimed": "N.Y. Real Property Law \u00a7 339-z",
@@ -1111,24 +1323,29 @@
                         "excerpt_opening": "\u00a7 339-Z. Lien for common charges priority exoneration of grantor and grantee The board of managers, on behalf of the unit owners, shall have a lien on each unit for the unpaid common charges thereof, together with interest thereon, prior to all other liens except only (i) liens for taxes on the unit in favor of any assessing unit, school district, special district, county or other taxing unit, (ii",
                         "topic_match": "yes",
                         "topic_match_reason": "The section entitles a grantor or grantee on a unit sale to a statement from the board of managers setting out unpaid common charges, and limits liability to that amount. That is a document required at resale, though it is a lien and payoff statement and not a full resale disclosure package.",
-                        "last_change_check": "2026-10-12T00:22:40-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "5a01c8b83b77a0929a2d00f9569ed97536a99d8d31a5cf446eff644d00d966c5"
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-12T00:22:40-07:00",
-            "link_content_hash": "6f0d5fe019b97c2f32a18c94653613f7c8322d06c6b1f8d1da5548e46cb6f415",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "5a01c8b83b77a0929a2d00f9569ed97536a99d8d31a5cf446eff644d00d966c5",
             "link_url_status": {
                 "https://newyork.public.law/laws/n.y._real_property_law_section_339-z": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-12T00:22:47-07:00"
+                    "checked_at": "2026-10-13T11:23:40-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1147,13 +1364,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary"
+            "authority_tier": "secondary",
+            "excerpt_anchors": {
+                "https://newyork.public.law/laws/n.y._real_property_law_section_339-z": {
+                    "339-z": {
+                        "checked_at": "2026-10-13T11:23:40-07:00",
+                        "version": 1,
+                        "token": "339-z",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:53:09-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of the section appears on the page, so no effective-date choice was needed.",
+                        "notes": "The page prints the full operative text of N.Y. Real Property Law \u00a7 339-z, including its heading and the non-residential condominium proviso.",
+                        "status": "located",
+                        "start_quote": "\u00a7 339-Z. Lien for common charges priority exoneration of grantor and grantee",
+                        "end_quote": "for common charges will be superior to any mortgage liens of record."
+                    }
+                }
+            }
         },
         {
             "citation": "N.Y. Not-for-Profit Corporation Law \u00a7 701",
             "url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_701",
             "last_verified": "2026-10-12T00:23:16-07:00",
-            "last_change_check": "2026-10-12T00:23:16-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "c6138053daf8e5dd395838bfd07fa645539d17d0e3b9fa5def300d6f29c1b4ff",
             "notes": "Found from the contents list at newyork.public.law, then the section's own page.",
@@ -1177,7 +1411,7 @@
                     "verification": {
                         "verified_at": "2026-10-09T17:56:39-07:00",
                         "verified_url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_701",
-                        "content_hash": "c6138053daf8e5dd395838bfd07fa645539d17d0e3b9fa5def300d6f29c1b4ff",
+                        "content_hash": "204447d11bc9fe1da759fc7988deda4539a3682868eeebbe5ea9b2a02f24ab97",
                         "method": "document_read",
                         "authority_tier": "secondary",
                         "citation_claimed": "N.Y. Not-for-Profit Corporation Law \u00a7 701",
@@ -1190,24 +1424,29 @@
                         "excerpt_opening": "\u00a7 701. Board of directors (a) Except as otherwise provided in the certificate of incorporation, a corporation shall be managed by its board of directors. Each director shall be at least eighteen years of age; provided, however, that a member of the board of directors of any girl scout council chartered by Girl Scouts of the United States of America, Inc., or any Camp Fire Girls club member serving",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 701(a) sets a minimum director age of eighteen, with limited exceptions for sixteen-year-olds, and allows the certificate of incorporation or by-laws to prescribe other director qualifications. These are candidate eligibility and qualification rules.",
-                        "last_change_check": "2026-10-12T00:22:40-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "204447d11bc9fe1da759fc7988deda4539a3682868eeebbe5ea9b2a02f24ab97"
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-12T00:22:40-07:00",
-            "link_content_hash": "c6138053daf8e5dd395838bfd07fa645539d17d0e3b9fa5def300d6f29c1b4ff",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "204447d11bc9fe1da759fc7988deda4539a3682868eeebbe5ea9b2a02f24ab97",
             "link_url_status": {
                 "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_701": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-12T00:22:47-07:00"
+                    "checked_at": "2026-10-13T11:23:41-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1226,13 +1465,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary"
+            "authority_tier": "secondary",
+            "excerpt_anchors": {
+                "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_701": {
+                    "701": {
+                        "checked_at": "2026-10-13T11:23:41-07:00",
+                        "version": 1,
+                        "token": "701",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:53:13-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of the section appears on the page.",
+                        "notes": "The page prints the full operative text of N.Y. Not-for-Profit Corporation Law \u00a7 701, including subsections (a) and (b).",
+                        "status": "located",
+                        "start_quote": "\u00a7 701. Board of directors (a) Except as otherwise provided in the certificate of incorporation",
+                        "end_quote": "same liabilities for managerial acts or omissions as are imposed upon directors by this chapter."
+                    }
+                }
+            }
         },
         {
             "citation": "N.Y. Not-for-Profit Corporation Law \u00a7 711",
             "url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_711",
             "last_verified": "2026-10-12T00:23:16-07:00",
-            "last_change_check": "2026-10-12T00:23:16-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "7fc12eaedff411b0813cb95ff18aeb5f1037ac0ba7a3820101f61c52c3e539e1",
             "notes": "Found from the contents list at newyork.public.law, then the section's own page.",
@@ -1256,7 +1512,7 @@
                     "verification": {
                         "verified_at": "2026-10-09T17:56:39-07:00",
                         "verified_url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_711",
-                        "content_hash": "7fc12eaedff411b0813cb95ff18aeb5f1037ac0ba7a3820101f61c52c3e539e1",
+                        "content_hash": "5522d4aededefe557d8ac1ac4ffb8d052735219eba5c073871aeae76d27f0e77",
                         "method": "document_read",
                         "authority_tier": "secondary",
                         "citation_claimed": "N.Y. Not-for-Profit Corporation Law \u00a7 711",
@@ -1269,24 +1525,29 @@
                         "excerpt_opening": "\u00a7 711. Notice of meetings of the board (a) Unless otherwise provided by the by-laws, regular meetings of the board may be held without notice if the time and place of such meetings are fixed by the by-laws or the board. Special meetings of the board shall be held upon notice to the directors. (b) The by-laws may prescribe what shall constitute notice of meeting of the board. A notice, or waiver of",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 711 governs notice of board meetings: regular meetings may be held without notice if fixed by by-laws or the board, special meetings require notice, by-laws may define what constitutes notice, and it covers waiver and adjournment notice. It does not set a specific advance period, but it dire",
-                        "last_change_check": "2026-10-12T00:22:40-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "5522d4aededefe557d8ac1ac4ffb8d052735219eba5c073871aeae76d27f0e77"
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-12T00:22:40-07:00",
-            "link_content_hash": "7fc12eaedff411b0813cb95ff18aeb5f1037ac0ba7a3820101f61c52c3e539e1",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "5522d4aededefe557d8ac1ac4ffb8d052735219eba5c073871aeae76d27f0e77",
             "link_url_status": {
                 "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_711": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-12T00:22:48-07:00"
+                    "checked_at": "2026-10-13T11:23:41-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1305,13 +1566,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary"
+            "authority_tier": "secondary",
+            "excerpt_anchors": {
+                "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_711": {
+                    "711": {
+                        "checked_at": "2026-10-13T11:23:41-07:00",
+                        "version": 1,
+                        "token": "711",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:53:17-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of the section is printed on the page.",
+                        "notes": "The page prints the full text of \u00a7 711, including subsections (a) through (d).",
+                        "status": "located",
+                        "start_quote": "\u00a7 711. Notice of meetings of the board (a) Unless otherwise provided by the by-laws,",
+                        "end_quote": "unless such time and place are announced at the meeting, to the other directors."
+                    }
+                }
+            }
         },
         {
             "citation": "N.Y. Not-for-Profit Corporation Law \u00a7 715",
             "url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_715",
             "last_verified": "2026-10-12T00:23:16-07:00",
-            "last_change_check": "2026-10-12T00:23:16-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "c9186376323cdf3b3902cfa51b0ed72f5c8edb69568f8d4ad2cf1c70a8f7e380",
             "notes": "Found from the contents list at newyork.public.law, then the section's own page.",
@@ -1335,7 +1613,7 @@
                     "verification": {
                         "verified_at": "2026-10-09T17:56:39-07:00",
                         "verified_url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_715",
-                        "content_hash": "c9186376323cdf3b3902cfa51b0ed72f5c8edb69568f8d4ad2cf1c70a8f7e380",
+                        "content_hash": "1b856241f00ef11c8302c871735eb36b782b777aef44f5858fbe8c0ca33f2de3",
                         "method": "document_read",
                         "authority_tier": "secondary",
                         "citation_claimed": "N.Y. Not-for-Profit Corporation Law \u00a7 715",
@@ -1344,28 +1622,33 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 3992,
-                        "excerpt_opening": "\u00a7 715. Related party transactions (a) No corporation shall enter into any related party transaction unless the transaction is determined by the board, or an authorized committee thereof, to be fair, reasonable and in the corporation\u2019s best interest at the time of such determination. Any director, officer or key person who has an interest in a related party transaction shall disclose in good faith ",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "\u00a7 715. Related party transactions (a) No corporation shall enter into any related party transaction unless the transaction is determined by the board, or an authorized committee thereof, to be fair, reasonable and in the corporation's best interest at the time of such determination. Any director, officer or key person who has an interest in a related party transaction shall disclose in good faith ",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 715 governs related party transactions: it requires disclosure of director/officer interests, board fairness determinations, recusal from deliberation and voting, and attorney general remedies against self-dealing. This directly addresses conflict-of-interest avoidance and self-dealing prohi",
-                        "last_change_check": "2026-10-12T00:22:40-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "1b856241f00ef11c8302c871735eb36b782b777aef44f5858fbe8c0ca33f2de3"
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-12T00:22:40-07:00",
-            "link_content_hash": "c9186376323cdf3b3902cfa51b0ed72f5c8edb69568f8d4ad2cf1c70a8f7e380",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "1b856241f00ef11c8302c871735eb36b782b777aef44f5858fbe8c0ca33f2de3",
             "link_url_status": {
                 "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_715": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-12T00:22:48-07:00"
+                    "checked_at": "2026-10-13T11:23:42-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1384,13 +1667,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary"
+            "authority_tier": "secondary",
+            "excerpt_anchors": {
+                "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_715": {
+                    "715": {
+                        "checked_at": "2026-10-13T11:23:42-07:00",
+                        "version": 1,
+                        "token": "715",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:53:21-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of the section is printed on the page, so it is the version used.",
+                        "notes": "The page prints the full text of N.Y. Not-for-Profit Corporation Law \u00a7 715, from its heading through subdivision (j).",
+                        "status": "located",
+                        "start_quote": "\u00a7 715. Related party transactions (a) No corporation shall enter into any related party transaction",
+                        "end_quote": "paragraphs (a) and (b) of this section as to related party transactions in the future."
+                    }
+                }
+            }
         },
         {
             "citation": "N.Y. Not-for-Profit Corporation Law \u00a7 716",
             "url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_716",
             "last_verified": "2026-10-12T00:23:16-07:00",
-            "last_change_check": "2026-10-12T00:23:16-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "36a8ffd57bd4e5737ee5277f31cef736dbabc9970763e335973391b813914c90",
             "notes": "Found from the contents list at newyork.public.law, then the section's own page.",
@@ -1414,7 +1714,7 @@
                     "verification": {
                         "verified_at": "2026-10-09T17:56:39-07:00",
                         "verified_url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_716",
-                        "content_hash": "36a8ffd57bd4e5737ee5277f31cef736dbabc9970763e335973391b813914c90",
+                        "content_hash": "a88ecdf1f54d9ae55f94041e36654f9cf7fde4441aa816c1735371f2d8fac9ae",
                         "method": "document_read",
                         "authority_tier": "secondary",
                         "citation_claimed": "N.Y. Not-for-Profit Corporation Law \u00a7 716",
@@ -1427,24 +1727,29 @@
                         "excerpt_opening": "\u00a7 716. Loans to directors, officers and key persons No loans, other than through the purchase of bonds, debentures, or similar obligations of the type customarily sold in public offerings, or through ordinary deposit of funds in a bank, shall be made by a corporation to its directors, officers or key persons, or to any other corporation, firm, association or other entity in which one or more of it",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 716 prohibits corporate loans to directors, officers, key persons, or entities in which they hold office or a substantial financial interest, and treats a violation as a breach of duty. This is a self-dealing prohibition and falls within the duty of loyalty and conflict-of-interest avoidance",
-                        "last_change_check": "2026-10-12T00:22:40-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "a88ecdf1f54d9ae55f94041e36654f9cf7fde4441aa816c1735371f2d8fac9ae"
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-12T00:22:40-07:00",
-            "link_content_hash": "36a8ffd57bd4e5737ee5277f31cef736dbabc9970763e335973391b813914c90",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "a88ecdf1f54d9ae55f94041e36654f9cf7fde4441aa816c1735371f2d8fac9ae",
             "link_url_status": {
                 "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_716": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-12T00:22:49-07:00"
+                    "checked_at": "2026-10-13T11:23:42-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1463,13 +1768,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary"
+            "authority_tier": "secondary",
+            "excerpt_anchors": {
+                "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_716": {
+                    "716": {
+                        "checked_at": "2026-10-13T11:23:42-07:00",
+                        "version": 1,
+                        "token": "716",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:53:24-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of the section is printed on the page.",
+                        "notes": "The page prints the full operative text of N.Y. Not-for-Profit Corporation Law \u00a7 716 with no competing version.",
+                        "status": "located",
+                        "start_quote": "\u00a7 716. Loans to directors, officers and key persons",
+                        "end_quote": "obligation of the borrower with respect to the loan shall not be affected thereby."
+                    }
+                }
+            }
         },
         {
             "citation": "N.Y. Not-for-Profit Corporation Law \u00a7 715-a",
             "url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_715-a",
             "last_verified": "2026-10-12T00:23:16-07:00",
-            "last_change_check": "2026-10-12T00:23:16-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "a0a72480427bc1e4c1fabab1861dbc6580ad74ea02b345971a24afdf2a15bb06",
             "notes": "Found from the contents list at newyork.public.law, then the section's own page.",
@@ -1493,7 +1815,7 @@
                     "verification": {
                         "verified_at": "2026-10-09T17:56:39-07:00",
                         "verified_url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_715-a",
-                        "content_hash": "a0a72480427bc1e4c1fabab1861dbc6580ad74ea02b345971a24afdf2a15bb06",
+                        "content_hash": "89c299261773c133672d8561fef9b5d952a9cfff2987b7d8c17317b0e4a8646d",
                         "method": "document_read",
                         "authority_tier": "secondary",
                         "citation_claimed": "N.Y. Not-for-Profit Corporation Law \u00a7 715-a",
@@ -1503,27 +1825,32 @@
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 3795,
-                        "excerpt_opening": "\u00a7 715-A. Conflict of interest policy (a) Except as provided in paragraph (d) of this section, the board shall adopt, and oversee the implementation of, and compliance with, a conflict of interest policy to ensure that its directors, officers and key persons act in the corporation\u2019s best interest and comply with applicable legal requirements, including but not limited to the requirements set forth ",
+                        "excerpt_opening": "\u00a7 715-A. Conflict of interest policy (a) Except as provided in paragraph (d) of this section, the board shall adopt, and oversee the implementation of, and compliance with, a conflict of interest policy to ensure that its directors, officers and key persons act in the corporation's best interest and comply with applicable legal requirements, including but not limited to the requirements set forth ",
                         "topic_match": "yes",
                         "topic_match_reason": "The fetched section, N.Y. N-PCL \u00a7 715-a, requires boards to adopt a conflict of interest policy covering disclosure, recusal, and related party transactions. This addresses conflict-of-interest avoidance and self-dealing, which is the topic of the duty of loyalty.",
-                        "last_change_check": "2026-10-12T00:22:40-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "89c299261773c133672d8561fef9b5d952a9cfff2987b7d8c17317b0e4a8646d"
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-12T00:22:40-07:00",
-            "link_content_hash": "a0a72480427bc1e4c1fabab1861dbc6580ad74ea02b345971a24afdf2a15bb06",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "89c299261773c133672d8561fef9b5d952a9cfff2987b7d8c17317b0e4a8646d",
             "link_url_status": {
                 "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_715-a": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-12T00:22:50-07:00"
+                    "checked_at": "2026-10-13T11:23:43-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1542,13 +1869,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary"
+            "authority_tier": "secondary",
+            "excerpt_anchors": {
+                "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_715-a": {
+                    "715-a": {
+                        "checked_at": "2026-10-13T11:23:43-07:00",
+                        "version": 1,
+                        "token": "715-a",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:53:29-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "The page prints only one version of \u00a7 715-A, so no version choice was needed.",
+                        "notes": "The page contains the full operative text of \u00a7 715-A, subdivisions (a) through (e), with no history note.",
+                        "status": "located",
+                        "start_quote": "\u00a7 715-A. Conflict of interest policy\n(a) Except as provided in paragraph (d)",
+                        "end_quote": "or duty governing conflicts of interest required by any other law or rule."
+                    }
+                }
+            }
         },
         {
             "citation": "N.Y. Not-for-Profit Corporation Law \u00a7 717",
             "url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_717",
             "last_verified": "2026-10-12T00:23:16-07:00",
-            "last_change_check": "2026-10-12T00:23:16-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "53adc70a3ba835d2e53330f10403aad75445af1b5c5d20bf2ee73ba3e3a6aa7e",
             "notes": "Found from the contents list at newyork.public.law, then the section's own page.",
@@ -1574,7 +1918,7 @@
                     "verification": {
                         "verified_at": "2026-10-09T17:56:39-07:00",
                         "verified_url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_717",
-                        "content_hash": "53adc70a3ba835d2e53330f10403aad75445af1b5c5d20bf2ee73ba3e3a6aa7e",
+                        "content_hash": "ef08903e36cd24fbfc17f93296acb2716facdfad06725fbf566c7967b8207640",
                         "method": "document_read",
                         "authority_tier": "secondary",
                         "citation_claimed": "N.Y. Not-for-Profit Corporation Law \u00a7 717",
@@ -1587,7 +1931,14 @@
                         "excerpt_opening": "\u00a7 717. Duty of directors, officers and key persons (a) Directors, officers and key persons shall discharge the duties of their respective positions in good faith and with the care an ordinarily prudent person in a like position would exercise under similar circumstances. The factors set forth in subparagraph one of paragraph (e) of section 552 (Standard of conduct in managing and investing an inst",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 717(a) sets the standard of care for directors: good faith and the care an ordinarily prudent person in a like position would exercise under similar circumstances. Subsection (b) adds the related reliance protections. This is the director duty of care standard.",
-                        "last_change_check": "2026-10-12T00:22:40-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "ef08903e36cd24fbfc17f93296acb2716facdfad06725fbf566c7967b8207640"
+                        }
                     },
                     "candidates": []
                 },
@@ -1604,7 +1955,7 @@
                     "verification": {
                         "verified_at": "2026-10-09T17:56:39-07:00",
                         "verified_url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_717",
-                        "content_hash": "53adc70a3ba835d2e53330f10403aad75445af1b5c5d20bf2ee73ba3e3a6aa7e",
+                        "content_hash": "ef08903e36cd24fbfc17f93296acb2716facdfad06725fbf566c7967b8207640",
                         "method": "document_read",
                         "authority_tier": "secondary",
                         "citation_claimed": "N.Y. Not-for-Profit Corporation Law \u00a7 717",
@@ -1617,7 +1968,14 @@
                         "excerpt_opening": "\u00a7 717. Duty of directors, officers and key persons (a) Directors, officers and key persons shall discharge the duties of their respective positions in good faith and with the care an ordinarily prudent person in a like position would exercise under similar circumstances. The factors set forth in subparagraph one of paragraph (e) of section 552 (Standard of conduct in managing and investing an inst",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 717 sets the standard of care for directors and officers (good faith, ordinarily prudent person) and protects good-faith reliance on information from officers, experts, and committees, with limits where reliance is unwarranted. These are the core elements of business judgment protection and ",
-                        "last_change_check": "2026-10-12T00:22:40-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "ef08903e36cd24fbfc17f93296acb2716facdfad06725fbf566c7967b8207640"
+                        }
                     },
                     "candidates": []
                 },
@@ -1634,7 +1992,7 @@
                     "verification": {
                         "verified_at": "2026-10-09T17:56:39-07:00",
                         "verified_url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_717",
-                        "content_hash": "53adc70a3ba835d2e53330f10403aad75445af1b5c5d20bf2ee73ba3e3a6aa7e",
+                        "content_hash": "ef08903e36cd24fbfc17f93296acb2716facdfad06725fbf566c7967b8207640",
                         "method": "document_read",
                         "authority_tier": "secondary",
                         "citation_claimed": "N.Y. Not-for-Profit Corporation Law \u00a7 717",
@@ -1647,24 +2005,29 @@
                         "excerpt_opening": "\u00a7 717. Duty of directors, officers and key persons (a) Directors, officers and key persons shall discharge the duties of their respective positions in good faith and with the care an ordinarily prudent person in a like position would exercise under similar circumstances. The factors set forth in subparagraph one of paragraph (e) of section 552 (Standard of conduct in managing and investing an inst",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 717 sets the duty of care for directors and officers (good faith and ordinary prudence) and conditions reliance on reports and experts on good faith and absence of contrary knowledge. This is the legal basis for a duty to investigate and make informed decisions.",
-                        "last_change_check": "2026-10-12T00:22:40-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "ef08903e36cd24fbfc17f93296acb2716facdfad06725fbf566c7967b8207640"
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-12T00:22:40-07:00",
-            "link_content_hash": "53adc70a3ba835d2e53330f10403aad75445af1b5c5d20bf2ee73ba3e3a6aa7e",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "ef08903e36cd24fbfc17f93296acb2716facdfad06725fbf566c7967b8207640",
             "link_url_status": {
                 "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_717": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-12T00:22:50-07:00"
+                    "checked_at": "2026-10-13T11:23:44-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1687,13 +2050,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary"
+            "authority_tier": "secondary",
+            "excerpt_anchors": {
+                "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_717": {
+                    "717": {
+                        "checked_at": "2026-10-13T11:23:44-07:00",
+                        "version": 1,
+                        "token": "717",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:53:35-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of the section appears on the page, so no choice between versions was needed.",
+                        "notes": "The page prints the full operative text of \u00a7 717(a) and (b) with no history note.",
+                        "status": "located",
+                        "start_quote": "\u00a7 717. Duty of directors, officers and key persons (a) Directors, officers and key persons shall discharge",
+                        "end_quote": "by reason of being or having been directors, officers or key persons of the corporation."
+                    }
+                }
+            }
         },
         {
             "citation": "N.Y. Not-for-Profit Corporation Law \u00a7 507",
             "url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_507",
             "last_verified": "2026-10-12T00:23:16-07:00",
-            "last_change_check": "2026-10-12T00:23:16-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "cbf2511afbe1e7baded750e7351872358dbffb01cd64c54610f8bc33e4998239",
             "notes": "Found from the contents list at newyork.public.law, then the section's own page.",
@@ -1718,7 +2098,7 @@
                     "verification": {
                         "verified_at": "2026-10-09T17:56:52-07:00",
                         "verified_url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_507",
-                        "content_hash": "cbf2511afbe1e7baded750e7351872358dbffb01cd64c54610f8bc33e4998239",
+                        "content_hash": "ebd152dc8f009c35ad61d882dc0f50fa289f7b35652bc7a1ca8f224c3950d001",
                         "method": "document_read",
                         "authority_tier": "secondary",
                         "citation_claimed": "N.Y. Not-for-Profit Corporation Law \u00a7 507",
@@ -1731,7 +2111,14 @@
                         "excerpt_opening": "\u00a7 507. Fees, dues and assessments fines and penalties (a) If authorized by its certificate of incorporation or by-laws and subject to any limitations stated therein a corporation may levy initiation fees, dues and assessments on its members, whether or not they are voting members, and may impose reasonable fines or other penalties upon its members for violations of its rules and regulations. (b) I",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 507 governs a not-for-profit corporation's authority to levy dues and assessments on members, including class uniformity and enforcement, which addresses the purpose of assessments. It has only a passing reference to notice (reasonable notice before termination for nonpayment), so coverage o",
-                        "last_change_check": "2026-10-12T00:22:40-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "ebd152dc8f009c35ad61d882dc0f50fa289f7b35652bc7a1ca8f224c3950d001"
+                        }
                     },
                     "candidates": []
                 },
@@ -1748,7 +2135,7 @@
                     "verification": {
                         "verified_at": "2026-10-09T17:56:52-07:00",
                         "verified_url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_507",
-                        "content_hash": "cbf2511afbe1e7baded750e7351872358dbffb01cd64c54610f8bc33e4998239",
+                        "content_hash": "ebd152dc8f009c35ad61d882dc0f50fa289f7b35652bc7a1ca8f224c3950d001",
                         "method": "document_read",
                         "authority_tier": "secondary",
                         "citation_claimed": "N.Y. Not-for-Profit Corporation Law \u00a7 507",
@@ -1761,24 +2148,29 @@
                         "excerpt_opening": "\u00a7 507. Fees, dues and assessments fines and penalties (a) If authorized by its certificate of incorporation or by-laws and subject to any limitations stated therein a corporation may levy initiation fees, dues and assessments on its members, whether or not they are voting members, and may impose reasonable fines or other penalties upon its members for violations of its rules and regulations. (b) I",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 507(a) authorizes a corporation, if its certificate or by-laws permit, to impose 'reasonable fines or other penalties' on members for rule violations, and 507(c) covers enforcement of fines. This is statutory guidance on fine amounts (reasonableness, authorization by governing documents), th",
-                        "last_change_check": "2026-10-12T00:22:40-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "ebd152dc8f009c35ad61d882dc0f50fa289f7b35652bc7a1ca8f224c3950d001"
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-12T00:22:40-07:00",
-            "link_content_hash": "cbf2511afbe1e7baded750e7351872358dbffb01cd64c54610f8bc33e4998239",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "ebd152dc8f009c35ad61d882dc0f50fa289f7b35652bc7a1ca8f224c3950d001",
             "link_url_status": {
                 "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_507": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-12T00:22:50-07:00"
+                    "checked_at": "2026-10-13T11:23:44-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1801,13 +2193,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary"
+            "authority_tier": "secondary",
+            "excerpt_anchors": {
+                "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_507": {
+                    "507": {
+                        "checked_at": "2026-10-13T11:23:44-07:00",
+                        "version": 1,
+                        "token": "507",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:53:39-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of the section is printed on the page, so it is the version in force.",
+                        "notes": "The page prints the full text of \u00a7 507 with subsections (a) through (d); the stray 'fines and penalties' line is a page artifact under the heading.",
+                        "status": "located",
+                        "start_quote": "\u00a7 507. Fees, dues and assessments\nfines and penalties\n(a) If authorized by its certificate",
+                        "end_quote": "all cases the rights of members of one class shall be the same."
+                    }
+                }
+            }
         },
         {
             "citation": "N.Y. Not-for-Profit Corporation Law \u00a7 602",
             "url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_602",
             "last_verified": "2026-10-12T00:23:16-07:00",
-            "last_change_check": "2026-10-12T00:23:16-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "2eba8d462ba94f252f5aacc74fd6cec236a640d8b1ce0ce1e870ad33d73f6b84",
             "notes": "Found from the contents list at newyork.public.law, then the section's own page.",
@@ -1831,7 +2240,7 @@
                     "verification": {
                         "verified_at": "2026-10-11T21:45:53-07:00",
                         "verified_url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_602",
-                        "content_hash": "2eba8d462ba94f252f5aacc74fd6cec236a640d8b1ce0ce1e870ad33d73f6b84",
+                        "content_hash": "15efa707df3e3e13cd5cece33b9d3c83a7b37e7399498562d6d89e77ab745379",
                         "method": "document_read",
                         "authority_tier": "secondary",
                         "citation_claimed": "N.Y. Not-for-Profit Corporation Law \u00a7 602",
@@ -1841,27 +2250,32 @@
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 2166,
-                        "excerpt_opening": "\u00a7 602. By-laws (a) The initial by-laws of a corporation may be adopted by its incorporators at the organization meeting and, if not so adopted by the incorporators, by its board. Any reference in this chapter to a \u201cby-law adopted by the members\u201d includes a by-law adopted by the incorporators. (b) Subject to section 612 (Limitations on right to vote), the by-laws may be adopted, amended or repealed",
+                        "excerpt_opening": "\u00a7 602. By-laws (a) The initial by-laws of a corporation may be adopted by its incorporators at the organization meeting and, if not so adopted by the incorporators, by its board. Any reference in this chapter to a \"by-law adopted by the members\" includes a by-law adopted by the incorporators. (b) Subject to section 612 (Limitations on right to vote), the by-laws may be adopted, amended or repealed",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 602(f) states bylaws may not be inconsistent with the statute (this chapter or any other state statute) or the certificate of incorporation. This establishes the priority of statutes and the certificate over bylaws, which is part of the governing hierarchy. It does not address CC&Rs or rules",
-                        "last_change_check": "2026-10-12T00:22:40-07:00"
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "15efa707df3e3e13cd5cece33b9d3c83a7b37e7399498562d6d89e77ab745379"
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-12T00:22:40-07:00",
-            "link_content_hash": "2eba8d462ba94f252f5aacc74fd6cec236a640d8b1ce0ce1e870ad33d73f6b84",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "15efa707df3e3e13cd5cece33b9d3c83a7b37e7399498562d6d89e77ab745379",
             "link_url_status": {
                 "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_602": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-12T00:22:51-07:00"
+                    "checked_at": "2026-10-13T11:23:45-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1880,7 +2294,24 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary"
+            "authority_tier": "secondary",
+            "excerpt_anchors": {
+                "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_602": {
+                    "602": {
+                        "checked_at": "2026-10-13T11:23:45-07:00",
+                        "version": 1,
+                        "token": "602",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:53:41-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 602 is printed on the page; it is the version in force as shown.",
+                        "notes": "The page prints the full text of N.Y. Not-for-Profit Corporation Law \u00a7 602 with subsections (a) through (g).",
+                        "status": "located",
+                        "start_quote": "\u00a7 602. By-laws (a) The initial by-laws of a corporation may be adopted by its incorporators",
+                        "end_quote": "within ten days of such adoption."
+                    }
+                }
+            }
         }
     ],
     "topic_status": {

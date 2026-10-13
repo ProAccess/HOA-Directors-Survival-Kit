@@ -143,7 +143,13 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "link_suspect": {
+                "status": "blocked",
+                "detail": "HTTP 403 \u2014 the site refuses automated requests, so this source cannot be screened automatically.",
+                "at": "2026-10-13T11:21:32-07:00",
+                "incident": "eca660d06d21"
+            }
         },
         {
             "citation": "Cal. Civ. Code \u00a7 5600",
@@ -220,7 +226,13 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "link_suspect": {
+                "status": "blocked",
+                "detail": "HTTP 403 \u2014 the site refuses automated requests, so this source cannot be screened automatically.",
+                "at": "2026-10-13T11:21:32-07:00",
+                "incident": "eca660d06d21"
+            }
         },
         {
             "citation": "Cal. Civ. Code \u00a7 5605",
@@ -296,13 +308,19 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "link_suspect": {
+                "status": "blocked",
+                "detail": "HTTP 403 \u2014 the site refuses automated requests, so this source cannot be screened automatically.",
+                "at": "2026-10-13T11:21:32-07:00",
+                "incident": "eca660d06d21"
+            }
         },
         {
             "citation": "Cal. Civ. Code \u00a7 5605",
             "url": "https://mobilehomes.senate.ca.gov/sites/mobilehomes.senate.ca.gov/files/DAVIS-STIRLING%20Act.pdf",
             "last_verified": "2026-10-10T19:30:11-07:00",
-            "last_change_check": "2026-10-10T19:30:11-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "579bb703109d4743b4ac12ff179a67f6d64d495aa008c697e17bf289693af86f",
             "notes": "Cal. Civ. Code \u00a7 5605 is the core Davis-Stirling Act provision governing special assessment authority and limits. Subdivision (b) caps board-imposed special assessments at 5% of the association's budgeted gross expenses per fiscal year absent membership approval: <cite index=\"10-1\">the board may not impose a regular assessment that is more than 20 percent greater than the regular assessment for the association's preceding fiscal year or impose special assessments which in the aggregate exceed 5 percent of the budgeted gross expenses of the association for that fiscal year without the approval of a majority of a quorum of members, pursuant to Section 4070, at a member meeting or election.</cite> Related provisions supplement this section: Section 5610 exempts emergency situations from the \u00a7 5605 cap (extraordinary court-ordered expenses, safety threats, or unforeseeable repairs), and Section 5615 requires notice of assessment increases. Section 4070 governs the secret-ballot election procedure referenced in \u00a7 5605(b), and \u00a7 5605(c) sets the quorum at more than 50% of members. Because \u00a7 5605 is the section most directly setting the special assessment authority, numeric limit, and vote trigger, it is reported as the single most applicable section, though 5610 and 5615 are closely related companion provisions for emergency exceptions and notice procedures respectively.",
@@ -334,22 +352,30 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 3994,
-                        "excerpt_opening": "5605. (a) Annual increases in regular assessments for any fiscal year shall not be imposed unless the board h as complied with paragraphs (1), (2), (4), (5), (6), (7), and (8) of subdivision (b) o f Section 5300 with respect to that fiscal year, or has obtained t he approval of a majority of a quorum of members, pursuant to Section 4070, at a member meeting or election. (b) Notwithstanding more re",
-                        "last_change_check": "2026-09-21T14:09:27-07:00"
+                        "excerpt_chars": 970,
+                        "excerpt_opening": "5605. (a) Annual increases in regular assessments for any fiscal year shall not be imposed unless the board has complied with paragraphs (1), (2), (4), (5), (6), (7), and (8) of subdivision (b) of Section 5300 with respect to that fiscal year, or has obtained the approval of a majority of a quorum of members, pursuant to Section 4070, at a member meeting or election. (b) Notwithstanding more restr",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "content_hash": "6fb1fd197c0a29fe46caff5f861f2b197ed48cb32d1b3d24625a43c5497a48e9",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "6fb1fd197c0a29fe46caff5f861f2b197ed48cb32d1b3d24625a43c5497a48e9"
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-21T14:09:27-07:00",
-            "link_content_hash": "579bb703109d4743b4ac12ff179a67f6d64d495aa008c697e17bf289693af86f",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "6fb1fd197c0a29fe46caff5f861f2b197ed48cb32d1b3d24625a43c5497a48e9",
             "link_url_status": {
                 "https://mobilehomes.senate.ca.gov/sites/mobilehomes.senate.ca.gov/files/DAVIS-STIRLING%20Act.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-21T14:10:09-07:00"
+                    "checked_at": "2026-10-13T11:21:34-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -372,7 +398,24 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://mobilehomes.senate.ca.gov/sites/mobilehomes.senate.ca.gov/files/DAVIS-STIRLING%20Act.pdf": {
+                    "5605": {
+                        "checked_at": "2026-10-13T11:21:34-07:00",
+                        "version": 1,
+                        "token": "5605",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:32:15-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 5605 appears on the page (Added by Stats. 2012, Ch. 180, operative January 1, 2014), so it is the version in force on October 13, 2026.",
+                        "notes": "The page prints the full text of \u00a7 5605 with subdivisions (a) through (c), followed by its history note and the start of \u00a7 5610.",
+                        "status": "located",
+                        "start_quote": "5605. (a) Annual increases in regular assessments for any fiscal year shall not be imposed unless the",
+                        "end_quote": "For the purposes of this section, \u201cquorum\u201d means more than 50 percent of the members;"
+                    }
+                }
+            }
         },
         {
             "citation": "Cal. Civ. Code \u00a7 4800",
@@ -448,7 +491,13 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "link_suspect": {
+                "status": "blocked",
+                "detail": "HTTP 403 \u2014 the site refuses automated requests, so this source cannot be screened automatically.",
+                "at": "2026-10-13T11:21:32-07:00",
+                "incident": "eca660d06d21"
+            }
         },
         {
             "citation": "Cal. Civil Code \u00a7 4205",
@@ -524,7 +573,13 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "link_suspect": {
+                "status": "blocked",
+                "detail": "HTTP 403 \u2014 the site refuses automated requests, so this source cannot be screened automatically.",
+                "at": "2026-10-13T11:21:32-07:00",
+                "incident": "eca660d06d21"
+            }
         },
         {
             "citation": "Cal. Civil Code \u00a7 5855",
@@ -633,7 +688,13 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "link_suspect": {
+                "status": "blocked",
+                "detail": "HTTP 403 \u2014 the site refuses automated requests, so this source cannot be screened automatically.",
+                "at": "2026-10-13T11:21:32-07:00",
+                "incident": "eca660d06d21"
+            }
         },
         {
             "citation": "Cal. Civ. Code \u00a7 5300",
@@ -751,7 +812,29 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://california.public.law/codes/civil_code_section_5300": {
+                    "5300": {
+                        "version": 1,
+                        "token": "5300",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T11:09:35-07:00",
+                        "page_kind": "other",
+                        "version_note": "No effective-date variants appear on the page.",
+                        "notes": "The page shows only subdivisions (b)(3) through (e) of Section 5300 under a \u00a7 5565 heading, without the section's opening text, so the required start and end quotes cannot be taken from it.",
+                        "status": "not_found",
+                        "retry_after": "2027-01-11T10:09:31-08:00",
+                        "disputes_code": false
+                    }
+                }
+            },
+            "link_suspect": {
+                "status": "section_missing",
+                "detail": "The page loads but no longer displays the cited section.",
+                "at": "2026-10-13T11:21:32-07:00",
+                "incident": "da6c4e1235cd"
+            }
         },
         {
             "citation": "Cal. Civ. Code \u00a7 4525",
@@ -834,7 +917,29 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://california.public.law/codes/civil_code_section_4525": {
+                    "4525": {
+                        "version": 1,
+                        "token": "4525",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T11:09:41-07:00",
+                        "page_kind": "other",
+                        "version_note": "",
+                        "notes": "The page is a fragment of the section: it opens mid-list at paragraph (3) and lacks the section number, heading, and opening subdivisions, so the section's start cannot be quoted verbatim.",
+                        "status": "not_found",
+                        "retry_after": "2027-01-11T10:09:36-08:00",
+                        "disputes_code": false
+                    }
+                }
+            },
+            "link_suspect": {
+                "status": "section_missing",
+                "detail": "The page loads but no longer displays the cited section.",
+                "at": "2026-10-13T11:21:32-07:00",
+                "incident": "da6c4e1235cd"
+            }
         },
         {
             "citation": "Cal. Civ. Code \u00a7 5115",
@@ -910,7 +1015,13 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "link_suspect": {
+                "status": "blocked",
+                "detail": "HTTP 403 \u2014 the site refuses automated requests, so this source cannot be screened automatically.",
+                "at": "2026-10-13T11:21:32-07:00",
+                "incident": "eca660d06d21"
+            }
         },
         {
             "citation": "Cal. Civ. Code \u00a7 5105",
@@ -986,7 +1097,13 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "link_suspect": {
+                "status": "blocked",
+                "detail": "HTTP 403 \u2014 the site refuses automated requests, so this source cannot be screened automatically.",
+                "at": "2026-10-13T11:21:32-07:00",
+                "incident": "eca660d06d21"
+            }
         },
         {
             "citation": "Cal. Civ. Code \u00a7 5110",
@@ -1062,7 +1179,13 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "link_suspect": {
+                "status": "blocked",
+                "detail": "HTTP 403 \u2014 the site refuses automated requests, so this source cannot be screened automatically.",
+                "at": "2026-10-13T11:21:32-07:00",
+                "incident": "eca660d06d21"
+            }
         },
         {
             "citation": "Cal. Civ. Code \u00a7 5115",
@@ -1145,7 +1268,29 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://california.public.law/codes/civil_code_section_5115": {
+                    "5115": {
+                        "version": 1,
+                        "token": "5115",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T11:09:45-07:00",
+                        "page_kind": "other",
+                        "version_note": "No version of \u00a7 5115 appears on the page; the only section text is labeled \u00a7 5105.",
+                        "notes": "The page prints subsections of Civil Code \u00a7 5105 (election ballot delivery), not the text of \u00a7 5115.",
+                        "status": "not_found",
+                        "retry_after": "2027-01-11T10:09:43-08:00",
+                        "disputes_code": false
+                    }
+                }
+            },
+            "link_suspect": {
+                "status": "section_missing",
+                "detail": "The page loads but no longer displays the cited section.",
+                "at": "2026-10-13T11:21:32-07:00",
+                "incident": "da6c4e1235cd"
+            }
         },
         {
             "citation": "Cal. Civ. Code \u00a7 5930",
@@ -1221,7 +1366,13 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "link_suspect": {
+                "status": "blocked",
+                "detail": "HTTP 403 \u2014 the site refuses automated requests, so this source cannot be screened automatically.",
+                "at": "2026-10-13T11:21:32-07:00",
+                "incident": "eca660d06d21"
+            }
         },
         {
             "citation": "Cal. Civ. Code \u00a7 5850",
@@ -1297,13 +1448,19 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "link_suspect": {
+                "status": "blocked",
+                "detail": "HTTP 403 \u2014 the site refuses automated requests, so this source cannot be screened automatically.",
+                "at": "2026-10-13T11:21:32-07:00",
+                "incident": "eca660d06d21"
+            }
         },
         {
             "citation": "Cal. Civ. Code \u00a7 5915",
             "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5915.|https://california.public.law/codes/civil_code_section_5905",
             "last_verified": "2026-10-10T19:30:11-07:00",
-            "last_change_check": "2026-10-10T19:30:11-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "df9ab7e86f7b971609d29c69264cb66316e470fa44c6d43fa9462891f380512c",
             "notes": "Section 5915 sets out the default 'meet and confer' internal dispute resolution (IDR) procedure that applies whenever an association does not otherwise provide its own fair, reasonable, and expeditious dispute resolution procedure, and satisfies the general IDR mandate in Civil Code \u00a7 5905. It provides that either party may invoke the procedure by written request, that a member may refuse to meet and confer but the association may not, that the board must designate a director to meet and confer, that any resulting written agreement signed by both parties is binding and judicially enforceable if it does not conflict with law or governing documents and is within the designee's authority or ratified by the board, and that a member shall not be charged a fee to participate. Related provisions include Civil Code \u00a7 5900 (scope), \u00a7 5905 (general duty to provide a fair procedure), \u00a7 5910 (requirements for association-created IDR procedures), and \u00a7 5920 (requirement that the annual policy statement under \u00a7 5310 describe the IDR process).",
@@ -1337,27 +1494,28 @@
                         "page_age": "",
                         "excerpt_chars": 1680,
                         "excerpt_opening": "5915. (a) This section applies to an association that does not otherwise provide a fair, reasonable, and expeditious dispute resolution procedure. The procedure provided in this section is fair, reasonable, and expeditious within the meaning of this article.(b) Either party to a dispute within the scope of this article may invoke the following procedure:(1) The party may request the other party to",
-                        "last_change_check": "2026-09-21T20:00:49-07:00",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
                         "content_hash": "c9fb2fbc0d68a0c4476b7e23d9f4527160ed4c522de02db4c6f261b91f87d8d5",
-                        "baseline_accepted_from": "1b45d5479e8410e700eb5df0eeb3cc6042f32a5fd995c9102f63c099f1d1a0dd"
+                        "baseline_accepted_from": "1b45d5479e8410e700eb5df0eeb3cc6042f32a5fd995c9102f63c099f1d1a0dd",
+                        "excerpt_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5915."
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-21T20:00:49-07:00",
-            "link_content_hash": "c9fb2fbc0d68a0c4476b7e23d9f4527160ed4c522de02db4c6f261b91f87d8d5",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "9a018f7497b5f66c37945a0ddba8a94385fb321863ab3fe3b28d7f68d6a70e50",
             "link_url_status": {
                 "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5915.": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-21T20:00:49-07:00"
+                    "status": "blocked",
+                    "detail": "HTTP 403 \u2014 the site refuses automated requests, so this source cannot be screened automatically.",
+                    "checked_at": "2026-10-13T11:21:42-07:00"
                 },
                 "https://california.public.law/codes/civil_code_section_5905": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-21T20:00:49-07:00"
+                    "checked_at": "2026-10-13T11:21:42-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1380,7 +1538,23 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://california.public.law/codes/civil_code_section_5905": {
+                    "5915": {
+                        "version": 1,
+                        "token": "5915",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T11:09:50-07:00",
+                        "page_kind": "citation_list",
+                        "version_note": "The page prints only Civil Code section 5905, with no version of section 5915 shown.",
+                        "notes": "The page is for \u00a7 5905 and only mentions \u00a7 5915 in subdivision (c) and in navigation links, so \u00a7 5915's operative text is absent.",
+                        "status": "not_found",
+                        "retry_after": "2027-01-11T10:09:46-08:00",
+                        "disputes_code": true
+                    }
+                }
+            }
         },
         {
             "citation": "Cal. Corp. Code \u00a7 7231",
@@ -1488,13 +1662,19 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "link_suspect": {
+                "status": "blocked",
+                "detail": "HTTP 403 \u2014 the site refuses automated requests, so this source cannot be screened automatically.",
+                "at": "2026-10-13T11:21:32-07:00",
+                "incident": "eca660d06d21"
+            }
         },
         {
             "citation": "Cal. Corp. Code \u00a7 7231(a)-(b)",
             "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CORP&sectionNum=7231.|https://california.public.law/codes/corporations_code_section_7231",
             "last_verified": "2026-10-10T19:30:11-07:00",
-            "last_change_check": "2026-10-10T19:30:11-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "7bb8a457a30254b7e1a811724ed75d51733a762504445a421c545f2b9a1019f1",
             "notes": "California HOAs are typically organized as nonprofit mutual benefit corporations under the Corporations Code, and Section 7231 supplies the general director duty-of-care standard applicable to their boards. Subdivision (a) requires directors to act in good faith and 'with such care, including reasonable inquiry, as an ordinarily prudent person in a like position would use under similar circumstances,' establishing the investigation/informed-decision requirement. Subdivision (b) permits reliance on officers, counsel, accountants, or committees, but only 'after reasonable inquiry when the need therefor is indicated by the circumstances and without knowledge that would cause such reliance to be unwarranted,' i.e., due diligence before relying on others' reports. California case law applying this standard to HOA boards (e.g., Ridley v. Rancho Palma Grande Homeowners Association) confirms that the business judgment rule will not shield a board that fails to conduct a reasonable investigation. More specific statutes such as Civil Code \u00a75500 (financial review) and \u00a75550 (reserve studies) impose particular investigatory duties in narrower contexts, but \u00a77231 is the general, most directly applicable source of the board's overarching duty of reasonable inquiry and informed decision-making.",
@@ -1528,27 +1708,28 @@
                         "page_age": "",
                         "excerpt_chars": 3771,
                         "excerpt_opening": "7231. (a) A director shall perform the duties of a director, including duties as a member of any committee of the board upon which the director may serve, in good faith, in a manner such director believes to be in the best interests of the corporation and with such care, including reasonable inquiry, as an ordinarily prudent person in a like position would use under similar circumstances.(b) In pe",
-                        "last_change_check": "2026-09-21T20:00:50-07:00",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
                         "content_hash": "998d3a2157ef4ad94177b9f6c91f9d9938f4a21907aed219248545cd6c297014",
-                        "baseline_accepted_from": "7bb8a457a30254b7e1a811724ed75d51733a762504445a421c545f2b9a1019f1"
+                        "baseline_accepted_from": "7bb8a457a30254b7e1a811724ed75d51733a762504445a421c545f2b9a1019f1",
+                        "excerpt_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CORP&sectionNum=7231."
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-21T20:00:50-07:00",
-            "link_content_hash": "998d3a2157ef4ad94177b9f6c91f9d9938f4a21907aed219248545cd6c297014",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "b1b2abe8856576c768654ca362136f7da8efa61642edcea7953036718e2b8750",
             "link_url_status": {
                 "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CORP&sectionNum=7231.": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-21T20:00:49-07:00"
+                    "status": "blocked",
+                    "detail": "HTTP 403 \u2014 the site refuses automated requests, so this source cannot be screened automatically.",
+                    "checked_at": "2026-10-13T11:21:43-07:00"
                 },
                 "https://california.public.law/codes/corporations_code_section_7231": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-21T20:00:50-07:00"
+                    "checked_at": "2026-10-13T11:21:43-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1571,7 +1752,22 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://california.public.law/codes/corporations_code_section_7231": {
+                    "7231": {
+                        "version": 1,
+                        "token": "7231",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T11:09:57-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "The page shows one version of \u00a7 7231, sourced as updated Jan. 1, 2010, with no competing text.",
+                        "notes": "The page prints the full section, including subdivision (c), which goes beyond the cited (a)-(b).",
+                        "status": "unverified",
+                        "retry_after": "2027-01-11T10:09:52-08:00"
+                    }
+                }
+            }
         },
         {
             "citation": "Cal. Civ. Code \u00a7 5350",
@@ -1647,13 +1843,19 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "link_suspect": {
+                "status": "blocked",
+                "detail": "HTTP 403 \u2014 the site refuses automated requests, so this source cannot be screened automatically.",
+                "at": "2026-10-13T11:21:32-07:00",
+                "incident": "eca660d06d21"
+            }
         },
         {
             "citation": "Cal. Civ. Code \u00a7 5800",
             "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5800.|https://california.public.law/codes/civil_code_section_5800",
             "last_verified": "2026-10-10T19:30:11-07:00",
-            "last_change_check": "2026-10-10T19:30:11-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "d4339d1fbf553fcc9f4ccf8bdf703a157c0384d0692a1626e1298e397d6ddf17",
             "notes": "Part of the Davis-Stirling Common Interest Development Act. Section 5800 provides that a volunteer officer or volunteer director of a residential or mixed-use common interest development association shall not be personally liable in excess of specified insurance coverage for tortious acts/omissions, provided the act was within the scope of duties, in good faith, and not willful, wanton, or grossly negligent, and the association maintained minimum general liability and individual officer/director liability insurance ($500,000 for developments of 100 or fewer separate interests; $1,000,000 for larger developments). It expressly does not limit the association's own liability for negligence, and excludes declarants/compensated persons and owners of more than two separate interests from 'volunteer' status. This is the primary statutory provision addressing personal liability exposure and the D&O insurance context for California HOA directors/officers.",
@@ -1687,27 +1889,28 @@
                         "page_age": "",
                         "excerpt_chars": 3979,
                         "excerpt_opening": "5800. (a) A volunteer officer or volunteer director described in subdivision (e) of an association that manages a common interest development that is residential or mixed use shall not be personally liable in excess of the coverage of insurance specified in paragraph (4) to any person who suffers injury, including, but not limited to, bodily injury, emotional distress, wrongful death, or property ",
-                        "last_change_check": "2026-09-21T20:00:50-07:00",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
                         "content_hash": "8ee0652195f183126a9d811e86a81fec17a3fd28d3a467b4e061483ce105b6db",
-                        "baseline_accepted_from": "d4339d1fbf553fcc9f4ccf8bdf703a157c0384d0692a1626e1298e397d6ddf17"
+                        "baseline_accepted_from": "d4339d1fbf553fcc9f4ccf8bdf703a157c0384d0692a1626e1298e397d6ddf17",
+                        "excerpt_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5800."
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-21T20:00:50-07:00",
-            "link_content_hash": "8ee0652195f183126a9d811e86a81fec17a3fd28d3a467b4e061483ce105b6db",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "5db6fd03249bc1de13899a61305484d314ae8ca2ac4a11f17a539500bf71362f",
             "link_url_status": {
                 "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5800.": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-21T20:00:50-07:00"
+                    "status": "blocked",
+                    "detail": "HTTP 403 \u2014 the site refuses automated requests, so this source cannot be screened automatically.",
+                    "checked_at": "2026-10-13T11:21:45-07:00"
                 },
                 "https://california.public.law/codes/civil_code_section_5800": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-21T20:00:50-07:00"
+                    "checked_at": "2026-10-13T11:21:45-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1730,7 +1933,22 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://california.public.law/codes/civil_code_section_5800": {
+                    "5800": {
+                        "version": 1,
+                        "token": "5800",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T11:10:02-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 5800 appears on the page (source note: updated Jan. 1, 2018), so it is the version in force on October 13, 2026.",
+                        "notes": "The page prints the full operative text of Civil Code \u00a7 5800, including subdivisions (a) through (f).",
+                        "status": "unverified",
+                        "retry_after": "2027-01-11T10:09:58-08:00"
+                    }
+                }
+            }
         },
         {
             "citation": "Cal. Civ. Code \u00a7 4935",
@@ -1808,13 +2026,19 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "link_suspect": {
+                "status": "blocked",
+                "detail": "HTTP 403 \u2014 the site refuses automated requests, so this source cannot be screened automatically.",
+                "at": "2026-10-13T11:21:32-07:00",
+                "incident": "eca660d06d21"
+            }
         },
         {
             "citation": "Cal. Civ. Code \u00a7 4925",
             "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4925.|https://california.public.law/codes/civil_code_section_4925",
             "last_verified": "2026-10-10T19:30:11-07:00",
-            "last_change_check": "2026-10-10T19:30:11-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "177df4afc1522083ff289ce67f1fdfcc489671071740eaec975e7734d88c0774",
             "notes": "Civil Code \u00a7 4925(a) provides that any member may attend board meetings except when the board adjourns to or meets solely in executive session, and it also addresses teleconference attendance rights. Subdivision (b) requires that the board shall permit any member to speak at any meeting of the association or the board (except executive session), while allowing the board to set a reasonable time limit for member speaking. This is the core Davis-Stirling Act provision on member attendance and speaking rights at HOA meetings in California.",
@@ -1848,27 +2072,28 @@
                         "page_age": "",
                         "excerpt_chars": 2673,
                         "excerpt_opening": "4925. (a) Any member may attend board meetings, except when the board adjourns to, or meets solely in, executive session. As specified in subdivision (b) of Section 4090, a member of the association shall be entitled to attend a teleconference meeting or the portion of a teleconference meeting that is open to members, and that meeting or portion of the meeting shall be audible to the members in a ",
-                        "last_change_check": "2026-09-21T20:00:51-07:00",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
                         "content_hash": "a67ed9d02ec10d2353a503cfccabfbd9d791d0430059957cec07d21dfaa11154",
-                        "baseline_accepted_from": "177df4afc1522083ff289ce67f1fdfcc489671071740eaec975e7734d88c0774"
+                        "baseline_accepted_from": "177df4afc1522083ff289ce67f1fdfcc489671071740eaec975e7734d88c0774",
+                        "excerpt_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4925."
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-21T20:00:51-07:00",
-            "link_content_hash": "a67ed9d02ec10d2353a503cfccabfbd9d791d0430059957cec07d21dfaa11154",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "8fa3d116bd34d6a8aa11b485b0f84a92a86b13580d2d407d9b85de0982f7069d",
             "link_url_status": {
                 "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4925.": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-21T20:00:51-07:00"
+                    "status": "blocked",
+                    "detail": "HTTP 403 \u2014 the site refuses automated requests, so this source cannot be screened automatically.",
+                    "checked_at": "2026-10-13T11:21:46-07:00"
                 },
                 "https://california.public.law/codes/civil_code_section_4925": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-21T20:00:51-07:00"
+                    "checked_at": "2026-10-13T11:21:46-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1891,13 +2116,28 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://california.public.law/codes/civil_code_section_4925": {
+                    "4925": {
+                        "version": 1,
+                        "token": "4925",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T11:10:09-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of section 4925 appears on the page (source noted as updated Jan. 1, 2013), so it is the version in force on October 13, 2026.",
+                        "notes": "The page prints subdivisions (a) and (b) of section 4925 in full, with the section heading and source note surrounding them.",
+                        "status": "unverified",
+                        "retry_after": "2027-01-11T10:10:03-08:00"
+                    }
+                }
+            }
         },
         {
             "citation": "Cal. Civ. Code \u00a7 4950",
             "url": "https://mobilehomes.senate.ca.gov/sites/mobilehomes.senate.ca.gov/files/DAVIS-STIRLING%20Act.pdf",
             "last_verified": "2026-10-10T19:30:11-07:00",
-            "last_change_check": "2026-10-10T19:30:11-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "4f135c3d9d032b18df15ea16ff38cce0721f464ed386c1e6e5f2f577ea0c2be5",
             "notes": "Civil Code \u00a7 4950(a) provides that the minutes, minutes proposed for adoption marked as drafts, or a summary of the minutes of any board meeting (other than executive session) shall be available to members within 30 days of the meeting, and must be distributed to any member upon request and reimbursement of distribution costs. Subdivision (b) requires the annual policy statement (Section 5310) to inform members of their right to obtain copies of board meeting minutes. Related recordkeeping/retention and inspection rights for minutes (which are subject to permanent inspection) are found in Civil Code \u00a7 5210, but \u00a7 4950 is the section specifically titled 'Minutes of Meetings' and most directly governs the recording/availability obligation.",
@@ -1929,22 +2169,30 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 3996,
-                        "excerpt_opening": "Section 4950. 112 (6) The statement of assessment collection policies required by Section 5730. (7) ! statement describing the association\u2019s policies and practices in enforcing lien rights or other legal remedies for default in the payment of assessments. (8) ! statement describing the association\u2019s discipline policy, if any, including any schedule of penalties for violations of the governing docu",
-                        "last_change_check": "2026-09-21T14:09:27-07:00"
+                        "excerpt_chars": 598,
+                        "excerpt_opening": "4950. (a) The minutes, minutes proposed for adoption that are marked to indicate draft status, or a summary of the minutes, of any board meeting, other than an executive session, shall be available to members within 30 days of the meeting. The minutes, proposed minutes, or summary minutes shall be distributed to any member upon request and upon reimbursement of the association's costs for making t",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "content_hash": "8b0d8d071afb0eb3b21ef9a2d60e28bfa8d965e9c8b3521377ad6439b58c7ca4",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "8b0d8d071afb0eb3b21ef9a2d60e28bfa8d965e9c8b3521377ad6439b58c7ca4"
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-21T14:09:27-07:00",
-            "link_content_hash": "4f135c3d9d032b18df15ea16ff38cce0721f464ed386c1e6e5f2f577ea0c2be5",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "8b0d8d071afb0eb3b21ef9a2d60e28bfa8d965e9c8b3521377ad6439b58c7ca4",
             "link_url_status": {
                 "https://mobilehomes.senate.ca.gov/sites/mobilehomes.senate.ca.gov/files/DAVIS-STIRLING%20Act.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-21T14:10:19-07:00"
+                    "checked_at": "2026-10-13T11:21:46-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1967,7 +2215,24 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://mobilehomes.senate.ca.gov/sites/mobilehomes.senate.ca.gov/files/DAVIS-STIRLING%20Act.pdf": {
+                    "4950": {
+                        "checked_at": "2026-10-13T11:21:46-07:00",
+                        "version": 1,
+                        "token": "4950",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T11:10:12-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 4950 appears on the page (added by Stats. 2012, Ch. 180, effective January 1, 2013, operative January 1, 2014), so it is the version in force on October 13, 2026.",
+                        "notes": "The page is a multi-section Davis-Stirling excerpt that prints \u00a7 4950's full operative text between \u00a7\u00a7 4935 and 4955.",
+                        "status": "located",
+                        "start_quote": "4950. (a) The minutes, minutes proposed for adoption that are marked to indicate draft status, or a",
+                        "end_quote": "of board meeting minutes and of how and where to do so."
+                    }
+                }
+            }
         },
         {
             "citation": "Cal. Civil Code \u00a7 4920",
@@ -2043,7 +2308,13 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "link_suspect": {
+                "status": "blocked",
+                "detail": "HTTP 403 \u2014 the site refuses automated requests, so this source cannot be screened automatically.",
+                "at": "2026-10-13T11:21:32-07:00",
+                "incident": "eca660d06d21"
+            }
         },
         {
             "citation": "Cal. Civil Code \u00a7 4926",
@@ -2119,7 +2390,13 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "link_suspect": {
+                "status": "blocked",
+                "detail": "HTTP 403 \u2014 the site refuses automated requests, so this source cannot be screened automatically.",
+                "at": "2026-10-13T11:21:32-07:00",
+                "incident": "eca660d06d21"
+            }
         },
         {
             "citation": "Cal. Civil Code \u00a7 5550(a)-(b)",
@@ -2195,13 +2472,19 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "link_suspect": {
+                "status": "blocked",
+                "detail": "HTTP 403 \u2014 the site refuses automated requests, so this source cannot be screened automatically.",
+                "at": "2026-10-13T11:21:32-07:00",
+                "incident": "eca660d06d21"
+            }
         },
         {
             "citation": "Cal. Civ. Code \u00a7 4360",
             "url": "https://mobilehomes.senate.ca.gov/sites/mobilehomes.senate.ca.gov/files/DAVIS-STIRLING%20Act.pdf",
             "last_verified": "2026-10-10T19:30:11-07:00",
-            "last_change_check": "2026-10-10T19:30:11-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "9a7dcb7603cd98cbf59d42b5fdafaafec24e88cb5c485ff01f239ef074494908",
             "notes": "Civil Code Section 4360, part of the Davis-Stirling Common Interest Development Act (Article 5 - Operating Rules), governs the procedural requirements for adopting or amending operating rules. It requires the board to provide general notice of a proposed rule change at least 28 days before making the change, with the notice including the text of the proposed change and its purpose/effect, unless an emergency exception applies. The decision must be made at a board meeting after considering member comments, and notice of the adopted change must be delivered within 15 days thereafter. Related sections in the same article (4340 defining 'operating rule,' 4350 on validity requirements, 4355 on applicability of the review/comment requirement, and 4365 on member reversal rights) work together with 4360, but 4360 is the core provision governing the amendment/adoption procedure itself.",
@@ -2233,22 +2516,30 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 3987,
-                        "excerpt_opening": "4360. (Added by Stats. 2012, Ch. 180, Sec. 2. Effective January 1, 2013. Operative January 1, 2014, by Sec. 3 of Ch. 180.) 4370. (a) This article applies to a rule change commenced o n or after January 1, 2004. (b) Nothing in this article affects the validity of a rule change commenced before January 1, 2004. (c) For the purposes of this section, a rule change is commenced when t he board takes it",
-                        "last_change_check": "2026-09-21T14:09:27-07:00"
+                        "excerpt_chars": 1584,
+                        "excerpt_opening": "4360. (a) The board shall provide general notice pursuant to Section 4045 of a proposed rule change at least 30 days before making the rule change. The notice shall include the text of the proposed rule change and a description of the purpose and effect of the proposed rule change. Notice is not required under this subdivision if the board determines that an immediate rule change is necessary to a",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "content_hash": "eb03291ed378a53e545ec1bff142664ed8fe8a80bba5039749a0144f5a734ca3",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "eb03291ed378a53e545ec1bff142664ed8fe8a80bba5039749a0144f5a734ca3"
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-21T14:09:27-07:00",
-            "link_content_hash": "9a7dcb7603cd98cbf59d42b5fdafaafec24e88cb5c485ff01f239ef074494908",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "eb03291ed378a53e545ec1bff142664ed8fe8a80bba5039749a0144f5a734ca3",
             "link_url_status": {
                 "https://mobilehomes.senate.ca.gov/sites/mobilehomes.senate.ca.gov/files/DAVIS-STIRLING%20Act.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-21T14:10:21-07:00"
+                    "checked_at": "2026-10-13T11:21:48-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -2271,7 +2562,24 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://mobilehomes.senate.ca.gov/sites/mobilehomes.senate.ca.gov/files/DAVIS-STIRLING%20Act.pdf": {
+                    "4360": {
+                        "checked_at": "2026-10-13T11:21:48-07:00",
+                        "version": 1,
+                        "token": "4360",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T11:10:19-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 4360 appears on the page (Added by Stats. 2012, Ch. 180, effective January 1, 2013, operative January 1, 2014), so it is used.",
+                        "notes": "The page prints the full text of \u00a7 4360 with subdivisions (a) through (d), followed by its history note.",
+                        "status": "located",
+                        "start_quote": "4360. (a) The board shall provide general notice pursuant to Section 4045 of a",
+                        "end_quote": "A rule change made under this subdivision may not be readopted under this subdivision."
+                    }
+                }
+            }
         },
         {
             "citation": "Cal. Civ. Code \u00a7 4350",
@@ -2348,13 +2656,19 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "link_suspect": {
+                "status": "blocked",
+                "detail": "HTTP 403 \u2014 the site refuses automated requests, so this source cannot be screened automatically.",
+                "at": "2026-10-13T11:21:32-07:00",
+                "incident": "eca660d06d21"
+            }
         },
         {
             "citation": "Cal. Civ. Code \u00a7 5115",
             "url": "https://mobilehomes.senate.ca.gov/sites/mobilehomes.senate.ca.gov/files/DAVIS-STIRLING%20Act.pdf",
             "last_verified": "2026-10-10T19:30:11-07:00",
-            "last_change_check": "2026-10-10T19:30:11-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "bb23eaed9a1662f44da6dc21ccbba45d93b3afed04eae597d70b2f45ca8e3930",
             "notes": "Found by reading the whole document at mobilehomes.senate.ca.gov.",
@@ -2378,7 +2692,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T13:55:44-07:00",
                         "verified_url": "https://mobilehomes.senate.ca.gov/sites/mobilehomes.senate.ca.gov/files/DAVIS-STIRLING%20Act.pdf",
-                        "content_hash": "bb23eaed9a1662f44da6dc21ccbba45d93b3afed04eae597d70b2f45ca8e3930",
+                        "content_hash": "ab2737eff6dd4f9a2bdd3fb1666535cdf4bf0a32fb0c1ba06c6b34f72cc0728e",
                         "method": "document_read",
                         "authority_tier": "official",
                         "citation_claimed": "Cal. Civ. Code \u00a7 5115",
@@ -2387,23 +2701,31 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 3993,
+                        "excerpt_chars": 2007,
                         "excerpt_opening": "5115. (a) Ballots and two preaddressed envelopes with instructions on how to return ballots shall be mailed by first-class mail or delivered by the association to every member not less than 30 days prior to the deadline for voting. In order to preserve confidentiality, a voter may not be identified by name, address, or lot, parcel, or unit number on the ballot. The association shall use as a model",
                         "topic_match": "yes",
-                        "topic_match_reason": "Subdivision (b) of the fetched section addresses quorum for association elections: a quorum is required only if the governing documents or other law say so, and each ballot received counts as a member present for quorum. This directly covers quorum for director elections and owner votes."
+                        "topic_match_reason": "Subdivision (b) of the fetched section addresses quorum for association elections: a quorum is required only if the governing documents or other law say so, and each ballot received counts as a member present for quorum. This directly covers quorum for director elections and owner votes.",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "ab2737eff6dd4f9a2bdd3fb1666535cdf4bf0a32fb0c1ba06c6b34f72cc0728e"
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T13:55:44-07:00",
-            "link_content_hash": "bb23eaed9a1662f44da6dc21ccbba45d93b3afed04eae597d70b2f45ca8e3930",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "ab2737eff6dd4f9a2bdd3fb1666535cdf4bf0a32fb0c1ba06c6b34f72cc0728e",
             "link_url_status": {
                 "https://mobilehomes.senate.ca.gov/sites/mobilehomes.senate.ca.gov/files/DAVIS-STIRLING%20Act.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T13:55:44-07:00"
+                    "checked_at": "2026-10-13T11:21:48-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -2426,13 +2748,30 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://mobilehomes.senate.ca.gov/sites/mobilehomes.senate.ca.gov/files/DAVIS-STIRLING%20Act.pdf": {
+                    "5115": {
+                        "checked_at": "2026-10-13T11:21:48-07:00",
+                        "version": 1,
+                        "token": "5115",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T11:10:23-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 5115 is printed (Added by Stats. 2012, Ch. 180, operative January 1, 2014), so it is the version in force on October 13, 2026.",
+                        "notes": "The page prints the full text of \u00a7 5115 with subdivisions (a) through (e), followed by the next section, \u00a7 5120.",
+                        "status": "located",
+                        "start_quote": "5115. (a) Ballots and two preaddressed envelopes with instructions on how to return ballots shall be",
+                        "end_quote": "the text of the proposed amendment shall be delivered to the members with the ballot."
+                    }
+                }
+            }
         },
         {
             "citation": "Cal. Civ. Code \u00a7 5550",
             "url": "https://mobilehomes.senate.ca.gov/sites/mobilehomes.senate.ca.gov/files/DAVIS-STIRLING%20Act.pdf",
             "last_verified": "2026-10-10T19:30:11-07:00",
-            "last_change_check": "2026-10-10T19:30:11-07:00",
+            "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "69d949f5e518321a70dee94a909484f744d376a0bbf84355ea3f36476c539a77",
             "notes": "Found by reading the whole document at mobilehomes.senate.ca.gov.",
@@ -2456,7 +2795,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T13:55:44-07:00",
                         "verified_url": "https://mobilehomes.senate.ca.gov/sites/mobilehomes.senate.ca.gov/files/DAVIS-STIRLING%20Act.pdf",
-                        "content_hash": "69d949f5e518321a70dee94a909484f744d376a0bbf84355ea3f36476c539a77",
+                        "content_hash": "0e4a555a6a258df03c25256fd605586923c957ba064e870d60599746239d799f",
                         "method": "document_read",
                         "authority_tier": "official",
                         "citation_claimed": "Cal. Civ. Code \u00a7 5550",
@@ -2465,23 +2804,31 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 3992,
+                        "excerpt_chars": 1923,
                         "excerpt_opening": "5550. (a) At least once every three years, the board shall cause to be conducted a reasonably competent and diligent visual inspection of the accessible areas of the major components that the association is obligated to repair, replace, restore, or maintain as part of a study of the reserve account requirements of the common interest development, if the current replacement value of the major compo",
                         "topic_match": "yes",
-                        "topic_match_reason": "Section 5550 requires a reserve study that estimates the total annual contribution needed to fund repair and replacement of major components and a reserve funding plan to meet that obligation. This addresses the required reserve funding level, though it sets no fixed percentage."
+                        "topic_match_reason": "Section 5550 requires a reserve study that estimates the total annual contribution needed to fund repair and replacement of major components and a reserve funding plan to meet that obligation. This addresses the required reserve funding level, though it sets no fixed percentage.",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "0e4a555a6a258df03c25256fd605586923c957ba064e870d60599746239d799f"
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T13:55:44-07:00",
-            "link_content_hash": "69d949f5e518321a70dee94a909484f744d376a0bbf84355ea3f36476c539a77",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "0e4a555a6a258df03c25256fd605586923c957ba064e870d60599746239d799f",
             "link_url_status": {
                 "https://mobilehomes.senate.ca.gov/sites/mobilehomes.senate.ca.gov/files/DAVIS-STIRLING%20Act.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T13:55:44-07:00"
+                    "checked_at": "2026-10-13T11:21:49-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -2504,7 +2851,24 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://mobilehomes.senate.ca.gov/sites/mobilehomes.senate.ca.gov/files/DAVIS-STIRLING%20Act.pdf": {
+                    "5550": {
+                        "checked_at": "2026-10-13T11:21:49-07:00",
+                        "version": 1,
+                        "token": "5550",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T11:10:29-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 5550 appears on the page (Added by Stats. 2012, Ch. 180, operative January 1, 2014), so it is the version in force on October 13, 2026.",
+                        "notes": "The page is a Davis-Stirling compilation that prints \u00a7 5550's full operative text between \u00a7\u00a7 5540-area headings and \u00a7 5560.",
+                        "status": "located",
+                        "start_quote": "5550. (a) At least once every three years, the board shall cause to be conducted a reasonably",
+                        "end_quote": "not including those components that the board has determined will not be replaced or repaired."
+                    }
+                }
+            }
         }
     ],
     "notes": "California HOAs are governed primarily by the Davis-Stirling Act and Corporations Code. Content here should cite specific code sections. Review CAI-CLAC legislative updates each December for changes effective January 1.",
