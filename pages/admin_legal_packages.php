@@ -4507,6 +4507,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const r = await call('runEstateCheck', force ? {
                     force: 1
                 } : {});
+                // Reader problems the daily check just opened are not in the panel loaded a moment ago.
+                if ((r.reader_opened || []).length) _readerDoctorLoad();
                 const changes = r.changes || [];
                 const people = r.needs_person || [];
                 const when = r.checked_at ? fmtDateText(r.checked_at) : '';

@@ -578,6 +578,14 @@ $max_batch_dollar_limit = max(0.0, (float)(getenv('MAX_BATCH_DOLLAR_LIMIT') !== 
 // caps one such entry, so a mistyped extra zero cannot authorise a fortune; a larger total is reached by continuing again.
 if (!defined('BATCH_SPEND_STEP_MAX_USD')) define('BATCH_SPEND_STEP_MAX_USD', (float)(getenv('BATCH_SPEND_STEP_MAX_USD') ?: 1000));
 
+// Reader problems (reader_doctor.php) can be sent to GitHub as an issue, for a developer or a coding agent to fix. Off
+// unless READER_GITHUB_ISSUES=on in .env: with it off the "Open a GitHub issue" button is not shown and nothing is sent,
+// even when GITHUB_ISSUE_TOKEN and GITHUB_ISSUE_REPO are set. Everything else about reader problems works either way,
+// including "Download report", which gives the same report as a file. Accepts on/off, true/false, yes/no, 1/0.
+if (!defined('READER_GITHUB_ISSUES_ENABLED')) {
+    define('READER_GITHUB_ISSUES_ENABLED', filter_var(getenv('READER_GITHUB_ISSUES') ?: 'off', FILTER_VALIDATE_BOOLEAN));
+}
+
 // Jurisdiction table indicator thresholds: whether source coverage (Src) is substantial
 // enough to generate a jurisdiction-aligned document version, and the matched-source
 // share at which the Authority gauge turns green (below it stays neutral gray).

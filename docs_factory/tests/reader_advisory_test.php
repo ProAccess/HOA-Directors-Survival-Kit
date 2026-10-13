@@ -73,6 +73,36 @@ $check('one official source reading is not yet a contradiction', $drift($person,
 $check('a learned gate is left to lift itself', $drift($gate, 5) === []);
 $check('a clean state has no findings', readerAdvisoryFindings('test/adv', ['sources' => $many($gov, 10, 0)]) === []);
 
+// --- Mass additions-only changed sections (the Michigan shape) -----------------------------------------------------------
+$now = time();
+$withChange = static function (string $host, int $total, int $changed, array $change = []) use ($many, $now): array {
+    $rules = $many($host, $total, 0);
+    foreach (array_slice(array_keys($rules), 0, $changed) as $i) {
+        $rules[$i]['topic_discovery'] = ['meetings/notice' => ['verification' => ['change' => $change + [
+            'detected_at' => date('c', $now - $i * 60), 'baseline_content_hash' => 'a' . $i, 'current_content_hash' => 'b' . $i, 'words_added' => 413, 'words_removed' => 0,
+        ]]]];
+    }
+    return ['sources' => $rules];
+};
+$massKinds = static fn(array $rules): array => array_column(array_filter(readerAdvisoryFindings('test/adv', $rules), static fn($f) => $f['signature'] === 'mass_change'), 'host');
+$check('fifteen of thirty-eight sources with text added and none removed is flagged (Michigan)', $massKinds($withChange($gov, 38, 15)) === [$gov], json_encode($massKinds($withChange($gov, 38, 15))));
+$check('two such sections are an ordinary amendment', $massKinds($withChange($gov, 10, 2)) === []);
+$check('three of forty is under the share', $massKinds($withChange($gov, 40, 3)) === []);
+$check('sections where words were also removed are not counted', $massKinds($withChange($gov, 12, 6, ['words_removed' => 5])) === []);
+$check('a handful of words added is not counted', $massKinds($withChange($gov, 12, 6, ['words_added' => 8])) === []);
+$reviewed = $withChange($gov, 12, 6, ['ai_review' => ['pair' => 'x', 'version' => 99]]);
+foreach ($reviewed['sources'] as $i => $s) if (isset($s['topic_discovery'])) {
+    $c = &$reviewed['sources'][$i]['topic_discovery']['meetings/notice']['verification']['change'];
+    $c['ai_review'] = ['pair' => $c['baseline_content_hash'] . '|' . $c['current_content_hash'], 'version' => SOURCE_CHANGE_REVIEW_VERSION];
+    unset($c);
+}
+$check('changes the AI has already compared are left to that review', $massKinds($reviewed) === []);
+$spread = $withChange($gov, 12, 6);
+foreach (array_keys($spread['sources']) as $i) if (isset($spread['sources'][$i]['topic_discovery'])) $spread['sources'][$i]['topic_discovery']['meetings/notice']['verification']['change']['detected_at'] = date('c', $now - ($i < 2 ? 0 : 3 * 86400));
+$check('changes noticed days apart are not one pass (two recent, four days old)', $massKinds($spread) === []);
+$mc = array_values(array_filter(readerAdvisoryFindings('test/adv', $withChange($gov, 38, 15)), static fn($f) => $f['signature'] === 'mass_change'))[0];
+$check('the finding says what it is and what to do', str_contains($mc['explanation'], '15 of 38') && str_contains($mc['suggestion'], 'Check Source Health') && $mc['counts'] === ['changed' => 15, 'of' => 38] && count($mc['samples']) === 3);
+
 // --- Incidents: open, update, resolve, dismiss -----------------------------------------------------------------
 $rules = ['sources' => $many($firm, 24, 6), 'source_discovery' => $gate];
 $opened = readerAdvisorySync('test/adv', 'system', $rules, true);

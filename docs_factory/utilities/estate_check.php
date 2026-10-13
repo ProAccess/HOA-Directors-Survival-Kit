@@ -3,7 +3,9 @@
 /**
  * The free checks for every state, run together: act rules corrected where provable, sources
  * restored that a corrected act now covers, and whatever still needs a person, collected in one
- * report. No AI, no searches, no fetching. The admin page runs it when the last report is more
+ * report, and the reader problems that can be seen from the rules alone (a site losing pages, a setting that
+ * contradicts the sources, a burst of additions-only changes; see reader_doctor.php). No AI, no searches, no fetching.
+ * The admin page runs it when the last report is more
  * than a day old, so it needs no scheduler; a cron entry can run it nightly as well:
  *
  *   php docs_factory/utilities/estate_check.php            (apply and report)
@@ -27,11 +29,13 @@ function estateCheckLastReport(): array
     return is_array($data) ? $data : [];
 }
 
-/** @return array{checked_at:string,states:int,changes:array,needs_person:array,applied:bool} */
+/** @return array{checked_at:string,states:int,changes:array,needs_person:array,reader_findings:int,reader_opened:array,applied:bool} */
 function estateCheckRun(bool $apply): array
 {
     $changes = [];
     $needsPerson = [];
+    $readerOpened = [];
+    $readerFindings = 0;
     $states = array_keys(loadRegimeRegistry());
     foreach ($states as $jKey) {
         $rules = regimeRepairMatchRules($jKey, 'system', $apply);
@@ -41,6 +45,13 @@ function estateCheckRun(bool $apply): array
         $restored = sourceIntegrityRestoreActMatched($jKey, 'system', $apply);
         foreach ($restored['restored'] as $r) $changes[] = ['jurisdiction' => $jKey, 'kind' => 'restored', 'text' => 'Restored ' . $r['citation'] . ': a recorded act now covers it and nothing had replaced it.'];
         foreach ($restored['folded'] as $r) $changes[] = ['jurisdiction' => $jKey, 'kind' => 'folded', 'text' => 'Moved the subjects of ' . $r['citation'] . ' to ' . $r['into'] . ', which cites the same section.'];
+        // Decay and drift are seen from the rules alone, but only a save of a state's rules looked for them, and a site
+        // can fail while nothing is being saved. A report-only run counts them without writing.
+        $stateRules = loadRulesJson($jKey, 'system');
+        if ($stateRules) {
+            $readerFindings += count(readerAdvisoryFindings($jKey, $stateRules));
+            if ($apply) array_push($readerOpened, ...readerAdvisorySync($jKey, 'system', $stateRules));
+        }
         foreach (sourceIntegrityPurgeSupersededRepairs($jKey, 'system', $apply) as $r) $changes[] = ['jurisdiction' => $jKey, 'kind' => 'purged', 'text' => 'Deleted the set-aside copy of ' . $r['citation'] . ': a recorded act now covers it and another source already carries its subjects.'];
     }
 
@@ -54,6 +65,8 @@ function estateCheckRun(bool $apply): array
         'states' => count($states),
         'changes' => $changes,
         'needs_person' => $needsPerson,
+        'reader_findings' => $readerFindings,
+        'reader_opened' => $readerOpened,
         'applied' => $apply,
     ];
     if ($apply) {
@@ -78,5 +91,6 @@ if (PHP_SAPI === 'cli' && isset($argv[0]) && realpath($argv[0]) === __FILE__) {
     printf("%d state(s) checked; %d change(s)%s; %d item(s) need a person.\n", $report['states'], count($report['changes']), $report['applied'] ? ' made' : ' would be made', count($report['needs_person']));
     foreach ($report['changes'] as $c) echo "  CHANGE  {$c['jurisdiction']}  {$c['text']}\n";
     foreach ($report['needs_person'] as $p) echo "  PERSON  {$p['jurisdiction']}  {$p['text']}\n";
+    echo "{$report['reader_findings']} reader problem(s) seen from the rules" . ($report['applied'] ? ', ' . count($report['reader_opened']) . ' newly opened' : ' (report only; nothing written)') . ".\n";
     exit(0);
 }

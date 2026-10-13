@@ -304,7 +304,15 @@ const READER_DECAY_MIN_SHARE = 0.2;
 const READER_DRIFT_MIN_OFFICIAL_OK = 2;
 
 /** Signatures that are advisory: they hold no verdicts. */
-const READER_ADVISORY_SIGNATURES = ['host_decay', 'config_drift'];
+const READER_ADVISORY_SIGNATURES = ['host_decay', 'config_drift', 'mass_change'];
+
+/**
+ * Changed sections that look like a reading cut short earlier rather than an amendment: text added, none removed, a
+ * handful of words at least, noticed within a day of each other. Michigan, 2026-10-12: truncated excerpts recorded
+ * earlier made 15 sections read as 400 to 600 words "added" on the next pass.
+ */
+const READER_MASS_CHANGE_MIN_WORDS = 20;
+const READER_MASS_CHANGE_WINDOW_SECS = 86400;
 
 /** Incident id for an advisory finding: its own signature and key, so it never collides with a site's mass-flip incident. */
 function readerAdvisoryId(string $jKey, string $layer, string $signature, string $key): string
@@ -332,6 +340,45 @@ function readerHostIsDecaying(array $h): bool
 {
     $dead = count($h['dead']);
     return $dead >= READER_DECAY_MIN_COUNT && $dead >= READER_DECAY_MIN_SHARE * max(1, (int)$h['total']);
+}
+
+/**
+ * Per site, the sources whose change records look like a reading cut short: not yet compared by the AI, words added,
+ * none removed, and noticed within a day of the latest. Only a site with at least READER_DECAY_MIN_COUNT of them and
+ * READER_DECAY_MIN_SHARE of its active sources qualifies. Free; reads only $rules.
+ *
+ * @return array<string,array{changed:int,of:int,samples:array}>
+ */
+function readerMassAdditionChanges(array $rules): array
+{
+    $latest = 0;
+    $bySource = [];
+    foreach ((array)($rules['sources'] ?? []) as $idx => $s) {
+        if (!is_array($s) || (string)($s['admission_status'] ?? '') === 'rejected') continue;
+        foreach ((array)($s['topic_discovery'] ?? []) as $entry) {
+            $change = (array)($entry['verification']['change'] ?? []);
+            if (!$change || sourceChangeReviewIsCurrent($change)) continue;
+            if ((int)($change['words_removed'] ?? 0) !== 0 || (int)($change['words_added'] ?? 0) < READER_MASS_CHANGE_MIN_WORDS) continue;
+            $at = strtotime((string)($change['detected_at'] ?? '')) ?: 0;
+            if ($at <= 0) continue;
+            $latest = max($latest, $at);
+            $bySource[$idx] = max($bySource[$idx] ?? 0, $at);
+        }
+    }
+    $hosts = readerHostDecay($rules);
+    $out = [];
+    foreach ($bySource as $idx => $at) {
+        if ($latest - $at > READER_MASS_CHANGE_WINDOW_SECS) continue;
+        $s = (array)$rules['sources'][$idx];
+        $host = readerSourceHost($s);
+        if ($host === '') continue;
+        $out[$host] ??= ['changed' => 0, 'of' => (int)($hosts[$host]['total'] ?? 0), 'samples' => []];
+        $out[$host]['changed']++;
+        if (count($out[$host]['samples']) < 3) {
+            $out[$host]['samples'][] = ['index' => $idx, 'citation' => (string)($s['citation'] ?? ''), 'url' => trim((string)(explode('|', (string)($s['url'] ?? ''))[0] ?? '')), 'status' => 'changed'];
+        }
+    }
+    return array_filter($out, static fn(array $m): bool => $m['changed'] >= READER_DECAY_MIN_COUNT && $m['changed'] >= READER_DECAY_MIN_SHARE * max(1, $m['of']));
 }
 
 /**
@@ -377,6 +424,18 @@ function readerAdvisoryFindings(string $jKey, array $rules): array
         ];
     }
 
+    foreach (readerMassAdditionChanges($rules) as $host => $m) {
+        $findings[] = [
+            'signature' => 'mass_change', 'key' => $host, 'host' => $host, 'kind' => 'additions_only_changes',
+            'title' => 'Many sections on ' . $host . ' read as text added, none removed',
+            'explanation' => $m['changed'] . ' of ' . $m['of'] . ' sources on ' . $host . ' show a changed section where words were added and none removed, all noticed within a day. An amendment rarely does that to many sections at once; it usually means the earlier recording was cut short (a reading fault, since fixed) and the page now reads in full. Nothing has been changed.',
+            'suggestion' => 'Run \'Check Source Health\' for this state: it compares each pair of readings with a small AI check (cents in all) and settles those that differ only in how the page was read. If some still show as law changes afterwards, look at them in the report.',
+            'counts' => ['changed' => $m['changed'], 'of' => $m['of']],
+            'samples' => $m['samples'],
+            'actions' => [],
+        ];
+    }
+
     $discovery = (array)($rules['source_discovery'] ?? []);
     $pref = strtolower(trim((string)($discovery['authority_preference'] ?? '')));
     $learned = !empty($discovery['learned']);
@@ -418,7 +477,7 @@ function readerAdvisoryPlan(array $existing, array $findings, string $jKey, stri
             continue;
         }
         // Dismissed by a person: stays quiet unless it has clearly got worse since.
-        if ($status === 'dismissed' && (int)($f['counts']['dead'] ?? 0) < (int)($cur['counts']['dead'] ?? 0) + 3) continue;
+        if ($status === 'dismissed' && (int)($f['counts']['dead'] ?? $f['counts']['changed'] ?? 0) < (int)($cur['counts']['dead'] ?? $cur['counts']['changed'] ?? 0) + 3) continue;
         $plan['open'][$id] = $f;
     }
     foreach ($existing as $id => $i) {
@@ -1254,9 +1313,13 @@ function readerDeveloperReportMarkdown(array $incident): string
     return implode("\n", $md) . "\n";
 }
 
-/** Whether a GitHub issue can be opened: both settings present and the repository named owner/name. */
+/**
+ * Whether a GitHub issue can be opened: switched on in config (READER_GITHUB_ISSUES=on in .env), both settings present,
+ * and the repository named owner/name. Off by default, so the button stays hidden until someone chooses to use GitHub.
+ */
 function readerGithubConfigured(): bool
 {
+    if (!defined('READER_GITHUB_ISSUES_ENABLED') || !READER_GITHUB_ISSUES_ENABLED) return false;
     return trim((string)getenv('GITHUB_ISSUE_TOKEN')) !== '' && preg_match('~^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$~', trim((string)getenv('GITHUB_ISSUE_REPO'))) === 1;
 }
 
@@ -1267,7 +1330,7 @@ function readerGithubConfigured(): bool
  */
 function readerOpenGithubIssue(string $id): array
 {
-    if (!readerGithubConfigured()) return ['ok' => false, 'error' => 'GitHub is not set up: add GITHUB_ISSUE_TOKEN and GITHUB_ISSUE_REPO to the environment.'];
+    if (!readerGithubConfigured()) return ['ok' => false, 'error' => 'Opening GitHub issues is switched off. To use it, set READER_GITHUB_ISSUES=on, GITHUB_ISSUE_TOKEN and GITHUB_ISSUE_REPO in the server\'s .env. "Download report" gives the same report as a file.'];
     $incident = readerIncidentsLoad()[$id] ?? null;
     if (!is_array($incident)) return ['ok' => false, 'error' => 'No such incident.'];
     if (!empty($incident['github_issue'])) return ['ok' => true, 'url' => $incident['github_issue'], 'existing' => true];
