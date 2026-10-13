@@ -8213,14 +8213,14 @@
             "ai_self_confidence": 0.85,
             "ai_self_confidence_reason": "Entity-form and hierarchy statements track \u00a7\u00a7 57-8a-228 and 57-8-40 directly, and governance practices are framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-12T00:25:56-07:00",
+            "reviewed_at": "2026-10-12T23:49:27-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -8229,14 +8229,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-12T23:49:28-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_3b25fe3a61925f442abe",
@@ -8302,14 +8307,14 @@
             "ai_self_confidence": 0.85,
             "ai_self_confidence_reason": "Both supplied excerpts directly state the identical six-tier order, and the condominium/community citations are conditioned on assn_type.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-12T00:26:07-07:00",
+            "reviewed_at": "2026-10-12T23:49:27-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -8318,14 +8323,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-12T23:49:28-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_84e21591f86362085e7f",
@@ -8395,14 +8405,14 @@
             "ai_self_confidence": 0.8,
             "ai_self_confidence_reason": "Fine procedures track both supplied excerpts closely, but the condominium excerpt was truncated, so its delegation provision could not be verified.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-12T00:26:44-07:00",
+            "reviewed_at": "2026-10-12T23:49:27-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -8411,14 +8421,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-12T23:49:28-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_89a93bf82b3640be469b",
@@ -8488,14 +8503,14 @@
             "ai_self_confidence": 0.8,
             "ai_self_confidence_reason": "Both supplied excerpts directly support each claim, though the condo excerpt comes from a secondary source and the fee subsection is truncated.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-12T00:27:02-07:00",
+            "reviewed_at": "2026-10-12T23:49:27-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -8504,14 +8519,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-12T23:49:28-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_5de7713b8b63018f877a",
@@ -8576,14 +8596,14 @@
             "ai_self_confidence": 0.85,
             "ai_self_confidence_reason": "Every statutory claim maps directly to the supplied texts of \u00a7\u00a7 57-8a-501 and 57-8-59, while the notice-and-cure process is framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-12T00:27:20-07:00",
+            "reviewed_at": "2026-10-12T23:49:27-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -8592,14 +8612,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-12T23:49:28-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_921ef4f751921f2eeb42",
@@ -8690,14 +8715,14 @@
             "ai_self_confidence": 0.78,
             "ai_self_confidence_reason": "Claims track the supplied excerpts of \u00a7\u00a7 16-6a-714, 57-8a-104(1)(a)(ii), and 57-8-16(2), but the abstention point is an inference from \"votes cast\" and \u00a7 16-6a-716/717 content was not supplied.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-12T00:27:57-07:00",
+            "reviewed_at": "2026-10-12T23:49:27-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -8706,14 +8731,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-12T23:49:28-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_4f0c1bcf521b0e0ddec9",
@@ -8777,14 +8807,14 @@
             "ai_self_confidence": 0.8,
             "ai_self_confidence_reason": "The supplied \u00a7 57-8-38 excerpt directly supports the arbitration-authorization claims, and all other guidance is framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-12T00:28:20-07:00",
+            "reviewed_at": "2026-10-12T23:49:27-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -8793,14 +8823,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-12T23:49:28-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_41657c4cf348456d7e37",
@@ -8868,14 +8903,14 @@
             "ai_self_confidence": 0.85,
             "ai_self_confidence_reason": "Every legal claim maps directly to the supplied excerpts of \u00a7\u00a7 57-8a-208 and 57-8-37, though the condo excerpt was truncated near the end.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-12T00:29:07-07:00",
+            "reviewed_at": "2026-10-12T23:49:27-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -8884,14 +8919,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-12T23:49:28-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_9d8f45d5eb8f4758a8d8",
@@ -8962,14 +9002,14 @@
             "ai_self_confidence": 0.85,
             "ai_self_confidence_reason": "Nearly every claim tracks the supplied excerpts directly, but the condominium excerpt was truncated before its delegation provision, so that branch is framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-12T00:29:43-07:00",
+            "reviewed_at": "2026-10-12T23:49:27-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -8978,14 +9018,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-12T23:49:28-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_9f2a231650a26c667593",
@@ -9066,14 +9111,14 @@
             "ai_self_confidence": 0.8,
             "ai_self_confidence_reason": "Fine-related claims track the supplied \u00a7 57-8a-208 and \u00a7 57-8-37 excerpts, but the condo excerpt is truncated before its delegation provision, and the IDR steps are best practice only.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-12T00:30:21-07:00",
+            "reviewed_at": "2026-10-12T23:49:27-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -9082,14 +9127,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-12T23:49:28-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_427ffe5e209fd48cad71",
@@ -9159,14 +9209,14 @@
             "ai_self_confidence": 0.86,
             "ai_self_confidence_reason": "The supplied \u00a7 16-6a-822 excerpt directly supports every legal claim, and the scaling and minutes guidance is framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-12T00:30:53-07:00",
+            "reviewed_at": "2026-10-12T23:49:27-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -9175,14 +9225,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-12T23:49:28-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_b39d4ed5a3aa5b4079fe",
@@ -9259,14 +9314,14 @@
             "ai_self_confidence": 0.8,
             "ai_self_confidence_reason": "Statutory claims track the supplied \u00a7 16-6a-823 and \u00a7 57-8a-229 excerpts closely. The risk-factor and annual-checklist content is best practice rather than excerpt-grounded, and the \u00a7 57-8-10.3 excerpt contained no statutory text.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-12T00:31:49-07:00",
+            "reviewed_at": "2026-10-12T23:49:27-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -9275,14 +9330,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-12T23:49:28-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_c4694495f3f25bd53b25",
@@ -9352,14 +9412,14 @@
             "ai_self_confidence": 0.72,
             "ai_self_confidence_reason": "Core claims track the \u00a7 57-8a-226 excerpt closely, but the 90-day notice subsection is truncated and the \u00a7 57-8-57 excerpt supplies no operative text.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-12T00:32:11-07:00",
+            "reviewed_at": "2026-10-12T23:49:27-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -9368,14 +9428,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-12T23:49:28-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_247f5bb46a537b6872c6",
@@ -9448,14 +9513,14 @@
             "ai_self_confidence": 0.85,
             "ai_self_confidence_reason": "Every legal claim tracks the supplied \u00a7 57-8a-226 excerpt, and ground rules and agenda practices are framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-12T00:32:47-07:00",
+            "reviewed_at": "2026-10-12T23:49:27-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -9464,14 +9529,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-12T23:49:28-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_12afa0173d55c9465ffe",
@@ -9539,14 +9609,14 @@
             "ai_self_confidence": 0.85,
             "ai_self_confidence_reason": "Every legal claim tracks the supplied excerpts of \u00a7 57-8a-227 and \u00a7 57-8-17, though the excerpts are truncated after subsection (4).",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-12T00:33:03-07:00",
+            "reviewed_at": "2026-10-12T23:49:27-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -9555,14 +9625,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-12T23:49:28-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_167bc579c6db27c44bb1",
@@ -9630,14 +9705,14 @@
             "ai_self_confidence": 0.75,
             "ai_self_confidence_reason": "The \u00a7 57-8a-226 excerpt directly supports every HOA claim, but the \u00a7 57-8-57 excerpt contains no substantive text, so the condominium reference is only lightly grounded.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-12T00:33:51-07:00",
+            "reviewed_at": "2026-10-12T23:49:27-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -9646,14 +9721,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-12T23:49:28-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_7ef8e97d6ae39b49093f",
@@ -9723,14 +9803,14 @@
             "ai_self_confidence": 0.8,
             "ai_self_confidence_reason": "The \u00a7 57-8a-226 excerpt directly supports every claim, but the 90-day notice subsection is truncated and the condominium excerpt omits the cited definitions.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-12T00:34:36-07:00",
+            "reviewed_at": "2026-10-12T23:49:27-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -9739,14 +9819,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-12T23:49:28-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_a7f899abf4ed685d57c5",
@@ -9814,14 +9899,14 @@
             "ai_self_confidence": 0.85,
             "ai_self_confidence_reason": "Both supplied statute excerpts directly support each legal claim, and the condominium and community-association versions are now handled by conditional text.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-12T00:34:58-07:00",
+            "reviewed_at": "2026-10-12T23:49:27-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -9830,14 +9915,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-12T23:49:28-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_067e5661e254ec58966f",
@@ -9908,14 +9998,14 @@
             "ai_self_confidence": 0.8,
             "ai_self_confidence_reason": "Both supplied excerpts directly support every claim, but they cut off before the condominium act's subsection (8), so that reference is limited to non-condo associations.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-12T00:35:21-07:00",
+            "reviewed_at": "2026-10-12T23:49:27-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -9924,14 +10014,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-12T23:49:28-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_eeeb9770f3c892dd7011",
@@ -10001,14 +10096,14 @@
             "ai_self_confidence": 0.88,
             "ai_self_confidence_reason": "Both supplied excerpts directly support every statutory claim, and the condominium-specific citation and terminology are now handled conditionally.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-12T00:35:39-07:00",
+            "reviewed_at": "2026-10-12T23:49:27-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -10017,14 +10112,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-12T23:49:28-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_dfb7005c02ea097decae",
@@ -10090,14 +10190,14 @@
             "ai_self_confidence": 0.85,
             "ai_self_confidence_reason": "Claims track the supplied \u00a7\u00a7 57-8a-217 and 57-8-16(6) excerpts closely, though the \u00a7 57-8a-218 excerpt was truncated.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-12T00:35:57-07:00",
+            "reviewed_at": "2026-10-12T23:49:27-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -10106,14 +10206,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-12T23:49:28-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_f909e0faa4015b386053",
@@ -10179,14 +10284,14 @@
             "ai_self_confidence": 0.85,
             "ai_self_confidence_reason": "Equal-treatment and rental-owner claims track the supplied excerpts of \u00a7\u00a7 57-8a-218 and 57-8-8.1, and the enforcement guidance is framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-12T00:36:16-07:00",
+            "reviewed_at": "2026-10-12T23:49:27-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -10195,14 +10300,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-12T23:49:28-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_92488b915cdfceeaab3e",

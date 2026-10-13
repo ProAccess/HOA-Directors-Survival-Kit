@@ -10189,14 +10189,20 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-12T23:49:14-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            },
+            "applied_unchanged": true
         },
         {
             "record_id": "chk_21316ee0624bfbac9ccf",
@@ -11031,14 +11037,20 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-12T23:49:14-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            },
+            "applied_unchanged": true
         },
         {
             "record_id": "chk_4aaaeb100d8ab20bfc80",
@@ -11375,14 +11387,20 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-12T23:49:14-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            },
+            "applied_unchanged": true
         },
         {
             "record_id": "chk_1a2ec3e13aed04e6b1f7",
@@ -11599,14 +11617,20 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-12T23:49:14-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            },
+            "applied_unchanged": true
         },
         {
             "record_id": "chk_9aeb7040e09b039bd9bb",
@@ -12251,14 +12275,20 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-12T23:49:14-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            },
+            "applied_unchanged": true
         },
         {
             "record_id": "chk_cbfb146c51fb4c036474",

@@ -6420,11 +6420,11 @@
         },
         "meetings/member_participation": {
             "sources_signature": "v2:aa9c8d5c59484ad8a39ea81ea1e92634a0b6002b4ce933b8f0c98f8a5f773bfd",
-            "recorded_at": "2026-10-09T20:25:59-07:00"
+            "recorded_at": "2026-10-12T23:48:44-07:00"
         },
         "meetings/notice_requirement": {
             "sources_signature": "v2:97d7b0d8e56f8bb2d850fcdcc340eea60d308974f3c3907b5db466000254ebd9",
-            "recorded_at": "2026-10-09T20:25:59-07:00"
+            "recorded_at": "2026-10-12T23:48:44-07:00"
         },
         "election/ballot_requirements": {
             "sources_signature": "c2e936d72366e6fe0734a9aa8b0d339336f7ebd1abb63fcd3b245179e288f7b8",
@@ -6432,7 +6432,7 @@
         },
         "fiduciary/due_diligence": {
             "sources_signature": "v2:a9af7b33bb19cda3ab02d1d42dfc274ed4b182b9e9e7b5a7215a2f78bc1dfcfd",
-            "recorded_at": "2026-10-09T20:25:59-07:00"
+            "recorded_at": "2026-10-12T23:48:44-07:00"
         }
     }
 }

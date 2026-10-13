@@ -1,13 +1,13 @@
-Due diligence is the work before the vote: identify what we do not know, get that information from a competent source, and weigh realistic alternatives. {ifThenElse(incorporated, "Utah Code § 16-6a-822(2) requires", "Utah Code § 16-6a-822(2), written for nonprofit corporations but a sound benchmark for us, calls for")} directors to act with the care an ordinarily prudent person in a like position would exercise under similar circumstances.
+Due diligence is the work before the vote: find what we do not know, get answers from competent sources, and weigh realistic alternatives. {ifThenElse(incorporated, "Utah Code § 16-6a-822(2) requires", "Utah Code § 16-6a-822(2), written for nonprofit corporations but a sound benchmark for us, calls for")} directors to use the care an ordinarily prudent person in a like position would exercise under similar circumstances.
 
-Scale the effort to the stakes. A routine landscaping renewal is not a roof replacement. Significant decisions warrant a written scope, competing proposals, and a qualified opinion on technical or legal questions.
+Scale effort to the stakes: major decisions warrant a written scope, competing proposals, and qualified advice.
 
-Section 16-6a-822(3) lets us rely on reports from several sources:
+Subsection (3) lets us rely on information, opinions, and reports, including financial data, from:
 
-- officers or employees we reasonably believe are reliable and competent
-- counsel, accountants, and other experts within their professional competence
-- board committees we do not sit on that merit confidence
+- officers or employees we reasonably believe reliable and competent in the matter
+- counsel, accountants, or other experts within their professional competence
+- board committees we do not sit on that we reasonably believe merit confidence
 
-Under subsection (4), that reliance is not in good faith when we already know something that makes it unwarranted.
+Subsection (4) removes that protection when we know something making reliance unwarranted.
 
-Minutes should record the information considered, the alternatives weighed, and the reason for the choice.
+Minutes should record the information considered, alternatives weighed, and reasons for the choice.

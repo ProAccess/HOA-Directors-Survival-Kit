@@ -44443,14 +44443,14 @@
             "ai_self_confidence": 0.72,
             "ai_self_confidence_reason": "The excerpt directly supports that condominium bylaws must set board qualifications, but the notice-and-cure steps are best practice rather than statutory requirements, and non-condominium New Mexico associations fall under a statute not supplied.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-12T00:22:35-07:00",
+            "reviewed_at": "2026-10-12T23:49:13-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -44459,14 +44459,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-12T23:49:13-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_77e209881c3aafb147c6",

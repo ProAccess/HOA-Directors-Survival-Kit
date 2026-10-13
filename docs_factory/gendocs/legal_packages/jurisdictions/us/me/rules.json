@@ -2141,9 +2141,9 @@
         {
             "citation": "13-B M.R.S. \u00a7604 (Maine Nonprofit Corporation Act), Voting, subsections 2 and 5",
             "url": "https://legislature.maine.gov/statutes/33/title33sec604.html",
-            "last_verified": "2026-10-12T15:41:21-07:00",
-            "last_change_check": "2026-10-12T15:41:21-07:00",
-            "last_verified_method": "ai",
+            "last_verified": "2026-10-12T23:53:06-07:00",
+            "last_change_check": "2026-10-12T23:53:06-07:00",
+            "last_verified_method": "manual",
             "content_hash": "e53fc1225f1751bc47c841cac80faabab439337ac2b84815136191609dd9e5e5",
             "notes": "I found no Maine statute requiring secret ballots, double envelopes, or specific mail-ballot procedures for HOAs. Section 604 is the closest provision. It applies to nonprofit corporations, so it reaches an HOA only if the HOA is incorporated as one. Under subsection 2, where members elect directors or officers, the bylaws may provide for election by mail or electronic transmission. Subsection 5 allows remote or electronic voting if the board adopts procedures. Votes cast that way are filed with the minutes and count the same as in-person or proxy votes. The Maine Condominium Act (33 M.R.S. \u00a71603-110, Voting; proxies) covers multiple owners and proxies but says nothing about ballots. 33 M.R.S. \u00a71603-118 requires an association to keep ballots and proxies for one year, but it does not set voting procedure. I did not retrieve the Title 13, Chapter 85 cooperative provisions, so I can't say whether they add ballot rules.",
             "topic_keys": [
@@ -2166,9 +2166,9 @@
                     "governs_topic": "partial",
                     "regime": "",
                     "verification": {
-                        "verified_at": "2026-09-30T19:31:15-07:00",
+                        "verified_at": "2026-10-12T23:53:06-07:00",
                         "verified_url": "https://legislature.maine.gov/statutes/33/title33sec604.html",
-                        "content_hash": "e53fc1225f1751bc47c841cac80faabab439337ac2b84815136191609dd9e5e5",
+                        "content_hash": "4acbf7239e7590f6c935e6a592d0a5984505f86875935e731835724ba8ca4285",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "13-B M.R.S. \u00a7604 (Maine Nonprofit Corporation Act), Voting, subsections 2 and 5",
@@ -2178,25 +2178,11 @@
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 2568,
-                        "excerpt_opening": "\u00a7604 PDF \u00a7604 MS-Word Statute Search Ch. 11 Contents Title 33 Contents List of Titles Maine Law & Disclaimer Revisor's Office Maine Legislature \u00a7603 Title 33: PROPERTY Chapter 11: REGISTER OF DEEDS Subchapter 1: PERSONNEL OF OFFICE \u00a7605 \u00a7604. Salaries (CONTAINS TEXT WITH VARYING EFFECTIVE DATES) Registers of deeds in the several counties shall receive annual salaries as set forth in Title 30-A, se",
+                        "excerpt_opening": "\u00a7604 PDF \u00a7604 MS-Word Statute Search Ch. 11 Contents Title 33 Contents List of Titles Maine Law & Disclaimer Revisor's Office Maine Legislature \u00a7603 Title 33: PROPERTY Chapter 11: REGISTER OF DEEDS Subchapter 1: PERSONNEL OF OFFICE \u00a7605 \u00a7604. Salaries Registers of deeds in the several counties shall receive annual salaries as set forth in Title 30-A, section 2. [PL 1987, c. 737, Pt. C, \u00a7\u00a774, 106 (",
                         "topic_match": "no",
                         "topic_match_reason": "The fetched text is 33 M.R.S. \u00a7604, about salaries of registers of deeds, not 13-B M.R.S. \u00a7604 on nonprofit corporation voting or ballot rules. It says nothing about secret ballots, double envelopes, or mail ballots.",
-                        "last_change_check": "2026-10-12T11:28:45-07:00",
-                        "change": {
-                            "detected_at": "2026-10-12T11:28:45-07:00",
-                            "baseline_content_hash": "e53fc1225f1751bc47c841cac80faabab439337ac2b84815136191609dd9e5e5",
-                            "current_content_hash": "4acbf7239e7590f6c935e6a592d0a5984505f86875935e731835724ba8ca4285",
-                            "words_added": 5,
-                            "words_removed": 63,
-                            "current_excerpt_opening": "\u00a7604 PDF \u00a7604 MS-Word Statute Search Ch. 11 Contents Title 33 Contents List of Titles Maine Law & Disclaimer Revisor's Office Maine Legislature \u00a7603 Title 33: PROPERTY Chapter 11: REGISTER OF DEEDS Subchapter 1: PERSONNEL OF OFFICE \u00a7605 \u00a7604. Salaries Registers of deeds in the several counties shall receive annual salaries as set forth in Title 30-A, section 2. [PL 1987, c. 737, Pt. C, \u00a7\u00a774, 106 (",
-                            "ai_review": {
-                                "pair": "e53fc1225f1751bc47c841cac80faabab439337ac2b84815136191609dd9e5e5|4acbf7239e7590f6c935e6a592d0a5984505f86875935e731835724ba8ca4285",
-                                "verdict": "uncertain",
-                                "summary": "Both readings are 33 M.R.S. \u00a7604 (Registers of deeds, Salaries), not the cited 13-B M.R.S. \u00a7604 (Voting), so neither holds the cited section and there is nothing valid to compare. For what it's worth, the later reading drops the superseded photocopy paragraph that applied until 1/01/26 and keeps only the new electronic-or-paper-copy paragraph.",
-                                "at": "2026-10-12T15:41:21-07:00",
-                                "version": 2
-                            }
-                        }
+                        "last_change_check": "2026-10-12T23:53:06-07:00",
+                        "baseline_accepted_from": "e53fc1225f1751bc47c841cac80faabab439337ac2b84815136191609dd9e5e5"
                     },
                     "candidates": [
                         {
@@ -2521,9 +2507,9 @@
         {
             "citation": "Me. Rev. Stat. tit. 13-B, \u00a7 714 (Maine Nonprofit Corporation Act: Indemnification of officers, directors, employees and agents; insurance)",
             "url": "https://www.mainelegislature.org/legis/statutes/13-B/title13-Bsec714.html",
-            "last_verified": "2026-10-12T15:41:21-07:00",
-            "last_change_check": "2026-10-12T15:41:21-07:00",
-            "last_verified_method": "ai",
+            "last_verified": "2026-10-12T23:53:59-07:00",
+            "last_change_check": "2026-10-12T23:53:59-07:00",
+            "last_verified_method": "manual",
             "content_hash": "679106176d160b35a406f41a738e9d8a0490ab82f0171bf31d81c745dff1cd61",
             "notes": "Section 714 lets a nonprofit corporation indemnify its directors and officers, or requires it to if the bylaws say so. It also lets the corporation buy and maintain insurance on their behalf, which is the D&O insurance element. It does not itself grant immunity or limit personal liability. Two related provisions: (1) 13-B \u00a7 201(2) says directors, officers, employees and members are not liable on the corporation's obligations as such. (2) 14 M.R.S. \u00a7 158-A gives civil immunity for negligence to directors, officers and volunteers of qualifying 'charitable organizations' acting without compensation. I did not confirm that an HOA would qualify as a charitable organization under \u00a7 158-A, so I did not use it as the primary citation. I did not retrieve any HOA-specific provision on director liability, such as one in the Maine Condominium Act or the Maine Common Interest Ownership Act (33 M.R.S.). Applicability of \u00a7 714 assumes the HOA is incorporated under the Maine Nonprofit Corporation Act.",
             "topic_keys": [
@@ -2545,9 +2531,9 @@
                     "governs_topic": "partial",
                     "regime": "",
                     "verification": {
-                        "verified_at": "2026-09-30T19:34:55-07:00",
+                        "verified_at": "2026-10-12T23:53:59-07:00",
                         "verified_url": "https://www.mainelegislature.org/legis/statutes/13-B/title13-Bsec714.html",
-                        "content_hash": "679106176d160b35a406f41a738e9d8a0490ab82f0171bf31d81c745dff1cd61",
+                        "content_hash": "122a261c9f093d601f56eda8dbe5e8e3dcac69202b36e1803de074cc51e3edae",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "Me. Rev. Stat. tit. 13-B, \u00a7 714 (Maine Nonprofit Corporation Act: Indemnification of officers, directors, employees and agents; insurance)",
@@ -2557,25 +2543,11 @@
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 3992,
-                        "excerpt_opening": "\u00a7714 PDF \u00a7714 MS-Word Statute Search Ch. 7 Contents Title 13-B Contents List of Titles Maine Law & Disclaimer Revisor's Office Maine Legislature \u00a7713-A Title 13-B: MAINE NONPROFIT CORPORATION ACT Chapter 7: DIRECTORS AND OFFICERS \u00a7715 \u00a7714. Indemnification of officers, directors, employees and agents; insurance 1. Power to indemnify. A corporation shall have power to indemnify, or if so provided i",
+                        "excerpt_opening": "\u00a7714 PDF \u00a7714 MS-Word Statute Search Ch. 7 Contents Title 13-B Contents List of Titles Maine Law & Disclaimer Revisor's Office Maine Legislature \u00a7713-A Title 13-B: MAINE NONPROFIT CORPORATION ACT Chapter 7: DIRECTORS AND OFFICERS \u00a7715 \u00a7714. Indemnification of officers, directors, employees and agents; insurance 1. Power to indemnify. A corporation may indemnify, or if so provided in the bylaws sha",
                         "topic_match": "yes",
                         "topic_match_reason": "The fetched section is Me. Rev. Stat. tit. 13-B, \u00a7 714, which covers indemnification of directors, officers, employees and agents (and insurance) in nonprofit corporations. That directly addresses personal liability exposure and D&O insurance context for HOA directors.",
-                        "last_change_check": "2026-10-12T11:28:45-07:00",
-                        "change": {
-                            "detected_at": "2026-10-12T11:28:45-07:00",
-                            "baseline_content_hash": "679106176d160b35a406f41a738e9d8a0490ab82f0171bf31d81c745dff1cd61",
-                            "current_content_hash": "122a261c9f093d601f56eda8dbe5e8e3dcac69202b36e1803de074cc51e3edae",
-                            "words_added": 93,
-                            "words_removed": 85,
-                            "current_excerpt_opening": "\u00a7714 PDF \u00a7714 MS-Word Statute Search Ch. 7 Contents Title 13-B Contents List of Titles Maine Law & Disclaimer Revisor's Office Maine Legislature \u00a7713-A Title 13-B: MAINE NONPROFIT CORPORATION ACT Chapter 7: DIRECTORS AND OFFICERS \u00a7715 \u00a7714. Indemnification of officers, directors, employees and agents; insurance 1. Power to indemnify. A corporation may indemnify, or if so provided in the bylaws sha",
-                            "ai_review": {
-                                "pair": "679106176d160b35a406f41a738e9d8a0490ab82f0171bf31d81c745dff1cd61|122a261c9f093d601f56eda8dbe5e8e3dcac69202b36e1803de074cc51e3edae",
-                                "verdict": "law_changed",
-                                "summary": "The later reading carries 2025 revisor corrections that reword operative text present in both readings. \"Shall have power to indemnify\" becomes \"may indemnify\", \"shall be indemnified\" becomes \"must be indemnified\", and \"no indemnification shall be provided\" becomes \"indemnification may not be provided\". Expenses are now tied to \"the defense of the action... or claim, issue or matter\", and the quorum condition changes from \"if a quorum of disinterested directors so directs\" to \"and a quorum...\". These are wording changes to the statute, not capture differences.",
-                                "at": "2026-10-12T15:41:21-07:00",
-                                "version": 2
-                            }
-                        }
+                        "last_change_check": "2026-10-12T23:53:59-07:00",
+                        "baseline_accepted_from": "679106176d160b35a406f41a738e9d8a0490ab82f0171bf31d81c745dff1cd61"
                     },
                     "candidates": [
                         {
@@ -3497,9 +3469,9 @@
         {
             "citation": "Me. Rev. Stat. tit. 13-B, \u00a7 718 (Director or officer conflict of interest)",
             "url": "https://legislature.maine.gov/statutes/13-b/title13-Bsec718.pdf",
-            "last_verified": "2026-10-12T15:41:21-07:00",
-            "last_change_check": "2026-10-12T15:41:21-07:00",
-            "last_verified_method": "ai",
+            "last_verified": "2026-10-12T23:54:42-07:00",
+            "last_change_check": "2026-10-12T23:54:42-07:00",
+            "last_verified_method": "manual",
             "content_hash": "3f2d37481e046f43dbfe05abf2300c041469d51325c1ab6289c231a2575554ac",
             "notes": "Maine has no general HOA statute. Section 718 of the Maine Nonprofit Corporation Act applies to HOAs incorporated as nonprofits. It defines a conflict-of-interest transaction as one where a director or officer has a direct or indirect financial interest. Under it, such a transaction is not voidable and does not create liability if it was fair when entered into or was approved under subsection 3 or 4. For a public benefit corporation, subsection 3 requires disclosure and board approval, and the transaction must be fair and equitable. The excerpt I retrieved says a mutual benefit corporation can approve through directors or members. I did not retrieve the text of subsection 4. Section 718 sets up a safe-harbor process. It does not flatly prohibit self-dealing, which is why I marked it partial. Sections 717 and 720 (general standards for directors and officers) cross-reference \u00a7 718. For condominiums, 33 M.R.S. \u00a7 1603-103(a) makes the declarant a fiduciary for unit owners, but only during declarant control. It does not address director conflicts generally.",
             "topic_keys": [
@@ -3521,9 +3493,9 @@
                     "governs_topic": "partial",
                     "regime": "",
                     "verification": {
-                        "verified_at": "2026-10-06T17:57:28-07:00",
+                        "verified_at": "2026-10-12T23:54:42-07:00",
                         "verified_url": "https://legislature.maine.gov/statutes/13-b/title13-Bsec718.pdf",
-                        "content_hash": "9f1a695fe2c8a75d8d07397bf96f05f1f026a4fea8901fe8707551cbb273bd98",
+                        "content_hash": "36a73efc7d17af0b0d3ea7e08f6dd38b46276bd0066513530d48fa31eebb381c",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "Me. Rev. Stat. tit. 13-B, \u00a7 718 (Director or officer conflict of interest)",
@@ -3533,26 +3505,11 @@
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 3977,
-                        "excerpt_opening": "\u00a7718. Director or officer conflict of interest Generated 10.20.2025 MRS Title 13-B, \u00a7718. DIRECTOR OR OFFICER CONFLICT OF INTEREST PLEASE NOTE: The Revisor's Office cannot perform research for or provide legal advice or interpretation of Maine law to the public. If you need legal assistance, please contact a qualified attorney. Generated 10.20.2025 \u00a7718. Director or officer conflict of interest | ",
+                        "excerpt_opening": "\u00a7718. Director or officer conflict of interest Generated 10.05.2026 MRS Title 13-B, \u00a7718. DIRECTOR OR OFFICER CONFLICT OF INTEREST PLEASE NOTE: The Revisor's Office cannot perform research for or provide legal advice or interpretation of Maine law to the public. If you need legal assistance, please contact a qualified attorney. Generated 10.05.2026 \u00a7718. Director or officer conflict of interest | ",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 718 of Title 13-B defines conflict-of-interest transactions for directors and officers and sets conditions (fairness or approval) under which they are not voidable or grounds for liability. This directly addresses conflict-of-interest and self-dealing rules. Title 13-B covers nonprofit corpo",
-                        "last_change_check": "2026-10-12T11:28:45-07:00",
-                        "baseline_accepted_from": "3f2d37481e046f43dbfe05abf2300c041469d51325c1ab6289c231a2575554ac",
-                        "change": {
-                            "detected_at": "2026-10-12T11:28:45-07:00",
-                            "baseline_content_hash": "9f1a695fe2c8a75d8d07397bf96f05f1f026a4fea8901fe8707551cbb273bd98",
-                            "current_content_hash": "36a73efc7d17af0b0d3ea7e08f6dd38b46276bd0066513530d48fa31eebb381c",
-                            "words_added": 2,
-                            "words_removed": 2,
-                            "current_excerpt_opening": "\u00a7718. Director or officer conflict of interest Generated 10.05.2026 MRS Title 13-B, \u00a7718. DIRECTOR OR OFFICER CONFLICT OF INTEREST PLEASE NOTE: The Revisor's Office cannot perform research for or provide legal advice or interpretation of Maine law to the public. If you need legal assistance, please contact a qualified attorney. Generated 10.05.2026 \u00a7718. Director or officer conflict of interest | ",
-                            "ai_review": {
-                                "pair": "9f1a695fe2c8a75d8d07397bf96f05f1f026a4fea8901fe8707551cbb273bd98|36a73efc7d17af0b0d3ea7e08f6dd38b46276bd0066513530d48fa31eebb381c",
-                                "verdict": "uncertain",
-                                "summary": "Both readings contain only the section title, the Revisor's Office disclaimer, and generated-date headers (10.20.2025 vs 10.05.2026), with no statutory text in either. The only differences are capture dates, so there is no evidence of a wording change, but neither reading holds the section's own text, so nothing can be compared.",
-                                "at": "2026-10-12T15:41:21-07:00",
-                                "version": 2
-                            }
-                        }
+                        "last_change_check": "2026-10-12T23:54:42-07:00",
+                        "baseline_accepted_from": "9f1a695fe2c8a75d8d07397bf96f05f1f026a4fea8901fe8707551cbb273bd98"
                     },
                     "candidates": [
                         {
@@ -3742,9 +3699,9 @@
         {
             "citation": "Me. Rev. Stat. tit. 13-B \u00a7 705",
             "url": "https://legislature.maine.gov/statutes/13-b/title13-Bch7.pdf",
-            "last_verified": "2026-10-12T15:41:21-07:00",
-            "last_change_check": "2026-10-12T15:41:21-07:00",
-            "last_verified_method": "ai",
+            "last_verified": "2026-10-12T23:56:14-07:00",
+            "last_change_check": "2026-10-12T23:56:14-07:00",
+            "last_verified_method": "manual",
             "content_hash": "f36f6c3d4296fa972b1a206cb5822e496c79942c0c582c707dda8472a7a38bd5",
             "notes": "Found by reading the whole document at legislature.maine.gov.",
             "topic_keys": [
@@ -3765,9 +3722,9 @@
                     "governs_topic": "yes",
                     "regime": "",
                     "verification": {
-                        "verified_at": "2026-10-02T11:27:55-07:00",
+                        "verified_at": "2026-10-12T23:56:14-07:00",
                         "verified_url": "https://legislature.maine.gov/statutes/13-b/title13-Bch7.pdf",
-                        "content_hash": "f36f6c3d4296fa972b1a206cb5822e496c79942c0c582c707dda8472a7a38bd5",
+                        "content_hash": "2e3457f56d341e707e4ff62afee6b402f5c3a24ca6e4a47b3aa1f2324cc98aad",
                         "method": "document_read",
                         "authority_tier": "official",
                         "citation_claimed": "Me. Rev. Stat. tit. 13-B \u00a7 705",
@@ -3780,22 +3737,8 @@
                         "excerpt_opening": "\u00a7705. Place and notice of directors' meetings 1. Purpose of meeting; business transacted not specified in notice. Meetings of the board of directors, regular or special, may be held either within or without this State, and upon such notice as the bylaws may prescribe. Attendance of a director at any meeting shall constitute a waiver of notice of such meeting, except when a director attends a meeti",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 705 covers the place and notice of board meetings. It says notice is governed by the bylaws, that attendance waives notice, and that the notice need not state the business or purpose. It sets no fixed notice period or delivery method, but it does address the notice requirement for board meet",
-                        "last_change_check": "2026-10-12T11:28:45-07:00",
-                        "change": {
-                            "detected_at": "2026-10-12T11:28:45-07:00",
-                            "baseline_content_hash": "f36f6c3d4296fa972b1a206cb5822e496c79942c0c582c707dda8472a7a38bd5",
-                            "current_content_hash": "2e3457f56d341e707e4ff62afee6b402f5c3a24ca6e4a47b3aa1f2324cc98aad",
-                            "words_added": 20,
-                            "words_removed": 16,
-                            "current_excerpt_opening": "\u00a7705. Place and notice of directors' meetings 1. Purpose of meeting; business transacted not specified in notice. Meetings of the board of directors, regular or special, may be held either within or without this State, and upon such notice as the bylaws may prescribe. Attendance of a director at any meeting shall constitute a waiver of notice of such meeting, except when a director attends a meeti",
-                            "ai_review": {
-                                "pair": "f36f6c3d4296fa972b1a206cb5822e496c79942c0c582c707dda8472a7a38bd5|2e3457f56d341e707e4ff62afee6b402f5c3a24ca6e4a47b3aa1f2324cc98aad",
-                                "verdict": "law_changed",
-                                "summary": "The text of \u00a7705 is identical in both readings. But \u00a7706(2), which appears in both captures, was reworded: \"chairman of the board\" became \"chair of the board\", and \"if he is absent\" became \"if the president is absent\". A 2025 correction note (RR 2025, c. 2, Pt. B, \u00a713) was also added. This is a wording change in the",
-                                "at": "2026-10-12T15:41:21-07:00",
-                                "version": 2
-                            }
-                        }
+                        "last_change_check": "2026-10-12T23:56:14-07:00",
+                        "baseline_accepted_from": "f36f6c3d4296fa972b1a206cb5822e496c79942c0c582c707dda8472a7a38bd5"
                     },
                     "candidates": []
                 }
@@ -4715,7 +4658,7 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-10-12T15:45:09-07:00",
+        "checked_at": "2026-10-12T23:56:15-07:00",
         "healthy": true
     },
     "source_discovery": {
@@ -4729,111 +4672,111 @@
     "topic_basis": {
         "architectural/approval_authority": {
             "sources_signature": "v2:3ff3fd24252e4260fecd5e0e22224bbd9c6bee843ab198588dbf99b6f787e804",
-            "recorded_at": "2026-10-12T11:38:05-07:00"
+            "recorded_at": "2026-10-12T23:49:03-07:00"
         },
         "assessments/general_and_notices": {
             "sources_signature": "v2:ebd0169d900b3e357d3a79c6b2eef57253df3058d434b1c51b916795ccc779de",
-            "recorded_at": "2026-10-12T11:38:05-07:00"
+            "recorded_at": "2026-10-12T23:49:03-07:00"
         },
         "assessments/regular_assessment_procedures": {
             "sources_signature": "v2:f5707a3181a3f09521978ce435ec1244e212bf01e67e33bdcf6f32894def83ee",
-            "recorded_at": "2026-10-12T11:38:05-07:00"
+            "recorded_at": "2026-10-12T23:49:03-07:00"
         },
         "assessments/special_assessment_procedures": {
             "sources_signature": "v2:ebd0169d900b3e357d3a79c6b2eef57253df3058d434b1c51b916795ccc779de",
-            "recorded_at": "2026-10-12T11:38:05-07:00"
+            "recorded_at": "2026-10-12T23:49:03-07:00"
         },
         "corp_structure/entity_type": {
             "sources_signature": "v2:c31a3220257499ef17ac2ea7b9c0e07eb07907ae9ff81daed44cf5a49e1d5332",
-            "recorded_at": "2026-10-12T11:38:05-07:00"
+            "recorded_at": "2026-10-12T23:49:03-07:00"
         },
         "corp_structure/governing_hierarchy": {
             "sources_signature": "v2:bb7509e4a056e0adb05575e69af2f1c4df4cb9fe4bd5a8ed6d0a7ef9b2b25052",
-            "recorded_at": "2026-10-12T11:38:05-07:00"
+            "recorded_at": "2026-10-12T23:49:03-07:00"
         },
         "disclosures/general_disclosures": {
             "sources_signature": "v2:35c71bd7eaf4607047bb7c186d17251942204229b897e033923b13dc8ce2d109",
-            "recorded_at": "2026-10-12T11:38:05-07:00"
+            "recorded_at": "2026-10-12T23:49:03-07:00"
         },
         "disclosures/resale_disclosure": {
             "sources_signature": "v2:8b7a8f19484a04c338874e9524035d5b6d3ead04740b8f549d4d907ac074c79f",
-            "recorded_at": "2026-10-12T11:38:05-07:00"
+            "recorded_at": "2026-10-12T23:49:03-07:00"
         },
         "election/ballot_requirements": {
             "sources_signature": "v2:3b86df3ff95ad2fd72102e34f3a721f2bdc876e12e3bd1434af8ab4cabbd5547",
-            "recorded_at": "2026-10-12T11:38:05-07:00"
+            "recorded_at": "2026-10-12T23:49:03-07:00"
         },
         "election/candidate_eligibility": {
             "sources_signature": "v2:3245574bc2290ded965b8ca50ece29108c0783110fa32d3eb5ccc1306debb161",
-            "recorded_at": "2026-10-12T11:38:05-07:00"
+            "recorded_at": "2026-10-12T23:49:03-07:00"
         },
         "enforcement/due_process": {
             "sources_signature": "v2:68d12b4ad37929ceb5d035fb92404f3a5d54a5864157339eece19254602a435f",
-            "recorded_at": "2026-10-12T11:38:05-07:00"
+            "recorded_at": "2026-10-12T23:49:03-07:00"
         },
         "fiduciary/business_judgment": {
             "sources_signature": "v2:d536a8c1664fec0bc85615cf3cb2645871e8b2935c9642c534c67ac85315cd35",
-            "recorded_at": "2026-10-12T11:38:05-07:00"
+            "recorded_at": "2026-10-12T23:49:03-07:00"
         },
         "fiduciary/due_diligence": {
             "sources_signature": "v2:d536a8c1664fec0bc85615cf3cb2645871e8b2935c9642c534c67ac85315cd35",
-            "recorded_at": "2026-10-12T11:38:05-07:00"
+            "recorded_at": "2026-10-12T23:49:03-07:00"
         },
         "fiduciary/duty_of_loyalty": {
             "sources_signature": "v2:6c0f3412848008d49d186d5fad7fd1482656cfb62ad3c060a14e41c3fb3f1b43",
-            "recorded_at": "2026-10-12T11:38:05-07:00"
+            "recorded_at": "2026-10-12T23:49:03-07:00"
         },
         "fiduciary/liability_exposure": {
             "sources_signature": "v2:c66bbe9d118f554bfdba35a609848b9ab2d9c22e6bed77be6f8a55e96c295549",
-            "recorded_at": "2026-10-12T11:38:05-07:00"
+            "recorded_at": "2026-10-12T23:49:03-07:00"
         },
         "fiduciary/standard_of_care": {
             "sources_signature": "v2:dc6b63c19fcec43c65acb03cbf616323dfd31623cdaaa411159da618c5154881",
-            "recorded_at": "2026-10-12T11:38:05-07:00"
+            "recorded_at": "2026-10-12T23:49:03-07:00"
         },
         "meetings/executive_session": {
             "sources_signature": "v2:84290dcb08f5f90dd310ab502607d2096c4a5b688fd93cc4aa4aa77c7b8f879e",
-            "recorded_at": "2026-10-12T11:38:05-07:00"
+            "recorded_at": "2026-10-12T23:49:03-07:00"
         },
         "meetings/member_participation": {
             "sources_signature": "v2:84290dcb08f5f90dd310ab502607d2096c4a5b688fd93cc4aa4aa77c7b8f879e",
-            "recorded_at": "2026-10-12T11:38:05-07:00"
+            "recorded_at": "2026-10-12T23:49:03-07:00"
         },
         "meetings/minutes_requirement": {
             "sources_signature": "v2:35c71bd7eaf4607047bb7c186d17251942204229b897e033923b13dc8ce2d109",
-            "recorded_at": "2026-10-12T11:38:05-07:00"
+            "recorded_at": "2026-10-12T23:49:03-07:00"
         },
         "meetings/notice_requirement": {
             "sources_signature": "v2:bd94717d91260895035088525e817ea10375454f03aa3bd8b28b355a4cee22c5",
-            "recorded_at": "2026-10-12T11:38:05-07:00"
+            "recorded_at": "2026-10-12T23:49:03-07:00"
         },
         "meetings/virtual_meetings": {
             "sources_signature": "v2:8d58d0da788e643422bfdbdc2a3401ef47d4b62e5742e8ad244159e3c1221372",
-            "recorded_at": "2026-10-12T11:38:05-07:00"
+            "recorded_at": "2026-10-12T23:49:03-07:00"
         },
         "reserves/disclosures": {
             "sources_signature": "v2:8b7a8f19484a04c338874e9524035d5b6d3ead04740b8f549d4d907ac074c79f",
-            "recorded_at": "2026-10-12T11:38:05-07:00"
+            "recorded_at": "2026-10-12T23:49:03-07:00"
         },
         "rules/amendment_procedures": {
             "sources_signature": "v2:5813af06819ff27c75b9742b88e89df7d6407d86c77e61ea800f80834bdf2300",
-            "recorded_at": "2026-10-12T11:38:05-07:00"
+            "recorded_at": "2026-10-12T23:49:03-07:00"
         },
         "rules/enforcement_consistency": {
             "sources_signature": "v2:31ef8490550d4a46758e0a1ae7aaf8d42b2adb43b076227314c5eea20ef2890d",
-            "recorded_at": "2026-10-12T11:38:05-07:00"
+            "recorded_at": "2026-10-12T23:49:03-07:00"
         },
         "architectural/decision_timeline": {
             "sources_signature": "v2:34d45ff96f553abc636ae66f7114d35ffcf4e707e08138762eabc088c3dd1e6e",
-            "recorded_at": "2026-10-12T11:38:05-07:00"
+            "recorded_at": "2026-10-12T23:49:03-07:00"
         },
         "election/quorum": {
             "sources_signature": "v2:90b5bc7f03c840b2efddb22ffdfc37dd12cb391b49aa0fc8751726c04d32ff30",
-            "recorded_at": "2026-10-12T11:38:05-07:00"
+            "recorded_at": "2026-10-12T23:49:03-07:00"
         },
         "enforcement/fine_schedule": {
             "sources_signature": "v2:68d12b4ad37929ceb5d035fb92404f3a5d54a5864157339eece19254602a435f",
-            "recorded_at": "2026-10-12T11:38:05-07:00"
+            "recorded_at": "2026-10-12T23:49:03-07:00"
         }
     }
 }

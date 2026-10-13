@@ -9,7 +9,9 @@
         {
             "citation": "Ark. Code Ann. \u00a7 4-33-830 (Arkansas Nonprofit Corporation Act of 1993)",
             "url": "https://arkansasliteracy.org/wp-content/uploads/LegalGuideARNonprofits2009.pdf",
+            "last_verified": "",
             "last_change_check": "2026-10-08T18:09:39-07:00",
+            "last_verified_method": "",
             "content_hash": "88c859fa085ca9e6749e680bb961af58a3ae15ffcf40598b6d164367dfc80e9b",
             "notes": "Arkansas has no separate homeowners association statute; HOAs in Arkansas are typically organized and governed as nonprofit corporations under the Arkansas Nonprofit Corporation Act of 1993 (Ark. Code Ann. \u00a7 4-33-101 et seq.), so this general director standard-of-conduct/business-judgment provision applies to HOA boards formed under that Act. Section 4-33-830 requires directors to act in good faith, with the care an ordinarily prudent person would exercise, and in a manner reasonably believed to be in the corporation's best interests, and states a director who complies is not liable for actions taken or not taken (subsection (d)), effectively codifying business judgment rule protection; it also allows reasonable reliance on officers, experts, and committees, with limits where the director has disqualifying actual knowledge (subsection (c)). Older Arkansas nonprofit corporations formed before 1994 that have not opted into the 1993 Act may instead be governed by the prior Arkansas Nonprofit Corporation Act (Ark. Code Ann. Title 4, Chapter 28), which contains an analogous but separately numbered standards-of-conduct provision; this response addresses the currently operative 1993 Act version, which is the default for newly formed and most modern Arkansas nonprofit corporations, including HOAs.",
             "topic_keys": [
@@ -93,6 +95,8 @@
                     "checked_at": "2026-10-12T00:09:18-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "The page was read and did not contain the cited section, and a replacement search run on Sep 20, 2026 found no page that displays it. Rejected automatically so it is not presented as authority; the citation is kept, general guidance covers its subjects, and it returns by itself if the page displays the section again.",
             "admission_rejected_at": "2026-09-20T17:33:14-07:00",
             "admission_rejected_by": "auto_exhausted",
@@ -116,7 +120,9 @@
         {
             "citation": "Ark. Code Ann. \u00a7 4-33-831 (Arkansas Nonprofit Corporation Act of 1993, Conflict of Interest Transactions)",
             "url": "https://arkansasliteracy.org/wp-content/uploads/LegalGuideARNonprofits2009.pdf",
+            "last_verified": "",
             "last_change_check": "2026-10-08T18:09:39-07:00",
+            "last_verified_method": "",
             "content_hash": "88c859fa085ca9e6749e680bb961af58a3ae15ffcf40598b6d164367dfc80e9b",
             "notes": "Arkansas has no HOA-specific statute; the Arkansas Horizontal Property Act (Title 18, Ch. 13) governs condominiums but contains no self-dealing/loyalty provision. Most Arkansas HOAs are organized as nonprofit corporations under the Arkansas Nonprofit Corporation Act of 1993 (Ark. Code Ann. \u00a7 4-33-101 et seq.), and \u00a7 4-33-831 is the statute governing director conflict-of-interest transactions: a conflict of interest transaction is defined as one in which a director has a direct or indirect interest, and it is not voidable if fair, or if disclosed and approved by the board or members. This section functions as the applicable duty-of-loyalty/self-dealing provision for HOA board directors incorporated as nonprofits, though it is a general corporate-law provision rather than an HOA-specific statute.",
             "topic_keys": [
@@ -169,6 +175,8 @@
                     "checked_at": "2026-10-12T00:09:19-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "The page was read and did not contain the cited section, and a replacement search run on Sep 20, 2026 found no page that displays it. Rejected automatically so it is not presented as authority; the citation is kept, general guidance covers its subjects, and it returns by itself if the page displays the section again.",
             "admission_rejected_at": "2026-09-20T17:33:14-07:00",
             "admission_rejected_by": "auto_exhausted",
@@ -2500,67 +2508,67 @@
     "topic_basis": {
         "assessments/general_and_notices": {
             "sources_signature": "v2:014c8575353783da80035d3cc289bf3c7378081900600f64b560a727fa066ee8",
-            "recorded_at": "2026-10-09T15:27:19-07:00"
+            "recorded_at": "2026-10-12T23:48:43-07:00"
         },
         "assessments/special_assessment_procedures": {
             "sources_signature": "v2:014c8575353783da80035d3cc289bf3c7378081900600f64b560a727fa066ee8",
-            "recorded_at": "2026-10-09T15:27:19-07:00"
+            "recorded_at": "2026-10-12T23:48:43-07:00"
         },
         "disclosures/general_disclosures": {
             "sources_signature": "v2:9af26fd3ef6aa1cf19b96fa8b14bf316349440d3cce03b9dbf2e65c493093ef8",
-            "recorded_at": "2026-10-09T15:27:19-07:00"
+            "recorded_at": "2026-10-12T23:48:43-07:00"
         },
         "election/quorum": {
             "sources_signature": "v2:f55ab53054ae92c3957ea32b08cf41d6b3a8ef1e8ed84d009f4c50a421f10b1c",
-            "recorded_at": "2026-10-09T15:27:19-07:00"
+            "recorded_at": "2026-10-12T23:48:43-07:00"
         },
         "meetings/minutes_requirement": {
             "sources_signature": "v2:f55ab53054ae92c3957ea32b08cf41d6b3a8ef1e8ed84d009f4c50a421f10b1c",
-            "recorded_at": "2026-10-09T15:27:19-07:00"
+            "recorded_at": "2026-10-12T23:48:43-07:00"
         },
         "corp_structure/entity_type": {
             "sources_signature": "v2:d9cf12e978e709d9ac8128f28445d8a2a48c65a593f596af756f2539202bbc6d",
-            "recorded_at": "2026-10-09T15:27:19-07:00"
+            "recorded_at": "2026-10-12T23:48:43-07:00"
         },
         "election/ballot_requirements": {
             "sources_signature": "v2:559538925f42978aeb20e767892d46ed35098ca8e8285721f5721188777f1718",
-            "recorded_at": "2026-10-09T15:27:19-07:00"
+            "recorded_at": "2026-10-12T23:48:43-07:00"
         },
         "election/candidate_eligibility": {
             "sources_signature": "v2:a9906e31cc9a252f1a88c4211d3926127116a5eeb7007d8c4af3d4d17719f607",
-            "recorded_at": "2026-10-09T15:27:19-07:00"
+            "recorded_at": "2026-10-12T23:48:43-07:00"
         },
         "fiduciary/business_judgment": {
             "sources_signature": "v2:dec89d4fbdfe7a7f3dbba7d6defc35bf0fd50ec05fe9743f5f303a542e9a4e1b",
-            "recorded_at": "2026-10-09T15:27:19-07:00"
+            "recorded_at": "2026-10-12T23:48:43-07:00"
         },
         "fiduciary/due_diligence": {
             "sources_signature": "v2:dec89d4fbdfe7a7f3dbba7d6defc35bf0fd50ec05fe9743f5f303a542e9a4e1b",
-            "recorded_at": "2026-10-09T15:27:19-07:00"
+            "recorded_at": "2026-10-12T23:48:43-07:00"
         },
         "fiduciary/duty_of_loyalty": {
             "sources_signature": "v2:45b7115a6b84ca87e0763c53eab055a1c7cead9c206dffe3bda66fa84230aab6",
-            "recorded_at": "2026-10-09T15:27:19-07:00"
+            "recorded_at": "2026-10-12T23:48:43-07:00"
         },
         "fiduciary/liability_exposure": {
             "sources_signature": "v2:ce90bd463a7f80cf6d4bbbf7137f64b25fe15e01b9231e3233aa6f7e8c8836a5",
-            "recorded_at": "2026-10-09T15:27:19-07:00"
+            "recorded_at": "2026-10-12T23:48:43-07:00"
         },
         "fiduciary/standard_of_care": {
             "sources_signature": "v2:efefb8184b2e2f659d92717a1785e01eb2a9aefc442514f5ca9e099b3f8efca8",
-            "recorded_at": "2026-10-09T15:27:19-07:00"
+            "recorded_at": "2026-10-12T23:48:43-07:00"
         },
         "meetings/notice_requirement": {
             "sources_signature": "v2:58f476427f63b05ff8fd76fda7fe5482dc754c44b755075b14822ffbe293d527",
-            "recorded_at": "2026-10-09T15:27:19-07:00"
+            "recorded_at": "2026-10-12T23:48:43-07:00"
         },
         "meetings/virtual_meetings": {
             "sources_signature": "v2:d6a94de2224419ab085cff06583d65ed5986fc45ea6ce21ce89ee43fcf4597c6",
-            "recorded_at": "2026-10-09T15:27:19-07:00"
+            "recorded_at": "2026-10-12T23:48:43-07:00"
         },
         "rules/amendment_procedures": {
             "sources_signature": "v2:661db9e4511ad12ab74cff1510a88920629407425936a856a9e5884dbbcfd321",
-            "recorded_at": "2026-10-09T15:27:19-07:00"
+            "recorded_at": "2026-10-12T23:48:43-07:00"
         }
     }
 }

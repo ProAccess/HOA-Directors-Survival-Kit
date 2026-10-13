@@ -1,0 +1,3 @@
+Our governing authority follows a hierarchy, in this order: New York law first, then our recorded {docs_name}, then {ifThen(incorporated, "our certificate of incorporation, then ")}our bylaws, and finally our operating rules. A provision lower on that list cannot override one above it.{ifThen(incorporated, " For example, N.Y. Not-for-Profit Corporation Law § 602(f) permits bylaw provisions only if they are not inconsistent with statute or our certificate of incorporation.")}
+
+So we cannot fix a {docs_abbrev} problem by adopting a rule. If a desired restriction conflicts with our recorded {docs_name}, the remedy is an amendment approved by the owner vote our documents require. Rules fill gaps; they do not rewrite recorded covenants.

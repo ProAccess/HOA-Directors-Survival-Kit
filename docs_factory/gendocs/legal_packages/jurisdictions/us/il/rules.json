@@ -3942,24 +3942,24 @@
             "recorded_at": "2026-10-05T15:45:33-07:00"
         },
         "enforcement/idrs": {
-            "sources_signature": "974b27fdb7fe5c8611fef568e8e78d0406ef5e64e48e88583f48884d7b633b4d",
-            "recorded_at": "2026-10-06T16:31:39-07:00"
+            "sources_signature": "v2:a67063986e67b7ddd107229ba9d480ee3a02f9d59732d4bc03b2d97d27a1310d",
+            "recorded_at": "2026-10-12T23:48:58-07:00"
         },
         "fiduciary/business_judgment": {
-            "sources_signature": "974b27fdb7fe5c8611fef568e8e78d0406ef5e64e48e88583f48884d7b633b4d",
-            "recorded_at": "2026-10-06T16:31:39-07:00"
+            "sources_signature": "v2:a67063986e67b7ddd107229ba9d480ee3a02f9d59732d4bc03b2d97d27a1310d",
+            "recorded_at": "2026-10-12T23:48:58-07:00"
         },
         "fiduciary/due_diligence": {
-            "sources_signature": "974b27fdb7fe5c8611fef568e8e78d0406ef5e64e48e88583f48884d7b633b4d",
-            "recorded_at": "2026-10-06T16:31:39-07:00"
+            "sources_signature": "v2:a67063986e67b7ddd107229ba9d480ee3a02f9d59732d4bc03b2d97d27a1310d",
+            "recorded_at": "2026-10-12T23:48:58-07:00"
         },
         "fiduciary/standard_of_care": {
-            "sources_signature": "974b27fdb7fe5c8611fef568e8e78d0406ef5e64e48e88583f48884d7b633b4d",
-            "recorded_at": "2026-10-06T16:31:39-07:00"
+            "sources_signature": "v2:a67063986e67b7ddd107229ba9d480ee3a02f9d59732d4bc03b2d97d27a1310d",
+            "recorded_at": "2026-10-12T23:48:58-07:00"
         },
         "meetings/virtual_meetings": {
-            "sources_signature": "974b27fdb7fe5c8611fef568e8e78d0406ef5e64e48e88583f48884d7b633b4d",
-            "recorded_at": "2026-10-06T16:31:39-07:00"
+            "sources_signature": "v2:a67063986e67b7ddd107229ba9d480ee3a02f9d59732d4bc03b2d97d27a1310d",
+            "recorded_at": "2026-10-12T23:48:58-07:00"
         }
     }
 }

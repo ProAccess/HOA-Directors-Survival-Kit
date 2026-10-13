@@ -1,0 +1,5 @@
+{formal_name}, known to us as {assn_name}, is a {assn_type} of {num_homes} {pluralize(dwelling_type)} in {state_abbr}, {country}. We are {ifThenElse(incorporated, "incorporated as a nonprofit corporation", "an unincorporated association")}. {ifThenElse(hasText(assn_type, "ondo"), "Indiana's Condominium Act expressly permits either form (Ind. Code § 32-25-9-1(c)). It also requires every owner to comply with our articles, bylaws, rules, declaration, and deed covenants. When an owner does not, the board or manager, or an aggrieved owner, may sue to recover sums due, damages, or injunctive relief.", "Either way, our governing documents define how we operate, and every owner is bound by them.")}
+
+In practice, our {num_directors} directors act only as a board, in properly noticed meetings, and put the association's interests ahead of personal preferences.
+
+As sound practice, we {ifThen(incorporated, "file required state reports and maintain a registered agent, ")}keep accurate minutes of every board and membership meeting. We hold funds in accounts titled to the association and sign contracts in the association's name, never an individual's.

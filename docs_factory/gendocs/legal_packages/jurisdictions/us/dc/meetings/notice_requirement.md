@@ -4,7 +4,7 @@ A board meeting rests on solid footing only when the required notice went out co
 
 *Honor individual requests.* Any owner who asks must receive meeting notice directly. An owner who wants ongoing notice must renew that request in writing at least once a year, giving name, address, and zip code. Keep a request list and track renewal dates.
 
-*Mind the timing.* The 21-day and 7-day deadlines in § 42-1903.03(a) apply to meetings of the unit owners' association, not to board meetings. Section (b)(2) sets no fixed day count for regular board meetings, so we follow any deadline in our {docs_abbrev} and give owners meaningful lead time.
+*Mind the timing.* The 21-day and 7-day deadlines in § 42-1903.03(a) apply to meetings of the unit owners' association, not to board meetings. Subsection (b)(2) sets no fixed day count for regular board meetings, so we follow any deadline in our {docs_abbrev} and give owners meaningful lead time.
 
 *Special and emergency meetings still need notice.* Owners must receive notice that is reasonable under the circumstances, sent at the same time directors are notified. Record in the minutes why the meeting was called on short notice.
 

@@ -4486,11 +4486,11 @@
     "topic_basis": {
         "architectural/appeal_rights": {
             "sources_signature": "v2:fecce764a28a06ca91c30565bdcb8263fbf4beda68c67f1e29dfadd85a307dda",
-            "recorded_at": "2026-10-09T20:38:15-07:00"
+            "recorded_at": "2026-10-12T23:49:26-07:00"
         },
         "architectural/approval_authority": {
             "sources_signature": "v2:1fa4ad1c0703f8824576b10ced85a30abf6017af7d81fca0faf1211eb01250c6",
-            "recorded_at": "2026-10-09T20:38:15-07:00"
+            "recorded_at": "2026-10-12T23:49:26-07:00"
         },
         "assessments/general_and_notices": {
             "sources_signature": "da883cde25ad6df3c71e22ff9d977c3180d267e0bc708b948b21f68a40a0e157",
@@ -4502,7 +4502,7 @@
         },
         "corp_structure/quasi_government": {
             "sources_signature": "v2:df896bf4d644149e57d8b1f32a44d60675b00fc4143f14d0488c7d95d4ac3f86",
-            "recorded_at": "2026-10-09T20:38:15-07:00"
+            "recorded_at": "2026-10-12T23:49:26-07:00"
         },
         "disclosures/general_disclosures": {
             "sources_signature": "7c687f616708352b05bcd910e2e5587d00b4ddb9599faa01f8a359415ad7826f",
@@ -4518,15 +4518,15 @@
         },
         "election/candidate_eligibility": {
             "sources_signature": "v2:5ed02b635c05f8b1a8d2ac986222cb720aebbccd0cfbaabd86a092c717091980",
-            "recorded_at": "2026-10-09T20:38:15-07:00"
+            "recorded_at": "2026-10-12T23:49:26-07:00"
         },
         "election/inspector": {
             "sources_signature": "v2:9f0d472422669c567f7c9f8faa8351db0a8c5e1f7f9be3b4b7e391f88d94b0df",
-            "recorded_at": "2026-10-09T20:38:15-07:00"
+            "recorded_at": "2026-10-12T23:49:26-07:00"
         },
         "election/quorum": {
             "sources_signature": "v2:c94d456fb736c3f036d7c43f96b5dc4c6e4ce4afc2483864ddb18a9abb5f74bc",
-            "recorded_at": "2026-10-09T20:38:15-07:00"
+            "recorded_at": "2026-10-12T23:49:26-07:00"
         },
         "election/timeline": {
             "sources_signature": "2e431967914a2409f7f6c610bab341e17baf45d234e9cc3e1d2b4367b6841c17",
@@ -4542,11 +4542,11 @@
         },
         "enforcement/fine_schedule": {
             "sources_signature": "v2:5e6c82a7234d40ecc752694596abd937adc395e8def09e35d38a59f94ef9eb56",
-            "recorded_at": "2026-10-09T20:38:15-07:00"
+            "recorded_at": "2026-10-12T23:49:26-07:00"
         },
         "enforcement/idrs": {
             "sources_signature": "v2:1776ae584b08973ccfec3a8e435c1ebd59d38d0890567cbbef904daf2c3d152b",
-            "recorded_at": "2026-10-09T20:38:15-07:00"
+            "recorded_at": "2026-10-12T23:49:26-07:00"
         },
         "fiduciary/business_judgment": {
             "sources_signature": "aa796ddbd74a60292a2fd87d8783844d4fc80e724a9eabf36fe7b9ae3e794950",
@@ -4554,11 +4554,11 @@
         },
         "fiduciary/due_diligence": {
             "sources_signature": "v2:353951c6d19eb87751620a3ea8ed53cc8c14ba17cfdc079e624eaacaf5faf2ae",
-            "recorded_at": "2026-10-09T20:38:15-07:00"
+            "recorded_at": "2026-10-12T23:49:26-07:00"
         },
         "fiduciary/duty_of_loyalty": {
             "sources_signature": "v2:0d3dd45cef1ab452b238647a7bd856377d98c19a2894d1fa2f9ed4487897136d",
-            "recorded_at": "2026-10-09T20:38:15-07:00"
+            "recorded_at": "2026-10-12T23:49:26-07:00"
         },
         "fiduciary/liability_exposure": {
             "sources_signature": "aa796ddbd74a60292a2fd87d8783844d4fc80e724a9eabf36fe7b9ae3e794950",
@@ -4602,11 +4602,11 @@
         },
         "corp_structure/governing_hierarchy": {
             "sources_signature": "v2:1ec975bb44b41b279b19efcd8097982e8c104ac689b019f2a27f741cee9cdebc",
-            "recorded_at": "2026-10-09T20:38:15-07:00"
+            "recorded_at": "2026-10-12T23:49:26-07:00"
         },
         "corp_structure/entity_type": {
             "sources_signature": "v2:c648402952bdee4cb26b3dc955a006214ee63cc22e5d788ebedac397bb026e57",
-            "recorded_at": "2026-10-09T20:38:15-07:00"
+            "recorded_at": "2026-10-12T23:49:26-07:00"
         }
     }
 }

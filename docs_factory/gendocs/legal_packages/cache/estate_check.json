@@ -1,5 +1,5 @@
 {
-    "checked_at": "2026-10-12T09:23:57-07:00",
+    "checked_at": "2026-10-13T08:31:50-07:00",
     "states": 52,
     "changes": [],
     "needs_person": [
@@ -12,5 +12,7 @@
             "text": "/cooperative has no match rule (needs section_prefixes, section_ranges, chapters, citation_patterns or acts)"
         }
     ],
+    "reader_findings": 0,
+    "reader_opened": [],
     "applied": true
 }

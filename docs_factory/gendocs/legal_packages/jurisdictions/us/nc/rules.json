@@ -6014,108 +6014,108 @@
     },
     "topic_basis": {
         "architectural/approval_authority": {
-            "sources_signature": "797341010a01ba155493a4dff1751ba900157884f258827bd41669d13f92f612",
-            "recorded_at": "2026-10-06T22:48:50-07:00"
+            "sources_signature": "v2:ab28c1bcc646f6d9d5dc4937f198fc9cac61285397ea0baf07e682a143d7ece2",
+            "recorded_at": "2026-10-12T23:49:08-07:00"
         },
         "assessments/general_and_notices": {
-            "sources_signature": "b864f2a9d0d56428ef035d12d69cbdd315b8c78be5cad2c3ebc5812192d620bd",
-            "recorded_at": "2026-10-06T22:48:50-07:00"
+            "sources_signature": "v2:d8d3fda661a820b3e643ddab05859a3e69c96a159550a56e9ed4fba7a6f17377",
+            "recorded_at": "2026-10-12T23:49:08-07:00"
         },
         "assessments/regular_assessment_procedures": {
-            "sources_signature": "2cf42ecda5a3bd4a838baf22c0f963e36fb75111da57a9e2687245f197eaf484",
-            "recorded_at": "2026-10-06T22:48:50-07:00"
+            "sources_signature": "v2:4a67db7e709c0fc7146eb911d8ea7399dcaa53605dd08ce4af6e65de041edeea",
+            "recorded_at": "2026-10-12T23:49:08-07:00"
         },
         "assessments/special_assessment_procedures": {
-            "sources_signature": "fd73519b023a97dac1d37cfe296a5abdf06a5d3c0639a80d313c4904ea928345",
-            "recorded_at": "2026-10-06T22:48:50-07:00"
+            "sources_signature": "v2:62281ece29c30dca505f83b38e8b0c374da6531c28ec241241f22fee4e16d08a",
+            "recorded_at": "2026-10-12T23:49:08-07:00"
         },
         "corp_structure/entity_type": {
-            "sources_signature": "3f92f658bfd91a158063384872b3da968187104e80ee9e347a55730c9385a72c",
-            "recorded_at": "2026-10-06T22:48:50-07:00"
+            "sources_signature": "v2:80a07eb36109fcd5253dcd32c8dcd810eff08fc20791252b903de8d1769a2f12",
+            "recorded_at": "2026-10-12T23:49:08-07:00"
         },
         "corp_structure/governing_hierarchy": {
-            "sources_signature": "2411668d2a15dcb951562f2c2f03d9bfe9844f5ff1e81b32357480b6aa27415a",
-            "recorded_at": "2026-10-06T22:48:50-07:00"
+            "sources_signature": "v2:cf1074c83fe982f9f73eed6521a7bd268ad84c9c9f2816a9fce1d3a5bfc87aa0",
+            "recorded_at": "2026-10-12T23:49:08-07:00"
         },
         "corp_structure/quasi_government": {
-            "sources_signature": "c5a53a7bf662115a686567a57a46a7c3aa97af61cc8b09f451191a9c929e89ba",
-            "recorded_at": "2026-10-06T22:48:50-07:00"
+            "sources_signature": "v2:8a81d36a14339b8873ecb5889a59ce582141a6e9fc6f0be646090756ab5022e8",
+            "recorded_at": "2026-10-12T23:49:08-07:00"
         },
         "disclosures/general_disclosures": {
-            "sources_signature": "48f2a84af3d55e14b5e4002b0a07f6e517ca6abb4f7e62f864909b239920d31c",
-            "recorded_at": "2026-10-06T22:48:50-07:00"
+            "sources_signature": "v2:e01f29066b9db48d255efabf913b2825daf23146fe806661816b703da46a4d33",
+            "recorded_at": "2026-10-12T23:49:08-07:00"
         },
         "disclosures/resale_disclosure": {
-            "sources_signature": "1813dde82d12bc450a23994b56c2398aacea742910d8deefd2d3cc68fbd844b1",
-            "recorded_at": "2026-10-06T22:48:50-07:00"
+            "sources_signature": "v2:77f274abb71f81252b87f2d5f5782ebad1bc32adbc77c11dbc48829324b5a293",
+            "recorded_at": "2026-10-12T23:49:08-07:00"
         },
         "election/candidate_eligibility": {
-            "sources_signature": "f6fe41b640bf2a86ee4e43608ad30b021048c3144d7e42ca0a3290180f767525",
-            "recorded_at": "2026-10-06T22:48:50-07:00"
+            "sources_signature": "v2:713a238aedbd4635f2df11707ed07ce1b58cf610429c51e399c103e511c4b7f5",
+            "recorded_at": "2026-10-12T23:49:08-07:00"
         },
         "election/quorum": {
-            "sources_signature": "20fcaca8d670c1c3e288c17251e2359794d76549fa0d9c37810cc4869cda399f",
-            "recorded_at": "2026-10-06T22:48:50-07:00"
+            "sources_signature": "v2:41caaf3bcda39d3b5d7c69b31f074df55a166a21eabf3dbbb6e476de07741776",
+            "recorded_at": "2026-10-12T23:49:08-07:00"
         },
         "election/timeline": {
-            "sources_signature": "3c922a092729b078af4030fee3cd6e611c3688bcefe7f134ffe531ae4e6b7157",
-            "recorded_at": "2026-10-06T22:48:50-07:00"
+            "sources_signature": "v2:a597cac1724740ccd08dfba80807beb21669b56ce95dcac6c88cb71280385d63",
+            "recorded_at": "2026-10-12T23:49:08-07:00"
         },
         "enforcement/due_process": {
-            "sources_signature": "8e5a4371ff59ab191f60b7ee5e8ee0a32dacd7eb21fe9a4692820e848fb6ff5a",
-            "recorded_at": "2026-10-06T22:48:50-07:00"
+            "sources_signature": "v2:1aaa18a5978270e9d8555df140de9dab458b0ebd51f1620212269dcecd271962",
+            "recorded_at": "2026-10-12T23:49:08-07:00"
         },
         "enforcement/fine_schedule": {
-            "sources_signature": "3f56b95821826c3ee75206377e34d742bbf125f69ed7d120fc7876012549ac5d",
-            "recorded_at": "2026-10-06T22:48:50-07:00"
+            "sources_signature": "v2:1bc6164f7ad67d60d780382a1ca184e3cc13285080865b3eb7879909645ac08c",
+            "recorded_at": "2026-10-12T23:49:08-07:00"
         },
         "enforcement/idrs": {
-            "sources_signature": "8e5a4371ff59ab191f60b7ee5e8ee0a32dacd7eb21fe9a4692820e848fb6ff5a",
-            "recorded_at": "2026-10-06T22:48:50-07:00"
+            "sources_signature": "v2:1aaa18a5978270e9d8555df140de9dab458b0ebd51f1620212269dcecd271962",
+            "recorded_at": "2026-10-12T23:49:08-07:00"
         },
         "fiduciary/business_judgment": {
-            "sources_signature": "7395636b0da28b0a2334931500e55ecf0c31aa7f27e906caa3c32b0381682f4e",
-            "recorded_at": "2026-10-06T22:48:50-07:00"
+            "sources_signature": "v2:5b4147cb3f8aee83d9da39ca733f988cab2a884b72db2da5be33b1a5436819b9",
+            "recorded_at": "2026-10-12T23:49:08-07:00"
         },
         "fiduciary/due_diligence": {
-            "sources_signature": "7395636b0da28b0a2334931500e55ecf0c31aa7f27e906caa3c32b0381682f4e",
-            "recorded_at": "2026-10-06T22:48:50-07:00"
+            "sources_signature": "v2:5b4147cb3f8aee83d9da39ca733f988cab2a884b72db2da5be33b1a5436819b9",
+            "recorded_at": "2026-10-12T23:49:08-07:00"
         },
         "fiduciary/duty_of_loyalty": {
-            "sources_signature": "7395636b0da28b0a2334931500e55ecf0c31aa7f27e906caa3c32b0381682f4e",
-            "recorded_at": "2026-10-06T22:48:50-07:00"
+            "sources_signature": "v2:5b4147cb3f8aee83d9da39ca733f988cab2a884b72db2da5be33b1a5436819b9",
+            "recorded_at": "2026-10-12T23:49:08-07:00"
         },
         "fiduciary/liability_exposure": {
-            "sources_signature": "7395636b0da28b0a2334931500e55ecf0c31aa7f27e906caa3c32b0381682f4e",
-            "recorded_at": "2026-10-06T22:48:50-07:00"
+            "sources_signature": "v2:5b4147cb3f8aee83d9da39ca733f988cab2a884b72db2da5be33b1a5436819b9",
+            "recorded_at": "2026-10-12T23:49:08-07:00"
         },
         "fiduciary/standard_of_care": {
-            "sources_signature": "7395636b0da28b0a2334931500e55ecf0c31aa7f27e906caa3c32b0381682f4e",
-            "recorded_at": "2026-10-06T22:48:50-07:00"
+            "sources_signature": "v2:5b4147cb3f8aee83d9da39ca733f988cab2a884b72db2da5be33b1a5436819b9",
+            "recorded_at": "2026-10-12T23:49:08-07:00"
         },
         "meetings/member_participation": {
-            "sources_signature": "4a6ca6ac25075ec29235b839069298251e7681d12f4baa6b4824c1ff1d6d0660",
-            "recorded_at": "2026-10-06T22:48:50-07:00"
+            "sources_signature": "v2:39f68f6141960993553de9d294b19cde06c75e8d22618472ce163ceac1fbdb7f",
+            "recorded_at": "2026-10-12T23:49:08-07:00"
         },
         "meetings/notice_requirement": {
-            "sources_signature": "3c922a092729b078af4030fee3cd6e611c3688bcefe7f134ffe531ae4e6b7157",
-            "recorded_at": "2026-10-06T22:48:50-07:00"
+            "sources_signature": "v2:a597cac1724740ccd08dfba80807beb21669b56ce95dcac6c88cb71280385d63",
+            "recorded_at": "2026-10-12T23:49:08-07:00"
         },
         "meetings/virtual_meetings": {
-            "sources_signature": "25408198c3d5d247fb63d3849e2c2fa15a058ef6d76dc4e4b76ef4baf7debfbb",
-            "recorded_at": "2026-10-06T22:48:50-07:00"
+            "sources_signature": "v2:29fc85f46d7ba64ebe22289a3202c57e53e5bb58d205749bd877e68d4a10a52a",
+            "recorded_at": "2026-10-12T23:49:08-07:00"
         },
         "reserves/disclosures": {
-            "sources_signature": "215535af022985132fd53abc2eff38ae3fc70c8467f72a09b7419fc5f2ca3424",
-            "recorded_at": "2026-10-06T22:48:50-07:00"
+            "sources_signature": "v2:ba2587a57685ba526d82464e67f313113fa6f547fe291a042fff5c6d3d742ec9",
+            "recorded_at": "2026-10-12T23:49:08-07:00"
         },
         "rules/amendment_procedures": {
-            "sources_signature": "01abedcab0c4d20e8026d57575782dc50c3ce2820b46fb4d85c86ac06d962b68",
-            "recorded_at": "2026-10-06T22:48:50-07:00"
+            "sources_signature": "v2:eb5f6abb597ad1248f05ab59b1b4882fb168096102067f0127623436602fddbe",
+            "recorded_at": "2026-10-12T23:49:08-07:00"
         },
         "meetings/minutes_requirement": {
-            "sources_signature": "8af688954c64c29f867a6509f3d578a9677a3cfd78e77462f35247305ca38a58",
-            "recorded_at": "2026-10-06T22:48:50-07:00"
+            "sources_signature": "v2:3bf5da0e9df1a913b2609a4e2540846073e50471c295f101c4028766115d04c6",
+            "recorded_at": "2026-10-12T23:49:08-07:00"
         }
     }
 }

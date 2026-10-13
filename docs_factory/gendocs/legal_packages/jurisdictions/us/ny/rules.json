@@ -1,9 +1,9 @@
 {
     "jurisdiction": "us/ny",
     "jurisdiction_label": "United States \u2014 New York",
-    "version": "0.3",
+    "version": "0.4",
     "effective_date": "",
-    "last_verified": "2026-10-11T21:45:53-07:00",
+    "last_verified": "2026-10-12T23:49:16-07:00",
     "next_review_due": "2028-01-01",
     "sources": [
         {
@@ -113,6 +113,8 @@
                     "checked_at": "2026-10-12T00:22:41-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -279,6 +281,8 @@
                     "checked_at": "2026-10-12T00:22:42-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -438,6 +442,8 @@
                     "checked_at": "2026-10-12T00:22:42-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -571,6 +577,8 @@
                     "checked_at": "2026-10-12T00:22:43-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -658,6 +666,8 @@
                     "checked_at": "2026-10-12T00:22:43-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -735,6 +745,8 @@
                     "checked_at": "2026-10-12T00:22:45-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -812,6 +824,8 @@
                     "checked_at": "2026-10-12T00:22:45-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -951,6 +965,8 @@
                     "checked_at": "2026-10-12T00:22:46-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1032,6 +1048,8 @@
                     "checked_at": "2026-10-12T00:22:46-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1109,6 +1127,8 @@
                     "checked_at": "2026-10-12T00:22:47-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1186,6 +1206,8 @@
                     "checked_at": "2026-10-12T00:22:47-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1263,6 +1285,8 @@
                     "checked_at": "2026-10-12T00:22:48-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1340,6 +1364,8 @@
                     "checked_at": "2026-10-12T00:22:48-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1417,6 +1443,8 @@
                     "checked_at": "2026-10-12T00:22:49-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1494,6 +1522,8 @@
                     "checked_at": "2026-10-12T00:22:50-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1633,6 +1663,8 @@
                     "checked_at": "2026-10-12T00:22:50-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1745,6 +1777,8 @@
                     "checked_at": "2026-10-12T00:22:50-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1826,6 +1860,8 @@
                     "checked_at": "2026-10-12T00:22:51-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2354,83 +2390,87 @@
     "topic_basis": {
         "election/inspector": {
             "sources_signature": "v2:01ce4b291ad3ecd240be71870340051b755e74e91e05d5c5baa0d7830c1b75d4",
-            "recorded_at": "2026-10-09T19:16:05-07:00"
+            "recorded_at": "2026-10-12T23:49:16-07:00"
         },
         "election/timeline": {
             "sources_signature": "v2:90b5bc7f03c840b2efddb22ffdfc37dd12cb391b49aa0fc8751726c04d32ff30",
-            "recorded_at": "2026-10-09T19:16:05-07:00"
+            "recorded_at": "2026-10-12T23:49:16-07:00"
         },
         "fiduciary/liability_exposure": {
             "sources_signature": "v2:9dcbe7e30f0bd60827341113108a55f86b604f921e0792418a9810075dbf3d22",
-            "recorded_at": "2026-10-09T19:16:05-07:00"
+            "recorded_at": "2026-10-12T23:49:16-07:00"
         },
         "meetings/minutes_requirement": {
             "sources_signature": "v2:dcb8c02abfc7d3da6dbe596d800e5e4854e4243e6d74dba7b49d579983c05eaa",
-            "recorded_at": "2026-10-09T19:16:05-07:00"
+            "recorded_at": "2026-10-12T23:49:16-07:00"
         },
         "reserves/disclosures": {
             "sources_signature": "v2:acca0e02f6310a3e74e79f17f00d13867d83ddbeb4a2235c36c1895b22d9e5b8",
-            "recorded_at": "2026-10-09T19:16:05-07:00"
+            "recorded_at": "2026-10-12T23:49:16-07:00"
         },
         "architectural/decision_timeline": {
             "sources_signature": "v2:f2c73f0c34e1ad1eab26180fa7790975c937f25b9e3b2b2eb001581ec8fa08f2",
-            "recorded_at": "2026-10-09T19:16:05-07:00"
+            "recorded_at": "2026-10-12T23:49:16-07:00"
         },
         "assessments/general_and_notices": {
             "sources_signature": "v2:a435270b90e9b7091c77f478df0b8f78dddd32079b75698b8de902061f74efaf",
-            "recorded_at": "2026-10-09T19:16:05-07:00"
+            "recorded_at": "2026-10-12T23:49:16-07:00"
         },
         "disclosures/general_disclosures": {
             "sources_signature": "v2:c4b4419dd4691a6f52f1793fea16c4f2e080fff54df4e7c2046448116d113ec1",
-            "recorded_at": "2026-10-09T19:16:05-07:00"
+            "recorded_at": "2026-10-12T23:49:16-07:00"
         },
         "disclosures/resale_disclosure": {
             "sources_signature": "v2:bee936a1ece1f707c35fa17afc1162b6edb53969c6f54574576695f65f9cc63a",
-            "recorded_at": "2026-10-09T19:16:05-07:00"
+            "recorded_at": "2026-10-12T23:49:16-07:00"
         },
         "election/candidate_eligibility": {
             "sources_signature": "v2:290a0b92873bdf4e47986dc5208037bad7527653bff700dc53c1e57eb98103c1",
-            "recorded_at": "2026-10-09T19:16:05-07:00"
+            "recorded_at": "2026-10-12T23:49:16-07:00"
         },
         "election/quorum": {
             "sources_signature": "v2:bbe221fca9ace951db2c9ae07f2cfa0f21939a1ee7c5a014f2c0c0a8b2b74157",
-            "recorded_at": "2026-10-09T19:16:05-07:00"
+            "recorded_at": "2026-10-12T23:49:16-07:00"
         },
         "enforcement/fine_schedule": {
             "sources_signature": "v2:a435270b90e9b7091c77f478df0b8f78dddd32079b75698b8de902061f74efaf",
-            "recorded_at": "2026-10-09T19:16:05-07:00"
+            "recorded_at": "2026-10-12T23:49:16-07:00"
         },
         "fiduciary/business_judgment": {
             "sources_signature": "v2:d536a8c1664fec0bc85615cf3cb2645871e8b2935c9642c534c67ac85315cd35",
-            "recorded_at": "2026-10-09T19:16:05-07:00"
+            "recorded_at": "2026-10-12T23:49:16-07:00"
         },
         "fiduciary/due_diligence": {
             "sources_signature": "v2:d536a8c1664fec0bc85615cf3cb2645871e8b2935c9642c534c67ac85315cd35",
-            "recorded_at": "2026-10-09T19:16:05-07:00"
+            "recorded_at": "2026-10-12T23:49:16-07:00"
         },
         "fiduciary/duty_of_loyalty": {
             "sources_signature": "v2:7496d542aa1b870c0eacfe325c093b9b27667a729c3c8e1de53edddd176777c1",
-            "recorded_at": "2026-10-09T19:16:05-07:00"
+            "recorded_at": "2026-10-12T23:49:16-07:00"
         },
         "fiduciary/standard_of_care": {
             "sources_signature": "v2:d536a8c1664fec0bc85615cf3cb2645871e8b2935c9642c534c67ac85315cd35",
-            "recorded_at": "2026-10-09T19:16:05-07:00"
+            "recorded_at": "2026-10-12T23:49:16-07:00"
         },
         "meetings/notice_requirement": {
             "sources_signature": "v2:2499d690642faa4da2a67b078236d1c031217f3c31cf2da2142c8e84e3d617f1",
-            "recorded_at": "2026-10-09T19:16:05-07:00"
+            "recorded_at": "2026-10-12T23:49:16-07:00"
         },
         "meetings/virtual_meetings": {
             "sources_signature": "v2:bbe221fca9ace951db2c9ae07f2cfa0f21939a1ee7c5a014f2c0c0a8b2b74157",
-            "recorded_at": "2026-10-09T19:16:05-07:00"
+            "recorded_at": "2026-10-12T23:49:16-07:00"
         },
         "reserves/funding_standard": {
             "sources_signature": "v2:7181687b534c4a191681edd13dc5a1b5e3954aeb828ca5a4b8cbcef22ad6e664",
-            "recorded_at": "2026-10-09T19:16:05-07:00"
+            "recorded_at": "2026-10-12T23:49:16-07:00"
         },
         "rules/amendment_procedures": {
             "sources_signature": "v2:bbe221fca9ace951db2c9ae07f2cfa0f21939a1ee7c5a014f2c0c0a8b2b74157",
-            "recorded_at": "2026-10-09T19:16:05-07:00"
+            "recorded_at": "2026-10-12T23:49:16-07:00"
+        },
+        "corp_structure/governing_hierarchy": {
+            "sources_signature": "v2:aee4848a8580f31102073d34012cb3700fee3e61f9fcfd725fcfe5fa4a220ec3",
+            "recorded_at": "2026-10-12T23:49:16-07:00"
         }
     }
 }

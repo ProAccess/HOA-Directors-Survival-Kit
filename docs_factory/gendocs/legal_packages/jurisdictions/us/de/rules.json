@@ -3518,35 +3518,35 @@
         },
         "architectural/approval_authority": {
             "sources_signature": "v2:8c5385b0b390de21b90a423bcbc348a53d1a8620c6b726ce580431ceaefeaefc",
-            "recorded_at": "2026-10-12T11:28:44-07:00"
+            "recorded_at": "2026-10-12T23:48:50-07:00"
         },
         "enforcement/adrs": {
             "sources_signature": "v2:97bb8cf86286bcc8eccb24900b5e43dd3d084cc241a551686515db4cebd3c5d8",
-            "recorded_at": "2026-10-12T11:28:44-07:00"
+            "recorded_at": "2026-10-12T23:48:50-07:00"
         },
         "reserves/study_requirement": {
             "sources_signature": "v2:c21677c04cae75006a4e18fd090ef68c1e4cb3f02d0e705d963cb6f604c6f329",
-            "recorded_at": "2026-10-12T11:28:44-07:00"
+            "recorded_at": "2026-10-12T23:48:50-07:00"
         },
         "election/quorum": {
             "sources_signature": "v2:507fc44266092e677375252bdc805080d13d2375e884110cf0ffbf2038082d11",
-            "recorded_at": "2026-10-12T11:28:44-07:00"
+            "recorded_at": "2026-10-12T23:48:50-07:00"
         },
         "fiduciary/business_judgment": {
             "sources_signature": "v2:a0fff1cc2d6f3cfffab450afb86cc0ad4298dcb03c4adb3161dfe3627f995f57",
-            "recorded_at": "2026-10-12T11:28:44-07:00"
+            "recorded_at": "2026-10-12T23:48:50-07:00"
         },
         "meetings/member_participation": {
             "sources_signature": "v2:f28be9439b5c9dee75d6803c10117a3e0328c2bf03522a152fee69cf44338f06",
-            "recorded_at": "2026-10-12T11:28:44-07:00"
+            "recorded_at": "2026-10-12T23:48:50-07:00"
         },
         "meetings/notice_requirement": {
             "sources_signature": "v2:12a7edbbbbbdf500288a6f170aa96e8b18d4511af41c2c944ee74fad2176225d",
-            "recorded_at": "2026-10-12T11:28:44-07:00"
+            "recorded_at": "2026-10-12T23:48:50-07:00"
         },
         "assessments/special_assessment_procedures": {
             "sources_signature": "v2:849163e7a9e85bc4522bbbd6938bf7797e651df42e5f937551605d2d1eb9ab9b",
-            "recorded_at": "2026-10-12T11:28:44-07:00"
+            "recorded_at": "2026-10-12T23:48:50-07:00"
         }
     }
 }
