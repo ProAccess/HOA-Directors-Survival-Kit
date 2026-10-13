@@ -38,6 +38,9 @@ if (!$files) {
 }
 
 $php = PHP_BINARY;
+// No test may spend on the AI excerpt reader by accident: it is on by default and screening a live page would call it.
+// A test that exercises it turns it back on with a scripted client. config.php leaves a variable already set alone.
+putenv('AI_EXCERPT_READER=off');
 $failedFiles = [];
 $totalPass = 0;
 $totalFail = 0;

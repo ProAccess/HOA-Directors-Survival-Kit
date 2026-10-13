@@ -1814,12 +1814,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                                 <small class="text-muted d-block mt-1">Uses the <strong>Jurisdictions</strong> selected above. Each check always covers a jurisdiction's whole source library — the <strong>Topic/Subtopics</strong> selection above does not narrow these checks (it only scopes Search for Official Sources); narrowing would let a jurisdiction with real problems outside the selected topics look clean.</small>
                                 <div class="d-flex flex-wrap align-items-center mt-2" style="gap:6px;font-size:0.85em">
                                     <span class="text-muted">Quick picks:</span>
-                                    <button type="button" class="btn btn-sm btn-outline-secondary py-0" onclick="_estateApplyPreset('free')" title="Structural check and Screen source pages only. No AI cost.">Free checks only</button>
-                                    <button type="button" class="btn btn-sm btn-outline-secondary py-0" onclick="_estateApplyPreset('search')" title="The free checks, then Search for official sources (reads documents on file, compares sibling acts, searches what is still uncovered).">Free checks + search</button>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary py-0" onclick="_estateApplyPreset('free')" title="Structural check and Screen source pages only. Screening's only cost is the AI reader's first read of a source, about 2 cents, once.">Checks only</button>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary py-0" onclick="_estateApplyPreset('search')" title="The checks, then Search for official sources (reads documents on file, compares sibling acts, searches what is still uncovered).">Checks + search</button>
                                     <button type="button" class="btn btn-sm btn-outline-secondary py-0" onclick="_estateApplyPreset('none')" title="Untick every option.">Clear all</button>
                                 </div>
                                 <div class="mt-2" style="font-size:0.9em">
-                                    <div class="text-uppercase font-weight-bold mb-1" style="font-size:0.78em;letter-spacing:0.04em;color:#6b5a3e">Checks <span class="badge badge-success align-middle">free</span></div>
+                                    <div class="text-uppercase font-weight-bold mb-1" style="font-size:0.78em;letter-spacing:0.04em;color:#6b5a3e">Checks <span class="badge badge-success align-middle">free</span> <span class="text-muted text-lowercase font-weight-normal">(screening: about 2 cents a source, once, for its first AI read)</span></div>
                                     <label class="d-block mb-1" style="cursor:pointer">
                                         <input type="checkbox" id="estateCheckIntegrity" checked>
                                         <strong>Structural check</strong>
@@ -1828,7 +1828,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                                     <label class="d-block mb-1" style="cursor:pointer">
                                         <input type="checkbox" id="estateCheckLinks" checked>
                                         <strong>Screen source pages</strong>
-                                        <span class="text-muted"> — free, and faster than it sounds: it fetches every saved source's web page, but that averages about a second each, so a jurisdiction of 20 sources finishes in well under a minute.</span>
+                                        <span class="text-muted"> — fetches every saved source's web page (about a second each, so a jurisdiction of 20 sources finishes in well under a minute). Free, except the first time a source is read by the AI excerpt reader, which finds exactly where its section starts and ends: about 2 cents a source, once. Later screenings reuse what it found.</span>
                                     </label>
                                     <label class="d-block mb-1" style="cursor:pointer">
                                         <input type="checkbox" id="estateCheckRelevance">
@@ -7869,7 +7869,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     (thisSourceRunning ? '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner lp-status-spinner"></i> Starting…</span>' : '') +
                     '</span>' +
                     (linkIsBad && s.url ? '<button type="button" class="btn btn-sm btn-outline-danger" id="rescreen-' + safeId + '-' + i + '" ' + (isLinkChecking ? 'disabled ' : '') +
-                        'title="Read this source\'s page again now. Free, takes a few seconds. If the page shows the cited section, the flag clears and the Health column updates." ' +
+                        'title="Read this source\'s page again now. Takes a few seconds; free, except the AI excerpt reader\'s first read of a source (about 2 cents, once). If the page shows the cited section, the flag clears and the Health column updates." ' +
                         'onclick="_srcRescreenOneSource(\'' + jKey + '\',' + i + ')"><i class="fa fa-redo"></i> Screen this page again</button>' : '') +
                     '<button type="button" class="btn btn-sm btn-outline-info" data-verify-source-j="' + safeId + '" data-verify-source-i="' + i + '" ' + (disableVerifySourceButton ? 'disabled ' : '') + 'title="' + escapeHtml(verifySourceButtonTitle) + '" ' +
                     'onclick="_runSourceCheck(\'' + jKey + '\',' + i + ')">' +
@@ -15160,6 +15160,22 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return seconds;
         }
 
+        // The AI excerpt reader's first read of a source (ai_excerpt.php); measured at about 1.7 cents a page with Haiku.
+        const AI_EXCERPT_COST_PER_READ_USD = 0.02;
+
+        // Sources in the selected jurisdictions that the AI excerpt reader has not read yet, from the readiness figures.
+        function _estateAiReadsOwed() {
+            return _discoverySelection.jurisdictions.reduce((o, j) => {
+                const r = (_reviewReadiness || {})[j];
+                if (!r || r.ai_reads_owed === undefined) o.unknown++;
+                else o.count += Number(r.ai_reads_owed || 0);
+                return o;
+            }, {
+                count: 0,
+                unknown: 0
+            });
+        }
+
         function _estateTopicsToGenerate() {
             const onlyMissing = !!document.getElementById('estateTopicsOnlyMissing')?.checked;
             return _discoverySelection.jurisdictions.reduce((n, j) => {
@@ -15215,7 +15231,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     c.acceptDrafts && 'accepting qualifying drafts',
                     c.writeAccepted && 'writing accepted topics to file',
                 ].filter(Boolean);
-                const paid = !!(c.searchFirst || c.autoFixes || c.generateTopics);
+                const paid = !!(c.searchFirst || c.autoFixes || c.generateTopics || (c.links && _estateAiReadsOwed().count > 0));
                 const spentNote = paid && active.spend ? ' <i class="fa fa-coins ml-1"></i> Spent so far: about $' + Number(active.spend.spent_usd || 0).toFixed(2) +
                     (Number(active.spend.limit_usd || 0) > 0 ? ' of its $' + _fmtDollars(active.spend.limit_usd) + ' limit' : '') + '.' : '';
                 wrap.innerHTML = '<span style="color:#6c757d"><i class="fa fa-calculator"></i> ' + active.jurisdictions.length + ' jurisdiction' +
@@ -15234,6 +15250,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const mins = Math.max(1, Math.round(seconds / 60));
             const heavy = seconds > 600;
             let costText = '. <i class="fa fa-shield-alt ml-1"></i> No AI used — all three checks are free.';
+            if (document.getElementById('estateCheckLinks')?.checked) {
+                const owed = _estateAiReadsOwed();
+                if (owed.count > 0 || owed.unknown > 0) {
+                    costText = '. <i class="fa fa-coins ml-1"></i> Screening reads <strong>' + owed.count + '</strong> source' + (owed.count === 1 ? '' : 's') +
+                        ' for the first time with the AI excerpt reader (about $' + (owed.count * AI_EXCERPT_COST_PER_READ_USD).toFixed(2) + ', once; later screenings reuse what it found)' +
+                        (owed.unknown ? '; ' + owed.unknown + ' jurisdiction' + (owed.unknown === 1 ? '' : 's') + ' not yet counted' : '') + '.';
+                }
+            }
             if (document.getElementById('estateCheckSearchFirst')?.checked) {
                 const w = _estateAutoFixWork({
                     searching: true,
@@ -15567,7 +15591,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             // Every AI call of a run with paid steps counts against one spending limit (config.php $max_batch_dollar_limit).
             // A resumed run keeps its record, so the limit covers the whole run; one already at it asks for more first.
             let spendScope = '';
-            if (checks.searchFirst || checks.autoFixes || checks.generateTopics) {
+            // Screening can spend too (the AI excerpt reader's first read of a source), so it runs under the limit as well.
+            if (checks.searchFirst || checks.autoFixes || checks.generateTopics || checks.links) {
                 let held = null;
                 if (resume && resume.spendScope) {
                     try {

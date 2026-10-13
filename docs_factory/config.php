@@ -586,6 +586,17 @@ if (!defined('READER_GITHUB_ISSUES_ENABLED')) {
     define('READER_GITHUB_ISSUES_ENABLED', filter_var(getenv('READER_GITHUB_ISSUES') ?: 'off', FILTER_VALIDATE_BOOLEAN));
 }
 
+// The AI excerpt reader (ai_excerpt.php) decides where a cited section starts and ends on a source page, after the
+// code's own reader has found it. On by default: a pilot found the code's excerpt wrong on about a third of sources,
+// and the AI right on every page tested, for about 2 cents a source, paid once (its quotes are kept and found again for
+// free). Set AI_EXCERPT_READER=off to use the code's excerpts only. AI_EXCERPT_MODEL picks the model.
+if (!defined('AI_EXCERPT_READER_ENABLED')) {
+    define('AI_EXCERPT_READER_ENABLED', filter_var(getenv('AI_EXCERPT_READER') ?: 'on', FILTER_VALIDATE_BOOLEAN));
+}
+if (!defined('AI_EXCERPT_MODEL')) {
+    define('AI_EXCERPT_MODEL', trim((string)(getenv('AI_EXCERPT_MODEL') ?: 'claude-haiku-5')));
+}
+
 // Jurisdiction table indicator thresholds: whether source coverage (Src) is substantial
 // enough to generate a jurisdiction-aligned document version, and the matched-source
 // share at which the Authority gauge turns green (below it stays neutral gray).

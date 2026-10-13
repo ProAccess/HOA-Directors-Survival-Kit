@@ -72,6 +72,7 @@ require_once __DIR__ . '/ai_json.php';
 require_once __DIR__ . '/citation_regimes.php';
 require_once __DIR__ . '/reader_doctor.php';
 require_once __DIR__ . '/site_rules.php';
+require_once __DIR__ . '/ai_excerpt.php';
 
 use HOAKit\LegalPackageResolver;
 use HOAKit\Jurisdictions;
@@ -3195,6 +3196,7 @@ function screenSourceLink(array $source, int $timeout): array
     $previousPerUrl = is_array($source['link_url_status'] ?? null) ? $source['link_url_status'] : [];
     $perUrl = [];
     $rewrites = [];
+    $anchors = [];
 
     foreach ($urls as $url) {
         // Screen the stable address when it holds up, so the stored link stops depending on a token.
@@ -3229,6 +3231,11 @@ function screenSourceLink(array $source, int $timeout): array
                 $check = verifyCandidateContainsSection($url, $citation, sourceValidationPolicy()['fetch_retry_timeout_secs']);
             }
         }
+
+        // Where the cited section starts and ends is decided by the AI reader when it applies (ai_excerpt.php).
+        $review = aiExcerptReview($source, $url, $citation, $check);
+        $check = $review['check'];
+        if ($review['anchor'] !== null) $anchors[$url] = $review['anchor'];
 
         if (!empty($check['contains'])) {
             $verdict = 'ok';
@@ -3303,6 +3310,7 @@ function screenSourceLink(array $source, int $timeout): array
                     'missing_sections' => (array)($check['missing_sections'] ?? []),
                     'citation_claimed' => $citation,
                     'method' => 'page_screening',
+                    'excerpt_method' => $review['method'],
                     'authority_tier' => sourceDiscoveryIsLikelyOfficialHost((string)(parse_url($url, PHP_URL_HOST) ?: '')) ? 'official' : 'secondary',
                 ] : [],
             ];
@@ -3313,6 +3321,7 @@ function screenSourceLink(array $source, int $timeout): array
     if ($best !== null) {
         $best['url_status'] = $perUrl;
         $best['url_rewrites'] = $rewrites;
+        $best['excerpt_anchors'] = $anchors;
     }
 
     return $best;
@@ -3368,6 +3377,11 @@ function applySourceLinkVerdict(array &$source, array $verdict, string $checkedA
                 appendAuditLog('sourceLinkRepointed', ['jurisdiction' => $jKey, 'layer' => $layer, 'citation' => $citation, 'from' => $failing, 'to' => $official]);
             }
         }
+    }
+
+    // The AI reader's quotes for each page, so the next screening finds the section again for free.
+    foreach ((array)($verdict['excerpt_anchors'] ?? []) as $anchorUrl => $anchor) {
+        if (is_array($anchor)) $source['excerpt_anchors'][(string)$anchorUrl] = $anchor;
     }
 
     $rewrites = (array)($verdict['url_rewrites'] ?? []);
@@ -3478,6 +3492,24 @@ function recordScreenedSourceProof(array &$source, array $proof, string $jKey, s
 
         $topicDiscovery[$topicKey]['verification']['last_change_check'] = $recordedAt;
         $touched = true;
+
+        // A passage cut by a different reader is not a change in the law. The AI reader stops where the section ends,
+        // where the code's reader often ran on into the next sections or the page footer, so the first AI reading of
+        // every source would otherwise be reported as "changed". The new reading becomes the baseline quietly, except
+        // where a pending change was judged a real or uncertain change in the law: that alert stays for a person.
+        $currentMethod = (string)($proof['excerpt_method'] ?? 'code');
+        $baselineMethod = (string)($baseline['excerpt_method'] ?? 'code');
+        $pendingVerdict = (string)($baseline['change']['ai_review']['verdict'] ?? '');
+        if ($currentMethod !== $baselineMethod && !in_array($pendingVerdict, ['law_changed', 'uncertain'], true)) {
+            storeSourceEvidence($jKey, $layer, $currentHash, $currentExcerpt);
+            $topicDiscovery[$topicKey]['verification']['content_hash'] = $currentHash;
+            $topicDiscovery[$topicKey]['verification']['excerpt_method'] = $currentMethod;
+            $topicDiscovery[$topicKey]['verification']['excerpt_chars'] = mb_strlen($currentExcerpt);
+            $topicDiscovery[$topicKey]['verification']['excerpt_opening'] = mb_substr(trim((string)preg_replace('/\s+/', ' ', $currentExcerpt)), 0, 400);
+            $topicDiscovery[$topicKey]['verification']['rebaselined'] = ['at' => $recordedAt, 'from_method' => $baselineMethod, 'to_method' => $currentMethod, 'previous_content_hash' => $baselineHash];
+            unset($topicDiscovery[$topicKey]['verification']['change']);
+            continue;
+        }
 
         if ($baselineHash === $currentHash) {
             unset($topicDiscovery[$topicKey]['verification']['change']);
@@ -4936,6 +4968,8 @@ function buildSourceVerificationRecord(string $jKey, string $layer, array $verif
         // change could ever be detected.
         'content_hash' => $contentHash,
         'method' => (string)($verification['method'] ?? 'section_containment'),
+        // Which reader cut the stored passage: 'code', or the AI excerpt reader (AI_EXCERPT_METHOD).
+        'excerpt_method' => (string)($verification['excerpt_method'] ?? 'code'),
         // 'official' = government/legislative site; 'secondary' = commercial or
         // academic publisher accepted only because no official page proved out.
         'authority_tier' => (string)($verification['authority_tier'] ?? 'official'),
@@ -9394,6 +9428,8 @@ function fetchSourceExcerptForRecommendation(array $source, int $maxCharsPerUrl 
             if ($decided) {
                 $urlFetchOkCache[$url] = !empty($document['ok']);
                 $urlTextCache[$url] = (string)$document['text'];
+                // The AI excerpt reader reads the same text, without a second request.
+                sourceFetchedPageText($url, (string)$document['text']);
                 $urlHtmlCache[$url] = (string)$document['html'];
             }
         }

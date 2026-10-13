@@ -1605,7 +1605,7 @@ function sourceReadinessSummary(string $jKey, string $layer = 'system'): array
         if ($autoWork) {
             $checkWhy[] = $unscreened . ' source page(s) never screened';
         } else {
-            $steps[] = ['key' => 'screen', 'text' => 'Screen ' . $unscreened . ' unscreened source page(s)', 'why' => 'Free and quick: only these pages are read. This runs by itself when the table loads.', 'needs_person' => false, 'optional' => false, 'indexes' => array_values(array_map('intval', $unscreenedIndexes))];
+            $steps[] = ['key' => 'screen', 'text' => 'Screen ' . $unscreened . ' unscreened source page(s)', 'why' => 'Quick: only these pages are read. Free, except that a source read for the first time by the AI excerpt reader costs about 2 cents, once. This runs by itself when the table loads.', 'needs_person' => false, 'optional' => false, 'indexes' => array_values(array_map('intval', $unscreenedIndexes))];
         }
     }
     if ($autoWork) {
@@ -1649,6 +1649,8 @@ function sourceReadinessSummary(string $jKey, string $layer = 'system'): array
         'repair_searches' => $actsConfirmed === true ? count($repairTopics) * max(1, count($passes)) : 0,
         'last_check' => $lastAny !== '' ? $lastAny : (string)($last['checked_at'] ?? ''),
         'healthy' => isset($last['healthy']) ? (bool)$last['healthy'] : null,
+        // Sources whose page the AI excerpt reader has not yet read (a one-time small AI check each, ai_excerpt.php).
+        'ai_reads_owed' => count(array_filter((array)($rules['sources'] ?? []), static fn($s): bool => is_array($s) && aiExcerptReadOwed($s))),
     ];
 }
 
