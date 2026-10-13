@@ -56,6 +56,7 @@ $source = [
     'consolidated_citations' => ['Test Code § 1-2-3', 'Test Code § 1-2-4'],
     'consolidated_at' => '2026-09-21T00:00:00-07:00',
     'official_upgrade' => ['pattern_on' => 'builder', 'free_checked_at' => '2026-10-01T00:00:00-07:00'],
+    'replaced_urls' => [['url' => 'https://example.invalid/bill.pdf', 'replaced_by' => 'https://example.invalid/statutes/1-2-3', 'at' => '2026-10-13T00:00:00-07:00', 'reason' => 'scratch']],
 ];
 file_put_contents($dir . '/rules.json', json_encode([
     'jurisdiction' => $jKey,

@@ -16,7 +16,11 @@
  *   learn        once five official links exist, urlPatternEnsure() learns the state's pattern, and the free pass
  *                finishes every remaining source at no cost.
  *
- * Every source keeps the secondary page as an alternate link, and its stored passage is re-recorded as a change of
+ * A source whose main page the AI excerpt reader disputes (it read the page and the cited section was not there: a bill,
+ * a seminar outline, a chapter's contents, another title's section of the same number) is repaired the same way. Its
+ * official page must then be confirmed by the AI reader too, and the disputed page is dropped, not kept as an alternate.
+ *
+ * Every other source keeps the secondary page as an alternate link, and its stored passage is re-recorded as a change of
  * location, not an amendment. What was tried is remembered per source (`official_upgrade`): a free check repeats
  * only when the state's pattern changes, a paid probe at most once a year.
  */
@@ -49,7 +53,23 @@ function officialUpgradeIsChapterLevel(string $url, string $citation): bool
     return (bool)preg_match('~/(?:chapter|title|article|part)[-_]?[\dA-Za-z.]+/?$~i', $path);
 }
 
-/** Admitted sources whose primary link is not an official site, or is only a chapter's contents page (when $withContentsPages). */
+/** Whether $url is already the source's primary page, ignoring case, a trailing slash and a session token. */
+function officialUpgradeSameUrl(string $url, string $sourceUrls): bool
+{
+    $norm = static fn(string $u): string => strtolower(rtrim(sourceUrlStripSessionToken(trim($u)), '/'));
+    return $norm($url) === $norm(explode('|', $sourceUrls)[0]);
+}
+
+/** Pages of a source the AI excerpt reader disputes, that no person has said to keep. */
+function officialUpgradeDisputedUrls(array $source): array
+{
+    return array_values(array_unique(array_column(aiExcerptOpenDisputes($source), 'url')));
+}
+
+/**
+ * Admitted sources whose primary link is not an official site, is only a chapter's contents page (when
+ * $withContentsPages), or is a page the AI excerpt reader disputes.
+ */
 function officialUpgradeCandidates(array $sources, bool $withContentsPages = false): array
 {
     $out = [];
@@ -58,7 +78,8 @@ function officialUpgradeCandidates(array $sources, bool $withContentsPages = fal
         if (sourceExtractPrimarySectionToken((string)($source['citation'] ?? '')) === '') continue;
         $primary = trim(explode('|', (string)($source['url'] ?? ''))[0]);
         $chapterLevel = $withContentsPages && officialUpgradeIsChapterLevel($primary, (string)($source['citation'] ?? ''));
-        if (sourceAuthorityTierForUrl((string)($source['url'] ?? '')) !== 'secondary' && !$chapterLevel) continue;
+        $disputed = in_array($primary, officialUpgradeDisputedUrls($source), true);
+        if (sourceAuthorityTierForUrl((string)($source['url'] ?? '')) !== 'secondary' && !$chapterLevel && !$disputed) continue;
         $out[(int)$index] = $source;
     }
     return $out;
@@ -187,11 +208,29 @@ function officialUpgradeIndexUrl(string $jKey, string $citation, array $index): 
  * The source with its official page first and the old pages kept as alternates, re-screened, and its stored passage
  * re-recorded as a change of location. Fetches; touches no file.
  */
-function officialUpgradeRepointed(array $source, string $official, string $jKey, string $layer, int $timeout): array
+/**
+ * The source with $official as its first page and every page the AI reader disputes removed. A page found not to hold
+ * the section is no use as an alternate: kept, it would leave the dispute open. Each is recorded in `replaced_urls`, so a
+ * person can see what was there and why it went.
+ */
+function officialUpgradeWithOfficialFirst(array $source, string $official): array
 {
-    $urls = array_values(array_filter(array_map('trim', explode('|', (string)($source['url'] ?? '')))));
+    $disputes = array_filter(aiExcerptOpenDisputes($source), static fn(array $d): bool => $d['url'] !== $official);
+    $dropped = array_values(array_unique(array_column($disputes, 'url')));
+    foreach ($disputes as $d) {
+        $source['replaced_urls'][] = ['url' => $d['url'], 'replaced_by' => $official, 'at' => date('c'), 'reason' => 'The AI excerpt reader found that this page does not hold ' . $d['token'] . ($d['notes'] !== '' ? ': ' . $d['notes'] : '.')];
+    }
+    foreach ($dropped as $url) unset($source['excerpt_anchors'][$url]);
+
+    $urls = array_values(array_filter(array_map('trim', explode('|', (string)($source['url'] ?? ''))), static fn(string $u): bool => $u !== '' && !in_array($u, $dropped, true)));
     array_unshift($urls, $official);
     $source['url'] = implode('|', array_values(array_unique($urls)));
+    return $source;
+}
+
+function officialUpgradeRepointed(array $source, string $official, string $jKey, string $layer, int $timeout): array
+{
+    $source = officialUpgradeWithOfficialFirst($source, $official);
     $source['authority_tier'] = sourceAuthorityTierForUrl($source['url']);
     // Per-URL verdicts describe the old ordering, so a new primary would inherit a page it has nothing to do with.
     unset($source['link_url_status']);
@@ -205,6 +244,31 @@ function officialUpgradeRepointed(array $source, string $official, string $jKey,
 }
 
 /**
+ * Whether a repointed source may replace one the AI reader disputed: its new page screened ok and, where the AI reader
+ * reads that page, the AI found the cited section there. A code check alone is what accepted the disputed page.
+ *
+ * @return array{ok:bool,settled:bool,reason:string} settled false when the AI gave no answer (off budget, failed call),
+ *         so the repair is tried again on the next run instead of being remembered as failed.
+ */
+function officialUpgradeRepairConfirmed(array $repointed, string $official): array
+{
+    if ((string)($repointed['link_status'] ?? '') !== 'ok') {
+        return ['ok' => false, 'settled' => true, 'reason' => 'The official page did not screen ok (' . (string)($repointed['link_status'] ?? '') . ').'];
+    }
+    $citation = (string)($repointed['citation'] ?? '');
+    // A site's own reader (Alabama, Alaska, Texas...) takes the section's text from the official site itself.
+    if (!aiExcerptApplies($official, $citation)) return ['ok' => true, 'settled' => true, 'reason' => ''];
+    $statuses = array_map(static fn($a): string => (string)($a['status'] ?? ''), aiExcerptAnchorsFor($repointed, $official));
+    if (in_array('not_found', $statuses, true)) {
+        return ['ok' => false, 'settled' => true, 'reason' => 'The AI excerpt reader did not find the cited section on the official page either.'];
+    }
+    if (!in_array('located', $statuses, true) || in_array('unverified', $statuses, true)) {
+        return ['ok' => false, 'settled' => false, 'reason' => 'The AI excerpt reader has not confirmed the official page yet.'];
+    }
+    return ['ok' => true, 'settled' => true, 'reason' => ''];
+}
+
+/**
  * Upgrades one state's secondary sources as far as it can.
  *
  * With $apply false it runs only the free check, writes nothing and spends nothing, and reports what a paid probe
@@ -214,7 +278,7 @@ function officialUpgradeRepointed(array $source, string $official, string $jKey,
  */
 function officialUpgradeJurisdiction($client, string $jKey, string $layer, bool $apply, int $probeLimit = OFFICIAL_UPGRADE_PROBES_PER_RUN, ?callable $progress = null): array
 {
-    $report = ['upgraded' => [], 'free_failed' => 0, 'probed' => 0, 'probe_found' => 0, 'probe_owed' => 0, 'pattern' => '', 'usage' => ['input_tokens' => 0, 'output_tokens' => 0, 'search_requests' => 0], 'message' => '', 'gated' => false];
+    $report = ['upgraded' => [], 'disputes_repaired' => 0, 'unconfirmed' => 0, 'free_failed' => 0, 'probed' => 0, 'probe_found' => 0, 'probe_owed' => 0, 'pattern' => '', 'usage' => ['input_tokens' => 0, 'output_tokens' => 0, 'search_requests' => 0], 'message' => '', 'gated' => false];
     $note = static function (string $text) use ($progress): void {
         if ($progress) $progress($text);
     };
@@ -235,7 +299,29 @@ function officialUpgradeJurisdiction($client, string $jKey, string $layer, bool 
     // Changes to apply to the file, keyed by the source's identity so an index shifting meanwhile does no harm.
     $pending = [];
 
-    $freePass = function () use (&$report, &$pending, $jKey, $layer, $apply, $timeout, $note): void {
+    // Repoints one source and decides whether to keep it. Returns the pending change, or null when the repair was not
+    // confirmed and should simply be tried again next time.
+    $attempt = function (array $source, string $url, string $method, array $memory, string $resultKey) use (&$report, $jKey, $layer, $apply, $timeout): ?array {
+        $citation = (string)$source['citation'];
+        $disputed = officialUpgradeDisputedUrls($source) !== [];
+        $replacement = null;
+        if ($apply) {
+            $replacement = officialUpgradeRepointed($source, $url, $jKey, $layer, $timeout);
+            if ($disputed) {
+                $confirmed = officialUpgradeRepairConfirmed($replacement, $url);
+                if (!$confirmed['ok']) {
+                    $report['unconfirmed']++;
+                    if (!$confirmed['settled']) return null;
+                    return ['citation' => $citation, 'url' => (string)$source['url'], 'memory' => $memory + [$resultKey => 'not_confirmed: ' . $confirmed['reason']]];
+                }
+            }
+        }
+        $report['upgraded'][] = ['citation' => $citation, 'url' => $url, 'method' => $method . ($disputed ? ' (disputed page replaced)' : '')];
+        if ($disputed) $report['disputes_repaired']++;
+        return ['citation' => $citation, 'url' => (string)$source['url'], 'memory' => $memory + [$resultKey => 'upgraded'], 'replacement' => $replacement];
+    };
+
+    $freePass = function () use (&$report, &$pending, $jKey, $layer, $apply, $timeout, $note, $attempt): void {
         $stamp = officialUpgradePatternStamp($jKey);
         $report['pattern'] = $stamp;
         $now = time();
@@ -250,30 +336,29 @@ function officialUpgradeJurisdiction($client, string $jKey, string $layer, bool 
                 $note('Checking the official page for ' . $citation . ' from the state\'s contents list…');
                 $check = verifyCandidateContainsSection($listed, $citation, $timeout);
                 $memory = ['index_checked_at' => date('c')];
-                if (!empty($check['contains'])) {
-                    $report['upgraded'][] = ['citation' => $citation, 'url' => $listed, 'method' => 'contents_list'];
-                    $replacement = $apply ? officialUpgradeRepointed($source, $listed, $jKey, $layer, $timeout) : null;
-                    $pending[$key] = ['citation' => $citation, 'url' => (string)$source['url'], 'memory' => $memory + ['free_result' => 'upgraded'], 'replacement' => $replacement];
-                    continue;
+                if (!empty($check['contains']) && !officialUpgradeSameUrl($listed, (string)$source['url'])) {
+                    $change = $attempt($source, $listed, 'contents_list', $memory, 'free_result');
+                    if ($change !== null) $pending[$key] = $change;
+                    if (isset($pending[$key]['replacement'])) continue;
                 }
-                $pending[$key] = ['citation' => $citation, 'url' => (string)$source['url'], 'memory' => $memory + ['index_result' => 'official_page_failed: ' . (string)($check['reason'] ?? '')]];
+                if (empty($check['contains'])) $pending[$key] = ['citation' => $citation, 'url' => (string)$source['url'], 'memory' => $memory + ['index_result' => 'official_page_failed: ' . (string)($check['reason'] ?? '')]];
             }
             if (!officialUpgradeFreeDue($source, $stamp, $now)) continue;
             if (isset($pending[$key]['replacement'])) continue;
             $official = sourceOfficialUrlForCitation($jKey, $citation);
-            if ($official === '') continue;
+            // The pattern builds the page the source already has: nothing better to move to.
+            if ($official === '' || officialUpgradeSameUrl($official, (string)$source['url'])) continue;
 
             $note('Checking the official page for ' . $citation . '…');
             $check = verifyCandidateContainsSection($official, $citation, $timeout);
-            $memory = ['pattern_on' => $stamp, 'free_checked_at' => date('c')];
+            $memory = (array)($pending[$key]['memory'] ?? []) + ['pattern_on' => $stamp, 'free_checked_at' => date('c')];
             if (empty($check['contains'])) {
                 $report['free_failed']++;
                 $pending[$key] = ['citation' => $citation, 'url' => (string)$source['url'], 'memory' => $memory + ['free_result' => 'official_page_failed: ' . (string)($check['reason'] ?? '')]];
                 continue;
             }
-            $report['upgraded'][] = ['citation' => $citation, 'url' => $official, 'method' => 'pattern'];
-            $replacement = $apply ? officialUpgradeRepointed($source, $official, $jKey, $layer, $timeout) : null;
-            $pending[$key] = ['citation' => $citation, 'url' => (string)$source['url'], 'memory' => $memory + ['free_result' => 'upgraded'], 'replacement' => $replacement];
+            $change = $attempt($source, $official, 'pattern', $memory, 'free_result');
+            if ($change !== null) $pending[$key] = $change;
         }
     };
 
@@ -327,13 +412,12 @@ function officialUpgradeJurisdiction($client, string $jKey, string $layer, bool 
                 }
             }
             $memory = ['probe_checked_at' => date('c'), 'probe_result' => $found !== '' ? 'upgraded' : ($probe['error'] !== '' ? 'search_failed: ' . $probe['error'] : 'none_found')];
-            $replacement = null;
+            $change = ['citation' => $citation, 'url' => (string)$source['url'], 'memory' => $memory];
             if ($found !== '') {
                 $report['probe_found']++;
-                $report['upgraded'][] = ['citation' => $citation, 'url' => $found, 'method' => 'probe'];
-                $replacement = officialUpgradeRepointed($source, $found, $jKey, $layer, $timeout);
+                $change = $attempt($source, $found, 'probe', ['probe_checked_at' => date('c')], 'probe_result') ?? $change;
             }
-            $pending[$citation . "\n" . (string)$source['url']] = ['citation' => $citation, 'url' => (string)$source['url'], 'memory' => $memory, 'replacement' => $replacement];
+            $pending[$citation . "\n" . (string)$source['url']] = $change;
             $commit();
             unset($due[$index]);
         }
@@ -362,12 +446,12 @@ function officialUpgradeJurisdiction($client, string $jKey, string $layer, bool 
 
     $left = count(officialUpgradeCandidates((array)(loadRulesJson($jKey, $layer)['sources'] ?? [])));
     $report['message'] = sprintf(
-        '%s %d source(s) to the state\'s official page%s; %d still rely%s on a secondary site.',
+        '%s %d source(s) to the state\'s official page%s; %d still %s on a secondary site or a page the AI reader disputes.',
         $apply ? 'Moved' : 'Could move',
         count($report['upgraded']),
         $report['probed'] ? ' (' . $report['probed'] . ' searched for)' : '',
         $left,
-        $left === 1 ? 's' : ''
+        $left === 1 ? 'relies' : 'rely'
     );
     return $report;
 }

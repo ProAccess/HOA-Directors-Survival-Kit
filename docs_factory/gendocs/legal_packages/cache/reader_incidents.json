@@ -7,7 +7,7 @@
             "host": "leginfo.legislature.ca.gov",
             "signature": "mass_flip",
             "verdict": "blocked",
-            "status": "open",
+            "status": "developer_report",
             "opened_at": "2026-10-13T10:32:58-07:00",
             "counts": {
                 "flipped": 18,
@@ -41,9 +41,51 @@
                     "at": "2026-10-13T10:32:58-07:00",
                     "event": "opened",
                     "detail": "18 of 22 sources on leginfo.legislature.ca.gov that were reading fine changed to \"blocked\" within a day. That pattern points to how the site is read, not to the law, so their last good results are kept until this is resolved."
+                },
+                {
+                    "at": "2026-10-13T14:58:13-07:00",
+                    "event": "diagnosing",
+                    "detail": "Gathering evidence and asking the AI what went wrong."
+                },
+                {
+                    "at": "2026-10-13T14:58:27-07:00",
+                    "event": "diagnosed",
+                    "detail": "Site changed. A developer report was prepared."
                 }
             ],
-            "updated_at": "2026-10-13T10:32:58-07:00"
+            "updated_at": "2026-10-13T14:58:27-07:00",
+            "diagnosis": {
+                "at": "2026-10-13T14:58:27-07:00",
+                "classification": "site_changed",
+                "explanation": "The California legislature's website (leginfo.legislature.ca.gov) now answers our automated requests with a \"Just a moment...\" security check and an HTTP 403 refusal, so none of its statute pages can be read. This looks like a new bot-protection layer placed in front of the site, not a change in the law or in our stored links. The stored sources were working three days earlier and are probably still correct. No site reading rule can get past a browser challenge, so a developer needs to decide how to access this content (for example an official data feed or a permitted access arrangement).",
+                "attempts": 1,
+                "cost_usd": 0.0322,
+                "error": "",
+                "rule_id": "",
+                "last_rule_tried": null,
+                "proof": null,
+                "developer_report": "## Summary\nAll 18 previously-reading leginfo.legislature.ca.gov sources flipped to `blocked` at once. Every fetch returns HTTP 403 with a ~5.7 KB HTML page titled \"Just a moment...\", which is a Cloudflare-style JavaScript/browser challenge. It is not statute content.\n\n## Evidence\n- Samples: Civ. Code \u00a7\u00a7 4765, 5600, 5605 and the comparison \u00a7 5915 all return 403, `text/html`, 5701-5704 bytes, title \"Just a moment...\", 0 text chars.\n- The 5.7 KB size is the same on every URL, so this is a challenge interstitial.\n- Stored `last_verified` was 2026-10-10 and `link_status` was ok, so the pages worked until very recently.\n- No scripts, endpoints, or HAR data are available because the challenge page exposes no site API.\n- No adapter or rule is configured (generic adapter).\n- The failure pattern is uniform across the host. That fits a host-wide bot-protection change, not a content, repeal or source-URL problem.\n\n## Root cause\nNot a bug in the reader's logic. `fetchUrlDocument` sends a plain curl request (UA `HOA-Directors-Survival-Kit/1.0`) and treats status >= 400 as failure. `verifyCandidateContainsSection` then reports \"Page could not be retrieved.\" That behaviour is correct, but the cause (anti-bot challenge) is only visible as \"blocked\" in link_suspect. A fixed-request site rule cannot solve a JS challenge, so no rule is proposed.\n\n## Suggested fix\n1. Re-check in a few hours to rule out a temporary protection spike. If it persists, treat it as a permanent block.\n2. Look for a sanctioned data path rather than evading the challenge:\n   - California's official bulk data (the PUBINFO / downloadable code database from leginfo) or other legislature-provided feeds.\n   - Contact the Legislative Counsel's office about allow-listing our user agent or IP.\n   - Alternative official mirrors of the codes, if the license allows.\n3. Do not bypass the challenge by spoofing a browser or solving it automatically.\n4. Until resolved, keep the last good stored text and mark these sources \"temporarily unverifiable (blocked)\", not \"source wrong\" or \"repealed\". Suppress the user-facing warning that the section is missing.\n5. Make the fetch layer detect challenge pages (403 plus title \"Just a moment...\" or a `cf-mitigated` header) and record the reason as `bot_challenge`, so these are grouped and not retried aggressively.\n\n## Suggested test\nUnit test for `fetchUrlDocument`/`verifyCandidateContainsSection` with a fixture of the 403 \"Just a moment...\" response. Expect the result to be classified as `blocked/bot_challenge`, not as \"section not on page\", and expect stored `last_good_reading` and `link_status` to stay unchanged."
+            },
+            "evidence_summary": [
+                {
+                    "citation": "Cal. Civ. Code \u00a7 4765(a)(4)-(5)",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4765",
+                    "live": "403 text/html; charset=utf-8, 0 chars",
+                    "ours": "Page could not be retrieved."
+                },
+                {
+                    "citation": "Cal. Civ. Code \u00a7 5600",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5600.",
+                    "live": "403 text/html; charset=utf-8, 0 chars",
+                    "ours": "Page could not be retrieved."
+                },
+                {
+                    "citation": "Cal. Civ. Code \u00a7 5605",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5605.&lawCode=CIV",
+                    "live": "403 text/html; charset=utf-8, 0 chars",
+                    "ours": "Page could not be retrieved."
+                }
+            ]
         },
         "da6c4e1235cd": {
             "id": "da6c4e1235cd",

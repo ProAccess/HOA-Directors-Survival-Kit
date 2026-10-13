@@ -797,6 +797,26 @@ function sourceDuplicateGroupKey(array $source): string
     );
 }
 
+/**
+ * The consolidation preview groups records for the same primary statutory provision even when their URLs differ.
+ * Keep the authority label and subsection in the key: § 302(a)(1) and § 302(a)(11) are different provisions, and
+ * section numbers can repeat in different codes. Sources without an explicit authority or section retain the older,
+ * stricter identity rule.
+ */
+function sourceDuplicateConsolidationKey(array $source): string
+{
+    $citation = normalizeSourceCitation((string)($source['citation'] ?? ''));
+    $parts = preg_split('/§+/u', $citation, 2);
+    $authority = trim((string)($parts[0] ?? ''));
+    $signature = sourceCitationSignature((string)($source['citation'] ?? ''));
+    if ($authority !== '' && $signature !== '') {
+        $authority = mb_strtolower((string)preg_replace('/[^\p{L}\p{N}]+/u', '', $authority));
+        return 'citation:' . $authority . '|' . $signature;
+    }
+
+    return sourceDuplicateGroupKey($source);
+}
+
 /** The primary statutory reference a citation is about, for duplicate-detection purposes only. */
 function sourceCitationSignature(string $citation): string
 {
@@ -1346,6 +1366,19 @@ function sourceCorrectNonexistentCitedSections(array &$source, string $jKey, str
  * more general one wins. That is what lets Colorado's "38" and "07" produce ONE template
  * rather than two: both resolve to head_padded.
  */
+/**
+ * The code title a citation names outright ("13-B M.R.S.", "Tit. 13-B", "25 Del. C.", "68 Pa.C.S."), upper-cased, or ''.
+ * Only an explicit title counts; a title that is merely the head of the section number (Ala. Code § 10A-3-2.06) is not one.
+ */
+function sourceCitationTitle(string $citation): string
+{
+    if (preg_match('/\b(?:tit\.?|title)\s*(\d+[A-Z]?(?:-[A-Z])?)\b/i', $citation, $m)
+        || preg_match('/\b(\d+[A-Z]?(?:-[A-Z])?)\s+(?:M\.?\s?R\.?\s?S\.?\s?A?\.?|Del\.?\s*C\.|Pa\.?\s*C\.?\s*S\.?)(?=\W|$)/i', $citation, $m)) {
+        return strtoupper($m[1]);
+    }
+    return '';
+}
+
 function sourceCitationUrlTokens(string $citation, bool $forRendering = false): array
 {
     $section = sourceExtractPrimarySectionToken($citation);
@@ -1372,7 +1405,12 @@ function sourceCitationUrlTokens(string $citation, bool $forRendering = false): 
             : (str_starts_with($word, 'corp') ? 'CORP' : strtoupper(substr($word, 0, 4)));
     }
 
-    $preference = ['section', 'section_squashed', 'tail_squashed', 'tail', 'chapter', 'chapter_padded3', 'head_padded', 'head', 'code'];
+    // Maine files Title 13-B and Title 33 in different folders (statutes/13-B/title13-Bsec602.html), so a pattern learned
+    // only from Title 33 links built every Title 13-B link to the Title 33 section of the same number.
+    $title = sourceCitationTitle($citation);
+    if ($title !== '') $tokens['title'] = $title;
+
+    $preference = ['section', 'section_squashed', 'tail_squashed', 'tail', 'chapter', 'chapter_padded3', 'head_padded', 'head', 'code', 'title'];
     $seen = [];
     $out = [];
     foreach ($preference as $name) {
@@ -1491,6 +1529,21 @@ function saveSourceInferredUrlPatterns(array $patterns): bool
     return @file_put_contents($path, json_encode($patterns, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)) !== false;
 }
 
+/**
+ * Whether a learned template can build a link for a citation's title. A pattern learned from one title's links carries
+ * that title as fixed text, and a citation of another title would get the page of the same section number in the wrong
+ * title, which matches the section number and so passes the code's containment check (2026-10-13: 33 M.R.S. §602 served
+ * as 13-B M.R.S. §602). Only a pattern with a number in its fixed path can be carrying a title; Alabama's
+ * "?section={section}" is not, and a title that heads the section number (Ala. Code § 10A-3-2.06) is in the link anyway.
+ */
+function sourceLearnedTemplateFitsTitle(string $template, string $citation, string $section): bool
+{
+    $title = sourceCitationTitle($citation);
+    if ($title === '' || str_contains($template, '{title}') || str_starts_with(strtoupper($section), $title)) return true;
+    $fixedPath = (string)preg_replace('/\{[a-z0-9_]+\}/', '', (string)preg_replace('~^[a-z]+://[^/]+~i', '', $template));
+    return !preg_match('/\d/', $fixedPath) || str_contains(strtoupper($fixedPath), $title);
+}
+
 /** The official URL for this citation, or '' when this jurisdiction has no known pattern. */
 function sourceOfficialUrlForCitation(string $jKey, string $citation): string
 {
@@ -1513,6 +1566,7 @@ function sourceOfficialUrlForSection(string $jKey, string $citation, string $sec
     // Hand-written builders win: they were confirmed by a person reading a real section.
     $template = (string)(loadSourceInferredUrlPatterns()[$jKey]['template'] ?? '');
     if ($template === '') return '';
+    if (!sourceLearnedTemplateFitsTitle($template, $citation, $section)) return '';
     $primary = sourceExtractPrimarySectionToken($citation);
     if ($primary === '') return '';
     return sourceRenderOfficialUrlTemplate($template, str_replace($primary, $section, $citation));
@@ -1879,7 +1933,7 @@ function sourceDuplicateConsolidationPlan(string $jKey, string $layer): array
     foreach ($sources as $index => $source) {
         if (!is_array($source)) continue;
         // A rejected source is a settled decision, not a copy to fold into a live one.
-        $key = (string)($source['admission_status'] ?? '') === 'rejected' ? 'rejected:' . $index : sourceDuplicateGroupKey($source);
+        $key = (string)($source['admission_status'] ?? '') === 'rejected' ? 'rejected:' . $index : sourceDuplicateConsolidationKey($source);
         $groups[$key][] = (int)$index;
     }
 
@@ -1899,6 +1953,7 @@ function sourceDuplicateConsolidationPlan(string $jKey, string $layer): array
                     'role' => (int)$index === (int)$keepIndex ? 'keep' : 'merge',
                     'citation' => (string)($sources[$index]['citation'] ?? ''),
                     'url' => (string)($sources[$index]['url'] ?? ''),
+                    'urls' => array_values(array_filter(array_map('trim', explode('|', (string)($sources[$index]['url'] ?? ''))))),
                     'last_verified' => (string)($sources[$index]['last_verified'] ?? ''),
                     'topic_keys' => is_array($sources[$index]['topic_keys'] ?? null) ? array_values($sources[$index]['topic_keys']) : [],
                 ];
@@ -1930,7 +1985,7 @@ function applySourceDuplicateConsolidation(string $jKey, string $layer): array
     $groups = [];
     foreach ($sources as $index => $source) {
         if (!is_array($source)) continue;
-        $key = (string)($source['admission_status'] ?? '') === 'rejected' ? 'rejected:' . $index : sourceDuplicateGroupKey($source);
+        $key = (string)($source['admission_status'] ?? '') === 'rejected' ? 'rejected:' . $index : sourceDuplicateConsolidationKey($source);
         $groups[$key][] = ['index' => (int)$index, 'source' => $source];
     }
 
@@ -1947,16 +2002,29 @@ function applySourceDuplicateConsolidation(string $jKey, string $layer): array
         $topics = [];
         $citations = [];
         $notes = [];
+        $urls = [];
         foreach ($group as $item) {
             foreach ((array)($item['source']['topic_keys'] ?? []) as $topicKey) {
                 $normalized = normalizeSourceTopicKey((string)$topicKey);
                 if ($normalized !== '') $topics[$normalized] = true;
+            }
+            foreach (array_filter(array_map('trim', explode('|', (string)($item['source']['url'] ?? '')))) as $url) {
+                $urls[$url] = true;
             }
             $citation = normalizeSourceCitation((string)($item['source']['citation'] ?? ''));
             if ($citation !== '') $citations[$citation] = true;
             $note = trim((string)($item['source']['notes'] ?? ''));
             if ($note !== '') $notes[$note] = true;
         }
+        $keeper['url'] = implode('|', array_keys($urls));
+        // Per-URL health is meaningful only for the URLs it names; retain those records along with the links.
+        $perUrlStatus = [];
+        foreach ($group as $item) {
+            foreach ((array)($item['source']['link_url_status'] ?? []) as $url => $status) {
+                if (isset($urls[(string)$url])) $perUrlStatus[(string)$url] = $status;
+            }
+        }
+        if ($perUrlStatus) $keeper['link_url_status'] = $perUrlStatus;
         $keeper['topic_keys'] = array_keys($topics);
         sort($keeper['topic_keys']);
         $keeper['consolidated_citations'] = array_keys($citations);
@@ -5973,7 +6041,7 @@ function loadRulesJsonFromBase(string $jKey, string $base): array
                     'authority_tier'         => sourceAuthorityTierForUrl((string)($s['url'] ?? '')),
                 ] + $s;
             }
-            return ['citation' => '', 'url' => '', 'last_verified' => '', 'last_change_check' => '', 'last_verified_method' => '', 'content_hash' => '', 'notes' => '', 'topic_keys' => [], 'admission_status' => '', 'discovery_confidence' => null, 'discovered_at' => '', 'topic_discovery' => [], 'link_status' => '', 'link_status_detail' => '', 'link_checked_at' => '', 'link_content_hash' => '', 'link_url_status' => [], 'link_unanswered_count' => 0, 'link_unanswered_at' => '', 'admission_rejected_reason' => '', 'admission_rejected_at' => '', 'admission_rejected_by' => '', 'admission_restored_at' => '', 'admission_restored_reason' => '', 'baseline_rebased_at' => '', 'baseline_rebased_reason' => '', 'consolidated_citations' => [], 'consolidated_notes' => [], 'consolidated_at' => '', 'url_rewritten_at' => '', 'url_rewritten_reason' => '', 'citation_corrections' => [], 'nonexistent_sections' => [], 'split_checked' => [], 'repair_checked' => [], 'admission_replaced' => null, 'folded_into' => null, 'authority_tier' => ''];
+            return ['citation' => '', 'url' => '', 'last_verified' => '', 'last_change_check' => '', 'last_verified_method' => '', 'content_hash' => '', 'notes' => '', 'topic_keys' => [], 'admission_status' => '', 'discovery_confidence' => null, 'discovered_at' => '', 'topic_discovery' => [], 'link_status' => '', 'link_status_detail' => '', 'link_checked_at' => '', 'link_content_hash' => '', 'link_url_status' => [], 'link_unanswered_count' => 0, 'link_unanswered_at' => '', 'admission_rejected_reason' => '', 'admission_rejected_at' => '', 'admission_rejected_by' => '', 'admission_restored_at' => '', 'admission_restored_reason' => '', 'baseline_rebased_at' => '', 'baseline_rebased_reason' => '', 'consolidated_citations' => [], 'consolidated_notes' => [], 'consolidated_at' => '', 'url_rewritten_at' => '', 'url_rewritten_reason' => '', 'citation_corrections' => [], 'nonexistent_sections' => [], 'split_checked' => [], 'repair_checked' => [], 'admission_replaced' => null, 'folded_into' => null, 'authority_tier' => '', 'replaced_urls' => []];
         }, $data['sources']);
     }
 
@@ -8916,24 +8984,34 @@ function extractPdfTextWithGhostscript(string $pdfBytes): string
  */
 /**
  * The statute text of a public.law section page, headed as a citation reads ("§ 717. Duty of directors..."), or ''.
- * The page prints the code and section number, then the title, then the text, and ends it at "Source:".
+ * The page prints the code and section number, then the title (California's is blank), then the text, and ends it at
+ * "Source:". The heading is found by the section number in the page's own address ("civil_code_section_5300",
+ * "crs_38-33.3-302"): "the first line ending in Section N" matched a cross-reference ("prepared pursuant to Section
+ * 5565") once California's heading became "Civil Code section 5300" with no title (2026-10-13), and every section
+ * that cites another read as missing.
  */
-function publicLawSectionBlock(string $host, string $text): string
+function publicLawSectionBlock(string $host, string $text, string $url = ''): string
 {
     if (!preg_match('/(?:^|\.)public\.law$/i', $host)) return '';
-    $lines = array_map('trim', explode("\n", $text));
+    $path = (string)(parse_url($url, PHP_URL_PATH) ?: '');
+    $wanted = preg_match('/_([0-9][\w.\-]*)\/?$/', $path, $pm) ? $pm[1] : '';
+    $headingPattern = $wanted !== ''
+        ? '/\bSection\s+(' . preg_quote($wanted, '/') . ')$/iu'
+        : '/\bSection\s+(\d[\w.\-\x{2010}\x{2011}]*)$/u';
+    $lines = array_map('trim', explode("\n", str_replace(["\u{2010}", "\u{2011}"], '-', $text)));
     foreach ($lines as $i => $line) {
         if ($i > 150) return '';
-        if (!preg_match('/\bSection\s+(\d[\w.\-\x{2010}\x{2011}]*)$/u', $line, $m) || !isset($lines[$i + 1])) continue;
-        $title = $lines[$i + 1];
+        if (!preg_match($headingPattern, $line, $m) || !isset($lines[$i + 1])) continue;
+        // No title: the next line is already the text, opening with a subdivision ("(a)", "1.").
+        $title = preg_match('/^(?:\([a-z0-9]{1,4}\)|\d{1,3}\.)/i', $lines[$i + 1]) ? '' : $lines[$i + 1];
         $body = [];
-        for ($k = $i + 2; $k < count($lines); $k++) {
+        for ($k = $title === '' ? $i + 1 : $i + 2; $k < count($lines); $k++) {
             if (preg_match('/^Source:?$/i', $lines[$k])) break;
             if ($lines[$k] !== '') $body[] = $lines[$k];
         }
         $text = implode("\n", $body);
-        if ($title === '' || strlen($text) < 40 || $k >= count($lines)) return '';
-        return '§ ' . str_replace(["\u{2010}", "\u{2011}"], '-', $m[1]) . '. ' . $title . "\n" . $text;
+        if (strlen($text) < 40 || $k >= count($lines)) return '';
+        return '§ ' . $m[1] . ($title !== '' ? '. ' . $title : '') . "\n" . $text;
     }
     return '';
 }
@@ -9050,7 +9128,7 @@ function fetchUrlDocument(string $url, int $timeoutSecs = 0): array
 
     // public.law prints a section's text under an unnumbered title and puts the numbered heading in a sidebar, so the
     // heading-anchored excerpt read the sidebar. Read the statute block itself, headed as a citation reads.
-    $block = publicLawSectionBlock((string)(parse_url($url, PHP_URL_HOST) ?: ''), $text);
+    $block = publicLawSectionBlock((string)(parse_url($url, PHP_URL_HOST) ?: ''), $text, $url);
     if ($block !== '') return ['ok' => true, 'status' => $status, 'content_type' => $contentType, 'html' => '', 'text' => $block];
 
     return ['ok' => $text !== '', 'status' => $status, 'content_type' => $contentType, 'html' => $html, 'text' => $text];
@@ -14009,6 +14087,7 @@ switch ($action) {
             if ($layer === 'system') requireSystemLegalMaint();
 
             if (!$jKey || !is_array($rules)) jsonExit(['error' => 'Missing jurisdiction or rules.'], 400);
+            require_once __DIR__ . '/source_integrity.php';
 
             // Whitelist which fields the UI can update (prevents overwriting arbitrary JSON)
             $allowed = [
@@ -14029,6 +14108,19 @@ switch ($action) {
             // Merge with existing (preserve fields we don't expose)
             $existing = file_exists($path) ? (json_decode(file_get_contents($path), true) ?? []) : [];
             $sourcesBefore = (array)($existing['sources'] ?? []);
+            $sourcesAfter = is_array($rules['sources'] ?? null) ? $rules['sources'] : [];
+            $manualRestoreIndexes = [];
+            foreach ((array)($params['manual_restore_indexes'] ?? []) as $requestedIndex) {
+                if (!is_int($requestedIndex) && !(is_string($requestedIndex) && ctype_digit($requestedIndex))) continue;
+                $manualRestoreIndexes[(int)$requestedIndex] = (int)$requestedIndex;
+            }
+            foreach ($manualRestoreIndexes as $i) {
+                $before = $sourcesBefore[$i] ?? null;
+                $after = $sourcesAfter[$i] ?? null;
+                if (!is_array($before) || !is_array($after)) continue;
+                $sourcesAfter[$i] = sourceIntegrityRecordManualRestore($before, $after);
+            }
+            if (array_key_exists('sources', $rules)) $rules['sources'] = $sourcesAfter;
             foreach ($allowed as $k) {
                 if (array_key_exists($k, $rules)) $existing[$k] = $rules[$k];
             }

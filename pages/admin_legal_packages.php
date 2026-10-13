@@ -7691,7 +7691,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<h5 class="mb-0">Sources (' + sources.length + ')</h5>' +
                 '<button class="btn btn-sm btn-outline-success" title="Add a new citation source entry for this jurisdiction so it can be reviewed and verified later." onclick="_srcAddNew(\'' + jKey + '\')">' +
                 '<i class="fa fa-plus"></i> Add Source</button>' +
-                '<button class="btn btn-sm btn-outline-secondary" title="Find records that share the same exact official source location and the same primary citation. This does not change any records." onclick="_srcPreviewDuplicateConsolidation(\'' + jKey + '\')">' +
+                '<button class="btn btn-sm btn-outline-secondary" title="Find records that cite the same primary provision in the same code, even when their URLs differ. Different cited subsections stay separate. This does not change any records." onclick="_srcPreviewDuplicateConsolidation(\'' + jKey + '\')">' +
                 '<i class="fa fa-clone"></i> Find duplicate sources</button>' +
                 '<button class="btn btn-sm btn-outline-primary" title="Read a whole statute document, such as an act published as one PDF, section by section. Each section whose own text addresses a subject still without a reliable source is added as a source. Uses one small AI check per section." onclick="_srcReadDocument(\'' + jKey + '\')">' +
                 '<i class="fa fa-book-open"></i> Read a whole document</button>' +
@@ -7718,14 +7718,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (duplicatePlan) {
                 const groups = Array.isArray(duplicatePlan.duplicate_groups) ? duplicatePlan.duplicate_groups : [];
                 if (groups.length === 0) {
-                    h += '<div class="alert alert-success py-2 px-3 mb-2">No duplicate sources found using the exact official source-location and primary-citation rule.</div>';
+                    h += '<div class="alert alert-success py-2 px-3 mb-2">No repeated primary statutory provisions found. Different cited subsections are treated as separate provisions.</div>';
                 } else {
                     h += '<div class="alert alert-warning py-2 px-3 mb-2">' +
                         '<strong>Duplicate-source preview:</strong> ' + groups.length + ' group' + (groups.length === 1 ? '' : 's') +
                         ' would merge ' + Number(duplicatePlan.records_to_remove || 0) + ' record' + (Number(duplicatePlan.records_to_remove || 0) === 1 ? '' : 's') +
                         ', reducing this register from ' + Number(duplicatePlan.source_count || sources.length) + ' to ' +
                         (Number(duplicatePlan.source_count || sources.length) - Number(duplicatePlan.records_to_remove || 0)) + '. ' +
-                        'The first record in each group is retained; topic links and prior citation/note variants are preserved.' +
+                        'These records cite the same primary provision in the same code; URLs can differ. Different cited subsections stay separate. The first record is retained, and its URL list, topic links, and prior citation/note variants are preserved.' +
                         '<div class="mt-2 d-flex flex-wrap" style="gap:8px">' +
                         '<button class="btn btn-sm btn-warning" onclick="_srcApplyDuplicateConsolidation(\'' + jKey + '\')"><i class="fa fa-compress"></i> Merge duplicate sources</button>' +
                         '<button class="btn btn-sm btn-outline-secondary" onclick="_srcClearDuplicatePreview(\'' + jKey + '\')">Dismiss preview</button>' +
@@ -7734,16 +7734,18 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     groups.slice(0, 20).forEach(group => {
                         const records = Array.isArray(group.records) ? group.records : [];
                         h += '<div class="mb-3">' +
-                            '<div class="text-muted" style="word-break:break-all">Same official location: ' + escapeHtml(String(group.url || '')) + '</div>';
+                            '<div class="text-muted">Same primary statutory provision:</div>';
                         records.forEach(record => {
                             const isKeep = String(record.role || '') === 'keep';
                             const topics = (record.topic_keys || []).join(', ');
+                            const urls = Array.isArray(record.urls) ? record.urls : String(record.url || '').split('|').map(u => u.trim()).filter(Boolean);
                             h += '<div class="mt-1" style="padding-left:10px;border-left:3px solid ' + (isKeep ? '#2ecc71' : '#f39c12') + '">' +
                                 '<span class="badge badge-' + (isKeep ? 'success' : 'warning') + '">' + (isKeep ? 'Keep' : 'Merge into keeper') + '</span> ' +
                                 '<strong>' + escapeHtml(String(record.citation || '(no citation)')) + '</strong>' +
                                 '<div class="text-muted">Record #' + (Number(record.index || 0) + 1) +
                                 ' · verified: ' + escapeHtml(fmtDateText(record.last_verified || '') || '—') +
                                 ' · topics: ' + escapeHtml(topics || 'none') + '</div>' +
+                                (urls.length ? '<div class="text-muted" style="word-break:break-all">URL' + (urls.length === 1 ? '' : 's') + ': ' + urls.map(escapeHtml).join('<br>') + '</div>' : '') +
                                 '</div>';
                         });
                         h += '</div>';
@@ -8239,7 +8241,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (!source) return false;
             source.admission_status = 'admitted';
             state.reviewIndex = null;
-            await _srcPersist(proposal.jurisdiction);
+            await _srcPersist(proposal.jurisdiction, [proposal.sourceIndex]);
             _returnFromSourceReview();
             return false;
         }
@@ -8256,7 +8258,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 btn.innerHTML = '<i class="fa fa-spinner fa-spin verify-spinner"></i> Restoring…';
             }
             source.admission_status = 'admitted';
-            await _srcPersist(jKey);
+            await _srcPersist(jKey, [index]);
         }
 
         async function _saveAcceptedSourceReview() {
@@ -8484,13 +8486,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
         }
 
-        async function _srcPersist(jKey) {
+        async function _srcPersist(jKey, manualRestoreIndexes = []) {
             const layer = document.getElementById('sourcesLayer').value;
             const state = _srcAccordionState[jKey];
             try {
                 const updated = await call('saveRulesJson', {
                     jurisdiction: jKey,
                     layer,
+                    manual_restore_indexes: manualRestoreIndexes,
                     rules: Object.assign({}, state.rules, {
                         sources: state.sources
                     })
@@ -10892,10 +10895,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const splitEntries = allRejected.filter(x => String((x.s || {}).admission_rejected_by || '') === 'auto_split');
             const entryHtml = x => '<div class="text-muted" style="font-size:0.95em">• <span style="cursor:help" title="' + escapeHtml(_srcRejectedReasonText(x.s)) + '">' + escapeHtml(_srcTruncate(String(x.s.citation || ''), 90)) + '</span>' +
                 ' <button type="button" class="btn btn-link p-0 align-baseline" style="font-size:1em" onclick="_srcJumpToSource(\'' + jKey + '\', ' + x.i + ')">Show me</button>' +
-                ' <button type="button" class="btn btn-sm btn-outline-success py-0 px-1 ml-1" style="font-size:0.85em" onclick="_srcRestoreRejected(\'' + jKey + '\', ' + x.i + ', this)"><i class="fa fa-undo"></i> Restore</button>' +
+                ' <button type="button" class="btn btn-sm btn-outline-success py-0 px-1 ml-1" style="font-size:0.85em" title="Restore this source. If it was rejected for an unmatched citation, the review is recorded so it no longer raises a Health warning." onclick="_srcRestoreRejected(\'' + jKey + '\', ' + x.i + ', this)"><i class="fa fa-undo"></i> Restore</button>' +
                 '</div>';
             const rejectedHtml = (rejectedEntries.length ? ('<div class="mt-2 mb-1">' +
-                    '<span class="badge badge-danger">Rejected</span> <strong>' + rejectedEntries.length + ' source(s)</strong> currently rejected - not used as authority, kept on file, restorable in one click.' +
+                    '<span class="badge badge-secondary">Rejected</span> <strong>' + rejectedEntries.length + ' source(s)</strong> currently rejected - not used as authority, kept on file, restorable in one click.' +
                     rejectedEntries.map(entryHtml).join('') +
                     '</div>') : '') +
                 (splitEntries.length ? ('<details class="mt-2 mb-1 text-muted"><summary style="cursor:pointer">' + splitEntries.length +
@@ -11785,6 +11788,28 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 } catch (e) {
                     done.push('<div class="text-danger">Rebuilding links could not finish: ' + escapeHtml(String((e && e.message) || e)) + '</div>');
                 }
+            }
+
+            // A page the AI excerpt reader disputes is replaced by the state's own page where one proves out: no search, and
+            // the AI reader must find the section on the new page (a few cents a page).
+            if (!stopped && ((state.integrityResult || {}).groups || []).some(g => String(g.code || '') === 'ai_disputes_page')) {
+                setStep('Looking for the state\'s own page for each disputed source\u2026');
+                try {
+                    const r = await call('upgradeToOfficial', {
+                        jurisdiction: jKey,
+                        layer
+                    });
+                    const repaired = Number((r && r.disputes_repaired) || 0);
+                    if (Array.isArray(r && r.upgraded) && r.upgraded.length) {
+                        done.push('<div><strong>Sources moved to the state\'s own pages.</strong> ' + escapeHtml(String((r && r.message) || '')) +
+                            (repaired ? ' ' + repaired + ' of them replaced a page the AI reader found does not hold the cited section; each replaced page is recorded on its source.' : '') + '</div>');
+                        await _loadJurisdictionSources(jKey);
+                        await _runSourceIntegrityCheck(jKey, true);
+                    }
+                } catch (e) {
+                    done.push('<div class="text-danger">Moving disputed sources to official pages could not finish: ' + escapeHtml(String((e && e.message) || e)) + '</div>');
+                }
+                stopped = stoppedForAccount();
             }
 
             if (!stopped && ((state.integrityResult || {}).split_candidates || []).length) {
@@ -14110,7 +14135,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 (isAccepted && !isRejectedWhole && (proposal.textChanges || []).length ?
                     '<button type="button" class="btn btn-sm btn-info mr-2" title="Record that you have read the current wording of this section and that the guidance still holds against it. From now on the source is measured against this wording. The citation and link are not changed." onclick="return _srcReviewAcceptChangedText(this)"><i class="fa fa-check"></i> Accept New Text</button>' : '') +
                 (isRejectedWhole ?
-                    '<button type="button" class="btn btn-sm btn-outline-success mr-2" title="Restore this source to active status." onclick="return _restoreAcceptedSource()"><i class="fa fa-undo"></i> Restore</button>' :
+                    '<button type="button" class="btn btn-sm btn-outline-success mr-2" title="Restore this source to active status. If it was rejected for an unmatched citation, that review is recorded so it no longer raises a Health warning." onclick="return _restoreAcceptedSource()"><i class="fa fa-undo"></i> Restore</button>' :
                     '<button type="button" class="btn btn-sm btn-outline-danger mr-2" title="' + (isAccepted ? 'Mark this entire source as rejected. It stays on file but is treated as not in effect; you can restore it later.' : 'Do not add this source. This is remembered so it stays marked Rejected in the results list.') + '" onclick="return ' + (isAccepted ? '_rejectAcceptedSourceWhole()' : '_rejectSourceDiscoveryProposal()') + '"><i class="fa fa-ban"></i> Reject Source</button>') +
                 (isAccepted ?
                     '<button type="button" class="btn btn-sm btn-success" onclick="return _saveAcceptedSourceReview()"><i class="fa fa-save"></i> Save Changes</button>' :

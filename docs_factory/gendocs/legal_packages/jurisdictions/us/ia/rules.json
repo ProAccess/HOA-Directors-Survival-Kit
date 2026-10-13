@@ -130,6 +130,8 @@
                     "checked_at": "2026-10-13T11:22:25-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This source was filed under subjects its own text had never been checked against. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: Iowa Code \u00a7 499B.15. Not carried over: Iowa Code \u00a7 499B.17 (its own text does not address assessments/general_and_notices, assessments/regular_assessment_procedures). No cited section addresses assessments/regular_assessment_procedures, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-30T18:07:21-07:00",
             "admission_rejected_by": "auto_split",
@@ -229,6 +231,8 @@
                     "checked_at": "2026-10-13T11:22:26-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: Iowa Code \u00a7 499B.21 (Effect of documents and instruments).",
             "admission_rejected_at": "2026-09-30T18:07:48-07:00",
             "admission_rejected_by": "auto_repair",
@@ -327,6 +331,8 @@
                     "checked_at": "2026-10-13T11:22:27-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: Iowa Code \u00a7 499B.15 (Contents of bylaws), Horizontal Property (Condominiums), Chapter 499B.",
             "admission_rejected_at": "2026-09-30T18:08:10-07:00",
             "admission_rejected_by": "auto_repair",
@@ -430,6 +436,8 @@
                     "checked_at": "2026-10-13T11:22:28-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -552,6 +560,8 @@
                     "checked_at": "2026-10-13T11:22:28-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -673,6 +683,8 @@
                     "checked_at": "2026-10-13T11:22:30-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -794,6 +806,8 @@
                     "checked_at": "2026-10-13T11:22:30-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -916,6 +930,8 @@
                     "checked_at": "2026-10-13T11:22:30-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1038,6 +1054,8 @@
                     "checked_at": "2026-10-13T11:22:30-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1160,6 +1178,8 @@
                     "checked_at": "2026-10-13T11:22:31-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1282,6 +1302,8 @@
                     "checked_at": "2026-10-13T11:22:32-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1510,6 +1532,8 @@
                     "checked_at": "2026-10-13T11:22:32-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1636,6 +1660,8 @@
                     "checked_at": "2026-10-13T11:22:33-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. A replacement search was run for this subject and confirmed nothing, so the source was rejected rather than left standing as authority.",
             "admission_rejected_at": "2026-09-30T18:11:54-07:00",
             "admission_rejected_by": "auto_repair",
@@ -1756,6 +1782,8 @@
                     "checked_at": "2026-10-13T11:22:33-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. A replacement search was run for this subject and confirmed nothing, so the source was rejected rather than left standing as authority.",
             "admission_rejected_at": "2026-09-30T18:12:03-07:00",
             "admission_rejected_by": "auto_repair",
@@ -1870,6 +1898,8 @@
                     "checked_at": "2026-10-13T11:22:34-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. A replacement search was run for this subject and confirmed nothing, so the source was rejected rather than left standing as authority.",
             "admission_rejected_at": "2026-09-30T18:12:11-07:00",
             "admission_rejected_by": "auto_repair",
@@ -2026,6 +2056,8 @@
                     "checked_at": "2026-10-13T11:22:35-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: Iowa Code \u00a7 499B.15 (Contents of bylaws), Horizontal Property (Condominiums), Chapter 499B.",
             "admission_rejected_at": "2026-09-30T18:08:10-07:00",
             "admission_rejected_by": "auto_repair",
@@ -2133,6 +2165,8 @@
                     "checked_at": "2026-10-13T11:22:36-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2255,6 +2289,8 @@
                     "checked_at": "2026-10-13T11:22:37-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2377,6 +2413,8 @@
                     "checked_at": "2026-10-13T11:22:37-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2499,6 +2537,8 @@
                     "checked_at": "2026-10-13T11:22:37-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2621,6 +2661,8 @@
                     "checked_at": "2026-10-13T11:22:38-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2743,6 +2785,8 @@
                     "checked_at": "2026-10-13T11:22:38-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2919,6 +2963,8 @@
                     "checked_at": "2026-10-13T11:22:39-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3045,6 +3091,8 @@
                     "checked_at": "2026-10-13T11:22:39-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3090,9 +3138,9 @@
         },
         {
             "citation": "Iowa Code \u00a7 504.833 (director conflict of interest; Revised Iowa Nonprofit Corporation Act), with the general loyalty standard in \u00a7 504.831(1)",
-            "url": "https://www.ihaonline.org/wp-content/uploads/2020/12/Nonprofit-Corporation-Director-Duties.pdf",
+            "url": "https://www.legis.iowa.gov/docs/code/504.833.pdf",
             "last_verified": "2026-10-06T17:36:13-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-13T11:50:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "eddd53b8adce9437f702e144e84745b37f0645774b1c856b142ac3500ffb0fd3",
             "notes": "I did not retrieve the codified text of \u00a7 504.833 from a code publisher. The only page I retrieved was an ihaonline.org PDF, a summary of Iowa nonprofit directors' duties by Willard L. Boyd III. It is commentary, so I am not reporting it as the source. The PDF says \u00a7 504.831(1) requires directors to act in good faith and in the corporation's best interests. It also says conflict-of-interest transactions are not voidable if they were fair or were approved after disclosure to the board or its committee, and it cites \u00a7 504.833 for this safe harbor. The section number comes from that secondary source only. I could not confirm it against the statute text. I could not verify that the Act applies to a specific HOA, for example one incorporated under chapter 504 or a different chapter. A follow-up search of a code publisher such as Justia for \u00a7 504.833 is needed to get a section-specific URL.",
@@ -3116,7 +3164,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T18:13:31-07:00",
                         "verified_url": "https://www.ihaonline.org/wp-content/uploads/2020/12/Nonprofit-Corporation-Director-Duties.pdf",
-                        "content_hash": "81cbffcd41e082996ff4e77a371cf7d34d30e1856ffb8e07c5f304fb82b7f497",
+                        "content_hash": "4a79e31a7ca866a0b3f38fd0981b5b6f388b9f88e68bf136b8be6d173cd814aa",
                         "method": "section_containment",
                         "authority_tier": "secondary",
                         "citation_claimed": "Iowa Code \u00a7 504.833 (director conflict of interest; Revised Iowa Nonprofit Corporation Act), with the general loyalty standard in \u00a7 504.831(1)",
@@ -3127,11 +3175,19 @@
                             "504.833"
                         ],
                         "page_age": "2130 days ago",
-                        "excerpt_chars": 3986,
-                        "excerpt_opening": "504.831(1). This means that a director is required to exercise his or her power in the interest of the nonprofit corporation not in his or her own interest or the interest of another person or entity. 2 As a result, a director should avoid using his or her position in a manner that would result in pecuniary gain for the director or a member of the director\u2019s family. The duty of loyalty can be view",
+                        "excerpt_chars": 3308,
+                        "excerpt_opening": "504.833 Director conflict of interest. 1. A conflict of interest transaction is a transaction with the corporation in which a director of the corporation has a direct or indirect interest. A conflict of interest transaction is not voidable by the corporation on the basis of the director's interest in the transaction if the transaction was fair at the time it was entered into or is approved as prov",
                         "topic_match": "yes",
                         "topic_match_reason": "The fetched text discusses a director's duty of loyalty under \u00a7 504.831(1), including avoiding self-interested use of position and managing conflict-of-interest transactions, which is the topic of conflict avoidance and self-dealing. It is a guidance summary rather than the statute text, and it is c",
-                        "last_change_check": "2026-10-13T11:21:32-07:00"
+                        "last_change_check": "2026-10-13T11:50:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "excerpt_url": "https://www.legis.iowa.gov/docs/code/504.833.pdf",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:50:32-07:00",
+                            "from_method": "code",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "81cbffcd41e082996ff4e77a371cf7d34d30e1856ffb8e07c5f304fb82b7f497"
+                        }
                     },
                     "candidates": [
                         {
@@ -3146,15 +3202,8 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
-            "link_content_hash": "81cbffcd41e082996ff4e77a371cf7d34d30e1856ffb8e07c5f304fb82b7f497",
-            "link_url_status": {
-                "https://www.ihaonline.org/wp-content/uploads/2020/12/Nonprofit-Corporation-Director-Duties.pdf": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:22:39-07:00"
-                }
-            },
+            "link_checked_at": "2026-10-13T11:50:32-07:00",
+            "link_content_hash": "4a79e31a7ca866a0b3f38fd0981b5b6f388b9f88e68bf136b8be6d173cd814aa",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3179,35 +3228,55 @@
             },
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary",
+            "authority_tier": "official",
             "excerpt_anchors": {
-                "https://www.ihaonline.org/wp-content/uploads/2020/12/Nonprofit-Corporation-Director-Duties.pdf": {
-                    "504.831": {
-                        "version": 1,
-                        "token": "504.831",
-                        "model": "claude-haiku-5",
-                        "at": "2026-10-13T11:12:42-07:00",
-                        "page_kind": "summary",
-                        "version_note": "The page paraphrases Iowa Code \u00a7 504.831 and \u00a7 504.833 in a practice summary. It does not print the operative text of either section, and no version of the section appears.",
-                        "notes": "The page describes the director duty of loyalty in its own words and cites \u00a7 504.831(1) without reproducing that subsection.",
-                        "status": "not_found",
-                        "retry_after": "2027-01-11T10:12:39-08:00",
-                        "disputes_code": true
-                    },
+                "https://www.legis.iowa.gov/docs/code/504.833.pdf": {
                     "504.833": {
                         "version": 1,
                         "token": "504.833",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T11:50:32-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "The page prints only one version, labeled Iowa Code 2026, so that version is used.",
+                        "notes": "The page contains the full text of \u00a7 504.833 (subsections 1 through 6); it does not print \u00a7 504.831(1).",
+                        "status": "located",
+                        "start_quote": "504.833 Director conflict of interest. 1. A conflict of interest transaction is a transaction",
+                        "end_quote": "of the board may impose additional requirements on conflict of interest transactions."
+                    },
+                    "504.831": {
+                        "version": 1,
+                        "token": "504.831",
                         "status": "not_on_page",
-                        "at": "2026-10-13T11:12:42-07:00"
+                        "at": "2026-10-13T11:50:32-07:00"
                     }
                 }
+            },
+            "replaced_urls": [
+                {
+                    "url": "https://www.ihaonline.org/wp-content/uploads/2020/12/Nonprofit-Corporation-Director-Duties.pdf",
+                    "replaced_by": "https://www.legis.iowa.gov/docs/code/504.833.pdf",
+                    "at": "2026-10-13T11:50:27-07:00",
+                    "reason": "The AI excerpt reader found that this page does not hold 504.831: The page describes the director duty of loyalty in its own words and cites \u00a7 504.831(1) without reproducing that subsection."
+                }
+            ],
+            "link_url_status": {
+                "https://www.legis.iowa.gov/docs/code/504.833.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-13T11:50:32-07:00"
+                }
+            },
+            "official_upgrade": {
+                "pattern_on": "2026-09-30T18:07:12-07:00",
+                "free_checked_at": "2026-10-13T11:50:27-07:00",
+                "free_result": "upgraded"
             }
         },
         {
             "citation": "Iowa Code \u00a7 504.831 (general standards of conduct for directors); the conflict-of-interest safe harbor is reportedly in a separate section of Iowa Code ch. 504 (Revised Iowa Nonprofit Corporation Act), possibly \u00a7 504.832",
-            "url": "https://www.ihaonline.org/wp-content/uploads/2020/12/Nonprofit-Corporation-Director-Duties.pdf",
+            "url": "https://www.legis.iowa.gov/docs/code/504.831.pdf",
             "last_verified": "2026-10-06T17:36:13-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-13T11:50:36-07:00",
             "last_verified_method": "ai",
             "content_hash": "eddd53b8adce9437f702e144e84745b37f0645774b1c856b142ac3500ffb0fd3",
             "notes": "I did not retrieve the codified text of any section from a code publisher. The only page the searches returned was an Iowa Hospital Association PDF (ihaonline.org), which is a commentary summary of directors' duties, so I am not reporting it as the source. That summary attributes the duty of loyalty (acting in good faith and in the corporation's best interests, not the director's own) to Iowa Code \u00a7 504.831(1). It describes a safe harbor for director conflict-of-interest transactions, where the transaction is fair or the material facts are disclosed and approved. It cites \u00a7 504.833 and mentions \u00a7 504.832 near that discussion. Because the commentary's section references are unclear, I could not confirm which section holds the safe-harbor text. I also could not confirm whether it applies to homeowners associations that are incorporated as Iowa nonprofits. The section numbers need checking against the published code text.",
@@ -3232,7 +3301,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T18:15:47-07:00",
                         "verified_url": "https://www.ihaonline.org/wp-content/uploads/2020/12/Nonprofit-Corporation-Director-Duties.pdf",
-                        "content_hash": "81cbffcd41e082996ff4e77a371cf7d34d30e1856ffb8e07c5f304fb82b7f497",
+                        "content_hash": "597d2dfe79bbe60a890dfe5e3d4ed1734a2f5376a2c4ba9f5f9aab79eedeb224",
                         "method": "section_containment",
                         "authority_tier": "secondary",
                         "citation_claimed": "Iowa Code \u00a7 504.831 (general standards of conduct for directors); the conflict-of-interest safe harbor is reportedly in a separate section of Iowa Code ch. 504 (Revised Iowa Nonprofit Corporation Act), possibly \u00a7 504.832",
@@ -3244,11 +3313,19 @@
                             "504.832"
                         ],
                         "page_age": "2130 days ago",
-                        "excerpt_chars": 3986,
-                        "excerpt_opening": "504.831(1). This means that a director is required to exercise his or her power in the interest of the nonprofit corporation not in his or her own interest or the interest of another person or entity. 2 As a result, a director should avoid using his or her position in a manner that would result in pecuniary gain for the director or a member of the director\u2019s family. The duty of loyalty can be view",
+                        "excerpt_chars": 3407,
+                        "excerpt_opening": "504.831 General standards for directors. 1. Each member of the board of directors of a corporation, when discharging the duties of a director, shall act in conformity with all of the following: a. In good faith. b. In a manner the director reasonably believes to be in the best interests of the corporation. 2. The members of the board of directors or a committee of the board, when becoming informed",
                         "topic_match": "yes",
                         "topic_match_reason": "The fetched text discusses the director's duty of loyalty under Iowa Code \u00a7 504.831, covering conflicts of interest, self-dealing, and the need to manage conflict transactions. It reads like commentary rather than statutory text, but it directly addresses the topic.",
-                        "last_change_check": "2026-10-13T11:21:32-07:00"
+                        "last_change_check": "2026-10-13T11:50:36-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "excerpt_url": "https://www.legis.iowa.gov/docs/code/504.831.pdf",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:50:36-07:00",
+                            "from_method": "code",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "81cbffcd41e082996ff4e77a371cf7d34d30e1856ffb8e07c5f304fb82b7f497"
+                        }
                     },
                     "candidates": [
                         {
@@ -3263,15 +3340,8 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
-            "link_content_hash": "81cbffcd41e082996ff4e77a371cf7d34d30e1856ffb8e07c5f304fb82b7f497",
-            "link_url_status": {
-                "https://www.ihaonline.org/wp-content/uploads/2020/12/Nonprofit-Corporation-Director-Duties.pdf": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:22:39-07:00"
-                }
-            },
+            "link_checked_at": "2026-10-13T11:50:36-07:00",
+            "link_content_hash": "597d2dfe79bbe60a890dfe5e3d4ed1734a2f5376a2c4ba9f5f9aab79eedeb224",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3296,28 +3366,48 @@
             },
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary",
+            "authority_tier": "official",
             "excerpt_anchors": {
-                "https://www.ihaonline.org/wp-content/uploads/2020/12/Nonprofit-Corporation-Director-Duties.pdf": {
+                "https://www.legis.iowa.gov/docs/code/504.831.pdf": {
                     "504.831": {
                         "version": 1,
                         "token": "504.831",
                         "model": "claude-haiku-5",
-                        "at": "2026-10-13T11:12:44-07:00",
-                        "page_kind": "summary",
-                        "version_note": "No version of \u00a7 504.831 is printed; the page only paraphrases the duty-of-care and loyalty provisions.",
-                        "notes": "The page is a law-firm summary that paraphrases Iowa Code \u00a7 504.831 and cites it, but does not print the section's operative text.",
-                        "status": "not_found",
-                        "retry_after": "2027-01-11T10:12:42-08:00",
-                        "disputes_code": true
+                        "at": "2026-10-13T11:50:36-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version is printed, labeled Iowa Code 2026, so it is the version in force on October 13, 2026.",
+                        "notes": "The page prints the full text of \u00a7 504.831 with its history note, which was excluded from the end quote; the conflict-of-interest safe harbor the user mentioned is not on this page.",
+                        "status": "located",
+                        "start_quote": "504.831 General standards for directors. 1. Each member of the board of directors",
+                        "end_quote": "subject to restrictions imposed by the donor or transferor of such property."
                     },
                     "504.832": {
                         "version": 1,
                         "token": "504.832",
                         "status": "not_on_page",
-                        "at": "2026-10-13T11:12:44-07:00"
+                        "at": "2026-10-13T11:50:36-07:00"
                     }
                 }
+            },
+            "replaced_urls": [
+                {
+                    "url": "https://www.ihaonline.org/wp-content/uploads/2020/12/Nonprofit-Corporation-Director-Duties.pdf",
+                    "replaced_by": "https://www.legis.iowa.gov/docs/code/504.831.pdf",
+                    "at": "2026-10-13T11:50:32-07:00",
+                    "reason": "The AI excerpt reader found that this page does not hold 504.831: The page is a law-firm summary that paraphrases Iowa Code \u00a7 504.831 and cites it, but does not print the section's operative text."
+                }
+            ],
+            "link_url_status": {
+                "https://www.legis.iowa.gov/docs/code/504.831.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-13T11:50:36-07:00"
+                }
+            },
+            "official_upgrade": {
+                "pattern_on": "2026-09-30T18:07:12-07:00",
+                "free_checked_at": "2026-10-13T11:50:32-07:00",
+                "free_result": "upgraded"
             }
         },
         {
@@ -3384,6 +3474,8 @@
                     "checked_at": "2026-10-13T11:22:39-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3485,6 +3577,8 @@
                     "checked_at": "2026-10-13T11:22:39-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3586,6 +3680,8 @@
                     "checked_at": "2026-10-13T11:22:39-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3687,6 +3783,8 @@
                     "checked_at": "2026-10-13T11:22:39-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3788,6 +3886,8 @@
                     "checked_at": "2026-10-13T11:22:39-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3882,6 +3982,8 @@
                     "checked_at": "2026-10-13T11:22:40-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3974,6 +4076,8 @@
                     "checked_at": "2026-10-13T11:22:40-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -4513,13 +4617,21 @@
             "host": "www.ihaonline.org",
             "reason": ""
         },
-        "authority_preference": "secondary_only",
-        "search_domains": [
-            "www.ihaonline.org"
-        ],
-        "reason": "The official site could not be verified for this state. www.ihaonline.org displayed the cited section and was recorded automatically.",
+        "authority_preference": "official_first",
+        "reason": "Official pages first. 27 source(s) on the official site (www.legis.iowa.gov) read correctly, so it can be read by software after all.",
         "recorded_on": "2026-09-30",
-        "learned": true
+        "learned": true,
+        "publisher_fallback": {
+            "hosts": [
+                "www.ihaonline.org"
+            ],
+            "recorded_on": "2026-09-30"
+        },
+        "gate_lifted": {
+            "on": "2026-10-13",
+            "reason": "27 source(s) on the official site (www.legis.iowa.gov) read correctly, so it can be read by software after all.",
+            "previous_reason": "The official site could not be verified for this state. www.ihaonline.org displayed the cited section and was recorded automatically."
+        }
     },
     "topic_basis": {
         "corp_structure/entity_type": {

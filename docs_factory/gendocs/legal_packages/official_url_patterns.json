@@ -542,40 +542,36 @@
         }
     },
     "us/me": {
-        "template": "https://legislature.maine.gov/statutes/33/title33sec{section}.html",
-        "support": 14,
+        "template": "https://legislature.maine.gov/statutes/{title}/title{title}sec{section}.html",
+        "support": 15,
         "method": "inferred_from_stored_official_urls",
-        "index_template": "https://legislature.maine.gov/statutes/33/title33ch{chapter}sec0.html",
-        "ai_notes": "I retrieved the Chapter 31 (Maine Condominium Act) page at title33ch31sec0.html. It lists every section from \u00a71601-101 to \u00a71604-118, grouped by article. I did not retrieve any other chapter's page, so I am assuming the same pattern holds for them. The examples give no chapter number, and {parent} (for example 1603) is not the chapter, so {chapter} has to come from the citation context. Sections li",
         "human_confirmed": false,
         "proof": {
             "passed": true,
-            "reasons": [
-                "The chapter index did not list 1603-102, so it is not used."
-            ],
+            "reasons": [],
             "tests": [
+                {
+                    "citation": "Me. Rev. Stat. tit. 13-B \u00a7 605",
+                    "section": "605",
+                    "url": "https://legislature.maine.gov/statutes/13-B/title13-Bsec605.html",
+                    "passed": true
+                },
                 {
                     "citation": "33 M.R.S. \u00a7 1603-102",
                     "section": "1603-102",
                     "url": "https://legislature.maine.gov/statutes/33/title33sec1603-102.html",
-                    "passed": true
-                },
-                {
-                    "citation": "Me. Rev. Stat. tit. 13-B \u00a7 605",
-                    "section": "605",
-                    "url": "https://legislature.maine.gov/statutes/33/title33sec605.html",
                     "passed": true
                 }
             ],
             "proven_chapters": [],
             "chapter_wide": false,
             "index_passed": false,
-            "checked_at": "2026-10-11T18:47:58-07:00"
+            "checked_at": "2026-10-13T11:45:31-07:00"
         },
         "attempt": {
-            "on": "2026-10-11T18:47:58-07:00",
-            "evidence": 30,
-            "ai_used": true
+            "on": "2026-10-13T11:45:33-07:00",
+            "evidence": 29,
+            "ai_used": false
         }
     },
     "us/mn": {

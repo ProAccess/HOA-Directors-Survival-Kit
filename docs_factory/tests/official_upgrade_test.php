@@ -69,5 +69,67 @@ $check('each of the first three picks is from a different chapter', count(array_
 $check('every source is eventually reachable', count(officialUpgradeProbeOrder($many, 99)) === 7);
 $check('no duplicates', count(array_unique(officialUpgradeProbeOrder($many, 99))) === 7);
 
+echo "\nE: a page the AI excerpt reader disputes is repaired like a secondary one\n";
+$anchor = static fn(string $status, array $extra = []): array => ['status' => $status, 'version' => AI_EXCERPT_VERSION] + $extra;
+$bill = 'https://alison.legislature.state.al.us/files/pdf/SB283-Int.pdf';
+$disputed = ['citation' => 'Ala. Code § 35-8A-302', 'url' => $bill . '|https://law.example.com/35-8A-302',
+    'excerpt_anchors' => [$bill => ['35-8A-302' => $anchor('not_found', ['disputes_code' => true, 'notes' => 'A bill, not the code.'])]]];
+$kept = $disputed;
+$kept['excerpt_anchors'][$bill]['35-8A-302']['dispute_kept'] = ['by' => 'a person', 'at' => '2026-10-13'];
+$cands = officialUpgradeCandidates([0 => $disputed, 1 => $kept]);
+$check('an official page the AI reader disputes is a candidate', isset($cands[0]));
+$check('one a person said to keep is not', !isset($cands[1]));
+$moved = officialUpgradeWithOfficialFirst($disputed, 'https://alison.legislature.state.al.us/code-of-alabama?section=35-8A-302');
+$check('the official page goes first and the disputed page is dropped', $moved['url'] === 'https://alison.legislature.state.al.us/code-of-alabama?section=35-8A-302|https://law.example.com/35-8A-302', $moved['url']);
+$check('what was dropped, and why, is recorded', ($moved['replaced_urls'][0]['url'] ?? '') === $bill && str_contains((string)($moved['replaced_urls'][0]['reason'] ?? ''), 'A bill, not the code.'));
+$check('and its dispute no longer shows', aiExcerptOpenDisputes($moved) === []);
+$plain = officialUpgradeWithOfficialFirst($sources[0], 'https://www.tn.gov/66-27-401');
+$check('an undisputed secondary page is kept as an alternate', $plain['url'] === 'https://www.tn.gov/66-27-401|' . $sources[0]['url'] && empty($plain['replaced_urls']));
+$check('the same page is recognised however it is written', officialUpgradeSameUrl('HTTPS://Example.gov/a/', 'https://example.gov/a|https://other'));
+
+echo "\nF: replacing a disputed page needs the AI reader's confirmation\n";
+aiExcerptEnabled(true);
+$official = 'https://legislature.maine.gov/statutes/13-B/title13-Bsec602.html';
+$after = static fn(string $status, array $anchors): array => ['citation' => '13-B M.R.S. § 602', 'link_status' => $status, 'excerpt_anchors' => [$official => $anchors]];
+$r = officialUpgradeRepairConfirmed($after('ok', ['602' => $anchor('located')]), $official);
+$check('found by the AI reader on the official page: confirmed', $r['ok']);
+$r = officialUpgradeRepairConfirmed($after('ok', ['602' => $anchor('not_found')]), $official);
+$check('not found there either: refused and remembered', !$r['ok'] && $r['settled']);
+$r = officialUpgradeRepairConfirmed($after('ok', []), $official);
+$check('no answer from the AI reader (budget, failed call): refused and tried again next time', !$r['ok'] && !$r['settled']);
+$r = officialUpgradeRepairConfirmed($after('section_missing', ['602' => $anchor('located')]), $official);
+$check('a page that did not screen ok: refused', !$r['ok'] && $r['settled']);
+$r = officialUpgradeRepairConfirmed(['citation' => 'Ala. Code § 35-8A-302', 'link_status' => 'ok'], 'https://alison.legislature.state.al.us/code-of-alabama?section=35-8A-302');
+$check('a page read by its site\'s own reader needs no AI confirmation', $r['ok']);
+aiExcerptEnabled(false);
+
+echo "\nG: a learned link pattern stays within the title it was learned from\n";
+$check('Maine nonprofit title', sourceCitationTitle('Me. Rev. Stat. Tit. 13-B, §602(1)') === '13-B');
+$check('Maine M.R.S. form', sourceCitationTitle('33 M.R.S. § 1603-102') === '33');
+$check('Delaware', sourceCitationTitle('25 Del. C. § 81-302') === '25');
+$check('no title named', sourceCitationTitle('Va. Code § 55.1-1800') === '');
+$t33 = 'https://legislature.maine.gov/statutes/33/title33sec{section}.html';
+$check('a Title 33 pattern does not build Title 13-B links', !sourceLearnedTemplateFitsTitle($t33, '13-B M.R.S. § 602', '602'));
+$check('but does build Title 33 ones', sourceLearnedTemplateFitsTitle($t33, '33 M.R.S. § 1603-102', '1603-102'));
+$check('a pattern with no fixed number carries no title', sourceLearnedTemplateFitsTitle('https://alison.legislature.state.al.us/code-of-alabama?section={section}', 'Ala. Code § 35-20-4; Title 10A', '35-20-4'));
+$check('a title heading the section number is in the link anyway', sourceLearnedTemplateFitsTitle('https://x.gov/t1/{section}', 'Title 10A, § 10A-3-2.06', '10A-3-2.06'));
+$tTitle = 'https://legislature.maine.gov/statutes/{title}/title{title}sec{section}.html';
+$check('a {title} pattern builds each title\'s own page', sourceRenderOfficialUrlTemplate($tTitle, '13-B M.R.S. § 602') === 'https://legislature.maine.gov/statutes/13-B/title13-Bsec602.html');
+$check('and builds nothing for a citation that names no title', sourceRenderOfficialUrlTemplate($tTitle, 'Maine Condominium Act § 1603-102') === '');
+$learned = sourceInferUrlTemplateFromPairs([
+    ['citation' => '33 M.R.S. § 1603-101', 'url' => 'https://legislature.maine.gov/statutes/33/title33sec1603-101.html'],
+    ['citation' => '33 M.R.S. § 1603-115', 'url' => 'https://legislature.maine.gov/statutes/33/title33sec1603-115.html'],
+    ['citation' => '13-B M.R.S. § 604', 'url' => 'https://legislature.maine.gov/statutes/13-B/title13-Bsec604.html'],
+]);
+$check('the learner finds the title in links', $learned['template'] === $tTitle && $learned['support'] === 3, json_encode($learned));
+
+echo "\nH: a pattern's proof can imitate any test's section number\n";
+require_once 'docs_factory/utilities/url_pattern_learning.php';
+$proof = urlPatternProve(['template' => $tTitle], [
+    ['citation' => '13-B M.R.S. § 605'],
+    ['citation' => '33 M.R.S. § 1603-102'],
+], static fn(string $url, string $c): bool => !str_contains($url, '99999'), static fn(string $u): string => '');
+$check('a first test with no shape to imitate does not sink the proof', $proof['passed'], json_encode($proof['reasons']));
+
 echo "\n$pass passed, $fail failed\n";
 exit($fail === 0 ? 0 : 1);

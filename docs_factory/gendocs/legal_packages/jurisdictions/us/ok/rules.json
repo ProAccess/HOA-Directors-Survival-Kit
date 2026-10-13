@@ -156,6 +156,8 @@
                     "checked_at": "2026-10-13T11:23:04-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -195,9 +197,9 @@
         },
         {
             "citation": "Okla. Stat. tit. 60, \u00a7 857 (Copies of recorded covenants and restrictions)",
-            "url": "https://www.oklegislature.gov/cf_pdf/2025-26%20int/hb/HB2800%20int.pdf",
+            "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os60.pdf",
             "last_verified": "2026-10-08T12:57:17-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-13T11:50:10-07:00",
             "last_verified_method": "ai",
             "content_hash": "b0d36e974079ea48f8fee565ea02b2dfcdf48a87902ca4696e1eaaca01032ebb",
             "notes": "I found no Oklahoma statute requiring an association resale certificate, statement of unpaid assessments, or purchaser cancellation right on resale. The closest provision is \u00a7 60-857 in the Real Estate Development Act. It makes the title company closing a sale give the buyer a copy of the development's recorded covenants and restrictions. The retrieved search result for the official Title 60 PDF only showed the \u00a7 857 index entry and heading, not the full text. Secondary sources, which I did not cite as the source, describe the requirement as at or before closing. An Oklahoma Bar Association page says a 2018 amendment capped the fee at $25. Oklahoma Condominium (Unit Ownership Estate Act) \u00a7 60-524 only covers assessment liens being paid from sale proceeds. HB2800 (2025) would add a good-standing letter and document timing rules, but I did not confirm it was enacted, and it is not law of record.",
@@ -222,7 +224,7 @@
                     "verification": {
                         "verified_at": "2026-10-03T15:29:30-07:00",
                         "verified_url": "https://www.oklegislature.gov/cf_pdf/2025-26%20int/hb/HB2800%20int.pdf",
-                        "content_hash": "b0d36e974079ea48f8fee565ea02b2dfcdf48a87902ca4696e1eaaca01032ebb",
+                        "content_hash": "0c56588208265458e60f9fb96af00ad634cd2c1b10ad8f3253c88b66d6258a02",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "Okla. Stat. tit. 60, \u00a7 857 (Copies of recorded covenants and restrictions)",
@@ -231,11 +233,19 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 765,
-                        "excerpt_opening": "Section 857. A copy Copies or a certified copy copies of all 2 the recorded covenants and restrictions of a real estate development 3 along with any addendums to these documents shall be provided by the 4 title company closing the sale to the buyer of property in the real 5 estate development as a part of the closing of the real estate sale. 6 The buyer may be charged no more than Twenty-five Doll",
+                        "excerpt_chars": 568,
+                        "excerpt_opening": "\u00a760-857. Copies of recorded covenants and restrictions. A copy or a certified copy of all the recorded covenants and restrictions of a real estate development shall be provided by the title company closing the sale to the buyer of property in the real estate development as a part of the closing of the real estate sale. The buyer may be charged no more than Twenty-five Dollars ($25.00) for the copy",
                         "topic_match": "yes",
                         "topic_match_reason": "The fetched section requires the closing title company to give the buyer copies of the recorded covenants and restrictions, with any addendums, as part of the closing of a sale in a real estate development. That is a document required at resale, so it fits the topic.",
-                        "last_change_check": "2026-10-13T11:21:32-07:00"
+                        "last_change_check": "2026-10-13T11:50:10-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "excerpt_url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os60.pdf",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:50:10-07:00",
+                            "from_method": "code",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "b0d36e974079ea48f8fee565ea02b2dfcdf48a87902ca4696e1eaaca01032ebb"
+                        }
                     },
                     "candidates": [
                         {
@@ -285,15 +295,8 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
-            "link_content_hash": "b0d36e974079ea48f8fee565ea02b2dfcdf48a87902ca4696e1eaaca01032ebb",
-            "link_url_status": {
-                "https://www.oklegislature.gov/cf_pdf/2025-26%20int/hb/HB2800%20int.pdf": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:23:05-07:00"
-                }
-            },
+            "link_checked_at": "2026-10-13T11:50:10-07:00",
+            "link_content_hash": "0c56588208265458e60f9fb96af00ad634cd2c1b10ad8f3253c88b66d6258a02",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -314,27 +317,47 @@
             "folded_into": null,
             "authority_tier": "official",
             "excerpt_anchors": {
-                "https://www.oklegislature.gov/cf_pdf/2025-26%20int/hb/HB2800%20int.pdf": {
+                "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os60.pdf": {
                     "857": {
                         "version": 1,
                         "token": "857",
                         "model": "claude-haiku-5",
-                        "at": "2026-10-13T11:14:19-07:00",
-                        "page_kind": "other",
-                        "version_note": "The page is the introduced text of HB 2800 (2025), which proposes amending Section 857. It is not the codified section, and the page does not show whether the bill was enacted.",
-                        "notes": "The page is a bill as introduced, not the codified text of 60 O.S. \u00a7 857, so it does not hold the section's operative text in force.",
-                        "status": "not_found",
-                        "retry_after": "2027-01-11T10:14:16-08:00",
-                        "disputes_code": true
+                        "at": "2026-10-13T11:50:10-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version appears: the text as amended by Laws 2018, c. 274, \u00a7 2, eff. Nov. 1, 2018, which is in force on October 13, 2026.",
+                        "notes": "The page includes a table of contents, but the body text contains the full operative text of \u00a7 60-857.",
+                        "status": "located",
+                        "start_quote": "\u00a760-857. Copies of recorded covenants and restrictions. A copy or a certified copy of all",
+                        "end_quote": "either by mail to the buyer's last-known address, hand-delivered or electronically delivered."
                     }
                 }
+            },
+            "replaced_urls": [
+                {
+                    "url": "https://www.oklegislature.gov/cf_pdf/2025-26%20int/hb/HB2800%20int.pdf",
+                    "replaced_by": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os60.pdf",
+                    "at": "2026-10-13T11:50:04-07:00",
+                    "reason": "The AI excerpt reader found that this page does not hold 857: The page is a bill as introduced, not the codified text of 60 O.S. \u00a7 857, so it does not hold the section's operative text in force."
+                }
+            ],
+            "link_url_status": {
+                "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os60.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-13T11:50:10-07:00"
+                }
+            },
+            "official_upgrade": {
+                "pattern_on": "builder",
+                "free_checked_at": "2026-10-13T11:50:04-07:00",
+                "free_result": "upgraded"
             }
         },
         {
             "citation": "Okla. Stat. tit. 18, \u00a7 1027(E) (Oklahoma General Corporation Act, which governs incorporated HOAs)",
-            "url": "https://oklegislature.gov/cf_pdf/2001-02%20INT/sb/sb610%20int.pdf",
+            "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os18.pdf",
             "last_verified": "2026-10-08T12:57:17-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-13T11:50:20-07:00",
             "last_verified_method": "ai",
             "content_hash": "0ad23b96dfab8cc73e270071b70b666ab13e231f3472d0aa222b477466648696",
             "notes": "The pages I retrieved show no Oklahoma statute that sets an express 'ordinarily prudent person' duty-of-care standard for nonprofit or HOA directors. The closest provision is \u00a7 1027(E). It says a director or committee member is fully protected when relying in good faith on corporate records and on information or reports from officers, employees, committees or others. That covers the reliance part of a standard of care only. A search result from the Independent Sector state profile says Oklahoma directors have a duty of loyalty. It does not state a codified duty-of-care formulation. The ordinarily-prudent-person language I found is in 18 O.S. \u00a7 2016, which applies to LLC managers, and in North Carolina's statute, so neither applies here. The oscn.net page is the Oklahoma Supreme Court Network's codification, and the OSCN snippet shows 'OSCN 2026'. The Justia 2025 page is a code-publisher copy. I did not retrieve the official oklegislature.gov section page. I only saw its full Title 18 PDF and bills, so I did not cite them as the law of record. Any broader duty-of-care standard would be common law or come from the association's governing documents. I could not verify that from the pages retrieved.",
@@ -359,7 +382,7 @@
                     "verification": {
                         "verified_at": "2026-10-04T11:33:01-07:00",
                         "verified_url": "https://oklegislature.gov/cf_pdf/2001-02%20INT/sb/sb610%20int.pdf",
-                        "content_hash": "0ad23b96dfab8cc73e270071b70b666ab13e231f3472d0aa222b477466648696",
+                        "content_hash": "d8544ff8f68bf4ea2f2146213b26b651e430056ba5845d38f9c6e5077a34d47c",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "Okla. Stat. tit. 18, \u00a7 1027(E) (Oklahoma General Corporation Act, which governs incorporated HOAs)",
@@ -369,10 +392,18 @@
                         "sections_not_on_page": [],
                         "page_age": "4132 days ago",
                         "excerpt_chars": 4000,
-                        "excerpt_opening": "Section 1027. BOARD OF DIRECTORS; POWERS; NUMBER; QUALIFICATIONS; TERMS AND QUORUM; COMMITTEES; CLASSES OF DIRECTORS; NOT FOR PROFIT CORPORATIONS; RELIANCE UPON BOOKS; ACTION WITHOUT MEETING; ETC. A. The business and affairs of every corporation organized in accordance with the provisions of the Oklahoma General Corporation Act shall be managed by or under the direction of a board of Req. No. 713 ",
+                        "excerpt_opening": "\u00a718-1027. Board of directors - Powers - Number - Qualifications Terms and quorum - Committees - Classes of directors - Nonstock corporations - Reliance upon books - Action without meeting; etc. BOARD OF DIRECTORS; POWERS; NUMBER; QUALIFICATIONS; TERMS AND QUORUM; COMMITTEES; CLASSES OF DIRECTORS; NONSTOCK CORPORATIONS; RELIANCE UPON BOOKS; ACTION WITHOUT MEETING; ETC. A. The business and affairs o",
                         "topic_match": "uncertain",
                         "topic_match_reason": "",
-                        "last_change_check": "2026-10-13T11:21:32-07:00"
+                        "last_change_check": "2026-10-13T11:50:20-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "excerpt_url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os18.pdf",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:50:20-07:00",
+                            "from_method": "code",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "0ad23b96dfab8cc73e270071b70b666ab13e231f3472d0aa222b477466648696"
+                        }
                     },
                     "candidates": [
                         {
@@ -429,15 +460,8 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
-            "link_content_hash": "0ad23b96dfab8cc73e270071b70b666ab13e231f3472d0aa222b477466648696",
-            "link_url_status": {
-                "https://oklegislature.gov/cf_pdf/2001-02%20INT/sb/sb610%20int.pdf": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:23:06-07:00"
-                }
-            },
+            "link_checked_at": "2026-10-13T11:50:20-07:00",
+            "link_content_hash": "d8544ff8f68bf4ea2f2146213b26b651e430056ba5845d38f9c6e5077a34d47c",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -458,27 +482,47 @@
             "folded_into": null,
             "authority_tier": "official",
             "excerpt_anchors": {
-                "https://oklegislature.gov/cf_pdf/2001-02%20INT/sb/sb610%20int.pdf": {
+                "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os18.pdf": {
                     "1027": {
                         "version": 1,
                         "token": "1027",
                         "model": "claude-haiku-5",
-                        "at": "2026-10-13T11:14:25-07:00",
-                        "page_kind": "other",
-                        "version_note": "The page is 2001 Oklahoma Senate Bill 610 'As Introduced.' It shows proposed amendments to \u00a7 1027, not the codified text in force on October 13, 2026, and nothing here shows the bill was enacted in this form.",
-                        "notes": "The page reproduces a bill's proposed changes to \u00a7 1027, including a subsection E on good-faith reliance, but it is not the section's own operative text as currently in force.",
-                        "status": "not_found",
-                        "retry_after": "2027-01-11T10:14:20-08:00",
-                        "disputes_code": true
+                        "at": "2026-10-13T11:50:20-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Section 18-1027 is printed once on this page with no alternate versions, so that text is the version in force.",
+                        "notes": "The page prints the full text of \u00a7 18-1027, including subsection E on good-faith reliance, and the quotes bracket the whole section before its history note.",
+                        "status": "located",
+                        "start_quote": "\u00a718-1027. Board of directors - Powers - Number - Qualifications Terms and quorum",
+                        "end_quote": "and not to the vote of the outstanding shares as a whole."
                     }
                 }
+            },
+            "replaced_urls": [
+                {
+                    "url": "https://oklegislature.gov/cf_pdf/2001-02%20INT/sb/sb610%20int.pdf",
+                    "replaced_by": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os18.pdf",
+                    "at": "2026-10-13T11:50:12-07:00",
+                    "reason": "The AI excerpt reader found that this page does not hold 1027: The page reproduces a bill's proposed changes to \u00a7 1027, including a subsection E on good-faith reliance, but it is not the section's own operative text as currently in force."
+                }
+            ],
+            "link_url_status": {
+                "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os18.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-13T11:50:20-07:00"
+                }
+            },
+            "official_upgrade": {
+                "pattern_on": "builder",
+                "free_checked_at": "2026-10-13T11:50:12-07:00",
+                "free_result": "upgraded"
             }
         },
         {
             "citation": "Okla. Stat. tit. 18 \u00a7 1056",
-            "url": "https://oklegislature.gov/cf_pdf/2001-02%20INT/sb/sb610%20int.pdf",
+            "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os18.pdf",
             "last_verified": "2026-10-08T12:57:17-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-13T11:50:27-07:00",
             "last_verified_method": "ai",
             "content_hash": "ebfe1a1a0ce08200110f89c933eb943ed470435348ee62d80d929f8024a748e8",
             "notes": "Found by reading the whole document at oklegislature.gov.",
@@ -502,7 +546,7 @@
                     "verification": {
                         "verified_at": "2026-10-04T13:38:52-07:00",
                         "verified_url": "https://oklegislature.gov/cf_pdf/2001-02%20INT/sb/sb610%20int.pdf",
-                        "content_hash": "ebfe1a1a0ce08200110f89c933eb943ed470435348ee62d80d929f8024a748e8",
+                        "content_hash": "8225d86978ecf1405690d300231649de5a10fc1ba398c1cc503b97761c3fe750",
                         "method": "document_read",
                         "authority_tier": "official",
                         "citation_claimed": "Okla. Stat. tit. 18 \u00a7 1056",
@@ -512,25 +556,26 @@
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 4000,
-                        "excerpt_opening": "Section 1056. MEETINGS OF SHAREHOLDERS Req. No. 713 Page 28 A. 1. Meetings of shareholders may be held at such place, either within or without this state, as may be designated by or in the manner provided for in the certificate of incorporation or bylaws or, if not so designated, at the registered office of the corporation in this state as determined by the board of directors. If, pursuant to this",
+                        "excerpt_opening": "\u00a718-1056. Meetings of shareholders. MEETINGS OF SHAREHOLDERS A. 1. Meetings of shareholders may be held at such place, either within or without this state, as may be designated by or in Oklahoma Statutes - Title 18. Corporations Page 377 the manner provided in the certificate of incorporation or bylaws or, if not so designated, as determined by the board of directors. If, pursuant to this paragrap",
                         "topic_match": "yes",
                         "topic_match_reason": "The fetched section (18 O.S. \u00a7 1056) expressly authorizes shareholder meetings held solely by remote communication and remote participation and voting, with verification and participation safeguards. This addresses virtual/hybrid meeting authority, though it is the general corporation act, not an HO",
-                        "last_change_check": "2026-10-13T11:21:32-07:00"
+                        "last_change_check": "2026-10-13T11:50:27-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "excerpt_url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os18.pdf",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:50:27-07:00",
+                            "from_method": "code",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "ebfe1a1a0ce08200110f89c933eb943ed470435348ee62d80d929f8024a748e8"
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
-            "link_content_hash": "ebfe1a1a0ce08200110f89c933eb943ed470435348ee62d80d929f8024a748e8",
-            "link_url_status": {
-                "https://oklegislature.gov/cf_pdf/2001-02%20INT/sb/sb610%20int.pdf": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:23:06-07:00"
-                }
-            },
+            "link_checked_at": "2026-10-13T11:50:27-07:00",
+            "link_content_hash": "8225d86978ecf1405690d300231649de5a10fc1ba398c1cc503b97761c3fe750",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -551,20 +596,40 @@
             "folded_into": null,
             "authority_tier": "official",
             "excerpt_anchors": {
-                "https://oklegislature.gov/cf_pdf/2001-02%20INT/sb/sb610%20int.pdf": {
+                "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os18.pdf": {
                     "1056": {
                         "version": 1,
                         "token": "1056",
                         "model": "claude-haiku-5",
-                        "at": "2026-10-13T11:14:29-07:00",
-                        "page_kind": "other",
-                        "version_note": "The page is the 2001 introduced text of Senate Bill 610, which proposes amendments to \u00a7 1056. It is not the enacted statute, and the bill's strikeout and underline markings are lost in this text.",
-                        "notes": "The page reproduces a bill that would amend \u00a7 1056 rather than the section's own enacted operative text, so it does not qualify as found.",
-                        "status": "not_found",
-                        "retry_after": "2027-01-11T10:14:25-08:00",
-                        "disputes_code": true
+                        "at": "2026-10-13T11:50:27-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 18-1056 appears on the page, so no version choice was needed.",
+                        "notes": "The full text of \u00a7 18-1056 (subsections A through E) is printed, followed by its history note. The start quote joins the heading across a line break with a space.",
+                        "status": "located",
+                        "start_quote": "\u00a718-1056. Meetings of shareholders. MEETINGS OF SHAREHOLDERS A. 1. Meetings of shareholders may be held",
+                        "end_quote": "that the electronic transmission was authorized by the shareholder or proxyholder."
                     }
                 }
+            },
+            "replaced_urls": [
+                {
+                    "url": "https://oklegislature.gov/cf_pdf/2001-02%20INT/sb/sb610%20int.pdf",
+                    "replaced_by": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os18.pdf",
+                    "at": "2026-10-13T11:50:20-07:00",
+                    "reason": "The AI excerpt reader found that this page does not hold 1056: The page reproduces a bill that would amend \u00a7 1056 rather than the section's own enacted operative text, so it does not qualify as found."
+                }
+            ],
+            "link_url_status": {
+                "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os18.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-13T11:50:27-07:00"
+                }
+            },
+            "official_upgrade": {
+                "pattern_on": "builder",
+                "free_checked_at": "2026-10-13T11:50:20-07:00",
+                "free_result": "upgraded"
             }
         },
         {
@@ -631,6 +696,8 @@
                     "checked_at": "2026-10-13T11:23:08-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -732,6 +799,8 @@
                     "checked_at": "2026-10-13T11:23:08-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -833,6 +902,8 @@
                     "checked_at": "2026-10-13T11:23:08-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -934,6 +1005,8 @@
                     "checked_at": "2026-10-13T11:23:08-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1035,6 +1108,8 @@
                     "checked_at": "2026-10-13T11:23:09-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1136,6 +1211,8 @@
                     "checked_at": "2026-10-13T11:23:09-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1237,6 +1314,8 @@
                     "checked_at": "2026-10-13T11:23:09-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1338,6 +1417,8 @@
                     "checked_at": "2026-10-13T11:23:09-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1439,6 +1520,8 @@
                     "checked_at": "2026-10-13T11:23:09-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1540,6 +1623,8 @@
                     "checked_at": "2026-10-13T11:23:09-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1641,6 +1726,8 @@
                     "checked_at": "2026-10-13T11:23:09-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",

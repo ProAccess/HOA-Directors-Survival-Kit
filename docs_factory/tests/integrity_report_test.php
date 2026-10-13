@@ -73,5 +73,40 @@ $check('the review tally excludes the 3 law changes',
 @rmdir(dirname($dir));
 $check('scratch jurisdiction removed', !is_dir($dir), $dir);
 
+$unmatched = [
+    'citation' => 'Ala. Code § 6-5-336',
+    'admission_rejected_reason' => 'This citation does not fall under any act recorded for this state.',
+];
+$acknowledgement = sourceIntegrityManualRestoreAcknowledgement($unmatched, '2026-10-13T14:51:08-07:00');
+$check('manual restore acknowledges only a prior unmatched-citation rejection', is_array($acknowledgement), json_encode($acknowledgement));
+$restored = sourceIntegrityRecordManualRestore(
+    ['admission_status' => 'rejected', 'citation' => $unmatched['citation'], 'url' => 'https://official.example/section'],
+    $unmatched + ['admission_status' => 'admitted', 'url' => 'https://official.example/section'],
+    '2026-10-13T14:51:08-07:00'
+);
+$check('restoring the same rejected source records the reviewer decision',
+    ($restored['admission_restored_at'] ?? '') === '2026-10-13T14:51:08-07:00'
+        && ($restored['integrity_acknowledgements']['citation_unmatched']['method'] ?? '') === 'manual_restore');
+$changedSource = sourceIntegrityRecordManualRestore(
+    ['admission_status' => 'rejected', 'citation' => $unmatched['citation'], 'url' => 'https://official.example/section'],
+    $unmatched + ['admission_status' => 'admitted', 'url' => 'https://official.example/other'],
+    '2026-10-13T14:51:08-07:00'
+);
+$check('a changed source is not treated as a reviewed restore',
+    !isset($changedSource['integrity_acknowledgements']) && !isset($changedSource['admission_restored_at']));
+$unmatched['integrity_acknowledgements']['citation_unmatched'] = $acknowledgement ?? [];
+$reviewedFinding = sourceIntegrityUnmatchedCitationFinding($unmatched, 'Ala. Code § 6-5-336');
+$check('reviewed unmatched citation is informational, not a health warning',
+    $reviewedFinding['severity'] === 'info' && $reviewedFinding['code'] === 'citation_outside_recorded_acts',
+    json_encode($reviewedFinding));
+$check('editing the citation reopens the unmatched-citation finding',
+    sourceIntegrityUnmatchedCitationFinding($unmatched, 'Ala. Code § 6-5-337')['severity'] === 'review');
+$unmatched['repair_checked'] = ['outcome' => 'no_replacement_found'];
+$check('a completed repair search remains informational',
+    sourceIntegrityUnmatchedCitationFinding($unmatched, 'Ala. Code § 6-5-337')['severity'] === 'info');
+$unmatched['admission_rejected_reason'] = 'Page could not be retrieved.';
+$check('restoring for a different issue does not acknowledge unmatched citation',
+    sourceIntegrityManualRestoreAcknowledgement($unmatched, '2026-10-13T14:51:08-07:00') === null);
+
 echo "\n$pass passed, $fail failed\n";
 exit($fail === 0 ? 0 : 1);

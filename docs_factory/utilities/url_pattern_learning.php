@@ -28,7 +28,7 @@ require_once __DIR__ . '/legal_maint.php';
 /** Placeholders a proposed template may use; each is filled by sourceCitationUrlTokens(). */
 function urlPatternAllowedPlaceholders(): array
 {
-    return ['section', 'section_squashed', 'tail', 'tail_squashed', 'chapter', 'chapter_padded3', 'head', 'head_padded', 'code'];
+    return ['section', 'section_squashed', 'tail', 'tail_squashed', 'chapter', 'chapter_padded3', 'head', 'head_padded', 'code', 'title'];
 }
 
 /** Placeholders a chapter-index template may use; filled by sourceRenderChapterIndexTemplate(). */
@@ -147,9 +147,18 @@ function urlPatternProve(array $entry, array $tests, ?callable $contains = null,
     $result['proven_chapters'] = array_keys($chapters);
 
     // A page that "displays" a section no code has is echoing the address, not showing law.
-    $section = $built[0]['section'];
-    $fake = urlPatternFakeSection($section);
-    $fakeUrl = $fake === '' ? '' : sourceRenderOfficialUrlTemplate($template, str_replace($section, $fake, (string)$tests[0]['citation']));
+    // Any test whose number has a shape to imitate will do: Maine's held-out "13-B § 605" has none, "33 § 1603-102" has.
+    $fake = '';
+    $fakeUrl = '';
+    $fakeFrom = 0;
+    foreach ($built as $i => $b) {
+        $fake = urlPatternFakeSection($b['section']);
+        $fakeUrl = $fake === '' ? '' : sourceRenderOfficialUrlTemplate($template, str_replace($b['section'], $fake, (string)$tests[$i]['citation']));
+        if ($fakeUrl !== '') {
+            $fakeFrom = $i;
+            break;
+        }
+    }
     if ($fakeUrl === '') {
         $result['reasons'][] = 'No made-up section could be built to check the pattern against.';
         return $result;
@@ -164,7 +173,7 @@ function urlPatternProve(array $entry, array $tests, ?callable $contains = null,
             $listing = sourceParseChapterIndexSections($read((string)preg_replace('/#.*$/', '', $b['url'])), sourceSectionChapter($b['section']), false);
             if (
                 sourceSectionExistenceInIndex($listing, $b['section']) !== 'exists'
-                || ($i === 0 && sourceSectionExistenceInIndex($listing, $fake) !== 'absent')
+                || ($i === $fakeFrom && sourceSectionExistenceInIndex($listing, $fake) !== 'absent')
             ) {
                 $allWide = false;
                 break;
@@ -181,7 +190,7 @@ function urlPatternProve(array $entry, array $tests, ?callable $contains = null,
             $listing = $indexUrl === '' ? [] : sourceParseChapterIndexSections($read($indexUrl), sourceSectionChapter($b['section']), false);
             if (
                 sourceSectionExistenceInIndex($listing, $b['section']) !== 'exists'
-                || ($i === 0 && sourceSectionExistenceInIndex($listing, $fake) !== 'absent')
+                || ($i === $fakeFrom && sourceSectionExistenceInIndex($listing, $fake) !== 'absent')
             ) {
                 $indexOk = false;
                 $result['reasons'][] = 'The chapter index did not list ' . $b['section'] . ', so it is not used.';

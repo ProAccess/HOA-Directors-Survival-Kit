@@ -79,6 +79,8 @@
                     "checked_at": "2026-10-13T11:23:55-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -230,6 +232,8 @@
                     "checked_at": "2026-10-13T11:23:56-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: Minn. Stat. \u00a7 515B.3-1151 (Assessments for Common Expenses; CIC created on or after August 1, 2010). Minn. Stat. \u00a7 515B.3-115 is the parallel section for CICs created before that date..",
             "admission_rejected_at": "2026-09-30T21:44:36-07:00",
             "admission_rejected_by": "auto_repair",
@@ -324,6 +328,8 @@
                     "checked_at": "2026-10-13T11:23:56-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: Minn. Stat. \u00a7 515B.3-1151(c) (Minnesota Common Interest Ownership Act, assessments for common expenses, CIC created on or after Aug. 1, 2010).",
             "admission_rejected_at": "2026-09-30T21:45:33-07:00",
             "admission_rejected_by": "auto_repair",
@@ -420,6 +426,8 @@
                     "checked_at": "2026-10-13T11:23:56-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -583,6 +591,8 @@
                     "checked_at": "2026-10-13T11:23:56-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -696,6 +706,8 @@
                     "checked_at": "2026-10-13T11:23:57-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: Minn. Stat. \u00a7 515B.3-118 (Association Records), Minnesota Common Interest Ownership Act.",
             "admission_rejected_at": "2026-09-30T22:01:41-07:00",
             "admission_rejected_by": "auto_repair",
@@ -786,6 +798,8 @@
                     "checked_at": "2026-10-13T11:23:57-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: Minn. Stat. \u00a7 515B.3-110(c) (Minnesota Common Interest Ownership Act \u2013 Voting; Proxies).",
             "admission_rejected_at": "2026-09-30T22:02:07-07:00",
             "admission_rejected_by": "auto_repair",
@@ -947,6 +961,8 @@
                     "checked_at": "2026-10-13T11:23:57-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This source was filed under subjects its own text had never been checked against. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: Minn. Stat \u00a7 515B.3-103. No cited section addresses meetings/executive_session, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-30T21:44:00-07:00",
             "admission_rejected_by": "auto_split",
@@ -1037,6 +1053,8 @@
                     "checked_at": "2026-10-13T11:23:58-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: Minn. Stat. \u00a7 515B.3-109 (Quorums), Minnesota Common Interest Ownership Act.",
             "admission_rejected_at": "2026-09-30T22:02:19-07:00",
             "admission_rejected_by": "auto_repair",
@@ -1134,6 +1152,8 @@
                     "checked_at": "2026-10-13T11:23:58-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. A replacement search was run for this subject and confirmed nothing, so the source was rejected rather than left standing as authority.",
             "admission_rejected_at": "2026-09-30T22:02:44-07:00",
             "admission_rejected_by": "auto_repair",
@@ -1341,6 +1361,8 @@
                     "checked_at": "2026-10-13T11:23:58-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1456,6 +1478,8 @@
                     "checked_at": "2026-10-13T11:23:59-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: Minn. Stat \u00a7 317A.251. Not carried over: Minn. Stat \u00a7 515B.3-103 (no page could be found that displays it).",
             "admission_rejected_at": "2026-09-30T21:29:34-07:00",
             "admission_rejected_by": "auto_split",
@@ -1548,6 +1572,8 @@
                     "checked_at": "2026-10-13T11:23:59-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: Minn. Stat \u00a7 515B.3-103. Not carried over: Minn. Stat \u00a7 317A.251 (no page could be found that displays it).",
             "admission_rejected_at": "2026-09-30T21:34:05-07:00",
             "admission_rejected_by": "auto_split",
@@ -1639,6 +1665,8 @@
                     "checked_at": "2026-10-13T11:23:59-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: Minn. Stat. \u00a7 515B.3-103(g) (Minnesota Common Interest Ownership Act).",
             "admission_rejected_at": "2026-09-30T22:04:20-07:00",
             "admission_rejected_by": "auto_repair",
@@ -1769,6 +1797,8 @@
                     "checked_at": "2026-10-13T11:23:59-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: Minn. Stat. \u00a7 515B.3-118 (Association Records), Minnesota Common Interest Ownership Act.",
             "admission_rejected_at": "2026-09-30T22:01:41-07:00",
             "admission_rejected_by": "auto_repair",
@@ -1866,6 +1896,8 @@
                     "checked_at": "2026-10-13T11:24:00-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1984,6 +2016,8 @@
                     "checked_at": "2026-10-13T11:24:01-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2146,6 +2180,8 @@
                     "checked_at": "2026-10-13T11:24:01-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2266,6 +2302,8 @@
                     "checked_at": "2026-10-13T11:24:01-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2406,6 +2444,8 @@
                     "checked_at": "2026-10-13T11:24:01-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: Minn. Stat. \u00a7 515B.3-103 (Board of Directors, Officers and Declarant Control), subsections (b) and (e)(1).",
             "admission_rejected_at": "2026-09-30T22:06:35-07:00",
             "admission_rejected_by": "auto_repair",
@@ -2507,6 +2547,8 @@
                     "checked_at": "2026-10-13T11:24:01-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2665,6 +2707,8 @@
                     "checked_at": "2026-10-13T11:24:02-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2784,6 +2828,8 @@
                     "checked_at": "2026-10-13T11:24:03-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2912,6 +2958,8 @@
                     "checked_at": "2026-10-13T11:24:03-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2957,8 +3005,10 @@
         },
         {
             "citation": "Minn. Stat. \u00a7 515B.3-1151 (Assessments for common expenses; CIC created on or after August 1, 2010), Minnesota Common Interest Ownership Act",
-            "url": "https://www.revisor.mn.gov/statutes/cite/515B.3-115",
-            "last_change_check": "2026-10-13T11:09:26-07:00",
+            "url": "https://www.revisor.mn.gov/statutes/cite/515B.3-1151",
+            "last_verified": "",
+            "last_change_check": "2026-10-13T11:49:45-07:00",
+            "last_verified_method": "",
             "content_hash": "95f7d1499653fbf6b20627f3de6ea551dd4ff120918843b24afcb28212966b65",
             "notes": "515B.3-1151 is the section for common interest communities created on or after Aug 1, 2010. Subsection (a) requires the association to approve an annual budget (the budget must include operating expenses and replacement reserves), and the section covers levying assessments and special assessments. For communities created before Aug 1, 2010, the parallel section is 515B.3-115 (https://www.revisor.mn.gov/statutes/cite/515B.3-115). In the text I retrieved, I saw no cap on percentage increases and no owner-vote or ratification trigger for the regular annual budget. The revisor page carries a banner saying the section 'has been amended by Chapter 82, Section 8' (2026 session law), and the same banner appears on 515B.3-115. The codified text I could see is the 2025 version. A 2025 bill summary (SF 1750) described proposals for budget copies to owners before the annual meeting and a limit on increases. I did not confirm that the 2026 amendment contains those provisions or when it takes effect, so check the amended text and its effective date. I did not retrieve the full subsection text from the revisor page; the quoted subsection content came from search excerpts.",
             "topic_keys": [
@@ -2982,7 +3032,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T23:00:49-07:00",
                         "verified_url": "https://www.revisor.mn.gov/statutes/cite/515B.3-115",
-                        "content_hash": "95f7d1499653fbf6b20627f3de6ea551dd4ff120918843b24afcb28212966b65",
+                        "content_hash": "15d8fc966a2377473bca744ffe2f08940b24a4c142ff9daaf62ca2bfdac25068",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "Minn. Stat. \u00a7 515B.3-1151 (Assessments for common expenses; CIC created on or after August 1, 2010), Minnesota Common Interest Ownership Act",
@@ -2992,10 +3042,18 @@
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 3999,
-                        "excerpt_opening": "515B.3-1151 2025 Minnesota Statutes Authenticate PDF Resources Search Minnesota Statutes About Minnesota Statutes 2025 Statutes New, Amended or Repealed 2025 Table of Chapters 2025 Statutes Topics (Index) Chapter 515B Table of Sections Full Chapter Text Version List Section 515B.3-115 Version List Recent History 2026 515B.3-115 Amended 2026 c 82 s 7 2023 515B.3-115 Amended 2023 c 57 art 5 s 13 201",
+                        "excerpt_opening": "515B.3-1151 ASSESSMENTS FOR COMMON EXPENSES; CIC CREATED ON OR AFTER AUGUST 1, 2010. (a) The association shall approve an annual budget of common expenses at or prior to the conveyance of the first unit in the common interest community to a purchaser and annually thereafter. The annual budget shall include all customary and necessary operating expenses and replacement reserves for the common inter",
                         "topic_match": "uncertain",
                         "topic_match_reason": "",
-                        "last_change_check": "2026-10-13T11:09:26-07:00"
+                        "last_change_check": "2026-10-13T11:49:45-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "excerpt_url": "https://www.revisor.mn.gov/statutes/cite/515B.3-1151",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:49:45-07:00",
+                            "from_method": "code",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "95f7d1499653fbf6b20627f3de6ea551dd4ff120918843b24afcb28212966b65"
+                        }
                     },
                     "candidates": [
                         {
@@ -3029,17 +3087,10 @@
                     ]
                 }
             },
-            "link_status": "unreadable_content",
-            "link_status_detail": "The page is online and answers normally, but no text could be extracted from it, even on a second attempt with more time.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
-            "link_content_hash": "95f7d1499653fbf6b20627f3de6ea551dd4ff120918843b24afcb28212966b65",
-            "link_url_status": {
-                "https://www.revisor.mn.gov/statutes/cite/515B.3-115": {
-                    "status": "unreadable_content",
-                    "detail": "The page is online and answers normally, but no text could be extracted from it, even on a second attempt with more time.",
-                    "checked_at": "2026-10-13T11:24:04-07:00"
-                }
-            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-13T11:49:45-07:00",
+            "link_content_hash": "15d8fc966a2377473bca744ffe2f08940b24a4c142ff9daaf62ca2bfdac25068",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. A replacement search was run for this subject and confirmed nothing, so the source was rejected rather than left standing as authority.",
             "admission_rejected_at": "2026-09-30T23:06:37-07:00",
             "admission_rejected_by": "auto_repair",
@@ -3064,42 +3115,40 @@
             "folded_into": null,
             "authority_tier": "official",
             "excerpt_anchors": {
-                "https://www.revisor.mn.gov/statutes/cite/515B.3-115": {
+                "https://www.revisor.mn.gov/statutes/cite/515B.3-1151": {
                     "515B.3-1151": {
                         "version": 1,
                         "token": "515B.3-1151",
                         "model": "claude-haiku-5",
-                        "at": "2026-10-13T11:15:06-07:00",
-                        "page_kind": "other",
-                        "version_note": "The page prints only Minn. Stat. \u00a7 515B.3-115 (for common interest communities created before August 1, 2010). The cited \u00a7 515B.3-1151 is listed only as a navigation link, so no version of it appears.",
-                        "notes": "The cited section 515B.3-1151 does not appear with its own text; the page prints the different section 515B.3-115 instead.",
-                        "status": "not_found",
-                        "retry_after": "2027-01-11T10:15:03-08:00",
-                        "disputes_code": true
+                        "at": "2026-10-13T11:49:45-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "The page prints one text of the section, with a history ending in 2023 c 57 art 5 s 14. The version list also shows 2026 amendments (c 61 s 27 and c 82 s 8) but does not print their text, and the page says to see session law sections for effective dates, so I cannot confirm whether those amendments ",
+                        "notes": "The printed text is the full operative text of Minn. Stat. \u00a7 515B.3-1151, from its heading through subsection (k), before the History note.",
+                        "status": "located",
+                        "start_quote": "515B.3-1151 ASSESSMENTS FOR COMMON EXPENSES; CIC CREATED ON OR AFTER AUGUST 1, 2010.",
+                        "end_quote": "This section applies only to common interest communities created on or after August 1, 2010."
                     }
                 }
             },
-            "reader_flip": {
-                "at": "2026-10-13T11:21:32-07:00",
-                "host": "www.revisor.mn.gov",
-                "status": "unreadable_content",
-                "detail": "The page is online and answers normally, but no text could be extracted from it, even on a second attempt with more time.",
-                "prior": {
-                    "link_status": "ok",
-                    "link_status_detail": "Cited section is still displayed on this page.",
-                    "link_checked_at": "2026-10-13T11:09:26-07:00",
-                    "link_url_status": {
-                        "https://www.revisor.mn.gov/statutes/cite/515B.3-115": {
-                            "status": "ok",
-                            "detail": "Cited section is still displayed on this page.",
-                            "checked_at": "2026-10-13T11:15:06-07:00"
-                        }
-                    },
-                    "link_content_hash": "95f7d1499653fbf6b20627f3de6ea551dd4ff120918843b24afcb28212966b65",
-                    "last_verified": "2026-10-12T11:39:19-07:00",
-                    "last_verified_method": "ai",
-                    "citation": "Minn. Stat. \u00a7 515B.3-1151 (Assessments for common expenses; CIC created on or after August 1, 2010), Minnesota Common Interest Ownership Act"
+            "replaced_urls": [
+                {
+                    "url": "https://www.revisor.mn.gov/statutes/cite/515B.3-115",
+                    "replaced_by": "https://www.revisor.mn.gov/statutes/cite/515B.3-1151",
+                    "at": "2026-10-13T11:49:41-07:00",
+                    "reason": "The AI excerpt reader found that this page does not hold 515B.3-1151: The cited section 515B.3-1151 does not appear with its own text; the page prints the different section 515B.3-115 instead."
                 }
+            ],
+            "link_url_status": {
+                "https://www.revisor.mn.gov/statutes/cite/515B.3-1151": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-13T11:49:45-07:00"
+                }
+            },
+            "official_upgrade": {
+                "pattern_on": "2026-10-11T21:32:49-07:00",
+                "free_checked_at": "2026-10-13T11:49:41-07:00",
+                "free_result": "upgraded"
             }
         },
         {
@@ -3182,6 +3231,8 @@
                     "checked_at": "2026-10-13T11:24:09-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3305,6 +3356,8 @@
                     "checked_at": "2026-10-13T11:24:09-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3420,6 +3473,8 @@
                     "checked_at": "2026-10-13T11:24:10-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: Minn. Stat. \u00a7 515B.3-109 (Quorums).",
             "admission_rejected_at": "2026-09-30T23:07:23-07:00",
             "admission_rejected_by": "auto_repair",
@@ -3518,6 +3573,8 @@
                     "checked_at": "2026-10-13T11:24:10-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3653,6 +3710,8 @@
                     "checked_at": "2026-10-13T11:24:10-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3787,6 +3846,8 @@
                     "checked_at": "2026-10-13T11:24:11-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3903,6 +3964,8 @@
                     "checked_at": "2026-10-13T11:24:11-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -4027,6 +4090,8 @@
                     "checked_at": "2026-10-13T11:24:12-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -4163,6 +4228,8 @@
                     "checked_at": "2026-10-13T11:24:13-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -4297,6 +4364,8 @@
                     "checked_at": "2026-10-13T11:24:13-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -4413,6 +4482,8 @@
                     "checked_at": "2026-10-13T11:24:14-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -4520,6 +4591,8 @@
                     "checked_at": "2026-10-13T11:24:14-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -4621,6 +4694,8 @@
                     "checked_at": "2026-10-13T11:24:14-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -4722,6 +4797,8 @@
                     "checked_at": "2026-10-13T11:24:15-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -4823,6 +4900,8 @@
                     "checked_at": "2026-10-13T11:24:15-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -4924,6 +5003,8 @@
                     "checked_at": "2026-10-13T11:24:15-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -5063,6 +5144,8 @@
                     "checked_at": "2026-10-13T11:24:15-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -5168,6 +5251,8 @@
                     "checked_at": "2026-10-13T11:24:15-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -5269,6 +5354,8 @@
                     "checked_at": "2026-10-13T11:24:15-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -5408,6 +5495,8 @@
                     "checked_at": "2026-10-13T11:24:15-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -5513,6 +5602,8 @@
                     "checked_at": "2026-10-13T11:24:15-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -5652,6 +5743,8 @@
                     "checked_at": "2026-10-13T11:24:15-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -5757,6 +5850,8 @@
                     "checked_at": "2026-10-13T11:24:16-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -5858,6 +5953,8 @@
                     "checked_at": "2026-10-13T11:24:16-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",

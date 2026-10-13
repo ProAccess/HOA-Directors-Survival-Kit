@@ -294,6 +294,90 @@ function sourceIntegrityPurgeSupersededRepairs(string $jKey, string $layer = 'sy
 }
 
 /**
+ * Records that a reviewer restored a source whose prior rejection was specifically for an
+ * unmatched citation. The citation hash makes the decision expire if the source is edited.
+ */
+function sourceIntegrityManualRestoreAcknowledgement(array $source, ?string $reviewedAt = null): ?array
+{
+    $rejectedCode = (string)($source['admission_rejected_code'] ?? '');
+    $rejectedReason = (string)($source['admission_rejected_reason'] ?? '');
+    if ($rejectedCode !== 'citation_unmatched'
+        && !str_contains(strtolower($rejectedReason), 'does not fall under any act')) {
+        return null;
+    }
+
+    $citation = trim((string)($source['citation'] ?? ''));
+    if ($citation === '') return null;
+
+    return [
+        'citation_sha256' => hash('sha256', $citation),
+        'reviewed_at' => $reviewedAt ?? date('c'),
+        'method' => 'manual_restore',
+    ];
+}
+
+/** Adds durable restore history and acknowledges only the exact restored citation's old finding. */
+function sourceIntegrityRecordManualRestore(array $before, array $after, ?string $restoredAt = null): array
+{
+    if ((string)($before['admission_status'] ?? '') !== 'rejected'
+        || (string)($after['admission_status'] ?? '') !== 'admitted'
+        || trim((string)($before['citation'] ?? '')) !== trim((string)($after['citation'] ?? ''))
+        || trim((string)($before['url'] ?? '')) !== trim((string)($after['url'] ?? ''))) {
+        return $after;
+    }
+
+    $restoredAt ??= date('c');
+    $after['admission_restored_at'] = $restoredAt;
+    $after['admission_restored_reason'] = 'Manually restored through the Sources review.';
+    $acknowledgement = sourceIntegrityManualRestoreAcknowledgement($after, $restoredAt);
+    if ($acknowledgement !== null) {
+        $acknowledgements = (array)($after['integrity_acknowledgements'] ?? []);
+        $acknowledgements['citation_unmatched'] = $acknowledgement;
+        $after['integrity_acknowledgements'] = $acknowledgements;
+    }
+    return $after;
+}
+
+/**
+ * Classifies an unmatched citation after checking any reviewer acknowledgement or completed repair.
+ *
+ * @return array{severity:string,code:string,detail:string,repair:string}
+ */
+function sourceIntegrityUnmatchedCitationFinding(array $source, string $citation): array
+{
+    $acknowledgement = (array)(($source['integrity_acknowledgements'] ?? [])['citation_unmatched'] ?? []);
+    $citationHash = hash('sha256', trim($citation));
+    if (($acknowledgement['method'] ?? '') === 'manual_restore'
+        && trim((string)($acknowledgement['reviewed_at'] ?? '')) !== ''
+        && hash_equals((string)($acknowledgement['citation_sha256'] ?? ''), $citationHash)) {
+        return [
+            'severity' => 'info',
+            'code' => 'citation_outside_recorded_acts',
+            'detail' => 'A reviewer restored this source after reviewing it. Its citation is outside the acts recorded for this state, but the source remains in use.',
+            'repair' => 'No action unless the source or this state\'s recorded acts change.',
+        ];
+    }
+
+    if (in_array((string)($source['repair_checked']['outcome'] ?? ''), ['replacements_share_defect', 'no_replacement_found'], true)) {
+        return [
+            'severity' => 'info',
+            'code' => 'citation_outside_recorded_acts',
+            'detail' => 'This citation is outside the acts recorded for this state, and a repair search found '
+                . ((string)$source['repair_checked']['outcome'] === 'no_replacement_found' ? 'nothing to replace it.' : 'only more law outside them.')
+                . ' That usually means an act that applies here is not recorded yet, rather than that this source is wrong.',
+            'repair' => 'No automated step. If this law governs associations here, it belongs among the state\'s recorded acts; until then this source stays in use.',
+        ];
+    }
+
+    return [
+        'severity' => 'review',
+        'code' => 'citation_unmatched',
+        'detail' => 'This citation does not fall under any act recorded for this state, so it may be the wrong body of law.',
+        'repair' => 'Search again for this subject; the current source is kept unless a verified replacement is found.',
+    ];
+}
+
+/**
  * Every defect found in one jurisdiction's stored sources.
  *
  * @return array<int,array{severity:string,code:string,topic_key:string,citation:string,url:string,detail:string,repair:string,source_index:int}>
@@ -505,23 +589,14 @@ function sourceIntegrityFindings(string $jKey, string $layer = 'system'): array
         // mismatches on 2026-09-20 were named bodies of guidance - CAI, UCIOA, general
         // nonprofit governance - being told they "may be the wrong body of law" for not
         // having a section number they were never going to have.
-        if ($reportsUnmatched && in_array((string)($source['repair_checked']['outcome'] ?? ''), ['replacements_share_defect', 'no_replacement_found'], true)) {
+        if ($reportsUnmatched) {
+            $finding = sourceIntegrityUnmatchedCitationFinding($source, $citation);
             $add(
-                'info',
-                'citation_outside_recorded_acts',
+                $finding['severity'],
+                $finding['code'],
                 implode(', ', $topicKeys),
-                'This citation is outside the acts recorded for this state, and a repair search found '
-                    . ((string)($source['repair_checked']['outcome'] ?? '') === 'no_replacement_found' ? 'nothing to replace it.' : 'only more law outside them.')
-                    . ' That usually means an act that applies here is not recorded yet, rather than that this source is wrong.',
-                'No automated step. If this law governs associations here, it belongs among the state\'s recorded acts; until then this source stays in use.'
-            );
-        } elseif ($reportsUnmatched) {
-            $add(
-                'review',
-                'citation_unmatched',
-                implode(', ', $topicKeys),
-                'This citation does not fall under any act recorded for this state, so it may be the wrong body of law.',
-                'Search again for this subject; the current source is kept unless a verified replacement is found.'
+                $finding['detail'],
+                $finding['repair']
             );
         }
 
@@ -620,7 +695,7 @@ function sourceIntegrityFindings(string $jKey, string $layer = 'system'): array
                 '',
                 'The AI excerpt reader judged that this page is ' . $kind . ', not the text of § ' . $dispute['token']
                     . ($dispute['notes'] !== '' ? ' (' . rtrim($dispute['notes'], '.') . ')' : '') . '. The code\'s reader found the section number on it, so the source is still in use.',
-                'Open \'Show me\'. If the page does print the section\'s own words, click \'Keep this source\'. If it only explains or cites the law, use Review to replace or reject the source, or run \'New Search for Official Sources\' for its subjects.'
+                'Check Source Health\'s automatic fixes move a disputed source to the state\'s own page when the AI reader finds the section there; this one remains because no such page was found or confirmed. Open \'Show me\'. If the page does print the section\'s own words, click \'Keep this source\'. If it only explains or cites the law, use Review to replace or reject the source, or run \'New Search for Official Sources\' for its subjects.'
             );
         }
     }

@@ -127,6 +127,8 @@
                     "checked_at": "2026-10-13T11:21:52-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This source was filed under subjects its own text had never been checked against. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: 25 Del. C \u00a7 81-320. No cited section addresses architectural/appeal_rights, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-30T10:23:01-07:00",
             "admission_rejected_by": "auto_split",
@@ -225,6 +227,8 @@
                     "checked_at": "2026-10-13T11:21:53-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -390,6 +394,8 @@
                     "checked_at": "2026-10-02T17:05:47-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -509,6 +515,8 @@
                     "checked_at": "2026-10-05T13:16:57-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -623,6 +631,8 @@
                     "checked_at": "2026-10-13T11:21:53-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -740,6 +750,8 @@
                     "checked_at": "2026-10-13T11:21:54-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -855,6 +867,8 @@
                     "checked_at": "2026-10-13T11:21:54-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1010,6 +1024,8 @@
                     "checked_at": "2026-10-13T11:21:54-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1188,6 +1204,8 @@
                     "checked_at": "2026-10-13T11:21:54-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1308,6 +1326,8 @@
                     "checked_at": "2026-10-13T11:21:54-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1418,6 +1438,8 @@
                     "checked_at": "2026-10-13T11:21:54-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1610,6 +1632,8 @@
                     "checked_at": "2026-10-02T17:05:48-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1725,6 +1749,8 @@
                     "checked_at": "2026-10-13T11:21:54-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1835,6 +1861,8 @@
                     "checked_at": "2026-10-13T11:21:54-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1951,6 +1979,8 @@
                     "checked_at": "2026-10-13T11:21:54-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2068,6 +2098,8 @@
                     "checked_at": "2026-10-13T11:21:54-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2107,9 +2139,9 @@
         },
         {
             "citation": "25 Del. C. \u00a7 81-303(a) (Delaware Uniform Common Interest Ownership Act), Executive board members and officers",
-            "url": "https://legis.delaware.gov/json/BillDetail/GenerateHtmlDocumentEngrossment?engrossmentId=24229&amp=&docTypeId=6",
+            "url": "https://delcode.delaware.gov/title25/c081/sc03",
             "last_verified": "2026-10-12T11:28:43-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-13T11:50:14-07:00",
             "last_verified_method": "ai",
             "content_hash": "3e8d537fc1cdb50e5c4aa59441af3db25364eeeb000bf97913b14db07d8438ad",
             "notes": "I could not retrieve the official Delaware Code site (delcode.delaware.gov). The URLs above are Justia, a code publisher, and the 2025 version is the one I treated as current. Section 81-303(a) says officers and executive board members must exercise the degree of care and loyalty that Delaware law requires of a corporate officer or director. It also says these standards apply whatever legal form the association takes. The section does not itself say that board members must investigate or make informed decisions, and it has no reliance-on-experts or reports language. The investigation and informed-decision duty therefore comes only indirectly, through the incorporated Delaware corporate-law standard of care. I did not retrieve the Delaware General Corporation Law or nonprofit corporation provisions, so I cannot confirm their text. The Justia page for the 2019 version had a different subsection (a). It distinguished declarant-appointed board members from those not appointed by the declarant, and it referred to nonprofit-corporation standards for the latter.",
@@ -2135,7 +2167,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T10:18:40-07:00",
                         "verified_url": "https://legis.delaware.gov/json/BillDetail/GenerateHtmlDocumentEngrossment?engrossmentId=24229&amp=&docTypeId=6",
-                        "content_hash": "3e8d537fc1cdb50e5c4aa59441af3db25364eeeb000bf97913b14db07d8438ad",
+                        "content_hash": "cda8b025041ba41a8c370f3a61aabf80637a7134e290e2cbdf93ef9870ec58cf",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "25 Del. C. \u00a7 81-303(a) (Delaware Uniform Common Interest Ownership Act), Executive board members and officers",
@@ -2144,11 +2176,19 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 3996,
-                        "excerpt_opening": "\u00a7 81-303. Executive board members and officers . (a) The declaration must create an executive board. Except as provided in the declaration, the bylaws, subsection (b) of this section, or other provisions of this chapter, the executive board may act in all instances on behalf of the association. In the performance of their duties, officers and members of the executive board appointed by the declara",
+                        "excerpt_chars": 3999,
+                        "excerpt_opening": "81-303. Executive board members and officers. (a) The declaration must create an executive board. Except as provided in the declaration, the bylaws, subsection (b) of this section, or other provisions of this chapter, the executive board may act in all instances on behalf of the association. In the performance of their duties, officers and members of the executive board shall exercise the degree o",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 81-303(a) requires executive board members and officers to exercise the degree of care and loyalty of corporate or nonprofit directors under Delaware law. That standard of care implicitly includes duties of investigation and informed decision-making, though the text does not use those words.",
-                        "last_change_check": "2026-10-13T11:21:32-07:00"
+                        "last_change_check": "2026-10-13T11:50:14-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "excerpt_url": "https://delcode.delaware.gov/title25/c081/sc03",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:50:14-07:00",
+                            "from_method": "code",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "3e8d537fc1cdb50e5c4aa59441af3db25364eeeb000bf97913b14db07d8438ad"
+                        }
                     },
                     "candidates": [
                         {
@@ -2173,7 +2213,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T10:19:49-07:00",
                         "verified_url": "https://legis.delaware.gov/json/BillDetail/GenerateHtmlDocumentEngrossment?engrossmentId=24229&amp=&docTypeId=6",
-                        "content_hash": "3e8d537fc1cdb50e5c4aa59441af3db25364eeeb000bf97913b14db07d8438ad",
+                        "content_hash": "cda8b025041ba41a8c370f3a61aabf80637a7134e290e2cbdf93ef9870ec58cf",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "25 Del. C. \u00a7 81-303(a) (Delaware Uniform Common Interest Ownership Act) \u2013 Executive board members and officers",
@@ -2182,11 +2222,19 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 3996,
-                        "excerpt_opening": "\u00a7 81-303. Executive board members and officers . (a) The declaration must create an executive board. Except as provided in the declaration, the bylaws, subsection (b) of this section, or other provisions of this chapter, the executive board may act in all instances on behalf of the association. In the performance of their duties, officers and members of the executive board appointed by the declara",
+                        "excerpt_chars": 3999,
+                        "excerpt_opening": "81-303. Executive board members and officers. (a) The declaration must create an executive board. Except as provided in the declaration, the bylaws, subsection (b) of this section, or other provisions of this chapter, the executive board may act in all instances on behalf of the association. In the performance of their duties, officers and members of the executive board shall exercise the degree o",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 81-303(a) sets the standard of care and loyalty for executive board members and officers, tying it to Delaware corporate and nonprofit corporation officers and directors. This directly addresses the director duty of care standard.",
-                        "last_change_check": "2026-10-13T11:21:32-07:00"
+                        "last_change_check": "2026-10-13T11:50:14-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "excerpt_url": "https://delcode.delaware.gov/title25/c081/sc03",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:50:14-07:00",
+                            "from_method": "code",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "3e8d537fc1cdb50e5c4aa59441af3db25364eeeb000bf97913b14db07d8438ad"
+                        }
                     },
                     "candidates": [
                         {
@@ -2208,15 +2256,8 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
-            "link_content_hash": "3e8d537fc1cdb50e5c4aa59441af3db25364eeeb000bf97913b14db07d8438ad",
-            "link_url_status": {
-                "https://legis.delaware.gov/json/BillDetail/GenerateHtmlDocumentEngrossment?engrossmentId=24229&amp=&docTypeId=6": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:21:56-07:00"
-                }
-            },
+            "link_checked_at": "2026-10-13T11:50:14-07:00",
+            "link_content_hash": "cda8b025041ba41a8c370f3a61aabf80637a7134e290e2cbdf93ef9870ec58cf",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2241,27 +2282,47 @@
             "folded_into": null,
             "authority_tier": "official",
             "excerpt_anchors": {
-                "https://legis.delaware.gov/json/BillDetail/GenerateHtmlDocumentEngrossment?engrossmentId=24229&amp=&docTypeId=6": {
+                "https://delcode.delaware.gov/title25/c081/sc03": {
                     "81-303": {
                         "version": 1,
                         "token": "81-303",
                         "model": "claude-haiku-5",
-                        "at": "2026-10-13T11:10:43-07:00",
-                        "page_kind": "other",
-                        "version_note": "The page is House Bill 112 as amended, which proposes changes to \u00a7 81-303(a) in strike-through and underline markup. It does not print the codified section's operative text in force on October 13, 2026.",
-                        "notes": "The page shows only a bill's proposed amendment to \u00a7 81-303(a), with deletions and insertions mixed together, so it is not the section's own text.",
-                        "status": "not_found",
-                        "retry_after": "2027-01-11T10:10:40-08:00",
-                        "disputes_code": true
+                        "at": "2026-10-13T11:50:14-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 81-303 is printed on the page, so it is treated as the version in force on October 13, 2026.",
+                        "notes": "The page prints the full text of \u00a7 81-303 with its subsections (a) through (g), followed by the session-law history note.",
+                        "status": "located",
+                        "start_quote": "81-303. Executive board members and officers. (a) The declaration must create an executive board.",
+                        "end_quote": "by a certified public accountant that is not an affiliate of declarant."
                     }
                 }
+            },
+            "replaced_urls": [
+                {
+                    "url": "https://legis.delaware.gov/json/BillDetail/GenerateHtmlDocumentEngrossment?engrossmentId=24229&amp=&docTypeId=6",
+                    "replaced_by": "https://delcode.delaware.gov/title25/c081/sc03",
+                    "at": "2026-10-13T11:50:10-07:00",
+                    "reason": "The AI excerpt reader found that this page does not hold 81-303: The page shows only a bill's proposed amendment to \u00a7 81-303(a), with deletions and insertions mixed together, so it is not the section's own text."
+                }
+            ],
+            "link_url_status": {
+                "https://delcode.delaware.gov/title25/c081/sc03": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-13T11:50:14-07:00"
+                }
+            },
+            "official_upgrade": {
+                "pattern_on": "2026-10-02T18:13:33-07:00",
+                "free_checked_at": "2026-10-13T11:50:10-07:00",
+                "free_result": "upgraded"
             }
         },
         {
             "citation": "25 Del. C. \u00a7 81-303 (Delaware Uniform Common Interest Ownership Act) \u2013 Executive board members and officers",
-            "url": "https://legis.delaware.gov/json/BillDetail/GenerateHtmlDocumentEngrossment?engrossmentId=24229&docTypeId=6",
+            "url": "https://delcode.delaware.gov/title25/c081/sc03",
             "last_verified": "2026-10-12T11:28:43-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-13T11:50:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "3e8d537fc1cdb50e5c4aa59441af3db25364eeeb000bf97913b14db07d8438ad",
             "notes": "I could not retrieve the official delcode.delaware.gov page. The URL is Justia's 2025 reproduction of the section. The section requires officers and executive board members to exercise the degree of care and loyalty owed by an officer or director of a Delaware corporation. The 2012 and 2019 Justia versions and the Attorney General's compiled PDF add a nonprofit-corporation standard for non-declarant-appointed members. The 2025 page I retrieved shows a single standard, and I did not check the current official text to confirm the change. The section says the standards apply whatever legal form the association takes. It has no specific conflict-of-interest disclosure, recusal or self-dealing provisions. Those rules are not in the pages I retrieved, because the section incorporates Delaware corporate and nonprofit-corporation law for them. The section applies to common interest communities subject to the Delaware UCIOA. I did not check whether other associations are covered.",
@@ -2286,7 +2347,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T10:19:00-07:00",
                         "verified_url": "https://legis.delaware.gov/json/BillDetail/GenerateHtmlDocumentEngrossment?engrossmentId=24229&docTypeId=6",
-                        "content_hash": "3e8d537fc1cdb50e5c4aa59441af3db25364eeeb000bf97913b14db07d8438ad",
+                        "content_hash": "cda8b025041ba41a8c370f3a61aabf80637a7134e290e2cbdf93ef9870ec58cf",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "25 Del. C. \u00a7 81-303 (Delaware Uniform Common Interest Ownership Act) \u2013 Executive board members and officers",
@@ -2295,11 +2356,19 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 3996,
-                        "excerpt_opening": "\u00a7 81-303. Executive board members and officers . (a) The declaration must create an executive board. Except as provided in the declaration, the bylaws, subsection (b) of this section, or other provisions of this chapter, the executive board may act in all instances on behalf of the association. In the performance of their duties, officers and members of the executive board appointed by the declara",
+                        "excerpt_chars": 3999,
+                        "excerpt_opening": "81-303. Executive board members and officers. (a) The declaration must create an executive board. Except as provided in the declaration, the bylaws, subsection (b) of this section, or other provisions of this chapter, the executive board may act in all instances on behalf of the association. In the performance of their duties, officers and members of the executive board shall exercise the degree o",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 81-303(a) expressly imposes a standard of 'care and loyalty' on executive board members and officers, tied to Delaware corporate and nonprofit director standards. That is the duty of loyalty, which covers conflict-of-interest avoidance and self-dealing. The section does not list specific sel",
-                        "last_change_check": "2026-10-13T11:21:32-07:00"
+                        "last_change_check": "2026-10-13T11:50:19-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "excerpt_url": "https://delcode.delaware.gov/title25/c081/sc03",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:50:19-07:00",
+                            "from_method": "code",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "3e8d537fc1cdb50e5c4aa59441af3db25364eeeb000bf97913b14db07d8438ad"
+                        }
                     },
                     "candidates": [
                         {
@@ -2314,15 +2383,8 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
-            "link_content_hash": "3e8d537fc1cdb50e5c4aa59441af3db25364eeeb000bf97913b14db07d8438ad",
-            "link_url_status": {
-                "https://legis.delaware.gov/json/BillDetail/GenerateHtmlDocumentEngrossment?engrossmentId=24229&docTypeId=6": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:21:57-07:00"
-                }
-            },
+            "link_checked_at": "2026-10-13T11:50:19-07:00",
+            "link_content_hash": "cda8b025041ba41a8c370f3a61aabf80637a7134e290e2cbdf93ef9870ec58cf",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2343,20 +2405,40 @@
             "folded_into": null,
             "authority_tier": "official",
             "excerpt_anchors": {
-                "https://legis.delaware.gov/json/BillDetail/GenerateHtmlDocumentEngrossment?engrossmentId=24229&docTypeId=6": {
+                "https://delcode.delaware.gov/title25/c081/sc03": {
                     "81-303": {
                         "version": 1,
                         "token": "81-303",
                         "model": "claude-haiku-5",
-                        "at": "2026-10-13T11:10:47-07:00",
-                        "page_kind": "other",
-                        "version_note": "",
-                        "notes": "This page is an engrossed bill (HB 112) that only shows proposed amendments to fragments of \u00a7 81-303(a) and (c), not the section's full codified operative text.",
-                        "status": "not_found",
-                        "retry_after": "2027-01-11T10:10:44-08:00",
-                        "disputes_code": true
+                        "at": "2026-10-13T11:50:19-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 81-303 is printed on the page, so it is the version in force.",
+                        "notes": "The page prints the full operative text of \u00a7 81-303 across subsections (a) through (g), followed by its history note.",
+                        "status": "located",
+                        "start_quote": "81-303. Executive board members and officers. (a) The declaration must create an executive board.",
+                        "end_quote": "a certified public accountant that is not an affiliate of declarant."
                     }
                 }
+            },
+            "replaced_urls": [
+                {
+                    "url": "https://legis.delaware.gov/json/BillDetail/GenerateHtmlDocumentEngrossment?engrossmentId=24229&docTypeId=6",
+                    "replaced_by": "https://delcode.delaware.gov/title25/c081/sc03",
+                    "at": "2026-10-13T11:50:15-07:00",
+                    "reason": "The AI excerpt reader found that this page does not hold 81-303: This page is an engrossed bill (HB 112) that only shows proposed amendments to fragments of \u00a7 81-303(a) and (c), not the section's full codified operative text."
+                }
+            ],
+            "link_url_status": {
+                "https://delcode.delaware.gov/title25/c081/sc03": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-13T11:50:19-07:00"
+                }
+            },
+            "official_upgrade": {
+                "pattern_on": "2026-10-02T18:13:33-07:00",
+                "free_checked_at": "2026-10-13T11:50:15-07:00",
+                "free_result": "upgraded"
             }
         },
         {
@@ -2443,6 +2525,8 @@
                     "checked_at": "2026-10-05T13:16:58-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2563,6 +2647,8 @@
                     "checked_at": "2026-10-13T11:21:57-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2688,6 +2774,8 @@
                     "checked_at": "2026-10-13T11:21:57-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2810,6 +2898,8 @@
                     "checked_at": "2026-10-13T11:21:57-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2927,6 +3017,8 @@
                     "checked_at": "2026-10-13T11:21:57-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3028,6 +3120,8 @@
                     "checked_at": "2026-10-13T11:21:57-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3133,6 +3227,8 @@
                     "checked_at": "2026-10-13T11:21:57-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3310,6 +3406,8 @@
                     "checked_at": "2026-10-13T11:21:57-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3415,6 +3513,8 @@
                     "checked_at": "2026-10-13T11:21:57-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3516,6 +3616,8 @@
                     "checked_at": "2026-10-13T11:21:57-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",

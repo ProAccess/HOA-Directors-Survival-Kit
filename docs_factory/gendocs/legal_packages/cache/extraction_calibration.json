@@ -7740,50 +7740,6 @@
                     "output_tokens": 0,
                     "tokens_per_base_char": 0,
                     "duration_ms": 3,
-                    "at": "2026-10-11T16:17:10-07:00"
-                },
-                {
-                    "flow": "source_discovery",
-                    "attempt": 1,
-                    "ok": true,
-                    "truncated": false,
-                    "base_len": 187,
-                    "output_tokens": 0,
-                    "tokens_per_base_char": 0,
-                    "duration_ms": 3,
-                    "at": "2026-10-11T16:17:10-07:00"
-                },
-                {
-                    "flow": "source_discovery",
-                    "attempt": 1,
-                    "ok": false,
-                    "truncated": false,
-                    "base_len": 187,
-                    "output_tokens": 0,
-                    "tokens_per_base_char": 0,
-                    "duration_ms": 3,
-                    "at": "2026-10-11T16:17:32-07:00"
-                },
-                {
-                    "flow": "source_discovery",
-                    "attempt": 1,
-                    "ok": true,
-                    "truncated": false,
-                    "base_len": 187,
-                    "output_tokens": 0,
-                    "tokens_per_base_char": 0,
-                    "duration_ms": 2,
-                    "at": "2026-10-11T16:17:32-07:00"
-                },
-                {
-                    "flow": "source_discovery",
-                    "attempt": 1,
-                    "ok": false,
-                    "truncated": false,
-                    "base_len": 187,
-                    "output_tokens": 0,
-                    "tokens_per_base_char": 0,
-                    "duration_ms": 3,
                     "at": "2026-10-11T19:16:27-07:00"
                 },
                 {
@@ -8390,6 +8346,50 @@
                     "tokens_per_base_char": 0,
                     "duration_ms": 2,
                     "at": "2026-10-13T11:29:33-07:00"
+                },
+                {
+                    "flow": "source_discovery",
+                    "attempt": 1,
+                    "ok": false,
+                    "truncated": false,
+                    "base_len": 187,
+                    "output_tokens": 0,
+                    "tokens_per_base_char": 0,
+                    "duration_ms": 3,
+                    "at": "2026-10-13T11:48:30-07:00"
+                },
+                {
+                    "flow": "source_discovery",
+                    "attempt": 1,
+                    "ok": true,
+                    "truncated": false,
+                    "base_len": 187,
+                    "output_tokens": 0,
+                    "tokens_per_base_char": 0,
+                    "duration_ms": 2,
+                    "at": "2026-10-13T11:48:30-07:00"
+                },
+                {
+                    "flow": "source_discovery",
+                    "attempt": 1,
+                    "ok": false,
+                    "truncated": false,
+                    "base_len": 187,
+                    "output_tokens": 0,
+                    "tokens_per_base_char": 0,
+                    "duration_ms": 3,
+                    "at": "2026-10-13T11:53:41-07:00"
+                },
+                {
+                    "flow": "source_discovery",
+                    "attempt": 1,
+                    "ok": true,
+                    "truncated": false,
+                    "base_len": 187,
+                    "output_tokens": 0,
+                    "tokens_per_base_char": 0,
+                    "duration_ms": 2,
+                    "at": "2026-10-13T11:53:41-07:00"
                 }
             ]
         },

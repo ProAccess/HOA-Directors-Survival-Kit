@@ -146,6 +146,34 @@ $check('a rejected source is never offered as a duplicate', count($groups) === 1
 @rmdir($dir);
 @rmdir(dirname($dir));
 
+$jKey = 'test/dupe_urls';
+$dir = systemBase() . '/jurisdictions/' . $jKey;
+@mkdir($dir, 0775, true);
+$sameSectionOne = 'https://alison.legislature.state.al.us/code-of-alabama?section=35-8A-302';
+$sameSectionTwo = 'https://law.onecle.com/alabama/title-35/35-8A-302.html';
+file_put_contents($dir . '/rules.json', json_encode(['sources' => [
+    ['citation' => 'Ala. Code § 35-8A-302', 'url' => $sameSectionOne, 'topic_keys' => ['corp_structure/quasi_government'], 'notes' => 'First note'],
+    ['citation' => "Ala. Code § 35-8A-302 (Powers of unit owners' association)", 'url' => $sameSectionTwo, 'topic_keys' => ['assessments/regular_assessment_procedures'], 'notes' => 'Second note'],
+    ['citation' => 'Ala. Code § 35-8A-302(a)(1)', 'url' => $sameSectionOne],
+    ['citation' => 'Ala. Code § 35-8A-302(a)(11)', 'url' => $sameSectionOne],
+    ['citation' => 'Another Code § 35-8A-302', 'url' => $sameSectionTwo],
+]]));
+$plan = sourceDuplicateConsolidationPlan($jKey, 'system');
+$records = $plan['duplicate_groups'][0]['records'] ?? [];
+$check('same primary section with different URLs is previewed for consolidation', count($plan['duplicate_groups']) === 1 && (int)$plan['records_to_remove'] === 1 && count($records) === 2, json_encode($plan['duplicate_groups']));
+$check('the preview exposes each source URL', ($records[0]['urls'][0] ?? '') === $sameSectionOne && ($records[1]['urls'][0] ?? '') === $sameSectionTwo, json_encode($records));
+$merged = applySourceDuplicateConsolidation($jKey, 'system');
+$after = loadRulesJson($jKey, 'system')['sources'] ?? [];
+$combined = $after[0] ?? [];
+$check('consolidation keeps both URLs and source details', !empty($merged['ok']) && count($after) === 4
+    && ($combined['url'] ?? '') === $sameSectionOne . '|' . $sameSectionTwo
+    && count($combined['consolidated_citations'] ?? []) === 2
+    && count($combined['consolidated_notes'] ?? []) === 2
+    && ($combined['topic_keys'] ?? []) === ['assessments/regular_assessment_procedures', 'corp_structure/quasi_government'], json_encode($combined));
+@unlink($dir . '/rules.json');
+@rmdir($dir);
+@rmdir(dirname($dir));
+
 
 echo "\nMichigan's own section number is not a second section\n";
 $check('MCL 559.206 (Sec. 106) is one section', sourceSplitPieces('us/mi', 'Michigan Condominium Act, 1978 PA 59, MCL 559.206 (Sec. 106), Default by co-owner; relief') === []);
