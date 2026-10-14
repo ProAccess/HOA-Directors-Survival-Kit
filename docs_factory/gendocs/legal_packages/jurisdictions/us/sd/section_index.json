@@ -3636,7 +3636,7 @@
         "https://sdlegislature.gov/api/Statutes/47-24.html": {
             "kind": "contents",
             "designation": "S.D. Codified Laws",
-            "read_at": "2026-10-11T21:56:01-07:00",
+            "read_at": "2026-10-14T12:04:55-07:00",
             "contents": {
                 "47-24-1": {
                     "title": "Books, records, minutes, and member lists",
@@ -4830,8 +4830,8 @@
                     "page": {
                         "contains": false,
                         "reason": "The cited section does not appear on this page as a locatable section heading.",
-                        "checked_at": "2026-10-11T21:56:01-07:00",
-                        "v": 2
+                        "checked_at": "2026-10-14T12:04:55-07:00",
+                        "v": 3
                     }
                 },
                 "47-24-3": {
@@ -4844,8 +4844,8 @@
                     "page": {
                         "contains": false,
                         "reason": "The cited section does not appear on this page as a locatable section heading.",
-                        "checked_at": "2026-10-11T21:56:01-07:00",
-                        "v": 2
+                        "checked_at": "2026-10-14T12:04:55-07:00",
+                        "v": 3
                     }
                 },
                 "47-24-4": {
@@ -4858,8 +4858,8 @@
                     "page": {
                         "contains": false,
                         "reason": "The cited section does not appear on this page as a locatable section heading.",
-                        "checked_at": "2026-10-11T21:56:01-07:00",
-                        "v": 2
+                        "checked_at": "2026-10-14T12:04:55-07:00",
+                        "v": 3
                     }
                 },
                 "47-24-5": {
@@ -4872,11 +4872,19 @@
                     "page": {
                         "contains": false,
                         "reason": "The cited section does not appear on this page as a locatable section heading.",
-                        "checked_at": "2026-10-11T21:56:02-07:00",
-                        "v": 2
+                        "checked_at": "2026-10-14T12:04:55-07:00",
+                        "v": 3
                     }
                 }
             }
+        },
+        "https://sdlegislature.gov/api/Statutes/47-23-9.html": {
+            "read_at": "2026-10-14T12:04:47-07:00",
+            "designation": "SDCL",
+            "sections": [],
+            "too_few": 0,
+            "contents_checked": true,
+            "reader": 2
         }
     }
 }

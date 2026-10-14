@@ -239,25 +239,27 @@
     },
     "us/wa": {
         "template": "https://app.leg.wa.gov/RCW/default.aspx?cite={section}",
-        "support": 10,
+        "support": 33,
         "method": "inferred_from_stored_official_urls",
-        "index_template": "https://app.leg.wa.gov/RCW/default.aspx?cite={parent}&full=true",
-        "ai_notes": "In these examples {chapter} is only the title number (64), so the real chapter is 64.90, which is {parent}. The chapter page at cite=64.90 shows a table of contents. Adding &full=true gives the chapter's full text, with every section from 64.90.010 onward. I searched for the plain chapter page but did not open its contents. I did retrieve the full=true&pdf=true version, which lists the sections, a",
+        "index_template": "https://app.leg.wa.gov/RCW/default.aspx?cite={parent}",
+        "ai_notes": "In every example, {parent} is the title.chapter pair (for example 64.90 or 64.38). The {chapter} piece is only the title number, so it can't be used here. I retrieved cite=64.90 and cite=64.38. Each returned the chapter's table of contents with its section numbers, so the index page lists the chapter's sections.",
         "human_confirmed": false,
         "proof": {
             "passed": true,
-            "reasons": [],
+            "reasons": [
+                "The chapter index did not list 64.34.308, so it is not used."
+            ],
             "tests": [
                 {
-                    "citation": "RCW 64.90.505 (Rules\u2014Notice)",
-                    "section": "64.90.505",
-                    "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.505",
+                    "citation": "RCW \u00a7 64.34.308",
+                    "section": "64.34.308",
+                    "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=64.34.308",
                     "passed": true
                 },
                 {
-                    "citation": "RCW 64.90.445(2)(a)-(b) (Meetings \u2013 board and committee meetings; executive sessions)",
-                    "section": "64.90.445",
-                    "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.445",
+                    "citation": "RCW 64.34.304(1)(k)",
+                    "section": "64.34.304",
+                    "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=64.34.304",
                     "passed": true
                 }
             ],
@@ -265,12 +267,12 @@
                 64
             ],
             "chapter_wide": false,
-            "index_passed": true,
-            "checked_at": "2026-09-29T14:20:24-07:00"
+            "index_passed": false,
+            "checked_at": "2026-10-14T12:15:18-07:00"
         },
         "attempt": {
-            "on": "2026-09-29T14:20:27-07:00",
-            "evidence": 28,
+            "on": "2026-10-14T12:15:18-07:00",
+            "evidence": 38,
             "ai_used": true
         }
     },
@@ -323,30 +325,24 @@
         "proof": {
             "passed": false,
             "reasons": [
-                "The pattern did not build a page displaying 16-6a-823 (https://le.utah.gov/xcode/Title16/Chapter8a/C16-8a_1800010118000101.pdf)."
+                "The pattern did not build a page displaying 57-8-57 (https://le.utah.gov/xcode/Title57/Chapter8a/C57-8a_1800010118000101.pdf)."
             ],
             "tests": [
                 {
-                    "citation": "Utah Code \u00a7 57-8a-217",
-                    "section": "57-8a-217",
+                    "citation": "Utah Code \u00a7 57-8-57 (Management committee meetings -- Open meetings)",
+                    "section": "57-8-57",
                     "url": "https://le.utah.gov/xcode/Title57/Chapter8a/C57-8a_1800010118000101.pdf",
-                    "passed": true
-                },
-                {
-                    "citation": "Utah Code \u00a7 16-6a-823 (Limitation of liability of directors)",
-                    "section": "16-6a-823",
-                    "url": "https://le.utah.gov/xcode/Title16/Chapter8a/C16-8a_1800010118000101.pdf",
                     "passed": false
                 }
             ],
             "proven_chapters": [],
             "chapter_wide": false,
             "index_passed": false,
-            "checked_at": "2026-09-24T18:45:13-07:00"
+            "checked_at": "2026-10-14T12:11:54-07:00"
         },
         "attempt": {
-            "on": "2026-09-24T18:45:47-07:00",
-            "evidence": 17,
+            "on": "2026-10-14T12:12:06-07:00",
+            "evidence": 25,
             "ai_used": true
         }
     },
@@ -529,6 +525,7 @@
         "template": "https://legislature.maine.gov/statutes/{title}/title{title}sec{section}.html",
         "support": 15,
         "method": "inferred_from_stored_official_urls",
+        "ai_notes": "Maine has chapter pages at /statutes/{title}/title{title}ch{chapter}sec0.html. One example is https://legislature.maine.gov/statutes/33/title33ch31sec0.html, which I found by search but did not open or check for completeness. The URL needs the title, and the allowed index placeholders ({chapter}, {chapter_padded3}, {parent}) don't include it. The chapter number (31 for sections 1603-xxx) also can'",
         "human_confirmed": false,
         "proof": {
             "passed": true,
@@ -550,12 +547,12 @@
             "proven_chapters": [],
             "chapter_wide": false,
             "index_passed": false,
-            "checked_at": "2026-10-13T11:45:31-07:00"
+            "checked_at": "2026-10-14T11:50:14-07:00"
         },
         "attempt": {
-            "on": "2026-10-13T11:45:33-07:00",
-            "evidence": 29,
-            "ai_used": false
+            "on": "2026-10-14T11:50:14-07:00",
+            "evidence": 24,
+            "ai_used": true
         }
     },
     "us/mn": {
@@ -966,6 +963,20 @@
         "attempt": {
             "on": "2026-10-11T21:36:40-07:00",
             "evidence": 16,
+            "ai_used": true
+        }
+    },
+    "us/md": {
+        "proof": {
+            "passed": false,
+            "reasons": [
+                "No consistent pattern could be inferred from the stored links."
+            ],
+            "checked_at": "2026-10-14T11:49:00-07:00"
+        },
+        "attempt": {
+            "on": "2026-10-14T11:49:00-07:00",
+            "evidence": 8,
             "ai_used": true
         }
     }

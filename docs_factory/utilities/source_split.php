@@ -24,24 +24,35 @@ require_once __DIR__ . '/citation_regimes.php';
 const SOURCE_SPLIT_VERSION = 1;
 
 /**
- * A citation's pieces, one per act (declared act, overlay, or else chapter), each with the code
- * designation it was cited under. Fewer than two pieces means not bundled, and returns none
- * unless $allowSingle asks for the single piece anyway.
+ * A citation's pieces, one per act (declared act, overlay, or else chapter), each with the one-section citation written
+ * for every section in it. Fewer than two pieces means not bundled, and returns none unless $allowSingle asks for the
+ * single piece anyway.
  *
- * @return array<int,array{act:string,citation:string,sections:string[]}>
+ * The sections are the ones screening reads (citationVerificationTokens()), so a chapter, an act's own number or a
+ * chapter-scoped state's form is never taken for a section. Each section's own citation is the AI's rewrite in the
+ * citation's style (aiCitationSectionCitations(), asked only when $ask) or else the code's "designation § section", and
+ * one is kept only if it reads back as that section under the same chapter and act (sourceSplitCitationKeepsSection()).
+ * A section with neither is listed in `unwritten`, still grouped so the source is known to need a split, and never
+ * written.
+ *
+ * @return array<int,array{act:string,citation:string,sections:string[],section_citations:array<string,string>,unwritten:string[]}>
  */
-function sourceSplitPieces(string $jKey, string $citation, bool $allowSingle = false): array
+function sourceSplitPieces(string $jKey, string $citation, bool $allowSingle = false, bool $ask = false): array
 {
+    $reviewed = array_map('strtolower', citationVerificationTokens($citation));
+    if (!$reviewed) return [];
     $clean = citationStripNonSectionNumbers($citation);
     $groups = [];
     $designation = '';
+    $proposals = null;
 
     foreach (preg_split('/\s*;\s*/', $clean) ?: [] as $clause) {
         $clause = trim((string)preg_replace('/^(?:see\s+also|see|and|also|cf\.)\s+/i', '', trim($clause)));
         // Michigan states a section twice, "MCL 559.206 (Sec. 106)": the second is the same section's number within its act, not another.
         $withoutActNumber = (string)preg_replace('/[\s,(]*\bSec(?:tion)?s?\.\s*\d+[A-Za-z]?\b\)?/i', '', $clause);
-        if (extractCitedSectionTokens($withoutActNumber)) $clause = $withoutActNumber;
-        $tokens = extractCitedSectionTokens($clause);
+        if (citationParsedTokens($withoutActNumber)) $clause = $withoutActNumber;
+        // Only sections the citation as a whole cites: an act's range or a section named in passing is not split out.
+        $tokens = array_values(array_filter(citationParsedTokens($clause), static fn($t): bool => in_array(strtolower((string)$t), $reviewed, true)));
         if (!$tokens) continue;
 
         // The code name sits before the first section mark, chapter or number in the clause.
@@ -58,24 +69,80 @@ function sourceSplitPieces(string $jKey, string $citation, bool $allowSingle = f
             // "ch. 209" and "tit. 10A" name a whole chapter or title, not a section.
             if (preg_match('/\b(?:ch(?:apter)?|tit(?:le)?)\.?\s*' . preg_quote($token, '/') . '\b/i', $clause)) continue;
             $mini = trim($designation . ' § ' . $token);
-            $acts = matchDeclaredRegimes($jKey, $mini);
-            $act = $acts[0] ?? ('chapter:' . citationRegimeKey($token, citationCodeName($mini)));
-            $groups[$act] ??= ['act' => $act, 'designation' => $designation, 'sections' => []];
-            if (!in_array($token, $groups[$act]['sections'], true)) $groups[$act]['sections'][] = $token;
+            $one = sourceSplitCitationKeepsSection($jKey, $citation, $mini, $token) ? $mini : '';
+            if ($one === '') {
+                $proposals ??= array_change_key_case(aiCitationSectionCitations($citation, $ask), CASE_LOWER);
+                $proposed = (string)($proposals[strtolower($token)] ?? '');
+                if ($proposed !== '' && sourceSplitCitationKeepsSection($jKey, $citation, $proposed, $token, $ask)) $one = $proposed;
+            }
+            $acts = matchDeclaredRegimes($jKey, $one !== '' ? $one : $mini);
+            $act = $acts[0] ?? ('chapter:' . citationRegimeKey($token, citationCodeName($one !== '' ? $one : $mini)));
+            $groups[$act] ??= ['act' => $act, 'sections' => [], 'section_citations' => [], 'unwritten' => []];
+            if (in_array($token, $groups[$act]['sections'], true)) continue;
+            $groups[$act]['sections'][] = $token;
+            if ($one !== '') $groups[$act]['section_citations'][$token] = $one;
+            else $groups[$act]['unwritten'][] = $token;
         }
+    }
+
+    // A section the citation cites that no clause offered (Illinois "605/12": a bare small number is not read as a section
+    // by the parser) is placed from the AI's own citation for it, or listed as unwritten.
+    $placed = [];
+    foreach ($groups as $group) foreach ($group['sections'] as $s) $placed[strtolower((string)$s)] = true;
+    foreach (citationVerificationTokens($citation) as $token) {
+        $token = (string)$token;
+        if (isset($placed[strtolower($token)])) continue;
+        $proposals ??= array_change_key_case(aiCitationSectionCitations($citation, $ask), CASE_LOWER);
+        $proposed = (string)($proposals[strtolower($token)] ?? '');
+        $one = $proposed !== '' && sourceSplitCitationKeepsSection($jKey, $citation, $proposed, $token, $ask) ? $proposed : '';
+        $acts = matchDeclaredRegimes($jKey, $one !== '' ? $one : $citation);
+        $act = $acts[0] ?? ('chapter:' . citationRegimeKey($token, citationCodeName($one !== '' ? $one : $citation)));
+        $groups[$act] ??= ['act' => $act, 'sections' => [], 'section_citations' => [], 'unwritten' => []];
+        $groups[$act]['sections'][] = $token;
+        if ($one !== '') $groups[$act]['section_citations'][$token] = $one;
+        else $groups[$act]['unwritten'][] = $token;
     }
 
     $pieces = [];
     foreach ($groups as $group) {
-        $sections = $group['sections'];
-        $mark = count($sections) > 1 ? '§§ ' : '§ ';
-        $pieces[] = [
-            'act' => $group['act'],
-            'citation' => trim($group['designation'] . ' ' . $mark . implode(', ', $sections)),
-            'sections' => $sections,
-        ];
+        $pieces[] = $group + ['citation' => implode('; ', $group['section_citations'] ?: $group['sections'])];
     }
     return (count($pieces) > 1 || ($allowSingle && $pieces)) ? $pieces : [];
+}
+
+/**
+ * Whether a one-section citation written for a split reads back as exactly that section, under the chapter and act the
+ * original cites it under. Screening, the AI excerpt reader and the official-page builders all read sections from the
+ * citation, so a citation that reads back as anything else would be a record for a different provision.
+ */
+function sourceSplitCitationKeepsSection(string $jKey, string $original, string $one, string $section, bool $ask = false): bool
+{
+    $lower = static fn(array $a): array => array_map(static fn($v): string => strtolower(trim((string)$v)), $a);
+    // The same reading screening will make of the new record: the parser's, reviewed by the AI where it has read it.
+    if ($ask && !citationParsedTokens($one)) aiCitationTokensEnsure($one);
+    if ($lower(citationVerificationTokens($one)) !== [strtolower($section)]) return false;
+
+    foreach (citationChapterSections($original, $jKey) as $entry) {
+        if (strtolower((string)$entry['token']) !== strtolower($section)) continue;
+        $kept = false;
+        foreach (citationChapterSections($one, $jKey) as $mine) {
+            if (strtolower((string)$mine['token']) === strtolower($section) && strtolower((string)$mine['chapter']) === strtolower((string)$entry['chapter'])) $kept = true;
+        }
+        if (!$kept) return false;
+    }
+
+    $acts = [];
+    foreach (citationParts($original, $jKey) as $part) {
+        $partSection = strtolower(trim((string)preg_replace('/\(.*$/s', '', (string)$part['section'])));
+        if ($part['act'] !== '' && $partSection === strtolower($section)) $acts[$part['act']] = true;
+    }
+    if ($acts) {
+        $mine = citationActs($one, $jKey);
+        $want = array_keys($acts);
+        sort($want);
+        if ($mine !== $want) return false;
+    }
+    return true;
 }
 
 /** Subjects a source is filed under, normalized. */
@@ -129,19 +196,27 @@ function sourceSplitPlan($client, string $jKey, array $source, ?callable $contai
 
     $citation = trim((string)($source['citation'] ?? ''));
     $topics = sourceSplitTopics($source);
-    $pieces = sourceSplitPieces($jKey, $citation, count($topics) > 1);
+    // The AI writes each section's own citation only in a real split (a client is given); tests and previews stay offline.
+    $pieces = sourceSplitPieces($jKey, $citation, count($topics) > 1, $client !== null);
     if (!$pieces) return ['pieces' => [], 'kept' => [], 'dropped' => [], 'uncovered' => [], 'verified_any' => false, 'unchanged' => false, 'reason' => 'This source neither bundles several acts nor is filed under several subjects.'];
 
     $definitions = [];
     foreach (sourceDiscoveryTopicDefinitions($topics) as $definition) $definitions[$definition['topic_key']] = $definition;
     $originalUrls = array_values(array_filter(array_map('trim', explode('|', (string)($source['url'] ?? '')))));
 
+    // A section whose own citation cannot be written would be lost from the split, so the source is left whole instead.
+    $unwritten = array_merge(...array_map(static fn(array $p): array => (array)($p['unwritten'] ?? []), $pieces));
+    if ($unwritten) {
+        return ['pieces' => $pieces, 'kept' => [], 'dropped' => [], 'uncovered' => [], 'verified_any' => false, 'unchanged' => false, 'unwritten' => $unwritten,
+            'reason' => 'A citation for ' . (count($unwritten) === 1 ? 'section ' . $unwritten[0] : 'sections ' . implode(', ', $unwritten)) . ' on its own could not be written and confirmed, so the source was left whole.'];
+    }
+
     foreach ($pieces as &$piece) {
-        $designation = trim((string)preg_replace('/\s*§§?.*$/u', '', $piece['citation']));
-        $piece['designation'] = $designation;
         $piece['found'] = [];
         foreach ($piece['sections'] as $section) {
-            $one = trim($designation . ' § ' . $section);
+            // A section whose own citation could not be written is never screened or kept (see sourceSplitPieces()).
+            $one = (string)($piece['section_citations'][$section] ?? '');
+            if ($one === '') continue;
             $candidates = array_values(array_unique(array_filter(array_merge([sourceOfficialUrlForSection($jKey, $one, (string)$section)], $originalUrls))));
             foreach ($candidates as $url) {
                 $check = $contains($url, $one);
@@ -162,8 +237,7 @@ function sourceSplitPlan($client, string $jKey, array $source, ?callable $contai
 
     $records = [];
     $add = static function (array $piece, array $sections, string $topicKey, array $fit) use (&$records): void {
-        $mark = count($sections) > 1 ? '§§ ' : '§ ';
-        $recordCitation = trim($piece['designation'] . ' ' . $mark . implode(', ', $sections));
+        $recordCitation = (string)$piece['section_citations'][$sections[0]];
         $first = $piece['found'][$sections[0]];
         $records[$recordCitation] ??= [
             'act' => $piece['act'],
@@ -197,11 +271,12 @@ function sourceSplitPlan($client, string $jKey, array $source, ?callable $contai
     foreach ($pieces as $piece) {
         foreach ($piece['sections'] as $section) {
             if (isset($keptSections[$piece['act'] . '|' . $section])) continue;
+            $written = (string)($piece['section_citations'][$section] ?? '');
             $dropped[] = [
-                'citation' => trim($piece['designation'] . ' § ' . $section),
+                'citation' => $written !== '' ? $written : $section,
                 'why' => isset($piece['found'][(string)$section])
                     ? 'its own text does not address ' . implode(', ', $topics)
-                    : 'no page could be found that displays it',
+                    : ($written === '' ? 'a citation for it on its own could not be written and confirmed' : 'no page could be found that displays it'),
             ];
         }
     }
@@ -243,6 +318,15 @@ function sourceSplitBundledSource($client, string $jKey, string $layer, int $ind
 
     $plan = sourceSplitPlan($client, $jKey, $source, $contains, $matches);
     if (!$plan['pieces']) return $none($plan['reason']);
+    if (!empty($plan['unwritten'])) {
+        // Settled once the AI has answered and its citations still did not read back; otherwise tried again next time.
+        $asked = is_array((aiCitationTokensLoad()[aiCitationKey($citation)] ?? [])['section_citations'] ?? null);
+        if ($apply && $asked) {
+            $rules['sources'][$index]['split_checked'] = ['version' => SOURCE_SPLIT_VERSION, 'at' => date('c'), 'outcome' => 'citation_unwritable', 'sections' => $plan['unwritten']];
+            saveRulesJson($jKey, $layer, $rules);
+        }
+        return $none($plan['reason']) + ['ai_unavailable' => !$asked];
+    }
     // Not recorded as checked: a split judged without its AI checks would be settled for good on no evidence.
     if (!empty($plan['ai_unavailable'])) {
         return $none('The AI check could not run, so this source was left as it is. It will be checked again next time.') + ['ai_unavailable' => true];

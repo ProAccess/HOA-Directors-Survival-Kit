@@ -11520,7 +11520,7 @@
         "https://counselourhoa.com/index.php/condominium-ownership-act/124-57-8-40-organization-of-an-association-of-unit-owners-under-other-law-reorganization": {
             "kind": "contents",
             "designation": "Utah Code",
-            "read_at": "2026-10-11T22:01:10-07:00",
+            "read_at": "2026-10-14T12:09:40-07:00",
             "contents": {
                 "57-8a-101": {
                     "title": "Title",
@@ -36986,7 +36986,7 @@
         "https://counselourhoa.com/condo-act/43-57-8-16-contents-of-bylaws": {
             "kind": "contents",
             "designation": "Utah Code",
-            "read_at": "2026-10-11T22:03:01-07:00",
+            "read_at": "2026-10-14T12:09:46-07:00",
             "contents": {
                 "57-8a-101": {
                     "title": "Title",
@@ -53568,6 +53568,14 @@
                     "read_by": 2
                 }
             }
+        },
+        "https://le.utah.gov/xcode/Title57/Chapter8A/C57-8a-P5_1800010118000101.pdf": {
+            "read_at": "2026-10-14T12:09:53-07:00",
+            "designation": "Utah Code",
+            "sections": [],
+            "too_few": 2,
+            "contents_checked": true,
+            "reader": 2
         }
     }
 }

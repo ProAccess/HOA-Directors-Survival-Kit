@@ -12,7 +12,7 @@
         "https://codes.ohio.gov/ohio-revised-code/chapter-5311": {
             "kind": "contents",
             "designation": "Ohio Rev. Code",
-            "read_at": "2026-10-11T21:50:41-07:00",
+            "read_at": "2026-10-14T12:01:52-07:00",
             "contents": {
                 "5311.01": {
                     "title": "Condominium property definitions",
@@ -3067,9 +3067,9 @@
                             "at": "2026-10-03T14:38:39-07:00"
                         },
                         "assessments/special_assessment_procedures": {
-                            "verdict": "proposed",
-                            "reason": "Provides that costs of an eviction action are charged to the unit owner as a special assessment and lien against the unit.",
-                            "at": "2026-10-03T14:38:36-07:00"
+                            "verdict": "no",
+                            "reason": "Section 5311.19 covers compliance with deed restrictions, declaration, bylaws and rules, and tenant eviction. It mentions a special assessment only to charge eviction costs to an offending unit. It does not address special assessment authority, process, limits, or member-vote triggers.",
+                            "at": "2026-10-14T12:01:56-07:00"
                         }
                     },
                     "changed_at": "2026-10-03T14:37:25-07:00",

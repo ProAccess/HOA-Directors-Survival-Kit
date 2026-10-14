@@ -1533,6 +1533,10 @@
         "citation": "Maine Revised Statutes, Title 13-B (Maine Nonprofit Corporation Act), §602(1): Meetings of members, where held and remote communication"
     },
     "3235321cd8538968dcf0a4660fa2948e0f8f6743": {
+        "section_citations": {
+            "10": "Mass. Gen. Laws ch. 183A, § 10"
+        },
+        "section_citations_at": "2026-10-14T13:11:26-07:00",
         "tokens": [
             "10"
         ],
@@ -1543,6 +1547,10 @@
         "citation": "Mass. Gen. Laws ch. 183A, § 10(b)(5)"
     },
     "4cba7966990e6e4393c85274a13ca9435c3e5f84": {
+        "section_citations": {
+            "6": "M.G.L. c. 183A, § 6"
+        },
+        "section_citations_at": "2026-10-14T13:11:19-07:00",
         "tokens": [
             "6"
         ],
@@ -8212,6 +8220,10 @@
         "citation": "MCL § 559.205"
     },
     "e7d14a82eb0a881dc766478813192d6cb52f3cfd": {
+        "section_citations": {
+            "6C": "Mass. Gen. Laws ch. 180, § 6C"
+        },
+        "section_citations_at": "2026-10-14T13:11:39-07:00",
         "tokens": [
             "6C"
         ],
@@ -13867,5 +13879,245 @@
         "at": "2026-10-14T10:07:19-07:00",
         "model": "claude-haiku-5",
         "citation": "§ 7-128-401"
+    },
+    "3974b900d44a2cc9ced72b6ce73c48eb5352a9cb": {
+        "tokens": [
+            "5-6B-15"
+        ],
+        "act": "Corporations and Associations",
+        "chapter": "",
+        "at": "2026-10-14T11:47:16-07:00",
+        "model": "claude-haiku-5",
+        "citation": "Corporations and Associations § 5-6B-15"
+    },
+    "cabc6d6732e6482cf9f0a3295823711b6b2e5036": {
+        "tokens": [
+            "5-6B-01"
+        ],
+        "act": "Corporations and Associations",
+        "chapter": "",
+        "at": "2026-10-14T11:47:23-07:00",
+        "model": "claude-haiku-5",
+        "citation": "Corporations and Associations § 5-6B-01"
+    },
+    "c94bf240b097a4ac23a1129eca9ba209a476a4ec": {
+        "tokens": [
+            "605"
+        ],
+        "act": "",
+        "chapter": "",
+        "at": "2026-10-14T11:50:00-07:00",
+        "model": "claude-haiku-5",
+        "citation": "§ 605"
+    },
+    "35f8a337057028d2840ed476f74f34bc6d7c32b2": {
+        "tokens": [
+            "1603-102"
+        ],
+        "act": "",
+        "chapter": "",
+        "at": "2026-10-14T11:50:02-07:00",
+        "model": "claude-haiku-5",
+        "citation": "§ 1603-102"
+    },
+    "09f0a8d237b885d396a3c954a95074eb19139b62": {
+        "tokens": [
+            "1603-99999"
+        ],
+        "act": "",
+        "chapter": "",
+        "at": "2026-10-14T11:50:04-07:00",
+        "model": "claude-haiku-5",
+        "citation": "§ 1603-99999"
+    },
+    "420b6f22b8eaf192500bfdd0ff9d790353be843f": {
+        "tokens": [
+            "317A.450"
+        ],
+        "act": "Minn. Stat",
+        "chapter": "317A",
+        "at": "2026-10-14T11:54:34-07:00",
+        "model": "claude-haiku-5",
+        "citation": "Minn. Stat § 317A.450"
+    },
+    "fbc244921e160138b4f423fe2714b28e8f53896e": {
+        "tokens": [
+            "317A.251"
+        ],
+        "act": "Minn. Stat",
+        "chapter": "",
+        "at": "2026-10-14T11:54:39-07:00",
+        "model": "claude-haiku-5",
+        "citation": "Minn. Stat § 317A.251"
+    },
+    "0ea68be88f9c14783426e522bdab5075968d8f87": {
+        "tokens": [
+            "448.3-103"
+        ],
+        "act": "Mo. Rev. Stat",
+        "chapter": "448",
+        "at": "2026-10-14T11:56:30-07:00",
+        "model": "claude-haiku-5",
+        "citation": "Mo. Rev. Stat § 448.3-103"
+    },
+    "2c6bbea62320491e0a0cf8e9cf1f3f47b4534357": {
+        "tokens": [
+            "47-10-02.3"
+        ],
+        "act": "N.D. Cent. Code",
+        "chapter": "47-10",
+        "at": "2026-10-14T11:57:22-07:00",
+        "model": "claude-haiku-5",
+        "citation": "N.D. Cent. Code § 47-10-02.3"
+    },
+    "7b83297d2442d6c36b8a9718e39a029e8fd77f74": {
+        "tokens": [
+            "76-860"
+        ],
+        "act": "Neb. Rev. Stat",
+        "chapter": "",
+        "at": "2026-10-14T11:58:20-07:00",
+        "model": "claude-haiku-5",
+        "citation": "Neb. Rev. Stat § 76-860"
+    },
+    "0f37d25b943d0813c356cf282c0cef239081f750": {
+        "tokens": [
+            "76-866"
+        ],
+        "act": "Neb. Rev. Stat",
+        "chapter": "",
+        "at": "2026-10-14T11:58:25-07:00",
+        "model": "claude-haiku-5",
+        "citation": "Neb. Rev. Stat § 76-866"
+    },
+    "42bd4509e59e787f23a095ae40011122b7d73af7": {
+        "tokens": [
+            "76-842"
+        ],
+        "act": "Neb. Rev. Stat",
+        "chapter": "",
+        "at": "2026-10-14T11:58:31-07:00",
+        "model": "claude-haiku-5",
+        "citation": "Neb. Rev. Stat § 76-842"
+    },
+    "4c6c1c063e2d3b32edb82b7a8ed4dc53f3da4ddb": {
+        "tokens": [
+            "47-24-1"
+        ],
+        "act": "S.D. Codified Laws",
+        "chapter": "47-24",
+        "at": "2026-10-14T12:04:50-07:00",
+        "model": "claude-haiku-5",
+        "citation": "S.D. Codified Laws § 47-24-1"
+    },
+    "cfb572faeb3a98c33aae4e281cadf9aaa1cebc59": {
+        "tokens": [
+            "47-24-3"
+        ],
+        "act": "S.D. Codified Laws",
+        "chapter": "47-24",
+        "at": "2026-10-14T12:04:51-07:00",
+        "model": "claude-haiku-5",
+        "citation": "S.D. Codified Laws § 47-24-3"
+    },
+    "242038eb671167d11216cf47de72a435fed90265": {
+        "tokens": [
+            "47-24-4"
+        ],
+        "act": "S.D. Codified Laws",
+        "chapter": "47-24",
+        "at": "2026-10-14T12:04:53-07:00",
+        "model": "claude-haiku-5",
+        "citation": "S.D. Codified Laws § 47-24-4"
+    },
+    "cf3e3e01c8475a1a0b709b7a60e103b111a0e06b": {
+        "tokens": [
+            "47-24-5"
+        ],
+        "act": "S.D. Codified Laws",
+        "chapter": "47-24",
+        "at": "2026-10-14T12:04:54-07:00",
+        "model": "claude-haiku-5",
+        "citation": "S.D. Codified Laws § 47-24-5"
+    },
+    "07183ab126dbf12f57c4df34953654746ed9323e": {
+        "tokens": [
+            "57-8-57"
+        ],
+        "act": "",
+        "chapter": "",
+        "at": "2026-10-14T12:08:36-07:00",
+        "model": "claude-haiku-5",
+        "citation": "§ 57-8-57"
+    },
+    "dea9affa61b96ccc905d94428672d61b2e5bdb2c": {
+        "tokens": [
+            "64.34.308"
+        ],
+        "act": "",
+        "chapter": "",
+        "at": "2026-10-14T12:15:06-07:00",
+        "model": "claude-haiku-5",
+        "citation": "§ 64.34.308"
+    },
+    "370802c11dc6ffb7c3d3aa8cc33f5873101c2b38": {
+        "tokens": [
+            "64.34.304"
+        ],
+        "act": "",
+        "chapter": "",
+        "at": "2026-10-14T12:15:08-07:00",
+        "model": "claude-haiku-5",
+        "citation": "§ 64.34.304"
+    },
+    "696a3960bd812c8820105f08d6e306433afc3cb7": {
+        "tokens": [
+            "64.34.99999"
+        ],
+        "act": "",
+        "chapter": "",
+        "at": "2026-10-14T12:15:11-07:00",
+        "model": "claude-haiku-5",
+        "citation": "§ 64.34.99999"
+    },
+    "5b91d09b92ee39259bef56629fcea3988eba3743": {
+        "tokens": [
+            "10"
+        ],
+        "act": "Mass. Gen. Laws ch. 183A",
+        "chapter": "ch. 183A",
+        "at": "2026-10-14T13:11:32-07:00",
+        "model": "claude-haiku-5",
+        "citation": "Mass. Gen. Laws ch. 183A, § 10"
+    },
+    "fad42cd90e7c4c1b27021a20f6538a9a60033938": {
+        "tokens": [
+            "6C"
+        ],
+        "act": "Mass. Gen. Laws ch. 180",
+        "chapter": "ch. 180",
+        "at": "2026-10-14T13:11:40-07:00",
+        "model": "claude-haiku-5",
+        "citation": "Mass. Gen. Laws ch. 180, § 6C"
+    },
+    "edc4c017323d80a6550f396ab472f87bf53868de": {
+        "tokens": [
+            "66-27-311"
+        ],
+        "act": "Tenn. Code Ann.",
+        "chapter": "",
+        "at": "2026-10-14T13:44:44-07:00",
+        "model": "claude-haiku-5",
+        "citation": "Tenn. Code Ann. § 66-27-311"
+    },
+    "9ff6519f27cc743cf198e820e11a8acd433d5717": {
+        "tokens": [
+            "27-30-150"
+        ],
+        "act": "S.C. Code Ann.",
+        "chapter": "",
+        "at": "2026-10-14T13:45:29-07:00",
+        "model": "claude-haiku-5",
+        "citation": "S.C. Code Ann. § 27-30-150 (Application of access to documents provisions), South Carolina Homeowners Association Act"
     }
 }

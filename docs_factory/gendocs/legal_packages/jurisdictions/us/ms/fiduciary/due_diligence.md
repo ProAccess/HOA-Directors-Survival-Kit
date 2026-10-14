@@ -1,13 +1,13 @@
 Due diligence is the work before the vote: identifying what we do not know, getting that information from a competent source, and weighing realistic alternatives.
 
-Scale the effort to the stakes. A landscaping contract needs less than a roof replacement or an insurance placement. Significant decisions ordinarily call for competitive proposals, a written scope, and, on technical or legal questions, a qualified opinion.
+Scale the effort to the stakes. A landscaping contract needs less than a roof replacement. Significant decisions call for competitive proposals, a written scope, and, on technical or legal questions, a qualified opinion.
 
-{ifThenElse(incorporated, "Under Miss. Code Ann. § 79-11-267, we may rely", "As best practice drawn from Miss. Code Ann. § 79-11-267, we may rely")} on reports and opinions from several sources:
+{ifThenElse(incorporated, "Under Mississippi's Nonprofit Corporation Act, including Miss. Code Ann. § 79-11-275 for officers, our directors and officers may", "As best practice drawn from Mississippi's Nonprofit Corporation Act, including Miss. Code Ann. § 79-11-275, our directors and officers may")} rely on information from:
 
-- officers or employees we believe reliable and competent
-- counsel, accountants, or other experts on matters within their professional competence
-- board committees we do not sit on, when they merit confidence
+- officers or employees reasonably believed reliable and competent
+- counsel, accountants, or other experts within their professional competence
+- for directors, board committees they do not sit on that merit confidence
 
-Reliance is unwarranted when we know something that makes it so.
+Reliance is unwarranted when the person relying knows something that makes it so.
 
-Our minutes should record the information before the board, the alternatives weighed, and the reason for the choice. Also confirm any inquiry or bidding requirements in our {docs_abbrev}.
+Our minutes should record the information considered, alternatives weighed, and reasons for the choice. Also check our {docs_abbrev} for inquiry or bidding requirements.

@@ -10530,6 +10530,30 @@
                     }
                 }
             }
+        },
+        "https://gc.nh.gov/rsa/html/XXXI/356-B/356-B-40.htm": {
+            "read_at": "2026-10-14T13:11:53-07:00",
+            "designation": "N.H. Rev. Stat. Ann.",
+            "sections": [],
+            "too_few": 0,
+            "contents_checked": true,
+            "reader": 2
+        },
+        "https://gc.nh.gov/rsa/html/XXXI/356-B/356-B-35.htm": {
+            "read_at": "2026-10-14T13:11:53-07:00",
+            "designation": "N.H. Rev. Stat. Ann.",
+            "sections": [],
+            "too_few": 0,
+            "contents_checked": true,
+            "reader": 2
+        },
+        "https://gc.nh.gov/rsa/html/XXXI/356-B/356-B-39-a.htm": {
+            "read_at": "2026-10-14T13:11:54-07:00",
+            "designation": "N.H. Rev. Stat. Ann.",
+            "sections": [],
+            "too_few": 0,
+            "contents_checked": true,
+            "reader": 2
         }
     }
 }

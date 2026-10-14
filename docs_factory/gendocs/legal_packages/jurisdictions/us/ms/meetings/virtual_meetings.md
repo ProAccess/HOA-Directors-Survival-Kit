@@ -1,19 +1,21 @@
-{ifThenElse(incorporated, "As a Mississippi nonprofit corporation, we are governed by", "Although we are not incorporated, sound practice is to follow")} the Mississippi Nonprofit Corporation Act rules below. Board and member meetings follow different rules.
+Mississippi law lets our board hold any regular or special board meeting, and any regular or special member meeting, by electronic transmission or other remote communication. It can also combine in-person and remote attendance in a hybrid meeting. This applies unless our governing documents prohibit it (Miss. Code Ann. § 79-11-753(2)).
 
-*Board meetings.* Unless our articles of incorporation or bylaws say otherwise, the board may let any or all directors participate by phone, video conference, or any other means that lets all participating directors hear each other at the same time. The board may also hold the entire meeting this way. A director participating this way is treated as present in person (Miss. Code Ann. § 79-11-255(2)).
+Before scheduling a virtual or hybrid meeting, the board should check our declaration, bylaws, and any articles for a prohibition or for specific requirements, such as a required physical location. If our documents prohibit remote meetings, we hold meetings in person and can consider whether an amendment would serve our community.
 
-*Member meetings.* Annual and special member meetings are held at the place stated in or set under our bylaws. If no place is set, they are held at our principal office (§§ 79-11-197(2), 79-11-199(4)).
+Meeting remotely does not change the board's other duties. For example, at every regularly scheduled meeting the board must still review the latest statements for our operating and reserve accounts (§ 79-11-753(1)).
 
-A member meeting may be held entirely online, with no physical location, only if our articles or bylaws provide for it. The technology must also give members the opportunity to:
+The statute sets no technical standards. Best practice is to choose technology that lets all participants hear one another at the same time. It should also let members follow proceedings as they happen, vote on matters before them, and ask questions or comment.
 
-- read or hear the proceedings substantially as they happen
-- vote on matters submitted to them
-- ask questions and make comments
+*Planning.* Put the link, dial-in details, and access instructions in the notice alongside the agenda. For a hybrid meeting, include the physical location too.
 
-(§§ 79-11-197(5), 79-11-199(6)). If our documents are silent, the board should pursue an amendment before scheduling a fully virtual member meeting. Meanwhile, best practice is a hybrid meeting at the required physical location, with electronic access added.
+Decide in advance how we will:
 
-*Planning.* As best practice, put the link, dial-in details, and access instructions in the notice alongside the agenda. For a hybrid meeting, also include the physical location.
+- identify participants
+- confirm quorum
+- take and record votes
+- manage comments
+- respond if the connection fails
 
-Decide in advance how participants will be identified, how quorum will be confirmed, how votes will be taken and recorded, how comments will be managed, and what happens if the connection fails. Assign someone other than the chair to monitor the electronic channel.
+Assign someone other than the chair to monitor the electronic channel.
 
 Hold executive session on a separate, secure channel that members cannot access. Decide deliberately whether to record, because recordings carry retention and privacy obligations.

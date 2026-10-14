@@ -97,6 +97,8 @@ $r = officialUpgradeRepairConfirmed($after('ok', ['602' => $anchor('not_found')]
 $check('not found there either: refused and remembered', !$r['ok'] && $r['settled']);
 $r = officialUpgradeRepairConfirmed($after('ok', []), $official);
 $check('no answer from the AI reader (budget, failed call): refused and tried again next time', !$r['ok'] && !$r['settled']);
+$r = officialUpgradeRepairConfirmed($after('ok', ['602' => $anchor('unverified')]), $official);
+$check('found by the AI reader with quotes that did not line up: confirmed, not retried forever', $r['ok'] && $r['settled']);
 $r = officialUpgradeRepairConfirmed($after('section_missing', ['602' => $anchor('located')]), $official);
 $check('a page that did not screen ok: refused', !$r['ok'] && $r['settled']);
 $r = officialUpgradeRepairConfirmed(['citation' => 'Ala. Code § 35-8A-302', 'link_status' => 'ok'], 'https://alison.legislature.state.al.us/code-of-alabama?section=35-8A-302');
@@ -130,6 +132,21 @@ $proof = urlPatternProve(['template' => $tTitle], [
     ['citation' => '33 M.R.S. § 1603-102'],
 ], static fn(string $url, string $c): bool => !str_contains($url, '99999'), static fn(string $u): string => '');
 $check('a first test with no shape to imitate does not sink the proof', $proof['passed'], json_encode($proof['reasons']));
+
+echo "\nG: the health check searches for the official page of a disputed source only\n";
+$now = time();
+$dispute = static fn(string $url, string $token): array => [$url => [$token => $anchor('not_found', ['disputes_code' => true, 'page_kind' => 'summary', 'token' => $token])]];
+$disputedSrc = ['citation' => 'Tenn. Code Ann. § 66-27-402', 'url' => 'https://www.tn.gov/a.pdf', 'admission_status' => 'admitted', 'excerpt_anchors' => $dispute('https://www.tn.gov/a.pdf', '66-27-402')];
+$plainSecondary = ['citation' => 'Tenn. Code Ann. § 66-27-403', 'url' => 'https://law.justia.com/66-27-403', 'admission_status' => 'admitted'];
+$due = officialUpgradeSearchDue([$disputedSrc, $plainSecondary], '', $now, true);
+$check('a disputed source is searched for', isset($due[0]));
+$check('an undisputed secondary source is left to the full search', !isset($due[1]) && isset(officialUpgradeSearchDue([$disputedSrc, $plainSecondary], '', $now)[1]));
+$searched = $disputedSrc + ['official_upgrade' => ['probe_checked_at' => date('c', $now - 86400), 'probe_result' => 'none_found']];
+$check('a source searched in the past year is not searched again', officialUpgradeSearchDue([$searched], '', $now, true) === []);
+$miss = static fn(string $sec): array => ['citation' => 'Tenn. Code Ann. § ' . $sec, 'url' => 'https://law.justia.com/' . $sec, 'admission_status' => 'admitted', 'official_upgrade' => ['probe_checked_at' => date('c', $now - 86400), 'probe_result' => 'none_found']];
+$settled = [$disputedSrc, $miss('66-27-404'), $miss('66-27-405'), $miss('66-27-406')];
+$check('a state where three searches found nothing is settled for the year', officialUpgradeSearchDue($settled, '', $now, true) === []);
+$check('unless a pattern builds its pages', isset(officialUpgradeSearchDue($settled, 'builder', $now, true)[0]));
 
 echo "\n$pass passed, $fail failed\n";
 exit($fail === 0 ? 0 : 1);

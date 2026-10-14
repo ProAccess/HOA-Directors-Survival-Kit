@@ -4291,6 +4291,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             // The Topics tab is where this reports its progress, and it needs a moment to load the state.
             await new Promise(r => setTimeout(r, 600));
             await _ecEnsureLanguageSynthesisScaffolding(jKey);
+            // This step drafts only missing or out-of-date topics; the Topics tab's option says so, and a later click there does the same.
+            const onlyMissingBox = document.getElementById('ecOnlyMissingOrStale');
+            if (onlyMissingBox) onlyMissingBox.checked = true;
             const outcome = await _runSynthesisPass(jKey, 'all', '', false, true, false, true);
             await _loadTopicReadiness([{
                 jurisdiction: jKey
@@ -4311,8 +4314,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         // Accepted drafts are not in use until written; this writes them, as 'Apply accepted' does, after one confirmation.
         async function _writeAcceptedFromNextStep(jKey) {
-            const c = _reviewTopicCounts(jKey);
-            if (!confirm('Write ' + (c ? c.blue : 'the') + ' accepted Adaptive Topic(s) for ' + jKey + ' to file?\n\nThis is free. Each topic\'s file is replaced with the accepted text.')) return false;
+            // No confirmation: writing accepted drafts is free, and accepting them was the decision.
             const layer = document.getElementById('sourcesLayer')?.value === 'author' ? 'author' : 'system';
             try {
                 const r = await call('applyAcceptedDecisions', {
@@ -4414,6 +4416,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (_reviewReadinessLoading === progress) {
                 _reviewReadinessLoading = null;
                 _renderReadinessProgress();
+                _autoFollowUp();
             }
         }
 
@@ -4431,6 +4434,84 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         // load: a page that fails is then recorded as failing, and the report takes over.
         const _autoScreenAttempted = new Set();
         let _autoScreenQueue = Promise.resolve();
+
+        // Automatic follow-up ($auto_follow_up_policy, config.php): a 'Next step' the software does itself is started without a
+        // click, once the table knows every state's step. Never a step for a person, never Adaptive Topics.
+        const AUTO_FOLLOW_UP = <?php echo json_encode([
+            'health_checks' => (bool)($auto_follow_up_policy['health_checks'] ?? false),
+            'missing_source_searches' => (bool)($auto_follow_up_policy['missing_source_searches'] ?? false),
+            'spend_limit_usd' => (float)($auto_follow_up_policy['spend_limit_usd'] ?? 0),
+            'jurisdictions' => array_values((array)($auto_follow_up_policy['jurisdictions'] ?? [])),
+        ]); ?>;
+        let _autoFollowUpStarted = false;
+
+        async function _autoFollowUp() {
+            if (_autoFollowUpStarted || !AUTO_FOLLOW_UP.health_checks || !(AUTO_FOLLOW_UP.spend_limit_usd > 0)) return;
+            if (_estateHealthRun && _estateHealthRun.running) return;
+            const layer = String(document.getElementById('reviewLayer')?.value || 'system') === 'author' ? 'author' : 'system';
+            const runnable = AUTO_FOLLOW_UP.missing_source_searches ? ['check', 'search'] : ['check'];
+            const reasons = {};
+            for (const jKey of Object.keys(_reviewReadiness)) {
+                if (jKey.endsWith('/default')) continue;
+                // Only the regions config.php allows, and only jurisdictions already set up with sources.
+                if (!AUTO_FOLLOW_UP.jurisdictions.some(p => jKey === p || jKey.startsWith(p + '/'))) continue;
+                if (!(Number((_reviewReadiness[jKey] || {}).source_count || 0) > 0)) continue;
+                // The first step software can do, unless a step for a person comes before it. A reading problem that needs no
+                // person (its sources are held meanwhile) does not stand in the way: the check may be what repairs it.
+                let first = null;
+                for (const s of (_nextStepsFor(jKey) || [])) {
+                    if (s.optional) continue;
+                    if (s.needs_person) break;
+                    if (runnable.includes(s.key)) {
+                        first = s;
+                        break;
+                    }
+                    if (s.key !== 'reader') break;
+                }
+                if (!first) continue;
+                reasons[jKey] = layer + '|' + first.key + '|' + String(first.why || '');
+            }
+            if (!Object.keys(reasons).length) return;
+            _autoFollowUpStarted = true;
+            // Pages never screened are being read already; the run waits for them rather than reading them twice.
+            await _autoScreenQueue;
+            if (_estateHealthRun && _estateHealthRun.running) return;
+            // Claimed on the server, so a state finished for the same reasons, or being run from another page, is left out.
+            let picked = [];
+            try {
+                picked = ((await call('claimAutoFollowUp', {
+                    candidates: reasons
+                })) || {}).claimed || [];
+            } catch (_) {
+                return;
+            }
+            picked = picked.filter(j => reasons[j]).sort();
+            if (!picked.length) return;
+            await _runEstateSourceChecks({
+                origin: 'Automatic follow-up',
+                automatic: true,
+                jurisdictions: picked,
+                layer,
+                spendLimitUsd: AUTO_FOLLOW_UP.spend_limit_usd,
+                onStateDone: jKey => call('recordAutoFollowUp', {
+                    jurisdiction: jKey,
+                    reason: reasons[jKey]
+                }).catch(() => {}),
+                checks: {
+                    integrity: false,
+                    links: true,
+                    relevance: false,
+                    autoFixes: true,
+                    searchMissing: !!AUTO_FOLLOW_UP.missing_source_searches,
+                    searchFillActs: false,
+                    generateTopics: false,
+                    topicsFresh: false,
+                    topicsOnlyMissing: false,
+                    acceptDrafts: false,
+                    writeAccepted: false,
+                },
+            });
+        }
 
         function _autoScreenUnscreened(jurisdictions) {
             (jurisdictions || []).forEach(jKey => {
@@ -7921,10 +8002,15 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     h += '<div class="url">' + urlLinks + '</div>';
                 }
                 const automaticallyRemovedBillUrls = (Array.isArray(s.replaced_urls) ? s.replaced_urls : [])
-                    .filter(item => String(item && item.kind || '') === 'proposed_bill_removed' ||
+                    .filter(item => ['proposed_bill_removed', 'commentary_link_removed', 'failing_link_removed'].includes(String(item && item.kind || '')) ||
                         String(item && item.reason || '').startsWith('The AI excerpt review identified this bill document as proposed, non-operative text'));
                 automaticallyRemovedBillUrls.forEach(item => {
-                    h += '<details class="small mt-1"><summary class="text-info">A proposed bill link was removed; the source record and its other links remain</summary>' +
+                    const kind = String(item && item.kind || '');
+                    h += '<details class="small mt-1"><summary class="text-info">' + (kind === 'commentary_link_removed' ?
+                            'A link that discusses the law without printing it was removed; the link with the section\'s text remains' :
+                            (kind === 'failing_link_removed' ?
+                                'A link that no longer shows the section was removed; the link with the section\'s text remains' :
+                                'A proposed bill link was removed; the source record and its other links remain')) + '</summary>' +
                         '<div class="text-muted mt-1">' + escapeHtml(String(item.reason || '')) +
                         '<div>Removed link: <a href="' + escapeHtml(String(item.url || '')) + '" target="_blank" rel="noopener">' + escapeHtml(String(item.url || '')) + '</a></div>' +
                         (item.replaced_by ? '<div>' + (item.validated === false ? 'Remaining link (not yet confirmed to show the section)' : 'Validated alternate') + ': <a href="' + escapeHtml(String(item.replaced_by)) + '" target="_blank" rel="noopener">' + escapeHtml(String(item.replaced_by)) + '</a></div>' : '') +
@@ -9258,10 +9344,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const recordIds = Array.from(checkboxes).map(cb => cb.getAttribute('data-record-id')).filter(Boolean);
             const layer = document.getElementById('sourcesLayer').value;
 
-            if (!confirm('Apply "' + decision + '" decision to ' + recordIds.length + ' selected record(s)?')) {
-                return;
-            }
-
+            // No "are you sure": ticking the drafts and choosing the decision is the decision, and it can be changed later.
             try {
                 await call('bulkUpdateCheckResultDecisions', {
                     jurisdiction: jKey,
@@ -9316,6 +9399,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const layer = document.getElementById('sourcesLayer').value;
             const applyBtn = document.getElementById('auto-apply-btn-' + safeId);
             const applyStatus = document.getElementById('auto-apply-status-' + safeId);
+            let acceptedNote = '';
             if (applyBtn) applyBtn.disabled = true;
             if (applyStatus) applyStatus.innerHTML = '<span class="lp-long-op-status"><i class="fa fa-spinner fa-spin lp-status-spinner"></i> ' + _stateTagHtml(jKey) + 'Accepting ' + eligible.length + ' draft(s)\u2026 please wait.</span>';
             try {
@@ -9327,7 +9411,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 });
                 if (applyStatus) applyStatus.innerHTML = '<span class="lp-long-op-status"><i class="fa fa-spinner fa-spin lp-status-spinner"></i> Reloading the review list\u2026</span>';
                 await _loadCheckResults(jKey, true);
-                alert('Accepted ' + eligible.length + ' draft(s). They go into effect once accepted topics are written to file.');
+                // Said beside the button rather than in a dialog to dismiss: the person just asked for exactly this.
+                acceptedNote = 'Accepted ' + eligible.length + ' draft(s). \'Activate Approved Language\' puts them into effect.';
             } catch (e) {
                 alert(_friendlyActionError('check_review', e.message));
             } finally {
@@ -9335,14 +9420,19 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const btnNow = document.getElementById('auto-apply-btn-' + safeId);
                 const statusNow = document.getElementById('auto-apply-status-' + safeId);
                 if (btnNow) btnNow.disabled = false;
-                if (statusNow) statusNow.innerHTML = '';
+                if (statusNow) statusNow.textContent = acceptedNote;
             }
         }
 
         async function _applyAcceptedDecisions(jKey) {
             const layer = document.getElementById('sourcesLayer').value;
+            // Results are said beside the button, not in dialogs: activating accepted drafts is what the person just asked for.
+            const note = text => {
+                const el = document.getElementById('synthesis-status-' + _safeId(jKey));
+                if (el) el.textContent = text;
+            };
 
-            // Dry run first to show preview
+            // Dry run first, to tell "nothing to write" from a real write
             let preview;
             try {
                 preview = await call('applyAcceptedDecisions', {
@@ -9374,9 +9464,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                             return;
                         }
                     }
-                    alert('Nothing needed writing for ' + _jurisdictionName(jKey) + ': every accepted topic\'s text is already in effect.' +
-                        (fresh.length ? '\n\n' + fresh.length + ' accepted draft(s) kept the existing text unchanged and are now marked Activated: ' +
-                            fresh.map(s => s.topic_key).join(', ') + '.' : ''));
+                    note('Already in effect: every accepted topic\'s text is on file' + (fresh.length ? '; ' + fresh.length + ' marked Activated.' : '.'));
                     return;
                 }
                 const skippedMsg = preview.skipped_count > 0 ?
@@ -9390,23 +9478,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 alert('No accepted records are ready to apply.' + skippedMsg + errorMsg);
                 return;
             }
-
-            // Build confirmation with file list and delta summary
-            let msg = 'Apply accepted text to ' + preview.applied_count + ' file(s)?\n\n';
-            for (const f of preview.applied) {
-                const deltaChars = f.delta >= 0 ? ('+' + f.delta) : String(f.delta);
-                const deltaWordsNum = typeof f.delta_words === 'number' ? f.delta_words : null;
-                const deltaWords = deltaWordsNum !== null ? (deltaWordsNum >= 0 ? ('+' + deltaWordsNum) : String(deltaWordsNum)) : null;
-                const wordInfo = deltaWords !== null ? (deltaWords + ' words, ') : '';
-                const ck = String(f.context_key || '');
-                msg += '• ' + f.topic_key + ' [' + ck + ']  [' + wordInfo + deltaChars + ' chars]\n';
-            }
-            if (preview.skipped_count > 0) {
-                msg += '\n' + preview.skipped_count + ' record(s) will be skipped (already current or missing text).';
-            }
-            msg += '\n\nThis will overwrite the canonical Adaptive Topic files on disk and bump the version in rules.json.';
-
-            if (!confirm(msg)) return;
 
             // Real apply
             let result;
@@ -10886,9 +10957,15 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const actRestored = (result && result.auto_act_restored) || [];
             const actFolded = (result && result.auto_act_folded) || [];
             const redundant = (result && result.auto_redundant) || [];
-            if (!rejected.length && !restored.length && !purged.length && !retiredTopics.length && !mergedCount && !ruleChanges.length && !actRestored.length && !actFolded.length && !redundant.length) return '';
+            const droppedLinks = (result && result.auto_links_dropped) || [];
+            if (!rejected.length && !restored.length && !purged.length && !retiredTopics.length && !mergedCount && !ruleChanges.length && !actRestored.length && !actFolded.length && !redundant.length && !droppedLinks.length) return '';
 
             let html = '';
+            if (droppedLinks.length) {
+                html += '<div class="mt-2 mb-1"><span class="badge badge-secondary">Links tidied</span> <strong>' + droppedLinks.length + ' source(s) lost a link that explains the law rather than printing it.</strong> ' +
+                    '<span class="text-muted">Each source kept its link that shows the section\'s text; the removed page is listed on the source.</span>' +
+                    droppedLinks.map(r => '<div class="text-muted" style="font-size:0.95em">• ' + escapeHtml(_srcTruncate(String((r && r.citation) || ''), 90)) + '</div>').join('') + '</div>';
+            }
             if (redundant.length) {
                 html += '<div class="mt-2 mb-1"><span class="badge badge-secondary">Redundant</span> <strong>' + redundant.length + ' source(s) set aside as redundant.</strong> ' +
                     '<span class="text-muted">The AI reader judged each page to be a summary rather than the law\'s text, and every section and subject it stood for is already on file from sources read successfully. ' +
@@ -10919,12 +10996,20 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 html += '<div class="mt-2 mb-1 text-muted"><span class="badge badge-secondary">Cleaned up</span> ' +
                     purged.length + ' replaced original(s) deleted. Each was replaced by narrower sources more than 30 days ago, every one of those is still in use, and the audit log keeps what each original was and what replaced it.</div>';
             }
-            if (rejected.length) {
+            const billsSetAside = rejected.filter(r => String((r && r.link_status) || '') === 'bill_not_statute');
+            const missingSetAside = rejected.filter(r => String((r && r.link_status) || '') !== 'bill_not_statute');
+            if (billsSetAside.length) {
+                html += '<div class="mt-2 mb-1"><span class="badge badge-secondary">Bills set aside</span> <strong>' +
+                    billsSetAside.length + ' source(s) that cited only a bill set aside automatically.</strong> ' +
+                    '<span class="text-muted">A bill is not the law. Nothing was deleted; \'Search for missing sources\' looks for the codified section for their subjects.</span>' +
+                    billsSetAside.map(r => '<div class="text-muted" style="font-size:0.95em">• ' + escapeHtml(_srcTruncate(String((r && r.citation) || ''), 90)) + '</div>').join('') + '</div>';
+            }
+            if (missingSetAside.length) {
                 html += '<div class="mt-2 mb-1"><span class="badge badge-secondary">Settled</span> <strong>' +
-                    rejected.length + ' source(s) set aside automatically.</strong> ' +
-                    '<span class="text-muted">Their pages were read and did not contain the cited section, and a replacement search had already found nothing. ' +
-                    'Nothing was deleted, general guidance now covers their subjects, and each returns by itself if its page displays the section again.</span>' +
-                    rejected.map(function(r) {
+                    missingSetAside.length + ' source(s) set aside automatically.</strong> ' +
+                    '<span class="text-muted">Their pages were read and do not show the cited section, so they are not authority. ' +
+                    'Nothing was deleted; \'Search for missing sources\' looks for pages that show their sections, and each returns by itself if its own page shows the section again.</span>' +
+                    missingSetAside.map(function(r) {
                         return '<div class="text-muted" style="font-size:0.95em">• ' + escapeHtml(_srcTruncate(String((r && r.citation) || ''), 90)) + '</div>';
                     }).join('') + '</div>';
             }
@@ -10945,7 +11030,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         function _srcRejectedReasonText(s) {
             const reason = String((s && s.admission_rejected_reason) || '').trim();
             const at = String((s && s.admission_rejected_at) || '').trim();
-            const auto = String((s && s.admission_rejected_by) || '') === 'auto_exhausted';
+            const auto = String((s && s.admission_rejected_by) || '').startsWith('auto');
             const when = at ? fmtDateText(at) : '';
             return (auto ? 'Set aside automatically' : 'Rejected by a reviewer') +
                 (when ? ' on ' + when : '') + '.' +
@@ -11692,7 +11777,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 // sending its whole list back, so a stale copy here could quietly undo those changes.
                 const removed = Number((r && r.auto_merged) || 0) + ((r && r.auto_purged) || []).length;
                 const changed = removed > 0 || ((r && r.auto_rejected) || []).length > 0 || ((r && r.auto_restored) || []).length > 0 ||
-                    ((r && r.auto_act_rule_changes) || []).length > 0 || ((r && r.auto_act_restored) || []).length > 0 || ((r && r.auto_act_folded) || []).length > 0 || ((r && r.auto_redundant) || []).length > 0;
+                    ((r && r.auto_act_rule_changes) || []).length > 0 || ((r && r.auto_act_restored) || []).length > 0 || ((r && r.auto_act_folded) || []).length > 0 || ((r && r.auto_redundant) || []).length > 0 || ((r && r.auto_links_dropped) || []).length > 0;
                 if (removed > 0) {
                     state.sessionVerifiedSources = {};
                     state.sessionVerifiedSourceModes = {};
@@ -11898,14 +11983,38 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 }
             }
 
+            // Sources whose own pages the app cannot read get the same section on a page it can, built from the state's proven
+            // copies; the official link stays the one cited (source_mirror.php). Free apart from the AI reader's first read.
+            if (!stopped && Number((state.integrityResult || {}).readable_copies_owed || 0) > 0) {
+                setStep('Adding a readable copy for ' + Number(state.integrityResult.readable_copies_owed) + ' source(s) whose own pages the app cannot read\u2026');
+                try {
+                    const r = await call('addReadableCopies', {
+                        jurisdiction: jKey,
+                        layer
+                    });
+                    const added = (r && r.added) || [];
+                    const failed = (r && r.failed) || [];
+                    if (added.length || failed.length) {
+                        done.push('<div><strong>Readable copies added.</strong> ' + added.length + ' source(s) whose own pages the app cannot read now also link the same section on a page it can, and were screened from it; the official link stays the one cited.' +
+                            (failed.length ? ' ' + failed.length + ' copy page(s) did not show the section and were not added; each is tried again later.' : '') + '</div>');
+                        await _loadJurisdictionSources(jKey);
+                        await _runSourceIntegrityCheck(jKey, true);
+                    }
+                } catch (e) {
+                    done.push('<div class="text-danger">Adding readable copies could not finish: ' + escapeHtml(String((e && e.message) || e)) + '</div>');
+                }
+                stopped = stoppedForAccount();
+            }
+
             // A page the AI excerpt reader disputes is replaced by the state's own page where one proves out: no search, and
             // the AI reader must find the section on the new page (a few cents a page).
-            if (!stopped && ((state.integrityResult || {}).groups || []).some(g => String(g.code || '') === 'ai_disputes_page')) {
+            if (!stopped && ((state.integrityResult || {}).groups || []).some(g => ['ai_disputes_page', 'ai_disputes_page_autofix'].includes(String(g.code || '')))) {
                 setStep('Looking for the state\'s own page for each disputed source\u2026');
                 try {
                     const r = await call('upgradeToOfficial', {
                         jurisdiction: jKey,
-                        layer
+                        layer,
+                        search_disputed: 1
                     });
                     const repaired = Number((r && r.disputes_repaired) || 0);
                     if (Array.isArray(r && r.upgraded) && r.upgraded.length) {
@@ -15716,10 +15825,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (_estateHealthRun && _estateHealthRun.running) return;
 
             const resume = options.resumeFrom || null;
-            const jurisdictions = resume ? resume.jurisdictions.slice() : await _resolveActionScope(options.origin || 'Process Selected Jurisdictions');
+            const jurisdictions = resume ? resume.jurisdictions.slice() : (options.jurisdictions || await _resolveActionScope(options.origin || 'Process Selected Jurisdictions'));
             if (!jurisdictions) return;
             if (_estateHealthRun && _estateHealthRun.running) return;
-            const layer = resume ? resume.layer : (document.getElementById('sourcesLayer')?.value === 'author' ? 'author' : 'system');
+            const layer = resume ? resume.layer : (options.layer || (document.getElementById('sourcesLayer')?.value === 'author' ? 'author' : 'system'));
             const checks = resume ? resume.checks : (options.checks || {
                 integrity: !!document.getElementById('estateCheckIntegrity')?.checked,
                 links: !!document.getElementById('estateCheckLinks')?.checked,
@@ -15767,7 +15876,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     try {
                         spendScope = String(((await call('openSpendLedger', {
                             label: (options.origin || 'Process Selected Jurisdictions') + ': ' + jurisdictions.join(', '),
-                            limit_usd: _runSpendLimitRequested()
+                            limit_usd: options.spendLimitUsd || _runSpendLimitRequested()
                         })) || {}).ledger?.scope || '');
                     } catch (e) {
                         alert('The run could not start its spending record, so it was not started: ' + (e && e.message ? e.message : String(e)));
@@ -16093,6 +16202,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
                 // A state the spending limit interrupted is done again from its start when the run continues.
                 run.index = run.spendLimitHit ? i : i + 1;
+                if (!run.spendLimitHit && typeof options.onStateDone === 'function') options.onStateDone(jKey);
                 // Every later state would fail the same way; Resume continues from here once the account works.
                 if ((checks.autoFixes || checks.generateTopics) && _aiAccountBlocked) {
                     run.stoppedForAccount = true;
@@ -16146,8 +16256,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 logEl.insertAdjacentHTML('afterbegin', _estateNextStepsSummaryHtml(done));
             }
             // Asked last, once the page shows where the run stopped. 'Continue' resumes the saved run under the same
-            // spending record, with its limit raised by the amount entered.
-            if (run.spendLimitHit && !run.stopped && run.spend) {
+            // spending record, with its limit raised by the amount entered. An automatic run nobody started asks nothing: it
+            // stays paused, and 'Resume' asks.
+            if (run.spendLimitHit && !run.stopped && run.spend && !options.automatic) {
                 const saved = _estateHealthLoadSavedProgress(jurisdictions, layer);
                 if (saved && await _askSpendExtension(run.spendScope, run.spend.spent_usd, run.spend.limit_usd, Number(run.spend.first_limit_usd) || MAX_BATCH_DOLLAR_LIMIT,
                         'It paused at jurisdiction ' + (run.index + 1) + ' of ' + total + ' (' + jurisdictions[run.index] + '), which it will start again.')) {

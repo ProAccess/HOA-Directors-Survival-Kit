@@ -107,6 +107,33 @@ function officialUpgradeProbeDue(array $source, int $now): bool
 }
 
 /**
+ * Sources the paid search for an official page may try now, by index: candidates not searched in the past year, in a state
+ * not already settled as having official pages the search cannot find (OFFICIAL_UPGRADE_MISSES_TO_SETTLE misses in the
+ * year, and no pattern to build them from). With $disputedOnly, only sources whose main page the AI reader disputes: the
+ * health check searches for those, so a person is not asked about a page software can replace.
+ *
+ * @return array<int,array>
+ */
+function officialUpgradeSearchDue(array $sources, string $patternStamp, int $now, bool $disputedOnly = false): array
+{
+    if (officialUpgradeSearchMisses($sources, $now) >= OFFICIAL_UPGRADE_MISSES_TO_SETTLE && $patternStamp === '') return [];
+    $due = [];
+    foreach (officialUpgradeCandidates($sources) as $index => $source) {
+        if (!officialUpgradeProbeDue($source, $now)) continue;
+        if ($disputedOnly && !in_array(trim(explode('|', (string)($source['url'] ?? ''))[0]), officialUpgradeDisputedUrls($source), true)) continue;
+        $due[(int)$index] = $source;
+    }
+    return $due;
+}
+
+/** Searches in the past year that found no official page, across a state's candidates. */
+function officialUpgradeSearchMisses(array $sources, int $now): int
+{
+    return count(array_filter(officialUpgradeCandidates($sources), static fn(array $s): bool => ($s['official_upgrade']['probe_result'] ?? '') === 'none_found'
+        && !officialUpgradeOlderThanRecheck((string)($s['official_upgrade']['probe_checked_at'] ?? ''), $now)));
+}
+
+/**
  * Sources to probe, spread across chapters so the proofs they yield teach the state's pattern, at most $limit.
  *
  * @param array<int,array> $due index => source
@@ -262,7 +289,10 @@ function officialUpgradeRepairConfirmed(array $repointed, string $official): arr
     if (in_array('not_found', $statuses, true)) {
         return ['ok' => false, 'settled' => true, 'reason' => 'The AI excerpt reader did not find the cited section on the official page either.'];
     }
-    if (!in_array('located', $statuses, true) || in_array('unverified', $statuses, true)) {
+    // "unverified" is the AI reader saying the section IS on the page with quotes that did not line up exactly
+    // (us/wa § 64.90.410, 2026-10-14): a confirmation, not a missing answer. Held as unanswered, it was retried and paid
+    // for on every check and never settled.
+    if (!array_intersect(['located', 'unverified'], $statuses)) {
         return ['ok' => false, 'settled' => false, 'reason' => 'The AI excerpt reader has not confirmed the official page yet.'];
     }
     return ['ok' => true, 'settled' => true, 'reason' => ''];
@@ -276,7 +306,7 @@ function officialUpgradeRepairConfirmed(array $repointed, string $official): arr
  *
  * @return array{upgraded:array,free_failed:int,probed:int,probe_found:int,probe_owed:int,pattern:string,usage:array,message:string,gated:bool}
  */
-function officialUpgradeJurisdiction($client, string $jKey, string $layer, bool $apply, int $probeLimit = OFFICIAL_UPGRADE_PROBES_PER_RUN, ?callable $progress = null): array
+function officialUpgradeJurisdiction($client, string $jKey, string $layer, bool $apply, int $probeLimit = OFFICIAL_UPGRADE_PROBES_PER_RUN, ?callable $progress = null, bool $disputedOnly = false): array
 {
     $report = ['upgraded' => [], 'disputes_repaired' => 0, 'unconfirmed' => 0, 'free_failed' => 0, 'probed' => 0, 'probe_found' => 0, 'probe_owed' => 0, 'pattern' => '', 'usage' => ['input_tokens' => 0, 'output_tokens' => 0, 'search_requests' => 0], 'message' => '', 'gated' => false];
     $note = static function (string $text) use ($progress): void {
@@ -382,17 +412,11 @@ function officialUpgradeJurisdiction($client, string $jKey, string $layer, bool 
     $commit();
 
     $now = time();
-    $due = [];
-    foreach (officialUpgradeCandidates((array)(loadRulesJson($jKey, $layer)['sources'] ?? [])) as $index => $source) {
-        if (officialUpgradeProbeDue($source, $now)) $due[$index] = $source;
-    }
+    $due = officialUpgradeSearchDue((array)(loadRulesJson($jKey, $layer)['sources'] ?? []), $report['pattern'], $now, $disputedOnly);
     $report['probe_owed'] = count($due);
+    $misses = officialUpgradeSearchMisses((array)(loadRulesJson($jKey, $layer)['sources'] ?? []), $now);
 
-    // A state whose official pages cannot be found is not searched source by source: three misses settle it for the year.
-    $misses = count(array_filter(officialUpgradeCandidates((array)(loadRulesJson($jKey, $layer)['sources'] ?? [])), static fn(array $s): bool => ($s['official_upgrade']['probe_result'] ?? '') === 'none_found' && !officialUpgradeOlderThanRecheck((string)($s['official_upgrade']['probe_checked_at'] ?? ''), $now)));
-    $hopeless = $misses >= OFFICIAL_UPGRADE_MISSES_TO_SETTLE && $report['pattern'] === '';
-
-    if ($apply && $due && $client !== null && $probeLimit > 0 && !$hopeless) {
+    if ($apply && $due && $client !== null && $probeLimit > 0) {
         $run = 0;
         foreach (officialUpgradeProbeOrder($due, $probeLimit) as $index) {
             if ($report['probe_found'] === 0 && $misses + $run >= OFFICIAL_UPGRADE_MISSES_TO_SETTLE) break;
@@ -415,7 +439,9 @@ function officialUpgradeJurisdiction($client, string $jKey, string $layer, bool 
             $change = ['citation' => $citation, 'url' => (string)$source['url'], 'memory' => $memory];
             if ($found !== '') {
                 $report['probe_found']++;
-                $change = $attempt($source, $found, 'probe', ['probe_checked_at' => date('c')], 'probe_result') ?? $change;
+                // With no answer from the AI reader nothing is remembered, so the page is tried again; recording "upgraded"
+                // for a move that was not made hid the source from the search for a year.
+                $change = $attempt($source, $found, 'probe', ['probe_checked_at' => date('c')], 'probe_result') ?? ['citation' => $citation, 'url' => (string)$source['url'], 'memory' => []];
             }
             $pending[$citation . "\n" . (string)$source['url']] = $change;
             $commit();

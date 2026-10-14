@@ -3,7 +3,7 @@
     "jurisdiction_label": "United States \u2014 Massachusetts",
     "version": "0.4",
     "effective_date": "",
-    "last_verified": "2026-10-08T19:43:43-07:00",
+    "last_verified": "2026-10-14T13:11:49-07:00",
     "next_review_due": "2028-01-01",
     "sources": [
         {
@@ -1603,7 +1603,11 @@
             "url_rewritten_reason": "",
             "citation_corrections": [],
             "nonexistent_sections": [],
-            "split_checked": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-10-14T13:11:25-07:00",
+                "outcome": "all_subjects_confirmed"
+            },
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
@@ -2316,7 +2320,7 @@
                 "enforcement/due_process",
                 "enforcement/fine_schedule"
             ],
-            "admission_status": "admitted",
+            "admission_status": "rejected",
             "discovery_confidence": 0.6,
             "discovered_at": "2026-10-08T19:29:48-07:00",
             "topic_discovery": {
@@ -2431,9 +2435,9 @@
             },
             "link_unanswered_count": 0,
             "link_unanswered_at": "",
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
-            "admission_rejected_by": "",
+            "admission_rejected_reason": "This source was filed under subjects its own text had never been checked against. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: Mass. Gen. Laws ch. 183A, \u00a7 10 (its own text does not address enforcement/due_process, enforcement/fine_schedule). No cited section addresses enforcement/due_process, enforcement/fine_schedule, so general guidance is used there until a better source is found.",
+            "admission_rejected_at": "2026-10-14T13:11:37-07:00",
+            "admission_rejected_by": "auto_split",
             "admission_restored_at": "",
             "admission_restored_reason": "",
             "baseline_rebased_at": "",
@@ -2445,7 +2449,12 @@
             "url_rewritten_reason": "",
             "citation_corrections": [],
             "nonexistent_sections": [],
-            "split_checked": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-10-14T13:11:37-07:00",
+                "outcome": "no_relevant_section",
+                "had_builder": true
+            },
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
@@ -2480,7 +2489,7 @@
                 "fiduciary/due_diligence",
                 "fiduciary/duty_of_loyalty"
             ],
-            "admission_status": "admitted",
+            "admission_status": "rejected",
             "discovery_confidence": 0.55,
             "discovered_at": "2026-10-08T19:30:35-07:00",
             "topic_discovery": {
@@ -2641,9 +2650,9 @@
             },
             "link_unanswered_count": 0,
             "link_unanswered_at": "",
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
-            "admission_rejected_by": "",
+            "admission_rejected_reason": "This source was filed under subjects its own text had never been checked against. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: Mass. Gen. Laws ch. 180, \u00a7 6C. No cited section addresses fiduciary/duty_of_loyalty, so general guidance is used there until a better source is found.",
+            "admission_rejected_at": "2026-10-14T13:11:49-07:00",
+            "admission_rejected_by": "auto_split",
             "admission_restored_at": "",
             "admission_restored_reason": "",
             "baseline_rebased_at": "",
@@ -2655,7 +2664,12 @@
             "url_rewritten_reason": "",
             "citation_corrections": [],
             "nonexistent_sections": [],
-            "split_checked": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-10-14T13:11:49-07:00",
+                "outcome": "split",
+                "had_builder": true
+            },
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
@@ -3020,6 +3034,123 @@
                     }
                 }
             }
+        },
+        {
+            "citation": "Mass. Gen. Laws ch. 180, \u00a7 6C",
+            "url": "https://malegislature.gov/Laws/GeneralLaws/Chapter180/Section6C",
+            "last_verified": "2026-10-14T13:11:49-07:00",
+            "last_change_check": "2026-10-14T13:11:49-07:00",
+            "last_verified_method": "",
+            "content_hash": "abd00a22271c3401061ca29a8abf0327872c8ef4f8ea199cec69ff0242e5b70a",
+            "notes": "Narrowed on 2026-10-14 from: Mass. Gen. Laws ch. 180, \u00a7 6C (Directors, officers or incorporators; good faith performance of duties; liability) \u2014 The retrieved page shows the statutory standard and safe harbor. A director, officer or incorporator must act in good faith, in a manner he reasonably believes to be in the corporation's best interests, and with the care an ordinarily prudent person would use in a like position. The section also allows reliance on information from officers, employees, counsel, accountants and board committees. That reliance is lost if the person knows facts that make it unwarranted. A person who complies with the section is not liable for performing his duties. This is the closest statutory counterpart to a business judgment rule. It is a statutory standard and safe harbor, not a common-law business judgment rule. The provision applies to corporations organized under ch. 180. An HOA organized as a ch. 180 nonprofit would be covered. An HOA organized under another chapter, such as a ch. 156B business corporation, or a condominium trust under ch. 183A, may fall under different rules. I did not retrieve any provision covering those cases, so that is not confirmed. Ch. 180, \u00a7 3 separately allows articles of organization to limit director liability for monetary damages. It cannot limit liability for breach of the duty of loyalty, bad-faith acts, intentional misconduct, knowing violations of law, or improper personal benefit. That limit appeared only in a search snippet from a non-official source (ICNL), not on an official page I retrieved.",
+            "topic_keys": [
+                "fiduciary/business_judgment",
+                "fiduciary/due_diligence"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.7,
+            "discovered_at": "2026-10-14T13:11:49-07:00",
+            "topic_discovery": {
+                "fiduciary/business_judgment": {
+                    "confidence": 0.7,
+                    "reasons": [
+                        "Narrowed from a source filed under subjects never checked against its text; this section was confirmed on its page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-14T13:11:49-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "yes",
+                    "regime": "nonprofit_corp",
+                    "verification": {
+                        "verified_at": "2026-10-14T13:11:49-07:00",
+                        "verified_url": "https://malegislature.gov/Laws/GeneralLaws/Chapter180/Section6C",
+                        "content_hash": "abd00a22271c3401061ca29a8abf0327872c8ef4f8ea199cec69ff0242e5b70a",
+                        "excerpt_url": "https://malegislature.gov/Laws/GeneralLaws/Chapter180/Section6C",
+                        "method": "section_containment",
+                        "excerpt_method": "code",
+                        "authority_tier": "official",
+                        "citation_claimed": "Mass. Gen. Laws ch. 180, \u00a7 6C",
+                        "sections_observed": [
+                            "6C"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1672,
+                        "excerpt_opening": "Section 6C. A director, officer or incorporator of a corporation shall perform his duties as such, including, in the case of a director, his duties as a member of a committee of the board upon which he may serve, in good faith and in a manner he reasonably believes to be in the best interests of the corporation, and with such care as an ordinarily prudent person in a like position with respect to ",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Section 6C sets the standard of conduct (good faith, reasonable belief in corporation's best interests, ordinary prudence), permits reliance on officers, counsel, accountants and committees, and shields compliant directors from liability. It also states the limit that reliance is unwarranted if the "
+                    },
+                    "candidates": []
+                },
+                "fiduciary/due_diligence": {
+                    "confidence": 0.7,
+                    "reasons": [
+                        "Narrowed from a source filed under subjects never checked against its text; this section was confirmed on its page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-14T13:11:49-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "yes",
+                    "regime": "nonprofit_corp",
+                    "verification": {
+                        "verified_at": "2026-10-14T13:11:49-07:00",
+                        "verified_url": "https://malegislature.gov/Laws/GeneralLaws/Chapter180/Section6C",
+                        "content_hash": "abd00a22271c3401061ca29a8abf0327872c8ef4f8ea199cec69ff0242e5b70a",
+                        "excerpt_url": "https://malegislature.gov/Laws/GeneralLaws/Chapter180/Section6C",
+                        "method": "section_containment",
+                        "excerpt_method": "code",
+                        "authority_tier": "official",
+                        "citation_claimed": "Mass. Gen. Laws ch. 180, \u00a7 6C",
+                        "sections_observed": [
+                            "6C"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1672,
+                        "excerpt_opening": "Section 6C. A director, officer or incorporator of a corporation shall perform his duties as such, including, in the case of a director, his duties as a member of a committee of the board upon which he may serve, in good faith and in a manner he reasonably believes to be in the best interests of the corporation, and with such care as an ordinarily prudent person in a like position with respect to ",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Section 6C sets the standard of care for directors and officers: good faith, the care of an ordinarily prudent person, and reasonable reliance on reports and experts, but not where they have knowledge that would make reliance unwarranted. This addresses informed decision-making and due diligence, th"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-14T13:11:49-07:00",
+            "link_screen_version": 0,
+            "link_content_hash": "abd00a22271c3401061ca29a8abf0327872c8ef4f8ea199cec69ff0242e5b70a",
+            "link_url_status": {
+                "https://malegislature.gov/Laws/GeneralLaws/Chapter180/Section6C": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-14T13:11:49-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-10-14T13:11:49-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
         }
     ],
     "topic_status": {
@@ -3262,17 +3393,17 @@
             "attempts": 2
         },
         "enforcement/due_process": {
-            "status": "admitted",
-            "reason_code": "admitted",
-            "detail": "The section text on the page does not appear to address this topic: The fetched text of \u00a7 10(a) covers unit owners' proportionate interest in the managing entity and says that interest cannot be separated from unit ownership. It says nothing about notice, hearings, or fines. The claimed subsection (b)(5) is not in the fetched text, so the section as fetched does not support the due-process topic.",
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
             "citation_proposed": "Mass. Gen. Laws ch. 183A, \u00a7 10(b)(5)",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-10-08T19:29:38-07:00",
-            "recheck_after": "2026-11-07T18:29:38-08:00",
+            "checked_at": "2026-10-14T13:11:37-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 2
         },
         "enforcement/fine_schedule": {
@@ -3332,17 +3463,17 @@
             "attempts": 3
         },
         "fiduciary/duty_of_loyalty": {
-            "status": "admitted",
-            "reason_code": "admitted",
-            "detail": "The section text on the page does not appear to address this topic: Section 6C sets a good-faith and ordinary-prudence standard of care and permits reliance on reports and experts. It does not address conflicts of interest, self-dealing, or related-party transactions, which are the subject of the duty-of-loyalty topic. It touches on acting in the corporation's best interests, but that is only a general loyalty-adjacent standard.",
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
             "citation_proposed": "Mass. Gen. Laws ch. 180, \u00a7 6C (Directors, officers or incorporators; good faith performance of duties; liability)",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-10-08T19:30:35-07:00",
-            "recheck_after": "2026-11-07T18:30:35-08:00",
+            "checked_at": "2026-10-14T13:11:49-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 2
         },
         "fiduciary/liability_exposure": {
@@ -3523,7 +3654,7 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-10-13T19:14:48-07:00",
+        "checked_at": "2026-10-14T13:11:51-07:00",
         "healthy": true
     },
     "topic_basis": {
@@ -3579,10 +3710,6 @@
             "sources_signature": "v2:c2356069e9d1e79ca924378153cfbbfb4d4416b1f99d41a2940bfdb66c5319db",
             "recorded_at": "2026-10-12T23:49:02-07:00"
         },
-        "enforcement/due_process": {
-            "sources_signature": "v2:38c7c951140db9ccb0869c8b82a9df206fa689044d6432c336ef459dd8af5b9b",
-            "recorded_at": "2026-10-12T23:49:02-07:00"
-        },
         "enforcement/fine_schedule": {
             "sources_signature": "v2:a7930a7d94dcb33c6863e5d39739b1144f9aa64d434148c3f1c36407587def2e",
             "recorded_at": "2026-10-12T23:49:02-07:00"
@@ -3592,10 +3719,6 @@
             "recorded_at": "2026-10-12T23:49:02-07:00"
         },
         "fiduciary/due_diligence": {
-            "sources_signature": "v2:7356887119fd6ed53332f3e902cb547eea30d099e576fbf4e31e3947203cf2c9",
-            "recorded_at": "2026-10-12T23:49:02-07:00"
-        },
-        "fiduciary/duty_of_loyalty": {
             "sources_signature": "v2:7356887119fd6ed53332f3e902cb547eea30d099e576fbf4e31e3947203cf2c9",
             "recorded_at": "2026-10-12T23:49:02-07:00"
         },

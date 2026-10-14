@@ -1,0 +1,12 @@
+{
+    "architectural/approval_authority": {
+        "sources_signature": "08d1e72083f0dc48bfea8cb6b9dbdaefcc5c1fcf70c4cd5dcf03a2b95f05212c",
+        "approved_at": "2026-10-14T13:46:17-07:00",
+        "approved_by": {
+            "uid": 1,
+            "email": "georgemarkle@icloud.com",
+            "role": "author"
+        },
+        "note": "Accepted via review despite any source-grounding warning(s) present."
+    }
+}

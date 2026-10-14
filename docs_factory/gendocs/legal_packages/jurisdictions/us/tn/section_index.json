@@ -3,7 +3,7 @@
     "documents": {
         "https://communityassociations.law/tennessee-condominium-act/": {
             "designation": "Tenn. Code Ann.",
-            "read_at": "2026-10-11T13:52:46-07:00",
+            "read_at": "2026-10-14T13:44:37-07:00",
             "sections": {
                 "66-27-307": {
                     "heading": "§ 66-27-307. Allocation of Common Element Interests, Votes, and Common Expense Liabilities The declaration shall allocate a fraction or perc",
@@ -1071,9 +1071,14 @@
                     ],
                     "topics": {
                         "architectural/approval_authority": {
-                            "verdict": "proposed",
-                            "reason": "Requires association permission before an owner changes the appearance of common elements or the exterior of a unit, giving the association approval authority over exterior changes.",
-                            "at": "2026-10-01T19:28:37-07:00"
+                            "verdict": "yes",
+                            "reason": "The section says a unit owner may not change the appearance of common elements or the exterior appearance of a unit without the association's permission. This gives the association approval authority over exterior and architectural changes, though it applies to condominiums under the Tennessee Condominium Act rather than to HOAs in general.",
+                            "at": "2026-10-14T13:44:40-07:00",
+                            "admission": {
+                                "ok": true,
+                                "at": "2026-10-14T13:44:46-07:00",
+                                "reason": ""
+                            }
                         }
                     },
                     "page": {
@@ -2588,9 +2593,9 @@
                     ],
                     "topics": {
                         "fiduciary/liability_exposure": {
-                            "verdict": "proposed",
-                            "reason": "Limits a unit owner's liability for judgments against the association to the owner's percentage interest in the common elements, and lets an owner pay off a lien attributable to their unit.",
-                            "at": "2026-10-11T13:53:41-07:00"
+                            "verdict": "uncertain",
+                            "reason": "The section limits a unit owner's liability for judgments against a condominium association to a share matching their common-element ownership. That is a personal liability exposure point for owners. It does not address director or officer liability or D&O insurance, so it only partly fits the topic.",
+                            "at": "2026-10-14T13:44:42-07:00"
                         }
                     },
                     "page": {
@@ -6118,7 +6123,7 @@
         },
         "https://www.hopb.co/tennessee-hoa-laws-title-66-chapter-27-parts-6-to-10": {
             "designation": "Tenn. Code Ann.",
-            "read_at": "2026-10-11T13:55:24-07:00",
+            "read_at": "2026-10-14T13:44:46-07:00",
             "sections": {
                 "66-27-602": {
                     "heading": "§ 66-27-602 Display of flags by property owners - Applicability of section (a) Except as provided in subsection (b), no homeowners' associat",
@@ -6382,9 +6387,9 @@
                     ],
                     "topics": {
                         "fiduciary/liability_exposure": {
-                            "verdict": "proposed",
-                            "reason": "Requires the HOA to maintain a blanket fidelity bond or insurance covering theft or dishonesty by officers, directors, and managing agents, with a minimum coverage amount.",
-                            "at": "2026-10-11T13:55:39-07:00"
+                            "verdict": "uncertain",
+                            "reason": "The section requires HOAs to carry a fidelity bond or insurance against theft or dishonesty by officers, directors, and agents. That is related insurance and risk context, but it protects the HOA from losses and does not address directors' personal liability exposure or D&O coverage.",
+                            "at": "2026-10-14T13:44:48-07:00"
                         }
                     },
                     "page": {

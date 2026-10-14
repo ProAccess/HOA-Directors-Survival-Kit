@@ -1,6 +1,6 @@
 {
     "value": {
-        "saved_at": "2026-10-14T17:06:42.815Z",
+        "saved_at": "2026-10-14T20:45:33.175Z",
         "data": {
             "ok": true,
             "layer": "system",
@@ -15,24 +15,24 @@
                 "admitted": 1,
                 "needs_review": 0,
                 "blocked": 0,
-                "no_authority_found": 1,
+                "no_authority_found": 0,
                 "request_errors": 0,
-                "skipped_already_reliable": 20,
-                "skipped_recently_searched": 13
+                "skipped_already_reliable": 17,
+                "skipped_recently_searched": 17
             },
             "sources_saved": 1,
             "caps_reached": [],
             "document_admissions": [],
             "outcomes": [
                 {
-                    "jurisdiction": "us/ia",
+                    "jurisdiction": "us/sc",
                     "topic_key": "architectural/appeal_rights",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "No official source governs this subject here \u2014 searched Sep 30, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                        "No official source governs this subject here \u2014 searched Sep 23, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -41,14 +41,16 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ia",
+                    "jurisdiction": "us/sc",
                     "topic_key": "architectural/approval_authority",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "S.C. Code Ann. \u00a7 27-30-120(7) (definitions of 'Rules and regulations' under the South Carolina Homeowners Association Act)",
+                    "registered_url": "https://www.scstatehouse.gov/code/t27c030.php",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
                     "reasons": [
-                        "No official source governs this subject here \u2014 searched Sep 30, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                        "A verified source already covers this subject, so it was not searched again."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -57,14 +59,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ia",
+                    "jurisdiction": "us/sc",
                     "topic_key": "architectural/decision_timeline",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "No official source governs this subject here \u2014 searched Sep 30, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                        "No official source governs this subject here \u2014 searched Sep 23, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -73,60 +75,12 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ia",
+                    "jurisdiction": "us/sc",
                     "topic_key": "assessments/general_and_notices",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "No official source governs this subject here \u2014 searched Sep 30, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
-                },
-                {
-                    "jurisdiction": "us/ia",
-                    "topic_key": "assessments/regular_assessment_procedures",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "A source was found for this subject, but reading its sections showed none addresses it \u2014 checked Sep 30, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
-                },
-                {
-                    "jurisdiction": "us/ia",
-                    "topic_key": "assessments/special_assessment_procedures",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "This jurisdiction imposes no requirement of this kind \u2014 settled on Sep 30, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
-                },
-                {
-                    "jurisdiction": "us/ia",
-                    "topic_key": "corp_structure/entity_type",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "Iowa Code \u00a7 504.1705",
-                    "registered_url": "https://www.legis.iowa.gov/docs/code/504.pdf",
+                    "registered_citation": "S.C. Code Ann. \u00a7 27-30-140 (Annual budget increases; notice requirements)",
+                    "registered_url": "https://www.scstatehouse.gov/code/t27c030.php",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -139,57 +93,16 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ia",
-                    "topic_key": "corp_structure/governing_hierarchy",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "regime": "",
-                    "candidates_tried": [
-                        {
-                            "url": "https://www.legis.iowa.gov/docs/code/504.206.pdf",
-                            "origin": "official_pattern",
-                            "authority_tier": "official",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ],
-                    "search_requests": 2,
-                    "input_tokens": 23287,
-                    "output_tokens": 1226,
-                    "query": "Iowa Horizontal Property Act (Chapter 499B, Horizontal Property (Condominiums)) order of priority void to the extent inconsistent with this chapter provisions of this chapter prevail declaration, bylaws, and rules articles of incorporation control over the bylaws amendment inconsistent with this chapter rule that conflicts with the declaration is void bylaws may not conflict",
-                    "search_queries": [
-                        "Iowa Code 504.206 bylaws not inconsistent with law or articles of incorporation",
-                        "Iowa Code 499B.21 OR 499B.17 bylaws declaration conflict condominium legis.iowa.gov"
-                    ],
-                    "legs": 1,
-                    "model": "claude-sonnet-5-5",
-                    "authority_preference": "official_first",
-                    "status": "admitted",
-                    "reason_code": "admitted",
-                    "citation": "Iowa Code \u00a7 504.206 (Bylaws), Revised Iowa Nonprofit Corporation Act, Chapter 504",
-                    "url": "https://www.legis.iowa.gov/docs/code/504.206.pdf",
-                    "authority_tier": "official",
-                    "confidence": 0.4,
-                    "governs_topic": "partial",
-                    "topic_match": "uncertain",
-                    "coverage": "partial",
-                    "sections_observed": [
-                        "504.206"
-                    ],
-                    "content_hash": "74fffe177712128c1bd7b3e3ccb2e135cf2e7483f2803abbd5491536b11d0939",
-                    "notes": "Iowa has no general HOA act that ranks statutes, CC&Rs, bylaws and rules. Section 504.206(2) says bylaws may contain any provision for regulating and managing the corporation's affairs that is not inconsistent with law or the articles of incorporation. For an HOA organized as a nonprofit corporation, that puts statute and articles above bylaws. It does not address CC&Rs/declarations or rules, so only part of the requested hierarchy is covered. The Justia page shows the single section. The official legis.iowa.gov page I retrieved is the whole-chapter PDF, which also contains \u00a7 504.206. Condominium-specific \u00a7 499B.21 and \u00a7 499C.105 were set aside as instructed.",
-                    "reasons": [],
-                    "parallels_admitted": []
-                },
-                {
-                    "jurisdiction": "us/ia",
-                    "topic_key": "corp_structure/quasi_government",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
+                    "jurisdiction": "us/sc",
+                    "topic_key": "assessments/regular_assessment_procedures",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "S.C. Code Ann. \u00a7 27-30-140 (Annual budget increases; notice requirements)",
+                    "registered_url": "https://www.scstatehouse.gov/code/t27c030.php",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
                     "reasons": [
-                        "No official source governs this subject here \u2014 searched Sep 30, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                        "A verified source already covers this subject, so it was not searched again."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -198,12 +111,82 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ia",
+                    "jurisdiction": "us/sc",
+                    "topic_key": "assessments/special_assessment_procedures",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "S.C. Code Ann. \u00a7 27-30-140 (Annual budget increases; notice requirements)",
+                    "registered_url": "https://www.scstatehouse.gov/code/t27c030.php",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
+                },
+                {
+                    "jurisdiction": "us/sc",
+                    "topic_key": "corp_structure/entity_type",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "This jurisdiction imposes no requirement of this kind \u2014 settled on Sep 23, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
+                },
+                {
+                    "jurisdiction": "us/sc",
+                    "topic_key": "corp_structure/governing_hierarchy",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "S.C. Code Ann. \u00a7 27-30-170",
+                    "registered_url": "https://www.scstatehouse.gov/code/t27c030.php",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
+                },
+                {
+                    "jurisdiction": "us/sc",
+                    "topic_key": "corp_structure/quasi_government",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "S.C. Code Ann. \u00a7 27-30-130 (South Carolina Homeowners Association Act, Article 1, Title 27, Chapter 30)",
+                    "registered_url": "https://www.scstatehouse.gov/code/t27c030.php",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
+                },
+                {
+                    "jurisdiction": "us/sc",
                     "topic_key": "disclosures/general_disclosures",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "Iowa Code \u00a7 499C.2 (Unit Owners Associations \u2014 Access to Records: Records and documents \u2014 access)",
-                    "registered_url": "https://www.legis.iowa.gov/docs/code/499C.pdf|https://www.legis.iowa.gov/docs/code/499C.2.pdf",
+                    "registered_citation": "S.C. Code Ann. \u00a7 27-30-140 (Annual budget increases; notice requirements)",
+                    "registered_url": "https://www.scstatehouse.gov/code/t27c030.php",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -216,16 +199,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ia",
+                    "jurisdiction": "us/sc",
                     "topic_key": "disclosures/resale_disclosure",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "Iowa Code \u00a7 499B.19 (Common expenses after voluntary conveyance), Horizontal Property Act (Condominiums), 2026 Code",
-                    "registered_url": "https://www.legis.iowa.gov/docs/code/2026/499B.19.pdf|https://www.legis.iowa.gov/docs/code/499B.19.pdf",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
                     "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                        "No official source governs this subject here \u2014 searched Sep 23, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -234,16 +215,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ia",
+                    "jurisdiction": "us/sc",
                     "topic_key": "election/ballot_requirements",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "Iowa Code \u00a7 504.708",
-                    "registered_url": "https://www.legis.iowa.gov/docs/code/504.pdf",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
                     "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                        "A citation was found but no page displayed it \u2014 searched Sep 23, 2026. Due to be re-checked Oct 23, 2026. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -252,16 +231,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ia",
+                    "jurisdiction": "us/sc",
                     "topic_key": "election/candidate_eligibility",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "Iowa Code \u00a7 504.802",
-                    "registered_url": "https://www.legis.iowa.gov/docs/code/504.pdf",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
                     "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                        "No official source governs this subject here \u2014 searched Sep 29, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -270,16 +247,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ia",
+                    "jurisdiction": "us/sc",
                     "topic_key": "election/inspector",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "Iowa Code \u00a7 504.719 (Inspectors of election), Revised Iowa Nonprofit Corporation Act",
-                    "registered_url": "https://www.legis.iowa.gov/docs/code/504.pdf|https://www.legis.iowa.gov/docs/code/504.719.pdf",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
                     "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                        "No official source governs this subject here \u2014 searched Sep 23, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -288,12 +263,12 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ia",
+                    "jurisdiction": "us/sc",
                     "topic_key": "election/quorum",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "Iowa Code \u00a7 504.713 (Revised Iowa Nonprofit Corporation Act), Quorum requirements",
-                    "registered_url": "https://www.legis.iowa.gov/docs/code/504.713.pdf",
+                    "registered_citation": "S.C. Code Ann. \u00a7 33-31-722(a): \"Unless this chapter, the articles, or bylaws provide for a higher or lower quorum, ten percent of the votes entitled to be cast on a matter must be represented at a meeting of members to constitute a quorum on that matter.\"",
+                    "registered_url": "https://www.scstatehouse.gov/code/t33c031.php",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -306,16 +281,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ia",
+                    "jurisdiction": "us/sc",
                     "topic_key": "election/timeline",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "Iowa Code \u00a7 504.705 (Revised Iowa Nonprofit Corporation Act), Notice of meeting",
-                    "registered_url": "https://www.legis.iowa.gov/docs/code/504.pdf|https://www.legis.iowa.gov/docs/code/504.705.pdf",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
                     "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                        "No official source governs this subject here \u2014 searched Sep 23, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -324,14 +297,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ia",
+                    "jurisdiction": "us/sc",
                     "topic_key": "enforcement/adrs",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "No official source governs this subject here \u2014 searched Sep 30, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                        "No official source governs this subject here \u2014 searched Sep 23, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -340,12 +313,28 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ia",
+                    "jurisdiction": "us/sc",
                     "topic_key": "enforcement/due_process",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 29, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
+                },
+                {
+                    "jurisdiction": "us/sc",
+                    "topic_key": "enforcement/fine_schedule",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "Iowa Code \u00a7 504.622 (Revised Iowa Nonprofit Corporation Act) \u2013 Termination, expulsion, or suspension",
-                    "registered_url": "https://www.legis.iowa.gov/docs/code/504.pdf|https://www.legis.iowa.gov/docs/code/504.622.pdf",
+                    "registered_citation": "S.C. Code Ann. \u00a7 27-30-130 (South Carolina Homeowners Association Act, Article 1, Title 27, Chapter 30)",
+                    "registered_url": "https://www.scstatehouse.gov/code/t27c030.php",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -358,38 +347,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ia",
-                    "topic_key": "enforcement/fine_schedule",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "regime": "",
-                    "candidates_tried": [],
-                    "search_requests": 2,
-                    "input_tokens": 37115,
-                    "output_tokens": 807,
-                    "query": "Iowa Horizontal Property Act (Chapter 499B, Horizontal Property (Condominiums)) may not exceed per violation levy reasonable fines for violations fine for each day the violation continues aggregate amount of the fines adopted and distributed schedule of fines fine may not constitute a lien increase in the amount of the fine schedule of fines monetary penalty continuing violation",
-                    "search_queries": [
-                        "Iowa Code 499B fines violations association declaration bylaws legis.iowa.gov",
-                        "Iowa Code 504.302 general powers nonprofit corporation impose dues, assessments, fines members"
-                    ],
-                    "legs": 1,
-                    "model": "claude-sonnet-5-5",
-                    "status": "no_authority_found",
-                    "reason_code": "no_authority_found",
-                    "fallback_recommendation": "",
-                    "reasons": [
-                        "I found no Iowa statute that limits or guides fine amounts for HOA or condominium infractions. I retrieved the Iowa Legislature's listing for Chapter 499B (Horizontal Property), and no section title refers to fines or penalties. I retrieved the text of \u00a7499B.15 (bylaws contents) and \u00a7499B.21 (effect of documents), and neither sets fine limits or procedures. \u00a7504.302 (nonprofit general powers) lets a corporation impose dues, assessments and fees on members. As retrieved, it does not mention fines or any cap on them. Iowa Code \u00a7499C.201 was already set aside. I did not read every section of Chapter 499B in full, so a fine provision elsewhere in it is unlikely but not ruled out. Fine amounts appear to be left to the declaration, bylaws and rules."
-                    ]
-                },
-                {
-                    "jurisdiction": "us/ia",
+                    "jurisdiction": "us/sc",
                     "topic_key": "enforcement/idrs",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "No official source governs this subject here \u2014 searched Sep 30, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                        "No official source governs this subject here \u2014 searched Sep 23, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -398,12 +363,12 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ia",
+                    "jurisdiction": "us/sc",
                     "topic_key": "fiduciary/business_judgment",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "Iowa Code \u00a7 504.832 (Revised Iowa Nonprofit Corporation Act), Standards of liability for directors",
-                    "registered_url": "https://www.legis.iowa.gov/docs/ico/chapter/504.pdf",
+                    "registered_citation": "S.C. Code Ann. \u00a7 33-31-830 (General standards for directors), South Carolina Nonprofit Corporation Act",
+                    "registered_url": "https://www.scstatehouse.gov/code/t33c031.php",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -416,12 +381,12 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ia",
+                    "jurisdiction": "us/sc",
                     "topic_key": "fiduciary/due_diligence",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "Iowa Code \u00a7 504.831 (General standards for directors), Revised Iowa Nonprofit Corporation Act, ch. 504",
-                    "registered_url": "https://www.legis.iowa.gov/docs/code/504.831.pdf|https://www.legis.iowa.gov/docs/code/504.pdf",
+                    "registered_citation": "S.C. Code Ann. \u00a7 33-31-830 (General standards for directors), South Carolina Nonprofit Corporation Act",
+                    "registered_url": "https://www.scstatehouse.gov/code/t33c031.php",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -434,12 +399,12 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ia",
+                    "jurisdiction": "us/sc",
                     "topic_key": "fiduciary/duty_of_loyalty",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "Iowa Code \u00a7 504.831 (General standards for directors), Revised Iowa Nonprofit Corporation Act, ch. 504",
-                    "registered_url": "https://www.legis.iowa.gov/docs/code/504.831.pdf|https://www.legis.iowa.gov/docs/code/504.pdf",
+                    "registered_citation": "S.C. Code Ann. \u00a7 33-31-831 (South Carolina Nonprofit Corporation Act, Director Conflict of Interest)",
+                    "registered_url": "https://www.scstatehouse.gov/code/t33c031.php",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -452,12 +417,12 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ia",
+                    "jurisdiction": "us/sc",
                     "topic_key": "fiduciary/liability_exposure",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "Iowa Code \u00a7 504.901 (Revised Iowa Nonprofit Corporation Act) \u2013 Personal liability",
-                    "registered_url": "https://www.legis.iowa.gov/docs/code/504.901.pdf",
+                    "registered_citation": "S.C. Code Ann. \u00a7 33-31-834 (Immunity from suit)",
+                    "registered_url": "https://www.scstatehouse.gov/code/t33c031.php",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -470,12 +435,12 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ia",
+                    "jurisdiction": "us/sc",
                     "topic_key": "fiduciary/standard_of_care",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "Iowa Code \u00a7 504.831 (General standards for directors), Revised Iowa Nonprofit Corporation Act, ch. 504",
-                    "registered_url": "https://www.legis.iowa.gov/docs/code/504.831.pdf|https://www.legis.iowa.gov/docs/code/504.pdf",
+                    "registered_citation": "S.C. Code Ann. \u00a7 33-31-830 (General standards for directors), South Carolina Nonprofit Corporation Act",
+                    "registered_url": "https://www.scstatehouse.gov/code/t33c031.php",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -488,16 +453,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ia",
+                    "jurisdiction": "us/sc",
                     "topic_key": "meetings/executive_session",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "Iowa Code \u00a7 499B.15(2) (Horizontal Property (Condominiums) \u2013 Contents of bylaws)",
-                    "registered_url": "https://www.legis.iowa.gov/docs/code/2024/499B.15.pdf|https://www.legis.iowa.gov/docs/code/499B.15.pdf",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
                     "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                        "No official source governs this subject here \u2014 searched Sep 23, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -506,16 +469,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ia",
+                    "jurisdiction": "us/sc",
                     "topic_key": "meetings/member_participation",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "Iowa Code \u00a7 499B.15(2) (Horizontal Property (Condominiums) \u2013 Contents of bylaws)",
-                    "registered_url": "https://www.legis.iowa.gov/docs/code/2024/499B.15.pdf|https://www.legis.iowa.gov/docs/code/499B.15.pdf",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
                     "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                        "No official source governs this subject here \u2014 searched Sep 23, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -524,30 +485,58 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ia",
+                    "jurisdiction": "us/sc",
                     "topic_key": "meetings/minutes_requirement",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "Iowa Code \u00a7 499C.1 (Unit Owners Associations \u2014 Access to Records)",
-                    "registered_url": "https://www.legis.iowa.gov/docs/code/2024/499C.pdf",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                    "registered": false,
+                    "registered_reliable": false,
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.scstatehouse.gov/code/t27c030.php",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
                     ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 3,
+                    "input_tokens": 50380,
+                    "output_tokens": 1556,
+                    "query": "Horizontal Property Act or South Carolina Homeowners Association Act (Title 27, Chapter 30, Article 1 of the S.C. Code of Laws) minutes of the meeting keep minutes minutes shall be maintained record of the votes cast action taken by the board made available within a reasonable time written record of the proceedings minute book retained for a period of request for a copy of the minutes",
+                    "search_queries": [
+                        "South Carolina Code Title 27 Chapter 30 Homeowners Association Act minutes of meetings scstatehouse.gov",
+                        "South Carolina Code 27-31-210 horizontal property regime association minutes records available",
+                        "scstatehouse.gov code t27c031 SECTION 27-31-150 bylaws minutes book wherein the resolutions shall be recorded"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "S.C. Code Ann. \u00a7 27-30-150 (Application of access to documents provisions), South Carolina Homeowners Association Act",
+                    "url": "https://www.scstatehouse.gov/code/t27c030.php",
+                    "authority_tier": "official",
+                    "confidence": 0.5,
+                    "governs_topic": "partial",
+                    "topic_match": "no",
+                    "coverage": "partial",
+                    "sections_observed": [
+                        "27-30-150"
+                    ],
+                    "content_hash": "1f10d0ac899cc4cf476bd89d33df4a0e67af5deab714cd3e082acf017b66d850",
+                    "notes": "The retrieved official Title 27, Chapter 30 page shows \u00a7 27-30-150 applying the access-to-documents provisions of \u00a7\u00a7 33-31-1602 to 33-31-1605 to all homeowners associations. The snippet was truncated, so I did not see the rest of the section text. I did not retrieve \u00a7\u00a7 33-31-1602 to 1605 themselves, so I cannot confirm from those pages that they cover minutes. The URL is a chapter-level page, not one that displays only \u00a7 27-30-150. I found no section in the SC HOA Act that requires an association to keep minutes or sets a retention period. A retrieved page of the Nonprofit Corporation Act (scstatehouse.gov/code/t33c031.php) shows a record-keeping list that includes minutes of member meetings for the past three years. The snippet did not show the section number, so I did not cite it. For horizontal property regimes, \u00a7 27-31-150 (https://www.scstatehouse.gov/code/t27c031.php) requires the bylaws to say who keeps the minutes book where resolutions are recorded. It does not set an availability rule. Third-party HOA guides state specific minute-keeping and 10-day access rules under the HOA Act, but these do not match the official text I retrieved, so I did not rely on them.",
+                    "reasons": [
+                        "The section text on the page does not appear to address this topic: The fetched section (\u00a7 27-30-150) only applies nonprofit corporation access provisions to let homeowners inspect and copy the annual budget and membership lists. It does not address recording minutes or making them available."
+                    ],
+                    "parallels_admitted": []
                 },
                 {
-                    "jurisdiction": "us/ia",
+                    "jurisdiction": "us/sc",
                     "topic_key": "meetings/notice_requirement",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "Iowa Code \u00a7 499B.15(2) (Horizontal Property (Condominiums) \u2013 Contents of bylaws)",
-                    "registered_url": "https://www.legis.iowa.gov/docs/code/2024/499B.15.pdf|https://www.legis.iowa.gov/docs/code/499B.15.pdf",
+                    "registered_citation": "S.C. Code Ann. \u00a7 27-30-140 (Annual budget increases; notice requirements)",
+                    "registered_url": "https://www.scstatehouse.gov/code/t27c030.php",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -560,12 +549,12 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ia",
+                    "jurisdiction": "us/sc",
                     "topic_key": "meetings/virtual_meetings",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "Iowa Code \u00a7 504.702A (Remote participation in meetings of members), Revised Iowa Nonprofit Corporation Act",
-                    "registered_url": "https://www.legis.iowa.gov/docs/ico/chapter/504.pdf",
+                    "registered_citation": "S.C. Code Ann. \u00a7 33-31-701(g) (South Carolina Nonprofit Corporation Act of 1994, as amended)",
+                    "registered_url": "https://www.scstatehouse.gov/code/t33c031.php",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -578,14 +567,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ia",
+                    "jurisdiction": "us/sc",
                     "topic_key": "reserves/disclosures",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "No official source governs this subject here \u2014 searched Sep 30, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                        "A citation was found but no page displayed it \u2014 searched Sep 23, 2026. Due to be re-checked Oct 23, 2026. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -594,14 +583,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ia",
+                    "jurisdiction": "us/sc",
                     "topic_key": "reserves/funding_standard",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "No official source governs this subject here \u2014 searched Sep 30, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                        "No official source governs this subject here \u2014 searched Sep 23, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -610,14 +599,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ia",
+                    "jurisdiction": "us/sc",
                     "topic_key": "reserves/study_requirement",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "No official source governs this subject here \u2014 searched Sep 30, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                        "No official source governs this subject here \u2014 searched Sep 23, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -626,12 +615,12 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ia",
+                    "jurisdiction": "us/sc",
                     "topic_key": "rules/amendment_procedures",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "Iowa Code \u00a7 499B.14 (Horizontal Property Act, Bylaws)",
-                    "registered_url": "https://www.legis.iowa.gov/docs/code/499B.html",
+                    "registered_citation": "S.C. Code Ann. \u00a7 27-30-130 (South Carolina Homeowners Association Act, Article 1, Title 27, Chapter 30)",
+                    "registered_url": "https://www.scstatehouse.gov/code/t27c030.php",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -644,14 +633,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ia",
+                    "jurisdiction": "us/sc",
                     "topic_key": "rules/enforcement_consistency",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "No official source governs this subject here \u2014 searched Sep 30, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                        "No official source governs this subject here \u2014 searched Sep 23, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -661,22 +650,22 @@
                 }
             ],
             "url_patterns": {
-                "us/ia": {
-                    "status": "failed",
-                    "detail": "The pattern did not build a page displaying 499C.1."
+                "us/sc": {
+                    "status": "settled",
+                    "detail": "Already attempted with this many official links; tried again once more are on file."
                 }
             },
             "spend_ledger": {
-                "scope": "sl_fe00c5b260a5f428",
-                "spent_usd": 0.28,
-                "limit_usd": 200,
+                "scope": "sl_8a8c5d40ea8283ad",
+                "spent_usd": 0.15,
+                "limit_usd": 10,
                 "reached": false
             }
         },
         "jurisdictions": [
-            "us/ia"
+            "us/sc"
         ],
         "topic_keys": []
     },
-    "updated_at": "2026-10-14T10:06:42-07:00"
+    "updated_at": "2026-10-14T13:45:33-07:00"
 }

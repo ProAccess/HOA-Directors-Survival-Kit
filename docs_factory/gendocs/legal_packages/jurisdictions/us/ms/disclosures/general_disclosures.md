@@ -7,19 +7,22 @@ Our governing documents may require specific recurring disclosures, and the boar
 - Our dispute resolution procedures
 - Options for members to receive notices electronically
 
-Member requests to inspect or copy records are a separate obligation. {ifThenElse(incorporated, "Because we are a nonprofit corporation, Miss. Code Ann. § 79-11-287 sets these ground rules for member requests:", "Miss. Code Ann. § 79-11-287 applies to nonprofit corporations. Although we are not incorporated, following its ground rules for member requests is sound practice:")}
+Member requests to inspect or copy records are a separate obligation. {ifThenElse(incorporated, "Because we are a nonprofit corporation, Miss. Code Ann. § 79-11-285 sets these ground rules for member requests:", "Miss. Code Ann. § 79-11-285 applies to nonprofit corporations. Although we are not incorporated, following its ground rules for member requests is sound practice:")}
 
-- A member's agent or attorney has the same inspection and copying rights as the member they represent.
-- The right to copy records includes, where reasonable, the right to receive copies. If the member asks for electronic delivery and it is available, we may email the copies.
-- We may charge a reasonable fee covering labor and materials. The fee may not exceed the estimated cost of producing or reproducing the records.
-- When a member asks to inspect the membership list, we may instead provide a list compiled on or after the date of the request.
+- The member gives written notice at least five business days before the date they wish to inspect and copy.
+- We set a reasonable time and location for the inspection.
+- The core corporate records described in § 79-11-283(5) are available once the member gives that notice, subject to § 79-11-287(3).
+- Accounting records, the membership list, and excerpts from other records kept under § 79-11-283(1) are available only if the request is made in good faith and for a proper purpose. The member must also describe the purpose and the records sought with reasonable particularity (specific enough that we can tell what is wanted and why). The records must be directly connected with that purpose.
+- Access to the membership list is also subject to the limits in § 79-11-291.
+- These rules do not affect a member's right to inspect records to the same extent as any other litigant when the member is in litigation with us. They also do not limit a court's power to order records produced.
 
 When a records request arrives, the board should:
 
-- Log the date received, who made the request, and what was requested
-- Confirm in writing that anyone acting for a member is that member's agent or attorney
-- Ask whether the member prefers paper or electronic copies
-- Calculate any copy fee from actual costs, and keep the calculation on file
-- Withhold or redact other members' personal information and attorney-client privileged material, consistent with counsel's advice
+- Log the date received, who made the request, what was requested, and the earliest permitted inspection date
+- For accounting records, the membership list, or record excerpts, check that the request states a purpose and identifies the records. If it does not, ask in writing for the missing detail rather than ignoring the request.
+- Schedule a reasonable time and place, and confirm it in writing
+- Confirm in writing the authority of anyone acting for a member
+- Ask whether the member prefers paper or electronic copies. As a best practice, charge no more than the actual cost of copying, and keep the calculation on file.
+- Protect attorney-client privileged material and sensitive personal information. Remember that a qualifying member may be entitled to the membership list, subject to § 79-11-291. Consult counsel before redacting records or denying any request.
 
 Keep a copy of each annual disclosure and each records response in our files, with the date and method of delivery. A consistent paper trail shows members that we handle disclosures openly and fairly.

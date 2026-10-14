@@ -21,6 +21,26 @@ $check = function (string $l, bool $ok, string $got = '') use (&$pass, &$fail) {
     }
 };
 
+// The AI's readings of citations are the test's own, and nothing is asked of a real AI service.
+$citPath = sys_get_temp_dir() . '/split_citations_' . getmypid() . '.json';
+@unlink($citPath);
+aiCitationTokensPath($citPath);
+aiExcerptEnabled(false);
+
+final class ScriptedSplitClient
+{
+    public array $prompts = [];
+    public function __construct(private array $replies) {}
+    public function createMessage(array $messages, string $system = '', int $maxTokens = 512, ?float $temperature = null): array
+    {
+        $this->prompts[] = (string)($messages[0]['content'] ?? '');
+        $reply = array_shift($this->replies);
+        if ($reply === null) return ['ok' => false, 'error' => 'no scripted reply'];
+        return ['ok' => true, 'response' => ['content' => [['type' => 'text', 'text' => json_encode($reply)]]]];
+    }
+    public function resolveEffectiveModel(): string { return 'scripted'; }
+}
+
 $bundle = 'Tex. Prop. Code § 82.109 (condominium association meetings/quorum); Tex. Bus. Orgs. Code § 22.153 (nonprofit corporation quorum); see also Tex. Prop. Code ch. 209 (§§ 209.0056, 209.0058, 209.00593) for POA meeting notice, ballots, and board election procedures';
 
 echo "A: pieces\n";
@@ -186,6 +206,48 @@ $check('a title after the number does not make a new provision', $keyOf('C.R.S. 
 $check('a different section is a different provision', $keyOf('RCW 64.90.405') !== $keyOf('RCW 64.90.505'));
 $check('so is a different subsection', $keyOf('AS 34.08.330(a)') !== $keyOf('AS 34.08.330(b)'));
 $check('and the same number under another code', $keyOf('RCW 64.90.405') !== $keyOf('NRS 64.90.405'));
+
+echo "\nD: each split record cites its section the way the state writes it (us/nh '§ 356', 2026-10-01)\n";
+$nh = 'N.H. Rev. Stat. Ann. (RSA) 356-B:40-c — Adoption of Budgets and Special Assessments (New Hampshire Condominium Act)';
+$p = sourceSplitPieces('us/nh', $nh, true);
+$check('a New Hampshire section keeps its chapter: 356-B:40-c, not 356', ($p[0]['sections'] ?? []) === ['356-B:40-c'] && ($p[0]['section_citations']['356-B:40-c'] ?? '') === 'N.H. Rev. Stat. Ann § 356-B:40-c', json_encode($p));
+$p = sourceSplitPieces('us/nh', 'N.H. Rev. Stat. Ann. § 356-B:45 (Liabilities for Common Expenses), New Hampshire Condominium Act', true);
+$check('and 356-B:45, not 356-B', ($p[0]['sections'] ?? []) === ['356-B:45'], json_encode($p));
+$ma = 'M.G.L. c. 183A, § 6 (Meetings); M.G.L. c. 180, § 6C';
+$p = sourceSplitPieces('us/ma', $ma, true);
+$check('a Massachusetts section is the small number, never the chapter', array_merge(...array_column($p, 'sections')) === ['6', '6C'], json_encode($p));
+$check('with no AI, a citation the code cannot write is left unwritten, not written wrong', array_merge(...array_column($p, 'unwritten')) === ['6', '6C'] && !array_filter(array_column($p, 'section_citations')), json_encode($p));
+$planMa = sourceSplitPlan(null, 'us/ma', ['citation' => $ma, 'url' => 'https://malegislature.gov/x', 'topic_keys' => ['meetings/notice_requirement', 'fiduciary/standard_of_care']], $contains, $matches);
+$check('and the source is then left whole, with nothing kept and nothing dropped', $planMa['kept'] === [] && $planMa['dropped'] === [] && $planMa['unwritten'] === ['6', '6C'], json_encode($planMa['reason']));
+
+echo "\nE: a written citation is kept only if it reads back as the same section, chapter and act\n";
+$check('the right chapter is kept', sourceSplitCitationKeepsSection('us/ma', $ma, 'M.G.L. c. 183A, § 6', '6'));
+$check('the wrong chapter is refused', !sourceSplitCitationKeepsSection('us/ma', $ma, 'M.G.L. c. 180, § 6', '6'));
+$check('a chapter lost is refused', !sourceSplitCitationKeepsSection('us/ma', $ma, 'M.G.L. § 6', '6'));
+$il = '765 ILCS 160/1-35 (Common Interest Community Association Act)';
+$check('an Illinois section under its own act is kept', sourceSplitCitationKeepsSection('us/il', $il, '765 ILCS 160/1-35', '1-35'));
+$check('under another act it is refused', !sourceSplitCitationKeepsSection('us/il', $il, '765 ILCS 605/1-35', '1-35'));
+$check('with its act lost it is refused', !sourceSplitCitationKeepsSection('us/il', $il, 'ILCS § 1-35', '1-35'));
+$check('a citation naming another section is refused', !sourceSplitCitationKeepsSection('us/tx', 'Tex. Prop. Code § 82.109', 'Tex. Prop. Code § 82.110', '82.109'));
+
+echo "\nF: the AI writes the citations the code cannot, and is held to the same test\n";
+aiExcerptEnabled(true);
+$ai = new ScriptedSplitClient([['sections' => [['section' => '6', 'citation' => 'M.G.L. c. 183A, § 6'], ['section' => '6C', 'citation' => 'M.G.L. c. 180, § 6C']]]]);
+aiExcerptClient($ai, true);
+$p = sourceSplitPieces('us/ma', $ma, true, true);
+$written = array_replace(...array_column($p, 'section_citations'));
+$check('each Massachusetts section gets its own chapter', $written == ['6' => 'M.G.L. c. 183A, § 6', '6C' => 'M.G.L. c. 180, § 6C'], json_encode($written));
+sourceSplitPieces('us/ma', $ma, true, true);
+$check('the AI is asked once per citation', count($ai->prompts) === 1);
+$check('nothing is asked when no split is being made', sourceSplitPieces('us/ma', 'M.G.L. c. 183A, § 10; M.G.L. c. 180, § 6A', true)[0]['unwritten'] === ['10'] && count($ai->prompts) === 1);
+$wrong = new ScriptedSplitClient([['sections' => [['section' => '10', 'citation' => 'M.G.L. c. 180, § 10'], ['section' => '6A', 'citation' => 'M.G.L. § 6A']]]]);
+aiExcerptClient($wrong, true);
+$p = sourceSplitPieces('us/ma', 'M.G.L. c. 183A, § 10; M.G.L. c. 180, § 6A', true, true);
+$check('an AI citation under the wrong chapter, or with none, is not written', array_merge(...array_column($p, 'unwritten')) === ['10', '6A'], json_encode($p));
+aiExcerptEnabled(false);
+aiExcerptClient(null, true);
+@unlink($citPath);
+@unlink($citPath . '.lock');
 
 echo "\n$pass passed, $fail failed\n";
 exit($fail === 0 ? 0 : 1);

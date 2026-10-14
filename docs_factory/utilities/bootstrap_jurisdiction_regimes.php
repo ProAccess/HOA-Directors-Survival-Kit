@@ -439,6 +439,8 @@ foreach (array_slice($argv, 1) as $arg) {
     if (str_starts_with($arg, '--types=')) $options['types'] = array_values(array_filter(array_map('trim', explode(',', substr($arg, 8)))));
     if (str_starts_with($arg, '--progress-id=')) $options['progressId'] = preg_replace('/[^a-zA-Z0-9_\-]/', '', substr($arg, 14));
     if (str_starts_with($arg, '--uid=')) $options['uid'] = (int)substr($arg, 6);
+    // The spending record of the run that started this, so its AI calls count against that run's limit.
+    if (str_starts_with($arg, '--spend-scope=')) \HOAKit\AI\AiSpendLedger::useScope(substr($arg, 14));
     if ($arg === '--apply') $options['apply'] = true;
     if ($arg === '--force-structure') $options['forceStructure'] = true;
     if ($arg === '--add-acts') $options['addActs'] = true;

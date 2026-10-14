@@ -7,7 +7,7 @@
             "host": "leginfo.legislature.ca.gov",
             "signature": "mass_flip",
             "verdict": "blocked",
-            "status": "site_blocked",
+            "status": "resolved",
             "opened_at": "2026-10-13T10:32:58-07:00",
             "counts": {
                 "flipped": 18,
@@ -71,20 +71,35 @@
                     "at": "2026-10-13T22:09:29-07:00",
                     "event": "diagnosed",
                     "detail": "Site changed. A person should look at this."
+                },
+                {
+                    "at": "2026-10-14T14:04:03-07:00",
+                    "event": "diagnosing",
+                    "detail": "Gathering evidence and asking the AI what went wrong."
+                },
+                {
+                    "at": "2026-10-14T14:04:23-07:00",
+                    "event": "diagnosed",
+                    "detail": "Site changed. A person should look at this."
+                },
+                {
+                    "at": "2026-10-14T14:29:42-07:00",
+                    "event": "resolved",
+                    "detail": "Every source held by this problem has read correctly again."
                 }
             ],
-            "updated_at": "2026-10-13T22:09:29-07:00",
+            "updated_at": "2026-10-14T14:29:42-07:00",
             "diagnosis": {
-                "at": "2026-10-13T22:09:29-07:00",
+                "at": "2026-10-14T14:04:23-07:00",
                 "classification": "site_changed",
-                "explanation": "The California legislative site (leginfo.legislature.ca.gov) now answers our automated requests with a \"Just a moment...\" challenge page and an HTTP 403 refusal. This looks like a new bot-protection screen placed in front of the whole site, so 18 sources that read fine until recently can no longer be checked. The statute text itself has not been shown to have changed. We cannot see the real pages, so nothing suggests the law was repealed or moved. A site reading rule cannot fix this, because the problem is access, not page layout, and a developer or the site operator needs to decide how to proceed.",
+                "explanation": "The California legislature's website (leginfo) now answers our automated requests with a \"Just a moment...\" security check page and an HTTP 403 refusal instead of the statute text. Our reader cannot get past that check, so all 18 sources on the site stopped reading at once. Nothing suggests the law or the stored citations changed, and the sections should not be treated as repealed or wrong. This needs a developer decision about how to get the text, not a site reading rule.",
                 "attempts": 1,
-                "cost_usd": 0.0333,
+                "cost_usd": 0.0386,
                 "error": "",
                 "rule_id": "",
                 "last_rule_tried": null,
                 "proof": null,
-                "developer_report": "## Summary\nAll 18 previously-reading leginfo.legislature.ca.gov sources flipped to `blocked` at once. Every live fetch returns HTTP 403 with a 5.7 KB HTML page titled \"Just a moment...\", which is a Cloudflare-style bot-challenge interstitial. No statute text is returned.\n\n## Evidence\n- Three samples (Civ. Code \u00a7\u00a7 4765, 5600, 5605) and the comparison source (\u00a7 5915) all return 403, `text/html`, ~5,700 bytes, and a title of \"Just a moment...\". `text_chars` is 0.\n- Stored data shows these sources were `ok` as recently as 2026-09-21 (link check) and 2026-10-10 (last_verified).\n- `scripts.endpoints`, `operations` and the HAR are empty, so no JSON API or alternative request can be copied from the site's own page.\n- The generic adapter is in use with no rule. `fetchUrlDocument` sends only `User-Agent: HOA-Directors-Survival-Kit/1.0` and a basic `Accept` header, and treats any status >= 400 as failure. `verifyCandidateContainsSection` then reports \"Page could not be retrieved.\"\n\n## Root cause\nThe site (or its CDN) now challenges non-browser clients. It is not a parsing fault: `extractCitedSectionExcerpts` and the heading regexes never see statute HTML. The only classification is whether the 403 is a site-wide anti-bot policy, which the evidence supports for all four URLs. Note that the incident only says our fetcher is blocked; it does not show that the law or the page structure changed. A transient block is possible but unlikely to hit all sources simultaneously.\n\n## Suggested fix\n1. Do not treat these sources as broken or remove them. Keep the last good stored readings and mark them `blocked`/unverifiable (already done by `link_suspect`), and do not advance `last_verified`.\n2. Retry later with backoff (e.g. daily for a few days) to rule out a temporary challenge.\n3. If it persists, use an official, permitted route instead of defeating the challenge:\n   - California's public bulk data (the PUBINFO/leginfo downloads at downloads.leginfo.legislature.ca.gov) or the official codes in bulk form.\n   - Or contact the Legislative Counsel to request allow-listing of the crawler's user agent/IP.\n   - A different, stable official source for the Civil Code (e.g. a state-published PDF) is another option.\n4. Do not add CAPTCHA/challenge-bypass logic; that likely violates the site's terms.\n5. Add detection in `fetchUrlDocument` so a 403/503 response with a \"Just a moment\" / \"cf-chl\" marker is reported as `bot_challenge` rather than a generic fetch failure, so incidents can be grouped and distinguished from dead links.\n\n## Suggested test\nUnit test `fetchUrlDocument` (with a stubbed HTTP layer) that a 403 body containing `<title>Just a moment...</title>` returns a failure tagged `bot_challenge`. Then test that `verifyCandidateContainsSection` returns a reason of \"blocked by site bot protection\" rather than \"Page could not be retrieved\", and that stored `last_good_reading` is not overwritten."
+                "developer_report": "## Summary\nAll leginfo.legislature.ca.gov sources (18 of 22 that previously read) now fail. Every request returns HTTP 403 with a ~5.7 KB HTML page titled \"Just a moment...\". That is the title of a bot-protection (Cloudflare-style) challenge page, not a statute page. The law is not shown to have changed.\n\n## Evidence\n- All three samples return 403, `text/html`, `raw_bytes` about 5701-5704, `text_chars` 0, title \"Just a moment...\".\n- The three samples come from different sections (CIV 4765, 5600, 5605) and the comparison URL (CIV 5915) also fails, so the cause is site-wide.\n- Before this, `link_status` was \"ok\" (last verified 2026-10-10, link check 2026-09-21), and the section was still displayed at that time.\n- No scripts, endpoints, or HAR data were captured, because the challenge page contains no site API calls.\n- The packet shows no data service or page structure that a rule could point at.\n\n## Root cause\n- The site began challenging non-browser clients. `fetchUrlDocument` sends only a fixed `HOA-Directors-Survival-Kit/1.0` user agent with no JavaScript or cookie handling.\n- It therefore gets 403 and returns `ok=false`. `verifyCandidateContainsSection` then reports \"Page could not be retrieved\" because `$unreachable` is non-empty. The reader logic itself is working as designed.\n- A site reading rule cannot fix this. Rules can set only a few headers, and they cannot solve a challenge.\n\n## Suggested fix\n1. Do not auto-flag these sources as wrong or repealed. Keep the incident as \"blocked\", keep the stored last-good text, and re-probe in a few hours and again in a day or two, in case the challenge is temporary or tied to our IP address.\n2. Switch to California's official bulk data instead of scraping pages. The legislature publishes it at `downloads.leginfo.legislature.ca.gov` (the PUBINFO files, including daily updates). Build a California adapter that loads the CIVIL code sections from there. Verify this source is reachable from our servers before relying on it.\n3. Ask the Legislative Counsel (leginfo support) to allowlist our user agent or IP address.\n4. Do not try to bypass the challenge with a spoofed browser identity or evasion techniques. A headless browser fetch is a last resort, and only if it is clearly permitted by the site's terms.\n5. Make `fetchUrlDocument` return a distinct status for challenge pages (403 plus title \"Just a moment...\" or a `cf-mitigated` header) so they are reported as \"site blocks automated access\" and not counted as a missing section.\n\n## Suggested test\n- Feed `fetchUrlDocument` and `verifyCandidateContainsSection` a saved 403 \"Just a moment...\" response. Assert the result is classified as blocked-by-bot-protection, the stored link status is not downgraded, and no repealed or missing-section conclusion is drawn.\n- If the bulk-data adapter is built, add a fixture test that CIV 5600 and CIV 4765 are located by section number in the PUBINFO data."
             },
             "evidence_summary": [
                 {
@@ -114,7 +129,7 @@
             "host": "california.public.law",
             "signature": "mass_flip",
             "verdict": "section_missing",
-            "status": "needs_person",
+            "status": "resolved",
             "opened_at": "2026-10-13T10:32:58-07:00",
             "counts": {
                 "flipped": 3,
@@ -158,20 +173,35 @@
                     "at": "2026-10-13T15:36:16-07:00",
                     "event": "diagnosed",
                     "detail": "Transient. A person should look at this."
+                },
+                {
+                    "at": "2026-10-14T14:04:45-07:00",
+                    "event": "diagnosing",
+                    "detail": "Gathering evidence and asking the AI what went wrong."
+                },
+                {
+                    "at": "2026-10-14T14:05:02-07:00",
+                    "event": "diagnosed",
+                    "detail": "Transient. A person should look at this."
+                },
+                {
+                    "at": "2026-10-14T14:29:09-07:00",
+                    "event": "resolved",
+                    "detail": "Every source held by this problem has read correctly again."
                 }
             ],
-            "updated_at": "2026-10-13T15:36:16-07:00",
+            "updated_at": "2026-10-14T14:29:09-07:00",
             "diagnosis": {
-                "at": "2026-10-13T15:36:16-07:00",
+                "at": "2026-10-14T14:05:02-07:00",
                 "classification": "transient",
-                "explanation": "The California legislature's website (leginfo) is now refusing our automated checker with an \"access denied\" (HTTP 403) error on all three sources, so we cannot see any page text right now. The earlier \"section missing\" flag on two of the sources was most likely produced while the site was returning an empty or blocked page, not because the sections disappeared. The stored text for \u00a7\u00a7 5300 and 4525 is intact, and nothing suggests the law changed. Please keep the existing text and re-check later.",
+                "explanation": "The California legislature's website (leginfo) is refusing our automated requests with an HTTP 403 error and returning no page at all. The three sources were marked \"section missing\" because the page could not be read, not because the sections were removed. The last good readings from 10 October show Civil Code \u00a7\u00a7 5300 and 4525 intact, and nothing suggests the law changed. The sources should be rechecked once the block clears, and no site rule can fix a refused request.",
                 "attempts": 1,
-                "cost_usd": 0.039,
+                "cost_usd": 0.0382,
                 "error": "",
                 "rule_id": "",
                 "last_rule_tried": null,
                 "proof": null,
-                "developer_report": "## Summary\nThree leginfo.legislature.ca.gov sources (Civ. Code \u00a7\u00a7 5300, 4525, 5115) were flagged `section_missing` (incident da6c4e1235cd). Every live fetch now returns HTTP 403 with 0 bytes. The site is refusing automated requests, so the flag is unreliable and should not be read as evidence that the section was repealed.\n\n## Evidence\n- All three samples: `live_fetch.status=403`, `raw_bytes=0`, and `our_reading.reason` is \"Page could not be retrieved.\"\n- \u00a7 5115 was flagged `blocked` (403) in a different incident (eca660d06d21) in the same run. The same host is therefore treated inconsistently.\n- Last verified 2026-10-10, with a good stored reading for \u00a7\u00a7 5300 and 4525. The `link_checked_at` values from 2026-09-21 were `ok`.\n- No HAR data and no scripts were captured, so there is nothing to build a fetch rule from. Neither a site change nor a quirk is shown.\n- The incident host (`california.public.law`) differs from the source URLs' host (`leginfo.legislature.ca.gov`). The incident grouping may be wrong.\n\n## Root cause\nMost likely transient bot-blocking or rate-limiting by leginfo. Possible secondary issue: `verifyCandidateContainsSection` returns a \"not found\" style verdict whenever the excerpt comes back empty. If an earlier fetch returned a 200 shell or interstitial page with no statute text, `extractCitedSectionExcerpts` would find no heading and the source would be marked `section_missing` instead of `blocked`. This is unconfirmed, because the original 11:21 response body was not retained.\n\n## Suggested fix\n1. Do not change the stored sources. Clear or downgrade the `section_missing` suspicion on these sources until a successful fetch is obtained.\n2. Re-check later, with backoff, and from a different egress or with a browser-like fetch if policy allows. Consider whether a different official source for these codes is needed (e.g. the codes' bill-text pages, or an approved mirror).\n3. In the screening path, treat 200 responses with no statute container, a captcha or interstitial, or a very short body as `blocked`/`unreadable`, not `section_missing`. Only report `section_missing` when the page clearly renders a code page but lacks the cited section.\n4. Fix the incident's host attribution so leginfo sources are not grouped under california.public.law.\n\n## Suggested test\nUnit test: a fetch returning 403, or a 200 interstitial with no section markup, must yield `blocked` and never `section_missing`. A second test: a real leginfo code page for another section must still yield `section_missing` for the absent one."
+                "developer_report": "## Summary\nAll three sampled leginfo.legislature.ca.gov sources (Civ. \u00a7\u00a7 5300, 4525, 5115) now get HTTP 403 with an empty body. They were flagged `section_missing` in incident da6c4e1235cd, but the page was never read. \u00a7 5115 was flagged `blocked` under a different incident (eca660d06d21), which is the correct status for a refused request.\n\n## Evidence\n- Live fetch for all three: status 403, 0 bytes, no title.\n- `our_reading.reason` is \"Page could not be retrieved.\" for all three.\n- Last good readings for \u00a7\u00a7 5300 and 4525 (verified 2026-10-10) contain full statute text, so there is no sign of repeal or renumbering.\n- No scripts, endpoints or HAR data were captured because the page never loaded. A site-reading rule cannot change the request headers, so it cannot get past a 403.\n\n## Root cause\nMost likely the site's bot protection or rate limiting rejected our User-Agent (`HOA-Directors-Survival-Kit/1.0`) or request pattern. The `section_missing` flag at 11:21 on 10-13 is inconsistent with the 403 now seen. A likely explanation is that the earlier check received a 200 interstitial or challenge page that `verifyCandidateContainsSection` read as a page that loads but has no section heading. That is unconfirmed. If so, the logic that sets `link_suspect` does not tell a challenge or placeholder page apart from a real page missing the section.\n\n## Suggested fix\n1. Do not downgrade the stored `link_status` for these sources. Leave them as last verified and re-screen later.\n2. Mark them `blocked` or `unreachable`, not `section_missing`, whenever the fetch is 403, 429 or 503, or the body is a challenge page. Check for a very short body, no `<h1>`, or text such as \"Access Denied\", \"Just a moment\" or \"captcha\".\n3. Require a successfully fetched, content-bearing page before `section_missing` can open a mass_flip incident.\n4. Retry with backoff. If the 403 persists, check the leginfo terms and robots.txt and consider an official bulk-data source such as the leginfo data download, or another approved mirror.\n\n## Suggested test\nUnit-test the screening path with fixtures: (a) a 403 with an empty body, and (b) a 200 challenge-page body that has no section heading. Both must produce `blocked` or `unreachable`, never `section_missing`. A normal page that lacks the section must still produce `section_missing`."
             },
             "evidence_summary": [
                 {

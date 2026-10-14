@@ -39,6 +39,15 @@ $check('a sourced subject with only general guidance and no draft is awaiting', 
 $run['records'][] = ['record_stage' => 'synthesis', 'entity' => ['topic_key' => $topic]];
 $check('a draft in the run clears it', checkRunUndraftedTopics($j, 'system', $rules, $run, '', 'all') === []);
 
+// us/ct 2026-10-14: the draft was accepted and written, then retired when its only source was set aside; a new source came.
+$run['records'] = [['record_stage' => 'synthesis', 'entity' => ['topic_key' => $topic], 'decision' => 'accepted', 'auto_applied' => true]];
+$check('a draft whose written text was retired does not clear it', checkRunUndraftedTopics($j, 'system', $rules, $run, '', 'all') === [$topic]);
+file_put_contents($localFile, 'local text');
+$check('while that text is still on file, nothing is awaited', checkRunUndraftedTopics($j, 'system', $rules, $run, '', 'all') === []);
+@unlink($localFile);
+$run['records'] = [['record_stage' => 'synthesis', 'entity' => ['topic_key' => $topic], 'decision' => 'accepted', 'auto_applied' => false]];
+$check('an accepted draft not yet written still clears it (writing it is the next step)', checkRunUndraftedTopics($j, 'system', $rules, $run, '', 'all') === []);
+
 $run['records'] = [];
 file_put_contents($localFile, 'local text');
 $check('text of its own clears it', checkRunUndraftedTopics($j, 'system', $rules, $run, '', 'all') === []);

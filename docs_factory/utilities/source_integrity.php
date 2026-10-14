@@ -70,12 +70,12 @@ function sourceIntegritySearchExhaustedReasons(): array
  * have since started verifying again.
  *
  * Both halves are free and deterministic - no AI, no searches - and both are reversible.
- * A source qualifies only when its own page was READ and did not contain the cited section,
- * AND a replacement search has already run for every subject it covers and found nothing.
- * At that point no further automated step exists, so leaving it red asks the operator to
- * resolve something no action can resolve. Rejection is soft: the citation stays on file,
- * general guidance covers its subjects, and the restore half below brings it back by itself
- * if the page ever starts displaying the section again.
+ * A source qualifies when its own page was READ and did not show the cited section (or every link is a bill): such a page
+ * is not authority, so leaving the source in use, flagged red, asks the operator to decide something no decision changes.
+ * It used to wait until a replacement search had run for every subject and found nothing, but nothing ran that search for
+ * this failure, so the source stayed in use. Rejection is soft: the citation stays on file, its subjects become gaps the
+ * search for missing sources fills, and the restore half below brings it back by itself if the page ever starts
+ * displaying the section again. A source on a site with an open reading problem waits for it to be settled.
  *
  * @return array{rejected:array<int,array>,restored:array<int,array>}
  */
@@ -88,6 +88,10 @@ function sourceIntegritySettleExhaustedSources(string $jKey, string $layer = 'sy
     $topicStatus = is_array($rules['topic_status'] ?? null) ? $rules['topic_status'] : [];
     $condemning = sourceIntegrityCondemningLinkStatuses();
     $exhausted = sourceIntegritySearchExhaustedReasons();
+    require_once __DIR__ . '/reader_doctor.php';
+    $incidentHosts = [];
+    $redundantPlan = null;
+    foreach (readerIncidentsOpen($jKey, $layer) as $incident) $incidentHosts[strtolower((string)($incident['host'] ?? ''))] = true;
 
     $rejected = [];
     $restored = [];
@@ -100,8 +104,9 @@ function sourceIntegritySettleExhaustedSources(string $jKey, string $layer = 'sy
         // Restoring is judged on the page alone: if it displays the cited section again, the
         // reason this was rejected has gone, whatever the search history says. Only automatic
         // rejections are reversed automatically - a person's decision is not overturned by a
-        // background job.
-        if ($wasAutoRejected && $linkStatus === 'ok') {
+        // background job. A page the AI reader still finds without the section's text (a table
+        // that lists it, us/tn 2026-10-14) does not display it, whatever the code's reader found.
+        if ($wasAutoRejected && $linkStatus === 'ok' && !aiExcerptOpenDisputes($source)) {
             $restored[] = ['index' => (int)$i, 'citation' => (string)($source['citation'] ?? '')];
             if ($apply) {
                 unset(
@@ -117,7 +122,54 @@ function sourceIntegritySettleExhaustedSources(string $jKey, string $layer = 'sy
         }
 
         if ((string)($source['admission_status'] ?? '') === 'rejected') continue;
-        if (!in_array($linkStatus, $condemning, true)) continue;
+
+        // A page the AI reader found without the section's text, where no automatic fix is left (no other link, source or
+        // official page holds it): the code's reader found only the number, in a table or a heading list. It is set aside like
+        // a page without the section (us/tn § 66-27-311, a comparison table, 2026-10-14). The restore half above brings it
+        // back once the AI reader finds the text there.
+        $disputes = aiExcerptOpenDisputes($source);
+        if ($disputes && !in_array($linkStatus, $condemning, true) && !in_array($linkStatus, sourceIntegrityPageLacksSectionStatuses(), true)) {
+            $redundantPlan ??= sourceIntegrityRedundantDisputePlan($sources);
+            $settled = true;
+            foreach ($disputes as $dispute) {
+                if (sourceIntegrityDisputeAutoFix($jKey, $sources, (int)$i, (string)$dispute['url'], $redundantPlan, $layer) !== 'set_aside') $settled = false;
+            }
+            $host = strtolower((string)parse_url(trim(explode('|', (string)($source['url'] ?? ''))[0]), PHP_URL_HOST));
+            if ($settled && !($host !== '' && isset($incidentHosts[$host]))) {
+                $rejected[] = ['index' => (int)$i, 'citation' => (string)($source['citation'] ?? ''), 'link_status' => 'ai_disputed', 'searched_at' => ''];
+                if ($apply) {
+                    $note = trim((string)($disputes[0]['notes'] ?? ''));
+                    $sources[$i]['admission_status'] = 'rejected';
+                    $sources[$i]['admission_rejected_reason'] = 'The AI reader found that this page does not print the cited section\'s text'
+                        . ($note !== '' ? ' (' . rtrim($note, '.') . ')' : '')
+                        . ', and no other link, source or official page holding it could be found. Set aside automatically; the citation is kept, a search for its subjects looks for a page that shows the section, and it returns by itself if the AI reader later finds the section\'s text on its page.';
+                    $sources[$i]['admission_rejected_at'] = date('c');
+                    $sources[$i]['admission_rejected_by'] = 'auto_exhausted';
+                }
+            }
+            continue;
+        }
+
+        if (!in_array($linkStatus, $condemning, true) && !in_array($linkStatus, sourceIntegrityPageLacksSectionStatuses(), true)) continue;
+
+        // A bill is never the law, whatever a later search finds, so a source whose only link is one is set aside at once;
+        // its subjects become gaps that "Search for missing sources" fills with the codified section. Waiting for a search
+        // first, as for a missing section, left Mississippi's 16 bill citations with a person (2026-10-13).
+        if ($linkStatus === 'bill_not_statute') {
+            $rejected[] = [
+                'index' => (int)$i,
+                'citation' => (string)($source['citation'] ?? ''),
+                'link_status' => $linkStatus,
+                'searched_at' => '',
+            ];
+            if ($apply) {
+                $sources[$i]['admission_status'] = 'rejected';
+                $sources[$i]['admission_rejected_reason'] = 'Every link of this source is a bill, session law or other legislative paper, not the codified law, so it cannot be relied on as authority. Set aside automatically; the citation is kept, and a search for its subjects looks for the codified section.';
+                $sources[$i]['admission_rejected_at'] = date('c');
+                $sources[$i]['admission_rejected_by'] = 'auto_bill';
+            }
+            continue;
+        }
 
         $topicKeys = array_values(array_filter(array_map(
             static fn($t): string => normalizeSourceTopicKey((string)$t),
@@ -125,22 +177,24 @@ function sourceIntegritySettleExhaustedSources(string $jKey, string $layer = 'sy
         )));
         if (!$topicKeys) continue;
 
-        // EVERY subject must be settled. One subject still worth searching means the source
-        // may yet be replaced rather than abandoned.
+        // While the site has an open reading problem, a page "without the section" may be the reader's fault, not the
+        // page's (reader_doctor.php); the source waits for that problem to be settled.
+        $host = strtolower((string)parse_url(trim(explode('|', (string)($source['url'] ?? ''))[0]), PHP_URL_HOST));
+        if ($host !== '' && isset($incidentHosts[$host])) continue;
+
+        // A page that was read and does not show the section is not authority, so the source is set aside at once rather
+        // than after a replacement search: nothing ran that search for this failure, and the source stayed in use with a
+        // person asked what to do (us/sc, an Attorney General opinion cited for § 33-31-1601, 2026-10-14). Its subjects become
+        // gaps the search for missing sources fills; this rejection ('auto_exhausted') lets that search propose the same
+        // citation on a page that shows it, and the restore half above brings the source back if its own page does.
         $searchedAt = '';
-        $allExhausted = true;
         foreach ($topicKeys as $topicKey) {
             $entry = is_array($topicStatus[$topicKey] ?? null) ? $topicStatus[$topicKey] : [];
-            if (!in_array((string)($entry['reason_code'] ?? ''), $exhausted, true)) {
-                $allExhausted = false;
-                break;
-            }
+            if (!in_array((string)($entry['reason_code'] ?? ''), $exhausted, true)) continue;
             $checkedAt = (string)($entry['checked_at'] ?? '');
             if ($checkedAt !== '' && $checkedAt > $searchedAt) $searchedAt = $checkedAt;
         }
-        if (!$allExhausted) continue;
 
-        $when = $searchedAt !== '' ? date('M j, Y', strtotime($searchedAt)) : 'an earlier run';
         $rejected[] = [
             'index' => (int)$i,
             'citation' => (string)($source['citation'] ?? ''),
@@ -149,8 +203,7 @@ function sourceIntegritySettleExhaustedSources(string $jKey, string $layer = 'sy
         ];
         if ($apply) {
             $sources[$i]['admission_status'] = 'rejected';
-            $sources[$i]['admission_rejected_reason'] = 'The page was read and did not contain the cited section, and a replacement search run on '
-                . $when . ' found no page that displays it. Rejected automatically so it is not presented as authority; the citation is kept, general guidance covers its subjects, and it returns by itself if the page displays the section again.';
+            $sources[$i]['admission_rejected_reason'] = 'The page was read and does not show the cited section, so it cannot be relied on as authority. Set aside automatically; the citation is kept, a search for its subjects looks for a page that shows the section, and it returns by itself if its own page shows the section again.';
             $sources[$i]['admission_rejected_at'] = date('c');
             $sources[$i]['admission_rejected_by'] = 'auto_exhausted';
         }
@@ -430,10 +483,101 @@ function sourceIntegrityOtherCopies(array $sources, int $skipIndex, string $toke
 }
 
 /**
+ * Sources whose disputed page another source makes redundant, by index: every section the source cites is held by another
+ * source read successfully with no dispute of its own, and every topic it is linked to is linked from one of those. A
+ * source with a link of its own that shows the text is not redundant; only its disputed link is (see
+ * sourceDisputedAlternateUrlsRemovable()).
+ *
+ * @return array<int,array{copies:array<int,int>,kind:string,token:string}>
+ */
+function sourceIntegrityRedundantDisputePlan(array $sources): array
+{
+    $plan = [];
+    foreach ($sources as $i => $source) {
+        if (!is_array($source) || (string)($source['admission_status'] ?? '') === 'rejected') continue;
+        $disputes = aiExcerptOpenDisputes($source);
+        if (!$disputes) continue;
+        if (sourceDisputedAlternateUrlsRemovable($source, (array)($source['link_url_status'] ?? []))) continue;
+        $tokens = citationVerificationTokens((string)($source['citation'] ?? ''));
+        if (!$tokens) continue;
+        $copies = [];
+        $allHeld = true;
+        $disputedTokens = array_map('strtolower', array_column($disputes, 'token'));
+        $unheldUndisputed = false;
+        foreach ($tokens as $token) {
+            $held = sourceIntegrityOtherCopyIndexes($sources, (int)$i, $token);
+            if (!$held) {
+                $allHeld = false;
+                if (!in_array(strtolower((string)$token), $disputedTokens, true)) $unheldUndisputed = true;
+                continue;
+            }
+            $copies = array_merge($copies, $held);
+        }
+        if (!$allHeld) {
+            // A section no other source holds is still not lost when this page was found not to hold it and the state's own
+            // page for it could not be found either: the source then adds nothing but its subjects, and those are already
+            // held. us/nh's "§ 356", a citation a splitting fault wrote for a section that does not exist (2026-10-14). A
+            // section the page may still hold (no dispute about it) keeps the source.
+            if ($unheldUndisputed || !sourceIntegrityOfficialRepairExhausted($sources, $source)) continue;
+            $copies = sourceIntegrityTopicHolders($sources, (int)$i);
+            if ($copies === null) continue;
+            $plan[(int)$i] = ['copies' => $copies, 'kind' => (string)$disputes[0]['page_kind'], 'token' => (string)$disputes[0]['token'], 'by_topic' => true];
+            continue;
+        }
+        $copies = array_values(array_unique($copies));
+        $heldTopics = [];
+        foreach ($copies as $c) foreach ((array)($sources[$c]['topic_keys'] ?? []) as $t) $heldTopics[(string)$t] = true;
+        foreach ((array)($source['topic_keys'] ?? []) as $t) if (!isset($heldTopics[(string)$t])) continue 2;
+        $plan[(int)$i] = ['copies' => $copies, 'kind' => (string)$disputes[0]['page_kind'], 'token' => (string)$disputes[0]['token']];
+    }
+    return $plan;
+}
+
+/**
+ * Whether the search for the state's own page of a disputed source has run and found nothing: this source was searched for
+ * in the past year with no result, or the state is settled as having official pages the search cannot find.
+ */
+function sourceIntegrityOfficialRepairExhausted(array $sources, array $source): bool
+{
+    require_once __DIR__ . '/official_upgrade.php';
+    $now = time();
+    $memory = (array)($source['official_upgrade'] ?? []);
+    if (($memory['probe_result'] ?? '') === 'none_found' && !officialUpgradeOlderThanRecheck((string)($memory['probe_checked_at'] ?? ''), $now)) return true;
+    return officialUpgradeSearchMisses($sources, $now) >= OFFICIAL_UPGRADE_MISSES_TO_SETTLE;
+}
+
+/**
+ * Other sources that together hold every subject a source is filed under, each read successfully, with no dispute of its
+ * own, and shown to hold the text of a section it cites; null when a subject has no such source.
+ *
+ * @return array<int,int>|null
+ */
+function sourceIntegrityTopicHolders(array $sources, int $skipIndex): ?array
+{
+    $holders = [];
+    foreach ((array)($sources[$skipIndex]['topic_keys'] ?? []) as $topic) {
+        $found = null;
+        foreach ($sources as $i => $other) {
+            if ((int)$i === $skipIndex || !is_array($other)) continue;
+            if ((string)($other['admission_status'] ?? '') === 'rejected' || (string)($other['link_status'] ?? '') !== 'ok') continue;
+            if (!in_array((string)$topic, (array)($other['topic_keys'] ?? []), true) || aiExcerptOpenDisputes($other)) continue;
+            foreach (citationVerificationTokens((string)($other['citation'] ?? '')) as $token) {
+                if (sourceIntegrityHoldsSectionText($other, strtolower((string)$token))) {
+                    $found = (int)$i;
+                    break 2;
+                }
+            }
+        }
+        if ($found === null) return null;
+        $holders[$found] = true;
+    }
+    return $holders ? array_keys($holders) : null;
+}
+
+/**
  * Rejects a source the AI reader judged not to hold the law's own words when other sources already hold everything it
- * stands for: every section it cites is on another source read successfully with no dispute of its own, and every topic
- * it is linked to is linked from one of those, so nothing is lost. A person's "Keep this source" closes the dispute, so
- * such a source is never reached. The source stays on file marked Rejected (admission_rejected_by = auto_redundant),
+ * stands for (sourceIntegrityRedundantDisputePlan()), so nothing is lost. A person's "Keep this source" closes the dispute,
+ * so such a source is never reached. The source stays on file marked Rejected (admission_rejected_by = auto_redundant),
  * restorable in one click, and no repair step restores it by itself.
  *
  * @return array<int,array{index:int,citation:string,covered_by:array<int,string>}>
@@ -441,52 +585,114 @@ function sourceIntegrityOtherCopies(array $sources, int $skipIndex, string $toke
 function sourceIntegrityRejectRedundantDisputes(string $jKey, string $layer = 'system', bool $apply = true): array
 {
     $done = [];
-    $decide = static function (array $sources): array {
-        $plan = [];
-        foreach ($sources as $i => $source) {
-            if (!is_array($source) || (string)($source['admission_status'] ?? '') === 'rejected') continue;
-            $disputes = aiExcerptOpenDisputes($source);
-            if (!$disputes) continue;
-            $tokens = citationVerificationTokens((string)($source['citation'] ?? ''));
-            if (!$tokens) continue;
-            $copies = [];
-            foreach ($tokens as $token) {
-                $held = sourceIntegrityOtherCopyIndexes($sources, (int)$i, $token);
-                if (!$held) continue 2;
-                $copies = array_merge($copies, $held);
-            }
-            $copies = array_values(array_unique($copies));
-            $heldTopics = [];
-            foreach ($copies as $c) foreach ((array)($sources[$c]['topic_keys'] ?? []) as $t) $heldTopics[(string)$t] = true;
-            foreach ((array)($source['topic_keys'] ?? []) as $t) if (!isset($heldTopics[(string)$t])) continue 2;
-            $plan[(int)$i] = ['copies' => $copies, 'kind' => (string)$disputes[0]['page_kind'], 'token' => (string)$disputes[0]['token']];
-        }
-        return $plan;
-    };
-
     $rules = loadRulesJson($jKey, $layer);
     $sources = is_array($rules['sources'] ?? null) ? $rules['sources'] : [];
-    $plan = $decide($sources);
+    $plan = sourceIntegrityRedundantDisputePlan($sources);
     foreach ($plan as $i => $p) {
-        $done[] = ['index' => $i, 'citation' => (string)($sources[$i]['citation'] ?? ''), 'covered_by' => sourceIntegrityOtherCopies($sources, $i, $p['token'])];
+        $done[] = ['index' => $i, 'citation' => (string)($sources[$i]['citation'] ?? ''), 'covered_by' => sourceIntegrityRedundantLabels($sources, $i, $p)];
     }
     if (!$apply || !$plan) return $done;
 
-    updateRulesJson($jKey, $layer, static function (array &$rules) use ($decide, $plan): bool {
+    updateRulesJson($jKey, $layer, static function (array &$rules) use ($plan): bool {
         // Decided again under the lock, so a source changed meanwhile is not rejected on a stale view.
-        $now = $decide(is_array($rules['sources'] ?? null) ? $rules['sources'] : []);
+        $now = sourceIntegrityRedundantDisputePlan(is_array($rules['sources'] ?? null) ? $rules['sources'] : []);
         $changed = false;
         foreach (array_intersect_key($now, $plan) as $i => $p) {
-            $labels = sourceIntegrityOtherCopies($rules['sources'], $i, $p['token']);
+            $labels = sourceIntegrityRedundantLabels($rules['sources'], $i, $p);
             $rules['sources'][$i]['admission_status'] = 'rejected';
             $rules['sources'][$i]['admission_rejected_by'] = 'auto_redundant';
             $rules['sources'][$i]['admission_rejected_at'] = date('c');
-            $rules['sources'][$i]['admission_rejected_reason'] = 'The AI reader judged this page to be a summary or explanation of the law, not its text, and every section and topic it stands for is already on file from ' . implode(', ', $labels) . ', each read successfully. Rejected automatically; restorable in one click.';
+            $rules['sources'][$i]['admission_rejected_reason'] = !empty($p['by_topic'])
+                ? 'The AI reader found that this page does not hold the cited section, no official page for it could be found, and every subject this source is filed under is already on file from ' . implode(', ', $labels) . ', each read successfully. Rejected automatically; restorable in one click.'
+                : 'The AI reader judged this page to be a summary or explanation of the law, not its text, and every section and topic it stands for is already on file from ' . implode(', ', $labels) . ', each read successfully. Rejected automatically; restorable in one click.';
             $changed = true;
         }
         return $changed;
     });
     return $done;
+}
+
+/** "#N (host)" labels for the sources that make a disputed one redundant, numbered as the admin list numbers them. */
+function sourceIntegrityRedundantLabels(array $sources, int $index, array $plan): array
+{
+    if (empty($plan['by_topic'])) return sourceIntegrityOtherCopies($sources, $index, (string)$plan['token']);
+    $labels = [];
+    foreach ((array)$plan['copies'] as $c) {
+        $host = (string)parse_url((string)explode('|', (string)($sources[$c]['url'] ?? ''))[0], PHP_URL_HOST);
+        $labels[] = '#' . ((int)$c + 1) . ($host !== '' ? ' (' . $host . ')' : '');
+    }
+    return array_slice($labels, 0, 6);
+}
+
+/**
+ * Drops, across a state, every disputed link whose source has another link showing the section's text
+ * (sourceRemoveDisputedAlternateUrls()). Free: nothing is fetched.
+ *
+ * @return array<int,array{index:int,citation:string,removed:array<int,string>}>
+ */
+function sourceIntegrityDropDisputedLinks(string $jKey, string $layer = 'system', bool $apply = true): array
+{
+    $rules = loadRulesJson($jKey, $layer);
+    $done = [];
+    foreach ((array)($rules['sources'] ?? []) as $i => $source) {
+        if (!is_array($source)) continue;
+        $removable = sourceDisputedAlternateUrlsRemovable($source, (array)($source['link_url_status'] ?? []));
+        if ($removable) $done[] = ['index' => (int)$i, 'citation' => (string)($source['citation'] ?? ''), 'removed' => array_column($removable, 'url')];
+    }
+    if (!$apply || !$done) return $done;
+
+    $at = date('c');
+    updateRulesJson($jKey, $layer, static function (array &$rules) use ($at, $jKey, $layer): bool {
+        $changed = false;
+        foreach ((array)($rules['sources'] ?? []) as $i => $source) {
+            if (!is_array($source)) continue;
+            $removed = sourceRemoveDisputedAlternateUrls($source, (array)($source['link_url_status'] ?? []), $at);
+            if (!$removed) continue;
+            $rules['sources'][$i] = $source;
+            appendAuditLog('sourceCommentaryUrlRemoved', ['jurisdiction' => $jKey, 'layer' => $layer, 'citation' => (string)($source['citation'] ?? ''), 'removed' => $removed]);
+            $changed = true;
+        }
+        return $changed;
+    });
+    return $done;
+}
+
+/**
+ * How Check Source Health resolves a disputed page by itself, or '' when a person must decide:
+ *   drop_link  another link of the same source shows the text, so the disputed link is removed (free)
+ *   redundant  other sources hold every section and topic, so the source is set aside (free)
+ *   official   the state's own page for the section can be built and has not been tried yet; the move is kept only if
+ *              the AI reader finds the section there, and a failed try is remembered, so this is never promised twice
+ *   search     no page can be built, so the check's bounded web search looks for the state's own page (a few cents, at
+ *              most OFFICIAL_UPGRADE_PROBES_PER_RUN a run, once a year a source, none once a state is settled)
+ *   set_aside  none of those is left and no link of the source was shown to hold any cited section's text, so the source is
+ *              set aside like any page without its section (sourceIntegritySettleExhaustedSources()): its subjects become
+ *              gaps for the search for missing sources, and it returns by itself if the AI reader later finds the text
+ * '' only when one of the source's links does hold a cited section's text, so setting it aside would lose that.
+ */
+function sourceIntegrityDisputeAutoFix(string $jKey, array $sources, int $index, string $disputedUrl, array $redundantPlan, string $layer = 'system'): string
+{
+    $source = (array)($sources[$index] ?? []);
+    foreach (sourceDisputedAlternateUrlsRemovable($source, (array)($source['link_url_status'] ?? [])) as $item) {
+        if ($item['url'] === $disputedUrl) return 'drop_link';
+    }
+    if (isset($redundantPlan[$index])) return 'redundant';
+
+    require_once __DIR__ . '/official_upgrade.php';
+    $primary = trim(explode('|', (string)($source['url'] ?? ''))[0]);
+    if ($primary === $disputedUrl && jurisdictionAuthorityPreference($jKey, loadRulesJson($jKey, $layer)) !== 'secondary_only') {
+        $stamp = officialUpgradePatternStamp($jKey);
+        if (officialUpgradeFreeDue($source, $stamp, time())) {
+            $official = sourceOfficialUrlForCitation($jKey, (string)($source['citation'] ?? ''));
+            if ($official !== '' && !officialUpgradeSameUrl($official, (string)($source['url'] ?? ''))) return 'official';
+        }
+        // No page can be built: the check's bounded web search looks for one, once a year, until the state is settled.
+        if (isset(officialUpgradeSearchDue($sources, $stamp, time(), true)[$index])) return 'search';
+    }
+    foreach (citationVerificationTokens((string)($source['citation'] ?? '')) as $token) {
+        if (sourceIntegrityHoldsSectionText($source, strtolower((string)$token))) return '';
+    }
+    return 'set_aside';
 }
 
 /**
@@ -507,6 +713,8 @@ function sourceIntegrityFindings(string $jKey, string $layer = 'system'): array
     $isParallel = count(declaredRegimes($jKey)) > 1;
     $actKeys = array_map(static fn($r): string => (string)($r['key'] ?? ''), declaredRegimes($jKey));
     $actsOnRecord = (bool)$actKeys;
+    $allSources = (array)($rules['sources'] ?? []);
+    $redundantPlan = sourceIntegrityRedundantDisputePlan($allSources);
 
     foreach ((array)($rules['sources'] ?? []) as $sourceIndex => $source) {
         if (!is_array($source)) continue;
@@ -600,6 +808,25 @@ function sourceIntegrityFindings(string $jKey, string $layer = 'system'): array
                     'No action.'
                 );
             }
+        } elseif ($linkStatus === 'bill_not_statute') {
+            $add(
+                'blocking',
+                'bill_only_source',
+                implode(', ', $topicKeys),
+                'Every link of this source is a bill or session law, not the law itself. Do not rely on it.',
+                'Check Source Health sets it aside by itself; \'Search for missing sources\' then looks for the codified section. Nothing for you to decide.'
+            );
+        } elseif (in_array($linkStatus, sourceIntegrityPageLacksSectionStatuses(), true)) {
+            // The page was read and is the wrong page: evidence, not an outage. Check Source Health sets the source aside
+            // (sourceIntegritySettleExhaustedSources()), its subjects become gaps the search for missing sources fills, and it
+            // returns by itself if its page shows the section again. Held only while its site has an open reading problem.
+            $add(
+                'blocking',
+                'page_lacks_section',
+                implode(', ', $topicKeys),
+                'The page this source links to loads but does not show the cited section: ' . rtrim((string)($source['link_status_detail'] ?? $linkStatus), '.') . '. Do not rely on it.',
+                'Check Source Health sets it aside by itself; \'Search for missing sources\' then looks for the section on a page that shows it. It comes back by itself if its page shows the section again. Nothing for you to decide.'
+            );
         } elseif ($linkStatus !== '' && $linkStatus !== 'ok') {
             $add(
                 'blocking',
@@ -622,12 +849,29 @@ function sourceIntegrityFindings(string $jKey, string $layer = 'system'): array
         }
 
         // A source listing several pages reports one verdict, so a working primary hides a
-        // dead alternate until the day the primary fails and the alternate is relied on.
+        // dead alternate until the day the primary fails and the alternate is relied on. A page that could not be read
+        // (the site refuses automated requests, or did not answer) says nothing about the page, and a site-wide one is
+        // already its own reading problem, so it is not reported here: us/ca's official leginfo links refused the app
+        // while the same sections read fine from another link (2026-10-14). A page read and found wrong is removed by the
+        // check when another link shows the text (sourceDisputedAlternateUrlsRemovable()), so it is only noted.
         if ($linkStatus === 'ok') {
+            $removable = array_column(sourceDisputedAlternateUrlsRemovable($source, (array)($source['link_url_status'] ?? [])), 'url');
             $deadAlternates = [];
+            $autoRemoved = [];
             foreach ((array)($source['link_url_status'] ?? []) as $altUrl => $altResult) {
                 $altStatus = trim((string)($altResult['status'] ?? ''));
-                if ($altStatus !== '' && $altStatus !== 'ok') $deadAlternates[] = (string)$altUrl;
+                if ($altStatus === '' || $altStatus === 'ok' || in_array($altStatus, SOURCE_LINK_UNREAD_STATUSES, true)) continue;
+                if (in_array((string)$altUrl, $removable, true)) $autoRemoved[] = (string)$altUrl;
+                else $deadAlternates[] = (string)$altUrl;
+            }
+            if ($autoRemoved) {
+                $add(
+                    'info',
+                    'alternate_link_autofix',
+                    implode(', ', $topicKeys),
+                    'One of this source\'s other links no longer shows the section: ' . implode(', ', array_slice($autoRemoved, 0, 2)) . '. Another of its links does.',
+                    'Check Source Health removes the failing link by itself and keeps a record of it on the source. Nothing for you to decide.'
+                );
             }
             if ($deadAlternates) {
                 $add(
@@ -793,7 +1037,8 @@ function sourceIntegrityFindings(string $jKey, string $layer = 'system'): array
 
         // The AI excerpt reader judged that this page does not hold the section's own words (a manual that paraphrases the
         // law, an opinion letter quoting it, a contents page), where the code's reader had found the number. The code's
-        // verdict stands, so the source is still in use; a person decides (ai_excerpt.php).
+        // verdict stands, so the source is still in use. Where Check Source Health resolves it by itself
+        // (sourceIntegrityDisputeAutoFix()), it is reported as information, not as a decision for a person.
         foreach (aiExcerptOpenDisputes($source) as $dispute) {
             $kind = match ($dispute['page_kind']) {
                 'bill' => 'a bill or other legislative paper, not the codified law',
@@ -802,16 +1047,35 @@ function sourceIntegrityFindings(string $jKey, string $layer = 'system'): array
                 'contents', 'heading_list' => 'a contents list or list of headings',
                 default => 'a page without the section\'s own text',
             };
-            $copies = sourceIntegrityOtherCopies((array)($rules['sources'] ?? []), (int)$sourceIndex, (string)$dispute['token']);
+            $fix = sourceIntegrityDisputeAutoFix($jKey, $allSources, (int)$sourceIndex, (string)$dispute['url'], $redundantPlan, $layer);
+            if ($fix !== '') {
+                $waits = '';
+                if ($fix === 'set_aside') {
+                    require_once __DIR__ . '/reader_doctor.php';
+                    $primaryHost = strtolower((string)parse_url(trim(explode('|', (string)($source['url'] ?? ''))[0]), PHP_URL_HOST));
+                    foreach (readerIncidentsOpen($jKey, $layer) as $incident) {
+                        if (strtolower((string)($incident['host'] ?? '')) === $primaryHost) $waits = ' It waits until the reading problem on ' . $primaryHost . ' is settled, since that problem may be why the page reads this way.';
+                    }
+                }
+                $add(
+                    'info',
+                    $waits !== '' ? 'ai_disputes_page_waits' : 'ai_disputes_page_autofix',
+                    '',
+                    'The AI reader found that a page on file explains or lists the law rather than printing it.' . $waits,
+                    'Check Source Health fixes this by itself: it removes the link where the source has another that shows the text, sets the source aside where other sources already hold the section, or finds the state\'s own page and moves the source there if that page shows the section. When none of those is possible it sets the source aside, and a search for its subjects looks for a page that shows the section. Nothing for you to decide.'
+                );
+                continue;
+            }
+            $copies = sourceIntegrityOtherCopies($allSources, (int)$sourceIndex, (string)$dispute['token']);
             $add(
                 'review',
                 'ai_disputes_page',
                 '',
-                'The AI excerpt reader judged that this page is ' . $kind . ', not the text of § ' . $dispute['token']
-                    . ($dispute['notes'] !== '' ? ' (' . rtrim($dispute['notes'], '.') . ')' : '') . '. The code\'s reader found the section number on it, so the source is still in use.',
+                'The AI reader found that this page is ' . $kind . ', not the text of § ' . $dispute['token']
+                    . ($dispute['notes'] !== '' ? ' (' . rtrim($dispute['notes'], '.') . ')' : '') . '. The source stays in use until you decide.',
                 $copies
-                    ? 'The same section is also on file from ' . implode(', ', $copies) . ', each read successfully with no dispute recorded, so this source adds nothing they do not hold. Open \'Show me\'; unless this page is worth keeping as a plain-language reference (then click \'Keep this source\'), use Review to reject it.'
-                    : 'Check Source Health\'s automatic fixes move a disputed source to the state\'s own page when the AI reader finds the section there; this one remains because no such page was found or confirmed. Open \'Show me\'. If the page does print the section\'s own words, click \'Keep this source\'. If it only explains or cites the law, use Review to replace or reject the source, or run \'New Search for Official Sources\' for its subjects.'
+                    ? 'Other sources already hold this section (' . implode(', ', $copies) . '). Open \'Show me\': click \'Keep this source\' to keep it as extra reading, or use Review to reject it.'
+                    : 'No automatic fix was found. Open \'Show me\': if the page does print the section, click \'Keep this source\'; if not, use Review to reject it, or run \'New Search for Official Sources\' for its subjects.'
             );
         }
     }
@@ -1246,6 +1510,10 @@ function sourceIntegrityGroupedReport(string $jKey, string $layer = 'system'): a
         'groups' => array_values(array_map($withSourceCount, $groups)),
         'deferred_groups' => array_values(array_map($withSourceCount, $deferredGroups)),
         'split_candidates' => sourceSplitCandidates($jKey, $layer),
+        'readable_copies_owed' => (static function () use ($jKey, $layer): int {
+            require_once __DIR__ . '/source_mirror.php';
+            return readableCopyOwed($jKey, $layer);
+        })(),
         'auto_repair_topics' => $canRepair ? sourceIntegrityAutoRepairTopics($jKey, $layer, $findings) : [],
         'search_blocker' => sourceIntegritySearchBlocker($jKey, $layer, $counts, $canRepair),
     ];
@@ -1282,6 +1550,16 @@ function sourceIntegritySeverityLabel(string $severity): string
 function sourceIntegrityRepairableCodes(): array
 {
     return ['uncodified_url', 'insecure_url', 'act_not_recorded', 'citation_unmatched', 'cited_section_not_in_code'];
+}
+
+/**
+ * Screening verdicts that mean the page was read and does not show the cited section (it is gone from the page, only its
+ * heading or a contents line is there, the page only cites it, or it is repealed). Unlike an outage or a site refusing
+ * automated access, these are evidence about the link, so the source is repaired or set aside without a person.
+ */
+function sourceIntegrityPageLacksSectionStatuses(): array
+{
+    return ['section_missing', 'heading_only', 'contents_listing', 'citation_list', 'repealed'];
 }
 
 /** Marks the subject's flagged sources as repair-searched, so an automatic repair never buys it twice. */
@@ -1698,8 +1976,16 @@ function sourceReadinessSummary(string $jKey, string $layer = 'system'): array
     }
     $actions = 0;
     $findings = sourceIntegrityFindings($jKey, $layer);
+    $autoDisputes = 0;
+    $billsToSetAside = 0;
     foreach ($findings as $f) {
+        if (in_array((string)$f['code'], ['bill_only_source', 'page_lacks_section'], true)) {
+            $billsToSetAside++;
+            continue;
+        }
         if (in_array((string)$f['severity'], ['blocking', 'review'], true)) $actions++;
+        if ((string)$f['code'] === 'ai_disputes_page_autofix') $autoDisputes++;
+        if ((string)$f['code'] === 'alternate_link_autofix') $autoDisputes++;
     }
     $repairTopics = sourceIntegrityAutoRepairTopics($jKey, $layer, $findings);
 
@@ -1800,6 +2086,11 @@ function sourceReadinessSummary(string $jKey, string $layer = 'system'): array
     if ($toSplit) $checkWhy[] = $toSplit . ' source(s) to split or narrow';
     if ($duplicates) $checkWhy[] = $duplicates . ' duplicate(s) to merge';
     if ($repairTopics) $checkWhy[] = count($repairTopics) . ' flagged subject(s) to repair';
+    if ($autoDisputes) $checkWhy[] = $autoDisputes . ' link(s) that do not show the law\'s text, to replace or remove';
+    if ($billsToSetAside) $checkWhy[] = $billsToSetAside . ' source(s) whose page is a bill or does not show the cited section, to set aside';
+    require_once __DIR__ . '/source_mirror.php';
+    $copiesOwed = readableCopyOwed($jKey, $layer);
+    if ($copiesOwed) $checkWhy[] = $copiesOwed . ' source(s) whose own pages the app cannot read, to give a readable copy';
     if ($changesToCompare) $checkWhy[] = $changesToCompare . ' changed section(s) to compare with the text on file' . ($compareFailed ? ' (the last comparison could not run, so the next check tries it again)' : '');
     if ($actsConfirmed !== true && !$actsExhausted) $checkWhy[] = 'the governing acts are not confirmed yet';
     if ($actsConfirmed !== true && $actsExhausted && !empty($lastRatify['transient'])) {
@@ -1808,7 +2099,7 @@ function sourceReadinessSummary(string $jKey, string $layer = 'system'): array
     $autoWork = (bool)$checkWhy;
     // When the governing acts are all the check has to do, say so: 'Run Check Source Health' reads as a
     // generic re-run of something that may already have run, and hides what is actually owed.
-    $actsOnly = $autoWork && $actsConfirmed !== true && !$toSplit && !$duplicates && !$repairTopics && !$changesToCompare
+    $actsOnly = $autoWork && $actsConfirmed !== true && !$toSplit && !$duplicates && !$repairTopics && !$changesToCompare && !$autoDisputes && !$billsToSetAside && !$copiesOwed
         && !($activeSources && $lastAny === '');
     // Pages never screened need only those pages read, not the whole library: the full check is
     // offered only when it has other work, and then screens them along the way.

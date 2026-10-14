@@ -6989,8 +6989,8 @@
                         "on": "2026-09-30T00:27:00-07:00",
                         "carried_over": true
                     },
-                    "text_pages_searched_on": "2026-10-09T21:07:42-07:00",
-                    "text_pages_probed_on": "2026-10-06T16:53:38-07:00",
+                    "text_pages_searched_on": "2026-10-14T11:46:55-07:00",
+                    "text_pages_probed_on": "2026-10-14T11:46:55-07:00",
                     "text_pages_finder": 8
                 }
             ]
@@ -13176,6 +13176,95 @@
             },
             "verified_by": "auto:corroborated",
             "verified_on": "2026-10-06T23:32:54-07:00"
+        },
+        "ae/aj": {
+            "label": "ae/aj",
+            "model": "unified",
+            "verified": false,
+            "regimes": [],
+            "bootstrap": {
+                "generated_on": "2026-10-14T11:43:23-07:00",
+                "findings": [
+                    {
+                        "type": "condominium",
+                        "act_found": "uncertain",
+                        "act_name": "Ajman Emiri Decree No. (8) of 2008 concerning the regulation of the condominium in real estate projects and investment buildings (as described by a secondary source)",
+                        "citation_range": "",
+                        "scope_section": "",
+                        "scope_url": "",
+                        "claimed_quote": "",
+                        "effective_date_note": "none known; the decree dates from 2008 and was amended by Decree No. 12 of 2008, according to secondary sources.",
+                        "confidence": 0.5,
+                        "notes": "Only secondary sources (Al Tamimi, CAI, Arab Laws Online) identify Decree No. 8 of 2008 as Ajman's jointly owned property law. I did not retrieve an official or code-publisher page showing its text, so the scope section, URL and verbatim quote are all missing.",
+                        "official_host": false,
+                        "status": "incomplete"
+                    },
+                    {
+                        "type": "planned_community",
+                        "act_found": "uncertain",
+                        "act_name": "Ajman Emiri Decree No. (8) of 2008 concerning the regulation of the condominium in real estate projects and investment buildings (jointly owned property)",
+                        "citation_range": "",
+                        "scope_section": "",
+                        "scope_url": "",
+                        "claimed_quote": "",
+                        "effective_date_note": "none known; the decree dates from 2008 and I could not retrieve its text, so I could not check for any vintage cut-off.",
+                        "confidence": 0.3,
+                        "notes": "Only secondary sources (law-firm and publisher summaries, CAI Fact Book, arablawsworld.com) identify Decree 8 of 2008 as Ajman's jointly-owned-property law. I could not retrieve the decree text from an official source, so scope_section, scope_url and scope_quote are all missing, and I can't confirm whether it covers detached-lot planned communities or only condominium-style buildings.",
+                        "official_host": false,
+                        "status": "incomplete"
+                    },
+                    {
+                        "type": "cooperative",
+                        "act_found": "no",
+                        "act_name": "",
+                        "citation_range": "",
+                        "scope_section": "",
+                        "scope_url": "",
+                        "claimed_quote": "",
+                        "effective_date_note": "none known",
+                        "confidence": 0.3,
+                        "notes": "No official or legislative page for an Ajman act on stock or housing cooperatives was found. Secondary sources mention Ajman Emiri Decree No. 8 of 2008 on jointly owned property (condominium-type), but its text was not retrieved from an official source and it is not shown to cover cooperatives.",
+                        "official_host": false,
+                        "status": "reported_absent"
+                    },
+                    {
+                        "type": "corporate_import",
+                        "act_found": "no",
+                        "act_name": "",
+                        "citation_range": "",
+                        "scope_section": "",
+                        "scope_url": "",
+                        "claimed_quote": "",
+                        "effective_date_note": "none known",
+                        "confidence": 0.6,
+                        "notes": "Searches did not retrieve the text of any Ajman statute on owners' associations from an official legislative or code-publisher source. Secondary sources mention only Amiri Decree No. 8 of 2008 and its amendments, and none show a provision applying nonprofit-corporation director duties to associations whether or not they are incorporated.",
+                        "official_host": false,
+                        "status": "reported_absent"
+                    },
+                    {
+                        "type": "nonprofit_corporation",
+                        "act_found": "no",
+                        "act_name": "",
+                        "citation_range": "",
+                        "scope_section": "",
+                        "scope_url": "",
+                        "claimed_quote": "",
+                        "effective_date_note": "none known",
+                        "confidence": 0.6,
+                        "notes": "I found no Ajman or UAE general nonprofit or nonstock corporation act under which a homeowners association is incorporated. The sources I retrieved describe Ajman owners' associations as arising under its jointly-owned-property decree (reported as Emiri Decree No. 8 of 2008), and describe federal public-benefit association law (Federal Law No. 2 of 2008) as a separate regime. I did not retrieve the text of either from an official source.",
+                        "official_host": false,
+                        "status": "reported_absent"
+                    }
+                ]
+            },
+            "ratify_last": {
+                "at": "2026-10-14T11:43:23-07:00",
+                "transient": false,
+                "blockers_plain": [
+                    "No governing acts are recorded for this state yet, so there is nothing to confirm."
+                ],
+                "acts": []
+            }
         }
     }
 }

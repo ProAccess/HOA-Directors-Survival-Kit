@@ -180,6 +180,8 @@ $check('an anchor from an older reader owes a read', aiExcerptReadsOwed(['citati
 
 // --- A disputed page is shown to a person, who can keep the source ---------------------------------------------------------
 $disputed = ['citation' => 'Nev. Rev. Stat. § 116.31152', 'url' => 'https://red.nv.gov/manual.pdf', 'admission_status' => 'admitted', 'link_status' => 'ok',
+    // Already searched for an official page, so no automatic fix is left and a person decides.
+    'official_upgrade' => ['probe_checked_at' => date('c'), 'probe_result' => 'none_found'],
     'excerpt_anchors' => ['https://red.nv.gov/manual.pdf' => ['116.31152' => ['status' => 'not_found', 'disputes_code' => true, 'page_kind' => 'summary', 'notes' => 'An educational manual that paraphrases the statute.', 'version' => AI_EXCERPT_VERSION, 'token' => '116.31152']]]];
 $open = aiExcerptOpenDisputes($disputed);
 $check('an open dispute is listed', count($open) === 1 && $open[0]['page_kind'] === 'summary');
@@ -187,8 +189,26 @@ $dj = 'test/ai-dispute-' . getmypid();
 $ddir = systemBase() . '/jurisdictions/' . $dj;
 @mkdir($ddir, 0775, true);
 file_put_contents($ddir . '/rules.json', json_encode(['jurisdiction_label' => 'Dispute Test', 'sources' => [$disputed]]));
+$findings = array_values(array_filter(sourceIntegrityFindings($dj, 'system'), static fn($f) => str_starts_with($f['code'], 'ai_disputes_page')));
+$check('with every automatic fix used up, the report says the check sets it aside, and asks nothing of a person', count($findings) === 1 && $findings[0]['code'] === 'ai_disputes_page_autofix' && $findings[0]['severity'] === 'info', json_encode($findings));
+$check('the classifier calls that setting it aside', sourceIntegrityDisputeAutoFix($dj, [$disputed], 0, 'https://red.nv.gov/manual.pdf', []) === 'set_aside');
+$settledDispute = sourceIntegritySettleExhaustedSources($dj, 'system', true);
+$afterSettle = loadRulesJson($dj, 'system')['sources'][0];
+$check('and the check does: set aside so a search may find a page that shows the section', count($settledDispute['rejected']) === 1 && $afterSettle['admission_rejected_by'] === 'auto_exhausted' && str_contains($afterSettle['admission_rejected_reason'], 'does not print the cited section'), json_encode($settledDispute));
+$check('it is not brought straight back because the code\'s reader found the number', sourceIntegritySettleExhaustedSources($dj, 'system', true)['restored'] === [] && loadRulesJson($dj, 'system')['sources'][0]['admission_status'] === 'rejected');
+$cleared = $afterSettle;
+$cleared['excerpt_anchors']['https://red.nv.gov/manual.pdf']['116.31152'] = ['status' => 'located', 'version' => AI_EXCERPT_VERSION, 'token' => '116.31152'];
+file_put_contents($ddir . '/rules.json', json_encode(['jurisdiction_label' => 'Dispute Test', 'sources' => [$cleared]]));
+$check('it returns by itself once the AI reader finds the text there', count(sourceIntegritySettleExhaustedSources($dj, 'system', true)['restored']) === 1);
+// A person still decides when the source holds another cited section's text: setting it aside would lose that.
+$twoSections = $disputed;
+$twoSections['citation'] = 'Nev. Rev. Stat. §§ 116.31152, 116.31153';
+$twoSections['excerpt_anchors']['https://red.nv.gov/manual.pdf']['116.31153'] = ['status' => 'located', 'version' => AI_EXCERPT_VERSION, 'token' => '116.31153'];
+file_put_contents($ddir . '/rules.json', json_encode(['jurisdiction_label' => 'Dispute Test', 'sources' => [$twoSections]]));
 $findings = array_values(array_filter(sourceIntegrityFindings($dj, 'system'), static fn($f) => $f['code'] === 'ai_disputes_page'));
-$check('the health report asks a person to look at it', count($findings) === 1 && $findings[0]['severity'] === 'review' && str_contains($findings[0]['detail'], 'a summary or explanation of the law') && str_contains($findings[0]['repair'], 'Keep this source'), json_encode($findings));
+$check('a source that holds another section\'s text is left to a person', count($findings) === 1 && $findings[0]['severity'] === 'review' && str_contains($findings[0]['repair'], 'Keep this source'), json_encode($findings));
+$check('and is not set aside', sourceIntegritySettleExhaustedSources($dj, 'system', true)['rejected'] === []);
+file_put_contents($ddir . '/rules.json', json_encode(['jurisdiction_label' => 'Dispute Test', 'sources' => [$disputed]]));
 $kept = $disputed;
 $check('keeping the source closes the dispute', aiExcerptKeepDisputedSource($kept, 'tester') === 1 && aiExcerptOpenDisputes($kept) === []);
 file_put_contents($ddir . '/rules.json', json_encode(['jurisdiction_label' => 'Dispute Test', 'sources' => [$kept]]));
@@ -208,8 +228,12 @@ $check('a source read successfully that cites the same section is named, numbere
 $check('a rejected or unreadable one, another section, a source with its own dispute, and one never shown to hold the text are not', count($copies) === 1);
 $check('a bare small number is too common to say it is the same section', sourceIntegrityOtherCopies([$disputed, ['citation' => 'NRS § 6', 'link_status' => 'ok', 'url' => 'https://example.gov/d']], 0, '6') === []);
 file_put_contents($ddir . '/rules.json', json_encode(['jurisdiction_label' => 'Dispute Test', 'sources' => [$disputed, $official]]));
-$covered = array_values(array_filter(sourceIntegrityFindings($dj, 'system'), static fn($f) => $f['code'] === 'ai_disputes_page'));
-$check('the finding then says the source adds nothing the other holds', count($covered) === 1 && str_contains($covered[0]['repair'], '#2 (www.leg.state.nv.us)') && str_contains($covered[0]['repair'], 'reject it'), json_encode($covered));
+$covered = array_values(array_filter(sourceIntegrityFindings($dj, 'system'), static fn($f) => str_starts_with($f['code'], 'ai_disputes_page')));
+$check('fully covered elsewhere, it is reported as a fix the check makes by itself', count($covered) === 1 && $covered[0]['code'] === 'ai_disputes_page_autofix' && $covered[0]['severity'] === 'info', json_encode($covered));
+$ownTopic = $twoSections + ['topic_keys' => ['reserves/only_here']];
+file_put_contents($ddir . '/rules.json', json_encode(['jurisdiction_label' => 'Dispute Test', 'sources' => [$ownTopic, $official]]));
+$covered = array_values(array_filter(sourceIntegrityFindings($dj, 'system'), static fn($f) => str_starts_with($f['code'], 'ai_disputes_page')));
+$check('with a subject only it carries and a section it holds, a person decides, and is told which sources hold the disputed one', count($covered) === 1 && $covered[0]['code'] === 'ai_disputes_page' && str_contains($covered[0]['repair'], '#2 (www.leg.state.nv.us)') && str_contains($covered[0]['repair'], 'Keep this source'), json_encode($covered));
 
 // A disputed source whose every section and topic is held elsewhere is set aside automatically; otherwise it is left to a person.
 $disputed['topic_keys'] = ['reserves/study_requirement'];
@@ -239,6 +263,99 @@ $keptByPerson = $disputed;
 aiExcerptKeepDisputedSource($keptByPerson, 'tester');
 file_put_contents($ddir . '/rules.json', json_encode(['jurisdiction_label' => 'Dispute Test', 'sources' => [$keptByPerson, $official]]));
 $check('a source a person chose to keep is never rejected', sourceIntegrityRejectRedundantDisputes($dj, 'system', true) === []);
+
+// A section that does not exist (us/nh "§ 356", written by a splitting fault) is held by no source, yet nothing is lost
+// once its page was found not to hold it, no official page could be found, and every subject is held elsewhere.
+$nhUrl = 'https://static1.squarespace.com/nh-condo-act.pdf';
+$nhBad = ['citation' => 'N.H. Rev. Stat. Ann § 356', 'url' => $nhUrl, 'admission_status' => 'admitted', 'link_status' => 'ok',
+    'topic_keys' => ['meetings/notice_requirement', 'meetings/virtual_meetings'],
+    'official_upgrade' => ['probe_checked_at' => date('c'), 'probe_result' => 'none_found'],
+    'excerpt_anchors' => [$nhUrl => ['356' => ['status' => 'not_found', 'disputes_code' => true, 'page_kind' => 'other', 'notes' => 'No section numbered 356.', 'version' => AI_EXCERPT_VERSION, 'token' => '356']]]];
+$holder = static function (string $section, string $topic): array {
+    $url = 'https://gc.nh.gov/rsa/html/356-B/356-B-' . $section . '.htm';
+    return ['citation' => 'N.H. Rev. Stat. Ann. § ' . $section, 'url' => $url, 'admission_status' => 'admitted', 'link_status' => 'ok', 'topic_keys' => [$topic],
+        'excerpt_anchors' => [$url => [$section => ['status' => 'located', 'version' => AI_EXCERPT_VERSION, 'token' => $section]]]];
+};
+$nhSources = [$nhBad, $holder('356-B:37-a', 'meetings/notice_requirement'), $holder('356-B:37-b', 'meetings/virtual_meetings')];
+$nhPlan = sourceIntegrityRedundantDisputePlan($nhSources);
+$check('set aside when every subject is held elsewhere and no official page was found', isset($nhPlan[0]) && !empty($nhPlan[0]['by_topic']), json_encode($nhPlan));
+$check('the reason names the sources that hold its subjects', sourceIntegrityRedundantLabels($nhSources, 0, $nhPlan[0] ?? []) === ['#2 (gc.nh.gov)', '#3 (gc.nh.gov)']);
+$check('and the check calls it a fix it makes by itself', sourceIntegrityDisputeAutoFix('test/none', $nhSources, 0, $nhUrl, $nhPlan) === 'redundant');
+$check('not while a subject has no other source', sourceIntegrityRedundantDisputePlan([$nhBad, $holder('356-B:37-a', 'meetings/notice_requirement')]) === []);
+$unsearchedNh = $nhBad;
+unset($unsearchedNh['official_upgrade']);
+$check('not before the official page has been searched for', sourceIntegrityRedundantDisputePlan([$unsearchedNh, $nhSources[1], $nhSources[2]]) === []);
+$unproven = $holder('356-B:37-b', 'meetings/virtual_meetings');
+$unproven['excerpt_anchors'] = [];
+$check('not when a subject\'s other source was never shown to hold its text', sourceIntegrityRedundantDisputePlan([$nhBad, $nhSources[1], $unproven]) === []);
+
+$unsearched = $disputed;
+unset($unsearched['official_upgrade']);
+file_put_contents($ddir . '/rules.json', json_encode(['jurisdiction_label' => 'Dispute Test', 'sources' => [$unsearched]]));
+$check('a disputed page with no official page searched for yet is left to the check\'s search', sourceIntegrityDisputeAutoFix($dj, [$unsearched], 0, 'https://red.nv.gov/manual.pdf', []) === 'search');
+
+// A disputed link next to a link that shows the text (Colorado's bar-journal article beside the official Title 38 PDF) is
+// removed by itself; the source, and its proven link, stay.
+$coOfficial = 'https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf';
+$coArticle = 'https://cl.cobar.org/wp-content/uploads/2021/05/CL_June21_Feat1.pdf';
+$coSource = ['citation' => 'C.R.S. § 38-33.3-303(2)', 'url' => $coOfficial . '|' . $coArticle, 'admission_status' => 'admitted', 'link_status' => 'ok',
+    'topic_keys' => ['fiduciary/liability_exposure'],
+    'link_url_status' => [$coOfficial => ['status' => 'ok'], $coArticle => ['status' => 'ok']],
+    'excerpt_anchors' => [
+        $coOfficial => ['38-33.3-303' => ['status' => 'located', 'version' => AI_EXCERPT_VERSION, 'token' => '38-33.3-303']],
+        $coArticle => ['38-33.3-303' => ['status' => 'not_found', 'disputes_code' => true, 'page_kind' => 'summary', 'notes' => 'The article paraphrases the section.', 'version' => AI_EXCERPT_VERSION, 'token' => '38-33.3-303']],
+    ]];
+$removable = sourceDisputedAlternateUrlsRemovable($coSource, $coSource['link_url_status']);
+$check('the article is removable because the official link shows the section', count($removable) === 1 && $removable[0]['url'] === $coArticle && $removable[0]['replaced_by'] === $coOfficial, json_encode($removable));
+$check('a check of the state calls it a fix the check makes by itself', sourceIntegrityDisputeAutoFix('test/none', [$coSource], 0, $coArticle, []) === 'drop_link');
+$check('such a source is never set aside as redundant: its own link is good', sourceIntegrityRedundantDisputePlan([$coSource, $official + ['citation' => 'C.R.S. § 38-33.3-303']]) === []);
+$coAfter = $coSource;
+$coRemoved = sourceRemoveDisputedAlternateUrls($coAfter, $coAfter['link_url_status'], date('c'));
+$check('removing it leaves the official link and the source admitted', $coAfter['url'] === $coOfficial && $coAfter['admission_status'] === 'admitted' && !isset($coAfter['excerpt_anchors'][$coArticle]));
+$check('the removed page is kept on record as commentary', count($coRemoved) === 1 && $coAfter['replaced_urls'][0]['kind'] === 'commentary_link_removed' && $coAfter['replaced_urls'][0]['url'] === $coArticle);
+$check('and the dispute is gone with it', aiExcerptOpenDisputes($coAfter) === []);
+$unprovenSibling = $coSource;
+$unprovenSibling['excerpt_anchors'][$coOfficial]['38-33.3-303']['status'] = 'not_found';
+$check('without a link that shows the text, nothing is removed', sourceDisputedAlternateUrlsRemovable($unprovenSibling, $unprovenSibling['link_url_status']) === []);
+$brokenSibling = $coSource;
+$brokenSibling['link_url_status'][$coOfficial]['status'] = 'section_missing';
+$check('nor when that link no longer reads', sourceDisputedAlternateUrlsRemovable($brokenSibling, $brokenSibling['link_url_status']) === []);
+$onlyLink = $coSource;
+$onlyLink['url'] = $coArticle;
+$check('a source whose only link is disputed keeps it', sourceDisputedAlternateUrlsRemovable($onlyLink, $onlyLink['link_url_status']) === []);
+$keptLink = $coSource;
+aiExcerptKeepDisputedSource($keptLink, 'tester');
+$check('a link a person chose to keep is never removed', sourceDisputedAlternateUrlsRemovable($keptLink, $keptLink['link_url_status']) === []);
+
+// A second link that was read and no longer shows the section is removed the same way; one the app could not read is left
+// alone and not reported (us/ca: leginfo refused the app while california.public.law showed § 5300, 2026-10-14).
+$caPublic = 'https://california.public.law/codes/civil_code_section_5300';
+$caOfficial = 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=5300.';
+$caSource = ['citation' => 'Cal. Civ. Code § 5300', 'url' => $caPublic . '|' . $caOfficial, 'admission_status' => 'admitted', 'link_status' => 'ok', 'topic_keys' => ['finance/budget'],
+    'link_url_status' => [$caPublic => ['status' => 'ok'], $caOfficial => ['status' => 'blocked', 'detail' => 'HTTP 403']],
+    'excerpt_anchors' => [$caPublic => ['5300' => ['status' => 'located', 'version' => AI_EXCERPT_VERSION, 'token' => '5300']]]];
+$check('a link the app could not read is not removed', sourceDisputedAlternateUrlsRemovable($caSource, $caSource['link_url_status']) === []);
+file_put_contents($ddir . '/rules.json', json_encode(['jurisdiction_label' => 'Dispute Test', 'sources' => [$caSource]]));
+$check('nor reported while the source\'s main link works', !array_filter(sourceIntegrityFindings($dj, 'system'), static fn($f) => str_starts_with($f['code'], 'alternate_link')));
+$caGone = $caSource;
+$caGone['link_url_status'][$caOfficial] = ['status' => 'section_missing', 'detail' => 'The page loads but no longer displays the cited section.'];
+$gone = sourceDisputedAlternateUrlsRemovable($caGone, $caGone['link_url_status']);
+$check('a link read and found without the section is removable', count($gone) === 1 && $gone[0]['url'] === $caOfficial && $gone[0]['kind'] === 'failing', json_encode($gone));
+file_put_contents($ddir . '/rules.json', json_encode(['jurisdiction_label' => 'Dispute Test', 'sources' => [$caGone]]));
+$noted = array_values(array_filter(sourceIntegrityFindings($dj, 'system'), static fn($f) => str_starts_with($f['code'], 'alternate_link')));
+$check('it is noted as a fix the check makes, not a question', count($noted) === 1 && $noted[0]['code'] === 'alternate_link_autofix' && $noted[0]['severity'] === 'info', json_encode($noted));
+sourceIntegrityDropDisputedLinks($dj, 'system', true);
+$caAfter = loadRulesJson($dj, 'system')['sources'][0];
+$check('the check removes it and records why', $caAfter['url'] === $caPublic && $caAfter['replaced_urls'][0]['kind'] === 'failing_link_removed');
+$caAlone = $caGone;
+$caAlone['excerpt_anchors'] = [];
+$check('without a link shown to hold the text, nothing is removed', sourceDisputedAlternateUrlsRemovable($caAlone, $caAlone['link_url_status']) === []);
+file_put_contents($ddir . '/rules.json', json_encode(['jurisdiction_label' => 'Dispute Test', 'sources' => [$coSource]]));
+$auto = array_values(array_filter(sourceIntegrityFindings($dj, 'system'), static fn($f) => str_starts_with($f['code'], 'ai_disputes_page')));
+$check('the report says the check fixes it, and asks nothing of a person', count($auto) === 1 && $auto[0]['code'] === 'ai_disputes_page_autofix' && $auto[0]['severity'] === 'info', json_encode($auto));
+$dropped = sourceIntegrityDropDisputedLinks($dj, 'system', true);
+$check('the check removes it across the state', count($dropped) === 1 && loadRulesJson($dj, 'system')['sources'][0]['url'] === $coOfficial);
+$check('and nothing is left to report', array_filter(sourceIntegrityFindings($dj, 'system'), static fn($f) => str_starts_with($f['code'], 'ai_disputes_page')) === []);
 array_map('unlink', glob($ddir . '/*') ?: []);
 @rmdir($ddir);
 

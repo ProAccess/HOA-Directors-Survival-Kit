@@ -6719,7 +6719,7 @@
         },
         {
             "citation": "C.R.S. \u00a7 38-33.3-303(2) (Colorado Common Interest Ownership Act), Executive board members and officers - powers and duties",
-            "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf|https://cl.cobar.org/wp-content/uploads/2021/05/CL_June21_Feat1.pdf",
+            "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
             "last_verified": "2026-10-14T10:07:17-07:00",
             "last_change_check": "2026-10-14T10:07:17-07:00",
             "last_verified_method": "ai",
@@ -6832,11 +6832,6 @@
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
                     "checked_at": "2026-10-14T10:06:58-07:00"
-                },
-                "https://cl.cobar.org/wp-content/uploads/2021/05/CL_June21_Feat1.pdf": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-14T10:07:01-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -6856,8 +6851,8 @@
                 "Subsection (2)(a): declarant-appointed board members and officers must exercise the care required of fiduciaries of the unit owners. Subsection (2)(b): board members and officers not appointed by the declarant are not liable for actions or omissions in performing their duties, except for wanton and willful acts or omissions. Subsection (2.5) applies the investment standards of C.R.S. 7-128-401 to reserve fund investments. The section does not address D&O insurance, indemnification, or volunteer immunity, so the coverage of the topic is partial. I could not retrieve the official leg.colorado.gov page. The URL is the Justia copy of the 2024 C.R.S., and the FindLaw copy (current as of Jan 1, 2025) is listed as an alternate. Neither is an official government site."
             ],
             "consolidated_at": "2026-10-13T17:28:53-07:00",
-            "url_rewritten_at": "",
-            "url_rewritten_reason": "",
+            "url_rewritten_at": "2026-10-14T11:08:45-07:00",
+            "url_rewritten_reason": "A link that discusses the law without printing it was removed; the link that shows the section's text was kept.",
             "citation_corrections": [],
             "nonexistent_sections": [],
             "split_checked": [],
@@ -6885,22 +6880,18 @@
                         "start_quote": "38-33.3-303. Executive board members and officers - powers and duties - reserve funds - reserve study - audit.",
                         "end_quote": "owners' association in all common elements within the large planned community."
                     }
-                },
-                "https://cl.cobar.org/wp-content/uploads/2021/05/CL_June21_Feat1.pdf": {
-                    "38-33.3-303": {
-                        "version": 1,
-                        "token": "38-33.3-303",
-                        "model": "claude-haiku-5",
-                        "at": "2026-10-14T10:07:01-07:00",
-                        "page_kind": "summary",
-                        "version_note": "The page is a 2021 Colorado Lawyer law-review article, not the codified statute. It quotes only subsection (2)(a) and (b) of \u00a7 38-33.3-303 within its discussion and does not print the full section.",
-                        "notes": "The article paraphrases and analyzes C.R.S. \u00a7 38-33.3-303(2) and quotes only fragments of it, so the operative section text is not on this page.",
-                        "status": "not_found",
-                        "retry_after": "2027-01-12T09:06:59-08:00",
-                        "disputes_code": true
-                    }
                 }
-            }
+            },
+            "replaced_urls": [
+                {
+                    "url": "https://cl.cobar.org/wp-content/uploads/2021/05/CL_June21_Feat1.pdf",
+                    "replaced_by": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
+                    "validated": true,
+                    "at": "2026-10-14T11:08:45-07:00",
+                    "reason": "This page explains or discusses the law but does not print it, and another link of this source shows the section's own text. AI note: The article paraphrases and analyzes C.R.S. \u00a7 38-33.3-303(2) and quotes only fragments of it, so the operative section text is not on this page.",
+                    "kind": "commentary_link_removed"
+                }
+            ]
         },
         {
             "citation": "C.R.S. \u00a7 13-21-116(2)(b)(I) (board member immunity for nonprofit corporations and organizations)",

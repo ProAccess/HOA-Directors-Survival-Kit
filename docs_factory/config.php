@@ -585,6 +585,32 @@ $max_batch_dollar_limit = max(0.0, (float)(getenv('MAX_BATCH_DOLLAR_LIMIT') !== 
 // caps one such entry, so a mistyped extra zero cannot authorise a fortune; a larger total is reached by continuing again.
 if (!defined('BATCH_SPEND_STEP_MAX_USD')) define('BATCH_SPEND_STEP_MAX_USD', (float)(getenv('BATCH_SPEND_STEP_MAX_USD') ?: 1000));
 
+// Automatic follow-up: when the Jurisdiction Sources table has worked out each state's 'Next step', states whose step the
+// software can do itself are run without a click, one at a time, in the same run as 'Run Next Steps for Selected'
+// (progress, Pause and Stop in 'Setup & Maintenance'). A step that needs a person is never started, and Adaptive Topics
+// are never drafted. Each state is run once for the same set of reasons: if the step is still owed afterwards it stays
+// listed for a person instead of being run again on every page load. Accepts on/off, true/false, yes/no, 1/0.
+//   health_checks            'Run Check Source Health' (and the screening it needs) starts by itself
+//   missing_source_searches  'Search for missing sources' also runs, in states whose sources are settled; usually the
+//                            largest spend, so it has its own switch
+//   spend_limit_usd          what one page load's automatic run may spend in all, across states; 0 stops automatic runs
+//   jurisdictions            which jurisdictions it may run in, by key prefix ('us' covers us/ca, us/tx...); a comma list,
+//                            e.g. AUTO_FOLLOW_UP_JURISDICTIONS=us,ca. Others keep their 'Next step' button for a person.
+// A jurisdiction with no sources on file is never run automatically: its step is setting the jurisdiction up (paid searches
+// for its governing acts), not following up on work already done.
+$auto_follow_up_policy = [
+    'health_checks' => filter_var(getenv('AUTO_FOLLOW_UP_HEALTH_CHECKS') ?: 'on', FILTER_VALIDATE_BOOLEAN),
+    'missing_source_searches' => filter_var(getenv('AUTO_FOLLOW_UP_MISSING_SOURCE_SEARCHES') ?: 'on', FILTER_VALIDATE_BOOLEAN),
+    'spend_limit_usd' => max(0.0, (float)(getenv('AUTO_FOLLOW_UP_SPEND_LIMIT_USD') !== false ? getenv('AUTO_FOLLOW_UP_SPEND_LIMIT_USD') : 10)),
+    'jurisdictions' => array_values(array_filter(array_map(
+        static fn(string $p): string => strtolower(trim($p, " \t/")),
+        explode(',', (string)(getenv('AUTO_FOLLOW_UP_JURISDICTIONS') ?: 'us'))
+    ))),
+];
+if ($max_batch_dollar_limit > 0 && $auto_follow_up_policy['spend_limit_usd'] > $max_batch_dollar_limit) {
+    $auto_follow_up_policy['spend_limit_usd'] = $max_batch_dollar_limit;
+}
+
 // Reader problems (reader_doctor.php) can be sent to GitHub as an issue, for a developer or a coding agent to fix. Off
 // unless READER_GITHUB_ISSUES=on in .env: with it off the "Open a GitHub issue" button is not shown and nothing is sent,
 // even when GITHUB_ISSUE_TOKEN and GITHUB_ISSUE_REPO are set. Everything else about reader problems works either way,

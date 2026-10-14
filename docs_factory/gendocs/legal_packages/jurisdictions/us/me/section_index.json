@@ -13305,6 +13305,14 @@
                     "read_by": 2
                 }
             }
+        },
+        "https://legislature.maine.gov/statutes/13-b/title13-Bsec602.html": {
+            "read_at": "2026-10-14T11:49:59-07:00",
+            "designation": "Maine Revised Statutes, Title 13-B (Maine Nonprofit Corporation Act)",
+            "sections": [],
+            "too_few": 1,
+            "contents_checked": true,
+            "reader": 2
         }
     }
 }

@@ -10,7 +10,7 @@
             "citation": "33 M.R.S. \u00a7 576-A(3) (Electric vehicle charging stations allowed \u2013 Application to install)",
             "url": "https://legislature.maine.gov/statutes/33/title33sec576-A.html",
             "last_verified": "2026-10-12T15:41:21-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-14T11:49:01-07:00",
             "last_verified_method": "ai",
             "content_hash": "9f5b712ab674ed809734194a2b7351a43b004e81684437c0c9e0eb07f35cf83c",
             "notes": "I found no general Maine statute that sets a decision deadline for architectural or design review requests. Section 576-A(3) is the closest provision, and it covers only applications to install an electric vehicle charging station. It requires the executive board to acknowledge an application in writing within 30 days of receipt. The approval or denial must be in writing and issued within 60 days of receipt. An application is deemed approved if no written denial is received within 60 days, unless the board reasonably requests additional information within that period. The section appears in Chapter 10 (Unit Ownership), the older Unit Ownership Act. I did not retrieve anything showing it applies to condominiums under the Maine Condominium Act (Chapter 31). The Chapter 31 provision on association records, 33 M.R.S. \u00a7 1603-118(10), requires records of board or committee approvals and denials of design or architectural requests. It sets no decision timeframe. The Maine Common Interest Ownership Act was only a proposal (LD 760) in the results I retrieved, so I did not treat it as law.",
@@ -48,7 +48,7 @@
                         "excerpt_opening": "\u00a7576-A. Electric vehicle charging stations allowed 1. Definitions. As used in this section, unless the context otherwise indicates, the following terms have the following meanings. A. \"Bylaw\" means the instrument, however denominated, that contains the procedures for conduct of the affairs of the association of unit owners regardless of the form in which the association of unit owners is organized",
                         "topic_match": "uncertain",
                         "topic_match_reason": "The fetched text shows only the title and definitions of \u00a7576-A (subsection 1) and is cut off before subsection 3. It does not show the application or decision timeframe provisions, so the claim can be neither confirmed nor refuted.",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-14T11:49:01-07:00",
                         "baseline_accepted_from": "9f5b712ab674ed809734194a2b7351a43b004e81684437c0c9e0eb07f35cf83c",
                         "baseline_auto_accepted": {
                             "at": "2026-10-12T15:41:21-07:00",
@@ -61,7 +61,8 @@
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "410760c2d2ace52819aef32998cb96a68c2b043a0165173a3adbdcfe6802c63f"
-                        }
+                        },
+                        "excerpt_url": "https://legislature.maine.gov/statutes/33/title33sec576-A.html"
                     },
                     "candidates": [
                         {
@@ -76,13 +77,14 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-14T11:49:01-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "410760c2d2ace52819aef32998cb96a68c2b043a0165173a3adbdcfe6802c63f",
             "link_url_status": {
                 "https://legislature.maine.gov/statutes/33/title33sec576-A.html": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:23:26-07:00"
+                    "checked_at": "2026-10-14T11:49:02-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -112,7 +114,7 @@
             "excerpt_anchors": {
                 "https://legislature.maine.gov/statutes/33/title33sec576-A.html": {
                     "576-A": {
-                        "checked_at": "2026-10-13T11:23:26-07:00",
+                        "checked_at": "2026-10-14T11:49:02-07:00",
                         "version": 1,
                         "token": "576-A",
                         "model": "claude-haiku-5",
@@ -131,7 +133,7 @@
             "citation": "33 M.R.S. \u00a7 1603-115 (Maine Condominium Act), Assessments for common expenses",
             "url": "https://legislature.maine.gov/statutes/33/title33sec1603-115.html",
             "last_verified": "2026-10-12T15:41:21-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-14T11:49:02-07:00",
             "last_verified_method": "ai",
             "content_hash": "73f3c467e1bfd8ba470f5edb97d58ea6d7aae05974eafe893d150d9cf217d737",
             "notes": "The section covers assessments: the declarant pays common expenses until the association assesses. After that, assessments must be made at least annually from an annually adopted budget. It sets allocation by the declaration, assessment of limited-common-element and benefited-unit expenses, and interest on past-due amounts of up to 18% a year. The retrieved text has no requirement for notice of assessments to unit owners, so it addresses only part of the topic. Related sections: \u00a7 1603-115-A (optional escrow) and \u00a7 1603-102(a)(2) (power to adopt budgets and collect assessments). I did not retrieve a Maine provision that sets a specific assessment-notice requirement.",
@@ -171,7 +173,7 @@
                         "excerpt_opening": "\u00a71603-115. Assessments for common expenses (a) Until the association makes a common expense assessment, the declarant shall pay all the common expenses. After any assessment has been made by the association, assessments thereafter must be made at least annually, based on a budget adopted at least annually by the association. [PL 1981, c. 699 (NEW).] (b) Except for assessments under subsections (c)",
                         "topic_match": "yes",
                         "topic_match_reason": "The fetched section, 33 M.R.S. \u00a71603-115, covers assessments for common expenses, including budget-based annual assessments, allocation among units, and interest on late payments, so it addresses the general purpose and mechanics of assessments. The visible text does not show notice requirements, bu",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-14T11:49:02-07:00",
                         "baseline_accepted_from": "73f3c467e1bfd8ba470f5edb97d58ea6d7aae05974eafe893d150d9cf217d737",
                         "baseline_auto_accepted": {
                             "at": "2026-10-12T15:41:21-07:00",
@@ -184,7 +186,8 @@
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "460215328fe705997845b67a506442c2fba299ea49b205ec279fdfe2be692163"
-                        }
+                        },
+                        "excerpt_url": "https://legislature.maine.gov/statutes/33/title33sec1603-115.html"
                     },
                     "candidates": [
                         {
@@ -223,7 +226,7 @@
                         "excerpt_opening": "\u00a71603-115. Assessments for common expenses (a) Until the association makes a common expense assessment, the declarant shall pay all the common expenses. After any assessment has been made by the association, assessments thereafter must be made at least annually, based on a budget adopted at least annually by the association. [PL 1981, c. 699 (NEW).] (b) Except for assessments under subsections (c)",
                         "topic_match": "uncertain",
                         "topic_match_reason": "",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-14T11:49:02-07:00",
                         "baseline_accepted_from": "73f3c467e1bfd8ba470f5edb97d58ea6d7aae05974eafe893d150d9cf217d737",
                         "baseline_auto_accepted": {
                             "at": "2026-10-12T15:41:21-07:00",
@@ -236,7 +239,8 @@
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "460215328fe705997845b67a506442c2fba299ea49b205ec279fdfe2be692163"
-                        }
+                        },
+                        "excerpt_url": "https://legislature.maine.gov/statutes/33/title33sec1603-115.html"
                     },
                     "candidates": [
                         {
@@ -274,7 +278,7 @@
                         "excerpt_opening": "\u00a71603-115. Assessments for common expenses (a) Until the association makes a common expense assessment, the declarant shall pay all the common expenses. After any assessment has been made by the association, assessments thereafter must be made at least annually, based on a budget adopted at least annually by the association. [PL 1981, c. 699 (NEW).] (b) Except for assessments under subsections (c)",
                         "topic_match": "yes",
                         "topic_match_reason": "The fetched section (33 M.R.S. \u00a7 1603-115) governs condominium common expense assessments: annual assessments based on an annually adopted budget, allocation among units, and a cap on interest for late assessments. This addresses regular assessment authority and process, though it has no dues increa",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-14T11:49:02-07:00",
                         "baseline_accepted_from": "73f3c467e1bfd8ba470f5edb97d58ea6d7aae05974eafe893d150d9cf217d737",
                         "baseline_auto_accepted": {
                             "at": "2026-10-12T15:41:21-07:00",
@@ -287,20 +291,22 @@
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "460215328fe705997845b67a506442c2fba299ea49b205ec279fdfe2be692163"
-                        }
+                        },
+                        "excerpt_url": "https://legislature.maine.gov/statutes/33/title33sec1603-115.html"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-14T11:49:02-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "460215328fe705997845b67a506442c2fba299ea49b205ec279fdfe2be692163",
             "link_url_status": {
                 "https://legislature.maine.gov/statutes/33/title33sec1603-115.html": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:23:27-07:00"
+                    "checked_at": "2026-10-14T11:49:03-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -337,7 +343,7 @@
             "excerpt_anchors": {
                 "https://legislature.maine.gov/statutes/33/title33sec1603-115.html": {
                     "1603-115": {
-                        "checked_at": "2026-10-13T11:23:27-07:00",
+                        "checked_at": "2026-10-14T11:49:03-07:00",
                         "version": 1,
                         "token": "1603-115",
                         "model": "claude-haiku-5",
@@ -454,6 +460,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "bc38820cf9655e9f0591bbf5ae7aa2ca5b0496710b70d9b483fa399e637b1d8d",
             "link_url_status": {
                 "https://legislature.maine.gov/statutes/33/title33sec1603-103.html": {
@@ -491,9 +498,9 @@
         },
         {
             "citation": "33 M.R.S. \u00a7 1603-101 (Maine Condominium Act), Organization of unit owners' association",
-            "url": "https://www.mainelegislature.org/legis/statutes/33/title33sec1603-101.html",
+            "url": "https://www.mainelegislature.org/legis/statutes/33/title33sec1603-101.html|https://legislature.maine.gov/statutes/33/title33sec1603-101.html",
             "last_verified": "2026-10-12T15:41:21-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-14T11:49:03-07:00",
             "last_verified_method": "ai",
             "content_hash": "1c714929021b53930b7e282d3136dffcddc748bf5e8c7b029a2b25ffafa30cc8",
             "notes": "The retrieved page says the association must be organized as a nonprofit corporation under Title 13-B. It also says the association must be organized before the declarant conveys any unit, and that its membership consists exclusively of the unit owners. This applies to condominiums under Chapter 31. I found no equivalent statute for non-condominium HOAs. The Justia page for Article 3 lists the section but I did not retrieve its text, so I did not list it as an alternate URL. The suggested query mentioned Title 13, Chapter 85 (cooperatives), which I did not retrieve or evaluate.",
@@ -530,7 +537,7 @@
                         "excerpt_opening": "\u00a71603-101. Organization of unit owners' association A unit owners' association shall be organized prior to any conveyance, except a conveyance as security for an obligation, of a unit by the declarant. The membership of the association at all times shall consist exclusively of all the unit owners, or, following termination of the condominium, of all former unit owners entitled to distributions of ",
                         "topic_match": "yes",
                         "topic_match_reason": "The fetched section, 33 M.R.S. \u00a71603-101, requires the unit owners' association to be organized as a nonprofit corporation under Title 13-B, which directly addresses the legal entity classification for a condominium association.",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-14T11:49:03-07:00",
                         "baseline_accepted_from": "1c714929021b53930b7e282d3136dffcddc748bf5e8c7b029a2b25ffafa30cc8",
                         "baseline_auto_accepted": {
                             "at": "2026-10-12T15:41:21-07:00",
@@ -543,7 +550,8 @@
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "cd37e5a5c5c7ea66ce2d66bee1fe42bfbd99235f7a12984d25af5f115cbe5871"
-                        }
+                        },
+                        "excerpt_url": "https://www.mainelegislature.org/legis/statutes/33/title33sec1603-101.html"
                     },
                     "candidates": [
                         {
@@ -558,13 +566,19 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-14T11:49:03-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "cd37e5a5c5c7ea66ce2d66bee1fe42bfbd99235f7a12984d25af5f115cbe5871",
             "link_url_status": {
                 "https://www.mainelegislature.org/legis/statutes/33/title33sec1603-101.html": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:23:28-07:00"
+                    "checked_at": "2026-10-14T11:49:04-07:00"
+                },
+                "https://legislature.maine.gov/statutes/33/title33sec1603-101.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-14T11:49:11-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -576,9 +590,14 @@
             "admission_restored_reason": "",
             "baseline_rebased_at": "",
             "baseline_rebased_reason": "",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
+            "consolidated_citations": [
+                "33 M.R.S. \u00a7 1603-101 (Maine Condominium Act), Organization of unit owners' association"
+            ],
+            "consolidated_notes": [
+                "The retrieved page says the association must be organized as a nonprofit corporation under Title 13-B. It also says the association must be organized before the declarant conveys any unit, and that its membership consists exclusively of the unit owners. This applies to condominiums under Chapter 31. I found no equivalent statute for non-condominium HOAs. The Justia page for Article 3 lists the section but I did not retrieve its text, so I did not list it as an alternate URL. The suggested query mentioned Title 13, Chapter 85 (cooperatives), which I did not retrieve or evaluate.",
+                "The retrieved page says the unit owners' association must be organized as a nonprofit corporation under Title 13-B. This applies to condominiums only. A secondary source (RunHOA, not an official one) says Maine has no dedicated act for non-condo HOAs, which usually operate as Title 13-B nonprofits. I did not retrieve an official source for that point. The suggested query mentioned Title 13, Chapter 85, Subchapter 2 (cooperative affordable housing corporations). I did not retrieve or verify that provision, and \u00a7 1603-101 is the more directly applicable section for the topic."
+            ],
+            "consolidated_at": "2026-10-14T11:49:57-07:00",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
             "citation_corrections": [],
@@ -597,7 +616,7 @@
             "excerpt_anchors": {
                 "https://www.mainelegislature.org/legis/statutes/33/title33sec1603-101.html": {
                     "1603-101": {
-                        "checked_at": "2026-10-13T11:23:28-07:00",
+                        "checked_at": "2026-10-14T11:49:04-07:00",
                         "version": 1,
                         "token": "1603-101",
                         "model": "claude-haiku-5",
@@ -670,6 +689,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "64d558bac8a90b14697ebe51991a4a154543b4c0807d6879105f5e81f7e7bdd3",
             "link_url_status": {
                 "https://legislature.maine.gov/statutes/33/title33sec1603-102.html": {
@@ -708,7 +728,7 @@
             "citation": "33 M.R.S. \u00a7 1604-108 (Maine Condominium Act, Resales of units)",
             "url": "https://legislature.maine.gov/statutes/33/title33sec1604-108.html",
             "last_verified": "2026-10-12T15:41:21-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-14T11:49:04-07:00",
             "last_verified_method": "ai",
             "content_hash": "8a8c760cd20d6cb0950aa28748d2f21f43e1509e7fb927d7a6a16c464136ea8b",
             "notes": "The page I retrieved says a selling unit owner must give the purchaser these documents before any sale contract is signed, or otherwise before conveyance: the declaration (without plats and plans), the bylaws, the association rules and regulations, and a reasonably current certificate. The certificate must cover the right of first refusal or other restraint on alienability, the monthly assessment and any unpaid assessments, other fees, anticipated capital expenditures, reserves, the latest balance sheet and income/expense statement, the current budget, unsatisfied judgments and pending suits, and insurance coverage. It also covers whether the executive board knows of alterations that violate the declaration (item 10). The search snippet cut off after item 10, so I did not see any later items or subsections, such as those on association duties or the purchaser's right to cancel. Under \u00a71604-101(b), the section does not apply where a public offering statement is required or an exemption applies. \u00a71601-102 applies \u00a71604-108 to condominiums created before the Act took effect. The section covers condominiums. I did not retrieve a parallel resale provision for cooperatives or other association types.",
@@ -746,7 +766,7 @@
                         "excerpt_opening": "\u00a71604-108. Resales of units (a) Except in the case of a sale where delivery of a public offering statement is required, or unless exempt under section 1604-101, subsection (b), a unit owner shall furnish to a purchaser before execution of any contract for sale of a unit, or otherwise before conveyance, a copy of the declaration, other than the plats and plans, the bylaws, the rules or regulations ",
                         "topic_match": "yes",
                         "topic_match_reason": "The fetched section, 33 M.R.S. \u00a71604-108 (Resales of units), requires a unit owner to furnish the purchaser with the declaration, bylaws, association rules, and a certificate covering assessments, fees, and restraints on alienability before contract or conveyance. This directly addresses documents r",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-14T11:49:04-07:00",
                         "baseline_accepted_from": "8a8c760cd20d6cb0950aa28748d2f21f43e1509e7fb927d7a6a16c464136ea8b",
                         "baseline_auto_accepted": {
                             "at": "2026-10-12T15:41:21-07:00",
@@ -759,7 +779,8 @@
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "92d12f6599a09458156965dae5dec1993d50945da78ba89091c5ad38c5a31a10"
-                        }
+                        },
+                        "excerpt_url": "https://legislature.maine.gov/statutes/33/title33sec1604-108.html"
                     },
                     "candidates": [
                         {
@@ -798,7 +819,7 @@
                         "excerpt_opening": "\u00a71604-108. Resales of units (a) Except in the case of a sale where delivery of a public offering statement is required, or unless exempt under section 1604-101, subsection (b), a unit owner shall furnish to a purchaser before execution of any contract for sale of a unit, or otherwise before conveyance, a copy of the declaration, other than the plats and plans, the bylaws, the rules or regulations ",
                         "topic_match": "uncertain",
                         "topic_match_reason": "",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-14T11:49:04-07:00",
                         "baseline_accepted_from": "8a8c760cd20d6cb0950aa28748d2f21f43e1509e7fb927d7a6a16c464136ea8b",
                         "baseline_auto_accepted": {
                             "at": "2026-10-12T15:41:21-07:00",
@@ -811,7 +832,8 @@
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "92d12f6599a09458156965dae5dec1993d50945da78ba89091c5ad38c5a31a10"
-                        }
+                        },
+                        "excerpt_url": "https://legislature.maine.gov/statutes/33/title33sec1604-108.html"
                     },
                     "candidates": [
                         {
@@ -826,13 +848,14 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-14T11:49:04-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "92d12f6599a09458156965dae5dec1993d50945da78ba89091c5ad38c5a31a10",
             "link_url_status": {
                 "https://legislature.maine.gov/statutes/33/title33sec1604-108.html": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:23:29-07:00"
+                    "checked_at": "2026-10-14T11:49:05-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -869,7 +892,7 @@
             "excerpt_anchors": {
                 "https://legislature.maine.gov/statutes/33/title33sec1604-108.html": {
                     "1604-108": {
-                        "checked_at": "2026-10-13T11:23:29-07:00",
+                        "checked_at": "2026-10-14T11:49:05-07:00",
                         "version": 1,
                         "token": "1604-108",
                         "model": "claude-haiku-5",
@@ -888,7 +911,7 @@
             "citation": "13-B M.R.S. \u00a7604 (Maine Nonprofit Corporation Act, Voting), subsection 2 and subsection 5",
             "url": "https://legislature.maine.gov/statutes/13-B/title13-Bsec604.html",
             "last_verified": "2026-10-12T15:41:21-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-14T11:49:05-07:00",
             "last_verified_method": "ai",
             "content_hash": "e8de85a22f0e069eaf2e67590b6441325d8317a0f198b9d5c89186a0ba685b66",
             "notes": "Maine has no statute requiring secret ballots, double envelopes or a particular mail-ballot procedure for HOA or condominium elections. Section 604 is the closest provision. It applies to HOAs and condo associations incorporated as nonprofits. Subsection 2 says that where members elect directors or officers, the bylaws may provide for mail or electronic elections. Subsection 5 lets votes be conducted remotely if the board adopts guidelines under \u00a7602(1). The page I retrieved shows the full text of subsection 5 only in part. Neither subsection sets secrecy or envelope rules. The Maine Condominium Act (33 M.R.S. ch. 31) has \u00a71603-110 (voting; proxies) and \u00a71603-118(a)(11), which requires associations to keep ballots and proxies for one year. Neither addresses secret or mail ballots. 13-B \u00a7604 was the only provision I found that addresses mail voting, and I did not search the cooperative housing statute (Title 13, ch. 85) named in the query.",
@@ -927,7 +950,7 @@
                         "excerpt_opening": "\u00a7604. Voting 1. Members entitled to vote. The right of the members or any class or classes of members to vote may be limited, enlarged or denied to the extent specified in the articles of incorporation. Unless so limited, enlarged or denied, each member, regardless of class, shall be entitled to one vote on each matter submitted to a vote of members. [PL 1977, c. 525, \u00a713 (NEW).] 2. Members to vot",
                         "topic_match": "no",
                         "topic_match_reason": "Subsection 2 covers voting in person or by proxy and only says the bylaws may allow director or officer elections by mail or electronic transmission. The fetched text says nothing about secret ballots or double-envelope procedures. Subsection 5 is cut off and not visible, so the section does not cle",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-14T11:49:05-07:00",
                         "baseline_accepted_from": "e8de85a22f0e069eaf2e67590b6441325d8317a0f198b9d5c89186a0ba685b66",
                         "baseline_auto_accepted": {
                             "at": "2026-10-12T15:41:21-07:00",
@@ -940,7 +963,8 @@
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "a4d8d9d6b29da2bdaffac2e46768ce2a86c715b1c0ee1c6489531aa4ecc09963"
-                        }
+                        },
+                        "excerpt_url": "https://legislature.maine.gov/statutes/13-B/title13-Bsec604.html"
                     },
                     "candidates": [
                         {
@@ -955,13 +979,14 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-14T11:49:05-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "a4d8d9d6b29da2bdaffac2e46768ce2a86c715b1c0ee1c6489531aa4ecc09963",
             "link_url_status": {
                 "https://legislature.maine.gov/statutes/13-B/title13-Bsec604.html": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:23:30-07:00"
+                    "checked_at": "2026-10-14T11:49:12-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -973,9 +998,15 @@
             "admission_restored_reason": "",
             "baseline_rebased_at": "",
             "baseline_rebased_reason": "",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
+            "consolidated_citations": [
+                "13-B M.R.S. \u00a7604 (Maine Nonprofit Corporation Act, Voting), subsection 2 and subsection 5",
+                "13-B M.R.S. \u00a7604 (Maine Nonprofit Corporation Act), Voting, subsections 2 and 5"
+            ],
+            "consolidated_notes": [
+                "Maine has no statute requiring secret ballots, double envelopes or a particular mail-ballot procedure for HOA or condominium elections. Section 604 is the closest provision. It applies to HOAs and condo associations incorporated as nonprofits. Subsection 2 says that where members elect directors or officers, the bylaws may provide for mail or electronic elections. Subsection 5 lets votes be conducted remotely if the board adopts guidelines under \u00a7602(1). The page I retrieved shows the full text of subsection 5 only in part. Neither subsection sets secrecy or envelope rules. The Maine Condominium Act (33 M.R.S. ch. 31) has \u00a71603-110 (voting; proxies) and \u00a71603-118(a)(11), which requires associations to keep ballots and proxies for one year. Neither addresses secret or mail ballots. 13-B \u00a7604 was the only provision I found that addresses mail voting, and I did not search the cooperative housing statute (Title 13, ch. 85) named in the query.",
+                "I found no Maine statute requiring secret ballots, double envelopes, or specific mail-ballot procedures for HOAs. Section 604 is the closest provision. It applies to nonprofit corporations, so it reaches an HOA only if the HOA is incorporated as one. Under subsection 2, where members elect directors or officers, the bylaws may provide for election by mail or electronic transmission. Subsection 5 allows remote or electronic voting if the board adopts procedures. Votes cast that way are filed with the minutes and count the same as in-person or proxy votes. The Maine Condominium Act (33 M.R.S. \u00a71603-110, Voting; proxies) covers multiple owners and proxies but says nothing about ballots. 33 M.R.S. \u00a71603-118 requires an association to keep ballots and proxies for one year, but it does not set voting procedure. I did not retrieve the Title 13, Chapter 85 cooperative provisions, so I can't say whether they add ballot rules."
+            ],
+            "consolidated_at": "2026-10-14T11:49:57-07:00",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
             "citation_corrections": [],
@@ -994,7 +1025,7 @@
             "excerpt_anchors": {
                 "https://legislature.maine.gov/statutes/13-B/title13-Bsec604.html": {
                     "604": {
-                        "checked_at": "2026-10-13T11:23:30-07:00",
+                        "checked_at": "2026-10-14T11:49:05-07:00",
                         "version": 1,
                         "token": "604",
                         "model": "claude-haiku-5",
@@ -1013,7 +1044,7 @@
             "citation": "33 M.R.S. \u00a7 1603-103(e) (Maine Condominium Act, Executive board members and officers; declarant control)",
             "url": "https://legislature.maine.gov/statutes/33/title33sec1603-103.html",
             "last_verified": "2026-10-12T15:41:21-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-14T11:49:05-07:00",
             "last_verified_method": "ai",
             "content_hash": "bc38820cf9655e9f0591bbf5ae7aa2ca5b0496710b70d9b483fa399e637b1d8d",
             "notes": "Subsection (e), as shown in the PDF text I retrieved, requires unit owners to elect an executive board of at least 3 persons. At least a majority of the board must be unit owners, spouses of unit owners, or, for an entity owner, its designated agent. Subsection (b) bars the executive board from determining board qualifications or terms. Section 1603-106(a)(3) requires the bylaws to set the qualifications, terms and election procedures for board members. I found no Maine statute on felony disqualification, term limits or self-nomination for condominium boards. The retrieved HTML page snippet showed subsections (a)-(d) but not (e), so the text of (e) comes from the PDF. For cooperative affordable housing corporations, 13 M.R.S. \u00a7 1752(2) lets members elect nonmember directors, up to 1/3 of the board, and 13-C M.R.S. \u00a7 802 lets the articles or bylaws prescribe director qualifications. I did not retrieve the full text of those sections.",
@@ -1051,14 +1082,15 @@
                         "excerpt_opening": "\u00a71603-103. Executive board members and officers; declarant control (a) Except as provided in the declaration, the bylaws, in subsection (b), or other provisions of this Act, the executive board may act in all instances on behalf of the association. The declarant is a fiduciary for the unit owners with respect to actions taken or omitted at his direction by officers and members of the executive boa",
                         "topic_match": "uncertain",
                         "topic_match_reason": "",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-14T11:49:05-07:00",
                         "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
                             "at": "2026-10-13T11:21:32-07:00",
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "0a4eb787fd9562b0ac7598a8f28c6295864d43a5b62f2ac2ebb71a6ed0507781"
-                        }
+                        },
+                        "excerpt_url": "https://legislature.maine.gov/statutes/33/title33sec1603-103.html"
                     },
                     "candidates": [
                         {
@@ -1073,13 +1105,14 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-14T11:49:05-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "0a4eb787fd9562b0ac7598a8f28c6295864d43a5b62f2ac2ebb71a6ed0507781",
             "link_url_status": {
                 "https://legislature.maine.gov/statutes/33/title33sec1603-103.html": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:23:30-07:00"
+                    "checked_at": "2026-10-14T11:49:06-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1112,7 +1145,7 @@
             "excerpt_anchors": {
                 "https://legislature.maine.gov/statutes/33/title33sec1603-103.html": {
                     "1603-103": {
-                        "checked_at": "2026-10-13T11:23:30-07:00",
+                        "checked_at": "2026-10-14T11:49:06-07:00",
                         "version": 1,
                         "token": "1603-103",
                         "model": "claude-haiku-5",
@@ -1193,6 +1226,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "425e310971dc2937126354faf39e8187a0033c751bbc50e205491898653dc28d",
             "link_url_status": {
                 "https://legislature.maine.gov/statutes/33/title33sec1603-109.html": {
@@ -1436,6 +1470,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "9ec0c3dad4a0d591928498eb8218aff6e5b07e7c370b704de63483be5041b682",
             "link_url_status": {
                 "https://legislature.maine.gov/statutes/33/title33sec1603-108.html": {
@@ -1476,9 +1511,9 @@
         },
         {
             "citation": "Me. Rev. Stat. tit. 13-B, \u00a7 714 (Maine Nonprofit Corporation Act: indemnification of officers, directors, employees and agents; insurance)",
-            "url": "https://legislature.maine.gov/statutes/13-B/title13-Bsec714.html",
+            "url": "https://legislature.maine.gov/statutes/13-B/title13-Bsec714.html|https://www.mainelegislature.org/legis/statutes/13-B/title13-Bsec714.html",
             "last_verified": "2026-10-12T15:45:09-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-14T11:49:06-07:00",
             "last_verified_method": "manual",
             "content_hash": "679106176d160b35a406f41a738e9d8a0490ab82f0171bf31d81c745dff1cd61",
             "notes": "Section 714 lets a nonprofit corporation indemnify its directors and officers, or requires it to if the bylaws say so. It excludes anyone finally adjudicated not to have acted in good faith. Subsection 6 gives the power to buy and maintain insurance for directors and officers, which is the D&O insurance element. It is a power, not a mandate, and it applies only if the HOA is incorporated under Title 13-B. It does not cover personal-liability immunity. That is in 14 M.R.S. \u00a7 158-A, which gives uncompensated directors, officers and volunteers of charitable organizations immunity from civil liability for negligence. It has exceptions, including vehicle operation, and its reach for HOAs depends on whether the HOA meets the 'charitable organization' definition. I did not find a Maine HOA-specific provision on this topic. Section 13-B \u00a7 202(2) says directors, officers and members are not liable on the corporation's obligations. I saw it only in a PDF excerpt, not on a page showing the section itself. The legislature.maine.gov page for \u00a7 714 displayed only part of the text in my results. The full text of subsections 1 and 6 came from other versions: the mainelegislature.org page, the PDF, the FindLaw page and the Title 13-B PDF.",
@@ -1516,7 +1551,7 @@
                         "excerpt_opening": "\u00a7714. Indemnification of officers, directors, employees and agents; insurance 1. Power to indemnify. A corporation may indemnify, or if so provided in the bylaws shall in all cases indemnify, a person who was or is a party or is threatened to be made a party to a threatened, pending or completed action, suit or proceeding, whether civil, criminal, administrative or investigative, by reason of the ",
                         "topic_match": "yes",
                         "topic_match_reason": "The fetched section is Me. Rev. Stat. tit. 13-B, \u00a7 714, which covers indemnification of directors, officers, employees and agents and insurance. That directly addresses personal liability exposure and D&O insurance for nonprofit corporations, including HOAs organized under this Act.",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-14T11:49:06-07:00",
                         "baseline_accepted_from": "679106176d160b35a406f41a738e9d8a0490ab82f0171bf31d81c745dff1cd61",
                         "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
@@ -1524,7 +1559,8 @@
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "307ccd999cf61db8d130a1b2d9386efc5aced49917489511ad2ed5aadc5e7e85"
-                        }
+                        },
+                        "excerpt_url": "https://legislature.maine.gov/statutes/13-B/title13-Bsec714.html"
                     },
                     "candidates": [
                         {
@@ -1539,13 +1575,19 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-14T11:49:06-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "307ccd999cf61db8d130a1b2d9386efc5aced49917489511ad2ed5aadc5e7e85",
             "link_url_status": {
                 "https://legislature.maine.gov/statutes/13-B/title13-Bsec714.html": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:23:32-07:00"
+                    "checked_at": "2026-10-14T11:49:06-07:00"
+                },
+                "https://www.mainelegislature.org/legis/statutes/13-B/title13-Bsec714.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-14T11:49:14-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1557,9 +1599,15 @@
             "admission_restored_reason": "",
             "baseline_rebased_at": "",
             "baseline_rebased_reason": "",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
+            "consolidated_citations": [
+                "Me. Rev. Stat. tit. 13-B, \u00a7 714 (Maine Nonprofit Corporation Act: indemnification of officers, directors, employees and agents; insurance)",
+                "Me. Rev. Stat. tit. 13-B, \u00a7 714 (Maine Nonprofit Corporation Act: Indemnification of officers, directors, employees and agents; insurance)"
+            ],
+            "consolidated_notes": [
+                "Section 714 lets a nonprofit corporation indemnify its directors and officers, or requires it to if the bylaws say so. It excludes anyone finally adjudicated not to have acted in good faith. Subsection 6 gives the power to buy and maintain insurance for directors and officers, which is the D&O insurance element. It is a power, not a mandate, and it applies only if the HOA is incorporated under Title 13-B. It does not cover personal-liability immunity. That is in 14 M.R.S. \u00a7 158-A, which gives uncompensated directors, officers and volunteers of charitable organizations immunity from civil liability for negligence. It has exceptions, including vehicle operation, and its reach for HOAs depends on whether the HOA meets the 'charitable organization' definition. I did not find a Maine HOA-specific provision on this topic. Section 13-B \u00a7 202(2) says directors, officers and members are not liable on the corporation's obligations. I saw it only in a PDF excerpt, not on a page showing the section itself. The legislature.maine.gov page for \u00a7 714 displayed only part of the text in my results. The full text of subsections 1 and 6 came from other versions: the mainelegislature.org page, the PDF, the FindLaw page and the Title 13-B PDF.",
+                "Section 714 lets a nonprofit corporation indemnify its directors and officers, or requires it to if the bylaws say so. It also lets the corporation buy and maintain insurance on their behalf, which is the D&O insurance element. It does not itself grant immunity or limit personal liability. Two related provisions: (1) 13-B \u00a7 201(2) says directors, officers, employees and members are not liable on the corporation's obligations as such. (2) 14 M.R.S. \u00a7 158-A gives civil immunity for negligence to directors, officers and volunteers of qualifying 'charitable organizations' acting without compensation. I did not confirm that an HOA would qualify as a charitable organization under \u00a7 158-A, so I did not use it as the primary citation. I did not retrieve any HOA-specific provision on director liability, such as one in the Maine Condominium Act or the Maine Common Interest Ownership Act (33 M.R.S.). Applicability of \u00a7 714 assumes the HOA is incorporated under the Maine Nonprofit Corporation Act."
+            ],
+            "consolidated_at": "2026-10-14T11:49:57-07:00",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
             "citation_corrections": [],
@@ -1578,7 +1626,7 @@
             "excerpt_anchors": {
                 "https://legislature.maine.gov/statutes/13-B/title13-Bsec714.html": {
                     "714": {
-                        "checked_at": "2026-10-13T11:23:32-07:00",
+                        "checked_at": "2026-10-14T11:49:06-07:00",
                         "version": 1,
                         "token": "714",
                         "model": "claude-haiku-5",
@@ -1597,7 +1645,7 @@
             "citation": "Me. Rev. Stat. tit. 13-B, \u00a7 717(1) (Maine Nonprofit Corporation Act, General standards for directors)",
             "url": "https://legislature.maine.gov/statutes/13-B/title13-Bsec717.html",
             "last_verified": "2026-10-12T15:41:21-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-14T11:49:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "d01f0e8ab02ffb843fbe75d52cc47883e08ebdedf47ccf67d582c200e52d8d54",
             "notes": "Section 717(1) requires a director to act in good faith, with the care an ordinarily prudent person in a like position would exercise under similar circumstances, and in a manner the director reasonably believes is in the corporation's best interests. Subsection 2 allows reliance on information from officers, counsel or committees. Subsection 3 says a director who complies is not liable. Subsection 4 says a director is not a trustee. This applies to HOAs incorporated as Maine nonprofit corporations under Title 13-B. A third-party site says Maine has no general HOA statute. I did not verify that against an official source. Condominium associations may have separate provisions, and I did not check those. The related Title 13-C section on director standard of care applies to a different class of corporations (not checked for HOA applicability). Section 716 is repealed.",
@@ -1634,7 +1682,7 @@
                         "excerpt_opening": "\u00a7717. General standards for directors 1. Discharge duties. A director shall discharge the director's duties: A. In good faith; [PL 2001, c. 550, Pt. C, \u00a718 (NEW); PL 2001, c. 550, Pt. C, \u00a729 (AFF).] B. With the care an ordinarily prudent person in a like position would exercise under similar circumstances; and [PL 2001, c. 550, Pt. C, \u00a718 (NEW); PL 2001, c. 550, Pt. C, \u00a729 (AFF).] C. In a manner t",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 717(1) of the Maine Nonprofit Corporation Act requires directors to act in good faith, with the care an ordinarily prudent person in a like position would exercise, and in the corporation's best interests. That is the duty-of-care standard the topic describes.",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-14T11:49:07-07:00",
                         "baseline_accepted_from": "d01f0e8ab02ffb843fbe75d52cc47883e08ebdedf47ccf67d582c200e52d8d54",
                         "baseline_auto_accepted": {
                             "at": "2026-10-12T15:41:21-07:00",
@@ -1647,7 +1695,8 @@
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "7114e256c3a8c809076bf57854b7978a4809b324f0d60e8006fcf5d7325bd576"
-                        }
+                        },
+                        "excerpt_url": "https://legislature.maine.gov/statutes/13-B/title13-Bsec717.html"
                     },
                     "candidates": [
                         {
@@ -1662,13 +1711,14 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-14T11:49:07-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "7114e256c3a8c809076bf57854b7978a4809b324f0d60e8006fcf5d7325bd576",
             "link_url_status": {
                 "https://legislature.maine.gov/statutes/13-B/title13-Bsec717.html": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:23:33-07:00"
+                    "checked_at": "2026-10-14T11:49:07-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1701,7 +1751,7 @@
             "excerpt_anchors": {
                 "https://legislature.maine.gov/statutes/13-B/title13-Bsec717.html": {
                     "717": {
-                        "checked_at": "2026-10-13T11:23:33-07:00",
+                        "checked_at": "2026-10-14T11:49:07-07:00",
                         "version": 1,
                         "token": "717",
                         "model": "claude-haiku-5",
@@ -1773,6 +1823,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "a6ef186ff96739f7a8d8065dcdaeee54af403c8b8f84897f2ca1026cebf70346",
             "link_url_status": {
                 "https://legislature.maine.gov/statutes/33/title33sec1603-118.html": {
@@ -1811,7 +1862,7 @@
             "citation": "Maine Revised Statutes, Title 13-B (Maine Nonprofit Corporation Act), \u00a7602(1): Meetings of members, where held and remote communication",
             "url": "https://legislature.maine.gov/statutes/13-b/title13-Bsec602.html",
             "last_verified": "2026-10-12T15:41:21-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-14T11:49:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "146f4bc1d075ecdd08a27edfce50c63bb06454f9b3db6e7499bd1fedd45b95f3",
             "notes": "Section 602(1) lets a nonprofit corporation's board hold member meetings entirely by remote communication with no specific site. It also allows hybrid meetings, with some members attending in person at the noticed location. It defines remote communication as reasonable measures giving members or proxy holders a reasonable opportunity to participate and vote. That includes communicating and reading or hearing the proceedings substantially concurrently. This applies to HOAs organized as Maine nonprofit corporations, and the page shows it applies only 'in the absence of any such provision' in the bylaws or elsewhere. The page does not say 'deemed present in person' and sets no identity-verification requirement. The Maine Condominium Act section I retrieved, 33 M.R.S. \u00a71603-108 (https://legislature.maine.gov/statutes/33/title33sec1603-108.html), covers meeting notice, executive sessions and attendance. The retrieved text has no virtual or hybrid meeting provision. I did not retrieve the Title 13 Chapter 85 cooperative provisions or the Nonprofit Act's board-meeting remote participation section. Maine has no statute written specifically for virtual HOA meetings, so this is partial.",
@@ -1849,7 +1900,7 @@
                         "excerpt_opening": "\u00a7602. Meetings of members 1. Where held; remote communication. Meetings of members, if any, may be held at such place, either within or without this State, as may be provided in the bylaws or at such place reasonably convenient to members, as determined by the board of directors. In the absence of any such provision, all meetings must be held at the registered office of the corporation in this Sta",
                         "topic_match": "yes",
                         "topic_match_reason": "The fetched text of 13-B M.R.S. \u00a7602(1) expressly covers where member meetings are held and allows meetings held entirely or partially by remote communication, with board-adopted guidelines for remote participation. That is the authority for virtual and hybrid meetings of a nonprofit corporation, wh",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-14T11:49:07-07:00",
                         "baseline_accepted_from": "146f4bc1d075ecdd08a27edfce50c63bb06454f9b3db6e7499bd1fedd45b95f3",
                         "baseline_auto_accepted": {
                             "at": "2026-10-12T15:41:21-07:00",
@@ -1862,7 +1913,8 @@
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "d7479c15051dd3b2792556693dfca7b86f89864beb62a7a7517b3ac7ab80df4e"
-                        }
+                        },
+                        "excerpt_url": "https://legislature.maine.gov/statutes/13-b/title13-Bsec602.html"
                     },
                     "candidates": [
                         {
@@ -1877,13 +1929,14 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-14T11:49:07-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "d7479c15051dd3b2792556693dfca7b86f89864beb62a7a7517b3ac7ab80df4e",
             "link_url_status": {
                 "https://legislature.maine.gov/statutes/13-b/title13-Bsec602.html": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:23:34-07:00"
+                    "checked_at": "2026-10-14T11:49:08-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1916,7 +1969,7 @@
             "excerpt_anchors": {
                 "https://legislature.maine.gov/statutes/13-b/title13-Bsec602.html": {
                     "602": {
-                        "checked_at": "2026-10-13T11:23:34-07:00",
+                        "checked_at": "2026-10-14T11:49:08-07:00",
                         "version": 1,
                         "token": "602",
                         "model": "claude-haiku-5",
@@ -1935,7 +1988,7 @@
             "citation": "33 M.R.S. \u00a7 1603-102(a)(1) (Maine Condominium Act, Powers of unit owners' association)",
             "url": "https://legislature.maine.gov/statutes/33/title33sec1603-102.html",
             "last_verified": "2026-10-12T15:41:21-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-14T11:49:08-07:00",
             "last_verified_method": "ai",
             "content_hash": "64d558bac8a90b14697ebe51991a4a154543b4c0807d6879105f5e81f7e7bdd3",
             "notes": "Section 1603-102(a)(1) says that, subject to the declaration, the association may adopt and amend bylaws and rules and regulations. It sets no procedural steps such as notice periods, open-meeting adoption, or owner petitions to reverse a rule. Those steps come only from the declaration and bylaws. I did not find a separate Maine statute with rule-amendment procedures. The Title 13, Chapter 85 cooperative provisions in the suggested query were not retrieved or verified. I also did not retrieve a Maine planned-community statute (Common Interest Ownership Act) and did not confirm whether it has a different rule-adoption provision. Pages retrieved were the Maine Legislature page and the Justia reproduction, both showing this section.",
@@ -1973,14 +2026,15 @@
                         "excerpt_opening": "\u00a71603-102. Powers of unit owners' association (a) Subject to the provisions of the declaration, the association may: (1) Adopt and amend bylaws and rules and regulations; [PL 1981, c. 699 (NEW).] (2) Adopt and amend budgets for revenues, expenditures and reserves and collect assessments for common expenses from unit owners; [PL 1981, c. 699 (NEW).] (3) Hire and terminate managing agents and other ",
                         "topic_match": "uncertain",
                         "topic_match_reason": "Section 1603-102(a)(1) only grants the association power to adopt and amend bylaws and rules and regulations. It does not set out procedural requirements (notice, voting, or approval steps) for doing so, so it supports the topic only in part.",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-14T11:49:08-07:00",
                         "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
                             "at": "2026-10-13T11:21:32-07:00",
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "91f84921b3af12a5adb46f58c437e962ec83ad14867ccebd5656d9d3784f9d9c"
-                        }
+                        },
+                        "excerpt_url": "https://legislature.maine.gov/statutes/33/title33sec1603-102.html"
                     },
                     "candidates": [
                         {
@@ -1995,13 +2049,14 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-14T11:49:08-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "91f84921b3af12a5adb46f58c437e962ec83ad14867ccebd5656d9d3784f9d9c",
             "link_url_status": {
                 "https://legislature.maine.gov/statutes/33/title33sec1603-102.html": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:23:34-07:00"
+                    "checked_at": "2026-10-14T11:49:08-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -2034,7 +2089,7 @@
             "excerpt_anchors": {
                 "https://legislature.maine.gov/statutes/33/title33sec1603-102.html": {
                     "1603-102": {
-                        "checked_at": "2026-10-13T11:23:34-07:00",
+                        "checked_at": "2026-10-14T11:49:08-07:00",
                         "version": 1,
                         "token": "1603-102",
                         "model": "claude-haiku-5",
@@ -2053,7 +2108,7 @@
             "citation": "33 M.R.S. \u00a7 1601-113 (Maine Condominium Act, Obligation of good faith)",
             "url": "https://legislature.maine.gov/statutes/33/title33sec1601-113.html",
             "last_verified": "2026-10-12T15:41:21-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-14T11:49:08-07:00",
             "last_verified_method": "ai",
             "content_hash": "92f5041dcfcfbeca9da60cb1a11a17d548f987b6acb190ee569a23988994ba83",
             "notes": "I found no Maine provision that expressly requires uniform, non-arbitrary or non-capricious enforcement of association rules. The closest is \u00a7 1601-113. It says every contract or duty governed by the Act carries an obligation of good faith in its performance or enforcement. That is a general good-faith duty. It does not say rules must be applied uniformly or bar selective enforcement. The Act covers condominiums only. My searches turned up a testimony document on LD 760, a proposed Maine Common Interest Ownership Act, but no enacted version. I did not retrieve or check Title 13, Chapter 85, Subchapter 2 (cooperative housing corporations).",
@@ -2091,7 +2146,7 @@
                         "excerpt_opening": "\u00a71601-113. Obligation of good faith Every contract or duty governed by this Act imposes an obligation of good faith in its performance or enforcement.",
                         "topic_match": "uncertain",
                         "topic_match_reason": "Section 1601-113 imposes a general obligation of good faith on every contract or duty under the Maine Condominium Act, including performance or enforcement. That is related to non-arbitrary enforcement, but the text never mentions uniform, consistent, or non-capricious enforcement of rules, so it on",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-14T11:49:08-07:00",
                         "baseline_accepted_from": "92f5041dcfcfbeca9da60cb1a11a17d548f987b6acb190ee569a23988994ba83",
                         "baseline_auto_accepted": {
                             "at": "2026-10-12T15:41:21-07:00",
@@ -2104,7 +2159,8 @@
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "e9c59a44a406e05b78ac7bbd20c1e9a3578187aff4255c131a9e2b5065a36a8d"
-                        }
+                        },
+                        "excerpt_url": "https://legislature.maine.gov/statutes/33/title33sec1601-113.html"
                     },
                     "candidates": [
                         {
@@ -2119,13 +2175,14 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-14T11:49:08-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "e9c59a44a406e05b78ac7bbd20c1e9a3578187aff4255c131a9e2b5065a36a8d",
             "link_url_status": {
                 "https://legislature.maine.gov/statutes/33/title33sec1601-113.html": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:23:34-07:00"
+                    "checked_at": "2026-10-14T11:49:09-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -2152,7 +2209,7 @@
             "excerpt_anchors": {
                 "https://legislature.maine.gov/statutes/33/title33sec1601-113.html": {
                     "1601-113": {
-                        "checked_at": "2026-10-13T11:23:34-07:00",
+                        "checked_at": "2026-10-14T11:49:09-07:00",
                         "version": 1,
                         "token": "1601-113",
                         "model": "claude-haiku-5",
@@ -2171,7 +2228,7 @@
             "citation": "33 M.R.S. \u00a7 1603-103",
             "url": "https://legislature.maine.gov/statutes/33/title33sec1603-103.html",
             "last_verified": "2026-10-12T15:41:21-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-14T11:49:09-07:00",
             "last_verified_method": "ai",
             "content_hash": "bc38820cf9655e9f0591bbf5ae7aa2ca5b0496710b70d9b483fa399e637b1d8d",
             "notes": "Narrowed on 2026-09-30 from: 33 M.R.S. \u00a71603-103(c) (Maine Condominium Act, Title 33, Chapter 31). The related provision is \u00a71603-115(a), which requires assessments at least annually, based on a budget adopted at least annually. \u2014 Subsection (c) says that within 30 days after the board adopts a proposed budget, it must send owners a summary. It must also set an owners' meeting 10 to 30 days after mailing to consider ratification. The budget is ratified unless a majority of all unit owners, or any larger vote the declaration specifies, reject it. A quorum is not required. If the budget is rejected, the last ratified budget continues. Subsection (g) separately covers special assessments. \u00a71603-115(a) requires annual assessments based on an annual budget. \u00a71603-102(a)(2) gives the association the power to adopt budgets and collect assessments. The pages I retrieved show no cap on the percentage a regular assessment can increase. The only owner-vote trigger is the rejection mechanism above. These pages cover condominiums under the Maine Condominium Act only. I did not retrieve any provision on planned communities or other non-condominium associations.",
@@ -2208,27 +2265,29 @@
                         "excerpt_opening": "\u00a71603-103. Executive board members and officers; declarant control (a) Except as provided in the declaration, the bylaws, in subsection (b), or other provisions of this Act, the executive board may act in all instances on behalf of the association. The declarant is a fiduciary for the unit owners with respect to actions taken or omitted at his direction by officers and members of the executive boa",
                         "topic_match": "yes",
                         "topic_match_reason": "Subsection (c) of the fetched section covers budget adoption, a summary to owners, a unit-owner meeting to ratify, and rejection by a majority, which determines whether the budget (and so the assessments) takes effect. This is a member-vote trigger in the annual assessment process, though the sectio",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-14T11:49:09-07:00",
                         "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
                             "at": "2026-10-13T11:21:32-07:00",
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "0a4eb787fd9562b0ac7598a8f28c6295864d43a5b62f2ac2ebb71a6ed0507781"
-                        }
+                        },
+                        "excerpt_url": "https://legislature.maine.gov/statutes/33/title33sec1603-103.html"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-14T11:49:09-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "0a4eb787fd9562b0ac7598a8f28c6295864d43a5b62f2ac2ebb71a6ed0507781",
             "link_url_status": {
                 "https://legislature.maine.gov/statutes/33/title33sec1603-103.html": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:23:34-07:00"
+                    "checked_at": "2026-10-14T11:49:10-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -2273,7 +2332,7 @@
             "excerpt_anchors": {
                 "https://legislature.maine.gov/statutes/33/title33sec1603-103.html": {
                     "1603-103": {
-                        "checked_at": "2026-10-13T11:23:34-07:00",
+                        "checked_at": "2026-10-14T11:49:10-07:00",
                         "version": 1,
                         "token": "1603-103",
                         "model": "claude-haiku-5",
@@ -2292,7 +2351,7 @@
             "citation": "33 M.R.S. \u00a71603-103(c) (Maine Condominium Act), with annual assessment based on an annually adopted budget under \u00a71603-115(a)",
             "url": "https://legislature.maine.gov/statutes/33/title33sec1603-103.pdf",
             "last_verified": "2026-10-12T15:41:21-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-14T11:49:10-07:00",
             "last_verified_method": "ai",
             "content_hash": "e2a8cad8060b02453a89af773c56609af4e91e46403997288977b348bd453356",
             "notes": "Subsection (c) requires the executive board to send owners a budget summary within 30 days after it adopts a proposed budget. It must set an owner ratification meeting 10 to 30 days after the summary is mailed. The budget is ratified unless a majority of all unit owners, or any larger vote the declaration specifies, rejects it. A quorum is not required. If the budget is rejected, the last ratified budget continues. Section 1603-115(a) requires assessments at least annually, based on a budget the association adopts at least annually. I retrieved no provision that caps a percentage increase in assessments. The pages I retrieved cover only condominiums under the Maine Condominium Act. Subsection (g) separately covers special assessments. I did not retrieve a statute covering non-condominium planned communities. A proposed uniform common interest ownership act for them appears in legislative testimony, but I found no evidence it was enacted. Cooperatives and planned communities may be governed by other law.",
@@ -2332,7 +2391,7 @@
                         "excerpt_opening": "\u00a71603-103. Executive board members and officers; declarant control | 1 MRS Title 33, \u00a71603-103. EXECUTIVE BOARD MEMBERS AND OFFICERS; DECLARANT CONTROL (1) A special assessment must be ratified by unit owners in accordance with subsection (c), except that, if payment of any portion of the proposed special assessment is due after the end of the association's current budget year, ratification requir",
                         "topic_match": "uncertain",
                         "topic_match_reason": "The fetched section is \u00a71603-103, and subsection (c) is cut off after saying the board must give unit owners a budget summary within 30 days of adopting a budget. That touches budget process but not assessment authority, dues increase limits, or member-vote triggers. The cited \u00a71603-115(a) was not f",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-14T11:49:10-07:00",
                         "baseline_accepted_from": "e25003480ad63951b43b903334a7d7d0039246fda6a5bc57a6bf2dfcfcde0e23",
                         "baseline_auto_accepted": {
                             "at": "2026-10-12T15:41:21-07:00",
@@ -2345,7 +2404,8 @@
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "e14e16ff4e00b8096196fd50ba12bc89dfd527e7ef247608362bf6657a4f18f0"
-                        }
+                        },
+                        "excerpt_url": "https://legislature.maine.gov/statutes/33/title33sec1603-103.pdf"
                     },
                     "candidates": [
                         {
@@ -2367,13 +2427,14 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-14T11:49:10-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "e14e16ff4e00b8096196fd50ba12bc89dfd527e7ef247608362bf6657a4f18f0",
             "link_url_status": {
                 "https://legislature.maine.gov/statutes/33/title33sec1603-103.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:23:36-07:00"
+                    "checked_at": "2026-10-14T11:49:11-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -2406,7 +2467,7 @@
             "excerpt_anchors": {
                 "https://legislature.maine.gov/statutes/33/title33sec1603-103.pdf": {
                     "1603-103": {
-                        "checked_at": "2026-10-13T11:23:36-07:00",
+                        "checked_at": "2026-10-14T11:49:11-07:00",
                         "version": 1,
                         "token": "1603-103",
                         "model": "claude-haiku-5",
@@ -2428,264 +2489,10 @@
             }
         },
         {
-            "citation": "33 M.R.S. \u00a7 1603-101 (Maine Condominium Act), Organization of unit owners' association",
-            "url": "https://legislature.maine.gov/statutes/33/title33sec1603-101.html",
-            "last_verified": "2026-10-12T15:41:21-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
-            "last_verified_method": "ai",
-            "content_hash": "1c714929021b53930b7e282d3136dffcddc748bf5e8c7b029a2b25ffafa30cc8",
-            "notes": "The retrieved page says the unit owners' association must be organized as a nonprofit corporation under Title 13-B. This applies to condominiums only. A secondary source (RunHOA, not an official one) says Maine has no dedicated act for non-condo HOAs, which usually operate as Title 13-B nonprofits. I did not retrieve an official source for that point. The suggested query mentioned Title 13, Chapter 85, Subchapter 2 (cooperative affordable housing corporations). I did not retrieve or verify that provision, and \u00a7 1603-101 is the more directly applicable section for the topic.",
-            "topic_keys": [
-                "corp_structure/entity_type"
-            ],
-            "admission_status": "admitted",
-            "discovery_confidence": 0.93,
-            "discovered_at": "2026-09-30T19:30:03-07:00",
-            "topic_discovery": {
-                "corp_structure/entity_type": {
-                    "confidence": 0.93,
-                    "reasons": [
-                        "Cited section located on the retrieved official page."
-                    ],
-                    "admission_status": "admitted",
-                    "discovered_at": "2026-09-30T19:30:03-07:00",
-                    "coverage": "full",
-                    "governs_topic": "yes",
-                    "regime": "",
-                    "verification": {
-                        "verified_at": "2026-09-30T19:30:03-07:00",
-                        "verified_url": "https://legislature.maine.gov/statutes/33/title33sec1603-101.html",
-                        "content_hash": "cd37e5a5c5c7ea66ce2d66bee1fe42bfbd99235f7a12984d25af5f115cbe5871",
-                        "method": "section_containment",
-                        "authority_tier": "official",
-                        "citation_claimed": "33 M.R.S. \u00a7 1603-101 (Maine Condominium Act), Organization of unit owners' association",
-                        "sections_observed": [
-                            "1603-101"
-                        ],
-                        "sections_not_on_page": [],
-                        "page_age": "",
-                        "excerpt_chars": 609,
-                        "excerpt_opening": "\u00a71603-101. Organization of unit owners' association A unit owners' association shall be organized prior to any conveyance, except a conveyance as security for an obligation, of a unit by the declarant. The membership of the association at all times shall consist exclusively of all the unit owners, or, following termination of the condominium, of all former unit owners entitled to distributions of ",
-                        "topic_match": "yes",
-                        "topic_match_reason": "The fetched section, 33 M.R.S. \u00a71603-101, says the unit owners' association must be organized as a nonprofit corporation under Title 13-B. That directly addresses the legal entity classification topic.",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
-                        "baseline_accepted_from": "1c714929021b53930b7e282d3136dffcddc748bf5e8c7b029a2b25ffafa30cc8",
-                        "baseline_auto_accepted": {
-                            "at": "2026-10-12T15:41:21-07:00",
-                            "by": "ai_comparison",
-                            "reason": "The statutory text of \u00a71603-101 is identical in both readings. The only difference is the page footer's 'Data for this page extracted on' date (10/20/2025 vs. 10/05/2026), which is a capture artifact."
-                        },
-                        "excerpt_method": "ai_reader_v2",
-                        "rebaselined": {
-                            "at": "2026-10-13T11:21:32-07:00",
-                            "from_method": "ai_reader_v1",
-                            "to_method": "ai_reader_v2",
-                            "previous_content_hash": "cd37e5a5c5c7ea66ce2d66bee1fe42bfbd99235f7a12984d25af5f115cbe5871"
-                        }
-                    },
-                    "candidates": [
-                        {
-                            "host": "legislature.maine.gov",
-                            "origin": "official_pattern",
-                            "tier": "official",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ]
-                }
-            },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
-            "link_content_hash": "cd37e5a5c5c7ea66ce2d66bee1fe42bfbd99235f7a12984d25af5f115cbe5871",
-            "link_url_status": {
-                "https://legislature.maine.gov/statutes/33/title33sec1603-101.html": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:23:36-07:00"
-                }
-            },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
-            "admission_rejected_by": "",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
-            "baseline_rebased_at": "",
-            "baseline_rebased_reason": "",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
-            "url_rewritten_at": "",
-            "url_rewritten_reason": "",
-            "citation_corrections": [],
-            "nonexistent_sections": [],
-            "split_checked": [],
-            "repair_checked": {
-                "at": "2026-09-30T19:30:04-07:00",
-                "outcome": "replacements_share_defect",
-                "found": [
-                    "33 M.R.S. \u00a7 1603-101 (Maine Condominium Act), Organization of unit owners' association"
-                ]
-            },
-            "admission_replaced": null,
-            "folded_into": null,
-            "authority_tier": "official",
-            "excerpt_anchors": {
-                "https://legislature.maine.gov/statutes/33/title33sec1603-101.html": {
-                    "1603-101": {
-                        "checked_at": "2026-10-13T11:23:36-07:00",
-                        "version": 1,
-                        "token": "1603-101",
-                        "model": "claude-haiku-5",
-                        "at": "2026-10-13T10:46:49-07:00",
-                        "page_kind": "section_text",
-                        "version_note": "Only one version of the section is printed, so no version choice was needed.",
-                        "notes": "The page prints the full operative text of \u00a71603-101; the start quote spans the heading and first sentence across a line break.",
-                        "status": "located",
-                        "start_quote": "\u00a71603-101. Organization of unit owners' association A unit owners' association shall be organized prior to any conveyance",
-                        "end_quote": "as it or its equivalent may be amended from time to time."
-                    }
-                }
-            }
-        },
-        {
-            "citation": "13-B M.R.S. \u00a7604 (Maine Nonprofit Corporation Act), Voting, subsections 2 and 5",
-            "url": "https://legislature.maine.gov/statutes/13-B/title13-Bsec604.html",
-            "last_verified": "2026-10-12T23:53:06-07:00",
-            "last_change_check": "2026-10-13T11:50:25-07:00",
-            "last_verified_method": "manual",
-            "content_hash": "e53fc1225f1751bc47c841cac80faabab439337ac2b84815136191609dd9e5e5",
-            "notes": "I found no Maine statute requiring secret ballots, double envelopes, or specific mail-ballot procedures for HOAs. Section 604 is the closest provision. It applies to nonprofit corporations, so it reaches an HOA only if the HOA is incorporated as one. Under subsection 2, where members elect directors or officers, the bylaws may provide for election by mail or electronic transmission. Subsection 5 allows remote or electronic voting if the board adopts procedures. Votes cast that way are filed with the minutes and count the same as in-person or proxy votes. The Maine Condominium Act (33 M.R.S. \u00a71603-110, Voting; proxies) covers multiple owners and proxies but says nothing about ballots. 33 M.R.S. \u00a71603-118 requires an association to keep ballots and proxies for one year, but it does not set voting procedure. I did not retrieve the Title 13, Chapter 85 cooperative provisions, so I can't say whether they add ballot rules.",
-            "topic_keys": [
-                "election/ballot_requirements"
-            ],
-            "admission_status": "admitted",
-            "discovery_confidence": 0.35,
-            "discovered_at": "2026-09-30T19:31:15-07:00",
-            "topic_discovery": {
-                "election/ballot_requirements": {
-                    "confidence": 0.35,
-                    "reasons": [
-                        "Cited section located on the retrieved official page.",
-                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
-                        "The section text on the page does not appear to address this topic: The fetched text is 33 M.R.S. \u00a7604, about salaries of registers of deeds, not 13-B M.R.S. \u00a7604 on nonprofit corporation voting or ballot rules. It says nothing about secret ballots, double envelopes, or mail ballots."
-                    ],
-                    "admission_status": "admitted",
-                    "discovered_at": "2026-09-30T19:31:15-07:00",
-                    "coverage": "partial",
-                    "governs_topic": "partial",
-                    "regime": "",
-                    "verification": {
-                        "verified_at": "2026-10-12T23:53:06-07:00",
-                        "verified_url": "https://legislature.maine.gov/statutes/33/title33sec604.html",
-                        "content_hash": "a4d8d9d6b29da2bdaffac2e46768ce2a86c715b1c0ee1c6489531aa4ecc09963",
-                        "method": "section_containment",
-                        "authority_tier": "official",
-                        "citation_claimed": "13-B M.R.S. \u00a7604 (Maine Nonprofit Corporation Act), Voting, subsections 2 and 5",
-                        "sections_observed": [
-                            "604"
-                        ],
-                        "sections_not_on_page": [],
-                        "page_age": "",
-                        "excerpt_chars": 2123,
-                        "excerpt_opening": "\u00a7604. Voting 1. Members entitled to vote. The right of the members or any class or classes of members to vote may be limited, enlarged or denied to the extent specified in the articles of incorporation. Unless so limited, enlarged or denied, each member, regardless of class, shall be entitled to one vote on each matter submitted to a vote of members. [PL 1977, c. 525, \u00a713 (NEW).] 2. Members to vot",
-                        "topic_match": "no",
-                        "topic_match_reason": "The fetched text is 33 M.R.S. \u00a7604, about salaries of registers of deeds, not 13-B M.R.S. \u00a7604 on nonprofit corporation voting or ballot rules. It says nothing about secret ballots, double envelopes, or mail ballots.",
-                        "last_change_check": "2026-10-13T11:50:25-07:00",
-                        "baseline_accepted_from": "e53fc1225f1751bc47c841cac80faabab439337ac2b84815136191609dd9e5e5",
-                        "excerpt_method": "ai_reader_v2",
-                        "excerpt_url": "https://legislature.maine.gov/statutes/13-B/title13-Bsec604.html",
-                        "rebaselined": {
-                            "at": "2026-10-13T11:50:25-07:00",
-                            "from_method": "code",
-                            "to_method": "ai_reader_v2",
-                            "previous_content_hash": "4acbf7239e7590f6c935e6a592d0a5984505f86875935e731835724ba8ca4285"
-                        }
-                    },
-                    "candidates": [
-                        {
-                            "host": "legislature.maine.gov",
-                            "origin": "official_pattern",
-                            "tier": "official",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ]
-                }
-            },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:50:25-07:00",
-            "link_content_hash": "a4d8d9d6b29da2bdaffac2e46768ce2a86c715b1c0ee1c6489531aa4ecc09963",
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
-            "admission_rejected_by": "",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
-            "baseline_rebased_at": "",
-            "baseline_rebased_reason": "",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
-            "url_rewritten_at": "",
-            "url_rewritten_reason": "",
-            "citation_corrections": [],
-            "nonexistent_sections": [],
-            "split_checked": [],
-            "repair_checked": {
-                "at": "2026-09-30T19:31:16-07:00",
-                "outcome": "replacements_share_defect",
-                "found": [
-                    "13-B M.R.S. \u00a7604 (Maine Nonprofit Corporation Act), Voting, subsections 2 and 5"
-                ]
-            },
-            "admission_replaced": null,
-            "folded_into": null,
-            "authority_tier": "official",
-            "excerpt_anchors": {
-                "https://legislature.maine.gov/statutes/13-B/title13-Bsec604.html": {
-                    "604": {
-                        "version": 1,
-                        "token": "604",
-                        "model": "claude-haiku-5",
-                        "at": "2026-10-13T11:50:25-07:00",
-                        "page_kind": "section_text",
-                        "version_note": "Only one version is printed, reflecting PL 2021, c. 304, \u00a72 (AMD), so it is taken as the version in force on October 13, 2026.",
-                        "notes": "The page prints the full text of \u00a7604, including subsections 2 and 5, and the start quote spans a line break in the page text.",
-                        "status": "located",
-                        "start_quote": "\u00a7604. Voting 1. Members entitled to vote. The right of the members or any class",
-                        "end_quote": "vote by proxy, and votes conducted remotely must be counted for quorum purposes."
-                    }
-                }
-            },
-            "replaced_urls": [
-                {
-                    "url": "https://legislature.maine.gov/statutes/33/title33sec604.html",
-                    "replaced_by": "https://legislature.maine.gov/statutes/13-B/title13-Bsec604.html",
-                    "at": "2026-10-13T11:50:20-07:00",
-                    "reason": "The AI excerpt reader found that this page does not hold 604: The page prints 33 M.R.S. \u00a7604 (Salaries for registers of deeds), not 13-B M.R.S. \u00a7604 (Voting), so the cited section's text is absent."
-                }
-            ],
-            "link_url_status": {
-                "https://legislature.maine.gov/statutes/13-B/title13-Bsec604.html": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:50:25-07:00"
-                }
-            },
-            "official_upgrade": {
-                "pattern_on": "2026-10-13T11:45:33-07:00",
-                "free_checked_at": "2026-10-13T11:50:20-07:00",
-                "free_result": "upgraded"
-            }
-        },
-        {
             "citation": "33 M.R.S. \u00a7 1603-106(a)(3) (Maine Condominium Act, Bylaws)",
             "url": "https://legislature.maine.gov/statutes/33/title33sec1603-106.html",
             "last_verified": "2026-10-12T15:41:21-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-14T11:49:12-07:00",
             "last_verified_method": "ai",
             "content_hash": "7e8c666dd5233bee26c0ed5508e8c038109c1d4ec3ab8c964e966963a59da79f",
             "notes": "Maine sets no statutory eligibility or disqualification criteria for condominium board candidates, such as felony bars, term limits or nomination rules. Section 1603-106(a)(3) requires the bylaws to provide for the qualifications, powers and duties, terms of office, and manner of electing and removing executive board members and officers, and for filling vacancies. Candidate eligibility is therefore left to each association's bylaws. Related provisions: \u00a7 1603-103(b) says the executive board cannot determine board members' qualifications or terms of office, and \u00a7 1603-103(e) covers owner election of the board after declarant control. For older condominiums, 33 M.R.S. \u00a7 576(1) says the board is elected from among the unit owners. I did not retrieve a page showing that this section was repealed or limited, but I did not check its current applicability. This answer rests on search-result excerpts of the section page. I did not open and read the full page.",
@@ -2723,7 +2530,7 @@
                         "excerpt_opening": "\u00a71603-106. Bylaws (a) The bylaws of the association must provide for: (1) The number of members of the executive board and the titles of the officers of the association; [PL 1981, c. 699 (NEW).] (2) Election by the executive board of a president, treasurer, secretary and any other officers of the association the bylaws specify; [PL 1981, c. 699 (NEW).] (3) The qualifications, powers and duties, te",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 1603-106(a)(3) requires the bylaws to provide for the qualifications, terms, and manner of electing and removing executive board members and officers. This directly addresses candidate qualification, though it delegates the specific rules to the bylaws and does not set them out itself.",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-14T11:49:12-07:00",
                         "baseline_accepted_from": "7e8c666dd5233bee26c0ed5508e8c038109c1d4ec3ab8c964e966963a59da79f",
                         "baseline_auto_accepted": {
                             "at": "2026-10-12T15:41:21-07:00",
@@ -2736,7 +2543,8 @@
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "eecfb7d85356eeea735231034efcf4fce41aecd331c11e187672448b4e391d4f"
-                        }
+                        },
+                        "excerpt_url": "https://legislature.maine.gov/statutes/33/title33sec1603-106.html"
                     },
                     "candidates": [
                         {
@@ -2751,13 +2559,14 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-14T11:49:12-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "eecfb7d85356eeea735231034efcf4fce41aecd331c11e187672448b4e391d4f",
             "link_url_status": {
                 "https://legislature.maine.gov/statutes/33/title33sec1603-106.html": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:23:38-07:00"
+                    "checked_at": "2026-10-14T11:49:13-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -2790,7 +2599,7 @@
             "excerpt_anchors": {
                 "https://legislature.maine.gov/statutes/33/title33sec1603-106.html": {
                     "1603-106": {
-                        "checked_at": "2026-10-13T11:23:38-07:00",
+                        "checked_at": "2026-10-14T11:49:13-07:00",
                         "version": 1,
                         "token": "1603-106",
                         "model": "claude-haiku-5",
@@ -2807,15 +2616,16 @@
         },
         {
             "citation": "Me. Rev. Stat. tit. 13-B, \u00a7 717 (Maine Nonprofit Corporation Act), General standards for directors",
-            "url": "https://legislature.maine.gov/statutes/13-B/title13-Bsec717.pdf",
+            "url": "https://legislature.maine.gov/statutes/13-B/title13-Bsec717.pdf|https://legislature.maine.gov/statutes/13-b/title13-Bch7.pdf",
             "last_verified": "2026-10-12T15:41:21-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-14T11:49:13-07:00",
             "last_verified_method": "ai",
             "content_hash": "cab53a82851b260a3ab79add122465e5ec10d0e24bd8635dfc2d922223012a0b",
             "notes": "Section 717(1) requires a director to act in good faith, with the care an ordinarily prudent person in a like position would use, and in the corporation's best interests. Section 717(2) lets directors rely on information, opinions, reports or statements from officers or employees they reasonably believe reliable, or from legal counsel, accountants or other experts. Reliance is not in good faith if the director knows or has reason to believe the information is unwarranted. The section has no express duty to investigate or make reasonable inquiry; an informed-decision duty is implied through the prudent-person standard. It applies to an HOA only if the HOA is incorporated as a Maine nonprofit corporation. The Maine Uniform Common Interest Ownership Act provision I retrieved, 33 M.R.S. \u00a7 1603-103, sets no director standard of care. It only makes the declarant a fiduciary during declarant control. I retrieved the PDF from the legislature's site and the FindLaw copy. I did not retrieve the legislature's HTML page for \u00a7 717.",
             "topic_keys": [
                 "fiduciary/business_judgment",
-                "fiduciary/due_diligence"
+                "fiduciary/due_diligence",
+                "fiduciary/standard_of_care"
             ],
             "admission_status": "admitted",
             "discovery_confidence": 0.8,
@@ -2848,7 +2658,7 @@
                         "excerpt_opening": "\u00a7717. General standards for directors 1. Discharge duties. A director shall discharge the director's duties: A. In good faith; [PL 2001, c. 550, Pt. C, \u00a718 (NEW); PL 2001, c. 550, Pt. C, \u00a729 (AFF).] B. With the care an ordinarily prudent person in a like position would exercise under similar circumstances; and [PL 2001, c. 550, Pt. C, \u00a718 (NEW); PL 2001, c. 550, Pt. C, \u00a729 (AFF).] C. In a manner t",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 717 sets the director standard of care (ordinarily prudent person) and permits reliance on information from officers, counsel, and accountants only when reasonably believed reliable. This addresses the duty to be informed when making decisions, which fits the due diligence topic, though the ",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-14T11:49:13-07:00",
                         "baseline_accepted_from": "cab53a82851b260a3ab79add122465e5ec10d0e24bd8635dfc2d922223012a0b",
                         "baseline_auto_accepted": {
                             "at": "2026-10-02T23:10:38-07:00",
@@ -2861,7 +2671,8 @@
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "7114e256c3a8c809076bf57854b7978a4809b324f0d60e8006fcf5d7325bd576"
-                        }
+                        },
+                        "excerpt_url": "https://legislature.maine.gov/statutes/13-B/title13-Bsec717.pdf"
                     },
                     "candidates": [
                         {
@@ -2906,7 +2717,7 @@
                         "excerpt_opening": "\u00a7717. General standards for directors 1. Discharge duties. A director shall discharge the director's duties: A. In good faith; [PL 2001, c. 550, Pt. C, \u00a718 (NEW); PL 2001, c. 550, Pt. C, \u00a729 (AFF).] B. With the care an ordinarily prudent person in a like position would exercise under similar circumstances; and [PL 2001, c. 550, Pt. C, \u00a718 (NEW); PL 2001, c. 550, Pt. C, \u00a729 (AFF).] C. In a manner t",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 717 sets the director standard of conduct (good faith, ordinary prudent care, reasonable belief in the corporation's best interests) and the right to rely on information from officers, counsel and accountants. These are the core elements of business judgment protection and its limits, though",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-14T11:49:13-07:00",
                         "baseline_accepted_from": "cab53a82851b260a3ab79add122465e5ec10d0e24bd8635dfc2d922223012a0b",
                         "baseline_auto_accepted": {
                             "at": "2026-10-02T23:10:38-07:00",
@@ -2919,7 +2730,8 @@
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "7114e256c3a8c809076bf57854b7978a4809b324f0d60e8006fcf5d7325bd576"
-                        }
+                        },
+                        "excerpt_url": "https://legislature.maine.gov/statutes/13-B/title13-Bsec717.pdf"
                     },
                     "candidates": [
                         {
@@ -2948,13 +2760,19 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-14T11:49:13-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "7114e256c3a8c809076bf57854b7978a4809b324f0d60e8006fcf5d7325bd576",
             "link_url_status": {
                 "https://legislature.maine.gov/statutes/13-B/title13-Bsec717.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:23:39-07:00"
+                    "checked_at": "2026-10-14T11:49:14-07:00"
+                },
+                "https://legislature.maine.gov/statutes/13-b/title13-Bch7.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-14T11:49:16-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -2966,9 +2784,14 @@
             "admission_restored_reason": "",
             "baseline_rebased_at": "",
             "baseline_rebased_reason": "",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
+            "consolidated_citations": [
+                "Me. Rev. Stat. tit. 13-B, \u00a7 717 (Maine Nonprofit Corporation Act), General standards for directors"
+            ],
+            "consolidated_notes": [
+                "Section 717(1) requires a director to act in good faith, with the care an ordinarily prudent person in a like position would use, and in the corporation's best interests. Section 717(2) lets directors rely on information, opinions, reports or statements from officers or employees they reasonably believe reliable, or from legal counsel, accountants or other experts. Reliance is not in good faith if the director knows or has reason to believe the information is unwarranted. The section has no express duty to investigate or make reasonable inquiry; an informed-decision duty is implied through the prudent-person standard. It applies to an HOA only if the HOA is incorporated as a Maine nonprofit corporation. The Maine Uniform Common Interest Ownership Act provision I retrieved, 33 M.R.S. \u00a7 1603-103, sets no director standard of care. It only makes the declarant a fiduciary during declarant control. I retrieved the PDF from the legislature's site and the FindLaw copy. I did not retrieve the legislature's HTML page for \u00a7 717.",
+                "Section 717(1) says a director must act in good faith. The director must also use the care an ordinarily prudent person in a like position would use under similar circumstances. The director must act in a manner the director reasonably believes is in the corporation's best interests. The FindLaw copy shows the best-interests clause. The official page excerpt I retrieved showed only the good-faith and ordinarily-prudent-person clauses. Section 717(2) lets directors rely on information from officers, employees and others. Section 717(3) says a director who complies with the section is not liable. The old \u00a7 716 on director duties is repealed. This applies to associations organized as Maine nonprofit corporations. Under 33 M.R.S. \u00a7 1603-103(a), the condominium act makes only the declarant a fiduciary for the unit owners. It does not set a general standard of care for board members, and I did not retrieve any other statute that does."
+            ],
+            "consolidated_at": "2026-10-14T11:49:57-07:00",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
             "citation_corrections": [],
@@ -2991,7 +2814,7 @@
             "excerpt_anchors": {
                 "https://legislature.maine.gov/statutes/13-B/title13-Bsec717.pdf": {
                     "717": {
-                        "checked_at": "2026-10-13T11:23:39-07:00",
+                        "checked_at": "2026-10-14T11:49:14-07:00",
                         "version": 1,
                         "token": "717",
                         "model": "claude-haiku-5",
@@ -3007,267 +2830,10 @@
             }
         },
         {
-            "citation": "Me. Rev. Stat. tit. 13-B, \u00a7 714 (Maine Nonprofit Corporation Act: Indemnification of officers, directors, employees and agents; insurance)",
-            "url": "https://www.mainelegislature.org/legis/statutes/13-B/title13-Bsec714.html",
-            "last_verified": "2026-10-12T23:53:59-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
-            "last_verified_method": "manual",
-            "content_hash": "679106176d160b35a406f41a738e9d8a0490ab82f0171bf31d81c745dff1cd61",
-            "notes": "Section 714 lets a nonprofit corporation indemnify its directors and officers, or requires it to if the bylaws say so. It also lets the corporation buy and maintain insurance on their behalf, which is the D&O insurance element. It does not itself grant immunity or limit personal liability. Two related provisions: (1) 13-B \u00a7 201(2) says directors, officers, employees and members are not liable on the corporation's obligations as such. (2) 14 M.R.S. \u00a7 158-A gives civil immunity for negligence to directors, officers and volunteers of qualifying 'charitable organizations' acting without compensation. I did not confirm that an HOA would qualify as a charitable organization under \u00a7 158-A, so I did not use it as the primary citation. I did not retrieve any HOA-specific provision on director liability, such as one in the Maine Condominium Act or the Maine Common Interest Ownership Act (33 M.R.S.). Applicability of \u00a7 714 assumes the HOA is incorporated under the Maine Nonprofit Corporation Act.",
-            "topic_keys": [
-                "fiduciary/liability_exposure"
-            ],
-            "admission_status": "admitted",
-            "discovery_confidence": 0.6,
-            "discovered_at": "2026-09-30T19:34:55-07:00",
-            "topic_discovery": {
-                "fiduciary/liability_exposure": {
-                    "confidence": 0.6,
-                    "reasons": [
-                        "Cited section located on the retrieved official page.",
-                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
-                    ],
-                    "admission_status": "admitted",
-                    "discovered_at": "2026-09-30T19:34:55-07:00",
-                    "coverage": "partial",
-                    "governs_topic": "partial",
-                    "regime": "",
-                    "verification": {
-                        "verified_at": "2026-10-12T23:53:59-07:00",
-                        "verified_url": "https://www.mainelegislature.org/legis/statutes/13-B/title13-Bsec714.html",
-                        "content_hash": "307ccd999cf61db8d130a1b2d9386efc5aced49917489511ad2ed5aadc5e7e85",
-                        "method": "section_containment",
-                        "authority_tier": "official",
-                        "citation_claimed": "Me. Rev. Stat. tit. 13-B, \u00a7 714 (Maine Nonprofit Corporation Act: Indemnification of officers, directors, employees and agents; insurance)",
-                        "sections_observed": [
-                            "714"
-                        ],
-                        "sections_not_on_page": [],
-                        "page_age": "",
-                        "excerpt_chars": 4000,
-                        "excerpt_opening": "\u00a7714. Indemnification of officers, directors, employees and agents; insurance 1. Power to indemnify. A corporation may indemnify, or if so provided in the bylaws shall in all cases indemnify, a person who was or is a party or is threatened to be made a party to a threatened, pending or completed action, suit or proceeding, whether civil, criminal, administrative or investigative, by reason of the ",
-                        "topic_match": "yes",
-                        "topic_match_reason": "The fetched section is Me. Rev. Stat. tit. 13-B, \u00a7 714, which covers indemnification of directors, officers, employees and agents (and insurance) in nonprofit corporations. That directly addresses personal liability exposure and D&O insurance context for HOA directors.",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
-                        "baseline_accepted_from": "679106176d160b35a406f41a738e9d8a0490ab82f0171bf31d81c745dff1cd61",
-                        "excerpt_method": "ai_reader_v2",
-                        "rebaselined": {
-                            "at": "2026-10-13T11:21:32-07:00",
-                            "from_method": "ai_reader_v1",
-                            "to_method": "ai_reader_v2",
-                            "previous_content_hash": "307ccd999cf61db8d130a1b2d9386efc5aced49917489511ad2ed5aadc5e7e85"
-                        }
-                    },
-                    "candidates": [
-                        {
-                            "host": "legislature.maine.gov",
-                            "origin": "official_pattern",
-                            "tier": "official",
-                            "passed": false,
-                            "reason": "Page could not be retrieved."
-                        },
-                        {
-                            "host": "www.mainelegislature.org",
-                            "origin": "model_choice",
-                            "tier": "official",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ]
-                }
-            },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
-            "link_content_hash": "307ccd999cf61db8d130a1b2d9386efc5aced49917489511ad2ed5aadc5e7e85",
-            "link_url_status": {
-                "https://www.mainelegislature.org/legis/statutes/13-B/title13-Bsec714.html": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:23:40-07:00"
-                }
-            },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
-            "admission_rejected_by": "",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
-            "baseline_rebased_at": "",
-            "baseline_rebased_reason": "",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
-            "url_rewritten_at": "",
-            "url_rewritten_reason": "",
-            "citation_corrections": [],
-            "nonexistent_sections": [],
-            "split_checked": [],
-            "repair_checked": {
-                "at": "2026-09-30T19:34:56-07:00",
-                "outcome": "replacements_share_defect",
-                "found": [
-                    "Me. Rev. Stat. tit. 13-B, \u00a7 714 (Maine Nonprofit Corporation Act: Indemnification of officers, directors, employees and agents; insurance)"
-                ]
-            },
-            "admission_replaced": null,
-            "folded_into": null,
-            "authority_tier": "official",
-            "excerpt_anchors": {
-                "https://www.mainelegislature.org/legis/statutes/13-B/title13-Bsec714.html": {
-                    "714": {
-                        "checked_at": "2026-10-13T11:23:40-07:00",
-                        "version": 1,
-                        "token": "714",
-                        "model": "claude-haiku-5",
-                        "at": "2026-10-13T10:47:05-07:00",
-                        "page_kind": "section_text",
-                        "version_note": "Only one version is printed, the current text with RR 2025, c. 2, Pt. B amendments, which is presumed in force on October 13, 2026.",
-                        "notes": "The page prints the full operative text of \u00a7 714, subsections 1 through 6, followed by the section history.",
-                        "status": "located",
-                        "start_quote": "\u00a7714. Indemnification of officers, directors, employees and agents; insurance",
-                        "end_quote": "the power to indemnify the person against such liability under this section."
-                    }
-                }
-            }
-        },
-        {
-            "citation": "Me. Rev. Stat. tit. 13-B, \u00a7 717 (Maine Nonprofit Corporation Act), General standards for directors",
-            "url": "https://legislature.maine.gov/statutes/13-b/title13-Bch7.pdf",
-            "last_verified": "2026-10-12T15:41:21-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
-            "last_verified_method": "ai",
-            "content_hash": "d5be3d3beaa33eee9b3782aca26c02592ff0a0cfc693779c62ce9faf02e98fae",
-            "notes": "Section 717(1) says a director must act in good faith. The director must also use the care an ordinarily prudent person in a like position would use under similar circumstances. The director must act in a manner the director reasonably believes is in the corporation's best interests. The FindLaw copy shows the best-interests clause. The official page excerpt I retrieved showed only the good-faith and ordinarily-prudent-person clauses. Section 717(2) lets directors rely on information from officers, employees and others. Section 717(3) says a director who complies with the section is not liable. The old \u00a7 716 on director duties is repealed. This applies to associations organized as Maine nonprofit corporations. Under 33 M.R.S. \u00a7 1603-103(a), the condominium act makes only the declarant a fiduciary for the unit owners. It does not set a general standard of care for board members, and I did not retrieve any other statute that does.",
-            "topic_keys": [
-                "fiduciary/standard_of_care"
-            ],
-            "admission_status": "admitted",
-            "discovery_confidence": 0.85,
-            "discovered_at": "2026-09-30T19:35:11-07:00",
-            "topic_discovery": {
-                "fiduciary/standard_of_care": {
-                    "confidence": 0.85,
-                    "reasons": [
-                        "Cited section located on the retrieved official page."
-                    ],
-                    "admission_status": "admitted",
-                    "discovered_at": "2026-09-30T19:35:11-07:00",
-                    "coverage": "full",
-                    "governs_topic": "yes",
-                    "regime": "",
-                    "verification": {
-                        "verified_at": "2026-09-30T19:35:11-07:00",
-                        "verified_url": "https://legislature.maine.gov/statutes/13-b/title13-Bch7.pdf",
-                        "content_hash": "3fdc768989c0ddcce87edc57bcb4320f5b1aa98eac0103e87b794a927d0ffed9",
-                        "method": "section_containment",
-                        "authority_tier": "official",
-                        "citation_claimed": "Me. Rev. Stat. tit. 13-B, \u00a7 717 (Maine Nonprofit Corporation Act), General standards for directors",
-                        "sections_observed": [
-                            "717"
-                        ],
-                        "sections_not_on_page": [],
-                        "page_age": "",
-                        "excerpt_chars": 2606,
-                        "excerpt_opening": "\u00a7717. General standards for directors 1. Discharge duties. A director shall discharge the director's duties: A. In good faith; [PL 2001, c. 550, Pt. C, \u00a718 (NEW); PL 2001, c. 550, Pt. C, \u00a729 (AFF).] B. With the care an ordinarily prudent person in a like position would exercise under similar circumstances; and [PL 2001, c. 550, Pt. C, \u00a718 (NEW); PL 2001, c. 550, Pt. C, \u00a729 (AFF).] C. In a manner t",
-                        "topic_match": "yes",
-                        "topic_match_reason": "The fetched section, Maine's 13-B M.R.S. \u00a7717, sets the general standards for directors, including good faith, the care an ordinarily prudent person would exercise, and the corporation's best interests. That is the duty of care standard for directors.",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
-                        "excerpt_method": "ai_reader_v2",
-                        "rebaselined": {
-                            "at": "2026-10-13T11:21:32-07:00",
-                            "from_method": "ai_reader_v1",
-                            "to_method": "ai_reader_v2",
-                            "previous_content_hash": "3fdc768989c0ddcce87edc57bcb4320f5b1aa98eac0103e87b794a927d0ffed9"
-                        }
-                    },
-                    "candidates": [
-                        {
-                            "host": "legislature.maine.gov",
-                            "origin": "official_pattern",
-                            "tier": "official",
-                            "passed": false,
-                            "reason": "Page could not be retrieved."
-                        },
-                        {
-                            "host": "legislature.maine.gov",
-                            "origin": "model_choice",
-                            "tier": "official",
-                            "passed": false,
-                            "reason": "This citation was already set aside for this jurisdiction, so it was not accep.."
-                        },
-                        {
-                            "host": "legislature.maine.gov",
-                            "origin": "search_result",
-                            "tier": "official",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ]
-                }
-            },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
-            "link_content_hash": "3fdc768989c0ddcce87edc57bcb4320f5b1aa98eac0103e87b794a927d0ffed9",
-            "link_url_status": {
-                "https://legislature.maine.gov/statutes/13-b/title13-Bch7.pdf": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:23:42-07:00"
-                }
-            },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
-            "admission_rejected_by": "",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
-            "baseline_rebased_at": "",
-            "baseline_rebased_reason": "",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
-            "url_rewritten_at": "",
-            "url_rewritten_reason": "",
-            "citation_corrections": [],
-            "nonexistent_sections": [],
-            "split_checked": [],
-            "repair_checked": {
-                "at": "2026-09-30T19:35:12-07:00",
-                "outcome": "replacements_share_defect",
-                "found": [
-                    "Me. Rev. Stat. tit. 13-B, \u00a7 717 (Maine Nonprofit Corporation Act), General standards for directors"
-                ]
-            },
-            "admission_replaced": null,
-            "folded_into": null,
-            "authority_tier": "official",
-            "excerpt_anchors": {
-                "https://legislature.maine.gov/statutes/13-b/title13-Bch7.pdf": {
-                    "717": {
-                        "checked_at": "2026-10-13T11:23:42-07:00",
-                        "version": 1,
-                        "token": "717",
-                        "model": "claude-haiku-5",
-                        "at": "2026-10-13T10:47:13-07:00",
-                        "page_kind": "section_text",
-                        "version_note": "Only one version of \u00a7 717 appears on the page, so no choice between versions was needed.",
-                        "notes": "The page prints the full text of \u00a7 717 (subsections 1\u20134), and the start and end quotes span its heading and final subsection; the start quote joins the heading and first subsection across a line break.",
-                        "status": "located",
-                        "start_quote": "\u00a7717. General standards for directors 1. Discharge duties. A director shall discharge the director's duties:",
-                        "end_quote": "restrictions imposed by the donor or transferor of the property."
-                    }
-                }
-            }
-        },
-        {
             "citation": "Me. Rev. Stat. Tit. 13-B, \u00a7602(1) (Maine Nonprofit Corporation Act, Meetings of members; where held; remote communication)",
             "url": "https://legislature.maine.gov/statutes/13-B/title13-Bsec602.html",
             "last_verified": "2026-10-12T15:41:21-07:00",
-            "last_change_check": "2026-10-13T11:50:31-07:00",
+            "last_change_check": "2026-10-14T11:49:16-07:00",
             "last_verified_method": "ai",
             "content_hash": "ff526e5e2dc7cd91ecb5c0c18be62cbc91e57f1b10d317d0182cc1dad9da8d19",
             "notes": "Section 602(1) lets a nonprofit corporation's board hold member meetings entirely or partially by remote communication. The board may adopt guidelines for remote participation. Remote attendees count as present for quorum and may vote only if the corporation verifies each participant is a member or proxy holder, has procedures to accommodate remote communication, and keeps a record of remote votes. It applies to HOAs and condominium associations only if they are incorporated as Maine nonprofits. The Maine Condominium Act (33 M.R.S. \u00a71603-108) has no virtual-meeting provision. It only says special meetings are called as provided in the Maine Nonprofit Corporation Act, and its notice text refers to a time and place. I found no virtual-meeting provision in the cooperative statute (Title 13, ch. 85) either; its \u00a71556 covers only meeting frequency and special meetings. Title 13-B \u00a7602 is a general nonprofit rule, not an HOA-specific one. I retrieved the \u00a7602 text on the mainelegislature.org legislature domain and the chapter 6 PDF on legislature.maine.gov. I did not retrieve the single-section page on legislature.maine.gov.",
@@ -3306,7 +2872,7 @@
                         "excerpt_opening": "\u00a7602. Meetings of members 1. Where held; remote communication. Meetings of members, if any, may be held at such place, either within or without this State, as may be provided in the bylaws or at such place reasonably convenient to members, as determined by the board of directors. In the absence of any such provision, all meetings must be held at the registered office of the corporation in this Sta",
                         "topic_match": "no",
                         "topic_match_reason": "The fetched text is Title 33 \u00a7602 on register of deeds elections and Governor examination of vote lists, not Title 13-B \u00a7602 on nonprofit member meetings or remote communication, so it does not address virtual or hybrid meetings.",
-                        "last_change_check": "2026-10-13T11:50:31-07:00",
+                        "last_change_check": "2026-10-14T11:49:16-07:00",
                         "baseline_accepted_from": "ff526e5e2dc7cd91ecb5c0c18be62cbc91e57f1b10d317d0182cc1dad9da8d19",
                         "baseline_auto_accepted": {
                             "at": "2026-10-12T15:41:21-07:00",
@@ -3335,8 +2901,18 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:50:31-07:00",
+            "link_checked_at": "2026-10-14T11:49:16-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "d7479c15051dd3b2792556693dfca7b86f89864beb62a7a7517b3ac7ab80df4e",
+            "link_url_status": {
+                "https://legislature.maine.gov/statutes/13-B/title13-Bsec602.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-14T11:49:17-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3365,6 +2941,7 @@
             "excerpt_anchors": {
                 "https://legislature.maine.gov/statutes/13-B/title13-Bsec602.html": {
                     "602": {
+                        "checked_at": "2026-10-14T11:49:17-07:00",
                         "version": 1,
                         "token": "602",
                         "model": "claude-haiku-5",
@@ -3386,13 +2963,6 @@
                     "reason": "The AI excerpt reader found that this page does not hold 602: The page prints Me. Rev. Stat. Tit. 33, \u00a7602 (Register of Deeds, Examination of lists by Governor), not the cited Tit. 13-B, \u00a7602 nonprofit corporation meetings section."
                 }
             ],
-            "link_url_status": {
-                "https://legislature.maine.gov/statutes/13-B/title13-Bsec602.html": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:50:31-07:00"
-                }
-            },
             "official_upgrade": {
                 "pattern_on": "2026-10-13T11:45:33-07:00",
                 "free_checked_at": "2026-10-13T11:50:26-07:00",
@@ -3480,6 +3050,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "95b77651ef363d9a7c4fd76355018eb0e2477301aaa7a7ca6156305202ecad5b",
             "link_url_status": {
                 "https://legislature.maine.gov/statutes/33/title33ch10.pdf": {
@@ -3518,7 +3089,7 @@
             "citation": "33 M.R.S. \u00a71602-103(c) (Maine Condominium Act, Title 33, Chapter 31) \u2013 Construction and validity of declaration and bylaws",
             "url": "https://legislature.maine.gov/statutes/33/title33sec1602-103.pdf",
             "last_verified": "2026-10-12T15:41:21-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-14T11:49:17-07:00",
             "last_verified_method": "ai",
             "content_hash": "e6a82629cab332bcf600b2b853ec4eb6c58a96e3e3f412d3f8e1fea3ab794874",
             "notes": "Subsection (c) says that if the declaration and bylaws conflict, the declaration prevails unless it is inconsistent with the Act. This sets the order of statute over declaration over bylaws. The retrieved pages do not address rules or regulations in this ranking, and they do not address articles of incorporation. Related provisions I saw in search results: \u00a71601-104, which says the Act's provisions can't be varied by agreement, and \u00a71603-106(b), which makes the bylaws subject to the declaration. I did not retrieve \u00a71601-104 or \u00a71603-106(b) as full pages. The Act covers condominiums. Chapter 10 (\u00a7\u00a7560-587) covers older condominiums. I did not research the rules of other association types.",
@@ -3556,7 +3127,7 @@
                         "excerpt_opening": "\u00a71602-103. Construction and validity of declaration and bylaws (a) All provisions of the declaration and bylaws are severable. [PL 1981, c. 699 (NEW).] (b) Neither the rule against perpetuities nor the provisions of section 116, as it or its equivalent may be amended from time to time, may be applied to defeat any provision of the declaration, bylaws or rules and regulations adopted pursuant to se",
                         "topic_match": "yes",
                         "topic_match_reason": "Subsection (c) says the declaration prevails over the bylaws in a conflict, except where the declaration is inconsistent with the Act. That sets a priority order of statute, then declaration (CC&Rs), then bylaws, which fits the governing hierarchy topic. The section does not mention rules, so that p",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-14T11:49:17-07:00",
                         "baseline_accepted_from": "2135bb541c3f363702220b1633a9d6ed69c5195cc044596dd82eb8e95af85ff5",
                         "baseline_auto_accepted": {
                             "at": "2026-10-12T15:41:21-07:00",
@@ -3569,7 +3140,8 @@
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "dc165fdc29182739ca61b809e4a232e6fee30e98ee117f63a1adf28c71721fbf"
-                        }
+                        },
+                        "excerpt_url": "https://legislature.maine.gov/statutes/33/title33sec1602-103.pdf"
                     },
                     "candidates": [
                         {
@@ -3591,13 +3163,14 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-14T11:49:17-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "dc165fdc29182739ca61b809e4a232e6fee30e98ee117f63a1adf28c71721fbf",
             "link_url_status": {
                 "https://legislature.maine.gov/statutes/33/title33sec1602-103.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:23:46-07:00"
+                    "checked_at": "2026-10-14T11:49:18-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -3628,7 +3201,7 @@
             "excerpt_anchors": {
                 "https://legislature.maine.gov/statutes/33/title33sec1602-103.pdf": {
                     "1602-103": {
-                        "checked_at": "2026-10-13T11:23:46-07:00",
+                        "checked_at": "2026-10-14T11:49:18-07:00",
                         "version": 1,
                         "token": "1602-103",
                         "model": "claude-haiku-5",
@@ -3716,6 +3289,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "2935a65c768ca192c63ba860c5796feea03eb2ba333421ad5ca9b1dbdf210636",
             "link_url_status": {
                 "https://legislature.maine.gov/legis/statutes/33/title33ch31.pdf": {
@@ -3814,6 +3388,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "f45e28bafd7786872d8978b6b510f050bf03fb96106ae9300bf8518a616476d8",
             "link_url_status": {
                 "https://legislature.maine.gov/statutes/13-b/title13-Bsec718.html": {
@@ -3852,7 +3427,7 @@
             "citation": "33 M.R.S. \u00a7 1603-108 (Maine Condominium Act, Title 33, Chapter 31, Article 3) \u2013 Meetings",
             "url": "https://legislature.maine.gov/statutes/33/title33sec1603-108.html|https://legislature.maine.gov/legis/statutes/33/title33ch31.pdf",
             "last_verified": "2026-10-12T15:41:21-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-14T11:49:18-07:00",
             "last_verified_method": "ai",
             "content_hash": "cff3149ea6a0df1cb7b0fba1bf05a2ae017e7a51d1aeda5b15da26de147a9d05",
             "notes": "Section 1603-108 says unit owners have the right to attend executive board meetings, subject to reasonable rules set by the board. The board must give timely notice of the date, time, place and topics. The board may restrict or prohibit attendance during executive sessions, which are allowed only for the listed purposes. No final vote or action may be taken in executive session. The sections I retrieved do not give owners an express right to speak or be heard, or require a comment period. Speaking would therefore fall under the board's reasonable rules. This covers condominiums under the Maine Condominium Act. I did not retrieve or verify the cooperative affordable housing provisions (Title 13, Ch. 85, Subch. 2) or the pre-1983 Maine Unit Ownership Act. The official legislature page was seen only as a search excerpt, which did not show the full text. The attendance-right sentence came from the Justia, FindLaw and legislature PDF versions.",
@@ -3891,20 +3466,21 @@
                         "excerpt_opening": "\u00a71603-108. Meetings A meeting of the association must be held at least once each year. Special meetings of the association may be called as provided in the Maine Nonprofit Corporation Act. The bylaws must specify which of the association's officers, not less than 10 nor more than 60 days in advance of any meeting, shall cause notice to be hand delivered or sent prepaid by United States' mail to th",
                         "topic_match": "uncertain",
                         "topic_match_reason": "The fetched text covers annual and special association meetings, notice requirements, and notice of executive board meetings. The visible portion does not state that members may attend and speak at open meetings. The text is truncated, and later portions of \u00a71603-108 or \u00a71603-103 may address owner a",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-14T11:49:18-07:00",
                         "baseline_accepted_from": "aa70bd2db0ad9ce8fda879b7d90ff22d7893783987745e50213f58cf12ba082d",
                         "baseline_auto_accepted": {
                             "at": "2026-10-12T15:41:21-07:00",
                             "by": "ai_comparison",
                             "reason": "The statutory text of \u00a71603-108 is identical in both readings, including the section history. The only difference is the page footer's 'Data for this page extracted on' date (10/20/2025 vs 10/05/2026), which is a capture artifact."
                         },
-                        "excerpt_method": "ai_reader_v1",
+                        "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
-                            "at": "2026-10-13T11:09:26-07:00",
-                            "from_method": "code",
-                            "to_method": "ai_reader_v1",
-                            "previous_content_hash": "9ec0c3dad4a0d591928498eb8218aff6e5b07e7c370b704de63483be5041b682"
-                        }
+                            "at": "2026-10-14T11:49:18-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "b7b2b3aa63841e99e83ad6f27cab517ac8dd7cc1817fba605404457a4b79c396"
+                        },
+                        "excerpt_url": "https://legislature.maine.gov/statutes/33/title33sec1603-108.html"
                     },
                     "candidates": [
                         {
@@ -3949,38 +3525,40 @@
                         "excerpt_opening": "\u00a71603-108. Meetings A meeting of the association must be held at least once each year. Special meetings of the association may be called as provided in the Maine Nonprofit Corporation Act. The bylaws must specify which of the association's officers, not less than 10 nor more than 60 days in advance of any meeting, shall cause notice to be hand delivered or sent prepaid by United States' mail to th",
                         "topic_match": "yes",
                         "topic_match_reason": "The fetched section expressly governs executive board executive sessions: it allows restricting owner attendance, lists the permitted topics (attorney consultation, litigation, personnel, contract negotiations, privacy), and bars final votes or actions in executive session.",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-14T11:49:18-07:00",
                         "baseline_accepted_from": "aa70bd2db0ad9ce8fda879b7d90ff22d7893783987745e50213f58cf12ba082d",
                         "baseline_auto_accepted": {
                             "at": "2026-10-12T15:41:21-07:00",
                             "by": "ai_comparison",
                             "reason": "The statutory text of \u00a71603-108 is identical in both readings, including the section history. The only difference is the page footer's 'Data for this page extracted on' date (10/20/2025 vs 10/05/2026), which is a capture artifact."
                         },
-                        "excerpt_method": "ai_reader_v1",
+                        "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
-                            "at": "2026-10-13T11:09:26-07:00",
-                            "from_method": "code",
-                            "to_method": "ai_reader_v1",
-                            "previous_content_hash": "9ec0c3dad4a0d591928498eb8218aff6e5b07e7c370b704de63483be5041b682"
-                        }
+                            "at": "2026-10-14T11:49:18-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "b7b2b3aa63841e99e83ad6f27cab517ac8dd7cc1817fba605404457a4b79c396"
+                        },
+                        "excerpt_url": "https://legislature.maine.gov/statutes/33/title33sec1603-108.html"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-14T11:49:18-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "b7b2b3aa63841e99e83ad6f27cab517ac8dd7cc1817fba605404457a4b79c396",
             "link_url_status": {
                 "https://legislature.maine.gov/statutes/33/title33sec1603-108.html": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:23:50-07:00"
+                    "checked_at": "2026-10-14T11:49:19-07:00"
                 },
                 "https://legislature.maine.gov/legis/statutes/33/title33ch31.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T16:42:44-07:00"
+                    "checked_at": "2026-10-14T11:49:29-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -4020,7 +3598,7 @@
             "excerpt_anchors": {
                 "https://legislature.maine.gov/statutes/33/title33sec1603-108.html": {
                     "1603-108": {
-                        "checked_at": "2026-10-13T11:23:50-07:00",
+                        "checked_at": "2026-10-14T11:49:19-07:00",
                         "version": 1,
                         "token": "1603-108",
                         "model": "claude-haiku-5",
@@ -4030,6 +3608,20 @@
                         "notes": "The page prints the full operative text of \u00a7 1603-108 Meetings, followed by its section history and site navigation.",
                         "status": "located",
                         "start_quote": "\u00a71603-108. Meetings A meeting of the association must be held at least once each year.",
+                        "end_quote": "A final vote or action may not be taken during an executive session."
+                    }
+                },
+                "https://legislature.maine.gov/legis/statutes/33/title33ch31.pdf": {
+                    "1603-108": {
+                        "version": 1,
+                        "token": "1603-108",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-14T11:49:29-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 1603-108 is printed on the page, so no choice between versions was needed.",
+                        "notes": "The page is the Maine Revisor's compiled text of Title 33, Chapter 31, and it prints the full operative text of \u00a7 1603-108.",
+                        "status": "located",
+                        "start_quote": "\u00a71603-108. Meetings\nA meeting of the association must be held at least once each year.",
                         "end_quote": "A final vote or action may not be taken during an executive session."
                     }
                 }
@@ -4092,6 +3684,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "a6ef186ff96739f7a8d8065dcdaeee54af403c8b8f84897f2ca1026cebf70346",
             "link_url_status": {
                 "https://legislature.maine.gov/statutes/33/title33sec1603-118.html": {
@@ -4128,9 +3721,9 @@
         },
         {
             "citation": "Me. Rev. Stat. tit. 13-B, \u00a7 718 (Director or officer conflict of interest)",
-            "url": "https://legislature.maine.gov/statutes/13-b/title13-Bsec718.pdf",
+            "url": "https://legislature.maine.gov/statutes/13-b/title13-Bsec718.pdf|https://legislature.maine.gov/statutes/13-b/title13-Bch7.pdf",
             "last_verified": "2026-10-12T23:54:42-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-14T11:49:29-07:00",
             "last_verified_method": "manual",
             "content_hash": "3f2d37481e046f43dbfe05abf2300c041469d51325c1ab6289c231a2575554ac",
             "notes": "Maine has no general HOA statute. Section 718 of the Maine Nonprofit Corporation Act applies to HOAs incorporated as nonprofits. It defines a conflict-of-interest transaction as one where a director or officer has a direct or indirect financial interest. Under it, such a transaction is not voidable and does not create liability if it was fair when entered into or was approved under subsection 3 or 4. For a public benefit corporation, subsection 3 requires disclosure and board approval, and the transaction must be fair and equitable. The excerpt I retrieved says a mutual benefit corporation can approve through directors or members. I did not retrieve the text of subsection 4. Section 718 sets up a safe-harbor process. It does not flatly prohibit self-dealing, which is why I marked it partial. Sections 717 and 720 (general standards for directors and officers) cross-reference \u00a7 718. For condominiums, 33 M.R.S. \u00a7 1603-103(a) makes the declarant a fiduciary for unit owners, but only during declarant control. It does not address director conflicts generally.",
@@ -4168,7 +3761,7 @@
                         "excerpt_opening": "\u00a7718. Director or officer conflict of interest 1. Conflict-of-interest transaction. A conflict-of-interest transaction is a transaction in which a director or officer of a corporation has a direct or indirect financial interest. For the purposes of this section, a director or officer has an indirect interest in a transaction if: A. Another entity in which the director or officer has a material int",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 718 of Title 13-B defines conflict-of-interest transactions for directors and officers and sets conditions (fairness or approval) under which they are not voidable or grounds for liability. This directly addresses conflict-of-interest and self-dealing rules. Title 13-B covers nonprofit corpo",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-14T11:49:29-07:00",
                         "baseline_accepted_from": "9f1a695fe2c8a75d8d07397bf96f05f1f026a4fea8901fe8707551cbb273bd98",
                         "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
@@ -4176,7 +3769,8 @@
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "fcef1755e76067bb1c70995aa668d242ac11ae0f06d449c5c6a8b83709996c86"
-                        }
+                        },
+                        "excerpt_url": "https://legislature.maine.gov/statutes/13-b/title13-Bsec718.pdf"
                     },
                     "candidates": [
                         {
@@ -4205,13 +3799,19 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-14T11:49:29-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "fcef1755e76067bb1c70995aa668d242ac11ae0f06d449c5c6a8b83709996c86",
             "link_url_status": {
                 "https://legislature.maine.gov/statutes/13-b/title13-Bsec718.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:23:51-07:00"
+                    "checked_at": "2026-10-14T11:49:30-07:00"
+                },
+                "https://legislature.maine.gov/statutes/13-b/title13-Bch7.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-14T11:49:32-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -4223,9 +3823,15 @@
             "admission_restored_reason": "",
             "baseline_rebased_at": "",
             "baseline_rebased_reason": "",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
+            "consolidated_citations": [
+                "Me. Rev. Stat. tit. 13-B, \u00a7 718 (Director or officer conflict of interest)",
+                "Me. Rev. Stat. tit. 13-B, \u00a7 718 (Maine Nonprofit Corporation Act \u2013 Director or officer conflict of interest)"
+            ],
+            "consolidated_notes": [
+                "Maine has no general HOA statute. Section 718 of the Maine Nonprofit Corporation Act applies to HOAs incorporated as nonprofits. It defines a conflict-of-interest transaction as one where a director or officer has a direct or indirect financial interest. Under it, such a transaction is not voidable and does not create liability if it was fair when entered into or was approved under subsection 3 or 4. For a public benefit corporation, subsection 3 requires disclosure and board approval, and the transaction must be fair and equitable. The excerpt I retrieved says a mutual benefit corporation can approve through directors or members. I did not retrieve the text of subsection 4. Section 718 sets up a safe-harbor process. It does not flatly prohibit self-dealing, which is why I marked it partial. Sections 717 and 720 (general standards for directors and officers) cross-reference \u00a7 718. For condominiums, 33 M.R.S. \u00a7 1603-103(a) makes the declarant a fiduciary for unit owners, but only during declarant control. It does not address director conflicts generally.",
+                "The retrieved page for \u00a7 718 defines a conflict-of-interest transaction as one in which a director or officer has a direct or indirect financial interest. Such a transaction is not voidable and gives no ground for liability if it was fair when entered into or was approved under subsection 3 or 4. Approval needs a majority of disinterested directors, and a single director cannot approve it. Subsection 4 covers mutual benefit corporations, which is the usual form for HOAs. The page text I retrieved was truncated, so I did not see all of subsections 3, 4 and 6. Section 717 (general standards for directors) ties director liability to \u00a7 718 when a conflict-of-interest transaction is involved. Maine has no general HOA statute, so \u00a7 718 reaches only HOAs incorporated as Maine nonprofit corporations. The Maine Condominium Act, 33 M.R.S. \u00a7 1603-103(a), makes only the declarant a fiduciary, and only for actions of board members the declarant appointed or elected during declarant control. It does not impose a general conflict-of-interest duty on condominium boards."
+            ],
+            "consolidated_at": "2026-10-14T11:49:57-07:00",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
             "citation_corrections": [],
@@ -4244,7 +3850,7 @@
             "excerpt_anchors": {
                 "https://legislature.maine.gov/statutes/13-b/title13-Bsec718.pdf": {
                     "718": {
-                        "checked_at": "2026-10-13T11:23:51-07:00",
+                        "checked_at": "2026-10-14T11:49:30-07:00",
                         "version": 1,
                         "token": "718",
                         "model": "claude-haiku-5",
@@ -4260,155 +3866,10 @@
             }
         },
         {
-            "citation": "Me. Rev. Stat. tit. 13-B, \u00a7 718 (Maine Nonprofit Corporation Act \u2013 Director or officer conflict of interest)",
-            "url": "https://legislature.maine.gov/statutes/13-b/title13-Bch7.pdf",
-            "last_verified": "2026-10-12T15:41:21-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
-            "last_verified_method": "ai",
-            "content_hash": "d8a7a9968128d262f5d4657bb0fcc8a0b84b63c827124348c1923cbcbcbd5a72",
-            "notes": "The retrieved page for \u00a7 718 defines a conflict-of-interest transaction as one in which a director or officer has a direct or indirect financial interest. Such a transaction is not voidable and gives no ground for liability if it was fair when entered into or was approved under subsection 3 or 4. Approval needs a majority of disinterested directors, and a single director cannot approve it. Subsection 4 covers mutual benefit corporations, which is the usual form for HOAs. The page text I retrieved was truncated, so I did not see all of subsections 3, 4 and 6. Section 717 (general standards for directors) ties director liability to \u00a7 718 when a conflict-of-interest transaction is involved. Maine has no general HOA statute, so \u00a7 718 reaches only HOAs incorporated as Maine nonprofit corporations. The Maine Condominium Act, 33 M.R.S. \u00a7 1603-103(a), makes only the declarant a fiduciary, and only for actions of board members the declarant appointed or elected during declarant control. It does not impose a general conflict-of-interest duty on condominium boards.",
-            "topic_keys": [
-                "fiduciary/duty_of_loyalty"
-            ],
-            "admission_status": "admitted",
-            "discovery_confidence": 0.75,
-            "discovered_at": "2026-09-30T19:53:51-07:00",
-            "topic_discovery": {
-                "fiduciary/duty_of_loyalty": {
-                    "confidence": 0.75,
-                    "reasons": [
-                        "Cited section located on the retrieved official page."
-                    ],
-                    "admission_status": "admitted",
-                    "discovered_at": "2026-09-30T19:53:51-07:00",
-                    "coverage": "full",
-                    "governs_topic": "yes",
-                    "regime": "",
-                    "verification": {
-                        "verified_at": "2026-09-30T19:53:51-07:00",
-                        "verified_url": "https://legislature.maine.gov/statutes/13-b/title13-Bch7.pdf",
-                        "content_hash": "cddb53fb76dd4cab7e0e751dee5404818bad2fa40fee7dca0e699542cddf069c",
-                        "method": "section_containment",
-                        "authority_tier": "official",
-                        "citation_claimed": "Me. Rev. Stat. tit. 13-B, \u00a7 718 (Maine Nonprofit Corporation Act \u2013 Director or officer conflict of interest)",
-                        "sections_observed": [
-                            "718"
-                        ],
-                        "sections_not_on_page": [],
-                        "page_age": "",
-                        "excerpt_chars": 3999,
-                        "excerpt_opening": "\u00a7718. Director or officer conflict of interest 1. Conflict-of-interest transaction. A conflict-of-interest transaction is a transaction in which a director or officer of a corporation has a direct or indirect financial interest. For the purposes of this section, a director or officer has an indirect interest in a transaction if: A. Another entity in which the director or officer has a material int",
-                        "topic_match": "yes",
-                        "topic_match_reason": "Section 718 defines conflict-of-interest transactions for directors and officers and sets when they are not voidable or grounds for liability (fairness or approval). This directly addresses conflict-of-interest and self-dealing rules under the duty of loyalty.",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
-                        "excerpt_method": "ai_reader_v2",
-                        "rebaselined": {
-                            "at": "2026-10-13T11:21:32-07:00",
-                            "from_method": "ai_reader_v1",
-                            "to_method": "ai_reader_v2",
-                            "previous_content_hash": "cddb53fb76dd4cab7e0e751dee5404818bad2fa40fee7dca0e699542cddf069c"
-                        }
-                    },
-                    "candidates": [
-                        {
-                            "host": "legislature.maine.gov",
-                            "origin": "official_pattern",
-                            "tier": "official",
-                            "passed": false,
-                            "reason": "Page could not be retrieved."
-                        },
-                        {
-                            "host": "legislature.maine.gov",
-                            "origin": "model_choice",
-                            "tier": "official",
-                            "passed": false,
-                            "reason": "This citation was already set aside for this jurisdiction, so it was not accep.."
-                        },
-                        {
-                            "host": "legislature.maine.gov",
-                            "origin": "search_result",
-                            "tier": "official",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "host": "legislature.maine.gov",
-                            "origin": "search_result",
-                            "tier": "official",
-                            "passed": false,
-                            "reason": "Page shows the section heading but no statutory text, so there is nothing to r.."
-                        },
-                        {
-                            "host": "legislature.maine.gov",
-                            "origin": "search_result",
-                            "tier": "official",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ]
-                }
-            },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
-            "link_content_hash": "cddb53fb76dd4cab7e0e751dee5404818bad2fa40fee7dca0e699542cddf069c",
-            "link_url_status": {
-                "https://legislature.maine.gov/statutes/13-b/title13-Bch7.pdf": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:23:51-07:00"
-                }
-            },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
-            "admission_rejected_by": "",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
-            "baseline_rebased_at": "",
-            "baseline_rebased_reason": "",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
-            "url_rewritten_at": "",
-            "url_rewritten_reason": "",
-            "citation_corrections": [],
-            "nonexistent_sections": [],
-            "split_checked": [],
-            "repair_checked": {
-                "at": "2026-09-30T19:53:52-07:00",
-                "outcome": "replacements_share_defect",
-                "found": [
-                    "Me. Rev. Stat. tit. 13-B, \u00a7 718 (Maine Nonprofit Corporation Act \u2013 Director or officer conflict of interest)"
-                ]
-            },
-            "admission_replaced": null,
-            "folded_into": null,
-            "authority_tier": "official",
-            "excerpt_anchors": {
-                "https://legislature.maine.gov/statutes/13-b/title13-Bch7.pdf": {
-                    "718": {
-                        "checked_at": "2026-10-13T11:23:51-07:00",
-                        "version": 1,
-                        "token": "718",
-                        "model": "claude-haiku-5",
-                        "at": "2026-10-13T10:47:35-07:00",
-                        "page_kind": "section_text",
-                        "version_note": "Only one version of \u00a7 718 is printed on the page (text current through October 1, 2026), so it is the version in force on October 13, 2026.",
-                        "notes": "The page prints the full operative text of \u00a7 718, which runs from its heading through subsection 9, followed by the history note and the start of \u00a7 719.",
-                        "status": "located",
-                        "start_quote": "\u00a7718. Director or officer conflict of interest 1. Conflict-of-interest transaction. A conflict-of-interest transaction is",
-                        "end_quote": "for their services as directors or officers or in any other capacity."
-                    }
-                }
-            }
-        },
-        {
             "citation": "Me. Rev. Stat. tit. 13-B \u00a7 705",
             "url": "https://legislature.maine.gov/statutes/13-b/title13-Bch7.pdf",
             "last_verified": "2026-10-12T23:56:14-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-14T11:49:32-07:00",
             "last_verified_method": "manual",
             "content_hash": "f36f6c3d4296fa972b1a206cb5822e496c79942c0c582c707dda8472a7a38bd5",
             "notes": "Found by reading the whole document at legislature.maine.gov.",
@@ -4445,7 +3906,7 @@
                         "excerpt_opening": "\u00a7705. Place and notice of directors' meetings 1. Purpose of meeting; business transacted not specified in notice. Meetings of the board of directors, regular or special, may be held either within or without this State, and upon such notice as the bylaws may prescribe. Attendance of a director at any meeting shall constitute a waiver of notice of such meeting, except when a director attends a meeti",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 705 covers the place and notice of board meetings. It says notice is governed by the bylaws, that attendance waives notice, and that the notice need not state the business or purpose. It sets no fixed notice period or delivery method, but it does address the notice requirement for board meet",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-14T11:49:32-07:00",
                         "baseline_accepted_from": "f36f6c3d4296fa972b1a206cb5822e496c79942c0c582c707dda8472a7a38bd5",
                         "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
@@ -4453,20 +3914,22 @@
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "e597649c716d3ef4d8ddbc199dc9a229e38018d247bd5ebbba85b5ca4e99d38e"
-                        }
+                        },
+                        "excerpt_url": "https://legislature.maine.gov/statutes/13-b/title13-Bch7.pdf"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-14T11:49:32-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "e597649c716d3ef4d8ddbc199dc9a229e38018d247bd5ebbba85b5ca4e99d38e",
             "link_url_status": {
                 "https://legislature.maine.gov/statutes/13-b/title13-Bch7.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:23:51-07:00"
+                    "checked_at": "2026-10-14T11:49:34-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -4493,7 +3956,7 @@
             "excerpt_anchors": {
                 "https://legislature.maine.gov/statutes/13-b/title13-Bch7.pdf": {
                     "705": {
-                        "checked_at": "2026-10-13T11:23:51-07:00",
+                        "checked_at": "2026-10-14T11:49:34-07:00",
                         "version": 1,
                         "token": "705",
                         "model": "claude-haiku-5",
@@ -4512,7 +3975,7 @@
             "citation": "Me. Rev. Stat. tit. 13-B \u00a7 715",
             "url": "https://legislature.maine.gov/statutes/13-b/title13-Bch7.pdf",
             "last_verified": "2026-10-12T15:41:21-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-14T11:49:34-07:00",
             "last_verified_method": "ai",
             "content_hash": "d02000af4e460565231e7f9f29a0fcafb60d712568bbff38e19b60cca528eeb1",
             "notes": "Found by reading the whole document at legislature.maine.gov.",
@@ -4550,14 +4013,15 @@
                         "excerpt_opening": "\u00a7715. Books and records 1. Books; records of accounts. Each corporation shall keep correct and complete books and records of accounts and shall keep minutes of the proceedings of its members, board of directors and committees having any of the authority of the board of directors and shall keep at its registered office or principal office in this State a record of the names and addresses of its mem",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 715 requires a nonprofit corporation to keep minutes of proceedings of its members, board, and committees, and makes the books and records available for inspection by directors, officers, and voting members. This covers both minutes recording and availability.",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-14T11:49:34-07:00",
                         "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
                             "at": "2026-10-13T11:21:32-07:00",
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "11736bd8ddf3f5161eacdd4464dee89fa23ab45435aef16fe20f1a36df684b49"
-                        }
+                        },
+                        "excerpt_url": "https://legislature.maine.gov/statutes/13-b/title13-Bch7.pdf"
                     },
                     "candidates": []
                 },
@@ -4587,27 +4051,29 @@
                         "excerpt_opening": "\u00a7715. Books and records 1. Books; records of accounts. Each corporation shall keep correct and complete books and records of accounts and shall keep minutes of the proceedings of its members, board of directors and committees having any of the authority of the board of directors and shall keep at its registered office or principal office in this State a record of the names and addresses of its mem",
                         "topic_match": "yes",
                         "topic_match_reason": "The section covers member inspection of books and records (5 business days' written notice, cost of copies, court enforcement), which is a member-requested disclosure mechanism under general disclosures. It has no annual or assessment disclosure requirements, but it does address records requested by",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-14T11:49:34-07:00",
                         "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
                             "at": "2026-10-13T11:21:32-07:00",
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "11736bd8ddf3f5161eacdd4464dee89fa23ab45435aef16fe20f1a36df684b49"
-                        }
+                        },
+                        "excerpt_url": "https://legislature.maine.gov/statutes/13-b/title13-Bch7.pdf"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-14T11:49:34-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "11736bd8ddf3f5161eacdd4464dee89fa23ab45435aef16fe20f1a36df684b49",
             "link_url_status": {
                 "https://legislature.maine.gov/statutes/13-b/title13-Bch7.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:23:51-07:00"
+                    "checked_at": "2026-10-14T11:49:36-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -4639,7 +4105,7 @@
             "excerpt_anchors": {
                 "https://legislature.maine.gov/statutes/13-b/title13-Bch7.pdf": {
                     "715": {
-                        "checked_at": "2026-10-13T11:23:51-07:00",
+                        "checked_at": "2026-10-14T11:49:36-07:00",
                         "version": 1,
                         "token": "715",
                         "model": "claude-haiku-5",
@@ -4658,7 +4124,7 @@
             "citation": "33 M.R.S. \u00a7 1602-111",
             "url": "https://legislature.maine.gov/statutes/33/title33sec1602-111.html|https://legislature.maine.gov/legis/statutes/33/title33ch31.pdf",
             "last_verified": "2026-10-12T15:41:21-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-14T11:49:36-07:00",
             "last_verified_method": "ai",
             "content_hash": "2f60405bc71fc3fca9bf84b0277ff464a27b3909551ccb985ea75d72ec6b7cfb",
             "notes": "Found by reading the whole document at legislature.maine.gov.",
@@ -4695,38 +4161,40 @@
                         "excerpt_opening": "\u00a71602-111. Alterations of units Subject to the provisions of the declaration and other provisions of law, a unit owner: [PL 1981, c. 699 (NEW).] (1) May make any improvements or alterations to his unit that do not impair the structural integrity or mechanical systems or lessen the support of any portion of the condominium; [PL 1981, c. 699 (NEW).] (2) May not change the appearance of the common el",
                         "topic_match": "yes",
                         "topic_match_reason": "The section says a unit owner may not change the appearance of common elements or the exterior of a unit without the association's permission. That is the statutory basis for association architectural approval authority, though it sits in the condominium act (Title 33, not 13-B) and the citation lab",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-14T11:49:36-07:00",
                         "baseline_accepted_from": "7a74f660c2b7eb7f76d2dd1562dfd778165776e3f1f813de5b53e138cddaee49",
                         "baseline_auto_accepted": {
                             "at": "2026-10-12T15:41:21-07:00",
                             "by": "ai_comparison",
                             "reason": "The statutory text of \u00a7 1602-111, including paragraphs (1)-(3) and the section history, is identical in both readings. The only difference is the page's 'Data for this page extracted on' timestamp, which is a capture detail."
                         },
-                        "excerpt_method": "ai_reader_v1",
+                        "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
-                            "at": "2026-10-13T10:32:08-07:00",
-                            "from_method": "code",
-                            "to_method": "ai_reader_v1",
-                            "previous_content_hash": "748a421d129985e230b6d23f867052edfd8469d57db65989d52e75bee5462939"
-                        }
+                            "at": "2026-10-14T11:49:36-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "b933a70e03672d4b5274dc57269ebbe039a7205be9d97157e3ada669f58656bc"
+                        },
+                        "excerpt_url": "https://legislature.maine.gov/statutes/33/title33sec1602-111.html"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-14T11:49:36-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "b933a70e03672d4b5274dc57269ebbe039a7205be9d97157e3ada669f58656bc",
             "link_url_status": {
                 "https://legislature.maine.gov/statutes/33/title33sec1602-111.html": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:23:52-07:00"
+                    "checked_at": "2026-10-14T11:49:36-07:00"
                 },
                 "https://legislature.maine.gov/legis/statutes/33/title33ch31.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T16:42:44-07:00"
+                    "checked_at": "2026-10-14T11:49:45-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -4758,7 +4226,7 @@
             "excerpt_anchors": {
                 "https://legislature.maine.gov/statutes/33/title33sec1602-111.html": {
                     "1602-111": {
-                        "checked_at": "2026-10-13T11:23:52-07:00",
+                        "checked_at": "2026-10-14T11:49:36-07:00",
                         "version": 1,
                         "token": "1602-111",
                         "model": "claude-haiku-5",
@@ -4770,6 +4238,20 @@
                         "start_quote": "\u00a71602-111. Alterations of units Subject to the provisions of the declaration",
                         "end_quote": "Removal of partitions or creation of apertures under this paragraph is not alteration of boundaries."
                     }
+                },
+                "https://legislature.maine.gov/legis/statutes/33/title33ch31.pdf": {
+                    "1602-111": {
+                        "version": 1,
+                        "token": "1602-111",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-14T11:49:45-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "The page is the codified text current through October 1, 2026, and prints only one version of \u00a7 1602-111.",
+                        "notes": "The page is a Revisor's compilation of the Maine Condominium Act and prints the operative text of \u00a7 1602-111 in full.",
+                        "status": "located",
+                        "start_quote": "\u00a71602-111. Alterations of units Subject to the provisions of the declaration and other provisions of law",
+                        "end_quote": "Removal of partitions or creation of apertures under this paragraph is not alteration of boundaries."
+                    }
                 }
             }
         },
@@ -4777,7 +4259,7 @@
             "citation": "33 M.R.S. \u00a7 1603-102",
             "url": "https://legislature.maine.gov/statutes/33/title33sec1603-102.html|https://legislature.maine.gov/legis/statutes/33/title33ch31.pdf",
             "last_verified": "2026-10-12T15:41:21-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-14T11:49:45-07:00",
             "last_verified_method": "ai",
             "content_hash": "7e676c00e8cb7ac5a76becb98be7cce1cb58d7221c6a4f6c535c0cfc13167438",
             "notes": "Found by reading the whole document at legislature.maine.gov.",
@@ -4815,33 +4297,35 @@
                         "excerpt_opening": "\u00a71603-102. Powers of unit owners' association (a) Subject to the provisions of the declaration, the association may: (1) Adopt and amend bylaws and rules and regulations; [PL 1981, c. 699 (NEW).] (2) Adopt and amend budgets for revenues, expenditures and reserves and collect assessments for common expenses from unit owners; [PL 1981, c. 699 (NEW).] (3) Hire and terminate managing agents and other ",
                         "topic_match": "yes",
                         "topic_match_reason": "Subsection (a)(11) lets the association levy reasonable fines for violations only 'after notice and an opportunity to be heard,' which is the notice and hearing requirement for fines. The section does not set out detailed procedures. The citation also appears mislabeled: the text is from Title 33, M",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-14T11:49:45-07:00",
                         "baseline_accepted_from": "7e676c00e8cb7ac5a76becb98be7cce1cb58d7221c6a4f6c535c0cfc13167438",
-                        "excerpt_method": "ai_reader_v1",
+                        "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
-                            "at": "2026-10-13T11:09:26-07:00",
-                            "from_method": "code",
-                            "to_method": "ai_reader_v1",
-                            "previous_content_hash": "64d558bac8a90b14697ebe51991a4a154543b4c0807d6879105f5e81f7e7bdd3"
-                        }
+                            "at": "2026-10-14T11:49:45-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "91f84921b3af12a5adb46f58c437e962ec83ad14867ccebd5656d9d3784f9d9c"
+                        },
+                        "excerpt_url": "https://legislature.maine.gov/statutes/33/title33sec1603-102.html"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-14T11:49:45-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "91f84921b3af12a5adb46f58c437e962ec83ad14867ccebd5656d9d3784f9d9c",
             "link_url_status": {
                 "https://legislature.maine.gov/statutes/33/title33sec1603-102.html": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:23:52-07:00"
+                    "checked_at": "2026-10-14T11:49:45-07:00"
                 },
                 "https://legislature.maine.gov/legis/statutes/33/title33ch31.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T16:42:44-07:00"
+                    "checked_at": "2026-10-14T11:49:54-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -4881,7 +4365,7 @@
             "excerpt_anchors": {
                 "https://legislature.maine.gov/statutes/33/title33sec1603-102.html": {
                     "1603-102": {
-                        "checked_at": "2026-10-13T11:23:52-07:00",
+                        "checked_at": "2026-10-14T11:49:45-07:00",
                         "version": 1,
                         "token": "1603-102",
                         "model": "claude-haiku-5",
@@ -4893,6 +4377,20 @@
                         "start_quote": "\u00a71603-102. Powers of unit owners' association (a) Subject to the provisions of the declaration, the association may",
                         "end_quote": "or between the declarant and unit owners does not violate this section."
                     }
+                },
+                "https://legislature.maine.gov/legis/statutes/33/title33ch31.pdf": {
+                    "1603-102": {
+                        "version": 1,
+                        "token": "1603-102",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-14T11:49:54-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 1603-102 is printed, so it is the version in force.",
+                        "notes": "The page reproduces the codified Maine Condominium Act text of \u00a7 1603-102, including subsections (a) and (b), with the section history omitted from the quoted span.",
+                        "status": "located",
+                        "start_quote": "\u00a71603-102. Powers of unit owners' association (a) Subject to the provisions of the declaration, the association may:",
+                        "end_quote": "or between the declarant and unit owners does not violate this section."
+                    }
                 }
             }
         },
@@ -4900,7 +4398,7 @@
             "citation": "Me. Rev. Stat. tit. 13-B \u00a7 605",
             "url": "https://legislature.maine.gov/statutes/13-b/title13-B.pdf",
             "last_verified": "2026-10-12T15:41:21-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-14T11:49:54-07:00",
             "last_verified_method": "ai",
             "content_hash": "eac5c7d33de4cd573a6b9ecfe17943bf5feecd404fb43edd8ccb18c47738e1da",
             "notes": "Found by reading the whole document at legislature.maine.gov.",
@@ -4937,27 +4435,29 @@
                         "excerpt_opening": "\u00a7605. Quorum 1. Members entitled to vote. The bylaws may provide the number or percentage of members entitled to vote represented in person or by proxy, or the number or percentage of votes represented in person or by proxy, which shall constitute a quorum at a meeting of members. In the absence of any such provision, members holding 1/10 of the votes entitled to be cast on the matter to be voted ",
                         "topic_match": "yes",
                         "topic_match_reason": "Maine Rev. Stat. tit. 13-B \u00a7 605 (Nonprofit Corporation Act) sets quorum rules for member meetings, including the default 1/10 quorum and the majority vote needed to adopt a matter. These rules apply to owner votes and director elections in a nonprofit HOA.",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-14T11:49:54-07:00",
                         "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
                             "at": "2026-10-13T11:21:32-07:00",
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "47b3e91ff14e0c2b0bd43fa8776329ef01554f4e74ead72baf4399f6b67f7e99"
-                        }
+                        },
+                        "excerpt_url": "https://legislature.maine.gov/statutes/13-b/title13-B.pdf"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-14T11:49:54-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "47b3e91ff14e0c2b0bd43fa8776329ef01554f4e74ead72baf4399f6b67f7e99",
             "link_url_status": {
                 "https://legislature.maine.gov/statutes/13-b/title13-B.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:23:55-07:00"
+                    "checked_at": "2026-10-14T11:49:57-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -4984,7 +4484,7 @@
             "excerpt_anchors": {
                 "https://legislature.maine.gov/statutes/13-b/title13-B.pdf": {
                     "605": {
-                        "checked_at": "2026-10-13T11:23:55-07:00",
+                        "checked_at": "2026-10-14T11:49:57-07:00",
                         "version": 1,
                         "token": "605",
                         "model": "claude-haiku-5",
@@ -5493,7 +4993,7 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-10-12T23:56:15-07:00",
+        "checked_at": "2026-10-14T11:50:15-07:00",
         "healthy": true
     },
     "source_discovery": {

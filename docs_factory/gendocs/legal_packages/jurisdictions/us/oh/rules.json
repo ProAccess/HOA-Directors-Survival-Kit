@@ -3,14 +3,14 @@
     "jurisdiction_label": "United States \u2014 Ohio",
     "version": "0.3",
     "effective_date": "",
-    "last_verified": "2026-10-06T22:49:00-07:00",
+    "last_verified": "2026-10-14T12:01:50-07:00",
     "next_review_due": "2028-01-01",
     "sources": [
         {
             "citation": "Ohio Rev. Code \u00a7 5312.06(A)(1) (Ohio Planned Community Law)",
-            "url": "https://codes.ohio.gov/ohio-revised-code/section-5312.06|https://codes.ohio.gov/ohio-revised-code/chapter-5312|https://www.hopb.co/ohio-planned-community-law-chapter-5312",
+            "url": "https://codes.ohio.gov/ohio-revised-code/section-5312.06|https://codes.ohio.gov/ohio-revised-code/chapter-5312",
             "last_verified": "2026-10-06T22:48:57-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-14T11:59:25-07:00",
             "last_verified_method": "ai",
             "content_hash": "281eaaf6ccf9a5b668a0b44ebbbd1b164c3000f7f02beee16ba18ef8cd12026c",
             "notes": "Section 5312.06(A) requires the board to annually adopt and amend an estimated budget for revenues and expenditures. The budget must include reserves adequate to repair and replace major capital items without special assessments. A majority of the owners' voting power can waive the reserve requirement in writing each year. Section 5312.06(A)(2) requires the board to collect common-expense assessments under section 5312.10. The pages I retrieved show no cap on annual dues increases and no owner vote or ratification of the budget. Assessment authority sits in \u00a7 5312.10, which I only saw described in a secondary summary and did not retrieve. That summary says a board may not charge assessments unless the declaration provides for or contemplates them. Any increase limit or owner-vote trigger would therefore come from the declaration or bylaws, not the statute. For condominiums, the parallel provision is \u00a7 5311.081(A)(1) (https://codes.ohio.gov/ohio-revised-code/section-5311.081). It adds that reserves are not required if the declaration or bylaws limit the board's ability to raise assessments without an owner vote.",
@@ -49,15 +49,16 @@
                         "excerpt_opening": "Section 5312.06 | Powers and duties of owner's association. Ohio Revised Code / Title 53 Real Property / Chapter 5312 Ohio Planned Community Law Effective: September 13, 2022 Latest Legislation: Senate Bill 61 - 134th General Assembly PDF: Download Authenticated PDF (A) The owners association, through its board of directors, shall do both of the following: (1) Annually adopt and amend an estimated",
                         "topic_match": "no",
                         "topic_match_reason": "The fetched text is only a table of contents/navigation list from a third-party site (HOPB) that lists \u00a7 5312.06 as 'Examination of books and records'; it contains no text on regular assessment authority, procedures, or increase limits, and the claimed \u00a7 5312.06(A)(1) is not shown to address them.",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-14T11:59:25-07:00",
                         "baseline_accepted_from": "9fbe6d0628e8b339957c0f7e3191395156e22a56920448c6fcfd9d71ca14a4a4",
-                        "excerpt_method": "ai_reader_v1",
+                        "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
-                            "at": "2026-10-13T10:32:08-07:00",
-                            "from_method": "code",
-                            "to_method": "ai_reader_v1",
-                            "previous_content_hash": "5b0dc9ff4f3007fda4243bd82bd8f44793b99e7444f9e471b2069bb1ab864aa5"
-                        }
+                            "at": "2026-10-14T11:59:25-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "0b24e37a399b22a08bb6225e8dfce4f35d78628b99cc2fda69cd1b458c9fadc5"
+                        },
+                        "excerpt_url": "https://codes.ohio.gov/ohio-revised-code/section-5312.06"
                     },
                     "candidates": [
                         {
@@ -107,25 +108,23 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-14T11:59:25-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "0b24e37a399b22a08bb6225e8dfce4f35d78628b99cc2fda69cd1b458c9fadc5",
             "link_url_status": {
                 "https://codes.ohio.gov/ohio-revised-code/section-5312.06": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:24:29-07:00"
+                    "checked_at": "2026-10-14T11:59:26-07:00"
                 },
                 "https://codes.ohio.gov/ohio-revised-code/chapter-5312": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-03T15:18:17-07:00"
-                },
-                "https://www.hopb.co/ohio-planned-community-law-chapter-5312": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-03T15:18:17-07:00"
+                    "checked_at": "2026-10-14T11:59:31-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -136,8 +135,8 @@
             "consolidated_citations": [],
             "consolidated_notes": [],
             "consolidated_at": "",
-            "url_rewritten_at": "",
-            "url_rewritten_reason": "",
+            "url_rewritten_at": "2026-10-14T11:59:25-07:00",
+            "url_rewritten_reason": "A link that discusses the law without printing it was removed; the link that shows the section's text was kept.",
             "citation_corrections": [],
             "nonexistent_sections": [],
             "split_checked": [],
@@ -153,7 +152,7 @@
             "excerpt_anchors": {
                 "https://codes.ohio.gov/ohio-revised-code/section-5312.06": {
                     "5312.06": {
-                        "checked_at": "2026-10-13T11:24:29-07:00",
+                        "checked_at": "2026-10-14T11:59:26-07:00",
                         "version": 1,
                         "token": "5312.06",
                         "model": "claude-haiku-5",
@@ -165,21 +164,46 @@
                         "start_quote": "Section 5312.06 | Powers and duties of owner's association.",
                         "end_quote": "Necessary and proper for the government and operation of the owners association."
                     }
+                },
+                "https://codes.ohio.gov/ohio-revised-code/chapter-5312": {
+                    "5312.06": {
+                        "version": 1,
+                        "token": "5312.06",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-14T11:59:31-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version is printed, effective September 13, 2022, so it is the version in force on October 14, 2026.",
+                        "notes": "The page is the codified Ohio Revised Code text of R.C. 5312.06, and the quoted span runs from the heading through division (D)(18)(d).",
+                        "status": "located",
+                        "start_quote": "Section 5312.06 | Powers and duties of owner's association.",
+                        "end_quote": "Necessary and proper for the government and operation of the owners association."
+                    }
                 }
-            }
+            },
+            "replaced_urls": [
+                {
+                    "url": "https://www.hopb.co/ohio-planned-community-law-chapter-5312",
+                    "replaced_by": "https://codes.ohio.gov/ohio-revised-code/section-5312.06",
+                    "validated": true,
+                    "at": "2026-10-14T11:59:25-07:00",
+                    "reason": "This page explains or discusses the law but does not print it, and another link of this source shows the section's own text. AI note: The page is an index of Chapter 5312 section headings and links; it does not print the text of \u00a7 5312.06.",
+                    "kind": "commentary_link_removed"
+                }
+            ]
         },
         {
             "citation": "Ohio Rev. Code \u00a7 5312.06 (Ohio Planned Community Law) \u2013 Powers and duties of owner's association",
-            "url": "https://codes.ohio.gov/ohio-revised-code/section-5312.06|https://codes.ohio.gov/ohio-revised-code/chapter-5312|https://www.hopb.co/ohio-planned-community-law-chapter-5312",
+            "url": "https://codes.ohio.gov/ohio-revised-code/section-5312.06|https://codes.ohio.gov/ohio-revised-code/chapter-5312",
             "last_verified": "2026-10-06T22:48:57-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-14T11:59:33-07:00",
             "last_verified_method": "ai",
             "content_hash": "281eaaf6ccf9a5b668a0b44ebbbd1b164c3000f7f02beee16ba18ef8cd12026c",
             "notes": "Retrieved page (effective Sept. 13, 2022) requires the board to adopt an annual budget with reserves adequate to repair and replace major capital items without special assessments. Owners holding a majority of the voting power may waive the reserve requirement in writing each year. The snippets I retrieved showed no Ohio provision that sets a special assessment procedure, a cap, or a member-vote trigger for planned communities. Any such rules would come from the declaration or bylaws. I did not retrieve 5312.10 (common expense liability), which may also bear on assessments. For condominiums, the closest provision is \u00a7 5311.081 (https://codes.ohio.gov/ohio-revised-code/section-5311.081). It has a similar reserve rule, but reserves are not required when the declaration or bylaws limit the board's power to raise assessments without a unit-owner vote. A secondary source (Columbus Bar Lawyers Quarterly) reports that the Tenth District Court of Appeals held \u00a7 5311.081(A)(1) does not bar a special assessment without majority owner approval.",
             "topic_keys": [
-                "assessments/special_assessment_procedures"
+                "assessments/special_assessment_procedures",
+                "fiduciary/liability_exposure"
             ],
-            "admission_status": "admitted",
+            "admission_status": "rejected",
             "discovery_confidence": 0.45,
             "discovered_at": "2026-10-03T10:37:08-07:00",
             "topic_discovery": {
@@ -211,15 +235,16 @@
                         "excerpt_opening": "Section 5312.06 | Powers and duties of owner's association. Ohio Revised Code / Title 53 Real Property / Chapter 5312 Ohio Planned Community Law Effective: September 13, 2022 Latest Legislation: Senate Bill 61 - 134th General Assembly PDF: Download Authenticated PDF (A) The owners association, through its board of directors, shall do both of the following: (1) Annually adopt and amend an estimated",
                         "topic_match": "no",
                         "topic_match_reason": "The fetched text is mostly a table of contents for Ohio Chapter 5312 plus site boilerplate. It lists \u00a7 5312.06 as 'Examination of books and records', which is not powers and duties or special assessment procedures. No section text on special assessment authority, limits, or member votes appears.",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-14T11:59:33-07:00",
                         "baseline_accepted_from": "9fbe6d0628e8b339957c0f7e3191395156e22a56920448c6fcfd9d71ca14a4a4",
-                        "excerpt_method": "ai_reader_v1",
+                        "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
-                            "at": "2026-10-13T10:32:08-07:00",
-                            "from_method": "code",
-                            "to_method": "ai_reader_v1",
-                            "previous_content_hash": "5b0dc9ff4f3007fda4243bd82bd8f44793b99e7444f9e471b2069bb1ab864aa5"
-                        }
+                            "at": "2026-10-14T11:59:33-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "0b24e37a399b22a08bb6225e8dfce4f35d78628b99cc2fda69cd1b458c9fadc5"
+                        },
+                        "excerpt_url": "https://codes.ohio.gov/ohio-revised-code/section-5312.06"
                     },
                     "candidates": [
                         {
@@ -283,40 +308,49 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-14T11:59:33-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "0b24e37a399b22a08bb6225e8dfce4f35d78628b99cc2fda69cd1b458c9fadc5",
             "link_url_status": {
                 "https://codes.ohio.gov/ohio-revised-code/section-5312.06": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:24:30-07:00"
+                    "checked_at": "2026-10-14T12:00:21-07:00"
                 },
                 "https://codes.ohio.gov/ohio-revised-code/chapter-5312": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-03T15:18:17-07:00"
-                },
-                "https://www.hopb.co/ohio-planned-community-law-chapter-5312": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-03T15:18:17-07:00"
+                    "checked_at": "2026-10-14T12:00:25-07:00"
                 }
             },
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
-            "admission_rejected_by": "",
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "This source was filed under subjects its own text had never been checked against. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: Ohio Rev. Code \u00a7 5312.06. No cited section addresses assessments/special_assessment_procedures, so general guidance is used there until a better source is found.",
+            "admission_rejected_at": "2026-10-14T12:01:50-07:00",
+            "admission_rejected_by": "auto_split",
             "admission_restored_at": "",
             "admission_restored_reason": "",
             "baseline_rebased_at": "2026-10-03T15:18:17-07:00",
             "baseline_rebased_reason": "The passage on file was re-recorded because this source was repointed to the official publisher, not because the law changed. No one has reviewed the wording.",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
-            "url_rewritten_at": "",
-            "url_rewritten_reason": "",
+            "consolidated_citations": [
+                "Ohio Rev. Code \u00a7 5312.06 (Ohio Planned Community Law) \u2013 Powers and duties of owner's association",
+                "Ohio Rev. Code \u00a7 5312.06"
+            ],
+            "consolidated_notes": [
+                "Retrieved page (effective Sept. 13, 2022) requires the board to adopt an annual budget with reserves adequate to repair and replace major capital items without special assessments. Owners holding a majority of the voting power may waive the reserve requirement in writing each year. The snippets I retrieved showed no Ohio provision that sets a special assessment procedure, a cap, or a member-vote trigger for planned communities. Any such rules would come from the declaration or bylaws. I did not retrieve 5312.10 (common expense liability), which may also bear on assessments. For condominiums, the closest provision is \u00a7 5311.081 (https://codes.ohio.gov/ohio-revised-code/section-5311.081). It has a similar reserve rule, but reserves are not required when the declaration or bylaws limit the board's power to raise assessments without a unit-owner vote. A secondary source (Columbus Bar Lawyers Quarterly) reports that the Tenth District Court of Appeals held \u00a7 5311.081(A)(1) does not bar a special assessment without majority owner approval.",
+                "Found by reading the whole document at codes.ohio.gov."
+            ],
+            "consolidated_at": "2026-10-14T12:01:45-07:00",
+            "url_rewritten_at": "2026-10-14T11:59:33-07:00",
+            "url_rewritten_reason": "A link that discusses the law without printing it was removed; the link that shows the section's text was kept.",
             "citation_corrections": [],
             "nonexistent_sections": [],
-            "split_checked": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-10-14T12:01:50-07:00",
+                "outcome": "split",
+                "had_builder": true
+            },
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
@@ -329,7 +363,7 @@
             "excerpt_anchors": {
                 "https://codes.ohio.gov/ohio-revised-code/section-5312.06": {
                     "5312.06": {
-                        "checked_at": "2026-10-13T11:24:30-07:00",
+                        "checked_at": "2026-10-14T11:59:34-07:00",
                         "version": 1,
                         "token": "5312.06",
                         "model": "claude-haiku-5",
@@ -341,8 +375,32 @@
                         "start_quote": "Section 5312.06 | Powers and duties of owner's association.",
                         "end_quote": "(d) Necessary and proper for the government and operation of the owners association."
                     }
+                },
+                "https://codes.ohio.gov/ohio-revised-code/chapter-5312": {
+                    "5312.06": {
+                        "version": 1,
+                        "token": "5312.06",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-14T11:59:39-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version is printed, effective September 13, 2022 (Senate Bill 61, 134th General Assembly), so it is the version in force on October 14, 2026.",
+                        "notes": "This is the codified Ohio Revised Code text of R.C. 5312.06 on the official-style law page, not a bill or summary.",
+                        "status": "located",
+                        "start_quote": "Section 5312.06 | Powers and duties of owner's association.",
+                        "end_quote": "Necessary and proper for the government and operation of the owners association."
+                    }
                 }
-            }
+            },
+            "replaced_urls": [
+                {
+                    "url": "https://www.hopb.co/ohio-planned-community-law-chapter-5312",
+                    "replaced_by": "https://codes.ohio.gov/ohio-revised-code/section-5312.06",
+                    "validated": true,
+                    "at": "2026-10-14T11:59:33-07:00",
+                    "reason": "This page explains or discusses the law but does not print it, and another link of this source shows the section's own text. AI note: The page lists \u00a7 5312.06 only as \"Examination of books and records\" (its heading is not \"Powers and duties of owner's association,\" which the page gives to \u00a7 5312.05) and does not print the section's text.",
+                    "kind": "commentary_link_removed"
+                }
+            ]
         },
         {
             "citation": "Chapter 5311 \u2014 Condominium Property",
@@ -359,15 +417,18 @@
             "topic_discovery": [],
             "link_status": "ok",
             "link_status_detail": "This cites a whole chapter or act, so the page is checked only for loading.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-14T11:59:42-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "",
             "link_url_status": {
                 "https://codes.ohio.gov/ohio-revised-code/chapter-5311": {
                     "status": "ok",
                     "detail": "This cites a whole chapter or act, so the page is checked only for loading.",
-                    "checked_at": "2026-10-13T11:24:30-07:00"
+                    "checked_at": "2026-10-14T11:59:42-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -392,7 +453,7 @@
             "citation": "Ohio Rev. Code \u00a7 5311.081",
             "url": "https://codes.ohio.gov/ohio-revised-code/section-5311.081|https://codes.ohio.gov/ohio-revised-code/chapter-5311",
             "last_verified": "2026-10-06T22:48:57-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-14T11:59:42-07:00",
             "last_verified_method": "ai",
             "content_hash": "d1bcf751ecad0dfe65584dfa490c0423740238ddfc0d06dd454b49d76f563a15",
             "notes": "Found by reading the whole document at codes.ohio.gov.",
@@ -430,15 +491,16 @@
                         "excerpt_opening": "Section 5311.081 | Powers and duties of board of directors. Ohio Revised Code / Title 53 Real Property / Chapter 5311 Condominium Property Effective: September 13, 2022 Latest Legislation: Senate Bill 61 - 134th General Assembly PDF: Download Authenticated PDF (A) The unit owners association, through the board of directors, shall do both of the following: (1) Annually, adopt and amend an estimated",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 5311.081(A)(1) requires the annual budget to include reserves adequate to repair and replace major capital items without special assessments, which sets a reserve funding standard (qualitative, not a percentage), with exceptions for limiting declaration language or an owner waiver.",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-14T11:59:42-07:00",
                         "baseline_accepted_from": "d1bcf751ecad0dfe65584dfa490c0423740238ddfc0d06dd454b49d76f563a15",
-                        "excerpt_method": "ai_reader_v1",
+                        "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
-                            "at": "2026-10-13T10:32:08-07:00",
-                            "from_method": "code",
-                            "to_method": "ai_reader_v1",
-                            "previous_content_hash": "138e801e4f3b8f21cdae351cf7195bff4f8d113625a3a8428e7d29eb9fdb7ca1"
-                        }
+                            "at": "2026-10-14T11:59:42-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "031beb44485149cf5ea34ab6b0de3874559d5b35188e96ae792e7beda5ae5711"
+                        },
+                        "excerpt_url": "https://codes.ohio.gov/ohio-revised-code/section-5311.081"
                     },
                     "candidates": []
                 },
@@ -468,35 +530,39 @@
                         "excerpt_opening": "Section 5311.081 | Powers and duties of board of directors. Ohio Revised Code / Title 53 Real Property / Chapter 5311 Condominium Property Effective: September 13, 2022 Latest Legislation: Senate Bill 61 - 134th General Assembly PDF: Download Authenticated PDF (A) The unit owners association, through the board of directors, shall do both of the following: (1) Annually, adopt and amend an estimated",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 5311.081(B)(12) authorizes the board to impose reasonable enforcement assessments for violations of the declaration, bylaws, and rules, pursuant to division (C). This addresses the limits and guidance on fine amounts, namely that they must be reasonable.",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-14T11:59:42-07:00",
                         "baseline_accepted_from": "d1bcf751ecad0dfe65584dfa490c0423740238ddfc0d06dd454b49d76f563a15",
-                        "excerpt_method": "ai_reader_v1",
+                        "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
-                            "at": "2026-10-13T10:32:08-07:00",
-                            "from_method": "code",
-                            "to_method": "ai_reader_v1",
-                            "previous_content_hash": "138e801e4f3b8f21cdae351cf7195bff4f8d113625a3a8428e7d29eb9fdb7ca1"
-                        }
+                            "at": "2026-10-14T11:59:42-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "031beb44485149cf5ea34ab6b0de3874559d5b35188e96ae792e7beda5ae5711"
+                        },
+                        "excerpt_url": "https://codes.ohio.gov/ohio-revised-code/section-5311.081"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-14T11:59:42-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "031beb44485149cf5ea34ab6b0de3874559d5b35188e96ae792e7beda5ae5711",
             "link_url_status": {
                 "https://codes.ohio.gov/ohio-revised-code/section-5311.081": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:24:30-07:00"
+                    "checked_at": "2026-10-14T11:59:43-07:00"
                 },
                 "https://codes.ohio.gov/ohio-revised-code/chapter-5311": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-03T15:18:18-07:00"
+                    "checked_at": "2026-10-14T11:59:47-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -528,7 +594,7 @@
             "excerpt_anchors": {
                 "https://codes.ohio.gov/ohio-revised-code/section-5311.081": {
                     "5311.081": {
-                        "checked_at": "2026-10-13T11:24:30-07:00",
+                        "checked_at": "2026-10-14T11:59:43-07:00",
                         "version": 1,
                         "token": "5311.081",
                         "model": "claude-haiku-5",
@@ -540,6 +606,20 @@
                         "start_quote": "Section 5311.081 | Powers and duties of board of directors.",
                         "end_quote": "by personal delivery, by certified mail, return receipt requested, or by regular mail."
                     }
+                },
+                "https://codes.ohio.gov/ohio-revised-code/chapter-5311": {
+                    "5311.081": {
+                        "version": 1,
+                        "token": "5311.081",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-14T11:59:47-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "The page shows one version, effective September 13, 2022 (Senate Bill 61, 134th General Assembly), which is the version in force on October 14, 2026 as far as this page shows.",
+                        "notes": "The page is the codified Ohio Revised Code, and the quoted text is the full operative text of section 5311.081 ending at division (C)(6).",
+                        "status": "located",
+                        "start_quote": "Section 5311.081 | Powers and duties of board of directors.",
+                        "end_quote": "by certified mail, return receipt requested, or by regular mail."
+                    }
                 }
             }
         },
@@ -547,7 +627,7 @@
             "citation": "Ohio Rev. Code \u00a7 5311.09",
             "url": "https://codes.ohio.gov/ohio-revised-code/section-5311.09|https://codes.ohio.gov/ohio-revised-code/chapter-5311",
             "last_verified": "2026-10-06T22:48:57-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-14T11:59:47-07:00",
             "last_verified_method": "ai",
             "content_hash": "8d27ff836531b4638b0828bd6e751fabd69dc928b4ca8cd8a65416d9ff6f41e0",
             "notes": "Found by reading the whole document at codes.ohio.gov.",
@@ -580,39 +660,43 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 3034,
-                        "excerpt_opening": "Section 5311.09 | Unit owners association records. Ohio Revised Code / Title 53 Real Property / Chapter 5311 Condominium Property Effective: July 20, 2004 Latest Legislation: House Bill 135 - 125th General Assembly PDF: Download Authenticated PDF (A)(1) The unit owners association shall keep all of the following:(a) Correct and complete books and records of account that specify the receipts and ex",
+                        "excerpt_chars": 3047,
+                        "excerpt_opening": "Section 5311.09 | Unit owners association records. Ohio Revised Code / Title 53 Real Property / Chapter 5311 Condominium Property Effective: July 20, 2004 Latest Legislation: House Bill 135 - 125th General Assembly PDF: Download Authenticated PDF (A)(1) The unit owners association shall keep all of the following: (a) Correct and complete books and records of account that specify the receipts and e",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 5311.09(A)(1)(c) requires the unit owners association to keep minutes of association and board meetings, and (B)(1)(a) requires the declarant to deliver those minutes to the board. This addresses the minutes recording obligation. The excerpt does not cover owner access to the minutes.",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-14T11:59:47-07:00",
                         "baseline_accepted_from": "8d27ff836531b4638b0828bd6e751fabd69dc928b4ca8cd8a65416d9ff6f41e0",
-                        "excerpt_method": "ai_reader_v1",
+                        "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
-                            "at": "2026-10-13T10:32:08-07:00",
-                            "from_method": "code",
-                            "to_method": "ai_reader_v1",
-                            "previous_content_hash": "125a937f70762d492d5d308b26b26adb2b89029ed309adf903ab25ffc4619192"
-                        }
+                            "at": "2026-10-14T11:59:47-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "d144f17ce636f322316656a60aba6bf34e25fc7f4b99b9d31cb76f0ed0494ae4"
+                        },
+                        "excerpt_url": "https://codes.ohio.gov/ohio-revised-code/section-5311.09"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-14T11:59:47-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "d144f17ce636f322316656a60aba6bf34e25fc7f4b99b9d31cb76f0ed0494ae4",
             "link_url_status": {
                 "https://codes.ohio.gov/ohio-revised-code/section-5311.09": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:24:31-07:00"
+                    "checked_at": "2026-10-14T11:59:48-07:00"
                 },
                 "https://codes.ohio.gov/ohio-revised-code/chapter-5311": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-03T15:18:19-07:00"
+                    "checked_at": "2026-10-14T11:59:56-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -640,7 +724,7 @@
             "excerpt_anchors": {
                 "https://codes.ohio.gov/ohio-revised-code/section-5311.09": {
                     "5311.09": {
-                        "checked_at": "2026-10-13T11:24:31-07:00",
+                        "checked_at": "2026-10-14T11:59:48-07:00",
                         "version": 1,
                         "token": "5311.09",
                         "model": "claude-haiku-5",
@@ -652,6 +736,19 @@
                         "start_quote": "Section 5311.09 | Unit owners association records.",
                         "end_quote": "developer's failure to comply with division (B)(1) of this section."
                     }
+                },
+                "https://codes.ohio.gov/ohio-revised-code/chapter-5311": {
+                    "5311.09": {
+                        "version": 1,
+                        "token": "5311.09",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-14T11:59:56-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version is printed, effective July 20, 2004, so it is the version in force on October 14, 2026.",
+                        "notes": "The start quote begins at the subsection because the heading line is followed by metadata, and the end quote is the last sentence of division (B)(2).",
+                        "status": "unverified",
+                        "retry_after": "2027-01-12T10:59:48-08:00"
+                    }
                 }
             }
         },
@@ -659,7 +756,7 @@
             "citation": "Ohio Rev. Code \u00a7 5311.091",
             "url": "https://codes.ohio.gov/ohio-revised-code/section-5311.091|https://codes.ohio.gov/ohio-revised-code/chapter-5311",
             "last_verified": "2026-10-06T22:48:57-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-14T11:59:56-07:00",
             "last_verified_method": "ai",
             "content_hash": "e3b23c50e013967750eddd9d80101cd0de4c8784b2802cf7425a24372e267782",
             "notes": "Found by reading the whole document at codes.ohio.gov.",
@@ -696,35 +793,39 @@
                         "excerpt_opening": "Section 5311.091 | Examination of books, records, minutes. Ohio Revised Code / Title 53 Real Property / Chapter 5311 Condominium Property Effective: September 13, 2022 Latest Legislation: Senate Bill 61 - 134th General Assembly PDF: Download Authenticated PDF (A) Except as otherwise prohibited by this section, any member of a unit owners association may examine and copy the books, records, and min",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 5311.091 governs member access to examine and copy association books, records, and minutes on request, with limits on what can be inspected. This falls under disclosures requested by members, and it is not about resale disclosures.",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-14T11:59:56-07:00",
                         "baseline_accepted_from": "e3b23c50e013967750eddd9d80101cd0de4c8784b2802cf7425a24372e267782",
-                        "excerpt_method": "ai_reader_v1",
+                        "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
-                            "at": "2026-10-13T10:32:08-07:00",
-                            "from_method": "code",
-                            "to_method": "ai_reader_v1",
-                            "previous_content_hash": "af55e9b13479d668d236d5ef8171aed3211f83d29bb43ab24c8d964de3fa7619"
-                        }
+                            "at": "2026-10-14T11:59:56-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "1d5d59688b0afea6fc5771508f7ddc89dee9f66bc103fe502c09c4b761929309"
+                        },
+                        "excerpt_url": "https://codes.ohio.gov/ohio-revised-code/section-5311.091"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-14T11:59:56-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "1d5d59688b0afea6fc5771508f7ddc89dee9f66bc103fe502c09c4b761929309",
             "link_url_status": {
                 "https://codes.ohio.gov/ohio-revised-code/section-5311.091": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:24:31-07:00"
+                    "checked_at": "2026-10-14T11:59:56-07:00"
                 },
                 "https://codes.ohio.gov/ohio-revised-code/chapter-5311": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-03T15:20:20-07:00"
+                    "checked_at": "2026-10-14T12:00:02-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -752,7 +853,7 @@
             "excerpt_anchors": {
                 "https://codes.ohio.gov/ohio-revised-code/section-5311.091": {
                     "5311.091": {
-                        "checked_at": "2026-10-13T11:24:31-07:00",
+                        "checked_at": "2026-10-14T11:59:56-07:00",
                         "version": 1,
                         "token": "5311.091",
                         "model": "claude-haiku-5",
@@ -764,6 +865,20 @@
                         "start_quote": "Section 5311.091 | Examination of books, records, minutes.",
                         "end_quote": "Information the disclosure of which is prohibited by state or federal law."
                     }
+                },
+                "https://codes.ohio.gov/ohio-revised-code/chapter-5311": {
+                    "5311.091": {
+                        "version": 1,
+                        "token": "5311.091",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-14T12:00:02-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 5311.091 is printed, effective September 13, 2022, so it is the version in force on October 14, 2026.",
+                        "notes": "The page is the Ohio Revised Code Chapter 5311 codified text, and the section's full operative text appears under its heading.",
+                        "status": "located",
+                        "start_quote": "Section 5311.091 | Examination of books, records, minutes.",
+                        "end_quote": "Information the disclosure of which is prohibited by state or federal law."
+                    }
                 }
             }
         },
@@ -771,7 +886,7 @@
             "citation": "Ohio Rev. Code \u00a7 5312.03",
             "url": "https://codes.ohio.gov/ohio-revised-code/section-5312.03|https://codes.ohio.gov/ohio-revised-code/chapter-5312",
             "last_verified": "2026-10-06T22:48:57-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-14T12:00:02-07:00",
             "last_verified_method": "ai",
             "content_hash": "34dbd7f3a3a606702c98e69b81c41939fdb4b8e9548f0c4ba4b88a29e95a049f",
             "notes": "Found by reading the whole document at codes.ohio.gov.",
@@ -809,15 +924,16 @@
                         "excerpt_opening": "Section 5312.03 | Administration; owners association; board of directors. Ohio Revised Code / Title 53 Real Property / Chapter 5312 Ohio Planned Community Law Effective: September 13, 2022 Latest Legislation: Senate Bill 61 - 134th General Assembly PDF: Download Authenticated PDF (A)(1) An owners association shall administer a planned community, and a board of directors the owners elect from among",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 5312.03(B) requires the owners association to be organized as a nonprofit corporation under Chapter 1702, which directly addresses the legal entity classification of the HOA.",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-14T12:00:02-07:00",
                         "baseline_accepted_from": "34dbd7f3a3a606702c98e69b81c41939fdb4b8e9548f0c4ba4b88a29e95a049f",
-                        "excerpt_method": "ai_reader_v1",
+                        "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
-                            "at": "2026-10-13T10:32:08-07:00",
-                            "from_method": "code",
-                            "to_method": "ai_reader_v1",
-                            "previous_content_hash": "098955ca2c3a0cd803acfbc1393887e10e07c34884de800570dcae353285b76d"
-                        }
+                            "at": "2026-10-14T12:00:02-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "cab3fcbeda9b53a681490a5a4cd694a324c4a2110f6fde273de981f5e74b4197"
+                        },
+                        "excerpt_url": "https://codes.ohio.gov/ohio-revised-code/section-5312.03"
                     },
                     "candidates": []
                 },
@@ -847,35 +963,39 @@
                         "excerpt_opening": "Section 5312.03 | Administration; owners association; board of directors. Ohio Revised Code / Title 53 Real Property / Chapter 5312 Ohio Planned Community Law Effective: September 13, 2022 Latest Legislation: Senate Bill 61 - 134th General Assembly PDF: Download Authenticated PDF (A)(1) An owners association shall administer a planned community, and a board of directors the owners elect from among",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 5312.03(A)(1) sets who may serve on the board: directors are elected from among owners and their spouses, non-individual owners may be represented by a principal, member, partner, director, officer, trustee, or employee, and a board majority may not come from the same lot unless authorized b",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-14T12:00:02-07:00",
                         "baseline_accepted_from": "34dbd7f3a3a606702c98e69b81c41939fdb4b8e9548f0c4ba4b88a29e95a049f",
-                        "excerpt_method": "ai_reader_v1",
+                        "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
-                            "at": "2026-10-13T10:32:08-07:00",
-                            "from_method": "code",
-                            "to_method": "ai_reader_v1",
-                            "previous_content_hash": "098955ca2c3a0cd803acfbc1393887e10e07c34884de800570dcae353285b76d"
-                        }
+                            "at": "2026-10-14T12:00:02-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "cab3fcbeda9b53a681490a5a4cd694a324c4a2110f6fde273de981f5e74b4197"
+                        },
+                        "excerpt_url": "https://codes.ohio.gov/ohio-revised-code/section-5312.03"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-14T12:00:02-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "cab3fcbeda9b53a681490a5a4cd694a324c4a2110f6fde273de981f5e74b4197",
             "link_url_status": {
                 "https://codes.ohio.gov/ohio-revised-code/section-5312.03": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:24:32-07:00"
+                    "checked_at": "2026-10-14T12:00:02-07:00"
                 },
                 "https://codes.ohio.gov/ohio-revised-code/chapter-5312": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-03T15:18:20-07:00"
+                    "checked_at": "2026-10-14T12:00:08-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -907,7 +1027,7 @@
             "excerpt_anchors": {
                 "https://codes.ohio.gov/ohio-revised-code/section-5312.03": {
                     "5312.03": {
-                        "checked_at": "2026-10-13T11:24:32-07:00",
+                        "checked_at": "2026-10-14T12:00:02-07:00",
                         "version": 1,
                         "token": "5312.03",
                         "model": "claude-haiku-5",
@@ -919,6 +1039,20 @@
                         "start_quote": "Section 5312.03 | Administration; owners association; board of directors.",
                         "end_quote": "of the number of members the declaration or bylaws specify."
                     }
+                },
+                "https://codes.ohio.gov/ohio-revised-code/chapter-5312": {
+                    "5312.03": {
+                        "version": 1,
+                        "token": "5312.03",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-14T12:00:08-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "The page shows one version of 5312.03, effective September 13, 2022 (Senate Bill 61, 134th General Assembly), which is the version in force on October 14, 2026.",
+                        "notes": "This is the codified Ohio Revised Code page, and it prints the full text of section 5312.03.",
+                        "status": "located",
+                        "start_quote": "Section 5312.03 | Administration; owners association; board of directors.",
+                        "end_quote": "a board of directors comprised of the number of members the declaration or bylaws specify."
+                    }
                 }
             }
         },
@@ -926,7 +1060,7 @@
             "citation": "Ohio Rev. Code \u00a7 5312.04",
             "url": "https://codes.ohio.gov/ohio-revised-code/section-5312.04|https://codes.ohio.gov/ohio-revised-code/chapter-5312",
             "last_verified": "2026-10-06T22:48:57-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-14T12:00:08-07:00",
             "last_verified_method": "ai",
             "content_hash": "0499869138353aaafdc98e563849e69ea60bbc9810c85e39a7df1572b71d6b3f",
             "notes": "Found by reading the whole document at codes.ohio.gov.",
@@ -964,15 +1098,16 @@
                         "excerpt_opening": "Section 5312.04 | Election of officers; powers; meetings. Ohio Revised Code / Title 53 Real Property / Chapter 5312 Ohio Planned Community Law Effective: September 10, 2010 Latest Legislation: Senate Bill 187 - 128th General Assembly PDF: Download Authenticated PDF (A) A board of directors of an owners association shall elect officers from the members of the board, to include a president, secretar",
                         "topic_match": "yes",
                         "topic_match_reason": "Subsection (D) expressly authorizes the board to hold a meeting by any method of communication, including electronic or telephonic, so long as each director can hear or read and participate in real time. This addresses virtual meeting authority, though it covers board meetings only, not owner meetin",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-14T12:00:08-07:00",
                         "baseline_accepted_from": "0499869138353aaafdc98e563849e69ea60bbc9810c85e39a7df1572b71d6b3f",
-                        "excerpt_method": "ai_reader_v1",
+                        "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
-                            "at": "2026-10-13T11:09:26-07:00",
-                            "from_method": "code",
-                            "to_method": "ai_reader_v1",
-                            "previous_content_hash": "b2fd1ee83f1c7b4a78b857c42585f6db2bcdc3c09a0a19d6f167e765ca627616"
-                        }
+                            "at": "2026-10-14T12:00:08-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "4bc396e92114bee545b3230ad359d034112ad6fecc560942ac1760eb8a0c2f1b"
+                        },
+                        "excerpt_url": "https://codes.ohio.gov/ohio-revised-code/section-5312.04"
                     },
                     "candidates": []
                 },
@@ -1002,35 +1137,39 @@
                         "excerpt_opening": "Section 5312.04 | Election of officers; powers; meetings. Ohio Revised Code / Title 53 Real Property / Chapter 5312 Ohio Planned Community Law Effective: September 10, 2010 Latest Legislation: Senate Bill 187 - 128th General Assembly PDF: Download Authenticated PDF (A) A board of directors of an owners association shall elect officers from the members of the board, to include a president, secretar",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 5312.04(F) directly addresses owner attendance and participation at board meetings (owners other than directors may attend or participate only if the board expressly authorizes it), and (C) covers annual and special owner meetings. Although it restricts rather than grants open-meeting rights",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-14T12:00:08-07:00",
                         "baseline_accepted_from": "0499869138353aaafdc98e563849e69ea60bbc9810c85e39a7df1572b71d6b3f",
-                        "excerpt_method": "ai_reader_v1",
+                        "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
-                            "at": "2026-10-13T11:09:26-07:00",
-                            "from_method": "code",
-                            "to_method": "ai_reader_v1",
-                            "previous_content_hash": "b2fd1ee83f1c7b4a78b857c42585f6db2bcdc3c09a0a19d6f167e765ca627616"
-                        }
+                            "at": "2026-10-14T12:00:08-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "4bc396e92114bee545b3230ad359d034112ad6fecc560942ac1760eb8a0c2f1b"
+                        },
+                        "excerpt_url": "https://codes.ohio.gov/ohio-revised-code/section-5312.04"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-14T12:00:08-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "4bc396e92114bee545b3230ad359d034112ad6fecc560942ac1760eb8a0c2f1b",
             "link_url_status": {
                 "https://codes.ohio.gov/ohio-revised-code/section-5312.04": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:24:32-07:00"
+                    "checked_at": "2026-10-14T12:00:09-07:00"
                 },
                 "https://codes.ohio.gov/ohio-revised-code/chapter-5312": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-03T15:18:20-07:00"
+                    "checked_at": "2026-10-14T12:00:21-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1062,7 +1201,7 @@
             "excerpt_anchors": {
                 "https://codes.ohio.gov/ohio-revised-code/section-5312.04": {
                     "5312.04": {
-                        "checked_at": "2026-10-13T11:24:32-07:00",
+                        "checked_at": "2026-10-14T12:00:09-07:00",
                         "version": 1,
                         "token": "5312.04",
                         "model": "claude-haiku-5",
@@ -1074,117 +1213,19 @@
                         "start_quote": "Section 5312.04 | Election of officers; powers; meetings.",
                         "end_quote": "is conferred on any aggrieved individual by the preceding sentence."
                     }
-                }
-            }
-        },
-        {
-            "citation": "Ohio Rev. Code \u00a7 5312.06",
-            "url": "https://codes.ohio.gov/ohio-revised-code/section-5312.06|https://codes.ohio.gov/ohio-revised-code/chapter-5312",
-            "last_verified": "2026-10-06T22:48:57-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
-            "last_verified_method": "ai",
-            "content_hash": "9fbe6d0628e8b339957c0f7e3191395156e22a56920448c6fcfd9d71ca14a4a4",
-            "notes": "Found by reading the whole document at codes.ohio.gov.",
-            "topic_keys": [
-                "fiduciary/liability_exposure"
-            ],
-            "admission_status": "admitted",
-            "discovery_confidence": 0.8,
-            "discovered_at": "2026-10-03T14:40:30-07:00",
-            "topic_discovery": {
-                "fiduciary/liability_exposure": {
-                    "confidence": 0.8,
-                    "reasons": [
-                        "Read section by section from the whole document; the section's own text addresses the subject: Section 5312.06(B)(3) requires the owners association to maintain directors and officers liability insurance, and (B)(4) requires fidelity/crime coverage for people who control association funds. This directly addresses the D&O insurance context of the topic, though the section does not address personal liability exposure itself."
-                    ],
-                    "admission_status": "admitted",
-                    "discovered_at": "2026-10-03T14:40:30-07:00",
-                    "coverage": "full",
-                    "governs_topic": "yes",
-                    "regime": "",
-                    "verification": {
-                        "verified_at": "2026-10-03T15:18:20-07:00",
-                        "verified_url": "https://codes.ohio.gov/ohio-revised-code/chapter-5312",
-                        "content_hash": "0b24e37a399b22a08bb6225e8dfce4f35d78628b99cc2fda69cd1b458c9fadc5",
-                        "method": "document_read",
-                        "authority_tier": "official",
-                        "citation_claimed": "Ohio Rev. Code \u00a7 5312.06",
-                        "sections_observed": [
-                            "5312.06"
-                        ],
-                        "sections_not_on_page": [],
-                        "page_age": "",
-                        "excerpt_chars": 4000,
-                        "excerpt_opening": "Section 5312.06 | Powers and duties of owner's association. Ohio Revised Code / Title 53 Real Property / Chapter 5312 Ohio Planned Community Law Effective: September 13, 2022 Latest Legislation: Senate Bill 61 - 134th General Assembly PDF: Download Authenticated PDF (A) The owners association, through its board of directors, shall do both of the following: (1) Annually adopt and amend an estimated",
-                        "topic_match": "yes",
-                        "topic_match_reason": "Section 5312.06(B)(3) requires the owners association to maintain directors and officers liability insurance, and (B)(4) requires fidelity/crime coverage for people who control association funds. This directly addresses the D&O insurance context of the topic, though the section does not address pers",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
-                        "baseline_accepted_from": "9fbe6d0628e8b339957c0f7e3191395156e22a56920448c6fcfd9d71ca14a4a4",
-                        "excerpt_method": "ai_reader_v1",
-                        "rebaselined": {
-                            "at": "2026-10-13T10:32:08-07:00",
-                            "from_method": "code",
-                            "to_method": "ai_reader_v1",
-                            "previous_content_hash": "5b0dc9ff4f3007fda4243bd82bd8f44793b99e7444f9e471b2069bb1ab864aa5"
-                        }
-                    },
-                    "candidates": []
-                }
-            },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
-            "link_content_hash": "0b24e37a399b22a08bb6225e8dfce4f35d78628b99cc2fda69cd1b458c9fadc5",
-            "link_url_status": {
-                "https://codes.ohio.gov/ohio-revised-code/section-5312.06": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:24:32-07:00"
                 },
                 "https://codes.ohio.gov/ohio-revised-code/chapter-5312": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-03T15:18:20-07:00"
-                }
-            },
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
-            "admission_rejected_by": "",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
-            "baseline_rebased_at": "2026-10-03T15:18:20-07:00",
-            "baseline_rebased_reason": "The passage on file was re-recorded because this source was repointed to the official publisher, not because the law changed. No one has reviewed the wording.",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
-            "url_rewritten_at": "",
-            "url_rewritten_reason": "",
-            "citation_corrections": [],
-            "nonexistent_sections": [],
-            "split_checked": [],
-            "repair_checked": [],
-            "admission_replaced": null,
-            "folded_into": null,
-            "authority_tier": "official",
-            "official_upgrade": {
-                "pattern_on": "builder",
-                "free_checked_at": "2026-10-03T15:18:20-07:00",
-                "free_result": "upgraded"
-            },
-            "excerpt_anchors": {
-                "https://codes.ohio.gov/ohio-revised-code/section-5312.06": {
-                    "5312.06": {
-                        "checked_at": "2026-10-13T11:24:32-07:00",
+                    "5312.04": {
                         "version": 1,
-                        "token": "5312.06",
+                        "token": "5312.04",
                         "model": "claude-haiku-5",
-                        "at": "2026-10-13T10:56:49-07:00",
+                        "at": "2026-10-14T12:00:21-07:00",
                         "page_kind": "section_text",
-                        "version_note": "The page prints the current version, effective September 13, 2022 (amended by S.B. 61). The 2010 version is listed but not printed, so this text is the one in force on October 13, 2026.",
-                        "notes": "The page reproduces the full operative text of R.C. 5312.06 with navigation and footer matter around it.",
+                        "version_note": "Only one version is printed, effective September 10, 2010 (Senate Bill 187, 128th General Assembly), so it is the version in force on October 14, 2026.",
+                        "notes": "This is the codified Ohio Revised Code text of R.C. 5312.04, covering divisions (A) through (G).",
                         "status": "located",
-                        "start_quote": "Section 5312.06 | Powers and duties of owner's association.",
-                        "end_quote": "Necessary and proper for the government and operation of the owners association."
+                        "start_quote": "Section 5312.04 | Election of officers; powers; meetings.",
+                        "end_quote": "state and federal anti-discrimination laws is conferred on any aggrieved individual by the preceding sentence."
                     }
                 }
             }
@@ -1193,7 +1234,7 @@
             "citation": "Ohio Rev. Code \u00a7 5312.10",
             "url": "https://codes.ohio.gov/ohio-revised-code/section-5312.10|https://codes.ohio.gov/ohio-revised-code/chapter-5312",
             "last_verified": "2026-10-06T22:48:57-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-14T12:00:25-07:00",
             "last_verified_method": "ai",
             "content_hash": "16d9638a4921a2d10d61cd3bcb8252d480056bdfcd8509793473c9101a8559a8",
             "notes": "Found by reading the whole document at codes.ohio.gov.",
@@ -1230,28 +1271,32 @@
                         "excerpt_opening": "Section 5312.10 | Common expense liability. Ohio Revised Code / Title 53 Real Property / Chapter 5312 Ohio Planned Community Law Effective: September 10, 2010 Latest Legislation: Senate Bill 187 - 128th General Assembly PDF: Download Authenticated PDF (A)(1) In accordance with its declaration, all costs the owners association incurs in the administration, governance, and maintenance of a planned c",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 5312.10 addresses common expense liability and assessments: what costs are common expenses, how liability is allocated, annual assessment based on a budget, interest on past-due amounts, and limits on charging or increasing assessments. This covers the purpose of assessments, though it conta",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
-                        "baseline_accepted_from": "16d9638a4921a2d10d61cd3bcb8252d480056bdfcd8509793473c9101a8559a8"
+                        "last_change_check": "2026-10-14T12:00:25-07:00",
+                        "baseline_accepted_from": "16d9638a4921a2d10d61cd3bcb8252d480056bdfcd8509793473c9101a8559a8",
+                        "excerpt_url": "https://codes.ohio.gov/ohio-revised-code/section-5312.10"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-14T12:00:25-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "d890298045906f82b0a5d7737a1a2e012d141e4e3b148f33cdf0b995d55a40f8",
             "link_url_status": {
                 "https://codes.ohio.gov/ohio-revised-code/section-5312.10": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:24:33-07:00"
+                    "checked_at": "2026-10-14T12:00:26-07:00"
                 },
                 "https://codes.ohio.gov/ohio-revised-code/chapter-5312": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-03T15:20:21-07:00"
+                    "checked_at": "2026-10-14T12:00:36-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1289,6 +1334,20 @@
                         "status": "unverified",
                         "retry_after": "2027-01-11T10:16:50-08:00"
                     }
+                },
+                "https://codes.ohio.gov/ohio-revised-code/chapter-5312": {
+                    "5312.10": {
+                        "version": 1,
+                        "token": "5312.10",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-14T12:00:36-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version is printed (effective September 10, 2010, latest legislation Senate Bill 187, 128th General Assembly), so it is the version in force on October 14, 2026.",
+                        "notes": "The page is the codified Ohio Revised Code, and section 5312.10's operative text appears in full.",
+                        "status": "located",
+                        "start_quote": "Section 5312.10 | Common expense liability. Effective: September 10, 2010",
+                        "end_quote": "of section 5312.05 of the Revised Code to allow the increased amount."
+                    }
                 }
             }
         },
@@ -1296,7 +1355,7 @@
             "citation": "Ohio Rev. Code \u00a7 5312.11",
             "url": "https://codes.ohio.gov/ohio-revised-code/section-5312.11|https://codes.ohio.gov/ohio-revised-code/chapter-5312",
             "last_verified": "2026-10-06T22:48:57-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-14T12:00:36-07:00",
             "last_verified_method": "ai",
             "content_hash": "e398ce64bf8e9027fe3785003d3978b4425a3c2802d92e4c6ed5b2212c83aa3f",
             "notes": "Found by reading the whole document at codes.ohio.gov.",
@@ -1334,8 +1393,9 @@
                         "excerpt_opening": "Section 5312.11 | Individual lot assessments. Ohio Revised Code / Title 53 Real Property / Chapter 5312 Ohio Planned Community Law Effective: September 13, 2022 Latest Legislation: Senate Bill 61 - 134th General Assembly PDF: Download Authenticated PDF (A) An owners association may assess an individual lot for any of the following: (1) Enforcement assessments and individual assessments for utility",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 5312.11 covers individual lot assessments, including the purposes for which an association may assess and detailed written notice, hearing, and delivery requirements before imposing charges or enforcement assessments. This fits the topic of assessment purpose and notice requirements.",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
-                        "baseline_accepted_from": "e398ce64bf8e9027fe3785003d3978b4425a3c2802d92e4c6ed5b2212c83aa3f"
+                        "last_change_check": "2026-10-14T12:00:36-07:00",
+                        "baseline_accepted_from": "e398ce64bf8e9027fe3785003d3978b4425a3c2802d92e4c6ed5b2212c83aa3f",
+                        "excerpt_url": "https://codes.ohio.gov/ohio-revised-code/section-5312.11"
                     },
                     "candidates": []
                 },
@@ -1365,28 +1425,32 @@
                         "excerpt_opening": "Section 5312.11 | Individual lot assessments. Ohio Revised Code / Title 53 Real Property / Chapter 5312 Ohio Planned Community Law Effective: September 13, 2022 Latest Legislation: Senate Bill 61 - 134th General Assembly PDF: Download Authenticated PDF (A) An owners association may assess an individual lot for any of the following: (1) Enforcement assessments and individual assessments for utility",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 5312.11 requires written notice (violation description, amount, right to hearing, hearing request procedures, cure date) and a board hearing before imposing enforcement assessments or damage charges, which directly covers notice and hearing procedures before fines.",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
-                        "baseline_accepted_from": "e398ce64bf8e9027fe3785003d3978b4425a3c2802d92e4c6ed5b2212c83aa3f"
+                        "last_change_check": "2026-10-14T12:00:36-07:00",
+                        "baseline_accepted_from": "e398ce64bf8e9027fe3785003d3978b4425a3c2802d92e4c6ed5b2212c83aa3f",
+                        "excerpt_url": "https://codes.ohio.gov/ohio-revised-code/section-5312.11"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-14T12:00:36-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "60d14bcb0c96b9b3ba494b29b11ef700cf798d590068c58892e5def51e047f41",
             "link_url_status": {
                 "https://codes.ohio.gov/ohio-revised-code/section-5312.11": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:24:33-07:00"
+                    "checked_at": "2026-10-14T12:00:37-07:00"
                 },
                 "https://codes.ohio.gov/ohio-revised-code/chapter-5312": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-03T15:18:21-07:00"
+                    "checked_at": "2026-10-14T12:00:43-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1428,6 +1492,20 @@
                         "status": "unverified",
                         "retry_after": "2027-01-11T10:16:55-08:00"
                     }
+                },
+                "https://codes.ohio.gov/ohio-revised-code/chapter-5312": {
+                    "5312.11": {
+                        "version": 1,
+                        "token": "5312.11",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-14T12:00:43-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version is printed, effective September 13, 2022, with no competing version in force on October 14, 2026.",
+                        "notes": "This is the codified text of R.C. 5312.11 from the Ohio Revised Code site, so it is the law of record.",
+                        "status": "located",
+                        "start_quote": "Section 5312.11 | Individual lot assessments. Effective: September 13, 2022",
+                        "end_quote": "by personal delivery, by certified mail, return receipt requested, or by regular mail."
+                    }
                 }
             }
         },
@@ -1435,7 +1513,7 @@
             "citation": "Ohio Rev. Code \u00a7 5312.15",
             "url": "https://codes.ohio.gov/ohio-revised-code/section-5312.15|https://codes.ohio.gov/ohio-revised-code/chapter-5312",
             "last_verified": "2026-10-06T22:48:57-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-14T12:00:44-07:00",
             "last_verified_method": "ai",
             "content_hash": "a2ef79e7f7123f4a23782f53fb10448253d2e901738ddfdc147208e3d1335bf9",
             "notes": "Found by reading the whole document at codes.ohio.gov.",
@@ -1472,28 +1550,32 @@
                         "excerpt_opening": "Section 5312.15 | Construction of chapter. Ohio Revised Code / Title 53 Real Property / Chapter 5312 Ohio Planned Community Law Effective: September 10, 2010 Latest Legislation: Senate Bill 187 - 128th General Assembly PDF: Download Authenticated PDF This chapter shall be construed to establish a uniform framework for the operation and management of planned communities in this state and to supplem",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 5312.15 sets the priority between the statute and governing documents. The chapter supplements governing documents, a specific conflict is resolved in favor of the governing document, and the chapter controls where the document is silent. This directly addresses the governing hierarchy, thou",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
-                        "baseline_accepted_from": "a2ef79e7f7123f4a23782f53fb10448253d2e901738ddfdc147208e3d1335bf9"
+                        "last_change_check": "2026-10-14T12:00:44-07:00",
+                        "baseline_accepted_from": "a2ef79e7f7123f4a23782f53fb10448253d2e901738ddfdc147208e3d1335bf9",
+                        "excerpt_url": "https://codes.ohio.gov/ohio-revised-code/section-5312.15"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-14T12:00:44-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "4cd825a55cba45bc2c0f1be5325773a5d926a9ac092f04f398ae9c41dd7e8398",
             "link_url_status": {
                 "https://codes.ohio.gov/ohio-revised-code/section-5312.15": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:24:33-07:00"
+                    "checked_at": "2026-10-14T12:00:44-07:00"
                 },
                 "https://codes.ohio.gov/ohio-revised-code/chapter-5312": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-03T15:20:22-07:00"
+                    "checked_at": "2026-10-14T12:00:50-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1531,6 +1613,19 @@
                         "status": "unverified",
                         "retry_after": "2027-01-11T10:17:01-08:00"
                     }
+                },
+                "https://codes.ohio.gov/ohio-revised-code/chapter-5312": {
+                    "5312.15": {
+                        "version": 1,
+                        "token": "5312.15",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-14T12:00:50-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "The page prints a single version of section 5312.15, effective September 10, 2010, with no later amendment shown.",
+                        "notes": "The page is the codified Ohio Revised Code, and the section's operative text appears under its heading; the quotes start at the operative text rather than the heading line.",
+                        "status": "unverified",
+                        "retry_after": "2027-01-12T11:00:45-08:00"
+                    }
                 }
             }
         },
@@ -1538,7 +1633,7 @@
             "citation": "Ohio Rev. Code \u00a7 5312.02(B)(8) (Ohio Planned Community Law)",
             "url": "https://codes.ohio.gov/ohio-revised-code/section-5312.02|https://codes.ohio.gov/ohio-revised-code/chapter-5312",
             "last_verified": "2026-10-06T22:48:57-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-14T12:00:50-07:00",
             "last_verified_method": "ai",
             "content_hash": "fbf56f8dacd1c860210c9f1d46e212179d0434cc553c231849bd7cc72772c555",
             "notes": "Ohio sets no statutory advance-notice period or delivery method for board meetings. For planned communities, \u00a7 5312.02(B)(8) only requires the declaration and bylaws to provide for the time and place of meetings and the manner of calling, giving notice of, and conducting them. The official chapter page adds that notice may be sent by email if the association has the owner's prior written authorization. The notice period itself is left to the bylaws. \u00a7 5312.04(D) allows board meetings by electronic or telephonic means. \u00a7 5312.04(F) bars owners other than directors from attending or participating in board meetings unless the board expressly authorizes it. For condominiums, the retrieved current \u00a7 5311.08(A)(4) also sets no notice period. The only statutory notice-and-agenda text I found, a 5-day notice in H.B. 574, comes from a bill and is not codified law. Third-party guides claiming a 10-day statutory notice for board meetings are not supported by the statute text I retrieved. I could not retrieve a codes.ohio.gov page for \u00a7 5312.02 alone; the official chapter page displays it, and the Justia page is the 2021 version of the section.",
@@ -1577,15 +1672,16 @@
                         "excerpt_opening": "Section 5312.02 | Applicability of chapter; establishment of planned community. Ohio Revised Code / Title 53 Real Property / Chapter 5312 Ohio Planned Community Law Effective: September 13, 2022 Latest Legislation: Senate Bill 61 - 134th General Assembly PDF: Download Authenticated PDF (A) Any planned community in this state is subject to this chapter. No person shall establish a planned community",
                         "topic_match": "no",
                         "topic_match_reason": "The fetched text of \u00a7 5312.02 lists items the bylaws must cover (board election, size, terms, powers, removal, manager, amendment), but the text shown stops at (B)(7) and contains nothing on board meeting notice periods or delivery methods. The cited (B)(8) is not in the fetched text, so it cannot b",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-14T12:00:50-07:00",
                         "baseline_accepted_from": "fbf56f8dacd1c860210c9f1d46e212179d0434cc553c231849bd7cc72772c555",
-                        "excerpt_method": "ai_reader_v1",
+                        "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
-                            "at": "2026-10-13T10:32:08-07:00",
-                            "from_method": "code",
-                            "to_method": "ai_reader_v1",
-                            "previous_content_hash": "ab42d7d8c84e5cd2b0517b43bafa26004743a0e2cbdeb3672b7f7a2e4a824cb1"
-                        }
+                            "at": "2026-10-14T12:00:50-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "a105085f3286938d0e28fba1a7f94513e36232f1719b66f4931b274c21b00f62"
+                        },
+                        "excerpt_url": "https://codes.ohio.gov/ohio-revised-code/section-5312.02"
                     },
                     "candidates": [
                         {
@@ -1600,20 +1696,23 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-14T12:00:50-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "a105085f3286938d0e28fba1a7f94513e36232f1719b66f4931b274c21b00f62",
             "link_url_status": {
                 "https://codes.ohio.gov/ohio-revised-code/section-5312.02": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:24:34-07:00"
+                    "checked_at": "2026-10-14T12:00:50-07:00"
                 },
                 "https://codes.ohio.gov/ohio-revised-code/chapter-5312": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-03T15:18:22-07:00"
+                    "checked_at": "2026-10-14T12:00:55-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1641,7 +1740,7 @@
             "excerpt_anchors": {
                 "https://codes.ohio.gov/ohio-revised-code/section-5312.02": {
                     "5312.02": {
-                        "checked_at": "2026-10-13T11:24:34-07:00",
+                        "checked_at": "2026-10-14T12:00:50-07:00",
                         "version": 1,
                         "token": "5312.02",
                         "model": "claude-haiku-5",
@@ -1653,6 +1752,20 @@
                         "start_quote": "Section 5312.02 | Applicability of chapter; establishment of planned community.",
                         "end_quote": "are filed and recorded under division (D)(1), (2), or (3) of this section."
                     }
+                },
+                "https://codes.ohio.gov/ohio-revised-code/chapter-5312": {
+                    "5312.02": {
+                        "version": 1,
+                        "token": "5312.02",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-14T12:00:55-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 5312.02 is printed, effective September 13, 2022, and it includes division (B)(8) on meeting notice by electronic mail.",
+                        "notes": "This is the codified Ohio Revised Code text of \u00a7 5312.02, and the cited division (B)(8) appears in it.",
+                        "status": "located",
+                        "start_quote": "Section 5312.02 | Applicability of chapter; establishment of planned community.",
+                        "end_quote": "filed and recorded under division (D)(1), (2), or (3) of this section."
+                    }
                 }
             }
         },
@@ -1660,7 +1773,7 @@
             "citation": "Ohio Revised Code \u00a7 5311.26 (Written statement of material circumstances or features affecting condominium development), division (K)",
             "url": "https://codes.ohio.gov/ohio-revised-code/section-5311.26",
             "last_verified": "2026-10-06T22:48:57-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-14T12:00:55-07:00",
             "last_verified_method": "ai",
             "content_hash": "fa0db378242381c947d53087637a8f233488037bbaa79b2a6c7e034681639f47",
             "notes": "Partial fit only. Section 5311.26 bars a developer or agent from selling or offering a residential condominium unit unless the buyer first gets a disclosure statement. Division (K) of that statement must cover the existence or requirement for a reserve fund for repair or replacement of common-element components. It does not require disclosure of reserve balances, a reserve study, or replacement costs. It applies to developer sales only, not resales, and it covers condominiums only. I found no Ohio resale package or reserve-balance disclosure for condominiums or planned communities (Chapter 5312). The closest related duty is R.C. 5311.081(A)(1) (condominiums) and 5312.06 (planned communities). These require the board to adopt an annual budget that includes adequate reserves, unless the declaration or bylaws limit the board's power to raise assessments or a majority of owners waive the reserve requirement annually. They do not require disclosure of reserves to members or buyers. I saw the 5311.26 division (K) text only in the 2004 authenticated PDF excerpt; the codes.ohio.gov HTML snippet was truncated before (K). I did not retrieve the 5312.06 page, so what I say about it comes from secondary sources.",
@@ -1698,14 +1811,15 @@
                         "excerpt_opening": "Section 5311.26 | Written statement of material circumstances or features affecting condominium development. Ohio Revised Code / Title 53 Real Property / Chapter 5311 Condominium Property Effective: July 20, 2004 Latest Legislation: House Bill 135 - 125th General Assembly PDF: Download Authenticated PDF Except as provided in section 5311.24 of the Revised Code, no developer or agent, directly or i",
                         "topic_match": "uncertain",
                         "topic_match_reason": "The fetched text is the start of ORC 5311.26, a developer disclosure statement for condominium sales to prospective purchasers. It is cut off at division (B), so division (K) is not visible. The section may include reserve-related disclosures, but the excerpt does not confirm this.",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-14T12:00:55-07:00",
                         "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
                             "at": "2026-10-13T11:21:32-07:00",
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "8c95cd801ad74f9e138151f53a0302dec369359015b45f650193401507083fd9"
-                        }
+                        },
+                        "excerpt_url": "https://codes.ohio.gov/ohio-revised-code/section-5311.26"
                     },
                     "candidates": [
                         {
@@ -1720,15 +1834,18 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-14T12:00:55-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "b3cd1572216d43c61704695c7d75c2b859e74a59d85ac36158e5491f2236d6da",
             "link_url_status": {
                 "https://codes.ohio.gov/ohio-revised-code/section-5311.26": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:24:34-07:00"
+                    "checked_at": "2026-10-14T12:00:56-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1751,7 +1868,7 @@
             "excerpt_anchors": {
                 "https://codes.ohio.gov/ohio-revised-code/section-5311.26": {
                     "5311.26": {
-                        "checked_at": "2026-10-13T11:24:34-07:00",
+                        "checked_at": "2026-10-14T12:00:56-07:00",
                         "version": 1,
                         "token": "5311.26",
                         "model": "claude-haiku-5",
@@ -1770,7 +1887,7 @@
             "citation": "Ohio Rev. Code \u00a7 5311.08(B)(6) (Unit owners association; bylaws must state by whom and the procedure by which administrative rules governing operation and use of the condominium property may be adopted and amended)",
             "url": "https://codes.ohio.gov/ohio-revised-code/section-5311.08",
             "last_verified": "2026-10-06T22:48:57-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-14T12:00:56-07:00",
             "last_verified_method": "ai",
             "content_hash": "1f1fa8fb79168e010b494da08065115e20c08e0e56994c92fe36d62e60d6771b",
             "notes": "The retrieved page for 5311.08 requires condominium bylaws to set out who may adopt and amend administrative rules and the procedure for doing so. I found no statutory notice period, comment period, or owner-petition step for rule changes in the pages I retrieved. The detailed procedure is left to each association's bylaws, so the section covers only part of the topic. It applies to condominiums. The planned community chapter (5312) lists the contents of bylaws (see 5312.03 in the search results), including the method of amending the declaration and bylaws. I did not retrieve a 5312 page that sets a specific procedure for adopting or amending rules. Planned community boards may adopt and enforce rules under 5312.06 (not retrieved in full). I did not open the full text of 5311.08 and relied on the search-result excerpt of the official page.",
@@ -1808,7 +1925,8 @@
                         "excerpt_opening": "Section 5311.08 | Unit owners association. Ohio Revised Code / Title 53 Real Property / Chapter 5311 Condominium Property Effective: September 13, 2022 Latest Legislation: Senate Bill 61 - 134th General Assembly PDF: Download Authenticated PDF (A)(1) Every condominium property shall be administered by a unit owners association. All power and authority of the unit owners association shall be exerci",
                         "topic_match": "uncertain",
                         "topic_match_reason": "",
-                        "last_change_check": "2026-10-13T11:21:32-07:00"
+                        "last_change_check": "2026-10-14T12:00:56-07:00",
+                        "excerpt_url": "https://codes.ohio.gov/ohio-revised-code/section-5311.08"
                     },
                     "candidates": [
                         {
@@ -1823,15 +1941,18 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-14T12:00:56-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "1f1fa8fb79168e010b494da08065115e20c08e0e56994c92fe36d62e60d6771b",
             "link_url_status": {
                 "https://codes.ohio.gov/ohio-revised-code/section-5311.08": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:24:35-07:00"
+                    "checked_at": "2026-10-14T12:00:56-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1871,7 +1992,7 @@
             "citation": "Ohio Revised Code \u00a7 1702.30(B) (Authority of directors)",
             "url": "https://codes.ohio.gov/ohio-revised-code/section-1702.30|https://codes.ohio.gov/ohio-revised-code/chapter-1702",
             "last_verified": "2026-10-06T22:48:57-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-14T12:00:56-07:00",
             "last_verified_method": "ai",
             "content_hash": "a646777ca4f43c0aa4fd1deef68b3999eb1ad5beddb9f6d0e48269c7ce705fb5",
             "notes": "Division (B) requires a director to act in good faith, in a manner the director reasonably believes is in or not opposed to the corporation's best interests, and with the care an ordinarily prudent person in a like position would use under similar circumstances. Division (C) permits reliance on reports from officers, counsel and committees. Division (D)(1) says a director is not found to have violated these duties unless the violation is proved by clear and convincing evidence. This applies to Ohio nonprofit corporations under Chapter 1702, which includes incorporated HOAs. It does not cover unincorporated associations. The page text I retrieved from codes.ohio.gov was a partial excerpt, and the full division (B) wording came from the official PDF of the version effective Oct. 24, 2024. I did not check whether a later amendment exists.",
@@ -1908,8 +2029,9 @@
                         "excerpt_opening": "Section 1702.30 | Authority of directors. Ohio Revised Code / Title 17 Corporations-Partnerships / Chapter 1702 Nonprofit Corporation Law Effective: October 24, 2024 Latest Legislation: House Bill 301 - 135th General Assembly PDF: Download Authenticated PDF (A) Except where the law, the articles, or the regulations require that action be otherwise authorized or taken, all of the authority of a cor",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 1702.30(B) states the director standard of care: good faith, reasonable belief in the corporation's best interests, and the care of an ordinarily prudent person in a like position under similar circumstances. This is the duty of care standard for directors of Ohio nonprofit corporations, inc",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
-                        "baseline_accepted_from": "a646777ca4f43c0aa4fd1deef68b3999eb1ad5beddb9f6d0e48269c7ce705fb5"
+                        "last_change_check": "2026-10-14T12:00:56-07:00",
+                        "baseline_accepted_from": "a646777ca4f43c0aa4fd1deef68b3999eb1ad5beddb9f6d0e48269c7ce705fb5",
+                        "excerpt_url": "https://codes.ohio.gov/ohio-revised-code/section-1702.30"
                     },
                     "candidates": [
                         {
@@ -1938,20 +2060,23 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-14T12:00:56-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "f748bb8277de9b1a4ad50e506e4e9c5e97edfdbede7d730dea789b02c1095497",
             "link_url_status": {
                 "https://codes.ohio.gov/ohio-revised-code/section-1702.30": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:24:35-07:00"
+                    "checked_at": "2026-10-14T12:00:57-07:00"
                 },
                 "https://codes.ohio.gov/ohio-revised-code/chapter-1702": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-03T15:18:23-07:00"
+                    "checked_at": "2026-10-14T12:01:03-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1992,6 +2117,20 @@
                         "status": "unverified",
                         "retry_after": "2027-01-11T10:17:12-08:00"
                     }
+                },
+                "https://codes.ohio.gov/ohio-revised-code/chapter-1702": {
+                    "1702.30": {
+                        "version": 1,
+                        "token": "1702.30",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-14T12:01:03-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version is printed, effective October 24, 2024, which is the version in force on October 14, 2026.",
+                        "notes": "This is the codified text of R.C. 1702.30, with the full operative divisions (A) through (G) shown before the next section heading.",
+                        "status": "located",
+                        "start_quote": "Section 1702.30 | Authority of directors. Effective: October 24, 2024",
+                        "end_quote": "acts in any capacity other than in the capacity as a director."
+                    }
                 }
             }
         },
@@ -1999,7 +2138,7 @@
             "citation": "Ohio Revised Code \u00a7 1702.11",
             "url": "https://codes.ohio.gov/ohio-revised-code/section-1702.11|https://codes.ohio.gov/ohio-revised-code/chapter-1702",
             "last_verified": "2026-10-06T22:48:57-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-14T12:01:03-07:00",
             "last_verified_method": "ai",
             "content_hash": "1efe8f26d354d639bcfc5192ec3a9884f07712876e4bb867c6af0483b8e61204",
             "notes": "Found by reading the whole document at codes.ohio.gov.",
@@ -2036,28 +2175,32 @@
                         "excerpt_opening": "Section 1702.11 | Contents of regulations. Ohio Revised Code / Title 17 Corporations-Partnerships / Chapter 1702 Nonprofit Corporation Law Effective: March 29, 2007 Latest Legislation: House Bill 699 - 126th General Assembly PDF: Download Authenticated PDF (A) Without limiting the generality of such authority, the regulations, whether designated a constitution or rules, or by some other term, may ",
                         "topic_match": "yes",
                         "topic_match_reason": "ORC 1702.11 lists what a nonprofit corporation's regulations may contain, including quorum requirements for member meetings (A)(1) and director meetings (A)(7), member voting manner (A)(4), and director election matters (A)(6). It also addresses quorum for amending regulations (B). This directly cov",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
-                        "baseline_accepted_from": "1efe8f26d354d639bcfc5192ec3a9884f07712876e4bb867c6af0483b8e61204"
+                        "last_change_check": "2026-10-14T12:01:03-07:00",
+                        "baseline_accepted_from": "1efe8f26d354d639bcfc5192ec3a9884f07712876e4bb867c6af0483b8e61204",
+                        "excerpt_url": "https://codes.ohio.gov/ohio-revised-code/section-1702.11"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-14T12:01:03-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "375ea1c4d03565022c9a08f048b24e4cb1e4e3edd3c5956bf33bc6cdef17b621",
             "link_url_status": {
                 "https://codes.ohio.gov/ohio-revised-code/section-1702.11": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:24:36-07:00"
+                    "checked_at": "2026-10-14T12:01:03-07:00"
                 },
                 "https://codes.ohio.gov/ohio-revised-code/chapter-1702": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T19:17:23-07:00"
+                    "checked_at": "2026-10-14T12:01:13-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2095,6 +2238,19 @@
                         "status": "unverified",
                         "retry_after": "2027-01-11T10:17:18-08:00"
                     }
+                },
+                "https://codes.ohio.gov/ohio-revised-code/chapter-1702": {
+                    "1702.11": {
+                        "version": 1,
+                        "token": "1702.11",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-14T12:01:13-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of 1702.11 is printed (effective March 29, 2007), so it is the version in force on October 14, 2026.",
+                        "notes": "The page is the codified Ohio Revised Code, and the quotes start at subsection (A) because the heading and metadata are separated by line breaks.",
+                        "status": "unverified",
+                        "retry_after": "2027-01-12T11:01:04-08:00"
+                    }
                 }
             }
         },
@@ -2102,7 +2258,7 @@
             "citation": "Ohio Revised Code \u00a7 1702.22",
             "url": "https://codes.ohio.gov/ohio-revised-code/section-1702.22|https://codes.ohio.gov/ohio-revised-code/chapter-1702",
             "last_verified": "2026-10-06T22:48:57-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-14T12:01:13-07:00",
             "last_verified_method": "ai",
             "content_hash": "5c8a36ce71269c5cc682b6b9349d765d9ae59bf9e0367ab0a56894fe5e4ba526",
             "notes": "Found by reading the whole document at codes.ohio.gov.",
@@ -2139,35 +2295,39 @@
                         "excerpt_opening": "Section 1702.22 | Quorum of voting members. Ohio Revised Code / Title 17 Corporations-Partnerships / Chapter 1702 Nonprofit Corporation Law Effective: March 29, 2007 Latest Legislation: House Bill 699 - 126th General Assembly PDF: Download Authenticated PDF Unless the articles or the regulations otherwise provide: (A)(1) The voting members present in person, by the use of authorized communications",
                         "topic_match": "yes",
                         "topic_match_reason": "ORC 1702.22 sets quorum for meetings of voting members of a nonprofit corporation (which covers HOAs) and the vote needed to act, which covers owner votes and director elections, unless the articles or regulations provide otherwise.",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-14T12:01:13-07:00",
                         "baseline_accepted_from": "5c8a36ce71269c5cc682b6b9349d765d9ae59bf9e0367ab0a56894fe5e4ba526",
-                        "excerpt_method": "ai_reader_v1",
+                        "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
-                            "at": "2026-10-13T11:09:26-07:00",
-                            "from_method": "code",
-                            "to_method": "ai_reader_v1",
-                            "previous_content_hash": "5b2db7974047417f4c33216a3f5c10bae9bed3dac1083f28fb8a29c99953714b"
-                        }
+                            "at": "2026-10-14T12:01:13-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "ae5191b4e607d988ba118008abe18cb21d323fd1cb7c7d588a00372c6effb543"
+                        },
+                        "excerpt_url": "https://codes.ohio.gov/ohio-revised-code/section-1702.22"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-14T12:01:13-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "ae5191b4e607d988ba118008abe18cb21d323fd1cb7c7d588a00372c6effb543",
             "link_url_status": {
                 "https://codes.ohio.gov/ohio-revised-code/section-1702.22": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:24:36-07:00"
+                    "checked_at": "2026-10-14T12:01:13-07:00"
                 },
                 "https://codes.ohio.gov/ohio-revised-code/chapter-1702": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T19:17:24-07:00"
+                    "checked_at": "2026-10-14T12:01:22-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2195,7 +2355,7 @@
             "excerpt_anchors": {
                 "https://codes.ohio.gov/ohio-revised-code/section-1702.22": {
                     "1702.22": {
-                        "checked_at": "2026-10-13T11:24:36-07:00",
+                        "checked_at": "2026-10-14T12:01:13-07:00",
                         "version": 1,
                         "token": "1702.22",
                         "model": "claude-haiku-5",
@@ -2207,6 +2367,19 @@
                         "start_quote": "Section 1702.22 | Quorum of voting members.",
                         "end_quote": "whether or not a quorum is present, may adjourn the meeting from time to time."
                     }
+                },
+                "https://codes.ohio.gov/ohio-revised-code/chapter-1702": {
+                    "1702.22": {
+                        "version": 1,
+                        "token": "1702.22",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-14T12:01:22-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version appears, effective March 29, 2007 (House Bill 699, 126th General Assembly).",
+                        "notes": "The page is a multi-section Chapter 1702 listing; 1702.22's text sits between its heading and the 1702.23 heading, and the quotes cover that body.",
+                        "status": "unverified",
+                        "retry_after": "2027-01-12T11:01:14-08:00"
+                    }
                 }
             }
         },
@@ -2214,7 +2387,7 @@
             "citation": "Ohio Revised Code \u00a7 1702.30",
             "url": "https://codes.ohio.gov/ohio-revised-code/section-1702.30|https://codes.ohio.gov/ohio-revised-code/chapter-1702",
             "last_verified": "2026-10-06T22:48:57-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-14T12:01:22-07:00",
             "last_verified_method": "ai",
             "content_hash": "a646777ca4f43c0aa4fd1deef68b3999eb1ad5beddb9f6d0e48269c7ce705fb5",
             "notes": "Found by reading the whole document at codes.ohio.gov.",
@@ -2252,8 +2425,9 @@
                         "excerpt_opening": "Section 1702.30 | Authority of directors. Ohio Revised Code / Title 17 Corporations-Partnerships / Chapter 1702 Nonprofit Corporation Law Effective: October 24, 2024 Latest Legislation: House Bill 301 - 135th General Assembly PDF: Download Authenticated PDF (A) Except where the law, the articles, or the regulations require that action be otherwise authorized or taken, all of the authority of a cor",
                         "topic_match": "yes",
                         "topic_match_reason": "ORC 1702.30 sets the director standard of conduct (good faith, reasonable belief in corporation's best interests, ordinary prudence), allows reliance on officers, counsel and committees, and limits liability to clear and convincing proof of deliberate intent or reckless disregard. These are the busi",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
-                        "baseline_accepted_from": "a646777ca4f43c0aa4fd1deef68b3999eb1ad5beddb9f6d0e48269c7ce705fb5"
+                        "last_change_check": "2026-10-14T12:01:22-07:00",
+                        "baseline_accepted_from": "a646777ca4f43c0aa4fd1deef68b3999eb1ad5beddb9f6d0e48269c7ce705fb5",
+                        "excerpt_url": "https://codes.ohio.gov/ohio-revised-code/section-1702.30"
                     },
                     "candidates": []
                 },
@@ -2283,28 +2457,32 @@
                         "excerpt_opening": "Section 1702.30 | Authority of directors. Ohio Revised Code / Title 17 Corporations-Partnerships / Chapter 1702 Nonprofit Corporation Law Effective: October 24, 2024 Latest Legislation: House Bill 301 - 135th General Assembly PDF: Download Authenticated PDF (A) Except where the law, the articles, or the regulations require that action be otherwise authorized or taken, all of the authority of a cor",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 1702.30 sets the director standard of care (good faith, ordinarily prudent person) and addresses reliance on information, reports, and experts, and bars reliance where the director knows it is unwarranted. This directly covers duties of informed decision-making and reasonable inquiry, althou",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
-                        "baseline_accepted_from": "a646777ca4f43c0aa4fd1deef68b3999eb1ad5beddb9f6d0e48269c7ce705fb5"
+                        "last_change_check": "2026-10-14T12:01:22-07:00",
+                        "baseline_accepted_from": "a646777ca4f43c0aa4fd1deef68b3999eb1ad5beddb9f6d0e48269c7ce705fb5",
+                        "excerpt_url": "https://codes.ohio.gov/ohio-revised-code/section-1702.30"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-14T12:01:22-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "f748bb8277de9b1a4ad50e506e4e9c5e97edfdbede7d730dea789b02c1095497",
             "link_url_status": {
                 "https://codes.ohio.gov/ohio-revised-code/section-1702.30": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:24:36-07:00"
+                    "checked_at": "2026-10-14T12:01:23-07:00"
                 },
                 "https://codes.ohio.gov/ohio-revised-code/chapter-1702": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T19:17:24-07:00"
+                    "checked_at": "2026-10-14T12:01:31-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2346,6 +2524,19 @@
                         "status": "unverified",
                         "retry_after": "2027-01-11T10:17:26-08:00"
                     }
+                },
+                "https://codes.ohio.gov/ohio-revised-code/chapter-1702": {
+                    "1702.30": {
+                        "version": 1,
+                        "token": "1702.30",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-14T12:01:31-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "The page shows only one version of \u00a7 1702.30, effective October 24, 2024, which is the version in force on October 14, 2026.",
+                        "notes": "The page is the codified text of R.C. 1702.30 (Authority of directors), with its heading and history metadata; the quotes start at the operative text (A) rather than the heading.",
+                        "status": "unverified",
+                        "retry_after": "2027-01-12T11:01:23-08:00"
+                    }
                 }
             }
         },
@@ -2353,7 +2544,7 @@
             "citation": "Ohio Revised Code \u00a7 1702.341",
             "url": "https://codes.ohio.gov/ohio-revised-code/section-1702.341|https://codes.ohio.gov/ohio-revised-code/chapter-1702",
             "last_verified": "2026-10-06T22:48:57-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-14T12:01:31-07:00",
             "last_verified_method": "ai",
             "content_hash": "2d06f0b58f40a9cae3b704404f4a35594655e1da2d8a70d2dff49c0585984058",
             "notes": "Found by reading the whole document at codes.ohio.gov.",
@@ -2391,8 +2582,9 @@
                         "excerpt_opening": "Section 1702.341 | Officers - fiduciary duties. Ohio Revised Code / Title 17 Corporations-Partnerships / Chapter 1702 Nonprofit Corporation Law Effective: October 24, 2024 Latest Legislation: House Bill 301 - 135th General Assembly PDF: Download Authenticated PDF (A) Unless the articles, the regulations, or a written agreement with an officer establishes additional fiduciary duties, the only fiduc",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 1702.341 sets out officers' fiduciary duties of good faith and prudent care, reliance on information from others, a clear-and-convincing-evidence standard, and limits on liability to deliberate intent or reckless disregard. These are the business judgment-type protections and their exception",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
-                        "baseline_accepted_from": "2d06f0b58f40a9cae3b704404f4a35594655e1da2d8a70d2dff49c0585984058"
+                        "last_change_check": "2026-10-14T12:01:31-07:00",
+                        "baseline_accepted_from": "2d06f0b58f40a9cae3b704404f4a35594655e1da2d8a70d2dff49c0585984058",
+                        "excerpt_url": "https://codes.ohio.gov/ohio-revised-code/section-1702.341"
                     },
                     "candidates": []
                 },
@@ -2422,28 +2614,32 @@
                         "excerpt_opening": "Section 1702.341 | Officers - fiduciary duties. Ohio Revised Code / Title 17 Corporations-Partnerships / Chapter 1702 Nonprofit Corporation Law Effective: October 24, 2024 Latest Legislation: House Bill 301 - 135th General Assembly PDF: Download Authenticated PDF (A) Unless the articles, the regulations, or a written agreement with an officer establishes additional fiduciary duties, the only fiduc",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 1702.341 sets officers' fiduciary duties of good faith and ordinary prudent-person care, and addresses reliance on information, reports, and expert opinions. This covers informed decision-making and due diligence, though it applies to officers rather than directors and does not use the word ",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
-                        "baseline_accepted_from": "2d06f0b58f40a9cae3b704404f4a35594655e1da2d8a70d2dff49c0585984058"
+                        "last_change_check": "2026-10-14T12:01:31-07:00",
+                        "baseline_accepted_from": "2d06f0b58f40a9cae3b704404f4a35594655e1da2d8a70d2dff49c0585984058",
+                        "excerpt_url": "https://codes.ohio.gov/ohio-revised-code/section-1702.341"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-14T12:01:31-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "b635253a2b36fd561fc2bea458856f543d5ac8724f2c718beb5540c4f37e191b",
             "link_url_status": {
                 "https://codes.ohio.gov/ohio-revised-code/section-1702.341": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:24:36-07:00"
+                    "checked_at": "2026-10-14T12:01:32-07:00"
                 },
                 "https://codes.ohio.gov/ohio-revised-code/chapter-1702": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T19:17:25-07:00"
+                    "checked_at": "2026-10-14T12:01:37-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2485,6 +2681,19 @@
                         "status": "unverified",
                         "retry_after": "2027-01-11T10:17:32-08:00"
                     }
+                },
+                "https://codes.ohio.gov/ohio-revised-code/chapter-1702": {
+                    "1702.341": {
+                        "version": 1,
+                        "token": "1702.341",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-14T12:01:37-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version is printed, effective October 24, 2024, which is in force on October 14, 2026.",
+                        "notes": "The page is codified Ohio law, and the quotes are taken from the operative text of Section 1702.341 (Officers - fiduciary duties).",
+                        "status": "unverified",
+                        "retry_after": "2027-01-12T11:01:32-08:00"
+                    }
                 }
             }
         },
@@ -2492,7 +2701,7 @@
             "citation": "Ohio Revised Code \u00a7 1702.301",
             "url": "https://codes.ohio.gov/ohio-revised-code/section-1702.301|https://codes.ohio.gov/ohio-revised-code/chapter-1702",
             "last_verified": "2026-10-06T22:48:57-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-14T12:01:37-07:00",
             "last_verified_method": "ai",
             "content_hash": "a679a11c38026957c4edf4500a60eb177446142b0662a8227ef623f984701ab1",
             "notes": "Found by reading the whole document at codes.ohio.gov.",
@@ -2525,39 +2734,43 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 3458,
-                        "excerpt_opening": "Section 1702.301 | Interest of director or officer in contract. Ohio Revised Code / Title 17 Corporations-Partnerships / Chapter 1702 Nonprofit Corporation Law Effective: April 10, 2001 Latest Legislation: House Bill 597 - 123rd General Assembly PDF: Download Authenticated PDF (A) Unless otherwise provided in the articles or the regulations:(1) No contract, action, or transaction is void or voidab",
+                        "excerpt_chars": 3467,
+                        "excerpt_opening": "Section 1702.301 | Interest of director or officer in contract. Ohio Revised Code / Title 17 Corporations-Partnerships / Chapter 1702 Nonprofit Corporation Law Effective: April 10, 2001 Latest Legislation: House Bill 597 - 123rd General Assembly PDF: Download Authenticated PDF (A) Unless otherwise provided in the articles or the regulations: (1) No contract, action, or transaction is void or voida",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 1702.301 governs contracts and transactions in which a director or officer has an interest, setting disclosure, disinterested approval, and fairness requirements. This directly addresses conflict-of-interest and self-dealing treatment.",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-14T12:01:37-07:00",
                         "baseline_accepted_from": "a679a11c38026957c4edf4500a60eb177446142b0662a8227ef623f984701ab1",
-                        "excerpt_method": "ai_reader_v1",
+                        "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
-                            "at": "2026-10-13T10:32:08-07:00",
-                            "from_method": "code",
-                            "to_method": "ai_reader_v1",
-                            "previous_content_hash": "4a6f93668c8a21a5247b369aa392479d6e8c12b23b61b44072c1d159ccb8730e"
-                        }
+                            "at": "2026-10-14T12:01:37-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "e374ea10b44ca839228110d8a1216dc948791d38fc1b64fb5c11c456ec2a78a5"
+                        },
+                        "excerpt_url": "https://codes.ohio.gov/ohio-revised-code/section-1702.301"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-14T12:01:37-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "e374ea10b44ca839228110d8a1216dc948791d38fc1b64fb5c11c456ec2a78a5",
             "link_url_status": {
                 "https://codes.ohio.gov/ohio-revised-code/section-1702.301": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:24:37-07:00"
+                    "checked_at": "2026-10-14T12:01:37-07:00"
                 },
                 "https://codes.ohio.gov/ohio-revised-code/chapter-1702": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T19:17:26-07:00"
+                    "checked_at": "2026-10-14T12:01:44-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2585,7 +2798,7 @@
             "excerpt_anchors": {
                 "https://codes.ohio.gov/ohio-revised-code/section-1702.301": {
                     "1702.301": {
-                        "checked_at": "2026-10-13T11:24:37-07:00",
+                        "checked_at": "2026-10-14T12:01:37-07:00",
                         "version": 1,
                         "token": "1702.301",
                         "model": "claude-haiku-5",
@@ -2597,8 +2810,107 @@
                         "start_quote": "Section 1702.301 | Interest of director or officer in contract.",
                         "end_quote": "means a resolution that is adopted by the directors or a committee of the directors."
                     }
+                },
+                "https://codes.ohio.gov/ohio-revised-code/chapter-1702": {
+                    "1702.301": {
+                        "version": 1,
+                        "token": "1702.301",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-14T12:01:44-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version is printed (effective April 10, 2001), so it is the version in force on October 14, 2026.",
+                        "notes": "The page prints the codified text of R.C. 1702.301 under its heading, followed by the next section's heading (1702.31).",
+                        "status": "located",
+                        "start_quote": "Section 1702.301 | Interest of director or officer in contract.",
+                        "end_quote": "means a resolution that is adopted by the directors or a committee of the directors."
+                    }
                 }
             }
+        },
+        {
+            "citation": "Ohio Rev. Code \u00a7 5312.06",
+            "url": "https://codes.ohio.gov/ohio-revised-code/section-5312.06",
+            "last_verified": "2026-10-14T12:01:50-07:00",
+            "last_change_check": "2026-10-14T12:01:50-07:00",
+            "last_verified_method": "",
+            "content_hash": "5b0dc9ff4f3007fda4243bd82bd8f44793b99e7444f9e471b2069bb1ab864aa5",
+            "notes": "Narrowed on 2026-10-14 from: Ohio Rev. Code \u00a7 5312.06 (Ohio Planned Community Law) \u2013 Powers and duties of owner's association \u2014 Retrieved page (effective Sept. 13, 2022) requires the board to adopt an annual budget with reserves adequate to repair and replace major capital items without special assessments. Owners holding a majority of the voting power may waive the reserve requirement in writing each year. The snippets I retrieved showed no Ohio provision that sets a special assessment procedure, a cap, or a member-vote trigger for planned communities. Any such rules would come from the declaration or bylaws. I did not retrieve 5312.10 (common expense liability), which may also bear on assessments. For condominiums, the closest provision is \u00a7 5311.081 (https://codes.ohio.gov/ohio-revised-code/section-5311.081). It has a similar reserve rule, but reserves are not required when the declaration or bylaws limit the board's power to raise assessments without a unit-owner vote. A secondary source (Columbus Bar Lawyers Quarterly) reports that the Tenth District Court of Appeals held \u00a7 5311.081(A)(1) does not bar a special assessment without majority owner approval.",
+            "topic_keys": [
+                "fiduciary/liability_exposure"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.45,
+            "discovered_at": "2026-10-14T12:01:50-07:00",
+            "topic_discovery": {
+                "fiduciary/liability_exposure": {
+                    "confidence": 0.45,
+                    "reasons": [
+                        "Narrowed from a source filed under subjects never checked against its text; this section was confirmed on its page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-14T12:01:50-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "planned_community",
+                    "verification": {
+                        "verified_at": "2026-10-14T12:01:50-07:00",
+                        "verified_url": "https://codes.ohio.gov/ohio-revised-code/section-5312.06",
+                        "content_hash": "5b0dc9ff4f3007fda4243bd82bd8f44793b99e7444f9e471b2069bb1ab864aa5",
+                        "excerpt_url": "https://codes.ohio.gov/ohio-revised-code/section-5312.06",
+                        "method": "section_containment",
+                        "excerpt_method": "code",
+                        "authority_tier": "official",
+                        "citation_claimed": "Ohio Rev. Code \u00a7 5312.06",
+                        "sections_observed": [
+                            "5312.06"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "Section 5312.06 | Powers and duties of owner's association. Ohio Revised Code / Title 53 Real Property / Chapter 5312 Ohio Planned Community Law Effective: September 13, 2022 Latest Legislation: Senate Bill 61 - 134th General Assembly PDF: Download Authenticated PDF (A) The owners association, through its board of directors, shall do both of the following: (1) Annually adopt and amend an estimated",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Section 5312.06(B) requires the association to maintain directors and officers liability insurance and fidelity/crime coverage for anyone who controls association funds. This directly addresses the D&O insurance and liability-protection context of the topic, though it does not discuss personal liabi"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-14T12:01:50-07:00",
+            "link_screen_version": 0,
+            "link_content_hash": "5b0dc9ff4f3007fda4243bd82bd8f44793b99e7444f9e471b2069bb1ab864aa5",
+            "link_url_status": {
+                "https://codes.ohio.gov/ohio-revised-code/section-5312.06": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-14T12:01:50-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-10-14T12:01:50-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
         }
     ],
     "topic_status": {
@@ -2673,17 +2985,17 @@
             "attempts": 1
         },
         "assessments/special_assessment_procedures": {
-            "status": "admitted",
-            "reason_code": "admitted",
-            "detail": "The section text on the page does not appear to address this topic: The fetched text is mostly a table of contents for Ohio Chapter 5312 plus site boilerplate. It lists \u00a7 5312.06 as 'Examination of books and records', which is not powers and duties or special assessment procedures. No section text on special assessment authority, limits, or member votes appears.",
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
             "citation_proposed": "Ohio Rev. Code \u00a7 5312.06 (Ohio Planned Community Law) \u2013 Powers and duties of owner's association",
             "authority_tier": "secondary",
             "fallback_recommendation": "",
             "candidates_tried": 8,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-10-03T10:37:08-07:00",
-            "recheck_after": "2026-11-02T09:37:08-08:00",
+            "checked_at": "2026-10-14T12:01:50-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 1
         },
         "corp_structure/entity_type": {
@@ -3102,7 +3414,7 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-10-12T00:09:43-07:00",
+        "checked_at": "2026-10-14T12:01:58-07:00",
         "healthy": true
     },
     "topic_basis": {
@@ -3112,10 +3424,6 @@
         },
         "assessments/regular_assessment_procedures": {
             "sources_signature": "v2:b0a52301c22dcb40adc7ea7054991df9978891480b500ae6cb762fd3b229b5b1",
-            "recorded_at": "2026-10-12T23:49:17-07:00"
-        },
-        "assessments/special_assessment_procedures": {
-            "sources_signature": "v2:88acdaa1bc2c6732b1a7340956b1fda476c159faf34907db3385c10d1d4461cc",
             "recorded_at": "2026-10-12T23:49:17-07:00"
         },
         "corp_structure/entity_type": {

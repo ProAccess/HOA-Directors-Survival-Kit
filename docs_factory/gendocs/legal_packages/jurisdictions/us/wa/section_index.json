@@ -9372,6 +9372,51 @@
             "too_few": 1,
             "contents_checked": true,
             "reader": 2
+        },
+        "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.405": {
+            "read_at": "2026-10-14T12:14:51-07:00",
+            "designation": "RCW",
+            "sections": [],
+            "too_few": 1,
+            "contents_checked": true,
+            "reader": 2
+        },
+        "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.445": {
+            "read_at": "2026-10-14T12:14:58-07:00",
+            "designation": "RCW",
+            "sections": [],
+            "too_few": 1,
+            "contents_checked": true,
+            "reader": 2
+        },
+        "https://app.leg.wa.gov/RCW/default.aspx?cite=64.34.304": {
+            "read_at": "2026-10-14T12:15:00-07:00",
+            "designation": "RCW",
+            "sections": [],
+            "too_few": 1,
+            "contents_checked": true,
+            "reader": 2
+        },
+        "https://app.leg.wa.gov/RCW/default.aspx?cite=64.34.360": {
+            "read_at": "2026-10-14T12:15:00-07:00",
+            "designation": "RCW",
+            "sections": [],
+            "too_few": 1,
+            "contents_checked": true,
+            "reader": 2
+        },
+        "https://app.leg.wa.gov/RCW/default.aspx?cite=64.34.336": {
+            "read_at": "2026-10-14T12:15:01-07:00",
+            "designation": "RCW",
+            "sections": [],
+            "too_few": 1,
+            "contents_checked": true,
+            "reader": 2
+        },
+        "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90": {
+            "designation": "RCW",
+            "read_at": "2026-10-14T12:15:02-07:00",
+            "sections": []
         }
     }
 }

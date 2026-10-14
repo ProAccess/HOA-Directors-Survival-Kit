@@ -9,11 +9,11 @@ Before our association acts to increase the annual budget in any year, homeowner
 - email;
 - another method provided in our bylaws that ensures actual notice.
 
-This section does not apply to associations incorporated under the South Carolina Nonprofit Corporation Act (Title 33, Chapter 31). Even so, giving at least 48 hours' notice before any budget increase is sound practice. It costs little, builds trust, and avoids disputes over which rules govern us. Many boards give more lead time and include the proposed budget with the notice.
+{ifThenElse(incorporated, "This section does not apply to associations incorporated under the South Carolina Nonprofit Corporation Act (Title 33, Chapter 31). Because ours is incorporated, the board should confirm whether that is the law we are incorporated under. Even if we are exempt, giving at least 48 hours' notice before any budget increase is sound practice.", "This section does not apply to associations incorporated under the South Carolina Nonprofit Corporation Act (Title 33, Chapter 31). Because ours is not incorporated, the 48-hour notice requirement applies to us.")} Timely notice costs little, builds trust, and heads off disputes. Many boards give more lead time and include the proposed budget with the notice.
 
 # Member access to the budget and membership list
 
-Homeowners may inspect and copy the association's annual budget and membership list. Section 27-30-150 extends the records-access provisions of the Nonprofit Corporation Act (§§ 33-31-1602 through 33-31-1605) to associations *not* incorporated under that Act for this purpose. Associations incorporated under the Act are already subject to those provisions directly.
+Homeowners may inspect and copy the association's annual budget and membership list. {ifThenElse(incorporated, "Because ours is incorporated, the board should confirm whether we are subject to the South Carolina Nonprofit Corporation Act. If we are, that Act's records-access provisions (§§ 33-31-1602 through 33-31-1605) apply to us directly. If we are not, § 27-30-150 applies those same provisions to our annual budget and membership list.", "Because ours is not incorporated, we are not subject to the South Carolina Nonprofit Corporation Act. Section 27-30-150 nonetheless applies that Act's records-access provisions (§§ 33-31-1602 through 33-31-1605) to our annual budget and membership list.")}
 
 To handle requests smoothly, the board should:
 

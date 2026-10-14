@@ -1,16 +1,16 @@
 {
     "jurisdiction": "us/ms",
     "jurisdiction_label": "United States \u2014 Mississippi",
-    "version": "0.2",
+    "version": "0.7",
     "effective_date": "",
-    "last_verified": "2026-10-13T18:54:30-07:00",
+    "last_verified": "2026-10-14T15:44:51-07:00",
     "next_review_due": "2028-01-01",
     "sources": [
         {
             "citation": "Miss. Code Ann. \u00a7 89-9-17(5)(i) (Mississippi Condominium Law, Title 89, Ch. 9)",
             "url": "https://www.hopb.co/mississippi-condominium-law-title-89-chapter-9",
-            "last_verified": "2026-10-13T18:58:58-07:00",
-            "last_change_check": "2026-10-13T18:58:58-07:00",
+            "last_verified": "2026-10-14T15:36:16-07:00",
+            "last_change_check": "2026-10-14T15:39:04-07:00",
             "last_verified_method": "ai",
             "content_hash": "3c84b65bff13a2a9b722370ee2aca18c49d59caccb7d71ad3b08e7c30ec2cb06",
             "notes": "Applies to condominiums only. I found no general HOA or planned-community statute in Mississippi. Section 89-9-17(5)(i) lets the recorded declaration of restrictions provide for reasonable assessments to meet authorized expenditures of any management body. It also lets the declaration provide a reasonable method for notice and levy of those assessments, with each condominium assessed separately in proportion to its owner's fractional interest in the common area. The statute does not set specific notice periods or procedures, so those come from the declaration. Section 89-9-21 is related. It makes a reasonable assessment a debt of the owner and creates a lien when a notice of assessment is recorded with the chancery clerk. I retrieved only search-result excerpts, not the full pages. I did not retrieve the official Mississippi legislative or Secretary of State site, so the URLs are Justia and FindLaw reproductions of the code.",
@@ -48,7 +48,7 @@
                         "excerpt_opening": "\u00a7 89-9-17 Recording, enforcement and provisions of declaration of restrictions The owner of a project shall, prior to the conveyance of any condominium therein, record a declaration of restrictions relating to such project, which restrictions shall be enforceable equitable servitudes where reasonable, and shall inure to and bind all owners of condominiums in the project. Such servitudes, unless ot",
                         "topic_match": "uncertain",
                         "topic_match_reason": "The fetched text is truncated at subsection (2)(i) and never reaches subsection (5), so it does not show whether (5)(i) covers assessments or notice. It only shows that \u00a7 89-9-17 governs declaration restrictions, including management bodies and their notice rules, which is not enough to confirm the ",
-                        "last_change_check": "2026-10-13T17:53:11-07:00",
+                        "last_change_check": "2026-10-14T15:39:04-07:00",
                         "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
                             "at": "2026-10-13T11:21:32-07:00",
@@ -120,14 +120,14 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T17:53:11-07:00",
+            "link_checked_at": "2026-10-14T15:39:04-07:00",
             "link_screen_version": 2,
             "link_content_hash": "1debd79a6972ebe10c2764c91ac18ae6836dfc6c754afd9b87c8ddd173e37411",
             "link_url_status": {
                 "https://www.hopb.co/mississippi-condominium-law-title-89-chapter-9": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T17:53:12-07:00"
+                    "checked_at": "2026-10-14T15:39:04-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -158,7 +158,7 @@
             "excerpt_anchors": {
                 "https://www.hopb.co/mississippi-condominium-law-title-89-chapter-9": {
                     "89-9-17": {
-                        "checked_at": "2026-10-13T17:53:12-07:00",
+                        "checked_at": "2026-10-14T15:39:04-07:00",
                         "version": 1,
                         "token": "89-9-17",
                         "model": "claude-haiku-5",
@@ -176,8 +176,8 @@
         {
             "citation": "Miss. Code Ann. \u00a7 89-9-17 (Mississippi Condominium Law, assessment provision in subsection (5))",
             "url": "https://www.hopb.co/mississippi-condominium-law-title-89-chapter-9",
-            "last_verified": "2026-10-13T18:58:58-07:00",
-            "last_change_check": "2026-10-13T18:58:58-07:00",
+            "last_verified": "2026-10-14T15:36:16-07:00",
+            "last_change_check": "2026-10-14T15:39:04-07:00",
             "last_verified_method": "ai",
             "content_hash": "3c84b65bff13a2a9b722370ee2aca18c49d59caccb7d71ad3b08e7c30ec2cb06",
             "notes": "The retrieved pages are Justia (2020 edition) and FindLaw reproductions. I did not retrieve an official Mississippi legislative or Secretary of State page, so the text should be checked against the current official code. Section 89-9-17 lets a condominium's recorded declaration of restrictions provide for reasonable assessments to meet authorized expenditures of the management body. It also lets the declaration provide a reasonable method for notice and levy, with each unit assessed in proportion to its fractional interest in the common area unless the declaration says otherwise. The assessment procedure is left to the declaration. The sections I retrieved set no statutory annual budget adoption or ratification process, no cap on percentage increases, and no owner-vote trigger for regular assessments. Section 89-9-21 separately covers owner liability for assessments and the assessment lien. It was the next-closest section and is not the one that governs the assessment process. Search results indicate Mississippi has no comprehensive HOA statute for planned communities. Those associations rely on their recorded covenants and bylaws and, if incorporated, the Nonprofit Corporation Act (Title 79, Ch. 11). Those sources are secondary and I did not verify them against the code.",
@@ -215,7 +215,7 @@
                         "excerpt_opening": "\u00a7 89-9-17 Recording, enforcement and provisions of declaration of restrictions The owner of a project shall, prior to the conveyance of any condominium therein, record a declaration of restrictions relating to such project, which restrictions shall be enforceable equitable servitudes where reasonable, and shall inure to and bind all owners of condominiums in the project. Such servitudes, unless ot",
                         "topic_match": "uncertain",
                         "topic_match_reason": "The fetched text of \u00a7 89-9-17 is truncated after subsection (2). It confirms the section covers declaration restrictions and management bodies, but the claimed subsection (5) on assessments is not shown, so I cannot confirm that it addresses regular assessment procedures, dues increase limits, or me",
-                        "last_change_check": "2026-10-13T17:53:12-07:00",
+                        "last_change_check": "2026-10-14T15:39:04-07:00",
                         "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
                             "at": "2026-10-13T11:21:32-07:00",
@@ -273,14 +273,14 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T17:53:12-07:00",
+            "link_checked_at": "2026-10-14T15:39:04-07:00",
             "link_screen_version": 2,
             "link_content_hash": "1debd79a6972ebe10c2764c91ac18ae6836dfc6c754afd9b87c8ddd173e37411",
             "link_url_status": {
                 "https://www.hopb.co/mississippi-condominium-law-title-89-chapter-9": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T17:53:12-07:00"
+                    "checked_at": "2026-10-14T15:39:04-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -311,7 +311,7 @@
             "excerpt_anchors": {
                 "https://www.hopb.co/mississippi-condominium-law-title-89-chapter-9": {
                     "89-9-17": {
-                        "checked_at": "2026-10-13T17:53:12-07:00",
+                        "checked_at": "2026-10-14T15:39:04-07:00",
                         "version": 1,
                         "token": "89-9-17",
                         "model": "claude-haiku-5",
@@ -329,8 +329,8 @@
         {
             "citation": "Miss. Code Ann. \u00a7 89-9-17(5) (Mississippi Condominium Law: declaration of restrictions may provide for reasonable assessments and a reasonable method for notice and levy)",
             "url": "https://www.hopb.co/mississippi-condominium-law-title-89-chapter-9",
-            "last_verified": "2026-10-13T18:58:58-07:00",
-            "last_change_check": "2026-10-13T18:58:58-07:00",
+            "last_verified": "2026-10-14T15:36:16-07:00",
+            "last_change_check": "2026-10-14T15:39:04-07:00",
             "last_verified_method": "ai",
             "content_hash": "3c84b65bff13a2a9b722370ee2aca18c49d59caccb7d71ad3b08e7c30ec2cb06",
             "notes": "Mississippi has no general HOA act, so this applies only to condominiums. Section 89-9-17 lets the recorded declaration provide for reasonable assessments to meet authorized expenditures of the management body, plus a reasonable method for notice and levy. Each unit is assessed in proportion to its fractional interest in the common area unless the declaration says otherwise. The statute sets no special-assessment cap, no separate special-assessment procedure and no member-vote trigger. Those matters are left to the declaration and bylaws. Section 89-9-21 separately makes a reasonable assessment made under the declaration a debt of the owner and sets out lien recording and enforcement. Section 89-9-29 limits an owner's liability for common expenses to amounts assessed under the chapter and the declaration. I could not retrieve the Mississippi legislature's or Secretary of State's official code page, so the URLs are code publishers (Justia, FindLaw). I relied on search-result excerpts, not full-page text. The 89-9-17 excerpts did not show the section's full text.",
@@ -368,7 +368,7 @@
                         "excerpt_opening": "\u00a7 89-9-17 Recording, enforcement and provisions of declaration of restrictions The owner of a project shall, prior to the conveyance of any condominium therein, record a declaration of restrictions relating to such project, which restrictions shall be enforceable equitable servitudes where reasonable, and shall inure to and bind all owners of condominiums in the project. Such servitudes, unless ot",
                         "topic_match": "uncertain",
                         "topic_match_reason": "The fetched text is the correct section (\u00a7 89-9-17) on declarations of restrictions and management bodies, but it is truncated before subsection (5). The claimed language on reasonable assessments and a notice/levy method cannot be confirmed. Even if present, it would only broadly permit assessments",
-                        "last_change_check": "2026-10-13T17:53:12-07:00",
+                        "last_change_check": "2026-10-14T15:39:04-07:00",
                         "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
                             "at": "2026-10-13T11:21:32-07:00",
@@ -433,14 +433,14 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T17:53:12-07:00",
+            "link_checked_at": "2026-10-14T15:39:04-07:00",
             "link_screen_version": 2,
             "link_content_hash": "1debd79a6972ebe10c2764c91ac18ae6836dfc6c754afd9b87c8ddd173e37411",
             "link_url_status": {
                 "https://www.hopb.co/mississippi-condominium-law-title-89-chapter-9": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T17:53:13-07:00"
+                    "checked_at": "2026-10-14T15:39:04-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -471,7 +471,7 @@
             "excerpt_anchors": {
                 "https://www.hopb.co/mississippi-condominium-law-title-89-chapter-9": {
                     "89-9-17": {
-                        "checked_at": "2026-10-13T17:53:13-07:00",
+                        "checked_at": "2026-10-14T15:39:04-07:00",
                         "version": 1,
                         "token": "89-9-17",
                         "model": "claude-haiku-5",
@@ -2473,8 +2473,8 @@
         {
             "citation": "Miss. Code Ann. \u00a7 79-11-753",
             "url": "https://www.hopb.co/mississippi-hoa-managing-agents-and-association-funds",
-            "last_verified": "2026-10-13T18:58:59-07:00",
-            "last_change_check": "2026-10-13T18:58:59-07:00",
+            "last_verified": "2026-10-14T15:36:16-07:00",
+            "last_change_check": "2026-10-14T15:39:04-07:00",
             "last_verified_method": "ai",
             "content_hash": "c36cd36be2d4077fe9974e0d080bcf31292a20324f65eeee6eecb73203850c0a",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -2513,7 +2513,7 @@
                         "excerpt_opening": "\u00a7 79-11-753 Review of association records and finances by homeowners association board at all regularly scheduled association meetings; meetings by remote communication authorized (1) Unless the governing documents of the homeowners association impose more stringent standards at all regularly scheduled meetings, the board of a homeowners association shall review the latest account statements prepa",
                         "topic_match": "yes",
                         "topic_match_reason": "Subsection (2) expressly authorizes homeowners association boards to hold special or regular board and member meetings by electronic transmission or other remote communication, or a combination, unless the governing documents prohibit it. This directly addresses virtual and hybrid meeting authority.",
-                        "last_change_check": "2026-10-13T18:58:35-07:00",
+                        "last_change_check": "2026-10-14T15:39:04-07:00",
                         "rebaselined": {
                             "at": "2026-10-13T18:58:35-07:00",
                             "from_method": "code",
@@ -2526,14 +2526,14 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T18:58:35-07:00",
+            "link_checked_at": "2026-10-14T15:39:04-07:00",
             "link_screen_version": 2,
             "link_content_hash": "a058b166fe2248c8623ab3c2ced1125031dda0fdaec7b51c58bd13634aa99420",
             "link_url_status": {
                 "https://www.hopb.co/mississippi-hoa-managing-agents-and-association-funds": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T18:58:39-07:00"
+                    "checked_at": "2026-10-14T15:39:05-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -2560,6 +2560,7 @@
             "excerpt_anchors": {
                 "https://www.hopb.co/mississippi-hoa-managing-agents-and-association-funds": {
                     "79-11-753": {
+                        "checked_at": "2026-10-14T15:39:05-07:00",
                         "version": 1,
                         "token": "79-11-753",
                         "model": "claude-haiku-5",
@@ -2577,8 +2578,8 @@
         {
             "citation": "Miss. Code Ann. \u00a7 79-11-759",
             "url": "https://www.hopb.co/mississippi-hoa-managing-agents-and-association-funds",
-            "last_verified": "2026-10-13T18:58:59-07:00",
-            "last_change_check": "2026-10-13T18:58:59-07:00",
+            "last_verified": "2026-10-14T15:36:16-07:00",
+            "last_change_check": "2026-10-14T15:39:04-07:00",
             "last_verified_method": "ai",
             "content_hash": "45c091b3a488c89daa99fc7a77bcefb28d9160be0fcda974245824091f1ecd36",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -2617,7 +2618,7 @@
                         "excerpt_opening": "\u00a7 79-11-759 Fidelity bond or comparable insurance coverage for homeowners association directors, officers and employees (1) Unless the governing documents of the homeowners association require greater coverage amounts, the homeowners association shall maintain fidelity bond or comparable insurance coverage for its directors, officers, and employees in an amount that is equal to or more than the co",
                         "topic_match": "yes",
                         "topic_match_reason": "The section addresses fidelity bond/insurance coverage for directors, officers, and employees, including the board's ability to opt out. This is relevant to personal liability exposure and insurance context, though it concerns fidelity bonds rather than D&O liability specifically.",
-                        "last_change_check": "2026-10-13T18:58:40-07:00",
+                        "last_change_check": "2026-10-14T15:39:04-07:00",
                         "rebaselined": {
                             "at": "2026-10-13T18:58:40-07:00",
                             "from_method": "code",
@@ -2630,14 +2631,14 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T18:58:40-07:00",
+            "link_checked_at": "2026-10-14T15:39:04-07:00",
             "link_screen_version": 2,
             "link_content_hash": "5645b5e7dbf46775f779e464f8108b1f32258fb406cc104c2d78d3db7c3f814d",
             "link_url_status": {
                 "https://www.hopb.co/mississippi-hoa-managing-agents-and-association-funds": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T18:58:44-07:00"
+                    "checked_at": "2026-10-14T15:39:05-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -2664,6 +2665,7 @@
             "excerpt_anchors": {
                 "https://www.hopb.co/mississippi-hoa-managing-agents-and-association-funds": {
                     "79-11-759": {
+                        "checked_at": "2026-10-14T15:39:05-07:00",
                         "version": 1,
                         "token": "79-11-759",
                         "model": "claude-haiku-5",
@@ -2681,8 +2683,8 @@
         {
             "citation": "Miss. Code Ann. \u00a7 79-11-285",
             "url": "https://www.hopb.co/mississippi-nonprofit-corporation-act-title-79-chapter-11",
-            "last_verified": "2026-10-13T18:58:59-07:00",
-            "last_change_check": "2026-10-13T18:58:59-07:00",
+            "last_verified": "2026-10-14T15:36:16-07:00",
+            "last_change_check": "2026-10-14T15:39:04-07:00",
             "last_verified_method": "ai",
             "content_hash": "07421ec856d0276852e3110899a50db9613b95f7d63becc00ec399c43febd8f5",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -2721,7 +2723,7 @@
                         "excerpt_opening": "\u00a7 79-11-285 Members' right to inspect and copy corporation records; requirements (1) Subject to Section 79-11-287(3), a member is entitled to inspect and copy, at a reasonable time and location specified by the corporation, any of the records of the corporation described in Section 79-11- 283(5) if the member gives the corporation written notice of his demand at least five (5) business days before",
                         "topic_match": "yes",
                         "topic_match_reason": "The fetched section covers member rights to inspect and copy corporate records, including notice periods (five business days), conditions for broader records, copying fees, and membership list limits. This is a required disclosure available to members on request, so it fits the topic.",
-                        "last_change_check": "2026-10-13T18:58:44-07:00",
+                        "last_change_check": "2026-10-14T15:39:04-07:00",
                         "rebaselined": {
                             "at": "2026-10-13T18:58:44-07:00",
                             "from_method": "code",
@@ -2734,14 +2736,14 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T18:58:44-07:00",
+            "link_checked_at": "2026-10-14T15:39:04-07:00",
             "link_screen_version": 2,
             "link_content_hash": "1da428d178ff73b8ef20f351bff95e1dbb23784da36db5f90eda9445c818aa77",
             "link_url_status": {
                 "https://www.hopb.co/mississippi-nonprofit-corporation-act-title-79-chapter-11": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T18:58:50-07:00"
+                    "checked_at": "2026-10-14T15:39:05-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -2768,6 +2770,7 @@
             "excerpt_anchors": {
                 "https://www.hopb.co/mississippi-nonprofit-corporation-act-title-79-chapter-11": {
                     "79-11-285": {
+                        "checked_at": "2026-10-14T15:39:05-07:00",
                         "version": 1,
                         "token": "79-11-285",
                         "model": "claude-haiku-5",
@@ -2785,8 +2788,8 @@
         {
             "citation": "Miss. Code Ann. \u00a7 79-11-275 (Mississippi Nonprofit Corporation Act), officers to act in best interests of corporation; reliance upon others for information; liability of officers",
             "url": "https://unicourt.github.io/cic-code-ms/transforms/ms/ocms/r74/gov.ms.code.title.79.html",
-            "last_verified": "2026-10-13T18:58:59-07:00",
-            "last_change_check": "2026-10-13T18:58:59-07:00",
+            "last_verified": "2026-10-14T15:36:16-07:00",
+            "last_change_check": "2026-10-14T15:39:04-07:00",
             "last_verified_method": "ai",
             "content_hash": "4316847eabe5959271b82b06bde181bd05ecb83757be0d427fe9fdf27d8fe143",
             "notes": "The only other Mississippi Nonprofit Corporation Act section I found on this topic is \u00a7 79-11-275, which covers officers. The Justia chapter index, 2025 and 2010 versions, lists it by a title that mentions reliance on others for information. I could not retrieve a page showing the section's text, so I cannot confirm what it says about informed decisions or reasonable inquiry. The URL is the chapter index, not a page for the section itself, because I did not retrieve one. The director provision, \u00a7 79-11-267, was already set aside and is not reported. Its text, as reproduced in an unofficial code annotation, included a reliance-on-reports provision. I found no official Mississippi legislative page for either section. Coverage is partial because \u00a7 79-11-275 applies to officers, not directors.",
@@ -2826,7 +2829,7 @@
                         "excerpt_opening": "\u00a779-11-275. Officers to act in best interests of corporation; reliance upon others for information; liability of officers. An officer with discretionary authority shall discharge his duties under that authority, in accordance with his good faith belief that he is acting in the best interests of the corporation. Unless he has knowledge or information concerning the matter in question that makes rel",
                         "topic_match": "uncertain",
                         "topic_match_reason": "The fetched text contains only the section title, with no operative language. The title suggests the section covers officer duties and reliance on information from others, which relates to informed decision-making, but the substantive text is unavailable. It also applies to officers rather than dire",
-                        "last_change_check": "2026-10-13T18:58:50-07:00",
+                        "last_change_check": "2026-10-14T15:39:04-07:00",
                         "rebaselined": {
                             "at": "2026-10-13T18:58:50-07:00",
                             "from_method": "code",
@@ -2882,14 +2885,14 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T18:58:50-07:00",
+            "link_checked_at": "2026-10-14T15:39:04-07:00",
             "link_screen_version": 2,
             "link_content_hash": "8483999e7dd0ae98dfc5c61801bf9a43f28fd0aeb88adbad298f7fdbdffacdc6",
             "link_url_status": {
                 "https://unicourt.github.io/cic-code-ms/transforms/ms/ocms/r74/gov.ms.code.title.79.html": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T18:58:56-07:00"
+                    "checked_at": "2026-10-14T15:39:06-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -2916,6 +2919,7 @@
             "excerpt_anchors": {
                 "https://unicourt.github.io/cic-code-ms/transforms/ms/ocms/r74/gov.ms.code.title.79.html": {
                     "79-11-275": {
+                        "checked_at": "2026-10-14T15:39:06-07:00",
                         "version": 1,
                         "token": "79-11-275",
                         "model": "claude-haiku-5",
@@ -3432,37 +3436,37 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-10-13T18:59:00-07:00",
+        "checked_at": "2026-10-14T15:12:42-07:00",
         "healthy": true
     },
     "topic_basis": {
         "assessments/general_and_notices": {
             "sources_signature": "v2:5334018415c2225ccb673e375230034bc1278b0b6bb503b23cf098f5cd9e64a5",
-            "recorded_at": "2026-10-12T23:49:07-07:00"
+            "recorded_at": "2026-10-14T15:44:51-07:00"
         },
         "assessments/regular_assessment_procedures": {
             "sources_signature": "v2:4eb36ad7cf584d3267b03ff0a1b43241ad4444178e0d8f1185bb0c7ab3afe5b7",
-            "recorded_at": "2026-10-12T23:49:07-07:00"
+            "recorded_at": "2026-10-14T15:44:51-07:00"
         },
         "assessments/special_assessment_procedures": {
             "sources_signature": "v2:af2a66626d30fad24dd027de3c29c9ae9d40fbceacc26a6a0d92bb6641753e94",
-            "recorded_at": "2026-10-12T23:49:07-07:00"
+            "recorded_at": "2026-10-14T15:44:51-07:00"
         },
         "disclosures/general_disclosures": {
-            "sources_signature": "v2:1bcf7797f0e1ef9004754c68041c90752b46faec4dc061b12cca73410ecbad6e",
-            "recorded_at": "2026-10-12T23:49:07-07:00"
+            "sources_signature": "v2:1d8a2a232263d69ac3a211227860e11e71829dd4960c9e984455553a98733063",
+            "recorded_at": "2026-10-14T15:44:51-07:00"
         },
         "fiduciary/due_diligence": {
-            "sources_signature": "v2:86b9bb7d6fddd868ff574bb1cbc2a813c6db10b626ae00b28fc7b83b6faccce2",
-            "recorded_at": "2026-10-12T23:49:07-07:00"
+            "sources_signature": "v2:bbc4f92d6c02e011e5096052703643a7c6e4f631877306079270fffac95db630",
+            "recorded_at": "2026-10-14T15:36:38-07:00"
         },
         "fiduciary/liability_exposure": {
-            "sources_signature": "v2:ba38e484efa086d1382f063ae681fb048d67571fc6a7c593743db2b343b2963a",
-            "recorded_at": "2026-10-12T23:49:07-07:00"
+            "sources_signature": "v2:6346d5d6afc9428cbbd927639f85242b190d00a6f2b8b9d4027dc83386f77cf9",
+            "recorded_at": "2026-10-14T15:36:38-07:00"
         },
         "meetings/virtual_meetings": {
-            "sources_signature": "v2:a84424c20054c3e5f090216d8a11bc1853b5cd0167c61cfcc9d35a1ddbd536a1",
-            "recorded_at": "2026-10-12T23:49:07-07:00"
+            "sources_signature": "v2:06d528b3db3146eb9d58685e0a0c9b462279d3de28c85f76df4c915188353f30",
+            "recorded_at": "2026-10-14T15:36:38-07:00"
         }
     }
 }
