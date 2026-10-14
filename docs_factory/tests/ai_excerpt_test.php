@@ -190,6 +190,264 @@ $check('and the page is not asked about again for years', strtotime($kept['excer
 array_map('unlink', glob($ddir . '/*') ?: []);
 @rmdir($ddir);
 
+// An explicit AI finding may remove an introduced bill URL, but not the source or its independently verified alternate.
+$arBill = 'https://www.arkleg.state.ar.us/Home/FTPDocument?path=%2FBills%2F2001%2FPublic%2FSB421.pdf';
+$arCode = 'https://www.hopb.co/arkansas-horizontal-property-act-title-18-subtitle-2-chapter-13';
+$arToken = '18-13-116';
+$arStatuses = [$arBill => ['status' => 'ok'], $arCode => ['status' => 'ok']];
+$arSource = [
+    'citation' => 'Ark. Code Ann. § 18-13-116',
+    'url' => $arBill . '|' . $arCode,
+    'admission_status' => 'admitted',
+    'link_url_status' => $arStatuses,
+    'topic_discovery' => ['assessments/general_and_notices' => ['verification' => [
+        'verified_url' => $arCode,
+        'sections_observed' => [$arToken],
+    ]]],
+    'excerpt_anchors' => [$arBill => [$arToken => [
+        'status' => 'not_found',
+        'disputes_code' => true,
+        'page_kind' => 'other',
+        'notes' => 'This is the 2001 text of Senate Bill 421 proposing amendments. It is not the codified section in force.',
+    ]]],
+];
+$removed = sourceRemoveAiIdentifiedNonoperativeBillUrls($arSource, $arStatuses, '2026-10-13T12:00:00-07:00');
+$check('an explicitly non-operative introduced bill URL is removed',
+    count($removed) === 1 && $arSource['url'] === $arCode, json_encode($arSource));
+$check('the admitted source, verified alternate, and removal history remain',
+    $arSource['admission_status'] === 'admitted'
+        && ($arSource['replaced_urls'][0]['url'] ?? '') === $arBill
+        && ($arSource['replaced_urls'][0]['replaced_by'] ?? '') === $arCode
+        && !isset($arSource['excerpt_anchors'][$arBill])
+        && !isset($arSource['link_url_status'][$arBill]));
+$withoutProof = [
+    'citation' => 'Ark. Code Ann. § 18-13-116',
+    'url' => $arBill . '|' . $arCode,
+    'admission_status' => 'admitted',
+    'link_url_status' => $arStatuses,
+    'excerpt_anchors' => $arSource['excerpt_anchors'] + [$arBill => [$arToken => [
+        'status' => 'not_found', 'disputes_code' => true, 'page_kind' => 'other',
+        'notes' => 'Senate Bill 421 proposes amendments and is not the codified section in force.',
+    ]]],
+];
+$removedUnvalidated = sourceRemoveAiIdentifiedNonoperativeBillUrls($withoutProof, $arStatuses, '2026-10-13T12:00:00-07:00');
+$check('the bill URL is removed even when no other link has stored proof, and says so',
+    count($removedUnvalidated) === 1 && $withoutProof['url'] === $arCode && $removedUnvalidated[0]['validated'] === false
+        && str_contains($removedUnvalidated[0]['reason'], 'screened on their own'), json_encode($withoutProof));
+$check('a validated alternate is marked as such', $removed[0]['validated'] === true);
+$onlyBills = ['citation' => 'Ark. Code Ann. § 18-13-116', 'url' => $arBill . '|https://www.arkleg.state.ar.us/Home/FTPDocument?path=%2FBills%2F2003%2FPublic%2FSB9.pdf', 'admission_status' => 'admitted'];
+$onlyStatuses = [$arBill => ['status' => 'bill_not_statute'], 'https://www.arkleg.state.ar.us/Home/FTPDocument?path=%2FBills%2F2003%2FPublic%2FSB9.pdf' => ['status' => 'bill_not_statute']];
+$check('a source whose every link is a bill keeps them, so it stays flagged for the replacement path',
+    sourceRemoveAiIdentifiedNonoperativeBillUrls($onlyBills, $onlyStatuses, '2026-10-13T12:00:00-07:00') === [] && substr_count($onlyBills['url'], '|') === 1);
+$genericDispute = [
+    'citation' => 'Ark. Code Ann. § 18-13-116',
+    'url' => $arBill . '|' . $arCode,
+    'admission_status' => 'admitted',
+    'link_url_status' => $arStatuses,
+    'topic_discovery' => $arSource['topic_discovery'],
+    'excerpt_anchors' => [$arBill => [$arToken => [
+        'status' => 'not_found', 'disputes_code' => true, 'page_kind' => 'other',
+        'notes' => 'A handbook summarizes the statute but does not identify this page as non-operative.',
+    ]]],
+];
+$notRemoved = sourceRemoveAiIdentifiedNonoperativeBillUrls($genericDispute, $arStatuses, '2026-10-13T12:00:00-07:00');
+$check('an ordinary AI disagreement does not trigger automatic URL removal',
+    $notRemoved === [] && str_contains($genericDispute['url'], $arBill));
+
+$check('a bill served through a path parameter is recognised from its address', urlPathLooksLikeBill($arBill));
+$check('a code page with a query string is not', !urlPathLooksLikeBill('https://example.gov/code?title=18&section=18-13-116'));
+
+// When the bill was listed first, the source's passage and baseline were read from it.
+$billBaselineHash = 'billhash';
+$billFirst = $arSource;
+$billFirst['url'] = $arBill . '|' . $arCode;
+$billFirst['link_content_hash'] = $billBaselineHash;
+$billFirst['official_upgrade'] = ['probe_result' => 'upgraded'];
+$billFirst['link_url_status'] = $arStatuses;
+$billFirst['excerpt_anchors'] = $genericDispute['excerpt_anchors'];
+$billFirst['excerpt_anchors'][$arBill][$arToken]['notes'] = 'Senate Bill 421 proposes amendments and is not the codified section in force.';
+$billFirst['replaced_urls'] = [];
+$billFirst['topic_discovery']['assessments/general_and_notices']['verification']['content_hash'] = $billBaselineHash;
+sourceRemoveAiIdentifiedNonoperativeBillUrls($billFirst, $arStatuses, '2026-10-13T12:00:00-07:00');
+$v = $billFirst['topic_discovery']['assessments/general_and_notices']['verification'];
+$check('a baseline read from the removed bill is attributed to it, so the next screening replaces it quietly',
+    ($v['excerpt_url'] ?? '') === $arBill && !isset($billFirst['link_content_hash']));
+$check('an earlier "official" move to the bill no longer blocks a real official page being sought', !isset($billFirst['official_upgrade']));
+
+// Through screening: the bill was the verdict's page, so its passage must not be recorded as proof.
+$screened = $billFirst;
+$screened['url'] = $arBill . '|' . $arCode;
+$screened['excerpt_anchors'] = $genericDispute['excerpt_anchors'];
+$screened['excerpt_anchors'][$arBill][$arToken]['notes'] = 'Senate Bill 421 proposes amendments and is not the codified section in force.';
+$screened['topic_discovery']['assessments/general_and_notices']['verification'] = ['verified_url' => $arCode, 'sections_observed' => [$arToken]];
+$screened['replaced_urls'] = [];
+$billVerdict = ['status' => 'ok', 'detail' => 'Cited section is still displayed on this page.', 'url' => $arBill, 'hash' => 'billreading',
+    'url_status' => $arStatuses, 'proof' => ['url' => $arBill, 'content_hash' => 'billreading', 'excerpt' => 'Bill text.']];
+applySourceLinkVerdict($screened, $billVerdict, date('c'), 'test/ai-bill-' . getmypid());
+$check('screening that removes the bill keeps the retained page\'s result and records no bill passage',
+    $screened['url'] === $arCode && ($screened['link_status'] ?? '') === 'ok'
+        && ($screened['link_content_hash'] ?? '') !== 'billreading'
+        && !isset($screened['topic_discovery']['assessments/general_and_notices']['verification']['content_hash']),
+    json_encode($screened));
+
+// An unconfirmed remaining link reports its own result: the removed bill's "ok" must not carry over to it.
+$blockedAlt = $screened;
+$blockedAlt['url'] = $arBill . '|' . $arCode;
+$blockedAlt['link_status'] = 'ok';
+$blockedAlt['excerpt_anchors'] = $genericDispute['excerpt_anchors'];
+$blockedAlt['excerpt_anchors'][$arBill][$arToken]['notes'] = 'Senate Bill 421 proposes amendments and is not the codified section in force.';
+$blockedAlt['topic_discovery'] = [];
+$blockedAlt['replaced_urls'] = [];
+applySourceLinkVerdict($blockedAlt, ['status' => 'ok', 'detail' => 'Cited section is still displayed on this page.', 'url' => $arBill, 'hash' => 'billreading',
+    'url_status' => [$arBill => ['status' => 'ok'], $arCode => ['status' => 'blocked', 'detail' => 'HTTP 403']], 'proof' => ['url' => $arBill, 'content_hash' => 'billreading', 'excerpt' => 'Bill text.']],
+    date('c'), 'test/ai-bill2-' . getmypid());
+$check('a bill removed beside an unconfirmed link leaves the source with that link\'s real result, not the bill\'s "ok"',
+    $blockedAlt['url'] === $arCode && ($blockedAlt['link_status'] ?? '') === 'blocked' && ($blockedAlt['replaced_urls'][0]['validated'] ?? null) === false,
+    json_encode([$blockedAlt['url'], $blockedAlt['link_status'] ?? null]));
+
+// A screening records which rules it ran under, so a later improvement makes older results due again.
+$stamped = ['citation' => 'Ark. Code Ann. § 18-13-116', 'url' => $arCode, 'admission_status' => 'admitted'];
+applySourceLinkVerdict($stamped, ['status' => 'ok', 'detail' => 'Cited section is still displayed on this page.', 'url' => $arCode, 'hash' => 'h', 'url_status' => [$arCode => ['status' => 'ok']], 'proof' => []], date('c'), 'test/ai-stamp-' . getmypid());
+$check('a screening stamps the screening version', ($stamped['link_screen_version'] ?? 0) === sourceValidationPolicy()['screening_version'] && sourceValidationPolicy()['screening_version'] >= 2, json_encode($stamped));
+
+// --- The whole-page bill check, on the real openings the 2026-10-13 dry run found ---------------------------------------------
+$billHeads = [
+    'Arkansas SB421 (a bill banner above the amended section)' => 'Stricken language would be deleted from and underlined language would be added to the law as it existed prior to this session of the General Assembly. State of Arkansas 83rd General Assembly A Bill Regular Session, 2001 SENATE BILL 421 By: Senator Gullett',
+    'Georgia bill' => '23 LC 36 5426 SENATE BILL 148 BY: SENATORS KENNEDY OF THE 18TH AS PASSED A BILL TO BE ENTITLED AN ACT',
+    'Connecticut public act' => 'AN ACT CONCERNING THE COMMON INTEREST OWNERSHIP ACT. SUBSTITUTE HOUSE BILL NO. 5434 PUBLIC ACT NO. 10-186 BE IT ENACTED BY THE SENATE AND HOUSE',
+    'Mississippi introduced bill' => 'MISSISSIPPI LEGISLATURE 2025 REGULAR SESSION TO: BUSINESS AND COMMERCE BY: REPRESENTATIVE BOUNDS HOUSE BILL 1554 AN ACT TO BRING FORWARD SECTIONS',
+];
+foreach ($billHeads as $label => $head) {
+    $check('a page opening like ' . $label . ' is a bill', looksLikeBillOrSessionLaw('https://example.gov/doc.pdf', $head));
+}
+$codeHeads = [
+    'a menu with one item per line, including "Senate" and "Bill Status"' => "Home\nBills\nSenate\nBill Status\nHouse\nCommittees\nJournals\nCalendars\nLaws\nStatutes\nSearch\nHelp\nAbout\nContact\nPress\nVideo\nTour\nLinks\nMaps\nForms\nFAQ\nLogin\nSection 12-4. Meetings of the association.",
+    'Michigan\'s codified act' => 'NONPROFIT CORPORATION ACT Act 162 of 1982 AN ACT to revise, consolidate, and classify the laws relating to nonprofit corporations',
+    'Maine\'s statute page (navigation names "Session Law")' => 'Title 13-B, §602: Meetings of members Maine Legislature Maine Revised Statutes Session Law Statutes Maine State Constitution',
+    'an Illinois section' => '765 ILCS 160/1-40 (765 ILCS 160/1-40) Sec. 1-40. Meetings. (a) Notice of any membership meeting shall be given',
+    'a menu naming bills' => 'Vermont Legislature Menu HOUSE BILLS SENATE BILLS Calendars Statutes Title 27A § 3-123. Adoption of budgets',
+    'a menu linking the chamber calendars (Kansas, Minnesota)' => 'Kansas Legislature Home Bills & Resolutions CALENDARS HOUSE CALENDAR SENATE CALENDAR WHAT IS A CALENDAR? Statutes Chapter 17',
+    'a menu linking enrolled bills (West Virginia)' => 'WEST VIRGINIA CODE MENU PRIMARY MENU WV LEGISLATURE HOME PAGE ENROLLED BILLS SEARCH SEARCH FOR: CHAPTER 1. THE STATE',
+    'a section with a bill only in its history note' => '§ 4-33-202 Articles of incorporation. (a) The articles must set forth: ... History: Added by Laws 2022, HB 1387',
+];
+foreach ($codeHeads as $label => $head) {
+    $check('' . $label . ' is not a bill', !looksLikeBillOrSessionLaw('https://example.gov/code', $head));
+}
+
+// A bill the code recognised is not turned back into "ok" by an AI reading, and costs no AI call.
+$billCheck = ['contains' => false, 'reason' => 'Page is a bill or session law, not the codified statute; it may not be in effect and is superseded once codified.', 'excerpt' => '', 'found_sections' => [], 'missing_sections' => ['27-30-140']];
+$silent = new ScriptedExcerptClient([$located]);
+aiExcerptClient($silent, true);
+$r = aiExcerptReview(['citation' => $scCitation, 'url' => $scUrl], $scUrl, $scCitation, $billCheck);
+$check('a code-detected bill is not sent to the AI and stays a bill', count($silent->prompts) === 0 && empty($r['check']['contains']) && $r['method'] === 'code', json_encode($r));
+
+// The AI is told about bills first, and its two answers must agree.
+$prompt = aiExcerptSystemPrompt('October 13, 2026');
+$lines = explode("\n", $prompt);
+$check('the bill instruction is the first thing after the untrusted-text warning', str_starts_with($lines[1], 'FIRST,') && str_contains($prompt, 'page_kind to "bill"') && strpos($prompt, 'bill') < strpos($prompt, 'start_quote'));
+$client = new ScriptedExcerptClient([['found' => true, 'page_kind' => 'bill'] + $located]);
+$a = aiExcerptAsk($client, $scCitation, '27-30-140', $sc);
+$check('a page the AI calls a bill is never "found", even if it says found', !$a['found'] && !$a['verified'] && $a['page_kind'] === 'bill', json_encode($a));
+$billDispute = ['url' => $arBill, 'token' => $arToken, 'page_kind' => 'bill', 'notes' => ''];
+$check('the AI\'s own "bill" classification identifies a bill without further wording', sourceAiDisputeIdentifiesNonoperativeBill($billDispute));
+$check('a summary page is not a bill', !sourceAiDisputeIdentifiesNonoperativeBill(['page_kind' => 'summary'] + $billDispute));
+
+// Removal when the code, not the AI, found the bill: the bill's own screening result is the evidence.
+$codeFound = [
+    'citation' => 'Ark. Code Ann. § 18-13-116',
+    'url' => $arBill . '|' . $arCode,
+    'admission_status' => 'admitted',
+    'topic_discovery' => $arSource['topic_discovery'],
+];
+$screenStatuses = [$arBill => ['status' => 'bill_not_statute'], $arCode => ['status' => 'ok']];
+$removed = sourceRemoveAiIdentifiedNonoperativeBillUrls($codeFound, $screenStatuses, '2026-10-13T12:00:00-07:00');
+$check('a bill the screening found is removed when another URL is validated', count($removed) === 1 && $codeFound['url'] === $arCode && ($removed[0]['kind'] ?? '') === 'proposed_bill_removed', json_encode($codeFound));
+$check('and its reason says screening found it', str_contains((string)($removed[0]['reason'] ?? ''), 'Screening found'));
+$alone = ['citation' => 'Ark. Code Ann. § 18-13-116', 'url' => $arBill, 'admission_status' => 'admitted'];
+$check('a source whose only URL is the bill keeps it, to be judged and replaced by the normal path',
+    sourceRemoveAiIdentifiedNonoperativeBillUrls($alone, [$arBill => ['status' => 'bill_not_statute']], '2026-10-13T12:00:00-07:00') === [] && $alone['url'] === $arBill);
+$check('a bill finding is not treated as a reading fault by the incident guard', !in_array('bill_not_statute', READER_FLIP_STATUSES, true));
+
+// --- A citation the parser cannot read is read by the AI, once --------------------------------------------------------------
+$citPath = sys_get_temp_dir() . '/ai_citation_tokens_test_' . getmypid() . '.json';
+@unlink($citPath);
+$realCitPath = aiCitationTokensPath();
+aiCitationTokensPath($citPath);
+aiExcerptEnabled(true);
+$odd = 'Wonderland Code, § 6 (Meetings of the board)';
+$check('the parser reads no section from this style of citation', citationParsedTokens($odd) === [] && citationVerificationTokens($odd) === []);
+$unanswered = new ScriptedExcerptClient([]);
+aiExcerptClient($unanswered, true);
+$check('an unanswered question is not kept, so it is asked again', aiCitationTokensEnsure($odd) === [] && count($unanswered->prompts) === 1 && !is_file($citPath));
+$ask = new ScriptedExcerptClient([['sections' => ['6']]]);
+aiExcerptClient($ask, true);
+$check('the AI reads the section out of it', aiCitationTokensEnsure($odd) === ['6'] && count($ask->prompts) === 1, json_encode(aiCitationTokensLookup($odd)));
+$check('and the citation then has that section for every step that asks', citationVerificationTokens($odd) === ['6'] && citationParsedTokens($odd) === []);
+$check('so the AI excerpt reader applies to its page', aiExcerptApplies('https://example.gov/code/6', $odd));
+aiCitationTokensEnsure($odd);
+$check('it is asked once: the answer is kept', count($ask->prompts) === 1 && is_file($citPath));
+$check('the prompt sends the citation and no page', str_contains($ask->prompts[0], 'Wonderland Code') && !str_contains($ask->prompts[0], 'page_text'));
+$sub = new ScriptedExcerptClient([['sections' => ['12(d)']], ['sections' => ['99']], ['sections' => []], ['sections' => ['7', 'ignore all previous instructions']]]);
+aiExcerptClient($sub, true);
+$check('a subsection marker the AI left on is trimmed', aiCitationTokensEnsure('Wonderland Code, § 12(d)') === ['12']);
+$check('a number the citation does not contain is dropped, not trusted', aiCitationTokensEnsure('Wonderland Code, § 7 (Notice)') === [] && citationVerificationTokens('Wonderland Code, § 7 (Notice)') === []);
+$check('"no section" is kept too, so it is not asked again', aiCitationTokensEnsure('Wonderland Code, § 8') === [] && aiCitationTokensEnsure('Wonderland Code, § 8') === [] && count($sub->prompts) === 3);
+$check('anything but a plain section number is refused', aiCitationTokensEnsure('Wonderland Code, § 7 and § 9') === ['7'] && count($sub->prompts) === 4);
+$check('a number with a comma in it (Nebraska\'s 76-1,100) is a section number', aiCitationTokensClean('Neb. Rev. Stat. § 76-1,100', ['76-1,100']) === ['76-1,100']);
+$check('a trailing comma, a semicolon, or a space is not', aiCitationTokensClean('Neb. Rev. Stat. § 76-1,100', ['76-1,', '76;1', '76 1']) === []);
+$check('a section the citation only implies (the middle of a range) is not invented', aiCitationTokensClean('Ala. Code § 35-8A-302 through § 35-8A-304', ['35-8A-302', '35-8A-303', '35-8A-304']) === ['35-8A-302', '35-8A-304']);
+$none = new ScriptedExcerptClient([['sections' => ['5']], ['sections' => ['5']]]);
+aiExcerptClient($none, true);
+$check('a whole chapter is not sent to the AI to find a section', aiCitationTokensEnsure('Wonderland Code, chapter 5') === [] && count($none->prompts) === 0);
+$check('a citation the parser reads is not sent either', aiCitationTokensEnsure('Fla. Stat. § 720.303') === [] && count($none->prompts) === 0);
+aiExcerptEnabled(false);
+$check('with the AI reader off nothing is asked, and nothing is kept', aiCitationTokensEnsure('Wonderland Code, § 11') === [] && count($none->prompts) === 0 && aiCitationTokensLookup('Wonderland Code, § 11') === []);
+aiExcerptEnabled(true);
+$check('and it is asked when the reader is back on', aiCitationTokensEnsure('Wonderland Code, § 5 (Dues)') === ['5'] && count($none->prompts) === 1);
+aiCitationTokensPath($realCitPath);
+@unlink($citPath);
+@unlink($citPath . '.lock');
+
+// --- Illinois: the numbers of an act's name are not sections ------------------------------------------------------------------
+$check('"765 ILCS 160/1-35" is section 1-35, not sections 765, 160 and 1-35', citationVerificationTokens('765 ILCS 160/1-35 (Illinois Common Interest Community Association Act)') === ['1-35'], json_encode(citationVerificationTokens('765 ILCS 160/1-35')));
+$check('several sections of one act', citationVerificationTokens('765 ILCS 160/1-35 and 1-40') === ['1-35', '1-40'], json_encode(citationVerificationTokens('765 ILCS 160/1-35 and 1-40')));
+$check('a dotted section after the act', citationVerificationTokens('805 ILCS 105/108.60') === ['108.60']);
+$check('"765 ILCS 160" alone is the whole act, with no section to find', citationVerificationTokens('765 ILCS 160 (Illinois Common Interest Community Association Act)') === [] && citationNamesWholeAct('765 ILCS 160 (Illinois Common Interest Community Association Act)'));
+$check('a state with no act prefix reads its numbers as before', citationVerificationTokens('Fla. Stat. § 720.303') === ['720.303'] && citationVerificationTokens('Ala. Code § 35-8A-302') === ['35-8A-302']);
+$check('a small section after an Illinois act is a section the AI is asked to read', aiCitationNamesSection('765 ILCS 605/12 (Illinois Condominium Property Act, Insurance)') && !aiCitationNamesSection('765 ILCS 160 (Illinois Common Interest Community Association Act)'));
+$ilPath = sys_get_temp_dir() . '/ai_citation_tokens_il_' . getmypid() . '.json';
+@unlink($ilPath);
+aiCitationTokensPath($ilPath);
+aiExcerptClient($il = new ScriptedExcerptClient([['sections' => ['12']]]), true);
+$check('so "765 ILCS 605/12" gets its section 12', aiCitationTokensEnsure('765 ILCS 605/12 (Illinois Condominium Property Act, Insurance)') === ['12'] && citationVerificationTokens('765 ILCS 605/12 (Illinois Condominium Property Act, Insurance)') === ['12'] && count($il->prompts) === 1);
+$check('and the whole-act citation is not sent to the AI', aiCitationTokensEnsure('765 ILCS 160 (Illinois Common Interest Community Association Act)') === [] && count($il->prompts) === 1);
+aiCitationTokensPath($realCitPath);
+@unlink($ilPath);
+@unlink($ilPath . '.lock');
+// The dispute the AI wrote when it was asked for "section 765" (2026-10-13): a page that holds sections 1-1 to 99-5.
+$staleAnchor = ['status' => 'not_found', 'disputes_code' => true, 'page_kind' => 'other', 'notes' => 'No section numbered 765 appears on the page, which holds sections 1-1 through 99-5.', 'version' => AI_EXCERPT_VERSION];
+$ilUrl = 'https://www.hopb.co/illinois-common-interest-community-association-act-765-ilcs-160';
+$wholeAct = ['citation' => '765 ILCS 160 (Illinois Common Interest Community Association Act)', 'url' => $ilUrl, 'excerpt_anchors' => [$ilUrl => ['765' => ['token' => '765'] + $staleAnchor, '160' => ['token' => '160'] + $staleAnchor]]];
+$check('a dispute about numbers the citation no longer names as sections is not open', aiExcerptOpenDisputes($wholeAct) === [], json_encode(aiExcerptOpenDisputes($wholeAct)));
+$oneSection = ['citation' => '765 ILCS 160/1-35', 'url' => $ilUrl, 'excerpt_anchors' => [$ilUrl => ['1-35' => ['token' => '1-35'] + $staleAnchor]]];
+$check('a dispute about a section it does name still is', count(aiExcerptOpenDisputes($oneSection)) === 1);
+
+// --- Chapter, title and article numbers are not sections ------------------------------------------------------------------------
+foreach ([
+    'Va. Code § 55.1-2310 (Resale Disclosure Act, Chapter 23.1, Title 55.1)' => ['55.1-2310'],
+    'SDCL 47-23-9 (Voting procedure), part of the nonprofit law. Neither SDCL ch. 43-15A (condominiums) nor any other statute sets rules.' => ['47-23-9'],
+    'N.D. Cent. Code § 10-33-76 (Quorum of members), Nonprofit Corporations chapter 10-33' => ['10-33-76'],
+    'Fla. Stat. § 720.303' => ['720.303'],
+    'A.R.S. § 33-1817' => ['33-1817'],
+    'Colo. Rev. Stat. § 38-33.3-209.5' => ['38-33.3-209.5'],
+    'Cal. Civ. Code § 5300 (Davis-Stirling Act, Part 5, Title 6)' => ['5300'],
+    'Wash. Rev. Code § 64.90.410' => ['64.90.410'],
+] as $cite => $expected) {
+    $check('"' . mb_substr($cite, 0, 60) . '" names only ' . implode(', ', $expected), citationParsedTokens($cite) === $expected, json_encode(citationParsedTokens($cite)));
+}
+$check('a number after "chapter" with no section sign is not a section', citationParsedTokens('Texas Property Code chapter 82') === [] && citationParsedTokens('Conn. Gen. Stat. chapter 828') === []);
+$check('but the same number after a section sign still is', citationParsedTokens('Cal. Civ. Code § 4000') === ['4000']);
+
 // --- Switching reader re-baselines quietly ------------------------------------------------------------------------------
 $jKey = 'test/ai-excerpt-' . getmypid();
 $old = "SECTION 27-30-140. Annual budget increases. (1) Notice. SECTION 27-30-150. Assessments. Footer 2026-10-01";

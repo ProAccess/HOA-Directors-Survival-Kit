@@ -3,7 +3,7 @@
     "documents": {
         "https://www.cga.ct.gov/2023/pub/chap_828.htm": {
             "designation": "Conn. Gen. Stat.",
-            "read_at": "2026-10-11T16:46:04-07:00",
+            "read_at": "2026-10-13T17:39:55-07:00",
             "sections": {
                 "47-204": {
                     "heading": "Sec. 47-204. Separate titles and taxation. Recording of certificate by cooperative. Conveyance of interest in cooperative. (a) In a cooperat",
@@ -774,9 +774,9 @@
                     ],
                     "topics": {
                         "architectural/approval_authority": {
-                            "verdict": "proposed",
-                            "reason": "Requires unit owners to obtain executive board approval for EV charging station installation, processed like an addition, alteration or improvement, and says the board must approve if the owner agrees to listed conditions.",
-                            "at": "2026-10-02T13:46:21-07:00"
+                            "verdict": "no",
+                            "reason": "Section 47-261g covers electric vehicle charging stations in unit or limited common element parking spaces. It touches on board approval of such applications, but it does not set out the general statutory basis for architectural approval authority, so it is not the right citation for that topic.",
+                            "at": "2026-10-13T17:39:57-07:00"
                         },
                         "architectural/decision_timeline": {
                             "verdict": "yes",
@@ -2557,9 +2557,14 @@
                     ],
                     "topics": {
                         "architectural/approval_authority": {
-                            "verdict": "proposed",
-                            "reason": "Unit owners may not change the appearance of common elements or a unit's exterior without association permission, and may make interior alterations only if structural integrity and mechanical systems are not impaired.",
-                            "at": "2026-10-02T13:47:37-07:00"
+                            "verdict": "yes",
+                            "reason": "Section 47-230(2) bars a unit owner from changing the appearance of common elements or a unit's exterior without the association's permission. This gives the association statutory authority to approve or deny exterior changes, which is the basis for architectural approval authority.",
+                            "at": "2026-10-13T17:39:59-07:00",
+                            "admission": {
+                                "ok": true,
+                                "at": "2026-10-13T17:40:00-07:00",
+                                "reason": ""
+                            }
                         }
                     },
                     "page": {
@@ -4403,76 +4408,6 @@
                     },
                     "read_by": 2
                 },
-                "47-261b": {
-                    "heading": "Sec. 47-261b. Rules. (a) At least ten days before adopting, amending or repealing any rule, the executive board shall give all unit owners n",
-                    "text_hash": "c4df315db603bfcfbe466e8afce9fcb117d5ba42",
-                    "words": 774,
-                    "first_seen": "2026-10-02T13:45:52-07:00",
-                    "examined": [
-                        "architectural/appeal_rights",
-                        "architectural/approval_authority",
-                        "architectural/decision_timeline",
-                        "assessments/general_and_notices",
-                        "assessments/regular_assessment_procedures",
-                        "assessments/special_assessment_procedures",
-                        "corp_structure/entity_type",
-                        "corp_structure/governing_hierarchy",
-                        "corp_structure/quasi_government",
-                        "disclosures/general_disclosures",
-                        "disclosures/resale_disclosure",
-                        "election/ballot_requirements",
-                        "election/candidate_eligibility",
-                        "election/inspector",
-                        "election/quorum",
-                        "election/timeline",
-                        "enforcement/adrs",
-                        "enforcement/due_process",
-                        "enforcement/fine_schedule",
-                        "enforcement/idrs",
-                        "fiduciary/business_judgment",
-                        "fiduciary/due_diligence",
-                        "fiduciary/duty_of_loyalty",
-                        "fiduciary/liability_exposure",
-                        "fiduciary/standard_of_care",
-                        "meetings/executive_session",
-                        "meetings/member_participation",
-                        "meetings/minutes_requirement",
-                        "meetings/notice_requirement",
-                        "meetings/virtual_meetings",
-                        "reserves/disclosures",
-                        "reserves/funding_standard",
-                        "reserves/study_requirement",
-                        "rules/amendment_procedures",
-                        "rules/enforcement_consistency"
-                    ],
-                    "topics": {
-                        "rules/amendment_procedures": {
-                            "verdict": "proposed",
-                            "reason": "Requires the board to give owners at least ten days' notice with the proposed text before adopting, amending or repealing a rule, and to notify owners afterward with a copy of the new or amended rule.",
-                            "at": "2026-10-02T13:48:45-07:00"
-                        },
-                        "architectural/approval_authority": {
-                            "verdict": "proposed",
-                            "reason": "Allows an association to adopt rules establishing and enforcing construction and design criteria and aesthetic standards, subject to the declaration.",
-                            "at": "2026-10-02T13:48:45-07:00"
-                        },
-                        "architectural/decision_timeline": {
-                            "verdict": "yes",
-                            "reason": "Subsection (c) requires associations that adopt architectural/design rules to adopt procedures for approving applications, including a reasonable time within which the association must act after submission and the consequences of failing to act. This addresses the decision timeframe, though it sets no specific number of days.",
-                            "at": "2026-10-02T13:48:46-07:00",
-                            "admission": {
-                                "ok": true,
-                                "at": "2026-10-02T13:49:44-07:00",
-                                "reason": ""
-                            }
-                        }
-                    },
-                    "page": {
-                        "contains": true,
-                        "reason": "",
-                        "checked_at": "2026-10-02T13:48:42-07:00"
-                    }
-                },
                 "47-261c": {
                     "heading": "Sec. 47-261c. Notice to unit owners. (a) An association shall deliver any notice required to be given by the association under this chapter ",
                     "text_hash": "013a63e8bdfde47ab28fc4e29f5f4bb9af5c46e9",
@@ -6026,6 +5961,77 @@
                         "v": 2
                     },
                     "read_by": 2
+                },
+                "47-261b": {
+                    "heading": "Sec. 47-261b. Rules. (a) At least ten days before adopting, amending or repealing any rule, the executive board shall give all unit owners n",
+                    "text_hash": "c4df315db603bfcfbe466e8afce9fcb117d5ba42",
+                    "words": 774,
+                    "first_seen": "2026-10-02T13:45:52-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "rules/amendment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Requires the board to give owners at least ten days' notice with the proposed text before adopting, amending or repealing a rule, and to notify owners afterward with a copy of the new or amended rule.",
+                            "at": "2026-10-02T13:48:45-07:00"
+                        },
+                        "architectural/approval_authority": {
+                            "verdict": "proposed",
+                            "reason": "Allows an association to adopt rules establishing and enforcing construction and design criteria and aesthetic standards, subject to the declaration.",
+                            "at": "2026-10-02T13:48:45-07:00"
+                        },
+                        "architectural/decision_timeline": {
+                            "verdict": "yes",
+                            "reason": "Subsection (c) requires associations that adopt architectural/design rules to adopt procedures for approving applications, including a reasonable time within which the association must act after submission and the consequences of failing to act. This addresses the decision timeframe, though it sets no specific number of days.",
+                            "at": "2026-10-02T13:48:46-07:00",
+                            "admission": {
+                                "ok": true,
+                                "at": "2026-10-02T13:49:44-07:00",
+                                "reason": ""
+                            }
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-02T13:48:42-07:00"
+                    },
+                    "missing_since": "2026-10-13T17:39:55-07:00"
                 }
             }
         },

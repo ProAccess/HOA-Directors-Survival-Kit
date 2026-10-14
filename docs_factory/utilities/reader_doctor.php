@@ -19,9 +19,13 @@
  * `link_suspect` so nothing is hidden.
  */
 
-/** Verdicts that can be produced by a reading fault as easily as by a real change in the source. */
+/**
+ * Verdicts that can be produced by a reading fault as easily as by a real change in the source. bill_not_statute is not
+ * among them: it is read from the page's own banner (a bill, session law or calendar), so many sources of one site
+ * reporting it is a fact about what they cite, not a fault in reading. Mississippi's 16 sources on HB 1554 are one.
+ */
 const READER_FLIP_STATUSES = [
-    'heading_only', 'citation_list', 'contents_listing', 'section_missing', 'repealed', 'bill_not_statute',
+    'heading_only', 'citation_list', 'contents_listing', 'section_missing', 'repealed',
     'unreadable_content', 'blocked', 'tls_untrusted', 'not_found',
 ];
 
@@ -36,12 +40,12 @@ const READER_FLIP_MIN_SHARE = 0.5;
 
 /** Fields a flip may overwrite, so a held source can be put back exactly. */
 const READER_HELD_FIELDS = [
-    'link_status', 'link_status_detail', 'link_checked_at', 'link_url_status', 'link_content_hash',
+    'link_status', 'link_status_detail', 'link_checked_at', 'link_screen_version', 'link_url_status', 'link_content_hash',
     'last_verified', 'last_verified_method', 'citation',
 ];
 
 /** Incident states that still hold a site's verdicts. */
-const READER_INCIDENT_OPEN_STATES = ['open', 'diagnosing', 'rule_proposed', 'rule_proven', 'developer_report', 'needs_person'];
+const READER_INCIDENT_OPEN_STATES = ['open', 'diagnosing', 'rule_proposed', 'rule_proven', 'developer_report', 'needs_person', 'transient', 'site_blocked'];
 
 /** Where incidents are kept. Tests point it elsewhere with readerIncidentsPath($path). */
 function readerIncidentsPath(?string $override = null): string
@@ -1107,10 +1111,12 @@ function readerDiagnoseIncident(string $id, string $har = '', $client = null): a
             return true;
         });
     }
-    $status = !$d['ok'] ? (!empty($incident['advisory']) ? 'needs_person' : 'open')
-        : (!empty($d['rule']) && !empty($d['proof']['passed']) ? 'rule_proven'
-        : (in_array($d['classification'], ['our_bug', 'site_changed', 'site_quirk'], true) ? 'developer_report' : 'needs_person'));
-    readerIncidentsUpdate(static function (array &$all) use ($id, $d, $status, $packet) {
+    $status = readerDiagnosisIncidentStatus($d, !empty($incident['advisory']), (string)($incident['verdict'] ?? ''), (array)($packet['samples'] ?? []));
+    $logDetail = !$d['ok'] ? ($d['error'] ?: 'The diagnosis did not finish.')
+        : ($status === 'transient'
+            ? 'A temporary site failure was reported; the last good readings remain held for a later recheck.'
+            : ucfirst(str_replace('_', ' ', $d['classification'])) . '. ' . ($status === 'rule_proven' ? 'A reading rule was proved on live pages and awaits approval.' : ($status === 'developer_report' ? 'A developer report was prepared.' : 'A person should look at this.')));
+    readerIncidentsUpdate(static function (array &$all) use ($id, $d, $status, $packet, $logDetail) {
         $all[$id]['status'] = $status;
         $all[$id]['diagnosis'] = [
             'at' => date('c'),
@@ -1129,13 +1135,61 @@ function readerDiagnoseIncident(string $id, string $har = '', $client = null): a
             'live' => $s['live_fetch']['status'] . ' ' . $s['live_fetch']['content_type'] . ', ' . $s['live_fetch']['text_chars'] . ' chars' . ($s['live_fetch']['looks_like_browser_built_page'] ? ', built in the browser' : ''),
             'ours' => $s['our_reading']['verdict_contains'] ? 'reads' : $s['our_reading']['reason'],
         ], $packet['samples']);
-        readerIncidentLog($all[$id], 'diagnosed', $d['ok']
-            ? ucfirst(str_replace('_', ' ', $d['classification'])) . '. ' . ($status === 'rule_proven' ? 'A reading rule was proved on live pages and awaits approval.' : ($status === 'developer_report' ? 'A developer report was prepared.' : 'A person should look at this.'))
-            : ($d['error'] ?: 'The diagnosis did not finish.'));
+        readerIncidentLog($all[$id], 'diagnosed', $logDetail);
         return true;
     });
     readerAudit('readerIncidentDiagnosed', ['jurisdiction' => $incident['jurisdiction'], 'host' => $incident['host'], 'classification' => $d['classification'], 'status' => $status, 'cost_usd' => $d['cost_usd'] ?? 0]);
     return ['ok' => $d['ok'], 'status' => $status, 'diagnosis' => $d, 'error' => $d['error']];
+}
+
+/** Maps a diagnosis to a UI state without treating a temporary failure as a decision about the law. */
+function readerDiagnosisIncidentStatus(array $diagnosis, bool $advisory = false, string $verdict = '', array $samples = []): string
+{
+    if (empty($diagnosis['ok'])) return $advisory ? 'needs_person' : 'open';
+    if (!empty($diagnosis['rule']) && !empty($diagnosis['proof']['passed'])) return 'rule_proven';
+
+    if (readerHasAutomatedAccessBlockEvidence($samples)) return 'site_blocked';
+    $classification = (string)($diagnosis['classification'] ?? '');
+    if ($verdict === 'blocked') return 'site_blocked';
+    if (in_array($classification, ['our_bug', 'site_changed', 'site_quirk'], true)) return 'developer_report';
+    if ($classification === 'transient') return 'transient';
+    return 'needs_person';
+}
+
+/** Whether a live evidence packet or stored evidence summary records a request-blocking HTTP response. */
+function readerHasAutomatedAccessBlockEvidence(array $samples): bool
+{
+    return readerAutomatedAccessBlockStatus($samples) !== null;
+}
+
+/** The first request-blocking HTTP status recorded in the supplied evidence, if any. */
+function readerAutomatedAccessBlockStatus(array $samples): ?int
+{
+    foreach ($samples as $sample) {
+        if (!is_array($sample)) continue;
+        $status = isset($sample['live_fetch']) && is_array($sample['live_fetch'])
+            ? (int)($sample['live_fetch']['status'] ?? 0)
+            : (int)(preg_match('/^\s*(\d{3})\b/', (string)($sample['live'] ?? ''), $m) ? $m[1] : 0);
+        if (in_array($status, [401, 403, 405, 429], true)) return $status;
+    }
+    return null;
+}
+
+/**
+ * A consistent admin-facing diagnosis when direct evidence shows access was blocked.
+ * The original AI classification and explanation remain stored unchanged for reports/history.
+ */
+function readerIncidentDisplayDiagnosis(array $incident): ?array
+{
+    $status = readerAutomatedAccessBlockStatus((array)($incident['evidence_summary'] ?? []));
+    if ($status === null && (string)($incident['verdict'] ?? '') === 'blocked') $status = 403;
+    if ($status === null) return null;
+
+    return [
+        'classification' => 'automated access blocked',
+        'explanation' => 'The automated checker received HTTP ' . $status . ' from the source site. This can occur if a site resists automated access like this; it does not establish whether the block is temporary or permanent. The last good readings remain held. Re-check later or investigate a permitted access method.',
+        'http_status' => $status,
+    ];
 }
 
 /**
@@ -1220,6 +1274,9 @@ function readerReleaseHeld(string $id, string $by): array
 {
     $incident = readerIncidentsLoad()[$id] ?? null;
     if (!is_array($incident)) return ['ok' => false, 'error' => 'No such incident.'];
+    if (!readerCanReleaseHeld($incident)) {
+        return ['ok' => false, 'error' => 'The latest diagnosis identified a temporary site failure. The last good readings remain held; check the site again later instead of accepting the failed readings.'];
+    }
     readerIncidentsUpdate(static function (array &$all) use ($id, $by) {
         $all[$id]['status'] = 'dismissed';
         readerIncidentLog($all[$id], 'released', 'The new readings were accepted as real by ' . $by . '.');
@@ -1240,6 +1297,13 @@ function readerReleaseHeld(string $id, string $by): array
     });
     readerAudit('readerIncidentReleased', ['jurisdiction' => $incident['jurisdiction'], 'host' => $incident['host'], 'released' => $released, 'by' => $by]);
     return ['ok' => true, 'released' => $released];
+}
+
+/** Temporary site failures must never release held readings as if they were confirmed changes. */
+function readerCanReleaseHeld(array $incident): bool
+{
+    return !readerHasAutomatedAccessBlockEvidence((array)($incident['evidence_summary'] ?? []))
+        && in_array((string)($incident['diagnosis']['classification'] ?? ''), ['law_changed', 'source_wrong'], true);
 }
 
 // ============================================================================

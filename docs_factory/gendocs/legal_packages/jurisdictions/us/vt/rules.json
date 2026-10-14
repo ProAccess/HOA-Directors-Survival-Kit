@@ -71,6 +71,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "8f3c40cdcc94501f978b83d1066c73010d112c9fa5881313a4558c569516e80e",
             "link_url_status": {
                 "https://legislature.vermont.gov/statutes/section/27A/002/00105": {
@@ -79,6 +80,8 @@
                     "checked_at": "2026-10-13T11:24:13-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -215,6 +218,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "04f58c1cca1072c9bd8fbd21936c0fb05458c0f8a3e7abba46bf6d5bea80794a",
             "link_url_status": {
                 "https://legislature.vermont.gov/statutes/section/27a/003/00120": {
@@ -223,6 +227,8 @@
                     "checked_at": "2026-10-13T11:24:13-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This source was filed under subjects its own text had never been checked against. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: \u00a7 3-120. No cited section addresses architectural/appeal_rights, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-10-08T22:05:01-07:00",
             "admission_rejected_by": "auto_split",
@@ -313,6 +319,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "864733c6586e0a2e09208adc4964942b3f26504283c5f73f2204d620a4b84579",
             "link_url_status": {
                 "https://legislature.vermont.gov/statutes/section/27a/003/00115": {
@@ -321,6 +328,8 @@
                     "checked_at": "2026-10-13T11:24:14-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -360,14 +369,17 @@
         },
         {
             "citation": "27A V.S.A. \u00a7 3-123 (Adoption of budgets; special assessments)",
-            "url": "https://legislature.vermont.gov/Documents/2010/Docs/CALENDAR/hc100331.pdf",
+            "url": "https://legislature.vermont.gov/statutes/fullchapter/27A/003",
             "last_verified": "2026-10-08T22:15:30-07:00",
             "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "53c33304b1e5241e3f7f57e7fbdd784e1f5ad6f2761384ce20902352dc13e8e2",
             "notes": "The page I retrieved for the text is Justia's 2012 reproduction. I could not retrieve the current section page on legislature.vermont.gov. The official chapter index (legislature.vermont.gov/statutes/chapter/27A/003, 2025 session) still lists \u00a7 3-123 with the same title, but it does not show the text, so the current wording is unconfirmed. Per the 2012 text, the executive board must adopt a proposed budget at least annually. Within 30 days it must send owners a summary that includes reserves and the basis for calculating and funding them. It must set an owner meeting 10 to 60 days after the summary to consider ratification. The budget is ratified unless a majority of all unit owners, or a larger number set in the declaration, rejects it, whether or not a quorum is present. If a budget is rejected, the last ratified budget continues. Special assessments follow the same ratification process, except that emergency assessments (two-thirds board vote) take effect immediately. The retrieved text sets no percentage cap on assessment increases. A March 2010 House Calendar bill text proposed 14 to 30 days instead of 10 to 60. I could not confirm whether that change was enacted, so the timing figures may differ in the current code. Related provision: \u00a7 3-115(a) requires assessments at least annually based on an annually adopted budget. The official page for \u00a7 3-115 is legislature.vermont.gov/statutes/section/27a/003/00115.",
             "topic_keys": [
-                "assessments/regular_assessment_procedures"
+                "assessments/general_and_notices",
+                "assessments/regular_assessment_procedures",
+                "assessments/special_assessment_procedures",
+                "disclosures/general_disclosures"
             ],
             "admission_status": "admitted",
             "discovery_confidence": 0.72,
@@ -406,7 +418,8 @@
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "9a50112c5a899858024d3b6b96cfaa2edf196c87dbd34aef5d26df6e18d2ed25"
-                        }
+                        },
+                        "excerpt_url": "https://legislature.vermont.gov/Documents/2010/Docs/CALENDAR/hc100331.pdf"
                     },
                     "candidates": [
                         {
@@ -421,13 +434,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
-            "link_content_hash": "9a50112c5a899858024d3b6b96cfaa2edf196c87dbd34aef5d26df6e18d2ed25",
+            "link_checked_at": "2026-10-13T17:47:34-07:00",
+            "link_screen_version": 2,
             "link_url_status": {
-                "https://legislature.vermont.gov/Documents/2010/Docs/CALENDAR/hc100331.pdf": {
+                "https://legislature.vermont.gov/statutes/fullchapter/27A/003": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:24:15-07:00"
+                    "checked_at": "2026-10-13T11:24:18-07:00"
                 }
             },
             "admission_rejected_reason": "",
@@ -437,179 +450,48 @@
             "admission_restored_reason": "",
             "baseline_rebased_at": "",
             "baseline_rebased_reason": "",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
-            "url_rewritten_at": "",
-            "url_rewritten_reason": "",
-            "citation_corrections": [],
-            "nonexistent_sections": [],
-            "split_checked": [],
-            "repair_checked": [],
-            "admission_replaced": null,
-            "folded_into": null,
-            "authority_tier": "official",
-            "excerpt_anchors": {
-                "https://legislature.vermont.gov/Documents/2010/Docs/CALENDAR/hc100331.pdf": {
-                    "3-123": {
-                        "checked_at": "2026-10-13T11:24:15-07:00",
-                        "version": 1,
-                        "token": "3-123",
-                        "model": "claude-haiku-5",
-                        "at": "2026-10-13T11:16:10-07:00",
-                        "page_kind": "section_text",
-                        "version_note": "This is proposed text in H. 689 (as amended by committee), not enacted law. The bill labels it \"27 V.S.A. \u00a7 3-123\" while the citation says 27A, and the page gives no other version.",
-                        "notes": "The page prints the full proposed text of \u00a7 3-123 under the matching heading, within a 2010 House calendar.",
-                        "status": "located",
-                        "start_quote": "\u00a7 3-123. ADOPTION OF BUDGETS; SPECIAL ASSESSMENTS (a) The executive board, at least annually,",
-                        "end_quote": "on account of the emergency assessment only for the purposes described in the vote."
-                    }
-                }
-            }
-        },
-        {
-            "citation": "27A V.S.A. \u00a7 3-123 (Adoption of budgets; special assessments)",
-            "url": "https://legislature.vermont.gov/Documents/2010/Docs/CALENDAR/hc100330.pdf",
-            "last_verified": "2026-10-08T22:15:30-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
-            "last_verified_method": "ai",
-            "content_hash": "1f817297095340992fdb0d2feed10bb8a9949bc62d555e80efaccda74e3343c5",
-            "notes": "Under \u00a7 3-123(b), the executive board may propose a special assessment at any time. It takes effect only if the board follows the budget-ratification procedures in subsection (a) and the unit owners do not reject it. Those procedures are a summary to owners within 30 days, then a meeting 10 to 60 days later. Rejection takes a majority of all unit owners, or a larger number if the declaration sets one. Under subsection (c), a two-thirds board vote can make an emergency special assessment effective immediately. Notice must go to owners promptly, and the funds may be spent only for the purposes stated in the vote. I did not retrieve the section on the Vermont legislature's own site (legislature.vermont.gov). That site's Article 3 chapter index, which I did retrieve, lists \u00a7 3-123 and says it reflects the 2025 session. The full text I read is the Justia copy, which is labeled 2012, so the current wording may differ. Related provision: \u00a7 3-115(a) requires assessments to be made at least annually, based on an annual budget.",
-            "topic_keys": [
-                "assessments/special_assessment_procedures"
+            "consolidated_citations": [
+                "27A V.S.A. \u00a7 3-123 (Adoption of budgets; special assessments)",
+                "27A V.S.A. \u00a7 3-123 (Adoption of budgets; special assessments), Vermont Common Interest Ownership Act"
             ],
-            "admission_status": "admitted",
-            "discovery_confidence": 0.85,
-            "discovered_at": "2026-10-08T21:55:59-07:00",
-            "topic_discovery": {
-                "assessments/special_assessment_procedures": {
-                    "confidence": 0.85,
-                    "reasons": [
-                        "Cited section located on the retrieved official page."
-                    ],
-                    "admission_status": "admitted",
-                    "discovered_at": "2026-10-08T21:55:59-07:00",
-                    "coverage": "full",
-                    "governs_topic": "yes",
-                    "regime": "",
-                    "verification": {
-                        "verified_at": "2026-10-08T21:55:59-07:00",
-                        "verified_url": "https://legislature.vermont.gov/Documents/2010/Docs/CALENDAR/hc100330.pdf",
-                        "content_hash": "9a50112c5a899858024d3b6b96cfaa2edf196c87dbd34aef5d26df6e18d2ed25",
-                        "method": "section_containment",
-                        "authority_tier": "official",
-                        "citation_claimed": "27 V.S.A. Appendix? No \u2014 27A V.S.A. \u00a7 3-123 (Vermont Uniform Common Interest Ownership Act (1994)), Adoption of budgets; special assessments",
-                        "sections_observed": [
-                            "3-123"
-                        ],
-                        "sections_not_on_page": [],
-                        "page_age": "",
-                        "excerpt_chars": 1720,
-                        "excerpt_opening": "\u00a7 3-123. ADOPTION OF BUDGETS; SPECIAL ASSESSMENTS (a) The executive board, at least annually, shall adopt a proposed budget for the common interest community for consideration by the unit owners. Not later than 30 days after adoption of a proposed budget, the executive board shall provide to all the unit owners a summary of the budget, including any reserves, and a statement of the basis on which ",
-                        "topic_match": "yes",
-                        "topic_match_reason": "Section 3-123(b) of Vermont's UCIOA covers special assessments: the executive board may propose one at any time, and it takes effect only if the board follows the budget ratification procedures, which give unit owners a rejection vote. This addresses authority, process and member-vote triggers. The ",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
-                        "excerpt_method": "ai_reader_v2",
-                        "rebaselined": {
-                            "at": "2026-10-13T11:21:32-07:00",
-                            "from_method": "ai_reader_v1",
-                            "to_method": "ai_reader_v2",
-                            "previous_content_hash": "9a50112c5a899858024d3b6b96cfaa2edf196c87dbd34aef5d26df6e18d2ed25"
-                        }
-                    },
-                    "candidates": [
-                        {
-                            "host": "legislature.vermont.gov",
-                            "origin": "search_result",
-                            "tier": "official",
-                            "passed": false,
-                            "reason": "Page shows the section heading but no statutory text, so there is nothing to r.."
-                        },
-                        {
-                            "host": "legislature.vermont.gov",
-                            "origin": "search_result",
-                            "tier": "official",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "host": "legislature.vermont.gov",
-                            "origin": "search_result",
-                            "tier": "official",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "host": "legislature.vermont.gov",
-                            "origin": "search_result",
-                            "tier": "official",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "host": "legislature.vermont.gov",
-                            "origin": "search_result",
-                            "tier": "official",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "host": "legislature.vermont.gov",
-                            "origin": "search_result",
-                            "tier": "official",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ]
-                }
-            },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
-            "link_content_hash": "9a50112c5a899858024d3b6b96cfaa2edf196c87dbd34aef5d26df6e18d2ed25",
-            "link_url_status": {
-                "https://legislature.vermont.gov/Documents/2010/Docs/CALENDAR/hc100330.pdf": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:24:16-07:00"
-                }
-            },
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
-            "admission_rejected_by": "",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
-            "baseline_rebased_at": "",
-            "baseline_rebased_reason": "",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
-            "url_rewritten_at": "",
-            "url_rewritten_reason": "",
+            "consolidated_notes": [
+                "The page I retrieved for the text is Justia's 2012 reproduction. I could not retrieve the current section page on legislature.vermont.gov. The official chapter index (legislature.vermont.gov/statutes/chapter/27A/003, 2025 session) still lists \u00a7 3-123 with the same title, but it does not show the text, so the current wording is unconfirmed. Per the 2012 text, the executive board must adopt a proposed budget at least annually. Within 30 days it must send owners a summary that includes reserves and the basis for calculating and funding them. It must set an owner meeting 10 to 60 days after the summary to consider ratification. The budget is ratified unless a majority of all unit owners, or a larger number set in the declaration, rejects it, whether or not a quorum is present. If a budget is rejected, the last ratified budget continues. Special assessments follow the same ratification process, except that emergency assessments (two-thirds board vote) take effect immediately. The retrieved text sets no percentage cap on assessment increases. A March 2010 House Calendar bill text proposed 14 to 30 days instead of 10 to 60. I could not confirm whether that change was enacted, so the timing figures may differ in the current code. Related provision: \u00a7 3-115(a) requires assessments at least annually based on an annually adopted budget. The official page for \u00a7 3-115 is legislature.vermont.gov/statutes/section/27a/003/00115.",
+                "Under \u00a7 3-123(b), the executive board may propose a special assessment at any time. It takes effect only if the board follows the budget-ratification procedures in subsection (a) and the unit owners do not reject it. Those procedures are a summary to owners within 30 days, then a meeting 10 to 60 days later. Rejection takes a majority of all unit owners, or a larger number if the declaration sets one. Under subsection (c), a two-thirds board vote can make an emergency special assessment effective immediately. Notice must go to owners promptly, and the funds may be spent only for the purposes stated in the vote. I did not retrieve the section on the Vermont legislature's own site (legislature.vermont.gov). That site's Article 3 chapter index, which I did retrieve, lists \u00a7 3-123 and says it reflects the 2025 session. The full text I read is the Justia copy, which is labeled 2012, so the current wording may differ. Related provision: \u00a7 3-115(a) requires assessments to be made at least annually, based on an annual budget.",
+                "The retrieved legislature.vermont.gov full-chapter page for Article 3 shows \u00a7 3-123(a): the executive board must adopt a proposed budget at least annually for the unit owners to consider. The deadline to deliver the budget summary to owners comes from the 2012 Justia copy of \u00a7 3-123, which I could not check against the current official text. That copy says the summary, including reserves and the basis for calculating and funding them, goes to all owners within 30 days after the proposed budget is adopted. A ratification meeting is set 10 to 60 days after the summary is provided. Special assessments follow the same ratification procedure, with an emergency exception. I did not retrieve a section-specific official page, so the URL is the chapter page. Other related provisions: \u00a7 3-118 (owner access to association records, on five days' notice) and \u00a7 3-116 (statement of unpaid assessments within 10 business days). I did not retrieve any provision requiring a general annual financial statement or insurance disclosure to members. Resale disclosures are excluded as instructed."
+            ],
+            "consolidated_at": "2026-10-13T17:35:38-07:00",
+            "url_rewritten_at": "2026-10-13T17:47:34-07:00",
+            "url_rewritten_reason": "A proposed bill or other legislative paper was removed from this source's links; validated alternate URLs and the admitted source record were kept.",
             "citation_corrections": [],
             "nonexistent_sections": [],
-            "split_checked": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-10-13T17:35:49-07:00",
+                "outcome": "all_subjects_confirmed"
+            },
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
             "authority_tier": "official",
-            "excerpt_anchors": {
-                "https://legislature.vermont.gov/Documents/2010/Docs/CALENDAR/hc100330.pdf": {
-                    "3-123": {
-                        "checked_at": "2026-10-13T11:24:16-07:00",
-                        "version": 1,
-                        "token": "3-123",
-                        "model": "claude-haiku-5",
-                        "at": "2026-10-13T10:58:02-07:00",
-                        "page_kind": "section_text",
-                        "version_note": "The page prints only proposed text: Sec. 41 of H. 689 (committee-recommended amendment, 2010), which would take effect January 1, 2011. It is not an enacted or in-force version, and the bill labels the section \"27 V.S.A. \u00a7 3-123\" rather than \"27A.\"",
-                        "notes": "The quoted text is the drafted operative language of \u00a7 3-123 from a 2010 bill amendment, not a codified current version.",
-                        "status": "located",
-                        "start_quote": "\u00a7 3-123. ADOPTION OF BUDGETS; SPECIAL ASSESSMENTS (a) The executive board, at least",
-                        "end_quote": "paid on account of the emergency assessment only for the purposes described in the vote."
-                    }
+            "excerpt_anchors": [],
+            "replaced_urls": [
+                {
+                    "url": "https://legislature.vermont.gov/Documents/2010/Docs/CALENDAR/hc100330.pdf",
+                    "replaced_by": "https://legislature.vermont.gov/statutes/fullchapter/27A/003",
+                    "validated": false,
+                    "at": "2026-10-13T17:47:34-07:00",
+                    "reason": "The AI excerpt review identified this bill document as proposed, non-operative text; the URL was removed; this source's remaining links are screened on their own. AI note: The page is a 2010 House Calendar reproducing proposed bill language, so it does not hold the codified section's operative text.",
+                    "kind": "proposed_bill_removed"
+                },
+                {
+                    "url": "https://legislature.vermont.gov/Documents/2010/Docs/CALENDAR/hc100331.pdf",
+                    "replaced_by": "https://legislature.vermont.gov/statutes/fullchapter/27A/003",
+                    "validated": false,
+                    "at": "2026-10-13T17:47:34-07:00",
+                    "reason": "Screening found that this page is a bill, session law or other legislative paper, not the codified statute; the URL was removed; this source's remaining links are screened on their own.",
+                    "kind": "proposed_bill_removed"
                 }
-            }
+            ]
         },
         {
             "citation": "27A V.S.A. \u00a7 3-101 (Organization of unit owners' association)",
@@ -676,6 +558,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "a0217c1ee93b2be3c5c0f7b4800c5796931eae7f5794c72ea224824e68a3d69a",
             "link_url_status": {
                 "https://legislature.vermont.gov/statutes/section/27A/003/00101": {
@@ -684,6 +567,8 @@
                     "checked_at": "2026-10-13T11:24:16-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -788,6 +673,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "8fdf0d8b83bde15e8afc41d58be2420337f9cfb233da9f2dbbd5121dcaa1fbf5",
             "link_url_status": {
                 "https://legislature.vermont.gov/statutes/section/27a/002/00103": {
@@ -796,6 +682,8 @@
                     "checked_at": "2026-10-13T11:24:17-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -835,7 +723,7 @@
         },
         {
             "citation": "27A V.S.A. \u00a7 3-102 (Vermont Common Interest Ownership Act, Powers of unit owners' association)",
-            "url": "https://legislature.vermont.gov/statutes/fullchapter/27A/003",
+            "url": "https://legislature.vermont.gov/statutes/fullchapter/27A/003|https://legislature.vermont.gov/statutes/section/27A/003/00102",
             "last_verified": "2026-10-08T22:15:30-07:00",
             "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
@@ -898,14 +786,22 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "47bb0b844f589f9296c72a749d6e0eee1933498246ea3ab8d2572be5df6c762d",
             "link_url_status": {
                 "https://legislature.vermont.gov/statutes/fullchapter/27A/003": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
                     "checked_at": "2026-10-13T11:24:18-07:00"
+                },
+                "https://legislature.vermont.gov/statutes/section/27A/003/00102": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-13T11:24:24-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -913,9 +809,15 @@
             "admission_restored_reason": "",
             "baseline_rebased_at": "",
             "baseline_rebased_reason": "",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
+            "consolidated_citations": [
+                "27A V.S.A. \u00a7 3-102 (Vermont Common Interest Ownership Act, Powers of unit owners' association)",
+                "27A V.S.A. \u00a7 3-102 (Vermont Uniform Common Interest Ownership Act (1994)), Powers of unit owners' association"
+            ],
+            "consolidated_notes": [
+                "Section 3-102 is the association's general powers section. It lets the association adopt bylaws and rules, impose assessments and fees, and, after notice and a hearing, impose reasonable fines for violations of the declaration, bylaws and rules. It also covers fines against tenants after notice and an opportunity to be heard, and says the association may exercise powers 'necessary and proper to govern and operate the association'. The official legislature.vermont.gov URL is the full Article 3 chapter page, which displays \u00a7 3-102; I did not retrieve the section-only page. The Justia page is a code-publisher copy of the same section. The Act has no single provision on the 'business plus mini-government' topic. Related sections I did not treat as the primary source are \u00a7 3-108 (meetings and owner comment), \u00a7 3-118 (records) and \u00a7 3-120 (rulemaking procedure). Vermont's Act does not require fines to be uniformly enforced, and I did not retrieve a sign-display provision.",
+                "The section page's search snippet showed only site navigation, so the section text I checked came from the full-chapter page on the same legislature site and from Justia. Section 3-102(a) gives the association governance-style powers: it must adopt bylaws and may adopt rules. It must adopt budgets and may collect assessments. It may make contracts, hire agents, and sue. It may impose charges for late payment and, after notice and a hearing, reasonable fines. It may also exercise any power necessary and proper to govern and operate the association. The older 2012 version, which I saw on Justia, had the same fines language. Vermont has no single provision that treats an association as both a business and a quasi-government. Other sections cover related duties, but I did not retrieve them, so they are not cited here. Examples are board and officer duties in \u00a7 3-103, records, meetings, and \u00a7 3-107.1 on fine procedures. This section applies to common interest communities under Title 27A. I did not check the Cooperative Housing Ownership Act."
+            ],
+            "consolidated_at": "2026-10-13T17:35:38-07:00",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
             "citation_corrections": [],
@@ -944,214 +846,8 @@
             }
         },
         {
-            "citation": "27A V.S.A. \u00a7 3-123 (Adoption of budgets; special assessments), Vermont Common Interest Ownership Act",
-            "url": "https://legislature.vermont.gov/statutes/fullchapter/27A/003",
-            "last_verified": "2026-10-08T22:15:30-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
-            "last_verified_method": "ai",
-            "content_hash": "42ed84114e23bb261519052705a316ce2eb74a8201ec481b336c21a701aa7caf",
-            "notes": "The retrieved legislature.vermont.gov full-chapter page for Article 3 shows \u00a7 3-123(a): the executive board must adopt a proposed budget at least annually for the unit owners to consider. The deadline to deliver the budget summary to owners comes from the 2012 Justia copy of \u00a7 3-123, which I could not check against the current official text. That copy says the summary, including reserves and the basis for calculating and funding them, goes to all owners within 30 days after the proposed budget is adopted. A ratification meeting is set 10 to 60 days after the summary is provided. Special assessments follow the same ratification procedure, with an emergency exception. I did not retrieve a section-specific official page, so the URL is the chapter page. Other related provisions: \u00a7 3-118 (owner access to association records, on five days' notice) and \u00a7 3-116 (statement of unpaid assessments within 10 business days). I did not retrieve any provision requiring a general annual financial statement or insurance disclosure to members. Resale disclosures are excluded as instructed.",
-            "topic_keys": [
-                "assessments/general_and_notices",
-                "assessments/regular_assessment_procedures",
-                "disclosures/general_disclosures"
-            ],
-            "admission_status": "admitted",
-            "discovery_confidence": 0.7,
-            "discovered_at": "2026-10-08T21:56:49-07:00",
-            "topic_discovery": {
-                "disclosures/general_disclosures": {
-                    "confidence": 0.7,
-                    "reasons": [
-                        "Cited section located on the retrieved official page.",
-                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
-                    ],
-                    "admission_status": "admitted",
-                    "discovered_at": "2026-10-08T21:56:49-07:00",
-                    "coverage": "partial",
-                    "governs_topic": "partial",
-                    "regime": "",
-                    "verification": {
-                        "verified_at": "2026-10-08T21:56:49-07:00",
-                        "verified_url": "https://legislature.vermont.gov/statutes/fullchapter/27A/003",
-                        "content_hash": "b022885b757855e1e4a11134c6b0625e47a78b84d319dda250ee55f56135431c",
-                        "method": "section_containment",
-                        "authority_tier": "official",
-                        "citation_claimed": "27A V.S.A. \u00a7 3-123 (Adoption of budgets; special assessments), Vermont Common Interest Ownership Act (1994)",
-                        "sections_observed": [
-                            "3-123"
-                        ],
-                        "sections_not_on_page": [],
-                        "page_age": "",
-                        "excerpt_chars": 1720,
-                        "excerpt_opening": "\u00a7 3-123. Adoption of budgets; special assessments (a) The executive board, at least annually, shall adopt a proposed budget for the common interest community for consideration by the unit owners. Not later than 30 days after adoption of a proposed budget, the executive board shall provide to all the unit owners a summary of the budget, including any reserves, and a statement of the basis on which ",
-                        "topic_match": "yes",
-                        "topic_match_reason": "The section requires the board to give all unit owners a summary of the proposed budget, including reserves and how they are calculated and funded, within 30 days of adoption. It also sets a ratification meeting window and covers special assessment procedures. These are annual budget and assessment ",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
-                        "excerpt_method": "ai_reader_v2",
-                        "rebaselined": {
-                            "at": "2026-10-13T11:21:32-07:00",
-                            "from_method": "ai_reader_v1",
-                            "to_method": "ai_reader_v2",
-                            "previous_content_hash": "b022885b757855e1e4a11134c6b0625e47a78b84d319dda250ee55f56135431c"
-                        }
-                    },
-                    "candidates": [
-                        {
-                            "host": "legislature.vermont.gov",
-                            "origin": "model_choice",
-                            "tier": "official",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ]
-                },
-                "assessments/general_and_notices": {
-                    "confidence": 0.7,
-                    "reasons": [
-                        "Cited section located on the retrieved official page."
-                    ],
-                    "admission_status": "admitted",
-                    "discovered_at": "2026-10-08T21:55:27-07:00",
-                    "coverage": "full",
-                    "governs_topic": "yes",
-                    "regime": "",
-                    "verification": {
-                        "verified_at": "2026-10-08T21:55:27-07:00",
-                        "verified_url": "https://legislature.vermont.gov/statutes/fullchapter/27A/003",
-                        "content_hash": "b022885b757855e1e4a11134c6b0625e47a78b84d319dda250ee55f56135431c",
-                        "method": "section_containment",
-                        "authority_tier": "official",
-                        "citation_claimed": "27A V.S.A. \u00a7 3-123 (Vermont Uniform Common Interest Ownership Act (1994)) \u2013 Adoption of budgets; special assessments",
-                        "sections_observed": [
-                            "3-123"
-                        ],
-                        "sections_not_on_page": [],
-                        "page_age": "",
-                        "excerpt_chars": 1720,
-                        "excerpt_opening": "\u00a7 3-123. Adoption of budgets; special assessments (a) The executive board, at least annually, shall adopt a proposed budget for the common interest community for consideration by the unit owners. Not later than 30 days after adoption of a proposed budget, the executive board shall provide to all the unit owners a summary of the budget, including any reserves, and a statement of the basis on which ",
-                        "topic_match": "yes",
-                        "topic_match_reason": "The fetched section covers adoption and ratification of budgets and special assessments, including notice requirements (budget summary within 30 days, meeting 10-60 days later). That is relevant to the purpose of assessments and the notice requirements for them.",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
-                        "excerpt_method": "ai_reader_v2",
-                        "rebaselined": {
-                            "at": "2026-10-13T11:21:32-07:00",
-                            "from_method": "ai_reader_v1",
-                            "to_method": "ai_reader_v2",
-                            "previous_content_hash": "b022885b757855e1e4a11134c6b0625e47a78b84d319dda250ee55f56135431c"
-                        }
-                    },
-                    "candidates": [
-                        {
-                            "host": "legislature.vermont.gov",
-                            "origin": "model_choice",
-                            "tier": "official",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ]
-                },
-                "assessments/regular_assessment_procedures": {
-                    "confidence": 0.85,
-                    "reasons": [
-                        "Cited section located on the retrieved official page."
-                    ],
-                    "admission_status": "admitted",
-                    "discovered_at": "2026-10-08T21:55:40-07:00",
-                    "coverage": "full",
-                    "governs_topic": "yes",
-                    "regime": "",
-                    "verification": {
-                        "verified_at": "2026-10-08T21:55:40-07:00",
-                        "verified_url": "https://legislature.vermont.gov/statutes/fullchapter/27A/003",
-                        "content_hash": "b022885b757855e1e4a11134c6b0625e47a78b84d319dda250ee55f56135431c",
-                        "method": "section_containment",
-                        "authority_tier": "official",
-                        "citation_claimed": "27A V.S.A. \u00a7 3-123 (Adoption of budgets; special assessments), Vermont Uniform Common Interest Ownership Act (1994)",
-                        "sections_observed": [
-                            "3-123"
-                        ],
-                        "sections_not_on_page": [],
-                        "page_age": "",
-                        "excerpt_chars": 1720,
-                        "excerpt_opening": "\u00a7 3-123. Adoption of budgets; special assessments (a) The executive board, at least annually, shall adopt a proposed budget for the common interest community for consideration by the unit owners. Not later than 30 days after adoption of a proposed budget, the executive board shall provide to all the unit owners a summary of the budget, including any reserves, and a statement of the basis on which ",
-                        "topic_match": "yes",
-                        "topic_match_reason": "The section covers annual budget adoption by the executive board, owner ratification or rejection by majority vote, and the continuation of the prior budget. It also covers special assessment procedures, which directly address regular assessment authority, process and member-vote triggers. It sets n",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
-                        "excerpt_method": "ai_reader_v2",
-                        "rebaselined": {
-                            "at": "2026-10-13T11:21:32-07:00",
-                            "from_method": "ai_reader_v1",
-                            "to_method": "ai_reader_v2",
-                            "previous_content_hash": "b022885b757855e1e4a11134c6b0625e47a78b84d319dda250ee55f56135431c"
-                        }
-                    },
-                    "candidates": [
-                        {
-                            "host": "legislature.vermont.gov",
-                            "origin": "model_choice",
-                            "tier": "official",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ]
-                }
-            },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
-            "link_content_hash": "b022885b757855e1e4a11134c6b0625e47a78b84d319dda250ee55f56135431c",
-            "link_url_status": {
-                "https://legislature.vermont.gov/statutes/fullchapter/27A/003": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:24:18-07:00"
-                }
-            },
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
-            "admission_rejected_by": "",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
-            "baseline_rebased_at": "",
-            "baseline_rebased_reason": "",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
-            "url_rewritten_at": "",
-            "url_rewritten_reason": "",
-            "citation_corrections": [],
-            "nonexistent_sections": [],
-            "split_checked": {
-                "version": 1,
-                "at": "2026-10-08T22:05:08-07:00",
-                "outcome": "all_subjects_confirmed"
-            },
-            "repair_checked": [],
-            "admission_replaced": null,
-            "folded_into": null,
-            "authority_tier": "official",
-            "excerpt_anchors": {
-                "https://legislature.vermont.gov/statutes/fullchapter/27A/003": {
-                    "3-123": {
-                        "checked_at": "2026-10-13T11:24:18-07:00",
-                        "version": 1,
-                        "token": "3-123",
-                        "model": "claude-haiku-5",
-                        "at": "2026-10-13T10:58:24-07:00",
-                        "page_kind": "section_text",
-                        "version_note": "Only one version of \u00a7 3-123 is printed (added 2009, eff. Jan. 1, 2012), so it is the version in force on October 13, 2026.",
-                        "notes": "The page prints the full text of 27A V.S.A. \u00a7 3-123 with subsections (a) through (c), within an unofficial online statute copy.",
-                        "status": "located",
-                        "start_quote": "\u00a7 3-123. Adoption of budgets; special assessments (a) The executive board, at least annually,",
-                        "end_quote": "on account of the emergency assessment only for the purposes described in the vote."
-                    }
-                }
-            }
-        },
-        {
             "citation": "27A V.S.A. \u00a7 4-109 (Resales of units)",
-            "url": "https://legislature.vermont.gov/statutes/section/27a/004/00109",
+            "url": "https://legislature.vermont.gov/statutes/section/27a/004/00109|https://legislature.vermont.gov/statutes/fullchapter/27A/004",
             "last_verified": "2026-10-08T22:15:30-07:00",
             "last_change_check": "2026-10-13T11:21:32-07:00",
             "last_verified_method": "ai",
@@ -1259,14 +955,22 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "75106d4296299c520de47d7a8695dda339ff837d33cb4d98e70984012ecd99f5",
             "link_url_status": {
                 "https://legislature.vermont.gov/statutes/section/27a/004/00109": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
                     "checked_at": "2026-10-13T11:24:18-07:00"
+                },
+                "https://legislature.vermont.gov/statutes/fullchapter/27A/004": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-13T11:24:22-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1274,9 +978,15 @@
             "admission_restored_reason": "",
             "baseline_rebased_at": "",
             "baseline_rebased_reason": "",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
+            "consolidated_citations": [
+                "27A V.S.A. \u00a7 4-109 (Resales of units)",
+                "27A V.S.A. \u00a7 4-109 (Vermont Common Interest Ownership Act, Resales of units)"
+            ],
+            "consolidated_notes": [
+                "The Vermont Statutes Online page for Title 27A, Article 4 shows \u00a7 4-109. It requires a unit owner to give the purchaser the declaration (without plats and plans), the bylaws, the association rules and a certificate before conveyance or transfer of possession, whichever is earlier. The certificate covers matters such as rights of first refusal, assessments, reserves, the budget and financial statements. Section 3-102 lets the association charge reasonable fees for resale certificates. Article 4 also has an exemption provision (\u00a7 4-101(b)) for certain dispositions. The 10-day association deadline and the 5-day purchaser voidability rule come from secondary sources, not the retrieved statute text, so I have not relied on them. The FindLaw page is a secondary copy of the same section.",
+                "Under \u00a7 4-109(a), a unit owner reselling a unit must give the purchaser the governing documents and an association certificate. Subdivision (a)(4) of that certificate must state the amount of any reserves for capital expenditures and any portions of those reserves designated for specified projects. The certificate must also include the association's balance sheet, income and expense statement, and current operating budget. The certificate also covers pending suits and unsatisfied judgments against the association. Resale-package reserve disclosure to buyers is therefore covered. The section does not require a reserve study or a replacement-cost or funding-level disclosure, and it does not address disclosure to existing members. For new sales by a declarant, \u00a7 4-103 requires the public offering statement budget to state the amount, or the absence of any amount, set aside as a reserve for repairs and replacement. The \u00a7 4-103 reserve wording comes from search snippets, including a 2014 Justia copy. I did not retrieve the current official \u00a7 4-103 page showing that wording. The legislature.vermont.gov page is the Vermont Statutes Online, which notes it is an unofficial copy of the Vermont Statutes Annotated. The search snippet from that page was truncated, so I confirmed the text of (a)(4) from the FindLaw copy."
+            ],
+            "consolidated_at": "2026-10-13T17:35:38-07:00",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
             "citation_corrections": [],
@@ -1373,6 +1083,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "8232ac184e0c33ded875330238d4e019144c85e7b675ed73fddb0adabb67930e",
             "link_url_status": {
                 "https://legislature.vermont.gov/statutes/section/27A/003/00110": {
@@ -1381,6 +1092,8 @@
                     "checked_at": "2026-10-13T11:24:19-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1614,6 +1327,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "dd629d1558cb9bf21ee054ea2d8369f9255675dc40146f6d6529d3c8c9dc8cbf",
             "link_url_status": {
                 "https://legislature.vermont.gov/statutes/fullchapter/27A/003": {
@@ -1622,6 +1336,8 @@
                     "checked_at": "2026-10-13T11:24:19-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1727,6 +1443,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "db45d891c2e0cdb107622c3ec617445af0db40bcf86f2aaa9366ee5733848602",
             "link_url_status": {
                 "https://legislature.vermont.gov/statutes/section/27A/003/00109": {
@@ -1735,6 +1452,8 @@
                     "checked_at": "2026-10-13T11:24:20-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1837,6 +1556,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "1cd864f6b508fc669e30a61e98472d1145df165217a4f0e15df8528e1215d499",
             "link_url_status": {
                 "https://legislature.vermont.gov/statutes/fullchapter/27A/003": {
@@ -1845,6 +1565,8 @@
                     "checked_at": "2026-10-13T11:24:20-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1947,6 +1669,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "47bb0b844f589f9296c72a749d6e0eee1933498246ea3ab8d2572be5df6c762d",
             "link_url_status": {
                 "https://legislature.vermont.gov/statutes/fullchapter/27A/003": {
@@ -1955,6 +1678,8 @@
                     "checked_at": "2026-10-13T11:24:20-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2104,6 +1829,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "47bb0b844f589f9296c72a749d6e0eee1933498246ea3ab8d2572be5df6c762d",
             "link_url_status": {
                 "https://legislature.vermont.gov/statutes/fullchapter/27A/003": {
@@ -2112,6 +1838,8 @@
                     "checked_at": "2026-10-13T11:24:20-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2255,6 +1983,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "e6d1de3477ed1533444a75c30b88b2751012602b8768f8200aac2f030279869b",
             "link_url_status": {
                 "https://legislature.vermont.gov/statutes/fullchapter/27A/003": {
@@ -2263,6 +1992,8 @@
                     "checked_at": "2026-10-13T11:24:20-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: \u00a7 3-103. Not carried over: \u00a7 8.30 (no page could be found that displays it).",
             "admission_rejected_at": "2026-10-06T20:27:15-07:00",
             "admission_rejected_by": "auto_split",
@@ -2354,6 +2085,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "0499e56f1ee0d7be3d30c331b44b4b666873c719f377d23c46400c5c4a39834e",
             "link_url_status": {
                 "https://legislature.vermont.gov/statutes/section/12/201/05781": {
@@ -2362,6 +2094,8 @@
                     "checked_at": "2026-10-13T11:24:20-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2470,6 +2204,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "1cd864f6b508fc669e30a61e98472d1145df165217a4f0e15df8528e1215d499",
             "link_url_status": {
                 "https://legislature.vermont.gov/statutes/section/27A/003/00108": {
@@ -2478,6 +2213,8 @@
                     "checked_at": "2026-10-13T11:24:21-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2625,6 +2362,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "1cd864f6b508fc669e30a61e98472d1145df165217a4f0e15df8528e1215d499",
             "link_url_status": {
                 "https://legislature.vermont.gov/statutes/fullchapter/27A/003": {
@@ -2633,6 +2371,8 @@
                     "checked_at": "2026-10-13T11:24:21-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2738,6 +2478,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "d58e9c96f45c7606f25aae2a3cb4118a26f625696f89139f49a116445b7e5b81",
             "link_url_status": {
                 "https://legislature.vermont.gov/statutes/section/27A/003/00118": {
@@ -2746,6 +2487,8 @@
                     "checked_at": "2026-10-13T11:24:22-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2779,130 +2522,6 @@
                         "status": "located",
                         "start_quote": "\u00a7 3-118. Association records\n(a) An association shall retain the following:",
                         "end_quote": "Information provided pursuant to this section may not be used for commercial purposes."
-                    }
-                }
-            }
-        },
-        {
-            "citation": "27A V.S.A. \u00a7 4-109 (Vermont Common Interest Ownership Act, Resales of units)",
-            "url": "https://legislature.vermont.gov/statutes/fullchapter/27A/004",
-            "last_verified": "2026-10-08T22:15:30-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
-            "last_verified_method": "ai",
-            "content_hash": "06b2fe0121dd22c55004a3221eeddd3eac5f5c688d60e3bc8000b5cde8352d1e",
-            "notes": "Under \u00a7 4-109(a), a unit owner reselling a unit must give the purchaser the governing documents and an association certificate. Subdivision (a)(4) of that certificate must state the amount of any reserves for capital expenditures and any portions of those reserves designated for specified projects. The certificate must also include the association's balance sheet, income and expense statement, and current operating budget. The certificate also covers pending suits and unsatisfied judgments against the association. Resale-package reserve disclosure to buyers is therefore covered. The section does not require a reserve study or a replacement-cost or funding-level disclosure, and it does not address disclosure to existing members. For new sales by a declarant, \u00a7 4-103 requires the public offering statement budget to state the amount, or the absence of any amount, set aside as a reserve for repairs and replacement. The \u00a7 4-103 reserve wording comes from search snippets, including a 2014 Justia copy. I did not retrieve the current official \u00a7 4-103 page showing that wording. The legislature.vermont.gov page is the Vermont Statutes Online, which notes it is an unofficial copy of the Vermont Statutes Annotated. The search snippet from that page was truncated, so I confirmed the text of (a)(4) from the FindLaw copy.",
-            "topic_keys": [
-                "reserves/disclosures"
-            ],
-            "admission_status": "admitted",
-            "discovery_confidence": 0.75,
-            "discovered_at": "2026-10-06T20:30:13-07:00",
-            "topic_discovery": {
-                "reserves/disclosures": {
-                    "confidence": 0.75,
-                    "reasons": [
-                        "Cited section located on the retrieved official page.",
-                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
-                    ],
-                    "admission_status": "admitted",
-                    "discovered_at": "2026-10-06T20:30:13-07:00",
-                    "coverage": "partial",
-                    "governs_topic": "partial",
-                    "regime": "",
-                    "verification": {
-                        "verified_at": "2026-10-06T20:30:13-07:00",
-                        "verified_url": "https://legislature.vermont.gov/statutes/fullchapter/27A/004",
-                        "content_hash": "75106d4296299c520de47d7a8695dda339ff837d33cb4d98e70984012ecd99f5",
-                        "method": "section_containment",
-                        "authority_tier": "official",
-                        "citation_claimed": "27A V.S.A. \u00a7 4-109 (Vermont Common Interest Ownership Act, Resales of units)",
-                        "sections_observed": [
-                            "4-109"
-                        ],
-                        "sections_not_on_page": [],
-                        "page_age": "",
-                        "excerpt_chars": 2997,
-                        "excerpt_opening": "\u00a7 4-109. Resales of units (a) Except in the case of a sale where delivery of a public offering statement is required or is exempt under subsection 4-101(b) of this title, a unit owner shall furnish to a purchaser before the conveyance or transfer of the right of possession of a unit, whichever is earlier, a copy of the declaration, without any plats and plans, the bylaws, the rules or regulations ",
-                        "topic_match": "yes",
-                        "topic_match_reason": "The fetched section, 27A V.S.A. \u00a7 4-109, requires a unit seller to give a purchaser a certificate disclosing the amount of association reserves for capital expenditures, along with the budget and financial statements. This directly addresses reserve disclosure to prospective buyers.",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
-                        "excerpt_method": "ai_reader_v2",
-                        "rebaselined": {
-                            "at": "2026-10-13T11:21:32-07:00",
-                            "from_method": "ai_reader_v1",
-                            "to_method": "ai_reader_v2",
-                            "previous_content_hash": "75106d4296299c520de47d7a8695dda339ff837d33cb4d98e70984012ecd99f5"
-                        }
-                    },
-                    "candidates": [
-                        {
-                            "host": "legislature.vermont.gov",
-                            "origin": "model_choice",
-                            "tier": "",
-                            "passed": false,
-                            "reason": "Source address is not secure (HTTPS required)."
-                        },
-                        {
-                            "host": "legislature.vermont.gov",
-                            "origin": "search_result",
-                            "tier": "official",
-                            "passed": false,
-                            "reason": "Page shows the section heading but no statutory text, so there is nothing to r.."
-                        },
-                        {
-                            "host": "legislature.vermont.gov",
-                            "origin": "search_result",
-                            "tier": "official",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ]
-                }
-            },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
-            "link_content_hash": "75106d4296299c520de47d7a8695dda339ff837d33cb4d98e70984012ecd99f5",
-            "link_url_status": {
-                "https://legislature.vermont.gov/statutes/fullchapter/27A/004": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:24:22-07:00"
-                }
-            },
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
-            "admission_rejected_by": "",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
-            "baseline_rebased_at": "",
-            "baseline_rebased_reason": "",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
-            "url_rewritten_at": "",
-            "url_rewritten_reason": "",
-            "citation_corrections": [],
-            "nonexistent_sections": [],
-            "split_checked": [],
-            "repair_checked": [],
-            "admission_replaced": null,
-            "folded_into": null,
-            "authority_tier": "official",
-            "excerpt_anchors": {
-                "https://legislature.vermont.gov/statutes/fullchapter/27A/004": {
-                    "4-109": {
-                        "checked_at": "2026-10-13T11:24:22-07:00",
-                        "version": 1,
-                        "token": "4-109",
-                        "model": "claude-haiku-5",
-                        "at": "2026-10-13T10:59:20-07:00",
-                        "page_kind": "section_text",
-                        "version_note": "Only one version of \u00a7 4-109 is printed, reflecting the 2025-2026 session statutes page; no alternative effective-date version appears.",
-                        "notes": "The page prints the full text of 27A V.S.A. \u00a7 4-109, and the quotes bracket its subsections (a) through (c).",
-                        "status": "located",
-                        "start_quote": "\u00a7 4-109. Resales of units\n(a) Except in the case of a sale where delivery of a public offering statement is required",
-                        "end_quote": "the certificate has been provided and for five days thereafter."
                     }
                 }
             }
@@ -2971,6 +2590,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "239fcf3df78341e9827a284bb729595a2ee25169a689e39d363fad4e2c932149",
             "link_url_status": {
                 "https://legislature.vermont.gov/statutes/section/27a/003/00120": {
@@ -2979,6 +2599,8 @@
                     "checked_at": "2026-10-13T11:24:22-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3116,6 +2738,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "dbb6fd75a20307e56984db0c972f4837db96b8d60cc4e1de983ea63b6c1fa441",
             "link_url_status": {
                 "https://legislature.vermont.gov/statutes/fullchapter/27A/001": {
@@ -3124,6 +2747,8 @@
                     "checked_at": "2026-10-13T11:24:23-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3309,6 +2934,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "239fcf3df78341e9827a284bb729595a2ee25169a689e39d363fad4e2c932149",
             "link_url_status": {
                 "https://legislature.vermont.gov/statutes/section/27a/003/00120": {
@@ -3317,6 +2943,8 @@
                     "checked_at": "2026-10-13T11:24:23-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3354,116 +2982,6 @@
                         "status": "located",
                         "start_quote": "\u00a7 3-120. Rules (a) Before adopting, amending, or repealing any rule, the executive board",
                         "end_quote": "procedures need not be adopted as rules. (h) Every rule must be reasonable."
-                    }
-                }
-            }
-        },
-        {
-            "citation": "27A V.S.A. \u00a7 3-102 (Vermont Uniform Common Interest Ownership Act (1994)), Powers of unit owners' association",
-            "url": "https://legislature.vermont.gov/statutes/section/27A/003/00102",
-            "last_verified": "2026-10-08T22:15:30-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
-            "last_verified_method": "ai",
-            "content_hash": "e824d160cacaa40b7295890f6ef4179ebba1b85dff896715835d19bce4d4ae3c",
-            "notes": "The section page's search snippet showed only site navigation, so the section text I checked came from the full-chapter page on the same legislature site and from Justia. Section 3-102(a) gives the association governance-style powers: it must adopt bylaws and may adopt rules. It must adopt budgets and may collect assessments. It may make contracts, hire agents, and sue. It may impose charges for late payment and, after notice and a hearing, reasonable fines. It may also exercise any power necessary and proper to govern and operate the association. The older 2012 version, which I saw on Justia, had the same fines language. Vermont has no single provision that treats an association as both a business and a quasi-government. Other sections cover related duties, but I did not retrieve them, so they are not cited here. Examples are board and officer duties in \u00a7 3-103, records, meetings, and \u00a7 3-107.1 on fine procedures. This section applies to common interest communities under Title 27A. I did not check the Cooperative Housing Ownership Act.",
-            "topic_keys": [
-                "corp_structure/quasi_government"
-            ],
-            "admission_status": "admitted",
-            "discovery_confidence": 0.55,
-            "discovered_at": "2026-10-08T21:56:35-07:00",
-            "topic_discovery": {
-                "corp_structure/quasi_government": {
-                    "confidence": 0.55,
-                    "reasons": [
-                        "Cited section located on the retrieved official page.",
-                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
-                    ],
-                    "admission_status": "admitted",
-                    "discovered_at": "2026-10-08T21:56:35-07:00",
-                    "coverage": "partial",
-                    "governs_topic": "partial",
-                    "regime": "",
-                    "verification": {
-                        "verified_at": "2026-10-08T21:56:35-07:00",
-                        "verified_url": "https://legislature.vermont.gov/statutes/section/27A/003/00102",
-                        "content_hash": "47bb0b844f589f9296c72a749d6e0eee1933498246ea3ab8d2572be5df6c762d",
-                        "method": "section_containment",
-                        "authority_tier": "official",
-                        "citation_claimed": "27A V.S.A. \u00a7 3-102 (Vermont Uniform Common Interest Ownership Act (1994)), Powers of unit owners' association",
-                        "sections_observed": [
-                            "3-102"
-                        ],
-                        "sections_not_on_page": [],
-                        "page_age": "",
-                        "excerpt_chars": 4000,
-                        "excerpt_opening": "\u00a7 3-102. Powers of unit owners' association (a) Except as otherwise provided in subsection (b) of this section and other provisions of this title, the association: (1) shall adopt and may amend bylaws and may adopt and amend rules; (2) shall adopt and may amend budgets for revenues, expenditures, and reserves under section 3-123 of this title, may collect assessments for common expenses from unit ",
-                        "topic_match": "yes",
-                        "topic_match_reason": "Section 3-102 sets out the association's corporate-style powers (contracts, litigation, hiring, property) together with governmental-style powers (adopting bylaws and rules, levying assessments, regulating common elements). That is the dual business and mini-government character the topic describes.",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
-                        "excerpt_method": "ai_reader_v2",
-                        "rebaselined": {
-                            "at": "2026-10-13T11:21:32-07:00",
-                            "from_method": "ai_reader_v1",
-                            "to_method": "ai_reader_v2",
-                            "previous_content_hash": "47bb0b844f589f9296c72a749d6e0eee1933498246ea3ab8d2572be5df6c762d"
-                        }
-                    },
-                    "candidates": [
-                        {
-                            "host": "legislature.vermont.gov",
-                            "origin": "model_choice",
-                            "tier": "official",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ]
-                }
-            },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
-            "link_content_hash": "47bb0b844f589f9296c72a749d6e0eee1933498246ea3ab8d2572be5df6c762d",
-            "link_url_status": {
-                "https://legislature.vermont.gov/statutes/section/27A/003/00102": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:24:24-07:00"
-                }
-            },
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
-            "admission_rejected_by": "",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
-            "baseline_rebased_at": "",
-            "baseline_rebased_reason": "",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
-            "url_rewritten_at": "",
-            "url_rewritten_reason": "",
-            "citation_corrections": [],
-            "nonexistent_sections": [],
-            "split_checked": [],
-            "repair_checked": [],
-            "admission_replaced": null,
-            "folded_into": null,
-            "authority_tier": "official",
-            "excerpt_anchors": {
-                "https://legislature.vermont.gov/statutes/section/27A/003/00102": {
-                    "3-102": {
-                        "checked_at": "2026-10-13T11:24:24-07:00",
-                        "version": 1,
-                        "token": "3-102",
-                        "model": "claude-haiku-5",
-                        "at": "2026-10-13T10:59:29-07:00",
-                        "page_kind": "section_text",
-                        "version_note": "Only one version of \u00a7 3-102 is printed, with amendment history through 2013, No. 102 (Adj. Sess.). It is treated as the version in force on October 13, 2026.",
-                        "notes": "The page is the Vermont Statutes Online copy of 27A V.S.A. \u00a7 3-102, and the full operative text appears between the heading and the history note.",
-                        "status": "located",
-                        "start_quote": "\u00a7 3-102. Powers of unit owners\u2019 association (a) Except as otherwise provided in subsection (b)",
-                        "end_quote": "among themselves and with the executive board on matters concerning the association."
                     }
                 }
             }
@@ -3533,6 +3051,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "1cd864f6b508fc669e30a61e98472d1145df165217a4f0e15df8528e1215d499",
             "link_url_status": {
                 "https://legislature.vermont.gov/statutes/fullchapter/27A/003": {
@@ -3541,6 +3060,8 @@
                     "checked_at": "2026-10-13T11:24:24-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3643,6 +3164,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "1cd864f6b508fc669e30a61e98472d1145df165217a4f0e15df8528e1215d499",
             "link_url_status": {
                 "https://legislature.vermont.gov/statutes/fullchapter/27A/003": {
@@ -3651,6 +3173,8 @@
                     "checked_at": "2026-10-13T11:24:24-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3753,6 +3277,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "1cd864f6b508fc669e30a61e98472d1145df165217a4f0e15df8528e1215d499",
             "link_url_status": {
                 "https://legislature.vermont.gov/statutes/fullchapter/27A/003": {
@@ -3761,6 +3286,8 @@
                     "checked_at": "2026-10-13T11:24:24-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -4300,7 +3827,7 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-10-12T00:09:54-07:00",
+        "checked_at": "2026-10-13T17:35:51-07:00",
         "healthy": true
     },
     "topic_basis": {

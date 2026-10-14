@@ -48,6 +48,7 @@ $source = [
     'admission_status' => 'admitted',
     'link_status' => 'ok',
     'link_status_detail' => 'Cited section is still displayed on this page.',
+    'link_screen_version' => 2,
     'link_url_status' => ['https://example.invalid/statutes/1-2-3' => ['status' => 'ok']],
     'admission_rejected_reason' => 'scratch',
     'admission_rejected_by' => 'automatic',

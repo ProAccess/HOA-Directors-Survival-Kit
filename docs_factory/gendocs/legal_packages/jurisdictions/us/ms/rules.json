@@ -3,14 +3,14 @@
     "jurisdiction_label": "United States \u2014 Mississippi",
     "version": "0.2",
     "effective_date": "",
-    "last_verified": "2026-10-07T12:18:19-07:00",
+    "last_verified": "2026-10-13T18:54:30-07:00",
     "next_review_due": "2028-01-01",
     "sources": [
         {
             "citation": "Miss. Code Ann. \u00a7 89-9-17(5)(i) (Mississippi Condominium Law, Title 89, Ch. 9)",
             "url": "https://www.hopb.co/mississippi-condominium-law-title-89-chapter-9",
-            "last_verified": "2026-10-07T12:10:41-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_verified": "2026-10-13T18:58:58-07:00",
+            "last_change_check": "2026-10-13T18:58:58-07:00",
             "last_verified_method": "ai",
             "content_hash": "3c84b65bff13a2a9b722370ee2aca18c49d59caccb7d71ad3b08e7c30ec2cb06",
             "notes": "Applies to condominiums only. I found no general HOA or planned-community statute in Mississippi. Section 89-9-17(5)(i) lets the recorded declaration of restrictions provide for reasonable assessments to meet authorized expenditures of any management body. It also lets the declaration provide a reasonable method for notice and levy of those assessments, with each condominium assessed separately in proportion to its owner's fractional interest in the common area. The statute does not set specific notice periods or procedures, so those come from the declaration. Section 89-9-21 is related. It makes a reasonable assessment a debt of the owner and creates a lien when a notice of assessment is recorded with the chancery clerk. I retrieved only search-result excerpts, not the full pages. I did not retrieve the official Mississippi legislative or Secretary of State site, so the URLs are Justia and FindLaw reproductions of the code.",
@@ -48,14 +48,15 @@
                         "excerpt_opening": "\u00a7 89-9-17 Recording, enforcement and provisions of declaration of restrictions The owner of a project shall, prior to the conveyance of any condominium therein, record a declaration of restrictions relating to such project, which restrictions shall be enforceable equitable servitudes where reasonable, and shall inure to and bind all owners of condominiums in the project. Such servitudes, unless ot",
                         "topic_match": "uncertain",
                         "topic_match_reason": "The fetched text is truncated at subsection (2)(i) and never reaches subsection (5), so it does not show whether (5)(i) covers assessments or notice. It only shows that \u00a7 89-9-17 governs declaration restrictions, including management bodies and their notice rules, which is not enough to confirm the ",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-13T17:53:11-07:00",
                         "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
                             "at": "2026-10-13T11:21:32-07:00",
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "1debd79a6972ebe10c2764c91ac18ae6836dfc6c754afd9b87c8ddd173e37411"
-                        }
+                        },
+                        "excerpt_url": "https://www.hopb.co/mississippi-condominium-law-title-89-chapter-9"
                     },
                     "candidates": [
                         {
@@ -119,15 +120,18 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-13T17:53:11-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "1debd79a6972ebe10c2764c91ac18ae6836dfc6c754afd9b87c8ddd173e37411",
             "link_url_status": {
                 "https://www.hopb.co/mississippi-condominium-law-title-89-chapter-9": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:22:47-07:00"
+                    "checked_at": "2026-10-13T17:53:12-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -154,7 +158,7 @@
             "excerpt_anchors": {
                 "https://www.hopb.co/mississippi-condominium-law-title-89-chapter-9": {
                     "89-9-17": {
-                        "checked_at": "2026-10-13T11:22:47-07:00",
+                        "checked_at": "2026-10-13T17:53:12-07:00",
                         "version": 1,
                         "token": "89-9-17",
                         "model": "claude-haiku-5",
@@ -172,8 +176,8 @@
         {
             "citation": "Miss. Code Ann. \u00a7 89-9-17 (Mississippi Condominium Law, assessment provision in subsection (5))",
             "url": "https://www.hopb.co/mississippi-condominium-law-title-89-chapter-9",
-            "last_verified": "2026-10-07T12:10:41-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_verified": "2026-10-13T18:58:58-07:00",
+            "last_change_check": "2026-10-13T18:58:58-07:00",
             "last_verified_method": "ai",
             "content_hash": "3c84b65bff13a2a9b722370ee2aca18c49d59caccb7d71ad3b08e7c30ec2cb06",
             "notes": "The retrieved pages are Justia (2020 edition) and FindLaw reproductions. I did not retrieve an official Mississippi legislative or Secretary of State page, so the text should be checked against the current official code. Section 89-9-17 lets a condominium's recorded declaration of restrictions provide for reasonable assessments to meet authorized expenditures of the management body. It also lets the declaration provide a reasonable method for notice and levy, with each unit assessed in proportion to its fractional interest in the common area unless the declaration says otherwise. The assessment procedure is left to the declaration. The sections I retrieved set no statutory annual budget adoption or ratification process, no cap on percentage increases, and no owner-vote trigger for regular assessments. Section 89-9-21 separately covers owner liability for assessments and the assessment lien. It was the next-closest section and is not the one that governs the assessment process. Search results indicate Mississippi has no comprehensive HOA statute for planned communities. Those associations rely on their recorded covenants and bylaws and, if incorporated, the Nonprofit Corporation Act (Title 79, Ch. 11). Those sources are secondary and I did not verify them against the code.",
@@ -211,14 +215,15 @@
                         "excerpt_opening": "\u00a7 89-9-17 Recording, enforcement and provisions of declaration of restrictions The owner of a project shall, prior to the conveyance of any condominium therein, record a declaration of restrictions relating to such project, which restrictions shall be enforceable equitable servitudes where reasonable, and shall inure to and bind all owners of condominiums in the project. Such servitudes, unless ot",
                         "topic_match": "uncertain",
                         "topic_match_reason": "The fetched text of \u00a7 89-9-17 is truncated after subsection (2). It confirms the section covers declaration restrictions and management bodies, but the claimed subsection (5) on assessments is not shown, so I cannot confirm that it addresses regular assessment procedures, dues increase limits, or me",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-13T17:53:12-07:00",
                         "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
                             "at": "2026-10-13T11:21:32-07:00",
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "1debd79a6972ebe10c2764c91ac18ae6836dfc6c754afd9b87c8ddd173e37411"
-                        }
+                        },
+                        "excerpt_url": "https://www.hopb.co/mississippi-condominium-law-title-89-chapter-9"
                     },
                     "candidates": [
                         {
@@ -268,15 +273,18 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-13T17:53:12-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "1debd79a6972ebe10c2764c91ac18ae6836dfc6c754afd9b87c8ddd173e37411",
             "link_url_status": {
                 "https://www.hopb.co/mississippi-condominium-law-title-89-chapter-9": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:22:47-07:00"
+                    "checked_at": "2026-10-13T17:53:12-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -303,7 +311,7 @@
             "excerpt_anchors": {
                 "https://www.hopb.co/mississippi-condominium-law-title-89-chapter-9": {
                     "89-9-17": {
-                        "checked_at": "2026-10-13T11:22:47-07:00",
+                        "checked_at": "2026-10-13T17:53:12-07:00",
                         "version": 1,
                         "token": "89-9-17",
                         "model": "claude-haiku-5",
@@ -321,8 +329,8 @@
         {
             "citation": "Miss. Code Ann. \u00a7 89-9-17(5) (Mississippi Condominium Law: declaration of restrictions may provide for reasonable assessments and a reasonable method for notice and levy)",
             "url": "https://www.hopb.co/mississippi-condominium-law-title-89-chapter-9",
-            "last_verified": "2026-10-07T12:10:41-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_verified": "2026-10-13T18:58:58-07:00",
+            "last_change_check": "2026-10-13T18:58:58-07:00",
             "last_verified_method": "ai",
             "content_hash": "3c84b65bff13a2a9b722370ee2aca18c49d59caccb7d71ad3b08e7c30ec2cb06",
             "notes": "Mississippi has no general HOA act, so this applies only to condominiums. Section 89-9-17 lets the recorded declaration provide for reasonable assessments to meet authorized expenditures of the management body, plus a reasonable method for notice and levy. Each unit is assessed in proportion to its fractional interest in the common area unless the declaration says otherwise. The statute sets no special-assessment cap, no separate special-assessment procedure and no member-vote trigger. Those matters are left to the declaration and bylaws. Section 89-9-21 separately makes a reasonable assessment made under the declaration a debt of the owner and sets out lien recording and enforcement. Section 89-9-29 limits an owner's liability for common expenses to amounts assessed under the chapter and the declaration. I could not retrieve the Mississippi legislature's or Secretary of State's official code page, so the URLs are code publishers (Justia, FindLaw). I relied on search-result excerpts, not full-page text. The 89-9-17 excerpts did not show the section's full text.",
@@ -360,14 +368,15 @@
                         "excerpt_opening": "\u00a7 89-9-17 Recording, enforcement and provisions of declaration of restrictions The owner of a project shall, prior to the conveyance of any condominium therein, record a declaration of restrictions relating to such project, which restrictions shall be enforceable equitable servitudes where reasonable, and shall inure to and bind all owners of condominiums in the project. Such servitudes, unless ot",
                         "topic_match": "uncertain",
                         "topic_match_reason": "The fetched text is the correct section (\u00a7 89-9-17) on declarations of restrictions and management bodies, but it is truncated before subsection (5). The claimed language on reasonable assessments and a notice/levy method cannot be confirmed. Even if present, it would only broadly permit assessments",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-13T17:53:12-07:00",
                         "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
                             "at": "2026-10-13T11:21:32-07:00",
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "1debd79a6972ebe10c2764c91ac18ae6836dfc6c754afd9b87c8ddd173e37411"
-                        }
+                        },
+                        "excerpt_url": "https://www.hopb.co/mississippi-condominium-law-title-89-chapter-9"
                     },
                     "candidates": [
                         {
@@ -424,15 +433,18 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-13T17:53:12-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "1debd79a6972ebe10c2764c91ac18ae6836dfc6c754afd9b87c8ddd173e37411",
             "link_url_status": {
                 "https://www.hopb.co/mississippi-condominium-law-title-89-chapter-9": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:22:47-07:00"
+                    "checked_at": "2026-10-13T17:53:13-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -459,7 +471,7 @@
             "excerpt_anchors": {
                 "https://www.hopb.co/mississippi-condominium-law-title-89-chapter-9": {
                     "89-9-17": {
-                        "checked_at": "2026-10-13T11:22:47-07:00",
+                        "checked_at": "2026-10-13T17:53:13-07:00",
                         "version": 1,
                         "token": "89-9-17",
                         "model": "claude-haiku-5",
@@ -477,15 +489,15 @@
         {
             "citation": "Miss. Code Ann. \u00a7 79-11-217 (Mississippi Nonprofit Corporation Act) \u2013 Quorum requirements",
             "url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
-            "last_verified": "2026-10-07T12:10:41-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_verified": "2026-10-13T18:58:58-07:00",
+            "last_change_check": "2026-10-13T18:58:58-07:00",
             "last_verified_method": "ai",
             "content_hash": "fe012c13a7b68824b55b2bc828c283b2b225b2cedb01e13c23aba62469cec2de",
             "notes": "Retrieved from Justia's 2025 Mississippi Code, a code publisher. I did not retrieve the official legislative page. Subsection (1) sets a default member-meeting quorum of 10% of the votes entitled to be cast on a matter, unless the articles or bylaws set a higher or lower quorum. Subsections (2) and (3) cover bylaw amendments that lower or raise the quorum. Subsection (4) says that unless one-third or more of the voting power is present in person or by proxy, an annual meeting may vote only on matters described in the meeting notice. Mississippi has no general HOA act. The section reaches HOAs only if they are incorporated as nonprofit corporations, and secondary sources say most are. Condominiums fall under the Condominium Law, Miss. Code \u00a7 89-9-17, which leaves quorums to the declaration. The 2013 Justia page is an older version with the same text. Director board quorum is a separate section, \u00a7 79-11-263.",
             "topic_keys": [
                 "election/quorum"
             ],
-            "admission_status": "admitted",
+            "admission_status": "rejected",
             "discovery_confidence": 0.72,
             "discovered_at": "2026-09-30T22:12:31-07:00",
             "topic_discovery": {
@@ -584,20 +596,23 @@
                     ]
                 }
             },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_status": "bill_not_statute",
+            "link_status_detail": "Page is a bill or session law, not the codified statute; it may not be in effect and is superseded once codified.",
+            "link_checked_at": "2026-10-13T17:53:13-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "ea73da5010ba747a617d08814c0a3ee56c85363a13b3df1ea838b7e26bbfc8ce",
             "link_url_status": {
                 "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:22:48-07:00"
+                    "status": "bill_not_statute",
+                    "detail": "Page is a bill or session law, not the codified statute; it may not be in effect and is superseded once codified.",
+                    "checked_at": "2026-10-13T17:53:14-07:00"
                 }
             },
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
-            "admission_rejected_by": "",
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "This source's only page is Mississippi House Bill 1554 (2025 session, as introduced), a bill to bring forward the Nonprofit Corporation Act. A bill is not the law of record, so the page cannot support this citation. Set aside at an administrator's request while official pages are searched for; nothing was deleted and it can be restored.",
+            "admission_rejected_at": "2026-10-13T18:52:01-07:00",
+            "admission_rejected_by": "person_cites_bill",
             "admission_restored_at": "",
             "admission_restored_reason": "",
             "baseline_rebased_at": "",
@@ -639,8 +654,8 @@
         {
             "citation": "Miss. Code Ann. \u00a7 79-11-267 (Mississippi Nonprofit Corporation Act), director to act in best interests of corporation; reliance upon others for information; liability of directors",
             "url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
-            "last_verified": "2026-10-07T12:10:41-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_verified": "2026-10-13T18:58:58-07:00",
+            "last_change_check": "2026-10-13T18:58:58-07:00",
             "last_verified_method": "ai",
             "content_hash": "a4b5af3f6bdaf4b0ea88d389c4b935d21f261d855e693bdfc808aa52f99d4504",
             "notes": "I could not retrieve a page that displays the full text of \u00a7 79-11-267. The URL above is Justia's 2025 chapter index, which lists the section by its title. Only subsection (1) of the section text came through, and only in an introduced bill that re-prints the section (HB 1554, 2025), which is not the law of record. Subsection (1) requires a director to discharge duties, including committee duties, in accordance with his good faith belief that he is acting in the best interests of the corporation. Other Justia pages (\u00a7 79-11-270 and \u00a7 79-11-281) cross-reference \u00a7 79-11-267 as the director standard of conduct. The section title indicates it also covers reliance on others and director liability, which are the usual limits on business-judgment protection. I did not read that text. Mississippi has no section labeled 'business judgment rule' for nonprofits that I could find. For-profit corporations have a separate standard at \u00a7 79-4-8.31, which may not apply to an HOA. I did not confirm whether the HOA is a nonprofit corporation or whether any other HOA-specific statute applies. No official legislature or code-publisher page showing the section text was retrieved.",
@@ -650,7 +665,7 @@
                 "fiduciary/liability_exposure",
                 "fiduciary/standard_of_care"
             ],
-            "admission_status": "admitted",
+            "admission_status": "rejected",
             "discovery_confidence": 0.8,
             "discovered_at": "2026-10-02T12:07:11-07:00",
             "topic_discovery": {
@@ -826,20 +841,23 @@
                     "candidates": []
                 }
             },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_status": "bill_not_statute",
+            "link_status_detail": "Page is a bill or session law, not the codified statute; it may not be in effect and is superseded once codified.",
+            "link_checked_at": "2026-10-13T17:53:14-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "f2d2a5cb887a306da10cbd5172910f7745dcd13f8c5c31020fa9f56e229b1cdf",
             "link_url_status": {
                 "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:22:48-07:00"
+                    "status": "bill_not_statute",
+                    "detail": "Page is a bill or session law, not the codified statute; it may not be in effect and is superseded once codified.",
+                    "checked_at": "2026-10-13T17:53:14-07:00"
                 }
             },
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
-            "admission_rejected_by": "",
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "This source's only page is Mississippi House Bill 1554 (2025 session, as introduced), a bill to bring forward the Nonprofit Corporation Act. A bill is not the law of record, so the page cannot support this citation. Set aside at an administrator's request while official pages are searched for; nothing was deleted and it can be restored.",
+            "admission_rejected_at": "2026-10-13T18:52:01-07:00",
+            "admission_rejected_by": "person_cites_bill",
             "admission_restored_at": "",
             "admission_restored_reason": "",
             "baseline_rebased_at": "",
@@ -885,15 +903,15 @@
         {
             "citation": "Miss. Code Ann. \u00a7 79-11-269 (Mississippi Nonprofit Corporation Act \u2013 Conflict of interest transaction)",
             "url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
-            "last_verified": "2026-10-07T12:10:41-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_verified": "2026-10-13T18:58:58-07:00",
+            "last_change_check": "2026-10-13T18:58:58-07:00",
             "last_verified_method": "ai",
             "content_hash": "be062af4ffd447622548739a0fda75dda589744c9c03fd6ee1dbcf0767f3b81e",
             "notes": "The section defines a director's direct or indirect interest in a transaction with the corporation. It says such a transaction is not voidable solely because of that interest if one of three conditions is met: (a) disinterested board or committee approval after disclosure, (b) member approval after disclosure, or (c) the transaction was fair to the corporation. Approval by the board or committee requires a majority of the disinterested directors, and a single director cannot approve. It works as a safe harbor and does not flatly prohibit self-dealing. A separate section, \u00a7 79-11-267, covers directors' good-faith duty to act in the corporation's best interests. I found no Mississippi HOA-specific statute on this topic. The section applies to HOAs only when they are incorporated as Mississippi nonprofit corporations. I retrieved only the Justia and FindLaw code-publisher pages, not the Mississippi Legislature's own site. Justia and FindLaw are the sources for this, and the Justia 2024 page is the current version.",
             "topic_keys": [
                 "fiduciary/duty_of_loyalty"
             ],
-            "admission_status": "admitted",
+            "admission_status": "rejected",
             "discovery_confidence": 0.7,
             "discovered_at": "2026-09-30T22:14:11-07:00",
             "topic_discovery": {
@@ -993,20 +1011,23 @@
                     ]
                 }
             },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_status": "bill_not_statute",
+            "link_status_detail": "Page is a bill or session law, not the codified statute; it may not be in effect and is superseded once codified.",
+            "link_checked_at": "2026-10-13T17:53:16-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "901317672d7d2ac3b7de91a2305380bc5bce19f221abf53680da55c1fa2616fb",
             "link_url_status": {
                 "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:22:48-07:00"
+                    "status": "bill_not_statute",
+                    "detail": "Page is a bill or session law, not the codified statute; it may not be in effect and is superseded once codified.",
+                    "checked_at": "2026-10-13T17:53:16-07:00"
                 }
             },
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
-            "admission_rejected_by": "",
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "This source's only page is Mississippi House Bill 1554 (2025 session, as introduced), a bill to bring forward the Nonprofit Corporation Act. A bill is not the law of record, so the page cannot support this citation. Set aside at an administrator's request while official pages are searched for; nothing was deleted and it can be restored.",
+            "admission_rejected_at": "2026-10-13T18:52:01-07:00",
+            "admission_rejected_by": "person_cites_bill",
             "admission_restored_at": "",
             "admission_restored_reason": "",
             "baseline_rebased_at": "",
@@ -1048,15 +1069,15 @@
         {
             "citation": "Miss. Code Ann. \u00a7 79-11-137",
             "url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
-            "last_verified": "2026-10-07T12:10:41-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_verified": "2026-10-13T18:58:58-07:00",
+            "last_change_check": "2026-10-13T18:58:58-07:00",
             "last_verified_method": "ai",
             "content_hash": "17d6a176e2a7046ca92feb0424ef7cf08f8f7ec2d3a576fe30f6ce4570a7d1e0",
             "notes": "Found by reading the whole document at billstatus.ls.state.ms.us.",
             "topic_keys": [
                 "fiduciary/liability_exposure"
             ],
-            "admission_status": "admitted",
+            "admission_status": "rejected",
             "discovery_confidence": 0.8,
             "discovered_at": "2026-10-02T12:07:11-07:00",
             "topic_discovery": {
@@ -1098,20 +1119,23 @@
                     "candidates": []
                 }
             },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_status": "bill_not_statute",
+            "link_status_detail": "Page is a bill or session law, not the codified statute; it may not be in effect and is superseded once codified.",
+            "link_checked_at": "2026-10-13T17:53:17-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "da07b1e43d27397c1d539014bc650d55fb5fca1359073844ea854bf73bdf6cda",
             "link_url_status": {
                 "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:22:48-07:00"
+                    "status": "bill_not_statute",
+                    "detail": "Page is a bill or session law, not the codified statute; it may not be in effect and is superseded once codified.",
+                    "checked_at": "2026-10-13T17:53:18-07:00"
                 }
             },
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
-            "admission_rejected_by": "",
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "This source's only page is Mississippi House Bill 1554 (2025 session, as introduced), a bill to bring forward the Nonprofit Corporation Act. A bill is not the law of record, so the page cannot support this citation. Set aside at an administrator's request while official pages are searched for; nothing was deleted and it can be restored.",
+            "admission_rejected_at": "2026-10-13T18:52:01-07:00",
+            "admission_rejected_by": "person_cites_bill",
             "admission_restored_at": "",
             "admission_restored_reason": "",
             "baseline_rebased_at": "",
@@ -1153,15 +1177,15 @@
         {
             "citation": "Miss. Code Ann. \u00a7 79-11-197",
             "url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
-            "last_verified": "2026-10-07T12:10:41-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_verified": "2026-10-13T18:58:58-07:00",
+            "last_change_check": "2026-10-13T18:58:58-07:00",
             "last_verified_method": "ai",
             "content_hash": "c0ae48ead46510bb4a25f2fcc8ded683d050708971ea4fdae511f5249ee09ec3",
             "notes": "Found by reading the whole document at billstatus.ls.state.ms.us.",
             "topic_keys": [
                 "meetings/virtual_meetings"
             ],
-            "admission_status": "admitted",
+            "admission_status": "rejected",
             "discovery_confidence": 0.8,
             "discovered_at": "2026-10-02T12:07:11-07:00",
             "topic_discovery": {
@@ -1203,20 +1227,23 @@
                     "candidates": []
                 }
             },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_status": "bill_not_statute",
+            "link_status_detail": "Page is a bill or session law, not the codified statute; it may not be in effect and is superseded once codified.",
+            "link_checked_at": "2026-10-13T17:53:18-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "620f1327d0511dff657156c476704a9c3f26caee10e050ab846ed108d3d12596",
             "link_url_status": {
                 "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:22:48-07:00"
+                    "status": "bill_not_statute",
+                    "detail": "Page is a bill or session law, not the codified statute; it may not be in effect and is superseded once codified.",
+                    "checked_at": "2026-10-13T17:53:19-07:00"
                 }
             },
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
-            "admission_rejected_by": "",
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "This source's only page is Mississippi House Bill 1554 (2025 session, as introduced), a bill to bring forward the Nonprofit Corporation Act. A bill is not the law of record, so the page cannot support this citation. Set aside at an administrator's request while official pages are searched for; nothing was deleted and it can be restored.",
+            "admission_rejected_at": "2026-10-13T18:52:01-07:00",
+            "admission_rejected_by": "person_cites_bill",
             "admission_restored_at": "",
             "admission_restored_reason": "",
             "baseline_rebased_at": "",
@@ -1258,15 +1285,15 @@
         {
             "citation": "Miss. Code Ann. \u00a7 79-11-199",
             "url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
-            "last_verified": "2026-10-07T12:10:41-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_verified": "2026-10-13T18:58:58-07:00",
+            "last_change_check": "2026-10-13T18:58:58-07:00",
             "last_verified_method": "ai",
             "content_hash": "c8c5b9fd65cf0ba93a58961ee820fff1229ae70d53b642d5826811db81e49bb5",
             "notes": "Found by reading the whole document at billstatus.ls.state.ms.us.",
             "topic_keys": [
                 "meetings/virtual_meetings"
             ],
-            "admission_status": "admitted",
+            "admission_status": "rejected",
             "discovery_confidence": 0.8,
             "discovered_at": "2026-10-02T12:07:11-07:00",
             "topic_discovery": {
@@ -1308,20 +1335,23 @@
                     "candidates": []
                 }
             },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_status": "bill_not_statute",
+            "link_status_detail": "Page is a bill or session law, not the codified statute; it may not be in effect and is superseded once codified.",
+            "link_checked_at": "2026-10-13T17:53:20-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "cd72baa415c1e9ff01c9066accd9e1db30908be5b132f4a5dad2f9d8bb1022f9",
             "link_url_status": {
                 "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:22:48-07:00"
+                    "status": "bill_not_statute",
+                    "detail": "Page is a bill or session law, not the codified statute; it may not be in effect and is superseded once codified.",
+                    "checked_at": "2026-10-13T17:53:20-07:00"
                 }
             },
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
-            "admission_rejected_by": "",
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "This source's only page is Mississippi House Bill 1554 (2025 session, as introduced), a bill to bring forward the Nonprofit Corporation Act. A bill is not the law of record, so the page cannot support this citation. Set aside at an administrator's request while official pages are searched for; nothing was deleted and it can be restored.",
+            "admission_rejected_at": "2026-10-13T18:52:01-07:00",
+            "admission_rejected_by": "person_cites_bill",
             "admission_restored_at": "",
             "admission_restored_reason": "",
             "baseline_rebased_at": "",
@@ -1363,15 +1393,15 @@
         {
             "citation": "Miss. Code Ann. \u00a7 79-11-211",
             "url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
-            "last_verified": "2026-10-07T12:10:41-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_verified": "2026-10-13T18:58:58-07:00",
+            "last_change_check": "2026-10-13T18:58:58-07:00",
             "last_verified_method": "ai",
             "content_hash": "27d301fa2aa071e125f47f5df14cbef9f20a2acc8dd6d78d41a6e3683eb86037",
             "notes": "Found by reading the whole document at billstatus.ls.state.ms.us.",
             "topic_keys": [
                 "election/ballot_requirements"
             ],
-            "admission_status": "admitted",
+            "admission_status": "rejected",
             "discovery_confidence": 0.8,
             "discovered_at": "2026-10-02T12:07:11-07:00",
             "topic_discovery": {
@@ -1413,20 +1443,23 @@
                     "candidates": []
                 }
             },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_status": "bill_not_statute",
+            "link_status_detail": "Page is a bill or session law, not the codified statute; it may not be in effect and is superseded once codified.",
+            "link_checked_at": "2026-10-13T17:53:21-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "448f1fd53f7ad256fcea4b7483cfb06fe2f539d2e0926f2d5ae66bc141d0b331",
             "link_url_status": {
                 "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:22:48-07:00"
+                    "status": "bill_not_statute",
+                    "detail": "Page is a bill or session law, not the codified statute; it may not be in effect and is superseded once codified.",
+                    "checked_at": "2026-10-13T17:53:22-07:00"
                 }
             },
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
-            "admission_rejected_by": "",
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "This source's only page is Mississippi House Bill 1554 (2025 session, as introduced), a bill to bring forward the Nonprofit Corporation Act. A bill is not the law of record, so the page cannot support this citation. Set aside at an administrator's request while official pages are searched for; nothing was deleted and it can be restored.",
+            "admission_rejected_at": "2026-10-13T18:52:01-07:00",
+            "admission_rejected_by": "person_cites_bill",
             "admission_restored_at": "",
             "admission_restored_reason": "",
             "baseline_rebased_at": "",
@@ -1468,15 +1501,15 @@
         {
             "citation": "Miss. Code Ann. \u00a7 79-11-233",
             "url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
-            "last_verified": "2026-10-07T12:10:41-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_verified": "2026-10-13T18:58:58-07:00",
+            "last_change_check": "2026-10-13T18:58:58-07:00",
             "last_verified_method": "ai",
             "content_hash": "1aa1b6d54963cec7e542b33df27fd0de3ea880ddca484a0ac459c442eecc0e23",
             "notes": "Found by reading the whole document at billstatus.ls.state.ms.us.",
             "topic_keys": [
                 "election/candidate_eligibility"
             ],
-            "admission_status": "admitted",
+            "admission_status": "rejected",
             "discovery_confidence": 0.8,
             "discovered_at": "2026-10-02T12:07:11-07:00",
             "topic_discovery": {
@@ -1518,20 +1551,23 @@
                     "candidates": []
                 }
             },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_status": "bill_not_statute",
+            "link_status_detail": "Page is a bill or session law, not the codified statute; it may not be in effect and is superseded once codified.",
+            "link_checked_at": "2026-10-13T17:53:22-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "c9f9ae22cdda330de8af0dd21339274a75f3ab179a6a74cbb0243dfe2cf1e7dc",
             "link_url_status": {
                 "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:22:48-07:00"
+                    "status": "bill_not_statute",
+                    "detail": "Page is a bill or session law, not the codified statute; it may not be in effect and is superseded once codified.",
+                    "checked_at": "2026-10-13T17:53:22-07:00"
                 }
             },
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
-            "admission_rejected_by": "",
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "This source's only page is Mississippi House Bill 1554 (2025 session, as introduced), a bill to bring forward the Nonprofit Corporation Act. A bill is not the law of record, so the page cannot support this citation. Set aside at an administrator's request while official pages are searched for; nothing was deleted and it can be restored.",
+            "admission_rejected_at": "2026-10-13T18:52:01-07:00",
+            "admission_rejected_by": "person_cites_bill",
             "admission_restored_at": "",
             "admission_restored_reason": "",
             "baseline_rebased_at": "",
@@ -1573,15 +1609,15 @@
         {
             "citation": "Miss. Code Ann. \u00a7 79-11-255",
             "url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
-            "last_verified": "2026-10-07T12:10:41-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_verified": "2026-10-13T18:58:58-07:00",
+            "last_change_check": "2026-10-13T18:58:58-07:00",
             "last_verified_method": "ai",
             "content_hash": "d648d388e41739a52115f7362af515192ee4344335de3118f8f8e04c05f52c4d",
             "notes": "Found by reading the whole document at billstatus.ls.state.ms.us.",
             "topic_keys": [
                 "meetings/virtual_meetings"
             ],
-            "admission_status": "admitted",
+            "admission_status": "rejected",
             "discovery_confidence": 0.8,
             "discovered_at": "2026-10-02T12:07:11-07:00",
             "topic_discovery": {
@@ -1623,20 +1659,23 @@
                     "candidates": []
                 }
             },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_status": "bill_not_statute",
+            "link_status_detail": "Page is a bill or session law, not the codified statute; it may not be in effect and is superseded once codified.",
+            "link_checked_at": "2026-10-13T17:53:23-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "f04be5fcbaea080fa0b744ab6197f04464da22b03e2fcb2cfde1c437f35b11fd",
             "link_url_status": {
                 "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:22:48-07:00"
+                    "status": "bill_not_statute",
+                    "detail": "Page is a bill or session law, not the codified statute; it may not be in effect and is superseded once codified.",
+                    "checked_at": "2026-10-13T17:53:23-07:00"
                 }
             },
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
-            "admission_rejected_by": "",
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "This source's only page is Mississippi House Bill 1554 (2025 session, as introduced), a bill to bring forward the Nonprofit Corporation Act. A bill is not the law of record, so the page cannot support this citation. Set aside at an administrator's request while official pages are searched for; nothing was deleted and it can be restored.",
+            "admission_rejected_at": "2026-10-13T18:52:01-07:00",
+            "admission_rejected_by": "person_cites_bill",
             "admission_restored_at": "",
             "admission_restored_reason": "",
             "baseline_rebased_at": "",
@@ -1678,15 +1717,15 @@
         {
             "citation": "Miss. Code Ann. \u00a7 79-11-259",
             "url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
-            "last_verified": "2026-10-07T12:10:41-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_verified": "2026-10-13T18:58:58-07:00",
+            "last_change_check": "2026-10-13T18:58:58-07:00",
             "last_verified_method": "ai",
             "content_hash": "78fa50a22ac944f2bd052eaacb69180ac077103f9524c846d1e9d3c34e597759",
             "notes": "Found by reading the whole document at billstatus.ls.state.ms.us.",
             "topic_keys": [
                 "meetings/notice_requirement"
             ],
-            "admission_status": "admitted",
+            "admission_status": "rejected",
             "discovery_confidence": 0.8,
             "discovered_at": "2026-10-02T12:07:11-07:00",
             "topic_discovery": {
@@ -1728,20 +1767,23 @@
                     "candidates": []
                 }
             },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_status": "bill_not_statute",
+            "link_status_detail": "Page is a bill or session law, not the codified statute; it may not be in effect and is superseded once codified.",
+            "link_checked_at": "2026-10-13T17:53:23-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "34d3897a312478320e0768b3a9ef7aa123ef5cacfbe1c68e78a96b4a7566123e",
             "link_url_status": {
                 "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:22:48-07:00"
+                    "status": "bill_not_statute",
+                    "detail": "Page is a bill or session law, not the codified statute; it may not be in effect and is superseded once codified.",
+                    "checked_at": "2026-10-13T17:53:24-07:00"
                 }
             },
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
-            "admission_rejected_by": "",
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "This source's only page is Mississippi House Bill 1554 (2025 session, as introduced), a bill to bring forward the Nonprofit Corporation Act. A bill is not the law of record, so the page cannot support this citation. Set aside at an administrator's request while official pages are searched for; nothing was deleted and it can be restored.",
+            "admission_rejected_at": "2026-10-13T18:52:01-07:00",
+            "admission_rejected_by": "person_cites_bill",
             "admission_restored_at": "",
             "admission_restored_reason": "",
             "baseline_rebased_at": "",
@@ -1783,15 +1825,15 @@
         {
             "citation": "Miss. Code Ann. \u00a7 79-11-270",
             "url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
-            "last_verified": "2026-10-07T12:10:41-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_verified": "2026-10-13T18:58:58-07:00",
+            "last_change_check": "2026-10-13T18:58:58-07:00",
             "last_verified_method": "ai",
             "content_hash": "93bcc5d330bbc4f3cf1f2096ca31d7f53266a2d96c8c70e8033b930d86c51f25",
             "notes": "Found by reading the whole document at billstatus.ls.state.ms.us.",
             "topic_keys": [
                 "fiduciary/liability_exposure"
             ],
-            "admission_status": "admitted",
+            "admission_status": "rejected",
             "discovery_confidence": 0.8,
             "discovered_at": "2026-10-02T12:07:11-07:00",
             "topic_discovery": {
@@ -1833,20 +1875,23 @@
                     "candidates": []
                 }
             },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_status": "bill_not_statute",
+            "link_status_detail": "Page is a bill or session law, not the codified statute; it may not be in effect and is superseded once codified.",
+            "link_checked_at": "2026-10-13T17:53:24-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "794acbfe6af45ac1c575d01e0dfe559de46c329eab43a71bac8e8d0c5f67d895",
             "link_url_status": {
                 "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:22:48-07:00"
+                    "status": "bill_not_statute",
+                    "detail": "Page is a bill or session law, not the codified statute; it may not be in effect and is superseded once codified.",
+                    "checked_at": "2026-10-13T17:53:24-07:00"
                 }
             },
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
-            "admission_rejected_by": "",
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "This source's only page is Mississippi House Bill 1554 (2025 session, as introduced), a bill to bring forward the Nonprofit Corporation Act. A bill is not the law of record, so the page cannot support this citation. Set aside at an administrator's request while official pages are searched for; nothing was deleted and it can be restored.",
+            "admission_rejected_at": "2026-10-13T18:52:01-07:00",
+            "admission_rejected_by": "person_cites_bill",
             "admission_restored_at": "",
             "admission_restored_reason": "",
             "baseline_rebased_at": "",
@@ -1888,15 +1933,15 @@
         {
             "citation": "Miss. Code Ann. \u00a7 79-11-271",
             "url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
-            "last_verified": "2026-10-07T12:10:41-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_verified": "2026-10-13T18:58:58-07:00",
+            "last_change_check": "2026-10-13T18:58:58-07:00",
             "last_verified_method": "ai",
             "content_hash": "f878156afdb8e5995229f8ed5cd2ff66be2b38936e85b05e4d5e5488fb26aab7",
             "notes": "Found by reading the whole document at billstatus.ls.state.ms.us.",
             "topic_keys": [
                 "meetings/minutes_requirement"
             ],
-            "admission_status": "admitted",
+            "admission_status": "rejected",
             "discovery_confidence": 0.8,
             "discovered_at": "2026-10-02T12:07:11-07:00",
             "topic_discovery": {
@@ -1938,20 +1983,23 @@
                     "candidates": []
                 }
             },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_status": "bill_not_statute",
+            "link_status_detail": "Page is a bill or session law, not the codified statute; it may not be in effect and is superseded once codified.",
+            "link_checked_at": "2026-10-13T17:53:25-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "4ccab113f8d196bebceeaebd76524964e03880dfeae3e029c0a64fae9869380c",
             "link_url_status": {
                 "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:22:48-07:00"
+                    "status": "bill_not_statute",
+                    "detail": "Page is a bill or session law, not the codified statute; it may not be in effect and is superseded once codified.",
+                    "checked_at": "2026-10-13T17:53:25-07:00"
                 }
             },
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
-            "admission_rejected_by": "",
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "This source's only page is Mississippi House Bill 1554 (2025 session, as introduced), a bill to bring forward the Nonprofit Corporation Act. A bill is not the law of record, so the page cannot support this citation. Set aside at an administrator's request while official pages are searched for; nothing was deleted and it can be restored.",
+            "admission_rejected_at": "2026-10-13T18:52:01-07:00",
+            "admission_rejected_by": "person_cites_bill",
             "admission_restored_at": "",
             "admission_restored_reason": "",
             "baseline_rebased_at": "",
@@ -1993,15 +2041,15 @@
         {
             "citation": "Miss. Code Ann. \u00a7 79-11-275",
             "url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
-            "last_verified": "2026-10-07T12:10:41-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_verified": "2026-10-13T18:58:58-07:00",
+            "last_change_check": "2026-10-13T18:58:58-07:00",
             "last_verified_method": "ai",
             "content_hash": "52d1cd4d870fee6f8bed51e288622cb534beea98b4aff81e412043806bfdb30c",
             "notes": "Found by reading the whole document at billstatus.ls.state.ms.us.",
             "topic_keys": [
                 "fiduciary/liability_exposure"
             ],
-            "admission_status": "admitted",
+            "admission_status": "rejected",
             "discovery_confidence": 0.8,
             "discovered_at": "2026-10-02T12:07:11-07:00",
             "topic_discovery": {
@@ -2043,20 +2091,23 @@
                     "candidates": []
                 }
             },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_status": "bill_not_statute",
+            "link_status_detail": "Page is a bill or session law, not the codified statute; it may not be in effect and is superseded once codified.",
+            "link_checked_at": "2026-10-13T17:53:25-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "d309be5537f02bd30bf49e733d762305506472e35dc10d1638ef26181efc6c49",
             "link_url_status": {
                 "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:22:48-07:00"
+                    "status": "bill_not_statute",
+                    "detail": "Page is a bill or session law, not the codified statute; it may not be in effect and is superseded once codified.",
+                    "checked_at": "2026-10-13T17:53:26-07:00"
                 }
             },
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
-            "admission_rejected_by": "",
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "This source's only page is Mississippi House Bill 1554 (2025 session, as introduced), a bill to bring forward the Nonprofit Corporation Act. A bill is not the law of record, so the page cannot support this citation. Set aside at an administrator's request while official pages are searched for; nothing was deleted and it can be restored.",
+            "admission_rejected_at": "2026-10-13T18:52:01-07:00",
+            "admission_rejected_by": "person_cites_bill",
             "admission_restored_at": "",
             "admission_restored_reason": "",
             "baseline_rebased_at": "",
@@ -2098,15 +2149,15 @@
         {
             "citation": "Miss. Code Ann. \u00a7 79-11-281",
             "url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
-            "last_verified": "2026-10-07T12:10:41-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_verified": "2026-10-13T18:58:58-07:00",
+            "last_change_check": "2026-10-13T18:58:58-07:00",
             "last_verified_method": "ai",
             "content_hash": "db16daaca907cbb42c014eee8490da173cfdbfff8a4d2c1c2cc79bd414e5c2da",
             "notes": "Found by reading the whole document at billstatus.ls.state.ms.us.",
             "topic_keys": [
                 "fiduciary/liability_exposure"
             ],
-            "admission_status": "admitted",
+            "admission_status": "rejected",
             "discovery_confidence": 0.8,
             "discovered_at": "2026-10-02T12:07:11-07:00",
             "topic_discovery": {
@@ -2148,20 +2199,23 @@
                     "candidates": []
                 }
             },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_status": "bill_not_statute",
+            "link_status_detail": "Page is a bill or session law, not the codified statute; it may not be in effect and is superseded once codified.",
+            "link_checked_at": "2026-10-13T17:53:26-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "4c914d700f791bfd325ad00d0ee5a99afadc37e063234407ed6bdac4af4621d1",
             "link_url_status": {
                 "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:22:48-07:00"
+                    "status": "bill_not_statute",
+                    "detail": "Page is a bill or session law, not the codified statute; it may not be in effect and is superseded once codified.",
+                    "checked_at": "2026-10-13T17:53:27-07:00"
                 }
             },
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
-            "admission_rejected_by": "",
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "This source's only page is Mississippi House Bill 1554 (2025 session, as introduced), a bill to bring forward the Nonprofit Corporation Act. A bill is not the law of record, so the page cannot support this citation. Set aside at an administrator's request while official pages are searched for; nothing was deleted and it can be restored.",
+            "admission_rejected_at": "2026-10-13T18:52:01-07:00",
+            "admission_rejected_by": "person_cites_bill",
             "admission_restored_at": "",
             "admission_restored_reason": "",
             "baseline_rebased_at": "",
@@ -2203,15 +2257,15 @@
         {
             "citation": "Miss. Code Ann. \u00a7 79-11-283",
             "url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
-            "last_verified": "2026-10-07T12:10:41-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_verified": "2026-10-13T18:58:59-07:00",
+            "last_change_check": "2026-10-13T18:58:59-07:00",
             "last_verified_method": "ai",
             "content_hash": "ec71546da20bb40b331dc2316097f650909158e47b18b05927188b19a693d5c3",
             "notes": "Found by reading the whole document at billstatus.ls.state.ms.us.",
             "topic_keys": [
                 "meetings/minutes_requirement"
             ],
-            "admission_status": "admitted",
+            "admission_status": "rejected",
             "discovery_confidence": 0.8,
             "discovered_at": "2026-10-02T12:07:11-07:00",
             "topic_discovery": {
@@ -2253,20 +2307,23 @@
                     "candidates": []
                 }
             },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_status": "bill_not_statute",
+            "link_status_detail": "Page is a bill or session law, not the codified statute; it may not be in effect and is superseded once codified.",
+            "link_checked_at": "2026-10-13T17:53:27-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "afce194e5389d81a25cfe037b0d755982e7aa8ecb8fb1de530176203b95ba075",
             "link_url_status": {
                 "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:22:48-07:00"
+                    "status": "bill_not_statute",
+                    "detail": "Page is a bill or session law, not the codified statute; it may not be in effect and is superseded once codified.",
+                    "checked_at": "2026-10-13T17:53:27-07:00"
                 }
             },
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
-            "admission_rejected_by": "",
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "This source's only page is Mississippi House Bill 1554 (2025 session, as introduced), a bill to bring forward the Nonprofit Corporation Act. A bill is not the law of record, so the page cannot support this citation. Set aside at an administrator's request while official pages are searched for; nothing was deleted and it can be restored.",
+            "admission_rejected_at": "2026-10-13T18:52:01-07:00",
+            "admission_rejected_by": "person_cites_bill",
             "admission_restored_at": "",
             "admission_restored_reason": "",
             "baseline_rebased_at": "",
@@ -2308,15 +2365,15 @@
         {
             "citation": "Miss. Code Ann. \u00a7 79-11-287",
             "url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
-            "last_verified": "2026-10-07T12:10:41-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_verified": "2026-10-13T18:58:59-07:00",
+            "last_change_check": "2026-10-13T18:58:59-07:00",
             "last_verified_method": "ai",
             "content_hash": "6951ca123f1abda47e58f08eb240e6d231058e1ddad567b181a7ef7092b17dbe",
             "notes": "Found by reading the whole document at billstatus.ls.state.ms.us.",
             "topic_keys": [
                 "disclosures/general_disclosures"
             ],
-            "admission_status": "admitted",
+            "admission_status": "rejected",
             "discovery_confidence": 0.8,
             "discovered_at": "2026-10-02T12:07:11-07:00",
             "topic_discovery": {
@@ -2358,20 +2415,23 @@
                     "candidates": []
                 }
             },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_status": "bill_not_statute",
+            "link_status_detail": "Page is a bill or session law, not the codified statute; it may not be in effect and is superseded once codified.",
+            "link_checked_at": "2026-10-13T17:53:27-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "6467e92eb631c3351cf3275d6aa7e61be970ccbe0672bb76c9cd80db43c697d7",
             "link_url_status": {
                 "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:22:48-07:00"
+                    "status": "bill_not_statute",
+                    "detail": "Page is a bill or session law, not the codified statute; it may not be in effect and is superseded once codified.",
+                    "checked_at": "2026-10-13T17:53:28-07:00"
                 }
             },
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
-            "admission_rejected_by": "",
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "This source's only page is Mississippi House Bill 1554 (2025 session, as introduced), a bill to bring forward the Nonprofit Corporation Act. A bill is not the law of record, so the page cannot support this citation. Set aside at an administrator's request while official pages are searched for; nothing was deleted and it can be restored.",
+            "admission_rejected_at": "2026-10-13T18:52:01-07:00",
+            "admission_rejected_by": "person_cites_bill",
             "admission_restored_at": "",
             "admission_restored_reason": "",
             "baseline_rebased_at": "",
@@ -2406,6 +2466,466 @@
                         "status": "located",
                         "start_quote": "79-11-287. (1) A member's agent or attorney has the same inspection and copying rights",
                         "end_quote": "that was compiled no earlier than the date of the member's demand."
+                    }
+                }
+            }
+        },
+        {
+            "citation": "Miss. Code Ann. \u00a7 79-11-753",
+            "url": "https://www.hopb.co/mississippi-hoa-managing-agents-and-association-funds",
+            "last_verified": "2026-10-13T18:58:59-07:00",
+            "last_change_check": "2026-10-13T18:58:59-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "c36cd36be2d4077fe9974e0d080bcf31292a20324f65eeee6eecb73203850c0a",
+            "notes": "Found by reading the whole document at www.hopb.co.",
+            "topic_keys": [
+                "meetings/virtual_meetings"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-13T18:52:46-07:00",
+            "topic_discovery": {
+                "meetings/virtual_meetings": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: Subsection (2) expressly authorizes homeowners association boards to hold special or regular board and member meetings by electronic transmission or other remote communication, or a combination, unless the governing documents prohibit it. This directly addresses virtual and hybrid meeting authority."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-13T18:52:46-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-13T18:52:46-07:00",
+                        "verified_url": "https://www.hopb.co/mississippi-hoa-managing-agents-and-association-funds",
+                        "content_hash": "a058b166fe2248c8623ab3c2ced1125031dda0fdaec7b51c58bd13634aa99420",
+                        "excerpt_url": "https://www.hopb.co/mississippi-hoa-managing-agents-and-association-funds",
+                        "method": "document_read",
+                        "excerpt_method": "ai_reader_v2",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Miss. Code Ann. \u00a7 79-11-753",
+                        "sections_observed": [
+                            "79-11-753"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 788,
+                        "excerpt_opening": "\u00a7 79-11-753 Review of association records and finances by homeowners association board at all regularly scheduled association meetings; meetings by remote communication authorized (1) Unless the governing documents of the homeowners association impose more stringent standards at all regularly scheduled meetings, the board of a homeowners association shall review the latest account statements prepa",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Subsection (2) expressly authorizes homeowners association boards to hold special or regular board and member meetings by electronic transmission or other remote communication, or a combination, unless the governing documents prohibit it. This directly addresses virtual and hybrid meeting authority.",
+                        "last_change_check": "2026-10-13T18:58:35-07:00",
+                        "rebaselined": {
+                            "at": "2026-10-13T18:58:35-07:00",
+                            "from_method": "code",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "c36cd36be2d4077fe9974e0d080bcf31292a20324f65eeee6eecb73203850c0a"
+                        }
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-13T18:58:35-07:00",
+            "link_screen_version": 2,
+            "link_content_hash": "a058b166fe2248c8623ab3c2ced1125031dda0fdaec7b51c58bd13634aa99420",
+            "link_url_status": {
+                "https://www.hopb.co/mississippi-hoa-managing-agents-and-association-funds": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-13T18:58:39-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary",
+            "excerpt_anchors": {
+                "https://www.hopb.co/mississippi-hoa-managing-agents-and-association-funds": {
+                    "79-11-753": {
+                        "version": 1,
+                        "token": "79-11-753",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T18:58:39-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 79-11-753 is printed, with the enactment notes for 2021 and 2022 (effective July 1, 2022). That version is the one in force on October 13, 2026.",
+                        "notes": "This is a third-party reproduction of the codified section, not a bill, and it prints the full operative text of subsections (1) and (2).",
+                        "status": "located",
+                        "start_quote": "\u00a7 79-11-753 Review of association records and finances by homeowners association board at all",
+                        "end_quote": "by electronic transmission or other means of remote communication, or by a combination thereof."
+                    }
+                }
+            }
+        },
+        {
+            "citation": "Miss. Code Ann. \u00a7 79-11-759",
+            "url": "https://www.hopb.co/mississippi-hoa-managing-agents-and-association-funds",
+            "last_verified": "2026-10-13T18:58:59-07:00",
+            "last_change_check": "2026-10-13T18:58:59-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "45c091b3a488c89daa99fc7a77bcefb28d9160be0fcda974245824091f1ecd36",
+            "notes": "Found by reading the whole document at www.hopb.co.",
+            "topic_keys": [
+                "fiduciary/liability_exposure"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-13T18:52:46-07:00",
+            "topic_discovery": {
+                "fiduciary/liability_exposure": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: The section addresses fidelity bond/insurance coverage for directors, officers, and employees, including the board's ability to opt out. This is relevant to personal liability exposure and insurance context, though it concerns fidelity bonds rather than D&O liability specifically."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-13T18:52:46-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-13T18:52:46-07:00",
+                        "verified_url": "https://www.hopb.co/mississippi-hoa-managing-agents-and-association-funds",
+                        "content_hash": "5645b5e7dbf46775f779e464f8108b1f32258fb406cc104c2d78d3db7c3f814d",
+                        "excerpt_url": "https://www.hopb.co/mississippi-hoa-managing-agents-and-association-funds",
+                        "method": "document_read",
+                        "excerpt_method": "ai_reader_v2",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Miss. Code Ann. \u00a7 79-11-759",
+                        "sections_observed": [
+                            "79-11-759"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1180,
+                        "excerpt_opening": "\u00a7 79-11-759 Fidelity bond or comparable insurance coverage for homeowners association directors, officers and employees (1) Unless the governing documents of the homeowners association require greater coverage amounts, the homeowners association shall maintain fidelity bond or comparable insurance coverage for its directors, officers, and employees in an amount that is equal to or more than the co",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section addresses fidelity bond/insurance coverage for directors, officers, and employees, including the board's ability to opt out. This is relevant to personal liability exposure and insurance context, though it concerns fidelity bonds rather than D&O liability specifically.",
+                        "last_change_check": "2026-10-13T18:58:40-07:00",
+                        "rebaselined": {
+                            "at": "2026-10-13T18:58:40-07:00",
+                            "from_method": "code",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "45c091b3a488c89daa99fc7a77bcefb28d9160be0fcda974245824091f1ecd36"
+                        }
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-13T18:58:40-07:00",
+            "link_screen_version": 2,
+            "link_content_hash": "5645b5e7dbf46775f779e464f8108b1f32258fb406cc104c2d78d3db7c3f814d",
+            "link_url_status": {
+                "https://www.hopb.co/mississippi-hoa-managing-agents-and-association-funds": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-13T18:58:44-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary",
+            "excerpt_anchors": {
+                "https://www.hopb.co/mississippi-hoa-managing-agents-and-association-funds": {
+                    "79-11-759": {
+                        "version": 1,
+                        "token": "79-11-759",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T18:58:44-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "The page prints a single version of \u00a7 79-11-759, with source notes showing Laws 2021, ch. 406, \u00a7 5 and Laws 2022, ch. 361, \u00a7 4, both effective from and after July 1, 2022. No alternative version is shown.",
+                        "notes": "This is a third-party reproduction of the code, not the official source, but it prints the section's operative text and is not a bill.",
+                        "status": "located",
+                        "start_quote": "\u00a7 79-11-759 Fidelity bond or comparable insurance coverage for homeowners association directors, officers and employees",
+                        "end_quote": "the provisions of subsection (1) shall not apply to the association."
+                    }
+                }
+            }
+        },
+        {
+            "citation": "Miss. Code Ann. \u00a7 79-11-285",
+            "url": "https://www.hopb.co/mississippi-nonprofit-corporation-act-title-79-chapter-11",
+            "last_verified": "2026-10-13T18:58:59-07:00",
+            "last_change_check": "2026-10-13T18:58:59-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "07421ec856d0276852e3110899a50db9613b95f7d63becc00ec399c43febd8f5",
+            "notes": "Found by reading the whole document at www.hopb.co.",
+            "topic_keys": [
+                "disclosures/general_disclosures"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-13T18:52:49-07:00",
+            "topic_discovery": {
+                "disclosures/general_disclosures": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: The fetched section covers member rights to inspect and copy corporate records, including notice periods (five business days), conditions for broader records, copying fees, and membership list limits. This is a required disclosure available to members on request, so it fits the topic."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-13T18:52:49-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-13T18:52:49-07:00",
+                        "verified_url": "https://www.hopb.co/mississippi-nonprofit-corporation-act-title-79-chapter-11",
+                        "content_hash": "1da428d178ff73b8ef20f351bff95e1dbb23784da36db5f90eda9445c818aa77",
+                        "excerpt_url": "https://www.hopb.co/mississippi-nonprofit-corporation-act-title-79-chapter-11",
+                        "method": "document_read",
+                        "excerpt_method": "ai_reader_v2",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Miss. Code Ann. \u00a7 79-11-285",
+                        "sections_observed": [
+                            "79-11-285"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1756,
+                        "excerpt_opening": "\u00a7 79-11-285 Members' right to inspect and copy corporation records; requirements (1) Subject to Section 79-11-287(3), a member is entitled to inspect and copy, at a reasonable time and location specified by the corporation, any of the records of the corporation described in Section 79-11- 283(5) if the member gives the corporation written notice of his demand at least five (5) business days before",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched section covers member rights to inspect and copy corporate records, including notice periods (five business days), conditions for broader records, copying fees, and membership list limits. This is a required disclosure available to members on request, so it fits the topic.",
+                        "last_change_check": "2026-10-13T18:58:44-07:00",
+                        "rebaselined": {
+                            "at": "2026-10-13T18:58:44-07:00",
+                            "from_method": "code",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "07421ec856d0276852e3110899a50db9613b95f7d63becc00ec399c43febd8f5"
+                        }
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-13T18:58:44-07:00",
+            "link_screen_version": 2,
+            "link_content_hash": "1da428d178ff73b8ef20f351bff95e1dbb23784da36db5f90eda9445c818aa77",
+            "link_url_status": {
+                "https://www.hopb.co/mississippi-nonprofit-corporation-act-title-79-chapter-11": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-13T18:58:50-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary",
+            "excerpt_anchors": {
+                "https://www.hopb.co/mississippi-nonprofit-corporation-act-title-79-chapter-11": {
+                    "79-11-285": {
+                        "version": 1,
+                        "token": "79-11-285",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T18:58:50-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 79-11-285 is printed, with a 1987 enactment note and no later amendment history. The page presents it as current through the 2026 Regular Session.",
+                        "notes": "The page is a homeowner-oriented explainer, but it reproduces the full operative text of \u00a7 79-11-285 in the code excerpt.",
+                        "status": "located",
+                        "start_quote": "\u00a7 79-11-285 Members\u2019 right to inspect and copy corporation records; requirements",
+                        "end_quote": "independently of Section 79-11-101 et seq., to compel the production of corporate records for examination."
+                    }
+                }
+            }
+        },
+        {
+            "citation": "Miss. Code Ann. \u00a7 79-11-275 (Mississippi Nonprofit Corporation Act), officers to act in best interests of corporation; reliance upon others for information; liability of officers",
+            "url": "https://unicourt.github.io/cic-code-ms/transforms/ms/ocms/r74/gov.ms.code.title.79.html",
+            "last_verified": "2026-10-13T18:58:59-07:00",
+            "last_change_check": "2026-10-13T18:58:59-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "4316847eabe5959271b82b06bde181bd05ecb83757be0d427fe9fdf27d8fe143",
+            "notes": "The only other Mississippi Nonprofit Corporation Act section I found on this topic is \u00a7 79-11-275, which covers officers. The Justia chapter index, 2025 and 2010 versions, lists it by a title that mentions reliance on others for information. I could not retrieve a page showing the section's text, so I cannot confirm what it says about informed decisions or reasonable inquiry. The URL is the chapter index, not a page for the section itself, because I did not retrieve one. The director provision, \u00a7 79-11-267, was already set aside and is not reported. Its text, as reproduced in an unofficial code annotation, included a reliance-on-reports provision. I found no official Mississippi legislative page for either section. Coverage is partial because \u00a7 79-11-275 applies to officers, not directors.",
+            "topic_keys": [
+                "fiduciary/due_diligence"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.3,
+            "discovered_at": "2026-10-13T18:54:30-07:00",
+            "topic_discovery": {
+                "fiduciary/due_diligence": {
+                    "confidence": 0.3,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (unicourt.github.io), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-13T18:54:30-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-13T18:54:30-07:00",
+                        "verified_url": "https://unicourt.github.io/cic-code-ms/transforms/ms/ocms/r74/gov.ms.code.title.79.html",
+                        "content_hash": "8483999e7dd0ae98dfc5c61801bf9a43f28fd0aeb88adbad298f7fdbdffacdc6",
+                        "excerpt_url": "https://unicourt.github.io/cic-code-ms/transforms/ms/ocms/r74/gov.ms.code.title.79.html",
+                        "method": "section_containment",
+                        "excerpt_method": "ai_reader_v2",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Miss. Code Ann. \u00a7 79-11-275 (Mississippi Nonprofit Corporation Act), officers to act in best interests of corporation; reliance upon others for information; liability of officers",
+                        "sections_observed": [
+                            "79-11-275"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1155,
+                        "excerpt_opening": "\u00a779-11-275. Officers to act in best interests of corporation; reliance upon others for information; liability of officers. An officer with discretionary authority shall discharge his duties under that authority, in accordance with his good faith belief that he is acting in the best interests of the corporation. Unless he has knowledge or information concerning the matter in question that makes rel",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "The fetched text contains only the section title, with no operative language. The title suggests the section covers officer duties and reliance on information from others, which relates to informed decision-making, but the substantive text is unavailable. It also applies to officers rather than dire",
+                        "last_change_check": "2026-10-13T18:58:50-07:00",
+                        "rebaselined": {
+                            "at": "2026-10-13T18:58:50-07:00",
+                            "from_method": "code",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "4316847eabe5959271b82b06bde181bd05ecb83757be0d427fe9fdf27d8fe143"
+                        }
+                    },
+                    "candidates": [
+                        {
+                            "host": "billstatus.ls.state.ms.us",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "Page is a bill or session law, not the codified statute; it may not be in effe.."
+                        },
+                        {
+                            "host": "www.sos.ms.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "billstatus.ls.state.ms.us",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "model_alternate",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "unicourt.github.io",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-13T18:58:50-07:00",
+            "link_screen_version": 2,
+            "link_content_hash": "8483999e7dd0ae98dfc5c61801bf9a43f28fd0aeb88adbad298f7fdbdffacdc6",
+            "link_url_status": {
+                "https://unicourt.github.io/cic-code-ms/transforms/ms/ocms/r74/gov.ms.code.title.79.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-13T18:58:56-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary",
+            "excerpt_anchors": {
+                "https://unicourt.github.io/cic-code-ms/transforms/ms/ocms/r74/gov.ms.code.title.79.html": {
+                    "79-11-275": {
+                        "version": 1,
+                        "token": "79-11-275",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T18:58:56-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 79-11-275 is printed, so it is the version in force on October 13, 2026.",
+                        "notes": "The page is a mixed Mississippi Nonprofit Corporation Act compilation, but it prints the full operative text of \u00a7 79-11-275 as codified law.",
+                        "status": "located",
+                        "start_quote": "\u00a779-11-275. Officers to act in best interests of corporation; reliance upon others for information;",
+                        "end_quote": "A person alleging a violation of this section has the burden of proving the violation."
                     }
                 }
             }
@@ -2541,16 +3061,16 @@
         "disclosures/general_disclosures": {
             "status": "admitted",
             "reason_code": "admitted",
-            "detail": "Found by reading the whole document at billstatus.ls.state.ms.us.",
-            "citation_proposed": "Miss. Code Ann. \u00a7 79-11-287",
+            "detail": "Found by reading the whole document at www.hopb.co.",
+            "citation_proposed": "Miss. Code Ann. \u00a7 79-11-285",
             "authority_tier": "secondary",
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-10-02T12:07:11-07:00",
-            "recheck_after": "2026-11-01T11:07:11-08:00",
-            "attempts": 2
+            "checked_at": "2026-10-13T18:52:49-07:00",
+            "recheck_after": "2026-11-12T17:52:49-08:00",
+            "attempts": 3
         },
         "disclosures/resale_disclosure": {
             "status": "no_authority_found",
@@ -2567,32 +3087,32 @@
             "attempts": 1
         },
         "election/ballot_requirements": {
-            "status": "admitted",
-            "reason_code": "admitted",
-            "detail": "Found by reading the whole document at billstatus.ls.state.ms.us.",
-            "citation_proposed": "Miss. Code Ann. \u00a7 79-11-211",
-            "authority_tier": "secondary",
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no Mississippi statute that requires secret ballots, double envelopes, or sets mail-ballot procedures for HOA or condominium elections. The Mississippi Condominium Law (Title 89, Ch. 9) leaves voting majorities, quorums, notices and meeting rules to the recorded declaration (\u00a7 89-9-17). The only statutory ballot provision I found is Miss. Code Ann. \u00a7 79-11-211 (written ballot without a meeting, Nonprofit Corporation Act). That section was already set aside, so I did not report it. Secondary sources say Mississippi has no HOA election statute and no mandated secret ballot. I did not retrieve an official legislative page confirming that no other provision applies, so this conclusion rests partly on secondary sources.",
+            "citation_proposed": "",
+            "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-10-02T12:07:11-07:00",
-            "recheck_after": "2026-11-01T11:07:11-08:00",
-            "attempts": 2
+            "checked_at": "2026-10-13T18:53:01-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 3
         },
         "election/candidate_eligibility": {
-            "status": "admitted",
-            "reason_code": "admitted",
-            "detail": "Found by reading the whole document at billstatus.ls.state.ms.us.",
-            "citation_proposed": "Miss. Code Ann. \u00a7 79-11-233",
-            "authority_tier": "secondary",
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no Mississippi statute that sets candidate qualification or disqualification rules for association boards. The Mississippi Condominium Law (Miss. Code Ann. \u00a7\u00a7 89-9-1 to 89-9-37) has no director-eligibility provision. Section 89-9-17 only lets the recorded declaration of restrictions provide for a management body, which may be the owners, a board of governors elected by the owners, or a management agent. It also lets the declaration set voting majorities, quorums, notices, meeting dates and other rules for that body. Mississippi has no general HOA act. Non-condominium associations run on their recorded covenants and bylaws, and on the Nonprofit Corporation Act (Title 79, ch. 11) if incorporated. The Nonprofit Corporation Act's director-qualification section, \u00a7 79-11-233, was already reviewed and set aside, so I did not report it. The search results I retrieved were mostly secondary sources, and one (hoa.com) says Mississippi has no felony bar and no delinquency disqualification for HOA board elections. I did not retrieve the text of any official page confirming the absence of such a rule.",
+            "citation_proposed": "",
+            "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-10-02T12:07:11-07:00",
-            "recheck_after": "2026-11-01T11:07:11-08:00",
-            "attempts": 2
+            "checked_at": "2026-10-13T18:53:09-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 3
         },
         "election/inspector": {
             "status": "no_authority_found",
@@ -2609,18 +3129,18 @@
             "attempts": 1
         },
         "election/quorum": {
-            "status": "admitted",
-            "reason_code": "admitted",
-            "detail": "",
-            "citation_proposed": "Miss. Code Ann. \u00a7 79-11-217 (Mississippi Nonprofit Corporation Act) \u2013 Quorum requirements",
-            "authority_tier": "secondary",
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Miss. Code Ann. \u00a7 89-9-17 (Mississippi Condominium Law) \u2013 declaration of restrictions may provide for management bodies, voting majorities, quorums, notices and meeting dates",
+            "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 8,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-30T22:12:31-07:00",
-            "recheck_after": "2026-10-30T22:12:31-07:00",
-            "attempts": 1
+            "checked_at": "2026-10-13T18:53:27-07:00",
+            "recheck_after": "2026-11-12T17:53:27-08:00",
+            "attempts": 2
         },
         "election/timeline": {
             "status": "no_authority_found",
@@ -2693,74 +3213,74 @@
             "attempts": 1
         },
         "fiduciary/business_judgment": {
-            "status": "admitted",
-            "reason_code": "admitted",
-            "detail": "",
-            "citation_proposed": "Miss. Code Ann. \u00a7 79-11-267 (Mississippi Nonprofit Corporation Act), director to act in best interests of corporation; reliance upon others for information; liability of directors",
-            "authority_tier": "secondary",
-            "fallback_recommendation": "",
-            "candidates_tried": 3,
-            "regime": "",
-            "acts_searched": [],
-            "checked_at": "2026-09-30T22:13:40-07:00",
-            "recheck_after": "2026-10-30T22:13:40-07:00",
-            "attempts": 1
-        },
-        "fiduciary/due_diligence": {
-            "status": "admitted",
-            "reason_code": "admitted",
-            "detail": "Found by reading the whole document at billstatus.ls.state.ms.us.",
-            "citation_proposed": "Miss. Code Ann. \u00a7 79-11-267",
-            "authority_tier": "secondary",
-            "fallback_recommendation": "",
-            "candidates_tried": 0,
-            "regime": "",
-            "acts_searched": [],
-            "checked_at": "2026-10-02T12:07:11-07:00",
-            "recheck_after": "2026-11-01T11:07:11-08:00",
-            "attempts": 2
-        },
-        "fiduciary/duty_of_loyalty": {
-            "status": "admitted",
-            "reason_code": "admitted",
-            "detail": "",
-            "citation_proposed": "Miss. Code Ann. \u00a7 79-11-269 (Mississippi Nonprofit Corporation Act \u2013 Conflict of interest transaction)",
-            "authority_tier": "secondary",
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Miss. Code Ann. \u00a7 79-11-137(4) (Mississippi Nonprofit Corporation Act), contents of articles of incorporation: elimination or limitation of director liability",
+            "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 8,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-30T22:14:11-07:00",
-            "recheck_after": "2026-10-30T22:14:11-07:00",
-            "attempts": 1
+            "checked_at": "2026-10-13T18:54:12-07:00",
+            "recheck_after": "2026-11-12T17:54:12-08:00",
+            "attempts": 2
+        },
+        "fiduciary/due_diligence": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "Miss. Code Ann. \u00a7 79-11-275 (Mississippi Nonprofit Corporation Act), officers to act in best interests of corporation; reliance upon others for information; liability of officers",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 6,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-13T18:54:30-07:00",
+            "recheck_after": "2026-11-12T17:54:30-08:00",
+            "attempts": 3
+        },
+        "fiduciary/duty_of_loyalty": {
+            "status": "no_authority_found",
+            "reason_code": "citation_set_aside",
+            "detail": "The search proposed Miss. Code Ann. \u00a7 79-11-267 (Mississippi Nonprofit Corporation Act \u2013 director to act in best interests of corporation; reliance upon others for information; liability of directors), which was set aside earlier for this jurisdiction, so it was not accepted again. No other section was proposed.",
+            "citation_proposed": "Miss. Code Ann. \u00a7 79-11-267 (Mississippi Nonprofit Corporation Act \u2013 director to act in best interests of corporation; reliance upon others for information; liability of directors)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-13T18:54:45-07:00",
+            "recheck_after": "2026-11-12T17:54:45-08:00",
+            "attempts": 2
         },
         "fiduciary/liability_exposure": {
             "status": "admitted",
             "reason_code": "admitted",
-            "detail": "Found by reading the whole document at billstatus.ls.state.ms.us.",
-            "citation_proposed": "Miss. Code Ann. \u00a7 79-11-281",
+            "detail": "Found by reading the whole document at www.hopb.co.",
+            "citation_proposed": "Miss. Code Ann. \u00a7 79-11-759",
             "authority_tier": "secondary",
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-10-02T12:07:11-07:00",
-            "recheck_after": "2026-11-01T11:07:11-08:00",
-            "attempts": 6
+            "checked_at": "2026-10-13T18:52:46-07:00",
+            "recheck_after": "2026-11-12T17:52:46-08:00",
+            "attempts": 7
         },
         "fiduciary/standard_of_care": {
-            "status": "admitted",
-            "reason_code": "admitted",
-            "detail": "Found by reading the whole document at billstatus.ls.state.ms.us.",
-            "citation_proposed": "Miss. Code Ann. \u00a7 79-11-267",
-            "authority_tier": "secondary",
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "The only director standard-of-conduct provision in the Mississippi Nonprofit Corporation Act is \u00a7 79-11-267, which was already set aside, so I did not report it. The search results showed no other Nonprofit Act section setting a prudent-person duty of care for directors. Section 79-4-8.30 of the Mississippi Business Corporation Act has an ordinarily-prudent-person standard, but I did not retrieve its text and it covers business corporations rather than nonprofit HOAs. Sections 79-11-269 (conflict of interest) and 79-11-275 (officers) address different subjects.",
+            "citation_proposed": "",
+            "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-10-02T12:07:11-07:00",
-            "recheck_after": "2026-11-01T11:07:11-08:00",
-            "attempts": 2
+            "checked_at": "2026-10-13T18:54:55-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 3
         },
         "meetings/executive_session": {
             "status": "no_authority_found",
@@ -2791,46 +3311,46 @@
             "attempts": 1
         },
         "meetings/minutes_requirement": {
-            "status": "admitted",
-            "reason_code": "admitted",
-            "detail": "Found by reading the whole document at billstatus.ls.state.ms.us.",
-            "citation_proposed": "Miss. Code Ann. \u00a7 79-11-283",
-            "authority_tier": "secondary",
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Miss. Code Ann. \u00a7 79-11-285 (Mississippi Nonprofit Corporation Act: members' right to inspect and copy corporation records)",
+            "authority_tier": "",
             "fallback_recommendation": "",
-            "candidates_tried": 0,
+            "candidates_tried": 8,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-10-02T12:07:11-07:00",
-            "recheck_after": "2026-11-01T11:07:11-08:00",
-            "attempts": 3
+            "checked_at": "2026-10-13T18:55:10-07:00",
+            "recheck_after": "2026-11-12T17:55:10-08:00",
+            "attempts": 4
         },
         "meetings/notice_requirement": {
-            "status": "admitted",
-            "reason_code": "admitted",
-            "detail": "Found by reading the whole document at billstatus.ls.state.ms.us.",
-            "citation_proposed": "Miss. Code Ann. \u00a7 79-11-259",
-            "authority_tier": "secondary",
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "Mississippi has no HOA statute for planned communities. The Condominium Law (Miss. Code Ann. \u00a7 89-9-17) only says a declaration may provide for notices and meeting dates. It sets no notice period or delivery method. The Nonprofit Corporation Act is the only statute I found that sets a board-meeting notice rule: \u00a7 79-11-259 gives a two-day default for special meetings and none for regular meetings. That section is on the set-aside list, so I did not report it. The other sections I retrieved do not set a board-meeting notice period or delivery method. \u00a7 79-11-255 covers where meetings are held and remote participation. \u00a7 79-11-261 covers waiver of notice. Note that \u00a7 79-11-205 (10 to 60 days) applies to member meetings, not board meetings. I did not retrieve it from an official source.",
+            "citation_proposed": "",
+            "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-10-02T12:07:11-07:00",
-            "recheck_after": "2026-11-01T11:07:11-08:00",
-            "attempts": 2
+            "checked_at": "2026-10-13T18:55:21-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 3
         },
         "meetings/virtual_meetings": {
             "status": "admitted",
             "reason_code": "admitted",
-            "detail": "Found by reading the whole document at billstatus.ls.state.ms.us.",
-            "citation_proposed": "Miss. Code Ann. \u00a7 79-11-255",
+            "detail": "Found by reading the whole document at www.hopb.co.",
+            "citation_proposed": "Miss. Code Ann. \u00a7 79-11-753",
             "authority_tier": "secondary",
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-10-02T12:07:11-07:00",
-            "recheck_after": "2026-11-01T11:07:11-08:00",
-            "attempts": 4
+            "checked_at": "2026-10-13T18:52:46-07:00",
+            "recheck_after": "2026-11-12T17:52:46-08:00",
+            "attempts": 5
         },
         "reserves/disclosures": {
             "status": "no_authority_found",
@@ -2912,7 +3432,7 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-10-12T00:09:36-07:00",
+        "checked_at": "2026-10-13T18:59:00-07:00",
         "healthy": true
     },
     "topic_basis": {
@@ -2932,44 +3452,12 @@
             "sources_signature": "v2:1bcf7797f0e1ef9004754c68041c90752b46faec4dc061b12cca73410ecbad6e",
             "recorded_at": "2026-10-12T23:49:07-07:00"
         },
-        "election/ballot_requirements": {
-            "sources_signature": "v2:a3d1801cda5e816e17c5ed891908e4b2327b1d979c25013b8b65cd4f8bbe68cb",
-            "recorded_at": "2026-10-12T23:49:07-07:00"
-        },
-        "election/candidate_eligibility": {
-            "sources_signature": "v2:a0d228f0a919c98190279b4032944ce72c18a01da6556e95119956c631d08807",
-            "recorded_at": "2026-10-12T23:49:07-07:00"
-        },
-        "election/quorum": {
-            "sources_signature": "v2:2aa84de908bf5d09b16d97d2e74af49dfdd5503a7176bbb6b986a21c469cd2d5",
-            "recorded_at": "2026-10-12T23:49:07-07:00"
-        },
-        "fiduciary/business_judgment": {
-            "sources_signature": "v2:86b9bb7d6fddd868ff574bb1cbc2a813c6db10b626ae00b28fc7b83b6faccce2",
-            "recorded_at": "2026-10-12T23:49:07-07:00"
-        },
         "fiduciary/due_diligence": {
             "sources_signature": "v2:86b9bb7d6fddd868ff574bb1cbc2a813c6db10b626ae00b28fc7b83b6faccce2",
             "recorded_at": "2026-10-12T23:49:07-07:00"
         },
-        "fiduciary/duty_of_loyalty": {
-            "sources_signature": "v2:56630d7ecd23c5a18b544190d15a98359b39a94b9c63ed33ebe5e66fdb589e64",
-            "recorded_at": "2026-10-12T23:49:07-07:00"
-        },
         "fiduciary/liability_exposure": {
             "sources_signature": "v2:ba38e484efa086d1382f063ae681fb048d67571fc6a7c593743db2b343b2963a",
-            "recorded_at": "2026-10-12T23:49:07-07:00"
-        },
-        "fiduciary/standard_of_care": {
-            "sources_signature": "v2:86b9bb7d6fddd868ff574bb1cbc2a813c6db10b626ae00b28fc7b83b6faccce2",
-            "recorded_at": "2026-10-12T23:49:07-07:00"
-        },
-        "meetings/minutes_requirement": {
-            "sources_signature": "v2:2b6de8853ed9bae6492ec6bda210948d3e76f5a1291485994adae9544e684194",
-            "recorded_at": "2026-10-12T23:49:07-07:00"
-        },
-        "meetings/notice_requirement": {
-            "sources_signature": "v2:22c7c709f05c2dc9fa7472e0841957291ad6994da9c790caa24d403a797ff8f4",
             "recorded_at": "2026-10-12T23:49:07-07:00"
         },
         "meetings/virtual_meetings": {

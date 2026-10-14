@@ -71,6 +71,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "badb49219d7a7d4f12cc31d72626196d519ac1f71c7954a3e1b4e816902e36f0",
             "link_url_status": {
                 "https://sdlegislature.gov/api/Statutes/47-22-63.html": {
@@ -186,6 +187,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "5b80b4fbdfb23319481b3c0286da21e97eb87f778f7e4fbd2d2dda93804f53f5",
             "link_url_status": {
                 "https://sdlegislature.gov/api/Statutes/47-24-2.html": {
@@ -307,6 +309,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "44a07fb8cf02f29df7188f4eee1dcb8cb6dbf7718163f4417b31df12afb2ba27",
             "link_url_status": {
                 "https://sdlegislature.gov/api/Statutes/43-4-44.1.html": {
@@ -364,7 +367,7 @@
             "citation": "SDCL 47-23-9 (Voting procedure--Proxy votes--Ballots), part of the general nonprofit corporation law. Neither SDCL ch. 43-15A (condominiums) nor any other South Dakota HOA statute I found sets secret-ballot, double-envelope or mail-ballot rules.",
             "url": "https://sdlegislature.gov/api/Statutes/47-23-9.html",
             "last_verified": "2026-10-12T00:24:16-07:00",
-            "last_change_check": "2026-10-13T11:49:47-07:00",
+            "last_change_check": "2026-10-13T19:29:47-07:00",
             "last_verified_method": "ai",
             "content_hash": "167139e881c360f8770af66812f37c0a157081c6d5867be74f770685f532018e",
             "notes": "The condominium chapter 43-15A that I retrieved covers definitions, master deeds, common areas and ownership. It has no voting or ballot provisions. Section 47-23-9 applies only if the association is incorporated as a nonprofit and has voting members. I saw only its catchline in the chapter index, not its full text, so I can't confirm it covers secret ballots, double envelopes or mail ballots. The URL is the chapter-level page, not a page for the single section. I found no South Dakota statute requiring secret ballots or double envelopes for HOA elections. Any such rules would come from the association's bylaws or declaration.",
@@ -404,7 +407,7 @@
                         "excerpt_opening": "47-23-9. Voting procedure--Proxy votes--Ballots. A member entitled to vote may vote in person or, unless the articles of incorporation or the bylaws otherwise provide, may vote by proxy executed in writing by the member or by his duly authorized attorney in fact. No proxy shall be valid after eleven months from the date of its execution, unless otherwise provided in the proxy. Except as otherwise ",
                         "topic_match": "yes",
                         "topic_match_reason": "SDCL 47-23-9 addresses voting by written ballot without a meeting, including ballot contents and delivery by mail or other means, which is relevant to mail ballot rules. It does not establish secret-ballot or double-envelope requirements, but the claimed citation acknowledges this.",
-                        "last_change_check": "2026-10-13T11:49:47-07:00",
+                        "last_change_check": "2026-10-13T19:29:47-07:00",
                         "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
                             "at": "2026-10-13T11:49:47-07:00",
@@ -427,8 +430,16 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:49:47-07:00",
+            "link_checked_at": "2026-10-13T19:29:47-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "531a96b1687fe63d32383eb45afdba1e24d6e4e621dba5304e01bbf88199942d",
+            "link_url_status": {
+                "https://sdlegislature.gov/api/Statutes/47-23-9.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-13T19:29:48-07:00"
+                }
+            },
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -454,6 +465,7 @@
             "excerpt_anchors": {
                 "https://sdlegislature.gov/api/Statutes/47-23-9.html": {
                     "47-23-9": {
+                        "checked_at": "2026-10-13T19:29:48-07:00",
                         "version": 1,
                         "token": "47-23-9",
                         "model": "claude-haiku-5",
@@ -464,12 +476,6 @@
                         "status": "located",
                         "start_quote": "47-23-9. Voting procedure--Proxy votes--Ballots. A member entitled to vote may vote",
                         "end_quote": "articles of incorporation or bylaws, a ballot may not be revoked."
-                    },
-                    "43-15A": {
-                        "version": 1,
-                        "token": "43-15A",
-                        "status": "not_on_page",
-                        "at": "2026-10-13T11:49:47-07:00"
                     }
                 }
             },
@@ -481,13 +487,6 @@
                     "reason": "The AI excerpt reader found that this page does not hold 47-23-9: The page text is empty, so the section's operative text cannot be verified or quoted."
                 }
             ],
-            "link_url_status": {
-                "https://sdlegislature.gov/api/Statutes/47-23-9.html": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:49:47-07:00"
-                }
-            },
             "official_upgrade": {
                 "pattern_on": "2026-10-11T21:56:37-07:00",
                 "free_checked_at": "2026-10-13T11:49:41-07:00",
@@ -608,7 +607,17 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:49:54-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "713c2589a372663e6aa27df9c7ff1d6621f75e0e61037db6df573105bdcb345b",
+            "link_url_status": {
+                "https://sdlegislature.gov/api/Statutes/47-23-2.1.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-13T11:49:54-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -662,13 +671,6 @@
                     "reason": "The AI excerpt reader found that this page does not hold 47-23-2.1: The page text is empty, so no statute text is available to locate the section."
                 }
             ],
-            "link_url_status": {
-                "https://sdlegislature.gov/api/Statutes/47-23-2.1.html": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:49:54-07:00"
-                }
-            },
             "official_upgrade": {
                 "pattern_on": "2026-10-11T21:56:37-07:00",
                 "free_checked_at": "2026-10-13T11:49:47-07:00",
@@ -741,7 +743,17 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:49:58-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "d0dba97ba1506f3af13a6ec753870c7d1fe5efa71ba446f91ceeaa538d438758",
+            "link_url_status": {
+                "https://sdlegislature.gov/api/Statutes/47-24-3.1.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-13T11:49:58-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -788,13 +800,6 @@
                     "reason": "The AI excerpt reader found that this page does not hold 47-24-3.1: The page lists only the heading for \u00a7 47-24-3.1 in a table of contents and does not print the section's operative text."
                 }
             ],
-            "link_url_status": {
-                "https://sdlegislature.gov/api/Statutes/47-24-3.1.html": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:49:58-07:00"
-                }
-            },
             "official_upgrade": {
                 "index_checked_at": "2026-10-13T11:49:55-07:00",
                 "index_result": "official_page_failed: The cited section does not appear on this page as a locatable section heading.",
@@ -863,6 +868,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "7e8ce4199138c07b79675ee542099b2238c707e05883f670944f9c01bba689da",
             "link_url_status": {
                 "https://sdlegislature.gov/api/Statutes/47-23.html?all=true": {
@@ -967,7 +973,17 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:50:03-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "b7ee8bb57686818821cbd38e414a0fb69781578f60c32c47b17501fefa738748",
+            "link_url_status": {
+                "https://sdlegislature.gov/api/Statutes/47-23-3.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-13T11:50:03-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1018,13 +1034,6 @@
                     "reason": "The AI excerpt reader found that this page does not hold 47-23-3: The page text is empty, so the cited section S.D. Codified Laws \u00a7 47-23-3 cannot be located on it."
                 }
             ],
-            "link_url_status": {
-                "https://sdlegislature.gov/api/Statutes/47-23-3.html": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:50:03-07:00"
-                }
-            },
             "official_upgrade": {
                 "pattern_on": "2026-10-11T21:56:37-07:00",
                 "free_checked_at": "2026-10-13T11:49:59-07:00",
@@ -1111,6 +1120,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "ee9e975f2d0ef5f6bde8b795c1aed08c6c859ddbcab8837ee3ae5bedf9fa016b",
             "link_url_status": {
                 "https://dlr.sd.gov/realestate/publications/license_law_book.pdf": {
@@ -1273,7 +1283,17 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:50:07-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "44a07fb8cf02f29df7188f4eee1dcb8cb6dbf7718163f4417b31df12afb2ba27",
+            "link_url_status": {
+                "https://sdlegislature.gov/api/Statutes/43-4-44.1.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-13T11:50:07-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1323,13 +1343,6 @@
                     "reason": "The AI excerpt reader found that this page does not hold 43-4-44.1: The page text is empty, so the cited section SDCL 43-4-44.1 cannot be located or verified."
                 }
             ],
-            "link_url_status": {
-                "https://sdlegislature.gov/api/Statutes/43-4-44.1.html": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:50:07-07:00"
-                }
-            },
             "official_upgrade": {
                 "pattern_on": "2026-10-11T21:56:37-07:00",
                 "free_checked_at": "2026-10-13T11:50:03-07:00",
@@ -1444,7 +1457,17 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:50:12-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "915c478376388e90087b426c98241a650c0ac9c42768d1af4b8b25e3f7f98d39",
+            "link_url_status": {
+                "https://sdlegislature.gov/api/Statutes/47-23-12.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-13T11:50:12-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1494,13 +1517,6 @@
                     "reason": "The AI excerpt reader found that this page does not hold 47-23-12: The page text is empty, so the section's operative text cannot be located or quoted."
                 }
             ],
-            "link_url_status": {
-                "https://sdlegislature.gov/api/Statutes/47-23-12.html": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:50:12-07:00"
-                }
-            },
             "official_upgrade": {
                 "pattern_on": "2026-10-11T21:56:37-07:00",
                 "free_checked_at": "2026-10-13T11:50:07-07:00",
@@ -1564,7 +1580,17 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:50:14-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "a606a7b5db06d9325fcc4e0a6462bab8e0ad872ca90d581c7736997eb614aa73",
+            "link_url_status": {
+                "https://sdlegislature.gov/api/Statutes/47-23-13.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-13T11:50:14-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1608,13 +1634,6 @@
                     "reason": "The AI excerpt reader found that this page does not hold 47-23-13: The page text is empty, so the cited section S.D. Codified Laws \u00a7 47-23-13 cannot be located or verified."
                 }
             ],
-            "link_url_status": {
-                "https://sdlegislature.gov/api/Statutes/47-23-13.html": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:50:14-07:00"
-                }
-            },
             "official_upgrade": {
                 "pattern_on": "2026-10-11T21:56:37-07:00",
                 "free_checked_at": "2026-10-13T11:50:12-07:00",
@@ -1678,7 +1697,17 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:50:18-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "f103843511583531cec693ef359e4f5c56f5f6458bd5c972c5bd3b1e3d6a6b49",
+            "link_url_status": {
+                "https://sdlegislature.gov/api/Statutes/47-23-21.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-13T11:50:18-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1722,13 +1751,6 @@
                     "reason": "The AI excerpt reader found that this page does not hold 47-23-21: The page text is empty, so the cited section S.D. Codified Laws \u00a7 47-23-21 cannot be located or verified."
                 }
             ],
-            "link_url_status": {
-                "https://sdlegislature.gov/api/Statutes/47-23-21.html": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:50:18-07:00"
-                }
-            },
             "official_upgrade": {
                 "pattern_on": "2026-10-11T21:56:37-07:00",
                 "free_checked_at": "2026-10-13T11:50:14-07:00",

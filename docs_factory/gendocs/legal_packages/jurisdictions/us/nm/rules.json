@@ -9,8 +9,8 @@
         {
             "citation": "NMSA 1978 \u00a7 47-7A-4",
             "url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d",
-            "last_verified": "2026-10-12T00:22:37-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_verified": "2026-10-13T17:57:31-07:00",
+            "last_change_check": "2026-10-13T17:57:31-07:00",
             "last_verified_method": "ai",
             "content_hash": "955231fa078fac54a8fb540a1a7453f60f17789785ff8385fa4fb061e6edf86f",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -47,29 +47,33 @@
                         "excerpt_opening": "\u00a7 47-7A-4 Variation by agreement Except as expressly provided in the Condominium Act, the provisions of that act shall not be varied by agreement, and the rights conferred by the Condominium Act shall not be waived. A declarant shall not evade the limitations or prohibitions of that act or the declaration by use of a power of attorney or any other device.",
                         "topic_match": "yes",
                         "topic_match_reason": "The section says the Condominium Act's provisions cannot be varied by agreement except as the Act expressly allows. That puts the statute above the declaration (CC&Rs) and any other governing documents, which is the core of the statute-over-CC&Rs priority order. It does not list the full hierarchy t",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-13T17:57:18-07:00",
                         "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
                             "at": "2026-10-13T11:21:32-07:00",
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "6e68f971c2ded434b9e06cce2ccc83e58d4a778093860e7e0c17afdf8f5caf69"
-                        }
+                        },
+                        "excerpt_url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-13T17:57:18-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "6e68f971c2ded434b9e06cce2ccc83e58d4a778093860e7e0c17afdf8f5caf69",
             "link_url_status": {
                 "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:24:26-07:00"
+                    "checked_at": "2026-10-13T17:57:19-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -104,7 +108,7 @@
             "excerpt_anchors": {
                 "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d": {
                     "47-7A-4": {
-                        "checked_at": "2026-10-13T11:24:26-07:00",
+                        "checked_at": "2026-10-13T17:57:19-07:00",
                         "version": 1,
                         "token": "47-7A-4",
                         "model": "claude-haiku-5",
@@ -122,8 +126,8 @@
         {
             "citation": "NMSA 1978 \u00a7 47-7B-3",
             "url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d",
-            "last_verified": "2026-10-12T00:22:37-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_verified": "2026-10-13T17:57:31-07:00",
+            "last_change_check": "2026-10-13T17:57:31-07:00",
             "last_verified_method": "ai",
             "content_hash": "409fcce0f6f4987e8a1c7f586ece62e259976007176f11e23982dc8348b72c68",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -160,29 +164,33 @@
                         "excerpt_opening": "\u00a7 47-7B-3 Construction and validity of declaration and bylaws A. All provisions of the declaration and bylaws are severable. B. The rule against perpetuities shall not be applied to defeat any provision of the declaration, bylaws, rules or regulations adopted pursuant to Section 35 [47-7C-2 NMSA 1978] of the Condominium Act. C. In the event of a conflict between the provisions of the declaration a",
                         "topic_match": "yes",
                         "topic_match_reason": "Subsection C sets a priority order: the declaration prevails over the bylaws, except where it is inconsistent with the Condominium Act (the statute). This addresses the hierarchy of statutes, CC&Rs (declaration) and bylaws, though it does not mention rules.",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-13T17:57:19-07:00",
                         "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
                             "at": "2026-10-13T11:21:32-07:00",
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "6dc92180d1f8b43b952b7daad5051b142162f449440350b9a06cacb39516f62d"
-                        }
+                        },
+                        "excerpt_url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-13T17:57:19-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "6dc92180d1f8b43b952b7daad5051b142162f449440350b9a06cacb39516f62d",
             "link_url_status": {
                 "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:24:26-07:00"
+                    "checked_at": "2026-10-13T17:57:20-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -217,7 +225,7 @@
             "excerpt_anchors": {
                 "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d": {
                     "47-7B-3": {
-                        "checked_at": "2026-10-13T11:24:26-07:00",
+                        "checked_at": "2026-10-13T17:57:20-07:00",
                         "version": 1,
                         "token": "47-7B-3",
                         "model": "claude-haiku-5",
@@ -235,8 +243,8 @@
         {
             "citation": "NMSA 1978 \u00a7 47-7B-11",
             "url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d",
-            "last_verified": "2026-10-12T00:22:37-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_verified": "2026-10-13T17:57:31-07:00",
+            "last_change_check": "2026-10-13T17:57:31-07:00",
             "last_verified_method": "ai",
             "content_hash": "82991d8c22d72027e7499c3ded44696cfd2b1a026302af6bc47ca49cba0092d3",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -273,29 +281,33 @@
                         "excerpt_opening": "47-7B-11 Alterations of units Subject to the provisions of the declaration and other provisions of law, a unit owner: A. may make any improvements or alterations to his unit that do not impair the structural integrity or mechanical systems or lessen the support of any portion of the condominium; B. may not change the appearance of the common elements, or the exterior appearance of a unit or any ot",
                         "topic_match": "yes",
                         "topic_match_reason": "Subsection B of the fetched section says a unit owner may not change the appearance of common elements or the exterior appearance of a unit without the association's permission. That gives the association approval authority over exterior and architectural changes, though it is in the condominium con",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-13T17:57:20-07:00",
                         "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
                             "at": "2026-10-13T11:21:32-07:00",
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "ae91d2b9ee2cd883f548edf4eec5003f9556c98f8ef7025ce849ddba2592f85b"
-                        }
+                        },
+                        "excerpt_url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-13T17:57:20-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "ae91d2b9ee2cd883f548edf4eec5003f9556c98f8ef7025ce849ddba2592f85b",
             "link_url_status": {
                 "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:24:26-07:00"
+                    "checked_at": "2026-10-13T17:57:20-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -330,7 +342,7 @@
             "excerpt_anchors": {
                 "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d": {
                     "47-7B-11": {
-                        "checked_at": "2026-10-13T11:24:26-07:00",
+                        "checked_at": "2026-10-13T17:57:20-07:00",
                         "version": 1,
                         "token": "47-7B-11",
                         "model": "claude-haiku-5",
@@ -348,8 +360,8 @@
         {
             "citation": "NMSA 1978 \u00a7 47-7C-1",
             "url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d",
-            "last_verified": "2026-10-12T00:22:37-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_verified": "2026-10-13T17:57:31-07:00",
+            "last_change_check": "2026-10-13T17:57:31-07:00",
             "last_verified_method": "ai",
             "content_hash": "0aefb9111ce2b5c8cbfd6302b2de830871f6aabeca1727abe340e9ba20b18e9c",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -386,29 +398,33 @@
                         "excerpt_opening": "47-7C-1 Organization of unit owners' association A unit owners' association shall be organized no later than the date the first unit in the condominium is conveyed. The membership of the association at all times shall consist exclusively of all the unit owners or, following termination of the condominium, of all former unit owners entitled to distributions of proceeds under Section 30 [47-7B-18 NM",
                         "topic_match": "yes",
                         "topic_match_reason": "The section states the unit owners' association must be organized as a profit or nonprofit corporation or as an unincorporated association, which directly addresses legal entity classification.",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-13T17:57:20-07:00",
                         "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
                             "at": "2026-10-13T11:21:32-07:00",
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "95a5b399b13139121bbd1c94654267d96dbfc28dfad29aa78da782f308cf89e5"
-                        }
+                        },
+                        "excerpt_url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-13T17:57:20-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "95a5b399b13139121bbd1c94654267d96dbfc28dfad29aa78da782f308cf89e5",
             "link_url_status": {
                 "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:24:26-07:00"
+                    "checked_at": "2026-10-13T17:57:21-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -443,7 +459,7 @@
             "excerpt_anchors": {
                 "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d": {
                     "47-7C-1": {
-                        "checked_at": "2026-10-13T11:24:26-07:00",
+                        "checked_at": "2026-10-13T17:57:21-07:00",
                         "version": 1,
                         "token": "47-7C-1",
                         "model": "claude-haiku-5",
@@ -461,8 +477,8 @@
         {
             "citation": "NMSA 1978 \u00a7 47-7C-2",
             "url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d",
-            "last_verified": "2026-10-12T00:22:37-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_verified": "2026-10-13T17:57:31-07:00",
+            "last_change_check": "2026-10-13T17:57:31-07:00",
             "last_verified_method": "ai",
             "content_hash": "bce64b62efdd02a1293e650866a18b7fcc988284f3256da208196ffb43b14e83",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -501,14 +517,15 @@
                         "excerpt_opening": "\u00a7 47-7C-2 Powers of unit owners' association A. Except as provided in Subsection B of this section, and subject to the provisions of the declaration, the association may: (1) adopt and amend bylaws and rules and regulations; (2) adopt and amend budgets for revenues, expenditures and reserves and collect assessments for common expenses from unit owners; (3) hire and discharge managing agents and ot",
                         "topic_match": "yes",
                         "topic_match_reason": "Subsection A(11) authorizes the association to levy reasonable fines for violations only 'after notice and an opportunity to be heard,' which directly addresses the notice-and-hearing requirement before fines, though it gives no detailed procedures.",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-13T17:57:21-07:00",
                         "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
                             "at": "2026-10-13T11:21:32-07:00",
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "c5e2fd382b1f2665ae91512fbe8e10e9262e0414a5db71d3f2a63cacebfda80c"
-                        }
+                        },
+                        "excerpt_url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d"
                     },
                     "candidates": []
                 },
@@ -538,14 +555,15 @@
                         "excerpt_opening": "\u00a7 47-7C-2 Powers of unit owners' association A. Except as provided in Subsection B of this section, and subject to the provisions of the declaration, the association may: (1) adopt and amend bylaws and rules and regulations; (2) adopt and amend budgets for revenues, expenditures and reserves and collect assessments for common expenses from unit owners; (3) hire and discharge managing agents and ot",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 47-7C-2(A)(2) gives the association authority to adopt and amend budgets and collect common expense assessments from unit owners, which is the core of regular assessment authority. It sets no percentage limits or member-vote triggers, and (A)(11) adds late charges, so it covers the topic onl",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-13T17:57:21-07:00",
                         "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
                             "at": "2026-10-13T11:21:32-07:00",
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "c5e2fd382b1f2665ae91512fbe8e10e9262e0414a5db71d3f2a63cacebfda80c"
-                        }
+                        },
+                        "excerpt_url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d"
                     },
                     "candidates": []
                 },
@@ -575,29 +593,33 @@
                         "excerpt_opening": "\u00a7 47-7C-2 Powers of unit owners' association A. Except as provided in Subsection B of this section, and subject to the provisions of the declaration, the association may: (1) adopt and amend bylaws and rules and regulations; (2) adopt and amend budgets for revenues, expenditures and reserves and collect assessments for common expenses from unit owners; (3) hire and discharge managing agents and ot",
                         "topic_match": "yes",
                         "topic_match_reason": "Subsection A(13) expressly authorizes the association to provide for indemnification of its officers and executive board and to maintain directors' and officers' liability insurance, which directly addresses personal liability exposure and D&O insurance context.",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-13T17:57:21-07:00",
                         "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
                             "at": "2026-10-13T11:21:32-07:00",
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "c5e2fd382b1f2665ae91512fbe8e10e9262e0414a5db71d3f2a63cacebfda80c"
-                        }
+                        },
+                        "excerpt_url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-13T17:57:21-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "c5e2fd382b1f2665ae91512fbe8e10e9262e0414a5db71d3f2a63cacebfda80c",
             "link_url_status": {
                 "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:24:26-07:00"
+                    "checked_at": "2026-10-13T17:57:21-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -636,7 +658,7 @@
             "excerpt_anchors": {
                 "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d": {
                     "47-7C-2": {
-                        "checked_at": "2026-10-13T11:24:26-07:00",
+                        "checked_at": "2026-10-13T17:57:21-07:00",
                         "version": 1,
                         "token": "47-7C-2",
                         "model": "claude-haiku-5",
@@ -654,8 +676,8 @@
         {
             "citation": "NMSA 1978 \u00a7 47-7C-15",
             "url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d",
-            "last_verified": "2026-10-12T00:22:37-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_verified": "2026-10-13T17:57:31-07:00",
+            "last_change_check": "2026-10-13T17:57:31-07:00",
             "last_verified_method": "ai",
             "content_hash": "5415f27ff8d2ddbd1fff7a6023808014f23f6dd18c1a5eaf139b8550f38ae89e",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -692,29 +714,33 @@
                         "excerpt_opening": "\u00a7 47-7C-15 Assessments for common expenses A. Until the association makes a common expense assessment, the declarant shall pay all common expenses. After any assessment has been made by the association, assessments shall be made at least annually, based on a budget adopted at least annually by the association. B. Except for assessments under Subsections C, D and E of this section, all common expen",
                         "topic_match": "yes",
                         "topic_match_reason": "The fetched section addresses association common expense assessments: annual assessments based on an adopted budget, allocation, and interest on past-due amounts. It does not state a dues increase percentage cap or member-vote trigger, but it does cover regular assessment authority and process.",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-13T17:57:21-07:00",
                         "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
                             "at": "2026-10-13T11:21:32-07:00",
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "9f1410fa15cfa25cc6134748ddae52e1d7b0409fe9516ccd02fa20e4c22ff81c"
-                        }
+                        },
+                        "excerpt_url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-13T17:57:21-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "9f1410fa15cfa25cc6134748ddae52e1d7b0409fe9516ccd02fa20e4c22ff81c",
             "link_url_status": {
                 "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:24:26-07:00"
+                    "checked_at": "2026-10-13T17:57:22-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -749,7 +775,7 @@
             "excerpt_anchors": {
                 "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d": {
                     "47-7C-15": {
-                        "checked_at": "2026-10-13T11:24:26-07:00",
+                        "checked_at": "2026-10-13T17:57:22-07:00",
                         "version": 1,
                         "token": "47-7C-15",
                         "model": "claude-haiku-5",
@@ -767,8 +793,8 @@
         {
             "citation": "NMSA 1978 \u00a7 47-7C-11",
             "url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d",
-            "last_verified": "2026-10-12T00:22:37-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_verified": "2026-10-13T17:57:31-07:00",
+            "last_change_check": "2026-10-13T17:57:31-07:00",
             "last_verified_method": "ai",
             "content_hash": "c871cb42698e90e9ae91a2755838e6938f159b9be3898d18f3ac939cf73564ab",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -805,29 +831,33 @@
                         "excerpt_opening": "\u00a7 47-7C-11 Tort and contract liability Neither the association nor any unit owner except the declarant is liable for that declarant's torts in connection with any part of the condominium which that declarant has the responsibility to maintain. Otherwise, any action alleging a wrong done by the association shall be brought against the association and not against any unit owner. If the wrong occurre",
                         "topic_match": "yes",
                         "topic_match_reason": "The section addresses liability exposure of the association, unit owners, and the declarant for torts and wrongful acts, including declarant indemnification for judgments not covered by insurance. This is relevant to personal liability risks and insurance context, though it does not specifically men",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-13T17:57:22-07:00",
                         "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
                             "at": "2026-10-13T11:21:32-07:00",
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "13b411243055664f67c876a1e4adbcca31ef3ee15ca4cf4ae501aa74026aa0dd"
-                        }
+                        },
+                        "excerpt_url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-13T17:57:22-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "13b411243055664f67c876a1e4adbcca31ef3ee15ca4cf4ae501aa74026aa0dd",
             "link_url_status": {
                 "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:24:26-07:00"
+                    "checked_at": "2026-10-13T17:57:23-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -862,7 +892,7 @@
             "excerpt_anchors": {
                 "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d": {
                     "47-7C-11": {
-                        "checked_at": "2026-10-13T11:24:26-07:00",
+                        "checked_at": "2026-10-13T17:57:23-07:00",
                         "version": 1,
                         "token": "47-7C-11",
                         "model": "claude-haiku-5",
@@ -880,8 +910,8 @@
         {
             "citation": "NMSA 1978 \u00a7 47-7C-3",
             "url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d",
-            "last_verified": "2026-10-12T00:22:37-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_verified": "2026-10-13T17:57:31-07:00",
+            "last_change_check": "2026-10-13T17:57:31-07:00",
             "last_verified_method": "ai",
             "content_hash": "19e157037ab0f165c93179e27c3345068bf29ed4265bc3aaa4f3a8623a5ebbce",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -918,29 +948,33 @@
                         "excerpt_opening": "\u00a7 47-7C-3 Executive board members and officers A. Except as provided in the declaration, the bylaws or other provisions of the Condominium Act, the executive board may act in all instances on behalf of the association. In the performance of their duties, the officers and members of the executive board are required to exercise, if appointed by the declarant, the care required of fiduciaries of the ",
                         "topic_match": "yes",
                         "topic_match_reason": "Subsection A of \u00a7 47-7C-3 sets the standard of care for executive board members and officers: fiduciary care if appointed by the declarant, and ordinary and reasonable care if elected by unit owners. This is the director duty of care standard.",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-13T17:57:23-07:00",
                         "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
                             "at": "2026-10-13T11:21:32-07:00",
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "09d526640feb1e06919c0d8e14b478cec44d8ec67b600b0aebec891a26f76fd8"
-                        }
+                        },
+                        "excerpt_url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-13T17:57:23-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "09d526640feb1e06919c0d8e14b478cec44d8ec67b600b0aebec891a26f76fd8",
             "link_url_status": {
                 "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:24:26-07:00"
+                    "checked_at": "2026-10-13T17:57:23-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -975,7 +1009,7 @@
             "excerpt_anchors": {
                 "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d": {
                     "47-7C-3": {
-                        "checked_at": "2026-10-13T11:24:26-07:00",
+                        "checked_at": "2026-10-13T17:57:23-07:00",
                         "version": 1,
                         "token": "47-7C-3",
                         "model": "claude-haiku-5",
@@ -993,13 +1027,14 @@
         {
             "citation": "NMSA 1978 \u00a7 47-7C-9",
             "url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d",
-            "last_verified": "2026-10-12T00:22:37-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_verified": "2026-10-13T17:57:31-07:00",
+            "last_change_check": "2026-10-13T17:59:08-07:00",
             "last_verified_method": "ai",
             "content_hash": "b70a2851f6ec1822fe0d41234349e00d6275ac1ea77ba2ec7f86539cfdc3390f",
             "notes": "Found by reading the whole document at www.hopb.co.",
             "topic_keys": [
-                "election/quorum"
+                "election/quorum",
+                "meetings/virtual_meetings"
             ],
             "admission_status": "admitted",
             "discovery_confidence": 0.8,
@@ -1031,27 +1066,29 @@
                         "excerpt_opening": "\u00a7 47-7C-9 Quorums A. Unless the bylaws provide otherwise, a quorum is present throughout any meeting of the association if persons entitled to cast twenty percent of the votes that may be cast for election of the executive board are present in person, by proxy or via simultaneous, remote electronic means at the beginning of the meeting. B. Unless the bylaws specify a larger percentage, a quorum is",
                         "topic_match": "yes",
                         "topic_match_reason": "The fetched section, \u00a7 47-7C-9 on Quorums, sets the quorum for association meetings at 20% of votes that may be cast for election of the executive board, and also sets a board meeting quorum. This directly addresses quorum thresholds for director elections and owner votes.",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-13T17:59:08-07:00",
                         "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
                             "at": "2026-10-13T11:21:32-07:00",
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "f5ff630665a411638e34e89bb83a7c058952ab295f864a360a7f9562f40186ff"
-                        }
+                        },
+                        "excerpt_url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-13T17:59:08-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "f5ff630665a411638e34e89bb83a7c058952ab295f864a360a7f9562f40186ff",
             "link_url_status": {
                 "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:24:26-07:00"
+                    "checked_at": "2026-10-13T17:59:08-07:00"
                 }
             },
             "admission_rejected_reason": "",
@@ -1061,11 +1098,17 @@
             "admission_restored_reason": "",
             "baseline_rebased_at": "",
             "baseline_rebased_reason": "",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
-            "url_rewritten_at": "",
-            "url_rewritten_reason": "",
+            "consolidated_citations": [
+                "NMSA 1978 \u00a7 47-7C-9",
+                "NMSA 1978, \u00a7 47-7C-9 (Condominium Act, Quorums), as amended by Laws 2025, ch. 62 (SB 72)"
+            ],
+            "consolidated_notes": [
+                "Found by reading the whole document at www.hopb.co.",
+                "The search results showed this section only through the 2025 SB 72 bill text and secondary summaries. I did not retrieve a codified page for \u00a7 47-7C-9 from nmonesource, nmlegis.gov or a code publisher, so I give no URL. From the bill text, \u00a7 47-7C-9(A) counts owners present 'via simultaneous, remote electronic means' toward the 20% quorum. This covers only condominium associations, and only quorum and voting. It is not a full authority for virtual or hybrid meetings. It does not cover platform requirements, identity verification or hybrid-meeting procedures. The Homeowner Association Act meeting section, \u00a7 47-16-17 (Justia page: https://law.justia.com/codes/new-mexico/chapter-47/article-16/section-47-16-17/), requires notice of the time, date and location of meetings. The retrieved text does not address virtual or remote attendance. The Nonprofit Corporation Act (\u00a7\u00a7 53-8-15, 53-8-16, 53-8-22) was also amended, but I did not retrieve codified text for it. The authority should be confirmed against the current codified \u00a7 47-7C-9."
+            ],
+            "consolidated_at": "2026-10-13T17:57:31-07:00",
+            "url_rewritten_at": "2026-10-13T17:59:08-07:00",
+            "url_rewritten_reason": "A proposed bill or other legislative paper was removed from this source's links; validated alternate URLs and the admitted source record were kept.",
             "citation_corrections": [
                 {
                     "at": "2026-10-09T20:02:08-07:00",
@@ -1076,7 +1119,11 @@
                 }
             ],
             "nonexistent_sections": [],
-            "split_checked": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-10-13T17:57:36-07:00",
+                "outcome": "all_subjects_confirmed"
+            },
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
@@ -1088,7 +1135,7 @@
             "excerpt_anchors": {
                 "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d": {
                     "47-7C-9": {
-                        "checked_at": "2026-10-13T11:24:26-07:00",
+                        "checked_at": "2026-10-13T17:59:08-07:00",
                         "version": 1,
                         "token": "47-7C-9",
                         "model": "claude-haiku-5",
@@ -1101,13 +1148,23 @@
                         "end_quote": "votes on that board are present at the beginning of the meeting."
                     }
                 }
-            }
+            },
+            "replaced_urls": [
+                {
+                    "url": "https://www.nmlegis.gov/Sessions/25%20Regular/final/SB0072.pdf",
+                    "replaced_by": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d",
+                    "validated": true,
+                    "at": "2026-10-13T17:59:08-07:00",
+                    "reason": "Screening found that this page is a bill, session law or other legislative paper, not the codified statute; the URL was removed because another validated URL in this source carries the cited section.",
+                    "kind": "proposed_bill_removed"
+                }
+            ]
         },
         {
             "citation": "NMSA 1978 \u00a7 47-7C-18",
             "url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d",
-            "last_verified": "2026-10-12T00:22:37-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_verified": "2026-10-13T17:57:31-07:00",
+            "last_change_check": "2026-10-13T17:57:31-07:00",
             "last_verified_method": "ai",
             "content_hash": "5d2216ac7fb2b2c457c3b6ab0216ea27a0153d73989eef1549d2c5a67a454fcd",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -1144,29 +1201,33 @@
                         "excerpt_opening": "\u00a7 47-7C-18 Association records The association shall keep financial records sufficiently detailed to enable the association to comply with Section 61 [47-7D-9 NMSA 1978] of the Condominium Act. All financial and other records shall be made reasonably available for examination by any unit owner and his authorized agents.",
                         "topic_match": "yes",
                         "topic_match_reason": "The section requires the association to keep financial records and make all financial and other records reasonably available for examination by unit owners and their agents, which is a member-requested disclosure/records access requirement and is not about resale disclosures.",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-13T17:57:24-07:00",
                         "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
                             "at": "2026-10-13T11:21:32-07:00",
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "2286779cfc1c706f56e12fa749e8d8b3b0e520fcaec21bf730768b47e4e479b9"
-                        }
+                        },
+                        "excerpt_url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-13T17:57:24-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "2286779cfc1c706f56e12fa749e8d8b3b0e520fcaec21bf730768b47e4e479b9",
             "link_url_status": {
                 "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:24:26-07:00"
+                    "checked_at": "2026-10-13T17:57:25-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1201,7 +1262,7 @@
             "excerpt_anchors": {
                 "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d": {
                     "47-7C-18": {
-                        "checked_at": "2026-10-13T11:24:26-07:00",
+                        "checked_at": "2026-10-13T17:57:25-07:00",
                         "version": 1,
                         "token": "47-7C-18",
                         "model": "claude-haiku-5",
@@ -1219,8 +1280,8 @@
         {
             "citation": "NMSA 1978 \u00a7 47-7D-1",
             "url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d",
-            "last_verified": "2026-10-12T00:22:37-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_verified": "2026-10-13T17:57:31-07:00",
+            "last_change_check": "2026-10-13T17:57:31-07:00",
             "last_verified_method": "ai",
             "content_hash": "dafd0e022ad417c4caba7bb55d90334ac5d152df504f7ba9aa15415c6b211640",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -1257,29 +1318,33 @@
                         "excerpt_opening": "\u00a7 47-7D-1 Requirement for disclosure statement A. Except as provided in Subsection B of this section, Sections 53 through 72 of the Condominium Act apply to all units restricted to residential use subject to that act [47-7A-1 through 47-7D-20 NMSA 1978]. B. Neither a disclosure statement nor a resale certificate need be prepared or delivered in the case of: (1) a gratuitous disposition of a unit; ",
                         "topic_match": "yes",
                         "topic_match_reason": "The fetched section (NM Condominium Act disclosure statement requirement) addresses when a disclosure statement or resale certificate must be prepared or delivered on unit dispositions, listing exemptions, which directly relates to documents required at resale.",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-13T17:57:25-07:00",
                         "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
                             "at": "2026-10-13T11:21:32-07:00",
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "ebe5723cd1f482d13738406932efa374db060eb366df4a23b37b8266d81eff74"
-                        }
+                        },
+                        "excerpt_url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-13T17:57:25-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "ebe5723cd1f482d13738406932efa374db060eb366df4a23b37b8266d81eff74",
             "link_url_status": {
                 "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:24:26-07:00"
+                    "checked_at": "2026-10-13T17:57:25-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1314,7 +1379,7 @@
             "excerpt_anchors": {
                 "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d": {
                     "47-7D-1": {
-                        "checked_at": "2026-10-13T11:24:26-07:00",
+                        "checked_at": "2026-10-13T17:57:25-07:00",
                         "version": 1,
                         "token": "47-7D-1",
                         "model": "claude-haiku-5",
@@ -1332,8 +1397,8 @@
         {
             "citation": "NMSA 1978 \u00a7 47-7D-9",
             "url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d",
-            "last_verified": "2026-10-12T00:22:37-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_verified": "2026-10-13T17:57:31-07:00",
+            "last_change_check": "2026-10-13T17:57:31-07:00",
             "last_verified_method": "ai",
             "content_hash": "c406ee00580297faaa53f3caa209f7d2b6989f0bd28a353f10f6b050f05570d9",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -1371,14 +1436,15 @@
                         "excerpt_opening": "\u00a7 47-7D-9 Resales of units A. Except in the case of a sale where delivery of a disclosure statement is required, or unless exempt under Subsection B of Section 53 [47-7D-1 NMSA 1978] of the Condominium Act, a unit owner shall furnish to a purchaser before conveyance a copy of the declaration, other than the plats and plans, the bylaws, the rules or regulations of the association and a resale certi",
                         "topic_match": "yes",
                         "topic_match_reason": "The section covers unit resales, requiring the owner to give the purchaser the declaration, bylaws, rules and an association resale certificate with assessments, fees, budget, reserves and insurance information before conveyance. This is the resale disclosure topic.",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-13T17:57:25-07:00",
                         "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
                             "at": "2026-10-13T11:21:32-07:00",
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "d2ecd441cde2260535a62311f4c3bfd1852a19ea15ce398782da53bf457616ff"
-                        }
+                        },
+                        "excerpt_url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d"
                     },
                     "candidates": []
                 },
@@ -1408,29 +1474,33 @@
                         "excerpt_opening": "\u00a7 47-7D-9 Resales of units A. Except in the case of a sale where delivery of a disclosure statement is required, or unless exempt under Subsection B of Section 53 [47-7D-1 NMSA 1978] of the Condominium Act, a unit owner shall furnish to a purchaser before conveyance a copy of the declaration, other than the plats and plans, the bylaws, the rules or regulations of the association and a resale certi",
                         "topic_match": "yes",
                         "topic_match_reason": "The section requires a resale certificate given to prospective buyers that includes a statement of reserves for capital expenditures, designated reserve portions, anticipated capital expenditures, and the balance sheet and budget. This directly covers reserve disclosure to buyers.",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-13T17:57:25-07:00",
                         "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
                             "at": "2026-10-13T11:21:32-07:00",
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "d2ecd441cde2260535a62311f4c3bfd1852a19ea15ce398782da53bf457616ff"
-                        }
+                        },
+                        "excerpt_url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-13T17:57:25-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "d2ecd441cde2260535a62311f4c3bfd1852a19ea15ce398782da53bf457616ff",
             "link_url_status": {
                 "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:24:26-07:00"
+                    "checked_at": "2026-10-13T17:57:26-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1469,7 +1539,7 @@
             "excerpt_anchors": {
                 "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d": {
                     "47-7D-9": {
-                        "checked_at": "2026-10-13T11:24:26-07:00",
+                        "checked_at": "2026-10-13T17:57:26-07:00",
                         "version": 1,
                         "token": "47-7D-9",
                         "model": "claude-haiku-5",
@@ -1487,8 +1557,8 @@
         {
             "citation": "NMSA 1978 \u00a7 47-7D-3",
             "url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d",
-            "last_verified": "2026-10-12T00:22:37-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_verified": "2026-10-13T17:57:31-07:00",
+            "last_change_check": "2026-10-13T17:57:31-07:00",
             "last_verified_method": "ai",
             "content_hash": "0a52a6876a220f41dd5855e9b29c63c09657225a6557bec9c041784bbbe34e07",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -1525,29 +1595,33 @@
                         "excerpt_opening": "\u00a7 47-7D-3 Disclosure statement; general provisions A. Except as provided in Subsection B of this section, a disclosure statement must contain or fully and accurately disclose: (1) the name and principal address of the declarant and of the condominium; (2) a general description of the condominium, including to the extent possible the types, number and declarant's schedule of commencement and comple",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 47-7D-3(5)(a)-(b) requires the condominium disclosure statement to include a budget stating the reserve amount for repairs and replacement (or that none is included) and any other reserves. That is a reserve disclosure to prospective purchasers, though it applies to condominiums and declaran",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-13T17:57:26-07:00",
                         "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
                             "at": "2026-10-13T11:21:32-07:00",
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "ff405d5d51d29bf592db82c333cda48c9a8b4167b4f4519d777537fcec2a9862"
-                        }
+                        },
+                        "excerpt_url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-13T17:57:26-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "ff405d5d51d29bf592db82c333cda48c9a8b4167b4f4519d777537fcec2a9862",
             "link_url_status": {
                 "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:24:26-07:00"
+                    "checked_at": "2026-10-13T17:57:26-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1582,7 +1656,7 @@
             "excerpt_anchors": {
                 "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d": {
                     "47-7D-3": {
-                        "checked_at": "2026-10-13T11:24:26-07:00",
+                        "checked_at": "2026-10-13T17:57:26-07:00",
                         "version": 1,
                         "token": "47-7D-3",
                         "model": "claude-haiku-5",
@@ -1600,8 +1674,8 @@
         {
             "citation": "NMSA 1978 \u00a7 47-16-18",
             "url": "https://www.hopb.co/new-mexico-homeowner-association-act-chapter-47-article-16",
-            "last_verified": "2026-10-12T00:22:37-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_verified": "2026-10-13T17:57:31-07:00",
+            "last_change_check": "2026-10-13T17:57:31-07:00",
             "last_verified_method": "ai",
             "content_hash": "ea9d7276f755d2a4a46b2cf023163d0b1df4ebe8606d17c02efff73a2803cc67",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -1638,29 +1712,33 @@
                         "excerpt_opening": "\u00a7 47-16-18 Enforcement of covenants; dispute resolution; registered child care homes; licensed family child care homes; licensed group child care homes; conflicts A. Each association and each lot owner and the owner's tenants, guests and invitees shall comply with the Homeowner Association Act and the association's community documents. B. Notwithstanding the provisions of Subsection A of this sect",
                         "topic_match": "yes",
                         "topic_match_reason": "Subsection E authorizes the association to levy 'reasonable fines' for violations of community documents, after written notice and an opportunity to dispute. Subsection F adds procedural requirements (hearing, notice, board vote) before a fine is imposed. This is statutory guidance on fines, though ",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-13T17:57:26-07:00",
                         "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
                             "at": "2026-10-13T11:21:32-07:00",
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "3f739465012bd4a43538f46b3b6cea1644468a7602de1806f8cd9a49ecd7aca7"
-                        }
+                        },
+                        "excerpt_url": "https://www.hopb.co/new-mexico-homeowner-association-act-chapter-47-article-16"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-13T17:57:26-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "3f739465012bd4a43538f46b3b6cea1644468a7602de1806f8cd9a49ecd7aca7",
             "link_url_status": {
                 "https://www.hopb.co/new-mexico-homeowner-association-act-chapter-47-article-16": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:24:27-07:00"
+                    "checked_at": "2026-10-13T17:57:27-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1695,7 +1773,7 @@
             "excerpt_anchors": {
                 "https://www.hopb.co/new-mexico-homeowner-association-act-chapter-47-article-16": {
                     "47-16-18": {
-                        "checked_at": "2026-10-13T11:24:27-07:00",
+                        "checked_at": "2026-10-13T17:57:27-07:00",
                         "version": 1,
                         "token": "47-16-18",
                         "model": "claude-haiku-5",
@@ -1713,8 +1791,8 @@
         {
             "citation": "NMSA 1978 \u00a7 47-16-5",
             "url": "https://www.hopb.co/new-mexico-homeowner-association-act-chapter-47-article-16",
-            "last_verified": "2026-10-12T00:22:37-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_verified": "2026-10-13T17:57:31-07:00",
+            "last_change_check": "2026-10-13T17:57:31-07:00",
             "last_verified_method": "ai",
             "content_hash": "c89b52941b91be542f8e61eff171a1feb2125bc53637bbe3edd8fa778bcab321",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -1751,29 +1829,33 @@
                         "excerpt_opening": "\u00a7 47-16-5 Record disclosure to members; updated information A. All financial and other records of the association shall be made available during regular business hours for examination by a lot owner within ten business days of a written request. B. The association shall not charge a fee for making financial and other records available for review. The association may charge a fee of not more than t",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 47-16-5(C)(5) requires that minutes of all lot owner and board meetings for the previous five years (excluding executive sessions) be made available for owner examination, which addresses minutes availability. The section does not itself require that minutes be recorded, so it only partly co",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-13T17:57:27-07:00",
                         "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
                             "at": "2026-10-13T11:21:32-07:00",
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "1e6d1ca388ed14878cf8dab6ced40482d7c7d7f81a1bee89fb95ab5393c7f9ce"
-                        }
+                        },
+                        "excerpt_url": "https://www.hopb.co/new-mexico-homeowner-association-act-chapter-47-article-16"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-13T17:57:27-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "1e6d1ca388ed14878cf8dab6ced40482d7c7d7f81a1bee89fb95ab5393c7f9ce",
             "link_url_status": {
                 "https://www.hopb.co/new-mexico-homeowner-association-act-chapter-47-article-16": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:24:27-07:00"
+                    "checked_at": "2026-10-13T17:57:27-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1808,7 +1890,7 @@
             "excerpt_anchors": {
                 "https://www.hopb.co/new-mexico-homeowner-association-act-chapter-47-article-16": {
                     "47-16-5": {
-                        "checked_at": "2026-10-13T11:24:27-07:00",
+                        "checked_at": "2026-10-13T17:57:27-07:00",
                         "version": 1,
                         "token": "47-16-5",
                         "model": "claude-haiku-5",
@@ -1826,8 +1908,8 @@
         {
             "citation": "NMSA 1978 \u00a7 47-16-17",
             "url": "https://www.hopb.co/new-mexico-homeowner-association-act-chapter-47-article-16",
-            "last_verified": "2026-10-12T00:22:37-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_verified": "2026-10-13T17:57:31-07:00",
+            "last_change_check": "2026-10-13T17:57:31-07:00",
             "last_verified_method": "ai",
             "content_hash": "af99101b39ab4cf95eddff65483414b480df66cf93b552aeb5621b4e83bb65c8",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -1868,14 +1950,15 @@
                         "excerpt_opening": "\u00a7 47-16-17 Meetings of association A. The association shall hold an annual meeting at least once every thirteen months. B. Notwithstanding a provision to the contrary in the community documents, written notice of the meeting stating the time, date and location of the annual meeting and, in the case of a special meeting, the purpose or purposes for which the meeting is called, shall be delivered el",
                         "topic_match": "yes",
                         "topic_match_reason": "Subsection F requires the association to maintain written minutes of all association meetings, including summaries of agenda items and formal actions, which addresses the minutes recording obligation. The section does not expressly cover owner access to minutes, but the recording requirement is dire",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-13T17:57:27-07:00",
                         "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
                             "at": "2026-10-13T11:21:32-07:00",
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "afd58668803214e657adb7a3aae994af192046e657c5a4c8f6cb052579120adc"
-                        }
+                        },
+                        "excerpt_url": "https://www.hopb.co/new-mexico-homeowner-association-act-chapter-47-article-16"
                     },
                     "candidates": []
                 },
@@ -1905,14 +1988,15 @@
                         "excerpt_opening": "\u00a7 47-16-17 Meetings of association A. The association shall hold an annual meeting at least once every thirteen months. B. Notwithstanding a provision to the contrary in the community documents, written notice of the meeting stating the time, date and location of the annual meeting and, in the case of a special meeting, the purpose or purposes for which the meeting is called, shall be delivered el",
                         "topic_match": "yes",
                         "topic_match_reason": "Subsection C of \u00a7 47-16-17 requires notice of board meetings at least 48 hours in advance (unless community documents require longer), delivered electronically, by conspicuous posting, website or social media posting, or other reasonable means. This directly addresses the notice period and delivery ",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-13T17:57:27-07:00",
                         "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
                             "at": "2026-10-13T11:21:32-07:00",
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "afd58668803214e657adb7a3aae994af192046e657c5a4c8f6cb052579120adc"
-                        }
+                        },
+                        "excerpt_url": "https://www.hopb.co/new-mexico-homeowner-association-act-chapter-47-article-16"
                     },
                     "candidates": []
                 },
@@ -1942,14 +2026,15 @@
                         "excerpt_opening": "\u00a7 47-16-17 Meetings of association A. The association shall hold an annual meeting at least once every thirteen months. B. Notwithstanding a provision to the contrary in the community documents, written notice of the meeting stating the time, date and location of the annual meeting and, in the case of a special meeting, the purpose or purposes for which the meeting is called, shall be delivered el",
                         "topic_match": "yes",
                         "topic_match_reason": "Subsection D of \u00a7 47-16-17 expressly gives all lot owners the right to attend and speak at open meetings, subject to reasonable time limits, which is the topic of member participation at open meetings.",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-13T17:57:27-07:00",
                         "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
                             "at": "2026-10-13T11:21:32-07:00",
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "afd58668803214e657adb7a3aae994af192046e657c5a4c8f6cb052579120adc"
-                        }
+                        },
+                        "excerpt_url": "https://www.hopb.co/new-mexico-homeowner-association-act-chapter-47-article-16"
                     },
                     "candidates": []
                 },
@@ -1979,14 +2064,15 @@
                         "excerpt_opening": "\u00a7 47-16-17 Meetings of association A. The association shall hold an annual meeting at least once every thirteen months. B. Notwithstanding a provision to the contrary in the community documents, written notice of the meeting stating the time, date and location of the annual meeting and, in the case of a special meeting, the purpose or purposes for which the meeting is called, shall be delivered el",
                         "topic_match": "yes",
                         "topic_match_reason": "Subsection E of the fetched section states that a portion of a meeting may be closed only for legal advice from an attorney, pending or contemplated litigation, or personal, health or financial information about an individual. This directly addresses permitted topics for closed executive sessions.",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-13T17:57:27-07:00",
                         "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
                             "at": "2026-10-13T11:21:32-07:00",
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "afd58668803214e657adb7a3aae994af192046e657c5a4c8f6cb052579120adc"
-                        }
+                        },
+                        "excerpt_url": "https://www.hopb.co/new-mexico-homeowner-association-act-chapter-47-article-16"
                     },
                     "candidates": []
                 },
@@ -2016,29 +2102,33 @@
                         "excerpt_opening": "\u00a7 47-16-17 Meetings of association A. The association shall hold an annual meeting at least once every thirteen months. B. Notwithstanding a provision to the contrary in the community documents, written notice of the meeting stating the time, date and location of the annual meeting and, in the case of a special meeting, the purpose or purposes for which the meeting is called, shall be delivered el",
                         "topic_match": "yes",
                         "topic_match_reason": "Subsection B requires written notice of the annual meeting, with time, date and location, delivered not less than ten and no more than fifty days before the meeting. Subsection A requires an annual meeting at least every thirteen months. Both set the notice and timing rules that apply to association",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-13T17:57:27-07:00",
                         "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
                             "at": "2026-10-13T11:21:32-07:00",
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "afd58668803214e657adb7a3aae994af192046e657c5a4c8f6cb052579120adc"
-                        }
+                        },
+                        "excerpt_url": "https://www.hopb.co/new-mexico-homeowner-association-act-chapter-47-article-16"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-13T17:57:27-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "afd58668803214e657adb7a3aae994af192046e657c5a4c8f6cb052579120adc",
             "link_url_status": {
                 "https://www.hopb.co/new-mexico-homeowner-association-act-chapter-47-article-16": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:24:27-07:00"
+                    "checked_at": "2026-10-13T17:57:28-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2077,7 +2167,7 @@
             "excerpt_anchors": {
                 "https://www.hopb.co/new-mexico-homeowner-association-act-chapter-47-article-16": {
                     "47-16-17": {
-                        "checked_at": "2026-10-13T11:24:27-07:00",
+                        "checked_at": "2026-10-13T17:57:28-07:00",
                         "version": 1,
                         "token": "47-16-17",
                         "model": "claude-haiku-5",
@@ -2095,8 +2185,8 @@
         {
             "citation": "NMSA 1978 \u00a7 47-16-7",
             "url": "https://www.hopb.co/new-mexico-homeowner-association-act-chapter-47-article-16",
-            "last_verified": "2026-10-12T00:22:37-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_verified": "2026-10-13T17:57:31-07:00",
+            "last_change_check": "2026-10-13T17:57:31-07:00",
             "last_verified_method": "ai",
             "content_hash": "8f657f56573715aa447d53d3ea44d254ca910781f3758fa31fda0a22d76cfa92",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -2133,29 +2223,33 @@
                         "excerpt_opening": "\u00a7 47-16-7 Board members and officers; duties; budget A. Except as provided in the community documents or other provisions of the Homeowner Association Act, the board acts on behalf of the association. In the performance of their duties, officers and members of the board shall exercise, if appointed by the declarant, the degree of care and loyalty required of a fiduciary of the lot owners and, if e",
                         "topic_match": "yes",
                         "topic_match_reason": "Subsection A requires board members and officers to exercise fiduciary care and loyalty (if declarant-appointed) or ordinary care free from any undisclosed conflict of interest (if elected), and Subsection G requires management contracts to disclose conflict-of-interest relationships. This addresses",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-13T17:57:28-07:00",
                         "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
                             "at": "2026-10-13T11:21:32-07:00",
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "776450bab57ee31ac31d35b61b97632348eb0fdff6bed4bbb4c73d732b778465"
-                        }
+                        },
+                        "excerpt_url": "https://www.hopb.co/new-mexico-homeowner-association-act-chapter-47-article-16"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-13T17:57:28-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "776450bab57ee31ac31d35b61b97632348eb0fdff6bed4bbb4c73d732b778465",
             "link_url_status": {
                 "https://www.hopb.co/new-mexico-homeowner-association-act-chapter-47-article-16": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:24:27-07:00"
+                    "checked_at": "2026-10-13T17:57:28-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2190,7 +2284,7 @@
             "excerpt_anchors": {
                 "https://www.hopb.co/new-mexico-homeowner-association-act-chapter-47-article-16": {
                     "47-16-7": {
-                        "checked_at": "2026-10-13T11:24:27-07:00",
+                        "checked_at": "2026-10-13T17:57:28-07:00",
                         "version": 1,
                         "token": "47-16-7",
                         "model": "claude-haiku-5",
@@ -2208,8 +2302,8 @@
         {
             "citation": "NMSA 1978 \u00a7 47-16-9",
             "url": "https://www.hopb.co/new-mexico-homeowner-association-act-chapter-47-article-16",
-            "last_verified": "2026-10-12T00:22:37-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_verified": "2026-10-13T17:57:31-07:00",
+            "last_change_check": "2026-10-13T17:57:31-07:00",
             "last_verified_method": "ai",
             "content_hash": "655ae793ce3fc104b96e58c575b9363984e9fa4364d826d043c8a8378792ca59",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -2246,29 +2340,33 @@
                         "excerpt_opening": "\u00a7 47-16-9 Proxy and absentee voting; ballot counting A. The association shall provide for votes to be cast in person, by absentee ballot or by proxy and may provide for voting by some other form of delivery. B. Vote by proxy is allowed for lot owner meetings. The proxy vote shall: (1) be dated and executed by a lot owner, but if a lot is owned by more than one person, each owner of the lot may vot",
                         "topic_match": "yes",
                         "topic_match_reason": "The section covers absentee ballots, mail elections of directors, and ballot counting by a neutral third party or volunteer committee, which are election ballot requirements. It does not mention secret ballots or double envelopes, but it does address mail ballot rules.",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-13T17:57:28-07:00",
                         "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
                             "at": "2026-10-13T11:21:32-07:00",
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "172787a3fb6614f579ec79568f70e27ee6ccb73e458946183f798ecbb5ae5c60"
-                        }
+                        },
+                        "excerpt_url": "https://www.hopb.co/new-mexico-homeowner-association-act-chapter-47-article-16"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-13T17:57:28-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "172787a3fb6614f579ec79568f70e27ee6ccb73e458946183f798ecbb5ae5c60",
             "link_url_status": {
                 "https://www.hopb.co/new-mexico-homeowner-association-act-chapter-47-article-16": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:24:27-07:00"
+                    "checked_at": "2026-10-13T17:57:29-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2303,7 +2401,7 @@
             "excerpt_anchors": {
                 "https://www.hopb.co/new-mexico-homeowner-association-act-chapter-47-article-16": {
                     "47-16-9": {
-                        "checked_at": "2026-10-13T11:24:27-07:00",
+                        "checked_at": "2026-10-13T17:57:29-07:00",
                         "version": 1,
                         "token": "47-16-9",
                         "model": "claude-haiku-5",
@@ -2319,127 +2417,10 @@
             }
         },
         {
-            "citation": "NMSA 1978, \u00a7 47-7C-9 (Condominium Act, Quorums), as amended by Laws 2025, ch. 62 (SB 72)",
-            "url": "https://www.nmlegis.gov/Sessions/25%20Regular/final/SB0072.pdf",
-            "last_verified": "2026-10-12T00:22:37-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
-            "last_verified_method": "ai",
-            "content_hash": "52086b46b481c3d7fe26c4c28911a81760af07455bab801874b2454f4f2b7556",
-            "notes": "The search results showed this section only through the 2025 SB 72 bill text and secondary summaries. I did not retrieve a codified page for \u00a7 47-7C-9 from nmonesource, nmlegis.gov or a code publisher, so I give no URL. From the bill text, \u00a7 47-7C-9(A) counts owners present 'via simultaneous, remote electronic means' toward the 20% quorum. This covers only condominium associations, and only quorum and voting. It is not a full authority for virtual or hybrid meetings. It does not cover platform requirements, identity verification or hybrid-meeting procedures. The Homeowner Association Act meeting section, \u00a7 47-16-17 (Justia page: https://law.justia.com/codes/new-mexico/chapter-47/article-16/section-47-16-17/), requires notice of the time, date and location of meetings. The retrieved text does not address virtual or remote attendance. The Nonprofit Corporation Act (\u00a7\u00a7 53-8-15, 53-8-16, 53-8-22) was also amended, but I did not retrieve codified text for it. The authority should be confirmed against the current codified \u00a7 47-7C-9.",
-            "topic_keys": [
-                "meetings/virtual_meetings"
-            ],
-            "admission_status": "admitted",
-            "discovery_confidence": 0.45,
-            "discovered_at": "2026-10-09T18:58:55-07:00",
-            "topic_discovery": {
-                "meetings/virtual_meetings": {
-                    "confidence": 0.45,
-                    "reasons": [
-                        "Cited section located on the retrieved official page.",
-                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
-                    ],
-                    "admission_status": "admitted",
-                    "discovered_at": "2026-10-09T18:58:55-07:00",
-                    "coverage": "partial",
-                    "governs_topic": "partial",
-                    "regime": "",
-                    "verification": {
-                        "verified_at": "2026-10-09T18:58:55-07:00",
-                        "verified_url": "https://www.nmlegis.gov/Sessions/25%20Regular/final/SB0072.pdf",
-                        "content_hash": "84119d93f992ab63e1468f9ebe44f2a2b859370b30715fd69e3c89d1ed459bf2",
-                        "method": "section_containment",
-                        "authority_tier": "official",
-                        "citation_claimed": "NMSA 1978, \u00a7 47-7C-9 (Condominium Act, Quorums), as amended by Laws 2025, ch. 62 (SB 72)",
-                        "sections_observed": [
-                            "47-7C-9"
-                        ],
-                        "sections_not_on_page": [],
-                        "page_age": "",
-                        "excerpt_chars": 602,
-                        "excerpt_opening": "47-7C-9. A. 4 QUORUMS.-Unless the bylaws provide otherwise, a quorum 5 is present throughout any meeting of the association if 6 persons entitled to cast twenty percent of the votes that may 7 be cast for election of the executive board are present in 8 person, by proxy or via simultaneous, remote electronic means 9 at the beginning of the meeting. B. 10 Unless the bylaws specify a larger percenta",
-                        "topic_match": "yes",
-                        "topic_match_reason": "The fetched text of \u00a7 47-7C-9(A) counts persons present 'via simultaneous, remote electronic means' toward the association meeting quorum, so it addresses remote participation in association meetings. It does not set out a full framework for virtual or hybrid meetings, but it directly bears on the t",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
-                        "excerpt_method": "ai_reader_v2",
-                        "rebaselined": {
-                            "at": "2026-10-13T11:21:32-07:00",
-                            "from_method": "ai_reader_v1",
-                            "to_method": "ai_reader_v2",
-                            "previous_content_hash": "84119d93f992ab63e1468f9ebe44f2a2b859370b30715fd69e3c89d1ed459bf2"
-                        }
-                    },
-                    "candidates": [
-                        {
-                            "host": "www.srca.nm.gov",
-                            "origin": "search_result",
-                            "tier": "official",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "host": "www.nmlegis.gov",
-                            "origin": "search_result",
-                            "tier": "official",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ]
-                }
-            },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
-            "link_content_hash": "84119d93f992ab63e1468f9ebe44f2a2b859370b30715fd69e3c89d1ed459bf2",
-            "link_url_status": {
-                "https://www.nmlegis.gov/Sessions/25%20Regular/final/SB0072.pdf": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:24:28-07:00"
-                }
-            },
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
-            "admission_rejected_by": "",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
-            "baseline_rebased_at": "",
-            "baseline_rebased_reason": "",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
-            "url_rewritten_at": "",
-            "url_rewritten_reason": "",
-            "citation_corrections": [],
-            "nonexistent_sections": [],
-            "split_checked": [],
-            "repair_checked": [],
-            "admission_replaced": null,
-            "folded_into": null,
-            "authority_tier": "official",
-            "excerpt_anchors": {
-                "https://www.nmlegis.gov/Sessions/25%20Regular/final/SB0072.pdf": {
-                    "47-7C-9": {
-                        "checked_at": "2026-10-13T11:24:28-07:00",
-                        "version": 1,
-                        "token": "47-7C-9",
-                        "model": "claude-haiku-5",
-                        "at": "2026-10-13T11:16:40-07:00",
-                        "page_kind": "section_text",
-                        "version_note": "The page is the bill text (SB 72) amending Section 47-7C-9; it prints only the amended version, which is the one relevant here.",
-                        "notes": "The quotes include the bill's interleaved line numbers (4 and 14) because the words are split across lines; the start quote is the 10-word run that begins at the section number, which contains an embedded line number.",
-                        "status": "located",
-                        "start_quote": "47-7C-9.\nA.\n4\nQUORUMS.-Unless the bylaws provide otherwise, a quorum",
-                        "end_quote": "the votes on that board are present at the beginning of the\n14\nmeeting."
-                    }
-                }
-            }
-        },
-        {
             "citation": "NMSA 1978 \u00a7 47-7C-6",
             "url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d",
-            "last_verified": "2026-10-12T00:22:37-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_verified": "2026-10-13T17:57:31-07:00",
+            "last_change_check": "2026-10-13T17:57:31-07:00",
             "last_verified_method": "ai",
             "content_hash": "21bb8cfa49c0684aec7af6494d8f5aaa36386692e61ea229157555713acca1b7",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -2476,29 +2457,33 @@
                         "excerpt_opening": "\u00a7 47-7C-6 Bylaws A. The bylaws of the association shall provide for: (1) the number of members of the executive board and the titles of the officers of the association; (2) election by the executive board of a president, treasurer, secretary and any other officers of the association the bylaws specify; (3) the qualifications, powers and duties, terms of office and manner of electing and removing e",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 47-7C-6(A)(3) requires the bylaws to provide for the qualifications, terms, and manner of electing and removing executive board members and officers, which directly addresses candidate eligibility. It does not set out specific qualification rules itself, but it requires them to be establishe",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-13T17:57:30-07:00",
                         "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
                             "at": "2026-10-13T11:21:32-07:00",
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "d7d540c80413f0511b07673d6bab58f3f9c0ea4275ea75c28bb590b2382054e9"
-                        }
+                        },
+                        "excerpt_url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-13T17:57:30-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "d7d540c80413f0511b07673d6bab58f3f9c0ea4275ea75c28bb590b2382054e9",
             "link_url_status": {
                 "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:24:28-07:00"
+                    "checked_at": "2026-10-13T17:57:30-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2521,7 +2506,7 @@
             "excerpt_anchors": {
                 "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d": {
                     "47-7C-6": {
-                        "checked_at": "2026-10-13T11:24:28-07:00",
+                        "checked_at": "2026-10-13T17:57:30-07:00",
                         "version": 1,
                         "token": "47-7C-6",
                         "model": "claude-haiku-5",
@@ -3038,8 +3023,8 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-10-12T00:09:41-07:00",
-        "healthy": true
+        "checked_at": "2026-10-13T17:57:37-07:00",
+        "healthy": false
     },
     "topic_basis": {
         "architectural/approval_authority": {

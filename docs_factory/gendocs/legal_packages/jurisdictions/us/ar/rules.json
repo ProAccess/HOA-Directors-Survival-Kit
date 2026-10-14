@@ -9,7 +9,9 @@
         {
             "citation": "Ark. Code Ann. \u00a7 4-33-830 (Arkansas Nonprofit Corporation Act of 1993)",
             "url": "https://arkansasliteracy.org/wp-content/uploads/LegalGuideARNonprofits2009.pdf",
+            "last_verified": "",
             "last_change_check": "2026-10-08T18:09:39-07:00",
+            "last_verified_method": "",
             "content_hash": "88c859fa085ca9e6749e680bb961af58a3ae15ffcf40598b6d164367dfc80e9b",
             "notes": "Arkansas has no separate homeowners association statute; HOAs in Arkansas are typically organized and governed as nonprofit corporations under the Arkansas Nonprofit Corporation Act of 1993 (Ark. Code Ann. \u00a7 4-33-101 et seq.), so this general director standard-of-conduct/business-judgment provision applies to HOA boards formed under that Act. Section 4-33-830 requires directors to act in good faith, with the care an ordinarily prudent person would exercise, and in a manner reasonably believed to be in the corporation's best interests, and states a director who complies is not liable for actions taken or not taken (subsection (d)), effectively codifying business judgment rule protection; it also allows reasonable reliance on officers, experts, and committees, with limits where the director has disqualifying actual knowledge (subsection (c)). Older Arkansas nonprofit corporations formed before 1994 that have not opted into the 1993 Act may instead be governed by the prior Arkansas Nonprofit Corporation Act (Ark. Code Ann. Title 4, Chapter 28), which contains an analogous but separately numbered standards-of-conduct provision; this response addresses the currently operative 1993 Act version, which is the default for newly formed and most modern Arkansas nonprofit corporations, including HOAs.",
             "topic_keys": [
@@ -84,15 +86,17 @@
             },
             "link_status": "section_missing",
             "link_status_detail": "The page loads but no longer displays the cited section.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-13T16:00:59-07:00",
             "link_content_hash": "88c859fa085ca9e6749e680bb961af58a3ae15ffcf40598b6d164367dfc80e9b",
             "link_url_status": {
                 "https://arkansasliteracy.org/wp-content/uploads/LegalGuideARNonprofits2009.pdf": {
                     "status": "section_missing",
                     "detail": "The page loads but no longer displays the cited section.",
-                    "checked_at": "2026-10-13T11:21:33-07:00"
+                    "checked_at": "2026-10-13T16:01:00-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "The page was read and did not contain the cited section, and a replacement search run on Sep 20, 2026 found no page that displays it. Rejected automatically so it is not presented as authority; the citation is kept, general guidance covers its subjects, and it returns by itself if the page displays the section again.",
             "admission_rejected_at": "2026-09-20T17:33:14-07:00",
             "admission_rejected_by": "auto_exhausted",
@@ -116,7 +120,9 @@
         {
             "citation": "Ark. Code Ann. \u00a7 4-33-831 (Arkansas Nonprofit Corporation Act of 1993, Conflict of Interest Transactions)",
             "url": "https://arkansasliteracy.org/wp-content/uploads/LegalGuideARNonprofits2009.pdf",
+            "last_verified": "",
             "last_change_check": "2026-10-08T18:09:39-07:00",
+            "last_verified_method": "",
             "content_hash": "88c859fa085ca9e6749e680bb961af58a3ae15ffcf40598b6d164367dfc80e9b",
             "notes": "Arkansas has no HOA-specific statute; the Arkansas Horizontal Property Act (Title 18, Ch. 13) governs condominiums but contains no self-dealing/loyalty provision. Most Arkansas HOAs are organized as nonprofit corporations under the Arkansas Nonprofit Corporation Act of 1993 (Ark. Code Ann. \u00a7 4-33-101 et seq.), and \u00a7 4-33-831 is the statute governing director conflict-of-interest transactions: a conflict of interest transaction is defined as one in which a director has a direct or indirect interest, and it is not voidable if fair, or if disclosed and approved by the board or members. This section functions as the applicable duty-of-loyalty/self-dealing provision for HOA board directors incorporated as nonprofits, though it is a general corporate-law provision rather than an HOA-specific statute.",
             "topic_keys": [
@@ -160,15 +166,17 @@
             },
             "link_status": "section_missing",
             "link_status_detail": "The page loads but no longer displays the cited section.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-13T16:01:00-07:00",
             "link_content_hash": "88c859fa085ca9e6749e680bb961af58a3ae15ffcf40598b6d164367dfc80e9b",
             "link_url_status": {
                 "https://arkansasliteracy.org/wp-content/uploads/LegalGuideARNonprofits2009.pdf": {
                     "status": "section_missing",
                     "detail": "The page loads but no longer displays the cited section.",
-                    "checked_at": "2026-10-13T11:21:33-07:00"
+                    "checked_at": "2026-10-13T16:01:00-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "The page was read and did not contain the cited section, and a replacement search run on Sep 20, 2026 found no page that displays it. Rejected automatically so it is not presented as authority; the citation is kept, general guidance covers its subjects, and it returns by itself if the page displays the section again.",
             "admission_rejected_at": "2026-09-20T17:33:14-07:00",
             "admission_rejected_by": "auto_exhausted",
@@ -191,9 +199,9 @@
         },
         {
             "citation": "Ark. Code Ann. \u00a7 18-13-116 (Horizontal Property Act \u2014 liability for expenses and assessments)",
-            "url": "https://www.arkleg.state.ar.us/Home/FTPDocument?path=%2FBills%2F2001%2FPublic%2FSB421.pdf|https://www.hopb.co/arkansas-horizontal-property-act-title-18-subtitle-2-chapter-13",
-            "last_verified": "2026-10-09T15:26:17-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "url": "https://www.hopb.co/arkansas-horizontal-property-act-title-18-subtitle-2-chapter-13|https://case-law.vlex.com/vid/damron-v-university-estates-888288310",
+            "last_verified": "2026-10-13T16:01:00-07:00",
+            "last_change_check": "2026-10-13T16:22:08-07:00",
             "last_verified_method": "ai",
             "content_hash": "3717a8d48ebf2350f2bd971fcc58f79b848faf7243cb97a2613294bab5496291",
             "notes": "",
@@ -218,7 +226,7 @@
                     "verification": {
                         "verified_at": "2026-10-05T13:55:29-07:00",
                         "verified_url": "https://www.hopb.co/arkansas-horizontal-property-act-title-18-subtitle-2-chapter-13",
-                        "content_hash": "37bd3256620147dc281827472f8427f2901d8b12d055e3e27a7b4f73fd89d5b7",
+                        "content_hash": "3717a8d48ebf2350f2bd971fcc58f79b848faf7243cb97a2613294bab5496291",
                         "method": "document_read",
                         "authority_tier": "secondary",
                         "citation_claimed": "Ark. Code Ann. \u00a7 18-13-116",
@@ -228,153 +236,32 @@
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 3197,
-                        "excerpt_opening": "18-13-116. Liability for expenses and assessments. 32 (a) The co-owners of the apartments or mobile homes are bound to 33 contribute pro rata, in the percentages computed according to \u00a7 18-13-112, 34 toward the expenses of administration and of maintenance and repair of the 35 general common elements and, in the proper case, of the limited common 36 elements of the building or mobile home park, an",
+                        "excerpt_opening": "\u00a7 18-13-116 Liability for expenses and assessments. (a)(1) The co-owners of an apartment or unit are bound to pay according to the percentages established by a master deed toward: (A) The expenses of administration and of maintenance and repair of the general common elements and the limited common elements of the building; and (B) Any other expense lawfully agreed upon. (2)(A) However, the adminis",
                         "topic_match": "yes",
                         "topic_match_reason": "The section addresses co-owner liability for common expense assessments, including their purpose (administration, maintenance, repair), additional assessments, declarant obligations, interest, and unpaid assessments on sale. It does not contain notice requirements, but it does substantively cover th",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
-                        "baseline_accepted_from": "3717a8d48ebf2350f2bd971fcc58f79b848faf7243cb97a2613294bab5496291"
+                        "last_change_check": "2026-10-13T16:22:08-07:00",
+                        "baseline_accepted_from": "3717a8d48ebf2350f2bd971fcc58f79b848faf7243cb97a2613294bab5496291",
+                        "excerpt_url": "https://www.hopb.co/arkansas-horizontal-property-act-title-18-subtitle-2-chapter-13",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T16:22:08-07:00",
+                            "from_url": "https://www.arkleg.state.ar.us/Home/FTPDocument?path=%2FBills%2F2001%2FPublic%2FSB421.pdf",
+                            "to_url": "https://www.hopb.co/arkansas-horizontal-property-act-title-18-subtitle-2-chapter-13",
+                            "previous_content_hash": "37bd3256620147dc281827472f8427f2901d8b12d055e3e27a7b4f73fd89d5b7"
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
-            "link_content_hash": "37bd3256620147dc281827472f8427f2901d8b12d055e3e27a7b4f73fd89d5b7",
+            "link_checked_at": "2026-10-13T16:22:08-07:00",
+            "link_content_hash": "3717a8d48ebf2350f2bd971fcc58f79b848faf7243cb97a2613294bab5496291",
             "link_url_status": {
-                "https://www.arkleg.state.ar.us/Home/FTPDocument?path=%2FBills%2F2001%2FPublic%2FSB421.pdf": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:21:34-07:00"
-                },
                 "https://www.hopb.co/arkansas-horizontal-property-act-title-18-subtitle-2-chapter-13": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-05T13:55:29-07:00"
-                }
-            },
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
-            "admission_rejected_by": "",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
-            "baseline_rebased_at": "2026-10-05T13:55:29-07:00",
-            "baseline_rebased_reason": "The passage on file was re-recorded because this source was repointed to the official publisher, not because the law changed. No one has reviewed the wording.",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
-            "url_rewritten_at": "",
-            "url_rewritten_reason": "",
-            "citation_corrections": [],
-            "nonexistent_sections": [],
-            "split_checked": {
-                "version": 1,
-                "at": "2026-10-05T14:11:43-07:00",
-                "outcome": "all_subjects_confirmed"
-            },
-            "repair_checked": [],
-            "admission_replaced": null,
-            "folded_into": null,
-            "authority_tier": "official",
-            "official_upgrade": {
-                "probe_checked_at": "2026-10-05T13:55:29-07:00",
-                "probe_result": "upgraded"
-            },
-            "excerpt_anchors": {
-                "https://www.arkleg.state.ar.us/Home/FTPDocument?path=%2FBills%2F2001%2FPublic%2FSB421.pdf": {
-                    "18-13-116": {
-                        "version": 1,
-                        "token": "18-13-116",
-                        "model": "claude-haiku-5",
-                        "at": "2026-10-13T11:09:32-07:00",
-                        "page_kind": "other",
-                        "version_note": "",
-                        "notes": "This page is the 2001 text of Senate Bill 421, which proposes amendments to \u00a7 18-13-116 with strikeouts and underlining lost in the text. It is not the codified section in force on October 13, 2026, so it is not the section's own operative text.",
-                        "status": "not_found",
-                        "retry_after": "2027-01-11T10:09:28-08:00",
-                        "disputes_code": true
-                    }
-                }
-            }
-        },
-        {
-            "citation": "Ark. Code Ann. \u00a7 18-13-116 \u2014 Liability for expenses and assessments (Arkansas Horizontal Property Act)",
-            "url": "https://www.arkleg.state.ar.us/Home/FTPDocument?path=%2FBills%2F2001%2FPublic%2FSB421.pdf|https://case-law.vlex.com/vid/damron-v-university-estates-888288310",
-            "last_verified": "2026-10-09T15:26:17-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
-            "last_verified_method": "ai",
-            "content_hash": "0ab181ca87e35ad87df906cb0db024c75bbba09c0f669248309ba2a401c77e1c",
-            "notes": "Arkansas has no comprehensive statewide HOA or common-interest-community act. The only association-specific statute is the Horizontal Property Act (Ark. Code Ann. \u00a7\u00a7 18-13-101 et seq.), which applies only to condominium-type 'horizontal property regimes' that elect into it by recording a master deed; it does not apply to ordinary subdivision HOAs, which are governed instead by their recorded covenants plus the general Nonprofit Corporation Act. Within the Horizontal Property Act, \u00a7 18-13-116 ('Liability for expenses and assessments') is the section most directly on point, establishing co-owners' liability for their pro-rata share of common expenses/assessments, but the statute's text (as summarized across code-index and secondary sources) does not appear to spell out a distinct 'special assessment' procedure, dollar/percentage caps, or a specific member-vote threshold triggering a special assessment \u2014 those matters are typically left to the individual regime's bylaws/master deed. I was unable to load the full operative text of \u00a7 18-13-116 directly (only its title/index entries and secondary summaries were retrievable in this session, since the official Lexis-hosted Arkansas Code page returned a login wall), so confidence is moderate and the section is reported as only partially governing the topic as described.",
-            "topic_keys": [
-                "assessments/special_assessment_procedures"
-            ],
-            "admission_status": "admitted",
-            "discovery_confidence": 0.45,
-            "discovered_at": "2026-09-23T14:55:36-07:00",
-            "topic_discovery": {
-                "assessments/special_assessment_procedures": {
-                    "confidence": 0.45,
-                    "reasons": [
-                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (case-law.vlex.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
-                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
-                        "The section text on the page does not appear to address this topic: The fetched text is case law discussing attorney's fees recovery, not the statutory text of \u00a7 18-13-116 governing special assessment authority or procedures."
-                    ],
-                    "admission_status": "admitted",
-                    "discovered_at": "2026-09-23T14:55:36-07:00",
-                    "coverage": "partial",
-                    "governs_topic": "partial",
-                    "regime": "",
-                    "verification": {
-                        "verified_at": "2026-10-05T13:55:37-07:00",
-                        "verified_url": "https://case-law.vlex.com/vid/damron-v-university-estates-888288310",
-                        "content_hash": "37bd3256620147dc281827472f8427f2901d8b12d055e3e27a7b4f73fd89d5b7",
-                        "method": "section_containment",
-                        "authority_tier": "secondary",
-                        "citation_claimed": "Ark. Code Ann. \u00a7 18-13-116 \u2014 Liability for expenses and assessments (Arkansas Horizontal Property Act)",
-                        "sections_observed": [
-                            "18-13-116"
-                        ],
-                        "sections_not_on_page": [],
-                        "page_age": "February 3, 2022",
-                        "excerpt_chars": 3996,
-                        "excerpt_opening": "18-13-116. Liability for expenses and assessments. 32 (a) The co-owners of the apartments or mobile homes are bound to 33 contribute pro rata, in the percentages computed according to \u00a7 18-13-112, 34 toward the expenses of administration and of maintenance and repair of the 35 general common elements and, in the proper case, of the limited common 36 elements of the building or mobile home park, an",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
-                        "baseline_accepted_from": "0ab181ca87e35ad87df906cb0db024c75bbba09c0f669248309ba2a401c77e1c"
-                    },
-                    "candidates": [
-                        {
-                            "host": "arkleg.state.ar.us",
-                            "origin": "search_result",
-                            "tier": "official",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "host": "law.justia.com",
-                            "origin": "model_choice",
-                            "tier": "secondary",
-                            "passed": false,
-                            "reason": "Page could not be retrieved."
-                        },
-                        {
-                            "host": "case-law.vlex.com",
-                            "origin": "search_result",
-                            "tier": "secondary",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ]
-                }
-            },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
-            "link_content_hash": "37bd3256620147dc281827472f8427f2901d8b12d055e3e27a7b4f73fd89d5b7",
-            "link_url_status": {
-                "https://www.arkleg.state.ar.us/Home/FTPDocument?path=%2FBills%2F2001%2FPublic%2FSB421.pdf": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:21:34-07:00"
+                    "checked_at": "2026-10-13T16:22:08-07:00"
                 },
                 "https://case-law.vlex.com/vid/damron-v-university-estates-888288310": {
                     "status": "ok",
@@ -387,46 +274,59 @@
             "admission_rejected_by": "",
             "admission_restored_at": "",
             "admission_restored_reason": "",
-            "baseline_rebased_at": "2026-10-05T13:55:37-07:00",
+            "baseline_rebased_at": "2026-10-05T13:55:29-07:00",
             "baseline_rebased_reason": "The passage on file was re-recorded because this source was repointed to the official publisher, not because the law changed. No one has reviewed the wording.",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
-            "url_rewritten_at": "",
-            "url_rewritten_reason": "",
+            "consolidated_citations": [
+                "Ark. Code Ann. \u00a7 18-13-116 (Horizontal Property Act \u2014 liability for expenses and assessments)",
+                "Ark. Code Ann. \u00a7 18-13-116 \u2014 Liability for expenses and assessments (Arkansas Horizontal Property Act)"
+            ],
+            "consolidated_notes": [
+                "Arkansas has no comprehensive statewide HOA or common-interest-community act. The only association-specific statute is the Horizontal Property Act (Ark. Code Ann. \u00a7\u00a7 18-13-101 et seq.), which applies only to condominium-type 'horizontal property regimes' that elect into it by recording a master deed; it does not apply to ordinary subdivision HOAs, which are governed instead by their recorded covenants plus the general Nonprofit Corporation Act. Within the Horizontal Property Act, \u00a7 18-13-116 ('Liability for expenses and assessments') is the section most directly on point, establishing co-owners' liability for their pro-rata share of common expenses/assessments, but the statute's text (as summarized across code-index and secondary sources) does not appear to spell out a distinct 'special assessment' procedure, dollar/percentage caps, or a specific member-vote threshold triggering a special assessment \u2014 those matters are typically left to the individual regime's bylaws/master deed. I was unable to load the full operative text of \u00a7 18-13-116 directly (only its title/index entries and secondary summaries were retrievable in this session, since the official Lexis-hosted Arkansas Code page returned a login wall), so confidence is moderate and the section is reported as only partially governing the topic as described."
+            ],
+            "consolidated_at": "2026-10-13T16:01:01-07:00",
+            "url_rewritten_at": "2026-10-13T16:13:59-07:00",
+            "url_rewritten_reason": "AI review identified a proposed bill as non-operative. The bill URL was removed; validated alternate URLs and the admitted source record were kept.",
             "citation_corrections": [],
             "nonexistent_sections": [],
-            "split_checked": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-10-05T14:11:43-07:00",
+                "outcome": "all_subjects_confirmed"
+            },
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official",
-            "official_upgrade": {
-                "probe_checked_at": "2026-10-05T13:55:36-07:00",
-                "probe_result": "upgraded"
-            },
+            "authority_tier": "secondary",
             "excerpt_anchors": {
-                "https://www.arkleg.state.ar.us/Home/FTPDocument?path=%2FBills%2F2001%2FPublic%2FSB421.pdf": {
+                "https://www.hopb.co/arkansas-horizontal-property-act-title-18-subtitle-2-chapter-13": {
                     "18-13-116": {
                         "version": 1,
                         "token": "18-13-116",
                         "model": "claude-haiku-5",
-                        "at": "2026-10-13T11:09:35-07:00",
-                        "page_kind": "other",
-                        "version_note": "The page is 2001 Senate Bill 421, a proposed amendment. Its \u00a7 18-13-116 text mixes deleted and added language with the strikethrough markup lost, so it is not the codified section in force on October 13, 2026.",
-                        "notes": "The page is a bill, not the codified statute, and its markup makes the operative text unreliable, so no quotes are given.",
-                        "status": "not_found",
-                        "retry_after": "2027-01-11T10:09:32-08:00",
-                        "disputes_code": true
+                        "at": "2026-10-13T16:22:08-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "The page prints only one version of \u00a7 18-13-116, which includes the 2025 amendments (declarant payment provisions in (b)(2) and (3)); no earlier version is shown.",
+                        "notes": "The page reproduces the full operative text of \u00a7 18-13-116 through subsection (d), with surrounding commentary and other sections that were excluded from the quotes.",
+                        "status": "located",
+                        "start_quote": "\u00a7 18-13-116 Liability for expenses and assessments. (a)(1) The co-owners of an apartment or unit are bound",
+                        "end_quote": "from the other party the amounts paid by him or her as the joint debtor."
                     }
                 }
-            }
+            },
+            "replaced_urls": [
+                {
+                    "url": "https://www.arkleg.state.ar.us/Home/FTPDocument?path=%2FBills%2F2001%2FPublic%2FSB421.pdf",
+                    "replaced_by": "https://www.hopb.co/arkansas-horizontal-property-act-title-18-subtitle-2-chapter-13",
+                    "at": "2026-10-13T16:13:59-07:00",
+                    "reason": "The AI excerpt review identified this bill document as proposed, non-operative text; the URL was removed because another validated URL in this source carries the cited section. AI note: This page is the 2001 text of Senate Bill 421, which proposes amendments to \u00a7 18-13-116 with strikeouts and underlining lost in the text. It is not the codified section in force on October 13, 2026, so it is not the section's own operative text."
+                }
+            ]
         },
         {
             "citation": "Ark. Code Ann. \u00a7 18-13-110 (Horizontal Property Act) - Book of receipts and expenditures \u2014 Examination",
-            "url": "https://www.arkleg.state.ar.us/Home/FTPDocument?path=%2FBills%2F2001%2FPublic%2FSB421.pdf|https://jasonbolden.com/practice-areas/real-estate-law/property-owners-associations/poa-statutes/",
-            "last_verified": "2026-10-09T15:26:17-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "url": "https://jasonbolden.com/practice-areas/real-estate-law/property-owners-associations/poa-statutes/|https://unicourt.github.io/cic-code-ar/transforms/ar/ocar/r76/gov.ar.code.title.18.html",
+            "last_verified": "2026-10-13T16:01:00-07:00",
+            "last_change_check": "2026-10-13T16:22:14-07:00",
             "last_verified_method": "ai",
             "content_hash": "328834dbd4304e3abd769bd947f04a7df38e703177fada1253e6c946b2b42ed7",
             "notes": "Arkansas has no comprehensive HOA statute analogous to other states' 'Common Interest Community Acts.' The Arkansas Horizontal Property Act (Ark. Code Ann. \u00a7\u00a7 18-13-101 et seq.) applies only to horizontal property regimes (condominiums) that elect coverage by recording a master deed. Section 18-13-110 requires the administrator/board to keep a chronological book of receipts and expenditures, available for examination by co-owners at set convenient hours \u2014 this is the closest codified provision addressing member access to financial disclosures, but it is framed as a records-inspection right rather than an affirmative annual-report, budget-delivery, or assessment-increase-notice requirement. Secondary sources (law-firm and industry blogs) reference a 2019 Act (HB 1508) said to require bylaws to address budgeting/reserve disclosures and 60-day notice of fee increases, but I could not locate the actual codified section implementing that requirement in the official Arkansas Code during this search session, so I am not reporting it as the primary citation per the instruction not to cite bills/session laws. I was unable to retrieve the official arkleg.state.ar.us or a dedicated code-publisher (Justia/Casetext) page displaying \u00a7 18-13-110 itself within the search budget available, so the citation above relies on a law-firm page quoting the statutory text; this should be verified against an official Arkansas Code source. For non-condominium property owners' associations organized as nonprofit corporations, general disclosure duties would instead derive from the Arkansas Nonprofit Corporation Act (Ark. Code Ann. \u00a7\u00a7 4-33-101 et seq.), which was not directly examined here.",
@@ -451,7 +351,7 @@
                     "verification": {
                         "verified_at": "2026-10-05T13:55:48-07:00",
                         "verified_url": "https://jasonbolden.com/practice-areas/real-estate-law/property-owners-associations/poa-statutes/",
-                        "content_hash": "0140cdcf66e5da9860fa1b61c884e4d414f916e005691699cf0a76a613015f7f",
+                        "content_hash": "c8cfe11f7e9fe9827e572a524c29dad42d1d85b07681fcc8d179f649b5c5a415",
                         "method": "section_containment",
                         "authority_tier": "secondary",
                         "citation_claimed": "Ark. Code Ann. \u00a7 18-13-110 (Horizontal Property Act) - Book of receipts and expenditures \u2014 Examination",
@@ -461,9 +361,17 @@
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 639,
-                        "excerpt_opening": "18-13-110. Book of receipts and expenditures - Examination. 6 The administrator, the board of administration, or other form of 7 administration specified in the bylaws shall keep a book with a detailed 8 account, in chronological order, of the receipts and expenditures affecting 9 the building or trailer park and its administration and specifying the 10 maintenance and repair expenses of the commo",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
-                        "baseline_accepted_from": "328834dbd4304e3abd769bd947f04a7df38e703177fada1253e6c946b2b42ed7"
+                        "excerpt_opening": "18-13-110. Book of receipts and expenditures - Examination. (a)The administrator, the board of administration, or other form of administration specified in the bylaws shall keep a book with a detailed account, in chronological order, of the receipts and expenditures affecting the building and its administration and specifying the maintenance and repair expenses of the common elements and any other",
+                        "last_change_check": "2026-10-13T16:22:14-07:00",
+                        "baseline_accepted_from": "328834dbd4304e3abd769bd947f04a7df38e703177fada1253e6c946b2b42ed7",
+                        "excerpt_url": "https://jasonbolden.com/practice-areas/real-estate-law/property-owners-associations/poa-statutes/",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T16:22:14-07:00",
+                            "from_url": "https://www.arkleg.state.ar.us/Home/FTPDocument?path=%2FBills%2F2001%2FPublic%2FSB421.pdf",
+                            "to_url": "https://jasonbolden.com/practice-areas/real-estate-law/property-owners-associations/poa-statutes/",
+                            "previous_content_hash": "0140cdcf66e5da9860fa1b61c884e4d414f916e005691699cf0a76a613015f7f"
+                        }
                     },
                     "candidates": [
                         {
@@ -499,18 +407,18 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
-            "link_content_hash": "0140cdcf66e5da9860fa1b61c884e4d414f916e005691699cf0a76a613015f7f",
+            "link_checked_at": "2026-10-13T16:22:14-07:00",
+            "link_content_hash": "c8cfe11f7e9fe9827e572a524c29dad42d1d85b07681fcc8d179f649b5c5a415",
             "link_url_status": {
-                "https://www.arkleg.state.ar.us/Home/FTPDocument?path=%2FBills%2F2001%2FPublic%2FSB421.pdf": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:21:34-07:00"
-                },
                 "https://jasonbolden.com/practice-areas/real-estate-law/property-owners-associations/poa-statutes/": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-05T13:55:48-07:00"
+                    "checked_at": "2026-10-13T16:22:14-07:00"
+                },
+                "https://unicourt.github.io/cic-code-ar/transforms/ar/ocar/r76/gov.ar.code.title.18.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-13T11:21:35-07:00"
                 }
             },
             "admission_rejected_reason": "",
@@ -520,44 +428,54 @@
             "admission_restored_reason": "",
             "baseline_rebased_at": "2026-10-05T13:55:48-07:00",
             "baseline_rebased_reason": "The passage on file was re-recorded because this source was repointed to the official publisher, not because the law changed. No one has reviewed the wording.",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
-            "url_rewritten_at": "",
-            "url_rewritten_reason": "",
+            "consolidated_citations": [
+                "Ark. Code Ann. \u00a7 18-13-110 (Horizontal Property Act) - Book of receipts and expenditures \u2014 Examination",
+                "Ark. Code Ann. \u00a7 18-13-110 (Horizontal Property Act) \u2013 Book of receipts and expenditures; examination"
+            ],
+            "consolidated_notes": [
+                "Arkansas has no comprehensive HOA statute analogous to other states' 'Common Interest Community Acts.' The Arkansas Horizontal Property Act (Ark. Code Ann. \u00a7\u00a7 18-13-101 et seq.) applies only to horizontal property regimes (condominiums) that elect coverage by recording a master deed. Section 18-13-110 requires the administrator/board to keep a chronological book of receipts and expenditures, available for examination by co-owners at set convenient hours \u2014 this is the closest codified provision addressing member access to financial disclosures, but it is framed as a records-inspection right rather than an affirmative annual-report, budget-delivery, or assessment-increase-notice requirement. Secondary sources (law-firm and industry blogs) reference a 2019 Act (HB 1508) said to require bylaws to address budgeting/reserve disclosures and 60-day notice of fee increases, but I could not locate the actual codified section implementing that requirement in the official Arkansas Code during this search session, so I am not reporting it as the primary citation per the instruction not to cite bills/session laws. I was unable to retrieve the official arkleg.state.ar.us or a dedicated code-publisher (Justia/Casetext) page displaying \u00a7 18-13-110 itself within the search budget available, so the citation above relies on a law-firm page quoting the statutory text; this should be verified against an official Arkansas Code source. For non-condominium property owners' associations organized as nonprofit corporations, general disclosure duties would instead derive from the Arkansas Nonprofit Corporation Act (Ark. Code Ann. \u00a7\u00a7 4-33-101 et seq.), which was not directly examined here.",
+                "The page I retrieved reproduces \u00a7 18-13-110 from a code-publisher mirror of the Official Code of Arkansas. It is not the official arkleg.state.ar.us site, which I did not retrieve. The section requires the administrator or board to keep a chronological book of receipts and expenditures, including maintenance and repair expenses for the common elements. It also requires that the book and its vouchers be available for examination by all co-owners at convenient hours on announced working days. This is only a member-inspection duty. In the pages I retrieved, I found no requirement for an annual budget, financial statement, assessment-increase notice, reserve study or insurance summary. The Act applies only to regimes that record a master deed under it. Searches suggested no general Arkansas HOA statute covers other disclosures. One source says Act 516 of 2025 updated the Horizontal Property Act. The mirror may predate that change, so check the current wording against the official code. Justia chapter pages (law.justia.com/codes/arkansas/title-18/subtitle-2/chapter-13/) list the section title, but I did not retrieve the section text there."
+            ],
+            "consolidated_at": "2026-10-13T16:01:01-07:00",
+            "url_rewritten_at": "2026-10-13T16:13:59-07:00",
+            "url_rewritten_reason": "AI review identified a proposed bill as non-operative. The bill URL was removed; validated alternate URLs and the admitted source record were kept.",
             "citation_corrections": [],
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official",
-            "official_upgrade": {
-                "probe_checked_at": "2026-10-05T13:55:45-07:00",
-                "probe_result": "upgraded"
-            },
+            "authority_tier": "secondary",
             "excerpt_anchors": {
-                "https://www.arkleg.state.ar.us/Home/FTPDocument?path=%2FBills%2F2001%2FPublic%2FSB421.pdf": {
+                "https://jasonbolden.com/practice-areas/real-estate-law/property-owners-associations/poa-statutes/": {
                     "18-13-110": {
                         "version": 1,
                         "token": "18-13-110",
                         "model": "claude-haiku-5",
-                        "at": "2026-10-13T11:09:43-07:00",
-                        "page_kind": "other",
-                        "version_note": "The page is the 2001 bill text (S.B. 421, 83rd General Assembly) that proposes amending \u00a7 18-13-110. Its strikethrough and underlining are lost, so it does not show the section's operative text in force on October 13, 2026.",
-                        "notes": "The page reproduces a proposed amendment bill, not the codified section, so it does not qualify as the section's own text.",
-                        "status": "not_found",
-                        "retry_after": "2027-01-11T10:09:35-08:00",
-                        "disputes_code": true
+                        "at": "2026-10-13T16:22:14-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 18-13-110 is printed. The page says its compilation is current as of June 2009, so it may not reflect later amendments.",
+                        "notes": "The page is a law firm's compilation that prints the full operative text of \u00a7 18-13-110 between the chapter's other sections.",
+                        "status": "located",
+                        "start_quote": "18-13-110. Book of receipts and expenditures - Examination. (a) The administrator, the board of administration,",
+                        "end_quote": "on working days that shall be set and announced for general knowledge."
                     }
                 }
-            }
+            },
+            "replaced_urls": [
+                {
+                    "url": "https://www.arkleg.state.ar.us/Home/FTPDocument?path=%2FBills%2F2001%2FPublic%2FSB421.pdf",
+                    "replaced_by": "https://jasonbolden.com/practice-areas/real-estate-law/property-owners-associations/poa-statutes/",
+                    "at": "2026-10-13T16:13:59-07:00",
+                    "reason": "The AI excerpt review identified this bill document as proposed, non-operative text; the URL was removed because another validated URL in this source carries the cited section. AI note: The page reproduces a proposed amendment bill, not the codified section, so it does not qualify as the section's own text."
+                }
+            ]
         },
         {
             "citation": "Ark. Code Ann. \u00a7 18-13-108",
             "url": "https://www.hopb.co/arkansas-horizontal-property-act-title-18-subtitle-2-chapter-13",
-            "last_verified": "2026-10-09T15:26:17-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_verified": "2026-10-13T16:01:00-07:00",
+            "last_change_check": "2026-10-13T16:01:00-07:00",
             "last_verified_method": "ai",
             "content_hash": "92c53f8b9399fe8eb49576afe45ad34467b285704fcc07898c73f9f415f144c0",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -655,6 +573,8 @@
                     "checked_at": "2026-10-13T11:21:34-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -701,152 +621,10 @@
             }
         },
         {
-            "citation": "Ark. Code Ann. \u00a7 18-13-110 (Horizontal Property Act) \u2013 Book of receipts and expenditures; examination",
-            "url": "https://unicourt.github.io/cic-code-ar/transforms/ar/ocar/r76/gov.ar.code.title.18.html",
-            "last_verified": "2026-10-09T15:26:17-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
-            "last_verified_method": "ai",
-            "content_hash": "e7548ce60d8f08ff68d5150115ed482632a4dddb20517ec0c7093052578b03f2",
-            "notes": "The page I retrieved reproduces \u00a7 18-13-110 from a code-publisher mirror of the Official Code of Arkansas. It is not the official arkleg.state.ar.us site, which I did not retrieve. The section requires the administrator or board to keep a chronological book of receipts and expenditures, including maintenance and repair expenses for the common elements. It also requires that the book and its vouchers be available for examination by all co-owners at convenient hours on announced working days. This is only a member-inspection duty. In the pages I retrieved, I found no requirement for an annual budget, financial statement, assessment-increase notice, reserve study or insurance summary. The Act applies only to regimes that record a master deed under it. Searches suggested no general Arkansas HOA statute covers other disclosures. One source says Act 516 of 2025 updated the Horizontal Property Act. The mirror may predate that change, so check the current wording against the official code. Justia chapter pages (law.justia.com/codes/arkansas/title-18/subtitle-2/chapter-13/) list the section title, but I did not retrieve the section text there.",
-            "topic_keys": [
-                "disclosures/general_disclosures"
-            ],
-            "admission_status": "admitted",
-            "discovery_confidence": 0.5,
-            "discovered_at": "2026-10-06T11:13:49-07:00",
-            "topic_discovery": {
-                "disclosures/general_disclosures": {
-                    "confidence": 0.5,
-                    "reasons": [
-                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (unicourt.github.io), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
-                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
-                    ],
-                    "admission_status": "admitted",
-                    "discovered_at": "2026-10-06T11:13:49-07:00",
-                    "coverage": "partial",
-                    "governs_topic": "partial",
-                    "regime": "",
-                    "verification": {
-                        "verified_at": "2026-10-06T11:13:49-07:00",
-                        "verified_url": "https://unicourt.github.io/cic-code-ar/transforms/ar/ocar/r76/gov.ar.code.title.18.html",
-                        "content_hash": "9ffdcc56d56f1a60a957855c17b281f84fc1ad8fa8e00a44d2d16c6dd162d71f",
-                        "method": "section_containment",
-                        "authority_tier": "secondary",
-                        "citation_claimed": "Ark. Code Ann. \u00a7 18-13-110 (Horizontal Property Act) \u2013 Book of receipts and expenditures; examination",
-                        "sections_observed": [
-                            "18-13-110"
-                        ],
-                        "sections_not_on_page": [],
-                        "page_age": "",
-                        "excerpt_chars": 633,
-                        "excerpt_opening": "18-13-110. Book of receipts and expenditures - Examination. The administrator, the board of administration, or other form of administration specified in the bylaws shall keep a book with a detailed account, in chronological order, of the receipts and expenditures affecting the building and its administration and specifying the maintenance and repair expenses of the common elements and any other ex",
-                        "topic_match": "yes",
-                        "topic_match_reason": "The section requires the administrator or board to keep a detailed book of receipts and expenditures with vouchers, and to make them available to all co-owners for examination at announced convenient hours. This is a member-requested records and financial disclosure requirement, which fits the topic",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
-                        "excerpt_method": "ai_reader_v2",
-                        "rebaselined": {
-                            "at": "2026-10-13T11:21:32-07:00",
-                            "from_method": "ai_reader_v1",
-                            "to_method": "ai_reader_v2",
-                            "previous_content_hash": "9ffdcc56d56f1a60a957855c17b281f84fc1ad8fa8e00a44d2d16c6dd162d71f"
-                        }
-                    },
-                    "candidates": [
-                        {
-                            "host": "www.arkleg.state.ar.us",
-                            "origin": "search_result",
-                            "tier": "official",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "host": "dfa.arkansas.gov",
-                            "origin": "search_result",
-                            "tier": "official",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "host": "arklegaudit.gov",
-                            "origin": "search_result",
-                            "tier": "official",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "host": "ardb.ade.arkansas.gov",
-                            "origin": "search_result",
-                            "tier": "official",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "host": "unicourt.github.io",
-                            "origin": "model_choice",
-                            "tier": "secondary",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ]
-                }
-            },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
-            "link_content_hash": "9ffdcc56d56f1a60a957855c17b281f84fc1ad8fa8e00a44d2d16c6dd162d71f",
-            "link_url_status": {
-                "https://unicourt.github.io/cic-code-ar/transforms/ar/ocar/r76/gov.ar.code.title.18.html": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:21:35-07:00"
-                }
-            },
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
-            "admission_rejected_by": "",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
-            "baseline_rebased_at": "",
-            "baseline_rebased_reason": "",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
-            "url_rewritten_at": "",
-            "url_rewritten_reason": "",
-            "citation_corrections": [],
-            "nonexistent_sections": [],
-            "split_checked": [],
-            "repair_checked": [],
-            "admission_replaced": null,
-            "folded_into": null,
-            "authority_tier": "secondary",
-            "official_upgrade": {
-                "probe_checked_at": "2026-10-06T11:14:01-07:00",
-                "probe_result": "none_found"
-            },
-            "excerpt_anchors": {
-                "https://unicourt.github.io/cic-code-ar/transforms/ar/ocar/r76/gov.ar.code.title.18.html": {
-                    "18-13-110": {
-                        "checked_at": "2026-10-13T11:21:35-07:00",
-                        "version": 1,
-                        "token": "18-13-110",
-                        "model": "claude-haiku-5",
-                        "at": "2026-10-13T10:32:31-07:00",
-                        "page_kind": "section_text",
-                        "version_note": "Only one version of \u00a7 18-13-110 appears on the page, so no version choice was needed.",
-                        "notes": "The page prints the full operative text of \u00a7 18-13-110 within the Horizontal Property Act chapter, followed by its History note.",
-                        "status": "located",
-                        "start_quote": "18-13-110. Book of receipts and expenditures - Examination. The administrator, the board of administration",
-                        "end_quote": "on working days that shall be set and announced for general knowledge."
-                    }
-                }
-            }
-        },
-        {
             "citation": "Ark. Code Ann. \u00a7 4-33-202",
             "url": "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33",
-            "last_verified": "2026-10-09T15:26:17-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_verified": "2026-10-13T16:01:00-07:00",
+            "last_change_check": "2026-10-13T16:01:00-07:00",
             "last_verified_method": "ai",
             "content_hash": "576c5aaf6081511e19a53b301c6b9e3b582554edc059cb4c1946884c30056d16",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -906,6 +684,8 @@
                     "checked_at": "2026-10-13T11:21:36-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -950,8 +730,8 @@
         {
             "citation": "Ark. Code Ann. \u00a7 4-33-1707",
             "url": "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33",
-            "last_verified": "2026-10-09T15:26:17-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_verified": "2026-10-13T16:01:00-07:00",
+            "last_change_check": "2026-10-13T16:01:00-07:00",
             "last_verified_method": "ai",
             "content_hash": "a0883f363cfc248c7030c5f5a63c5dff1695ea5034d43e270ffff56d09622dae",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -1011,6 +791,8 @@
                     "checked_at": "2026-10-13T11:21:36-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1055,8 +837,8 @@
         {
             "citation": "Ark. Code Ann. \u00a7 4-33-708",
             "url": "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33",
-            "last_verified": "2026-10-09T15:26:17-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_verified": "2026-10-13T16:01:00-07:00",
+            "last_change_check": "2026-10-13T16:01:00-07:00",
             "last_verified_method": "ai",
             "content_hash": "b027bb5693e6ed2bfc643cc09c950742aa078945026e7a21cf3116fc5a6b3b74",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -1116,6 +898,8 @@
                     "checked_at": "2026-10-13T11:21:36-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1160,8 +944,8 @@
         {
             "citation": "Ark. Code Ann. \u00a7 4-33-802",
             "url": "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33",
-            "last_verified": "2026-10-09T15:26:17-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_verified": "2026-10-13T16:01:00-07:00",
+            "last_change_check": "2026-10-13T16:01:00-07:00",
             "last_verified_method": "ai",
             "content_hash": "b2e77a73b1d462c05545babce081a7c69a6b2c336c62b601f2e6fe1a44207fbf",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -1221,6 +1005,8 @@
                     "checked_at": "2026-10-13T11:21:36-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1265,8 +1051,8 @@
         {
             "citation": "Ark. Code Ann. \u00a7 4-33-820",
             "url": "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33",
-            "last_verified": "2026-10-09T15:26:17-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_verified": "2026-10-13T16:01:00-07:00",
+            "last_change_check": "2026-10-13T16:01:00-07:00",
             "last_verified_method": "ai",
             "content_hash": "ee1cb8a6dd47c340850929e9c531083216cba8579a0116013777b8bc9c2db180",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -1326,6 +1112,8 @@
                     "checked_at": "2026-10-13T11:21:36-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1370,8 +1158,8 @@
         {
             "citation": "Ark. Code Ann. \u00a7 4-33-822",
             "url": "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33",
-            "last_verified": "2026-10-09T15:26:17-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_verified": "2026-10-13T16:01:00-07:00",
+            "last_change_check": "2026-10-13T16:01:00-07:00",
             "last_verified_method": "ai",
             "content_hash": "0fb6e945f9451fb945c1eb8c9b0a02d678fd351fdd681313452abe695de84d0e",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -1431,6 +1219,8 @@
                     "checked_at": "2026-10-13T11:21:36-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1475,8 +1265,8 @@
         {
             "citation": "Ark. Code Ann. \u00a7 4-33-830",
             "url": "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33",
-            "last_verified": "2026-10-09T15:26:17-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_verified": "2026-10-13T16:01:00-07:00",
+            "last_change_check": "2026-10-13T16:01:00-07:00",
             "last_verified_method": "ai",
             "content_hash": "0714fc29f4269a3358d37d409af2662da50b9bfdfb6404b5017e9058f44747e4",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -1650,6 +1440,8 @@
                     "checked_at": "2026-10-13T11:21:36-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1698,8 +1490,8 @@
         {
             "citation": "Ark. Code Ann. \u00a7 4-33-842",
             "url": "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33",
-            "last_verified": "2026-10-09T15:26:17-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_verified": "2026-10-13T16:01:00-07:00",
+            "last_change_check": "2026-10-13T16:01:00-07:00",
             "last_verified_method": "ai",
             "content_hash": "65acbf15ca4d38466dc183cb0a875fec39d90784e2d7fafcaf853671aef5a045",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -1835,6 +1627,8 @@
                     "checked_at": "2026-10-13T11:21:36-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1883,8 +1677,8 @@
         {
             "citation": "Ark. Code Ann. \u00a7 4-33-833",
             "url": "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33",
-            "last_verified": "2026-10-09T15:26:17-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_verified": "2026-10-13T16:01:00-07:00",
+            "last_change_check": "2026-10-13T16:01:00-07:00",
             "last_verified_method": "ai",
             "content_hash": "b1a588e4814af8403177717920fbd843d181c781d88ebd296c4cf53f197a0c20",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -1944,6 +1738,8 @@
                     "checked_at": "2026-10-13T11:21:36-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1988,8 +1784,8 @@
         {
             "citation": "Ark. Code Ann. \u00a7\u00a7 4-33-851 to 4-33-855",
             "url": "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33",
-            "last_verified": "2026-10-09T15:26:17-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_verified": "2026-10-13T16:01:00-07:00",
+            "last_change_check": "2026-10-13T16:01:00-07:00",
             "last_verified_method": "ai",
             "content_hash": "e1484e0c45615789f33eb530f7cfeaf88bb427d2226e4c794d8e2f391c3934b1",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -2050,6 +1846,8 @@
                     "checked_at": "2026-10-13T11:21:37-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2107,8 +1905,8 @@
         {
             "citation": "Ark. Code Ann. \u00a7 4-33-857",
             "url": "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33",
-            "last_verified": "2026-10-09T15:26:17-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_verified": "2026-10-13T16:01:00-07:00",
+            "last_change_check": "2026-10-13T16:01:00-07:00",
             "last_verified_method": "ai",
             "content_hash": "4f41cabc67c8414604c016b22d015604310eaf37d5805a7e741b562e84a524dc",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -2168,6 +1966,8 @@
                     "checked_at": "2026-10-13T11:21:37-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2212,8 +2012,8 @@
         {
             "citation": "Ark. Code Ann. \u00a7 4-33-831",
             "url": "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33",
-            "last_verified": "2026-10-09T15:26:17-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_verified": "2026-10-13T16:01:00-07:00",
+            "last_change_check": "2026-10-13T16:01:00-07:00",
             "last_verified_method": "ai",
             "content_hash": "6c6abc7fda04f086cdd03d4dcb88ef5861dc756fe4f847ce98f73665ee9a521d",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -2273,6 +2073,8 @@
                     "checked_at": "2026-10-13T11:21:37-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2317,8 +2119,8 @@
         {
             "citation": "Ark. Code Ann. \u00a7 4-33-1021",
             "url": "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33",
-            "last_verified": "2026-10-09T15:26:17-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_verified": "2026-10-13T16:01:00-07:00",
+            "last_change_check": "2026-10-13T16:01:00-07:00",
             "last_verified_method": "ai",
             "content_hash": "a149854575e4b5202d0ed8ebc1b7ab26b5f549413baf31b98b6db71e39123e7b",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -2378,6 +2180,8 @@
                     "checked_at": "2026-10-13T11:21:37-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2921,8 +2725,8 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-10-12T00:09:17-07:00",
-        "healthy": true
+        "checked_at": "2026-10-13T16:01:01-07:00",
+        "healthy": false
     },
     "topic_basis": {
         "assessments/general_and_notices": {

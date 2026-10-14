@@ -21,8 +21,10 @@
  * which is what callers that only hold a bare citation or a fetched page have always needed.
  */
 
-// Massachusetts's "M.G.L. c. 157B, § 5"; a state with another habit gives its own citation_pattern (chapter, then section).
-const CITATION_CHAPTER_SCOPED_DEFAULT_PATTERN = '\b(?:M\.?\s?G\.?\s?L\.?|G\.?\s?L\.?)\s*(?:c\.|ch\.|chapter)\s*(\d+[A-Za-z]?)\s*,?\s*(?:§+|sec(?:tion)?s?\.?)\s*(\d+[A-Za-z]?)(?![\d.\-A-Za-z])';
+// Massachusetts's "M.G.L. c. 157B, § 5", also written "G.L. c. 157B, § 5", "Mass. Gen. Laws ch. 157B, § 5" (Bluebook), "Mass. Gen. Laws
+// Ann." and "Massachusetts General Laws, chapter 157B, section 5". A state with another habit gives its own citation_pattern
+// (chapter, then section). The AI that writes a source's citation uses whichever of these it likes, so all are read.
+const CITATION_CHAPTER_SCOPED_DEFAULT_PATTERN = '\b(?:M\.?\s?G\.?\s?L\.?|G\.?\s?L\.?|Mass(?:achusetts)?\.?\s+Gen(?:eral)?\.?\s+Laws(?:\s+Ann(?:otated)?\.?)?)\s*,?\s*(?:c\.|ch\.|chapter)\s*(\d+[A-Za-z]?)\s*,?\s*(?:§+|sec(?:tion)?s?\.?)\s*(\d+[A-Za-z]?)(?![\d.\-A-Za-z])';
 
 /**
  * Normalized profiles by jurisdiction key. Re-read when the registry file changes, so a long

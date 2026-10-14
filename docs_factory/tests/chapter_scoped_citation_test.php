@@ -30,6 +30,22 @@ $check('the primary section is the small number', sourceExtractPrimarySectionTok
 $check('another state still verifies the number it cites', citationVerificationTokens('Fla. Stat. § 720.303') === ['720.303'], json_encode(citationVerificationTokens('Fla. Stat. § 720.303')));
 $check('a state that is not chapter-scoped reads no chapter and section', citationChapterSections('Ch. 718, § 303', 'us/fl') === []);
 $check('a citation of a whole chapter names no section', citationChapterSections('M.G.L. c. 157B', 'us/ma') === []);
+foreach ([
+    'Mass. Gen. Laws ch. 183A, § 6 (Common profits and expenses; lien)' => ['183A', '6'],
+    'Mass. Gen. Laws ch. 183A, § 6(a)(i) (Common profits and expenses; lien)' => ['183A', '6'],
+    'Mass. Gen. Laws ch. 183A, § 10(b)(5)' => ['183A', '10'],
+    'Mass. Gen. Laws ch. 180, § 6C (Directors, officers or incorporators)' => ['180', '6C'],
+    'Mass. Gen. Laws Ann. ch. 183A, § 6' => ['183A', '6'],
+    'Massachusetts General Laws, chapter 183A, section 6' => ['183A', '6'],
+    'G.L. c. 183A, § 6' => ['183A', '6'],
+    'Mass. G.L. c.183A §6' => ['183A', '6'],
+] as $cite => [$chapter, $section]) {
+    $got = citationChapterSections($cite, 'us/ma');
+    $check('"' . $cite . '" is section ' . $section . ' of chapter ' . $chapter, count($got) === 1 && $got[0]['chapter'] === $chapter && $got[0]['section'] === $section, json_encode($got));
+    $check('  and the page must show section ' . $section, citationVerificationTokens($cite) === [$section], json_encode(citationVerificationTokens($cite)));
+}
+$check('a chapter written the long way, with no section, still names none', citationChapterSections('Mass. Gen. Laws ch. 183A', 'us/ma') === []);
+$check('Mass. Gen. Laws § 6 of chapter 183A builds its official page', sourceOfficialUrlForCitation('us/ma', 'Mass. Gen. Laws ch. 183A, § 6') === 'https://malegislature.gov/Laws/GeneralLaws/Chapter183A/Section6', sourceOfficialUrlForCitation('us/ma', 'Mass. Gen. Laws ch. 183A, § 6'));
 
 echo "\nB: the chapter still decides which act a citation belongs to\n";
 $check('c. 183A files under condominium', matchDeclaredRegimes('us/ma', 'M.G.L. c. 183A, § 5') === ['condominium'], json_encode(matchDeclaredRegimes('us/ma', 'M.G.L. c. 183A, § 5')));

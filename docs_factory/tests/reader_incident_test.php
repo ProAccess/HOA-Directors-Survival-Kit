@@ -114,6 +114,15 @@ foreach ($sections as $i => $section) applySourceLinkVerdict($rules['sources'][$
 readerIncidentGuardRules('test/reader', 'system', $rules, $now);
 $check('a whole site of 404s opens an incident', count(readerIncidentsOpen('test/reader')) === 1);
 
+// A whole site of bills is a fact about what is cited, not a reading fault: nothing is held back and no incident opens
+// (Mississippi's 16 sources all cite HB 1554).
+@unlink($tmp);
+$rules = ['sources' => array_map($okSource, $sections)];
+foreach ($sections as $i => $section) applySourceLinkVerdict($rules['sources'][$i], ['status' => 'bill_not_statute', 'detail' => 'Page is a bill or session law, not the codified statute.', 'url' => $rules['sources'][$i]['url']], $at, 'test/reader');
+readerIncidentGuardRules('test/reader', 'system', $rules, $now);
+$check('a whole site of bills opens no incident', readerIncidentsOpen('test/reader') === [], json_encode(readerIncidentsOpen('test/reader')));
+$check('and each source reports the bill', count(array_filter($rules['sources'], static fn($s) => ($s['link_status'] ?? '') === 'bill_not_statute' && !isset($s['link_suspect']))) === count($sections));
+
 @unlink($tmp);
 @unlink($tmp . '.lock');
 echo "\n$pass passed, $fail failed\n";

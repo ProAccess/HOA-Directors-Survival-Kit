@@ -8809,7 +8809,7 @@
         },
         "https://www.hopb.co/mississippi-hoa-managing-agents-and-association-funds": {
             "designation": "Miss. Code Ann.",
-            "read_at": "2026-10-11T21:36:12-07:00",
+            "read_at": "2026-10-13T18:52:34-07:00",
             "sections": {
                 "79-11-751": {
                     "heading": "§ 79-11-751 Deposit of homeowners association funds by managing agent into trust fund; deposit of homeowners association funds into checking",
@@ -8855,9 +8855,9 @@
                     ],
                     "topics": {
                         "disclosures/general_disclosures": {
-                            "verdict": "proposed",
-                            "reason": "Requires the managing agent to give the association the Section 79-11-753 information before every regular meeting and on request, and to disclose account details to the board.",
-                            "at": "2026-10-11T21:36:15-07:00"
+                            "verdict": "no",
+                            "reason": "The section covers a managing agent's handling and deposit of association funds in trust accounts, with a brief mention that the agent must provide information to the association before meetings. It does not set out general disclosures such as annual, assessment, or member-requested disclosures by the association.",
+                            "at": "2026-10-13T18:52:36-07:00"
                         }
                     },
                     "page": {
@@ -8912,9 +8912,14 @@
                     ],
                     "topics": {
                         "meetings/virtual_meetings": {
-                            "verdict": "proposed",
-                            "reason": "Authorizes the board to hold special or regular board and member meetings by electronic transmission or other remote communication, unless governing documents prohibit it.",
-                            "at": "2026-10-11T21:36:17-07:00"
+                            "verdict": "yes",
+                            "reason": "Subsection (2) expressly authorizes homeowners association boards to hold special or regular board and member meetings by electronic transmission or other remote communication, or a combination, unless the governing documents prohibit it. This directly addresses virtual and hybrid meeting authority.",
+                            "at": "2026-10-13T18:52:38-07:00",
+                            "admission": {
+                                "ok": true,
+                                "at": "2026-10-13T18:52:46-07:00",
+                                "reason": ""
+                            }
                         }
                     },
                     "page": {
@@ -8969,9 +8974,14 @@
                     ],
                     "topics": {
                         "fiduciary/liability_exposure": {
-                            "verdict": "proposed",
-                            "reason": "Requires the association to carry fidelity bond or comparable insurance covering directors, officers, employees and managing agents, unless a majority of the board votes to waive it.",
-                            "at": "2026-10-11T21:36:21-07:00"
+                            "verdict": "yes",
+                            "reason": "The section addresses fidelity bond/insurance coverage for directors, officers, and employees, including the board's ability to opt out. This is relevant to personal liability exposure and insurance context, though it concerns fidelity bonds rather than D&O liability specifically.",
+                            "at": "2026-10-13T18:52:40-07:00",
+                            "admission": {
+                                "ok": true,
+                                "at": "2026-10-13T18:52:46-07:00",
+                                "reason": ""
+                            }
                         }
                     },
                     "page": {
@@ -9077,9 +9087,9 @@
                     ],
                     "topics": {
                         "meetings/minutes_requirement": {
-                            "verdict": "proposed",
-                            "reason": "Requires that the board's ratification of an out-of-meeting document review be recorded in the minutes of the subsequent board meeting.",
-                            "at": "2026-10-11T21:36:26-07:00"
+                            "verdict": "no",
+                            "reason": "The section only provides an alternate way to satisfy financial document review requirements outside a board meeting; its passing mention of ratification being reflected in the minutes does not establish a general obligation to record minutes or make them available.",
+                            "at": "2026-10-13T18:52:45-07:00"
                         }
                     },
                     "page": {
@@ -9145,7 +9155,7 @@
         },
         "https://www.hopb.co/mississippi-nonprofit-corporation-act-title-79-chapter-11": {
             "designation": "Miss. Code Ann.",
-            "read_at": "2026-10-11T21:36:29-07:00",
+            "read_at": "2026-10-13T18:52:47-07:00",
             "sections": {
                 "79-11-285": {
                     "heading": "§ 79-11-285(1): a member may inspect and copy any of the principal-office records above, at a reasonable time and place the corporation spec",
@@ -9191,9 +9201,14 @@
                     ],
                     "topics": {
                         "disclosures/general_disclosures": {
-                            "verdict": "proposed",
-                            "reason": "Members may inspect and copy corporate records on five business days' written notice, with a good-faith proper-purpose showing required for minutes excerpts, accounting records and membership lists, plus rules on copying fees and membership list use.",
-                            "at": "2026-10-11T21:36:33-07:00"
+                            "verdict": "yes",
+                            "reason": "The fetched section covers member rights to inspect and copy corporate records, including notice periods (five business days), conditions for broader records, copying fees, and membership list limits. This is a required disclosure available to members on request, so it fits the topic.",
+                            "at": "2026-10-13T18:52:49-07:00",
+                            "admission": {
+                                "ok": true,
+                                "at": "2026-10-13T18:52:49-07:00",
+                                "reason": ""
+                            }
                         }
                     },
                     "page": {
@@ -9316,7 +9331,8 @@
                         "v": 2
                     }
                 }
-            }
+            },
+            "heading_list_checked": "2026-10-13T18:52:33-07:00"
         }
     }
 }

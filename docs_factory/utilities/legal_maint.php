@@ -2154,6 +2154,7 @@ function sourceValidationPolicy(): array
         'change_min_word_delta' => (int)$source_validation_policy['change_min_word_delta'],
         'unanswered_grace_days' => (int)($source_validation_policy['unanswered_grace_days'] ?? 90),
         'rescreen_after_days' => (int)($source_validation_policy['rescreen_after_days'] ?? 30),
+        'screening_version' => (int)($source_validation_policy['screening_version'] ?? 1),
     ];
 }
 
@@ -2867,6 +2868,12 @@ function urlPathLooksLikeBill(string $url): bool
     foreach (['/bills/', '/bill/', '/sessionlaws/', '/session-laws/', '_enr.', '_signed.', '_act.'] as $marker) {
         if (str_contains($path, $marker)) return true;
     }
+    // Some legislatures serve documents through a script that takes the file path as a parameter: Arkansas's
+    // FTPDocument?path=%2FBills%2F2001%2FPublic%2FSB421.pdf was admitted as § 18-13-116 (2026-10-13).
+    $query = strtolower(rawurldecode(rawurldecode((string)(parse_url($url, PHP_URL_QUERY) ?: ''))));
+    foreach (['/bills/', '/bill/', '/sessionlaws/', '/session-laws/'] as $marker) {
+        if (str_contains($query, $marker)) return true;
+    }
     return false;
 }
 
@@ -2882,6 +2889,12 @@ function urlPathLooksLikeBill(string $url): bool
  * Only the head of the document is examined, because codified sections routinely
  * carry bill references in their trailing history notes ("Added by Laws 2022, HB
  * 1387") and those must not be mistaken for the document being a bill.
+ *
+ * This is the free first screen and deliberately short: it covers the common banners. The AI excerpt reader
+ * (ai_excerpt.php) is the thorough one, and told to classify a bill before anything else; in a 2026-10-13 trial it
+ * recognised all 10 known bills and one this list missed (Rhode Island's session law, whose "AN ACT" is printed
+ * "A N A C T"). Special cases here for single pages (a calendar, one state's session-law line, word-per-line PDFs)
+ * were tried and dropped for that reason.
  */
 function looksLikeBillOrSessionLaw(string $url, string $text): bool
 {
@@ -2892,6 +2905,9 @@ function looksLikeBillOrSessionLaw(string $url, string $text): bool
     $head = strtoupper($head);
     // A site's menu ("HOUSE BILLS / SENATE BILLS", Vermont's) is not a bill; a bill's own heading is singular.
     $head = (string)preg_replace('/\b(HOUSE|SENATE|ASSEMBLY) BILLS\b/', '$1 MEASURES', $head);
+    // "AN ACT" alone is deliberately not a marker: Michigan's codified chapters open "NONPROFIT CORPORATION ACT Act 162 of
+    // 1982 AN ACT to revise, consolidate...". Nor is "SESSION LAW" (Maine's navigation, every statute page), "ENROLLED
+    // BILL(S)" (West Virginia's menu), or a calendar (Kansas and Minnesota menus link "House Calendar").
     foreach (
         [
             'HOUSE BILL',
@@ -2932,6 +2948,12 @@ function verifyCandidateContainsSection(string $url, string $citation, int $time
     if ($timeoutSecs <= 0) $timeoutSecs = $policy['fetch_timeout_secs'];
 
     $tokens = citationVerificationTokens($citation);
+    // A citation the parser cannot read is read by the AI once, so a new style of citation (Massachusetts's "Mass. Gen. Laws
+    // ch. 183A, § 6" was flagged "no section number" by a section that plainly has one) does not wait for the parser to learn it.
+    if (!$tokens) {
+        aiCitationTokensEnsure($citation);
+        $tokens = citationVerificationTokens($citation);
+    }
     $source = ['citation' => $citation, 'url' => $url];
 
     $unreachable = [];
@@ -2955,7 +2977,9 @@ function verifyCandidateContainsSection(string $url, string $citation, int $time
         return ['contains' => false, 'reason' => 'The cited section does not appear on this page as a locatable section heading.', 'excerpt' => '', 'found_sections' => [], 'missing_sections' => $tokens];
     }
 
-    if (looksLikeBillOrSessionLaw($url, $excerpt)) {
+    // The excerpt starts at the section's heading, below any bill banner, so the page's own opening is read as well
+    // (Arkansas's SB421.pdf passed the excerpt test for years). Pages read through a site's own API record no page text.
+    if (looksLikeBillOrSessionLaw($url, $excerpt) || looksLikeBillOrSessionLaw($url, sourceFetchedPageText($url))) {
         return [
             'contains' => false,
             'reason' => 'Page is a bill or session law, not the codified statute; it may not be in effect and is superseded once codified.',
@@ -3262,6 +3286,9 @@ function screenSourceLink(array $source, int $timeout): array
     // when it has NO result on file, so every URL is validated once and the extra work
     // converges to nothing rather than repeating on every run.
     $previousPerUrl = is_array($source['link_url_status'] ?? null) ? $source['link_url_status'] : [];
+    // Results recorded under older screening rules are not trusted for the links after the first: a bill listed second
+    // or third (Alabama's, Connecticut's) kept its old "ok" for as long as an earlier link passed.
+    $resultsCurrent = (int)($source['link_screen_version'] ?? 0) >= sourceValidationPolicy()['screening_version'];
     $perUrl = [];
     $rewrites = [];
     $anchors = [];
@@ -3274,7 +3301,7 @@ function screenSourceLink(array $source, int $timeout): array
             $url = $clean;
         }
 
-        if ($best !== null && $best['status'] === 'ok' && !empty($previousPerUrl[$url]['status'])) {
+        if ($resultsCurrent && $best !== null && $best['status'] === 'ok' && !empty($previousPerUrl[$url]['status'])) {
             $perUrl[$url] = $previousPerUrl[$url];
             continue;
         }
@@ -3410,7 +3437,7 @@ function applySourceLinkVerdict(array &$source, array $verdict, string $checkedA
     // A page naming the section without its text (a contents page, a bare heading) is replaced by
     // the section's own official page when that page shows the text: Virginia's split pieces kept
     // their originals' chapter links and could not be read (2026-09-26).
-    if (in_array((string)($verdict['status'] ?? ''), ['heading_only', 'contents_listing', 'citation_list'], true)) {
+    if (in_array((string)($verdict['status'] ?? ''), ['heading_only', 'contents_listing', 'citation_list', 'bill_not_statute'], true)) {
         $citation = (string)($source['citation'] ?? '');
         $official = sourceOfficialUrlForCitation($jKey, $citation);
         $current = array_values(array_filter(array_map('trim', explode('|', (string)($source['url'] ?? '')))));
@@ -3460,6 +3487,36 @@ function applySourceLinkVerdict(array &$source, array $verdict, string $checkedA
         $source['url_rewritten_reason'] = 'A session token was removed from the stored address; the stable address was verified to show the same section.';
     }
 
+    $urlStatuses = array_replace((array)($source['link_url_status'] ?? []), (array)($verdict['url_status'] ?? []));
+    $removedBillUrls = sourceRemoveAiIdentifiedNonoperativeBillUrls($source, $urlStatuses, $checkedAt);
+    if ($removedBillUrls) {
+        $removedSet = array_fill_keys(array_column($removedBillUrls, 'url'), true);
+        $verdict['url_status'] = array_diff_key($urlStatuses, $removedSet);
+        // The verdict may have been read from the bill itself (it was listed first and passed the code's check). Its
+        // passage must not become proof, so this screening reports the best result among the links that remain and
+        // records no passage; the next screening reads the retained page first.
+        if (isset($removedSet[(string)($verdict['url'] ?? '')])) {
+            $best = null;
+            foreach ((array)$verdict['url_status'] as $keptUrl => $keptStatus) {
+                $rank = SOURCE_LINK_STATUS_RANK[(string)($keptStatus['status'] ?? '')] ?? null;
+                if ($rank !== null && ($best === null || $rank < $best[0])) $best = [$rank, (string)$keptUrl, $keptStatus];
+            }
+            $verdict['url'] = $best[1] ?? (string)$removedBillUrls[0]['replaced_by'];
+            // Not 'section_missing': that condemns a source. With no result for any remaining link (not expected, since
+            // screening records one per link) the outage tolerance below keeps the last good result and nothing is decided.
+            $verdict['status'] = (string)($best[2]['status'] ?? 'unreachable');
+            $verdict['detail'] = (string)($best[2]['detail'] ?? 'The remaining links have not been screened since the bill was removed.');
+            $verdict['hash'] = '';
+            $verdict['proof'] = [];
+        }
+        appendAuditLog('sourceNonoperativeBillUrlRemoved', [
+            'jurisdiction' => $jKey,
+            'layer' => $layer,
+            'citation' => (string)($source['citation'] ?? ''),
+            'removed' => $removedBillUrls,
+        ]);
+    }
+
     // A site that did not answer says nothing about the law. akleg.gov stalled on most requests
     // for an afternoon (2026-09-27) and every verified Alaska source was reported unusable. A page
     // that last proved out keeps that result until silence is both long (unanswered_grace_days
@@ -3482,6 +3539,7 @@ function applySourceLinkVerdict(array &$source, array $verdict, string $checkedA
     $source['link_status'] = $verdict['status'];
     $source['link_status_detail'] = $verdict['detail'];
     $source['link_checked_at'] = $checkedAt;
+    $source['link_screen_version'] = sourceValidationPolicy()['screening_version'];
     if (is_array($verdict['url_status'] ?? null)) $source['link_url_status'] = $verdict['url_status'];
     if (($verdict['hash'] ?? '') !== '') $source['link_content_hash'] = $verdict['hash'];
 
@@ -3504,6 +3562,141 @@ function applySourceLinkVerdict(array &$source, array $verdict, string $checkedA
     }
 
     recordScreenedSourceProof($source, (array)($verdict['proof'] ?? []), $jKey, $layer, $checkedAt);
+}
+
+/**
+ * Removes a proposed bill from a source's links whenever the source has at least one other link. A bill is never evidence
+ * of the law, so it is not kept on the chance that the other links prove no better; those are screened on their own and
+ * fail honestly if they do. A source whose only links are bills is left alone: with no link at all the app would call it
+ * a general reference with nothing to screen (`no_url`) and stop reporting it, skipping the official-page repair, the
+ * replacement search and the automatic rejection that a bill-only source takes.
+ *
+ * A bill is recognised by the code's own check (a screening verdict of bill_not_statute for that URL) or by the AI
+ * excerpt reader rejecting every cited section on it as non-operative. The source record itself remains admitted; the
+ * removed address and the reason are retained. `validated` says whether the link it was replaced by had already
+ * screened ok with stored proof for every cited section.
+ *
+ * @return array<int,array{url:string,replaced_by:string,validated:bool,at:string,reason:string,kind:string}>
+ */
+function sourceRemoveAiIdentifiedNonoperativeBillUrls(array &$source, array $urlStatuses, string $at): array
+{
+    if ((string)($source['admission_status'] ?? '') === 'rejected') return [];
+
+    $tokens = array_values(array_map('strval', citationVerificationTokens((string)($source['citation'] ?? ''))));
+    if (!$tokens) return [];
+
+    $urls = array_values(array_filter(array_map('trim', explode('|', (string)($source['url'] ?? '')))));
+    $disputes = [];
+    foreach (aiExcerptOpenDisputes($source) as $dispute) {
+        $url = (string)$dispute['url'];
+        if (!in_array($url, $urls, true) || !sourceAiDisputeIdentifiesNonoperativeBill($dispute)) continue;
+        $disputes[$url][(string)$dispute['token']] = $dispute;
+    }
+
+    $candidates = [];
+    foreach ($disputes as $url => $byToken) {
+        if (count(array_intersect($tokens, array_keys($byToken))) === count($tokens)) $candidates[$url] = $byToken;
+    }
+    foreach ($urls as $url) {
+        if (strtolower((string)($urlStatuses[$url]['status'] ?? '')) === 'bill_not_statute') $candidates[$url] ??= [];
+    }
+    if (!$candidates) return [];
+
+    // Another link is needed to remove a bill; a validated one is named in preference to the first that is left.
+    $others = array_values(array_filter($urls, static fn(string $u): bool => !isset($candidates[$u])));
+    if (!$others) return [];
+    $replacement = $others[0];
+    $validated = false;
+    foreach ($others as $alternate) {
+        if (strtolower((string)($urlStatuses[$alternate]['status'] ?? '')) === 'ok' && sourceUrlHasStoredCitationProof($source, $alternate, $tokens)) {
+            $replacement = $alternate;
+            $validated = true;
+            break;
+        }
+    }
+    $why = $validated
+        ? 'the URL was removed because another validated URL in this source carries the cited section.'
+        : 'the URL was removed; this source\'s remaining links are screened on their own.';
+
+    $removed = [];
+    foreach ($candidates as $url => $byToken) {
+        if ($byToken === []) {
+            $reason = 'Screening found that this page is a bill, session law or other legislative paper, not the codified statute; ' . $why;
+        } else {
+            $notes = implode(' ', array_filter(array_map(
+                static fn(array $d): string => trim((string)($d['notes'] ?? '')),
+                array_values($byToken)
+            )));
+            $reason = 'The AI excerpt review identified this bill document as proposed, non-operative text; ' . $why
+                . ($notes !== '' ? ' AI note: ' . $notes : '');
+        }
+        $removed[] = ['url' => $url, 'replaced_by' => $replacement, 'validated' => $validated, 'at' => $at, 'reason' => $reason, 'kind' => 'proposed_bill_removed'];
+    }
+
+    if (!$removed) return [];
+
+    $removedSet = array_fill_keys(array_column($removed, 'url'), true);
+    // The page listed first is the one the source's passage was read from, so when that was the bill its stored baselines
+    // are bill text. They are attributed to the bill, so the next screening of the retained page replaces them quietly
+    // (recordScreenedSourceProof) instead of reporting codified wording as a change in the law.
+    $primary = $urls[0] ?? '';
+    if (isset($removedSet[$primary])) {
+        $billHash = trim((string)($source['link_content_hash'] ?? ''));
+        foreach ((array)($source['topic_discovery'] ?? []) as $topicKey => $entry) {
+            $verification = is_array($entry['verification'] ?? null) ? $entry['verification'] : null;
+            if ($verification === null || $billHash === '' || trim((string)($verification['excerpt_url'] ?? '')) !== '') continue;
+            if (trim((string)($verification['content_hash'] ?? '')) !== $billHash) continue;
+            $source['topic_discovery'][$topicKey]['verification']['excerpt_url'] = $primary;
+        }
+        if ($billHash !== '') unset($source['link_content_hash']);
+        // An earlier move "to the official page" chose the bill; that result must not stop a real official page being sought.
+        unset($source['official_upgrade']);
+    }
+    $source['url'] = implode('|', array_values(array_filter($urls, static fn(string $url): bool => !isset($removedSet[$url]))));
+    foreach (array_keys($removedSet) as $url) {
+        unset($source['excerpt_anchors'][$url], $source['link_url_status'][$url]);
+    }
+    $source['replaced_urls'] = array_merge((array)($source['replaced_urls'] ?? []), $removed);
+    $source['url_rewritten_at'] = $at;
+    $source['url_rewritten_reason'] = 'A proposed bill or other legislative paper was removed from this source\'s links; validated alternate URLs and the admitted source record were kept.';
+    $source['authority_tier'] = sourceAuthorityTierForUrl((string)$source['url']);
+
+    return $removed;
+}
+
+/**
+ * Whether the AI reader's rejection of a page identifies a bill rather than disagreeing about something else. Its own
+ * "bill" classification is enough; the older "other" needs a bill-looking address and an explicit statement that the
+ * text is proposed, not codified or not in force.
+ */
+function sourceAiDisputeIdentifiesNonoperativeBill(array $dispute): bool
+{
+    if (($dispute['page_kind'] ?? '') === 'bill') return true;
+    if (($dispute['page_kind'] ?? '') !== 'other') return false;
+    if (!urlPathLooksLikeBill((string)($dispute['url'] ?? ''))) return false;
+
+    $evidence = (string)($dispute['notes'] ?? '') . ' ' . (string)($dispute['version_note'] ?? '');
+    $identifiesBill = preg_match('/\b(?:bill|session law)\b/i', $evidence) === 1;
+    $identifiesNonoperative = preg_match('/\b(?:proposed amendment|proposes? amendments?|not (?:the )?(?:codified|operative)|not (?:the )?section(?:\'s|’s) own operative text|not .* in force|does not qualify as the section)\b/i', $evidence) === 1;
+    return $identifiesBill && $identifiesNonoperative;
+}
+
+/** A passing URL is an alternate only when saved verification or AI evidence names every cited section on it. */
+function sourceUrlHasStoredCitationProof(array $source, string $url, array $tokens): bool
+{
+    $target = sourceUrlStripSessionToken($url);
+    foreach ((array)($source['topic_discovery'] ?? []) as $entry) {
+        $verification = (array)($entry['verification'] ?? []);
+        if (sourceUrlStripSessionToken(trim((string)($verification['verified_url'] ?? ''))) !== $target) continue;
+        $observed = array_map('strval', (array)($verification['sections_observed'] ?? []));
+        if (count(array_intersect($tokens, $observed)) === count($tokens)) return true;
+    }
+
+    $anchors = aiExcerptAnchorsFor($source, $url);
+    foreach ($tokens as $token) {
+        if ((string)($anchors[$token]['status'] ?? '') !== 'located') return false;
+    }
+    return true;
 }
 
 /**
@@ -5993,6 +6186,8 @@ function loadRulesJsonFromBase(string $jKey, string $base): array
                     'link_status'         => (string)($s['link_status'] ?? ''),
                     'link_status_detail'  => (string)($s['link_status_detail'] ?? ''),
                     'link_checked_at'     => (string)($s['link_checked_at'] ?? ''),
+                    // Which screening rules the last screening ran under (config.php 'screening_version'); 0 = before stamping.
+                    'link_screen_version' => (int)($s['link_screen_version'] ?? 0),
                     'link_content_hash'   => (string)($s['link_content_hash'] ?? ''),
                     // Per-URL screening results for sources listing several pages. Absent
                     // here would mean every alternate looked unscreened again on each read,
@@ -6041,7 +6236,7 @@ function loadRulesJsonFromBase(string $jKey, string $base): array
                     'authority_tier'         => sourceAuthorityTierForUrl((string)($s['url'] ?? '')),
                 ] + $s;
             }
-            return ['citation' => '', 'url' => '', 'last_verified' => '', 'last_change_check' => '', 'last_verified_method' => '', 'content_hash' => '', 'notes' => '', 'topic_keys' => [], 'admission_status' => '', 'discovery_confidence' => null, 'discovered_at' => '', 'topic_discovery' => [], 'link_status' => '', 'link_status_detail' => '', 'link_checked_at' => '', 'link_content_hash' => '', 'link_url_status' => [], 'link_unanswered_count' => 0, 'link_unanswered_at' => '', 'admission_rejected_reason' => '', 'admission_rejected_at' => '', 'admission_rejected_by' => '', 'admission_restored_at' => '', 'admission_restored_reason' => '', 'baseline_rebased_at' => '', 'baseline_rebased_reason' => '', 'consolidated_citations' => [], 'consolidated_notes' => [], 'consolidated_at' => '', 'url_rewritten_at' => '', 'url_rewritten_reason' => '', 'citation_corrections' => [], 'nonexistent_sections' => [], 'split_checked' => [], 'repair_checked' => [], 'admission_replaced' => null, 'folded_into' => null, 'authority_tier' => '', 'replaced_urls' => []];
+            return ['citation' => '', 'url' => '', 'last_verified' => '', 'last_change_check' => '', 'last_verified_method' => '', 'content_hash' => '', 'notes' => '', 'topic_keys' => [], 'admission_status' => '', 'discovery_confidence' => null, 'discovered_at' => '', 'topic_discovery' => [], 'link_status' => '', 'link_status_detail' => '', 'link_checked_at' => '', 'link_screen_version' => 0, 'link_content_hash' => '', 'link_url_status' => [], 'link_unanswered_count' => 0, 'link_unanswered_at' => '', 'admission_rejected_reason' => '', 'admission_rejected_at' => '', 'admission_rejected_by' => '', 'admission_restored_at' => '', 'admission_restored_reason' => '', 'baseline_rebased_at' => '', 'baseline_rebased_reason' => '', 'consolidated_citations' => [], 'consolidated_notes' => [], 'consolidated_at' => '', 'url_rewritten_at' => '', 'url_rewritten_reason' => '', 'citation_corrections' => [], 'nonexistent_sections' => [], 'split_checked' => [], 'repair_checked' => [], 'admission_replaced' => null, 'folded_into' => null, 'authority_tier' => '', 'replaced_urls' => []];
         }, $data['sources']);
     }
 
@@ -7951,8 +8146,10 @@ function extractCitedSectionTokens(string $citation): array
         // only treated as a year when nothing marks it as a section, so genuinely four-digit
         // sections (Cal. Civ. Code § 4000, § 1812) still qualify.
         $bare = !preg_match('/[.\-]/', $token);
-        // "Chapter 5311" names a chapter; its number is not a section of it.
-        if ($bare && preg_match('/\b(?:chapter|ch\.|title|part)\s*$/i', substr($citation, max(0, $offset - 10), min(10, $offset)))) continue;
+        // "Chapter 5311", "Chapter 23.1", "Title 55.1" and "ch. 43-15A" name a chapter, title, part or article; the number
+        // is not a section of it. Dotted and hyphenated numbers were once let through ("23.1" and "55.1" were searched for
+        // as sections of Va. Code § 55.1-2310), and only a section sign or "section" marks a number as one.
+        if (preg_match('/\b(?:chapters?|ch\.|title|part|article|art\.|subtitle|division)\s*$/i', substr($citation, max(0, $offset - 12), min(12, $offset)))) continue;
         $yearLike = $bare && preg_match('/^(?:1[7-9]\d\d|20\d\d|21\d\d)$/', $token);
         if ($yearLike) {
             $before = substr($citation, max(0, $offset - 14), min(14, $offset));
@@ -7973,8 +8170,20 @@ function extractCitedSectionTokens(string $citation): array
  */
 function citationVerificationTokens(string $citation): array
 {
+    $parsed = citationParsedTokens($citation);
+    // A citation in a style the parser cannot read gets the section the AI read from it, once (aiCitationTokensEnsure()).
+    return $parsed ?: aiCitationTokensLookup($citation);
+}
+
+/** What the code's own parser reads from a citation, without the AI's answers for citations it cannot read. */
+function citationParsedTokens(string $citation): array
+{
     $scoped = citationChapterSections($citation);
-    return $scoped ? array_values(array_unique(array_column($scoped, 'token'))) : extractCitedSectionTokens($citation);
+    if ($scoped) return array_values(array_unique(array_column($scoped, 'token')));
+    // The numbers of an act's own name are not sections: "765 ILCS 160/1-35" is section 1-35 of act 160, and "765 ILCS 160"
+    // alone is the whole act. Read as sections, 765 and 160 sent the page looking for "section 765" and "section 160", and
+    // the AI, asked the same, said the Illinois act's page had no such section (2026-10-13).
+    return extractCitedSectionTokens(citationWithoutActPrefixes($citation));
 }
 
 /** True when a citation names a whole chapter, title, article, part or act rather than a section. */
@@ -12164,6 +12373,11 @@ switch ($action) {
                 return $openA !== $openB ? ($openA ? -1 : 1) : strcmp((string)($b['opened_at'] ?? ''), (string)($a['opened_at'] ?? ''));
             });
             $rules = array_values(array_filter(siteRulesLoad(), static fn($r) => is_array($r) && ($jKey === '' || (string)($r['jurisdiction'] ?? '') === $jKey)));
+            $incidents = array_map(static function (array $incident): array {
+                $displayDiagnosis = readerIncidentDisplayDiagnosis($incident);
+                if ($displayDiagnosis !== null) $incident['display_diagnosis'] = $displayDiagnosis;
+                return $incident;
+            }, $incidents);
             jsonExit(['ok' => true, 'incidents' => array_slice($incidents, 0, 40), 'rules' => $rules, 'open_states' => READER_INCIDENT_OPEN_STATES, 'github_configured' => readerGithubConfigured()]);
         }
 

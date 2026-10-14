@@ -71,6 +71,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "80f0a6e689e7e1c0b08ec7e4350fe325bd0d8932a1c8c186787d06299c908770",
             "link_url_status": {
                 "https://ndlegis.gov/cencode/t47c04-1.pdf": {
@@ -79,6 +80,8 @@
                     "checked_at": "2026-10-13T11:23:06-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -215,6 +218,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "a7a9d51beb2829d4626528d893f7f1636b1c6cdc181a9b899fa30d8d632e3312",
             "link_url_status": {
                 "https://ndlegis.gov/cencode/t47c04-1.pdf": {
@@ -223,6 +227,8 @@
                     "checked_at": "2026-10-13T11:23:06-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This source was filed under subjects its own text had never been checked against. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: N.D. Cent. Code \u00a7 47-04.1-11. No cited section addresses assessments/special_assessment_procedures, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-10-01T00:26:19-07:00",
             "admission_rejected_by": "auto_split",
@@ -386,6 +392,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "162d886d6b218259c2158002cd80ebb1720e564b091918a76b7deb5aa86dad18",
             "link_url_status": {
                 "https://ndlegis.gov/cencode/t47c04-1.pdf": {
@@ -394,6 +401,8 @@
                     "checked_at": "2026-10-13T11:23:06-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This source was filed under subjects its own text had never been checked against. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: N.D. Cent. Code \u00a7 47-04.1-07. No cited section addresses assessments/regular_assessment_procedures, corp_structure/quasi_government, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-10-01T00:26:27-07:00",
             "admission_rejected_by": "auto_split",
@@ -485,6 +494,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "b43647b59d755c56677996428894ce1f1d3fec21d618ea2674431baea80fa47b",
             "link_url_status": {
                 "https://ndlegis.gov/cencode/t47c04-1.pdf": {
@@ -493,6 +503,8 @@
                     "checked_at": "2026-10-13T11:23:06-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -642,6 +654,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "037e18b88625f246591fb872b3a5c5b625f08d426aad494480bbefbdaa007141",
             "link_url_status": {
                 "https://ndlegis.gov/cencode/t10c33.pdf": {
@@ -650,6 +663,8 @@
                     "checked_at": "2026-10-13T11:23:07-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. A replacement search was run for this subject and confirmed nothing, so the source was rejected rather than left standing as authority.",
             "admission_rejected_at": "2026-10-01T00:27:14-07:00",
             "admission_rejected_by": "auto_repair",
@@ -765,6 +780,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "36372bcc1fcdc91e191d9947b1a1bdcac89ebb7e18e8b95f31a19c6085d64c0a",
             "link_url_status": {
                 "https://ndlegis.gov/cencode/t47c10.pdf": {
@@ -773,6 +789,8 @@
                     "checked_at": "2026-10-13T11:23:07-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -878,6 +896,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "edb0e060df6d781d765b18d5bad1f8628c02223af81752bc90c0e6a66b2544b9",
             "link_url_status": {
                 "https://ndlegis.gov/cencode/t10c33.pdf": {
@@ -886,6 +905,8 @@
                     "checked_at": "2026-10-13T11:23:07-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -933,7 +954,7 @@
             "citation": "N.D. Cent. Code \u00a7 10-33-76 (Quorum of members), Nonprofit Corporations chapter 10-33",
             "url": "https://ndlegis.gov/cencode/t10c33.pdf",
             "last_verified": "2026-10-06T22:48:35-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-13T19:29:47-07:00",
             "last_verified_method": "ai",
             "content_hash": "9908ef6203872afef22c84fd2442f74950ce13b0ee2ad77f4acce463ff194f61",
             "notes": "The retrieved text of \u00a7 10-33-76(1) says that, unless the articles or bylaws provide otherwise, a quorum for a members' meeting is ten percent of the members entitled to vote at the meeting. The retrieved page is the official ndlegis.gov chapter PDF, not a page for the single section. It was a search snippet, so I did not see the rest of the section, including any subsection 2 or later provisions. This applies only to associations organized as nonprofit corporations under chapter 10-33. A secondary source (hoamanagement.com) says North Dakota has no specific HOA statute. Another secondary source (buildingboard.com) says the condominium chapter 47-04.1 does not address quorums, voting or proxies. I did not retrieve the text of chapter 47-04.1 to check this myself. Cooperatives under chapter 10-15 were not checked.",
@@ -973,14 +994,15 @@
                         "excerpt_opening": "10-33-76. Quorum of members. 1. Unless otherwise provided by the articles or bylaws, a quorum for a meeting of members is ten percent of the members entitled to vote at the meeting. 2. Except as provided in subdivision b, a quorum is necessary for the transaction of business at a meeting of members. a. If a quorum is not present, a meeting may be adjourned from time to time for that reason. b. If ",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 10-33-76 sets the default quorum for member meetings (ten percent of members entitled to vote, unless articles or bylaws provide otherwise) and addresses quorum needed to transact business, which covers owner votes and director elections at member meetings.",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-13T19:29:47-07:00",
                         "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
                             "at": "2026-10-13T11:21:32-07:00",
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "002ea20e19086a34263c46d5413b52064952dd611aabd13cf30b7759dee5b7bd"
-                        }
+                        },
+                        "excerpt_url": "https://ndlegis.gov/cencode/t10c33.pdf"
                     },
                     "candidates": [
                         {
@@ -995,13 +1017,14 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-13T19:29:47-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "002ea20e19086a34263c46d5413b52064952dd611aabd13cf30b7759dee5b7bd",
             "link_url_status": {
                 "https://ndlegis.gov/cencode/t10c33.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:23:07-07:00"
+                    "checked_at": "2026-10-13T19:29:49-07:00"
                 }
             },
             "admission_rejected_reason": "",
@@ -1032,7 +1055,7 @@
             "excerpt_anchors": {
                 "https://ndlegis.gov/cencode/t10c33.pdf": {
                     "10-33-76": {
-                        "checked_at": "2026-10-13T11:23:07-07:00",
+                        "checked_at": "2026-10-13T19:29:49-07:00",
                         "version": 1,
                         "token": "10-33-76",
                         "model": "claude-haiku-5",
@@ -1043,12 +1066,6 @@
                         "status": "located",
                         "start_quote": "10-33-76. Quorum of members. 1. Unless otherwise provided by the articles or bylaws",
                         "end_quote": "remains, the members still present may continue to transact business until adjournment."
-                    },
-                    "10-33": {
-                        "version": 1,
-                        "token": "10-33",
-                        "status": "not_on_page",
-                        "at": "2026-10-13T11:11:36-07:00"
                     }
                 }
             }
@@ -1114,6 +1131,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "2497a374b0be7584913f3c6225c6678794619bb225a327f91709c99a52e32baa",
             "link_url_status": {
                 "https://ndlegis.gov/cencode/t10c33.pdf": {
@@ -1122,6 +1140,8 @@
                     "checked_at": "2026-10-13T11:23:07-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: N.D. Cent. Code \u00a7 10-33-68 (Notice of member meetings), in chapter 10-33, Nonprofit Corporations.",
             "admission_rejected_at": "2026-10-01T00:29:28-07:00",
             "admission_rejected_by": "auto_repair",
@@ -1342,6 +1362,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "0f2aa22a4ae823a10b29d5ca73128ddc5b401035125b15d9d495d857aeb2a6ca",
             "link_url_status": {
                 "https://ndlegis.gov/cencode/t10c33.pdf": {
@@ -1350,6 +1371,8 @@
                     "checked_at": "2026-10-13T11:23:07-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1468,6 +1491,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "36372bcc1fcdc91e191d9947b1a1bdcac89ebb7e18e8b95f31a19c6085d64c0a",
             "link_url_status": {
                 "https://ndlegis.gov/cencode/T47C10.pdf": {
@@ -1476,6 +1500,8 @@
                     "checked_at": "2026-10-13T11:23:08-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1572,6 +1598,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "277cc3e9162dca1dc7a85e778d9cd86b5afa88f2d3bbf901931ec09b0360c36e",
             "link_url_status": {
                 "https://ndlegis.gov/cencode/t47c04-1.pdf": {
@@ -1580,6 +1607,8 @@
                     "checked_at": "2026-10-13T11:23:08-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1677,6 +1706,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "c1e11e0a0c31d79cb53c44af0627e567877195ab0589c623e07b0a467131b1be",
             "link_url_status": {
                 "https://ndlegis.gov/cencode/t47c04-1.pdf": {
@@ -1685,6 +1715,8 @@
                     "checked_at": "2026-10-13T11:23:08-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1804,6 +1836,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "e1023bc694a417026db3670d0830511e37a34dffae43ea0f6f4230bd45f2adf7",
             "link_url_status": {
                 "https://ndlegis.gov/cencode/t10c33.pdf": {
@@ -1812,6 +1845,8 @@
                     "checked_at": "2026-10-13T11:23:08-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1911,6 +1946,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "b0b680be51b8457cb4f1ad6febb0cd5d21ddff4485574cd929c35ee852b53370",
             "link_url_status": {
                 "https://ndlegis.gov/cencode/t10c33.pdf": {
@@ -1919,6 +1955,8 @@
                     "checked_at": "2026-10-13T11:23:08-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2012,6 +2050,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "2daae7eee61581556ff3f2c78cc4f3c5fea26555bf562034d842b4032dc0ae51",
             "link_url_status": {
                 "https://ndlegis.gov/cencode/t10c33.pdf": {
@@ -2020,6 +2059,8 @@
                     "checked_at": "2026-10-13T11:23:08-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2113,6 +2154,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "97408336e12552362343858c3ed406849d07ab3fdda5b920d95357e648e6e3a5",
             "link_url_status": {
                 "https://ndlegis.gov/cencode/t10c33.pdf": {
@@ -2121,6 +2163,8 @@
                     "checked_at": "2026-10-13T11:23:08-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2252,6 +2296,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "e2816e84cf873520306934e066a6172f36b79758ecebc57e1a527ab62160d7d3",
             "link_url_status": {
                 "https://ndlegis.gov/cencode/t10c33.pdf": {
@@ -2260,6 +2305,8 @@
                     "checked_at": "2026-10-13T11:23:08-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2357,6 +2404,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "2692100d8a7774ab3aeea518a59e4eac20abe1914a6d2921d3502c46d30e3926",
             "link_url_status": {
                 "https://ndlegis.gov/cencode/t10c33.pdf": {
@@ -2365,6 +2413,8 @@
                     "checked_at": "2026-10-13T11:23:08-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2458,6 +2508,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "c8fe9fd38f8ceb0db578fb812020c37402e048ba01b66b4b6bc47a7584d0086e",
             "link_url_status": {
                 "https://ndlegis.gov/cencode/t10c33.pdf": {
@@ -2466,6 +2517,8 @@
                     "checked_at": "2026-10-13T11:23:08-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2559,6 +2612,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "8c4cb7bf6e6fb27c7bbe62e014fe51773d186b629df34663fb70c07856bdd771",
             "link_url_status": {
                 "https://ndlegis.gov/cencode/t10c33.pdf": {
@@ -2567,6 +2621,8 @@
                     "checked_at": "2026-10-13T11:23:08-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2660,6 +2716,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "4e29a14bdc64e4b34546c5f5c549835714a75bf947b3f030f80497306abf935d",
             "link_url_status": {
                 "https://ndlegis.gov/cencode/t10c33.pdf": {
@@ -2668,6 +2725,8 @@
                     "checked_at": "2026-10-13T11:23:08-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2761,6 +2820,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "e538d9217ec356a370bdeb39ba2350f4883ad2caf61bc32aeaaa213bb9236abf",
             "link_url_status": {
                 "https://ndlegis.gov/cencode/t10c33.pdf": {
@@ -2769,6 +2829,8 @@
                     "checked_at": "2026-10-13T11:23:08-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2862,6 +2924,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "a8ad4f7c6af67d90e6d7d6846e0e860a0d15bb2c348a41e7ce2b150faaa93eb6",
             "link_url_status": {
                 "https://ndlegis.gov/cencode/t10c33.pdf": {
@@ -2870,6 +2933,8 @@
                     "checked_at": "2026-10-13T11:23:08-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2963,6 +3028,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "4e63b4da4c0382eead2ed078c72d31e23faa0e997db6d87aee7b5c75b673c8af",
             "link_url_status": {
                 "https://ndlegis.gov/cencode/t10c33.pdf": {
@@ -2971,6 +3037,8 @@
                     "checked_at": "2026-10-13T11:23:08-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3064,6 +3132,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "77bf2dc3aa405a413b39b0b872a0f027c6541020505edcede6ee69f380a6a1a2",
             "link_url_status": {
                 "https://ndlegis.gov/cencode/t10c33.pdf": {
@@ -3072,6 +3141,8 @@
                     "checked_at": "2026-10-13T11:23:08-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3165,6 +3236,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "838dcbc890029e1a2f3d5d5ea2c1fe2d07b110d11a9a26645146669ffc31ba60",
             "link_url_status": {
                 "https://ndlegis.gov/cencode/t10c33.pdf": {
@@ -3173,6 +3245,8 @@
                     "checked_at": "2026-10-13T11:23:08-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",

@@ -3230,11 +3230,20 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         const REFERENCE_PREVIEW_TARGET_ANCHOR_PX = <?php echo json_encode((int)($reference_preview_target_anchor_px ?? 200)); ?>;
         const SOURCE_DISCOVERY_RECENT_SEARCH_REUSE_WINDOW_HOURS = <?php echo json_encode((int)($source_discovery_policy['recent_search_reuse_window_hours'] ?? 24)); ?>;
         const SOURCE_RESCREEN_AFTER_DAYS = <?php echo json_encode((int)($source_validation_policy['rescreen_after_days'] ?? 30)); ?>;
+        // The screening rules a source's last screening ran under (config.php); an older stamp makes it due whatever its age.
+        const SOURCE_SCREENING_VERSION = <?php echo json_encode((int)($source_validation_policy['screening_version'] ?? 1)); ?>;
+        // A page that passed recently, under the current screening rules, is not read again.
+        function _srcScreenedCurrently(src, dueCutoff) {
+            return String(src.link_status || '') === 'ok' && Date.parse(String(src.link_checked_at || '')) >= dueCutoff &&
+                Number(src.link_screen_version || 0) >= SOURCE_SCREENING_VERSION;
+        }
         let _activeReferencePreview = null;
         let _activeDependencyLinkKey = '';
         let _previewJurisdiction = '';
         // The jurisdiction whose sources the Sources tab is showing; '' when it shows the list.
         let _srcDetailJurisdiction = '';
+        // How far the jurisdictions list was scrolled when a jurisdiction's sources were opened, so Back returns to the same place.
+        let _reviewListScrollY = null;
         // Chosen in Sources, applied to Topics when that tab is next shown.
         let _ecPendingJurisdiction = '';
         let _ecOpenReviewOnArrival = false;
@@ -4554,9 +4563,16 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             rule_proven: ['Repair ready for your approval', 'badge-success'],
             developer_report: ['Needs a developer', 'badge-danger'],
             needs_person: ['Needs your decision', 'badge-warning'],
+            transient: ['Temporary site failure', 'badge-info'],
+            site_blocked: ['Automated access blocked', 'badge-info'],
             resolved: ['Resolved', 'badge-secondary'],
             dismissed: ['Closed: new readings accepted', 'badge-secondary']
         };
+
+        function _readerDoctorHasAccessBlockEvidence(samples) {
+            return Array.isArray(samples) && samples.some(sample =>
+                /^(?:401|403|405|429)\b/.test(String((sample && sample.live) || '').trim()));
+        }
 
         async function _readerDoctorLoad() {
             const panel = document.getElementById('readerProblemsPanel');
@@ -4587,11 +4603,20 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const card = incident => {
                 const id = String(incident.id || '');
                 const d = incident.diagnosis || {};
+                const displayDiagnosis = incident.display_diagnosis || d;
                 const advisory = !!incident.advisory;
-                const [label, badge] = (advisory && incident.status === 'needs_person') ? _READER_STATUS_LABELS.advisory : (_READER_STATUS_LABELS[incident.status] || [incident.status, 'badge-light']);
+                const statusKey = _readerDoctorHasAccessBlockEvidence(incident.evidence_summary) ||
+                    (incident.verdict === 'blocked' && incident.status === 'developer_report') ? 'site_blocked' :
+                    (d.classification === 'transient' && incident.status === 'needs_person' ? 'transient' : incident.status);
+                const [label, badge] = (advisory && incident.status === 'needs_person') ? _READER_STATUS_LABELS.advisory : (_READER_STATUS_LABELS[statusKey] || [statusKey, 'badge-light']);
                 const busy = _readerDoctorBusy.has(id) || incident.status === 'diagnosing';
                 const isOpen = _readerDoctorIsOpen(incident);
-                const what = (advisory ? incident.explanation : '') || d.explanation || (((incident.history || [])[0] || {}).detail) || '';
+                const releaseAction = d.classification === 'law_changed' ?
+                    '<button type="button" class="btn btn-sm btn-link text-danger" onclick="_readerDoctorRelease(\'' + id + '\')" title="Accept the new readings because the law really changed. Every held source takes its new, failing reading, and this problem is closed.">The law really changed — accept the new readings</button>' :
+                    (d.classification === 'source_wrong' ?
+                        '<button type="button" class="btn btn-sm btn-link text-danger" onclick="_readerDoctorRelease(\'' + id + '\')" title="Accept the new readings because the saved source was wrong. Every held source takes its new, failing reading, and this problem is closed.">The source was wrong — accept the new readings</button>' :
+                        '');
+                const what = (advisory ? incident.explanation : '') || displayDiagnosis.explanation || (((incident.history || [])[0] || {}).detail) || '';
                 let body = '<p class="mb-2">' + escapeHtml(what) + '</p>';
                 if (advisory && incident.suggestion) {
                     body += '<p class="mb-2"><strong>Suggested:</strong> ' + escapeHtml(incident.suggestion) + '</p>';
@@ -4600,7 +4625,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     body += '<ul class="mb-2 pl-3" style="font-size:0.86em">' + incident.samples.map(x => '<li>' + escapeHtml(x.citation) + ' <span class="text-muted">— ' + escapeHtml(x.url) + '</span></li>').join('') + '</ul>';
                 }
                 if (d.at) {
-                    body += '<div class="text-muted mb-2" style="font-size:0.85em">Diagnosed ' + escapeHtml(fmtDateText(d.at)) + ' as <strong>' + escapeHtml(String(d.classification || '').replace(/_/g, ' ')) + '</strong> · ' +
+                    body += '<div class="text-muted mb-2" style="font-size:0.85em">Diagnosed ' + escapeHtml(fmtDateText(d.at)) + ' as <strong>' + escapeHtml(String(displayDiagnosis.classification || '').replace(/_/g, ' ')) + '</strong> · ' +
                         Number(d.attempts || 0) + ' attempt(s) · about $' + _fmtDollars(Number(d.cost_usd || 0)) + (d.error ? ' · ' + escapeHtml(d.error) : '') + '</div>';
                 }
                 const rule = (_readerDoctorData.rules || []).find(r => r.id === d.rule_id);
@@ -4636,7 +4661,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                             '<button type="button" class="btn btn-sm btn-outline-dark" onclick="_readerDoctorIssue(\'' + id + '\')" title="Opens an issue holding the report, labelled reader-bug. On GitHub it can be assigned to Copilot to write the fix.">Open a GitHub issue</button>') : '') +
                         (advisory ?
                             '<button type="button" class="btn btn-sm btn-link text-secondary" onclick="_readerDoctorDismiss(\'' + id + '\')" title="Close this without acting. It comes back only if it gets clearly worse.">Dismiss</button>' :
-                            '<button type="button" class="btn btn-sm btn-link text-danger" onclick="_readerDoctorRelease(\'' + id + '\')" title="Use when the law or the sources really changed: every held source takes its new, failing reading, and this problem is closed.">The law really changed — accept the new readings</button>') +
+                            releaseAction) +
                         '</div>' + harHelp;
                 }
                 const history = (incident.history || []).map(h => '<li>' + escapeHtml(fmtDateText(h.at)) + ' — ' + escapeHtml(h.event.replace(/_/g, ' ')) + (h.detail ? ': ' + escapeHtml(h.detail) : '') + '</li>').join('');
@@ -5432,6 +5457,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         function showSourcesDetailPane() {
             const reviewPane = document.getElementById('tab-review');
             const sourcesPane = document.getElementById('tab-sources');
+            // Only while the list itself is showing: opening another jurisdiction from the detail pane must not replace
+            // the list's position with the detail pane's.
+            if (reviewPane && reviewPane.classList.contains('active')) _reviewListScrollY = window.scrollY || 0;
             if (reviewPane) {
                 reviewPane.classList.remove('show', 'active');
             }
@@ -5460,10 +5488,17 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
             if (reviewPane) {
                 reviewPane.classList.add('show', 'active');
-                reviewPane.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
+                if (_reviewListScrollY !== null) {
+                    // Back to where the list was when the sources were opened, not to the top of it.
+                    const y = _reviewListScrollY;
+                    _reviewListScrollY = null;
+                    window.scrollTo({ top: y, behavior: 'instant' });
+                } else {
+                    reviewPane.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
             }
             return false;
         }
@@ -5473,10 +5508,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             _ecPendingJurisdiction = _srcDetailJurisdiction;
             if (_srcDetailJurisdiction) _setAdminPref('ecJurisdiction', _srcDetailJurisdiction);
             showSourcesDetailPane();
-            setTimeout(() => {
+            setTimeout(async () => {
                 document.getElementById('sourcesFilter').value = jKey;
-                renderSourcesAccordion();
-                _loadJurisdictionSources(jKey);
+                await renderSourcesAccordion(jKey);
                 const acc = document.getElementById(_safeId(jKey));
                 if (acc) acc.scrollIntoView({
                     behavior: 'smooth',
@@ -7024,7 +7058,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
         }
 
-        function renderSourcesAccordion() {
+        function renderSourcesAccordion(waitForJurisdiction = '') {
             const wrap = document.getElementById('sourcesWrap');
             const filterInput = document.getElementById('sourcesFilter');
             const filter = (filterInput ? (filterInput.value || '') : '').trim().toLowerCase();
@@ -7047,7 +7081,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             if (visible.length === 0) {
                 wrap.innerHTML = '<p class="text-muted">No jurisdictions match the filter.</p>';
-                return;
+                return Promise.resolve();
             }
 
             let h = '';
@@ -7063,9 +7097,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             applyControlTooltips(document.getElementById('tab-sources'));
 
             // Load sources for all visible jurisdictions
+            let requestedLoad = Promise.resolve();
             for (const j of visible) {
-                _loadJurisdictionSources(j);
+                const load = _loadJurisdictionSources(j);
+                if (j === waitForJurisdiction) requestedLoad = load;
             }
+            return requestedLoad;
         }
 
         function _hasAnyConfiguredSourcesInAccordionState() {
@@ -7860,6 +7897,16 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         .join('<span class="text-muted"> | </span>');
                     h += '<div class="url">' + urlLinks + '</div>';
                 }
+                const automaticallyRemovedBillUrls = (Array.isArray(s.replaced_urls) ? s.replaced_urls : [])
+                    .filter(item => String(item && item.kind || '') === 'proposed_bill_removed' ||
+                        String(item && item.reason || '').startsWith('The AI excerpt review identified this bill document as proposed, non-operative text'));
+                automaticallyRemovedBillUrls.forEach(item => {
+                    h += '<details class="small mt-1"><summary class="text-info">A proposed bill link was removed; the source record and its other links remain</summary>' +
+                        '<div class="text-muted mt-1">' + escapeHtml(String(item.reason || '')) +
+                        '<div>Removed link: <a href="' + escapeHtml(String(item.url || '')) + '" target="_blank" rel="noopener">' + escapeHtml(String(item.url || '')) + '</a></div>' +
+                        (item.replaced_by ? '<div>' + (item.validated === false ? 'Remaining link (not yet confirmed to show the section)' : 'Validated alternate') + ': <a href="' + escapeHtml(String(item.replaced_by)) + '" target="_blank" rel="noopener">' + escapeHtml(String(item.replaced_by)) + '</a></div>' : '') +
+                        '</div></details>';
+                });
                 h += '<div class="meta">verified: ' + fmtDate(s.last_verified) +
                     ' &middot; last change-check: ' + fmtDate(s.last_change_check);
                 if (s.notes) h += ' &middot; ' + escapeHtml(s.notes);
@@ -11689,7 +11736,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 await _runJurisdictionCheck(jKey, {
                     skipConfirm: true,
                     suppressAlert: true,
-                    reuseIfUnchanged: true
+                    reuseIfUnchanged: true,
+                    keepScroll: true
                 });
                 const notes = [];
                 if (skippedPages > 0) notes.push(skippedPages + ' page(s) that passed screening within the last ' + SOURCE_RESCREEN_AFTER_DAYS + ' days were not re-read');
@@ -11939,7 +11987,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const s = sources[i] || {};
                 if (options.onlyDue) {
                     if (String(s.admission_status || '') === 'rejected' && String(s.admission_rejected_by || '') !== 'auto_exhausted') continue;
-                    const passed = String(s.link_status || '') === 'ok' && Date.parse(String(s.link_checked_at || '')) >= dueCutoff;
+                    const passed = _srcScreenedCurrently(s, dueCutoff);
                     if (passed) continue;
                 }
                 order.push(i);
@@ -12115,7 +12163,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             _renderJurisdictionBody(jKey);
         }
 
-        async function _loadCheckResults(jKey, openPanel = false) {
+        // $scrollToPanel false when the results are loaded as part of a longer run: the panel is at the bottom of the
+        // source list, so scrolling to it carries the operator away from the button they pressed.
+        async function _loadCheckResults(jKey, openPanel = false, scrollToPanel = true) {
             const layer = document.getElementById('sourcesLayer').value;
             const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
             try {
@@ -12156,9 +12206,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 if (openPanel) {
                     const stateAfter = _srcAccordionState[jKey] || {};
                     if (stateAfter.activeSourcePanel !== undefined && stateAfter.activeSourcePanel !== null) {
-                        _showSourceResults(jKey, stateAfter.activeSourcePanel, true);
+                        _showSourceResults(jKey, stateAfter.activeSourcePanel, scrollToPanel);
                     } else {
-                        _showCheckPanel(jKey, true);
+                        _showCheckPanel(jKey, scrollToPanel);
                     }
                 }
             } catch (e) {
@@ -12293,10 +12343,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 });
                 const count = (r.record_count || 0);
                 (_srcAccordionState[jKey] || {}).relevanceReused = !!r.cached;
+                // A part of the combined health check (options.keepScroll) must not move the page: its results panel is
+                // at the bottom of the source list, and scrolling to it left the operator there.
+                const scrollToResults = !(options && options.keepScroll);
                 if (r.cached) {
                     // Nothing it depends on changed, so nothing is re-stamped as verified today.
                     await _loadJurisdictionSources(jKey);
-                    await _loadCheckResults(jKey, true);
+                    await _loadCheckResults(jKey, true, scrollToResults);
                 } else if (count > 0) {
                     const stateBeforeReload = _srcAccordionState[jKey] || {};
                     const sourceCount = Array.isArray(stateBeforeReload.sources) ? stateBeforeReload.sources.length : 0;
@@ -12306,11 +12359,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     // Stamp all source timestamps in parallel, then reload UI.
                     await Promise.all([
                         _stampVerifiedDatesAfterRun(jKey, 'all', null),
-                        _loadJurisdictionSources(jKey).then(() => _loadCheckResults(jKey, true)),
+                        _loadJurisdictionSources(jKey).then(() => _loadCheckResults(jKey, true, scrollToResults)),
                     ]);
                 } else {
                     await _loadJurisdictionSources(jKey);
-                    await _loadCheckResults(jKey, true);
+                    await _loadCheckResults(jKey, true, scrollToResults);
                 }
                 if (count === 0) {
                     postRunMessage = 'Relevance check completed but found 0 matches.\n\nNo sources were auto-marked verified in this run. Use Mark reviewed (manual) only after manual source review.';
@@ -15806,7 +15859,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                             // Same rule as 'Check Source Health': a page that passed recently is not re-read.
                             const src = sources[s] || {};
                             if ((String(src.admission_status || '') === 'rejected' && String(src.admission_rejected_by || '') !== 'auto_exhausted') ||
-                                (String(src.link_status || '') === 'ok' && Date.parse(String(src.link_checked_at || '')) >= dueCutoff)) {
+                                _srcScreenedCurrently(src, dueCutoff)) {
                                 current++;
                                 continue;
                             }

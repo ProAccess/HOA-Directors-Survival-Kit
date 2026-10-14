@@ -684,6 +684,7 @@ function sourceIntegrityFindings(string $jKey, string $layer = 'system'): array
         // verdict stands, so the source is still in use; a person decides (ai_excerpt.php).
         foreach (aiExcerptOpenDisputes($source) as $dispute) {
             $kind = match ($dispute['page_kind']) {
+                'bill' => 'a bill or other legislative paper, not the codified law',
                 'summary' => 'a summary or explanation of the law',
                 'citation_list' => 'a page that only cites the section',
                 'contents', 'heading_list' => 'a contents list or list of headings',

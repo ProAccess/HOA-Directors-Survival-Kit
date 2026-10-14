@@ -112,6 +112,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "bf75c0ef559b006ab68cd3d882e4b357ff32e879d0f4174145ac26931b9c6ffe",
             "link_url_status": {
                 "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6": {
@@ -120,6 +121,8 @@
                     "checked_at": "2026-10-13T11:22:18-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -247,6 +250,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "a3eb06f82dc1be47f6272834bd32694edbe2875acd9158638b6cfb7f76cd7b5f",
             "link_url_status": {
                 "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6": {
@@ -255,6 +259,8 @@
                     "checked_at": "2026-10-13T11:22:18-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -390,6 +396,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "64bb7d3b1eaf2ccf594352a46ecc96e30c1491c983e92c9c46be319283d5f503",
             "link_url_status": {
                 "https://www.hopb.co/georgia-condominium-act-title-44-chapter-3-title-3": {
@@ -398,6 +405,8 @@
                     "checked_at": "2026-10-13T11:22:18-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -641,6 +650,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "2606a458877e4a097ef70321be8693c8ca91032c3f39ffb59c8c8cc30b242f23",
             "link_url_status": {
                 "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6": {
@@ -649,6 +659,8 @@
                     "checked_at": "2026-10-13T11:22:18-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This source was filed under subjects its own text had never been checked against. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: \u00a7 44-3-223. No cited section addresses rules/enforcement_consistency, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-29T13:33:04-07:00",
             "admission_rejected_by": "auto_split",
@@ -767,6 +779,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "ead4cd36b4ba2e9650186ad1fb4f14a07b1b0a6d29d6b5a29e301c9bb474e329",
             "link_url_status": {
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
@@ -775,6 +788,8 @@
                     "checked_at": "2026-10-13T11:22:19-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: O.C.G.A. \u00a7 44-3-231(d) (Georgia Property Owners' Association Act), powers and duties of the association, including record-keeping.",
             "admission_rejected_at": "2026-09-29T13:33:30-07:00",
             "admission_rejected_by": "auto_repair",
@@ -905,6 +920,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "48c4cb7bad1d97b3ea9a9841c2bebecf26d9d62a4fb813ed42caa983c3f0869f",
             "link_url_status": {
                 "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6": {
@@ -913,6 +929,8 @@
                     "checked_at": "2026-10-13T11:22:19-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1041,6 +1059,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "bf75c0ef559b006ab68cd3d882e4b357ff32e879d0f4174145ac26931b9c6ffe",
             "link_url_status": {
                 "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6": {
@@ -1049,6 +1068,8 @@
                     "checked_at": "2026-10-13T11:22:19-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1186,6 +1207,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "ab1f85c90e1f83186f3f672b76360ecae9846b788319d2eda5e6686e7ac41b46",
             "link_url_status": {
                 "https://www.hopb.co/georgia-condominium-act-title-44-chapter-3-title-3": {
@@ -1194,6 +1216,8 @@
                     "checked_at": "2026-10-13T11:22:19-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1325,6 +1349,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "51928b0cd9ee8b79baef9f67233b5d33ec3fca432c8aaa515d222656f0c558c8",
             "link_url_status": {
                 "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6": {
@@ -1333,6 +1358,8 @@
                     "checked_at": "2026-10-13T11:22:19-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1483,6 +1510,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "bf75c0ef559b006ab68cd3d882e4b357ff32e879d0f4174145ac26931b9c6ffe",
             "link_url_status": {
                 "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6": {
@@ -1491,6 +1519,8 @@
                     "checked_at": "2026-10-13T11:22:19-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1584,6 +1614,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "15d486f9a872e297710b17711b1802e4e321c5ef0e7b0b43958bb4c952ce42e2",
             "link_url_status": {
                 "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6": {
@@ -1592,6 +1623,8 @@
                     "checked_at": "2026-10-13T11:22:19-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1685,6 +1718,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "66bad926171d263c9ea7c20ab5421882dc2aea34ab5adbe78c97dc07295ebb28",
             "link_url_status": {
                 "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6": {
@@ -1693,6 +1727,8 @@
                     "checked_at": "2026-10-13T11:22:19-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1786,6 +1822,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "2173e4761c6cdef65edea77b8bcdddfa3364f4489c140080a1dc8bafc15e5b24",
             "link_url_status": {
                 "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6": {
@@ -1794,6 +1831,8 @@
                     "checked_at": "2026-10-13T11:22:19-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1833,9 +1872,9 @@
         },
         {
             "citation": "O.C.G.A. \u00a7 14-3-842",
-            "url": "https://gov.georgia.gov/document/2023-signed-legislation/sb-148/download|https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
+            "url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
             "last_verified": "2026-10-09T20:29:41-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-13T17:47:34-07:00",
             "last_verified_method": "ai",
             "content_hash": "692801f609d5a7c9eb92cba8292446a69fbb4d0bd66c371c65b33f8d6357a834",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -1861,7 +1900,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T17:17:03-07:00",
                         "verified_url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
-                        "content_hash": "b8660ed324437f693318b0a7a041bc39066b76b1105976b6e972d925840437b7",
+                        "content_hash": "204f73593e5906ee29be1e7d5c6c74daa2dd14d15206bbeb9d2e0923495457ae",
                         "method": "document_read",
                         "authority_tier": "secondary",
                         "citation_claimed": "O.C.G.A. \u00a7 14-3-842",
@@ -1870,12 +1909,20 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 2484,
-                        "excerpt_opening": "14-3-842. 1981 (a) Unless a different standard is prescribed by law, an officer shall perform his or her 1982 duties as an officer in good faith and with the degree of care an ordinarily prudent person 1983 in a like position would exercise under similar circumstances. 1984 (b) In performing his or her duties, an officer may rely upon: 1985 (1) Officers Other officers, employees, or agents of the ",
+                        "excerpt_chars": 2292,
+                        "excerpt_opening": "\u00a7 14-3-842 Standards of conduct for officers; presumption of good faith and ordinary care (a) Unless a different standard is prescribed by law, an officer shall perform his or her duties as an officer in good faith and with the degree of care an ordinarily prudent person in a like position would exercise under similar circumstances. (b) In performing his or her duties, an officer may rely upon: (1",
                         "topic_match": "yes",
                         "topic_match_reason": "The section sets officers' standards of conduct under the Georgia Nonprofit Corporation Code. It creates a presumption of good faith and ordinary care that can be rebutted by gross negligence, and it expressly preserves the business judgment rule. This addresses business judgment protection and its ",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
-                        "baseline_accepted_from": "692801f609d5a7c9eb92cba8292446a69fbb4d0bd66c371c65b33f8d6357a834"
+                        "last_change_check": "2026-10-13T17:47:34-07:00",
+                        "baseline_accepted_from": "692801f609d5a7c9eb92cba8292446a69fbb4d0bd66c371c65b33f8d6357a834",
+                        "excerpt_url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T17:47:34-07:00",
+                            "from_url": "https://gov.georgia.gov/document/2023-signed-legislation/sb-148/download",
+                            "to_url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
+                            "previous_content_hash": "b8660ed324437f693318b0a7a041bc39066b76b1105976b6e972d925840437b7"
+                        }
                     },
                     "candidates": []
                 },
@@ -1892,7 +1939,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T17:17:03-07:00",
                         "verified_url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
-                        "content_hash": "b8660ed324437f693318b0a7a041bc39066b76b1105976b6e972d925840437b7",
+                        "content_hash": "204f73593e5906ee29be1e7d5c6c74daa2dd14d15206bbeb9d2e0923495457ae",
                         "method": "document_read",
                         "authority_tier": "secondary",
                         "citation_claimed": "O.C.G.A. \u00a7 14-3-842",
@@ -1901,12 +1948,20 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 2484,
-                        "excerpt_opening": "14-3-842. 1981 (a) Unless a different standard is prescribed by law, an officer shall perform his or her 1982 duties as an officer in good faith and with the degree of care an ordinarily prudent person 1983 in a like position would exercise under similar circumstances. 1984 (b) In performing his or her duties, an officer may rely upon: 1985 (1) Officers Other officers, employees, or agents of the ",
+                        "excerpt_chars": 2292,
+                        "excerpt_opening": "\u00a7 14-3-842 Standards of conduct for officers; presumption of good faith and ordinary care (a) Unless a different standard is prescribed by law, an officer shall perform his or her duties as an officer in good faith and with the degree of care an ordinarily prudent person in a like position would exercise under similar circumstances. (b) In performing his or her duties, an officer may rely upon: (1",
                         "topic_match": "yes",
                         "topic_match_reason": "The section sets the officer standard of care (good faith, ordinary prudence) and addresses reliance on reports and experts and the process used in reaching decisions. This is the informed-decision-making and due diligence concept. It covers officers of nonprofit corporations, which includes HOAs, r",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
-                        "baseline_accepted_from": "692801f609d5a7c9eb92cba8292446a69fbb4d0bd66c371c65b33f8d6357a834"
+                        "last_change_check": "2026-10-13T17:47:34-07:00",
+                        "baseline_accepted_from": "692801f609d5a7c9eb92cba8292446a69fbb4d0bd66c371c65b33f8d6357a834",
+                        "excerpt_url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T17:47:34-07:00",
+                            "from_url": "https://gov.georgia.gov/document/2023-signed-legislation/sb-148/download",
+                            "to_url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
+                            "previous_content_hash": "b8660ed324437f693318b0a7a041bc39066b76b1105976b6e972d925840437b7"
+                        }
                     },
                     "candidates": []
                 },
@@ -1923,7 +1978,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T17:17:03-07:00",
                         "verified_url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
-                        "content_hash": "b8660ed324437f693318b0a7a041bc39066b76b1105976b6e972d925840437b7",
+                        "content_hash": "204f73593e5906ee29be1e7d5c6c74daa2dd14d15206bbeb9d2e0923495457ae",
                         "method": "document_read",
                         "authority_tier": "secondary",
                         "citation_claimed": "O.C.G.A. \u00a7 14-3-842",
@@ -1932,30 +1987,33 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 2484,
-                        "excerpt_opening": "14-3-842. 1981 (a) Unless a different standard is prescribed by law, an officer shall perform his or her 1982 duties as an officer in good faith and with the degree of care an ordinarily prudent person 1983 in a like position would exercise under similar circumstances. 1984 (b) In performing his or her duties, an officer may rely upon: 1985 (1) Officers Other officers, employees, or agents of the ",
+                        "excerpt_chars": 2292,
+                        "excerpt_opening": "\u00a7 14-3-842 Standards of conduct for officers; presumption of good faith and ordinary care (a) Unless a different standard is prescribed by law, an officer shall perform his or her duties as an officer in good faith and with the degree of care an ordinarily prudent person in a like position would exercise under similar circumstances. (b) In performing his or her duties, an officer may rely upon: (1",
                         "topic_match": "yes",
                         "topic_match_reason": "The section sets officers' standards of conduct (good faith, ordinary care), the good-faith presumption and its gross negligence rebuttal, and preserves liability rules and immunity protections (\u00a7 51-1-20). These are central to the personal liability exposure of HOA officers (nonprofit corporation),",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
-                        "baseline_accepted_from": "692801f609d5a7c9eb92cba8292446a69fbb4d0bd66c371c65b33f8d6357a834"
+                        "last_change_check": "2026-10-13T17:47:34-07:00",
+                        "baseline_accepted_from": "692801f609d5a7c9eb92cba8292446a69fbb4d0bd66c371c65b33f8d6357a834",
+                        "excerpt_url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T17:47:34-07:00",
+                            "from_url": "https://gov.georgia.gov/document/2023-signed-legislation/sb-148/download",
+                            "to_url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
+                            "previous_content_hash": "b8660ed324437f693318b0a7a041bc39066b76b1105976b6e972d925840437b7"
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
-            "link_content_hash": "b8660ed324437f693318b0a7a041bc39066b76b1105976b6e972d925840437b7",
+            "link_checked_at": "2026-10-13T17:47:34-07:00",
+            "link_screen_version": 2,
             "link_url_status": {
-                "https://gov.georgia.gov/document/2023-signed-legislation/sb-148/download": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:22:20-07:00"
-                },
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T17:17:03-07:00"
+                    "checked_at": "2026-10-13T17:47:46-07:00"
                 }
             },
             "admission_rejected_reason": "",
@@ -1968,8 +2026,8 @@
             "consolidated_citations": [],
             "consolidated_notes": [],
             "consolidated_at": "",
-            "url_rewritten_at": "",
-            "url_rewritten_reason": "",
+            "url_rewritten_at": "2026-10-13T17:47:34-07:00",
+            "url_rewritten_reason": "A proposed bill or other legislative paper was removed from this source's links; validated alternate URLs and the admitted source record were kept.",
             "citation_corrections": [],
             "nonexistent_sections": [],
             "split_checked": {
@@ -1980,26 +2038,34 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official",
-            "official_upgrade": {
-                "probe_checked_at": "2026-10-02T17:17:03-07:00",
-                "probe_result": "upgraded"
-            },
+            "authority_tier": "secondary",
             "excerpt_anchors": {
-                "https://gov.georgia.gov/document/2023-signed-legislation/sb-148/download": {
+                "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
                     "14-3-842": {
                         "version": 1,
                         "token": "14-3-842",
                         "model": "claude-haiku-5",
-                        "at": "2026-10-13T11:12:10-07:00",
+                        "at": "2026-10-13T17:47:46-07:00",
                         "page_kind": "section_text",
-                        "version_note": "The page is a bill (S.B. 148) with line numbers and redline-style edits, not a codified version. The section text is shown with proposed changes, such as 'Officers Other officers' in (b)(1), so the quoted boundaries avoid the edited passages.",
-                        "notes": "The start quote matches the page once the interleaved line numbers are removed; the section runs through subsection (d)(5) and ends before Code Section 14-3-843.",
-                        "status": "unverified",
-                        "retry_after": "2027-01-11T10:11:55-08:00"
+                        "version_note": "Only one version of \u00a7 14-3-842 is printed, in the Full text section (history note: Ga. L. 2023, p. 419, effective July 1, 2023), so it is the version in force on October 13, 2026.",
+                        "notes": "The page is a commentary-plus-codified-text page, and its Full text section prints \u00a7 14-3-842's operative text verbatim.",
+                        "status": "located",
+                        "start_quote": "\u00a7 14-3-842 Standards of conduct for officers; presumption of good faith and ordinary care",
+                        "end_quote": "Deprive an officer of the applicability, effect, or protection of Code Sections 51-1-20 and 51-1-20.1."
                     }
                 }
-            }
+            },
+            "replaced_urls": [
+                {
+                    "url": "https://gov.georgia.gov/document/2023-signed-legislation/sb-148/download",
+                    "replaced_by": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
+                    "validated": true,
+                    "at": "2026-10-13T17:47:34-07:00",
+                    "reason": "Screening found that this page is a bill, session law or other legislative paper, not the codified statute; the URL was removed because another validated URL in this source carries the cited section.",
+                    "kind": "proposed_bill_removed"
+                }
+            ],
+            "link_content_hash": "204f73593e5906ee29be1e7d5c6c74daa2dd14d15206bbeb9d2e0923495457ae"
         },
         {
             "citation": "O.C.G.A. \u00a7 14-3-855",
@@ -2017,6 +2083,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "447538c5857c01a6cbeda9701922c1bc3675c55aa917bedc5905c80fdb2cdade",
             "link_url_status": {
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
@@ -2025,6 +2092,8 @@
                     "checked_at": "2026-10-13T11:22:20-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "Folded into O.C.G.A. \u00a7\u00a7 14-3-851 to 14-3-859, which covers this section and its neighbours for the same subject.",
             "admission_rejected_at": "2026-10-02T14:30:07-07:00",
             "admission_rejected_by": "auto_consolidated",
@@ -2061,6 +2130,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "9cd7a2bd80882bb3f939be133f59d14d949b796816e953fbf49f3d0294467992",
             "link_url_status": {
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
@@ -2069,6 +2139,8 @@
                     "checked_at": "2026-10-13T11:22:21-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "Folded into O.C.G.A. \u00a7\u00a7 14-3-861 to 14-3-863, which covers this section and its neighbours for the same subject.",
             "admission_rejected_at": "2026-10-02T14:30:07-07:00",
             "admission_rejected_by": "auto_consolidated",
@@ -2105,6 +2177,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "1f44eaaba86e2d6e0625a83f42ec5403104eec637dc3416f0325c88d978be4ed",
             "link_url_status": {
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
@@ -2113,6 +2186,8 @@
                     "checked_at": "2026-10-13T11:22:21-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "Folded into O.C.G.A. \u00a7\u00a7 14-3-861 to 14-3-863, which covers this section and its neighbours for the same subject.",
             "admission_rejected_at": "2026-10-02T14:30:07-07:00",
             "admission_rejected_by": "auto_consolidated",
@@ -2135,9 +2210,9 @@
         },
         {
             "citation": "O.C.G.A. \u00a7 14-3-870",
-            "url": "https://gov.georgia.gov/document/2023-signed-legislation/sb-148/download|https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
+            "url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
             "last_verified": "2026-10-09T20:29:41-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-13T17:47:34-07:00",
             "last_verified_method": "ai",
             "content_hash": "c856577e7e8bfc7ae82e6bea95e737fc9b450c31a33fde559f434b9a472fcf1d",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -2161,7 +2236,7 @@
                     "verification": {
                         "verified_at": "2026-10-02T17:17:18-07:00",
                         "verified_url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
-                        "content_hash": "e40291c3d5c7ec1bf81cbf4a241cff1d76dd0e5894de816074bf7a549ca0fe3f",
+                        "content_hash": "975d0c742d8da9d4c1c43bd4d959eb62da1baff39eb383b44dc62303ee39b4a6",
                         "method": "document_read",
                         "authority_tier": "secondary",
                         "citation_claimed": "O.C.G.A. \u00a7 14-3-870",
@@ -2170,30 +2245,33 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 3999,
-                        "excerpt_opening": "14-3-870. 2523 (a) A corporation may disclaim, in its articles of incorporation or bylaws or by action of 2524 its members or board of directors, any interest of the corporation in, or in being offered, or 2525 in excluding directors or officers from taking advantage of or participating in, specific 2526 business opportunities or classes or categories of business opportunities that are, have been,",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "\u00a7 14-3-870 Procedures for disclaimer of business opportunities (a) A corporation may disclaim, in its articles of incorporation or bylaws or by action of its members or board of directors, any interest of the corporation in, or in being offered, or in excluding directors or officers from taking advantage of or participating in, specific business opportunities or classes or categories of business o",
                         "topic_match": "yes",
                         "topic_match_reason": "O.C.G.A. \u00a7 14-3-870 governs disclaimer of corporate business opportunities by directors and officers (corporate opportunity doctrine), which is part of the duty of loyalty and conflict-of-interest framework. It cross-references the director conflicting interest transaction rules, so it addresses sel",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
-                        "baseline_accepted_from": "c856577e7e8bfc7ae82e6bea95e737fc9b450c31a33fde559f434b9a472fcf1d"
+                        "last_change_check": "2026-10-13T17:47:34-07:00",
+                        "baseline_accepted_from": "c856577e7e8bfc7ae82e6bea95e737fc9b450c31a33fde559f434b9a472fcf1d",
+                        "excerpt_url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T17:47:34-07:00",
+                            "from_url": "https://gov.georgia.gov/document/2023-signed-legislation/sb-148/download",
+                            "to_url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
+                            "previous_content_hash": "e40291c3d5c7ec1bf81cbf4a241cff1d76dd0e5894de816074bf7a549ca0fe3f"
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
-            "link_content_hash": "e40291c3d5c7ec1bf81cbf4a241cff1d76dd0e5894de816074bf7a549ca0fe3f",
+            "link_checked_at": "2026-10-13T17:47:34-07:00",
+            "link_screen_version": 2,
             "link_url_status": {
-                "https://gov.georgia.gov/document/2023-signed-legislation/sb-148/download": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:22:21-07:00"
-                },
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T17:17:18-07:00"
+                    "checked_at": "2026-10-13T17:47:52-07:00"
                 }
             },
             "admission_rejected_reason": "",
@@ -2206,34 +2284,42 @@
             "consolidated_citations": [],
             "consolidated_notes": [],
             "consolidated_at": "",
-            "url_rewritten_at": "",
-            "url_rewritten_reason": "",
+            "url_rewritten_at": "2026-10-13T17:47:34-07:00",
+            "url_rewritten_reason": "A proposed bill or other legislative paper was removed from this source's links; validated alternate URLs and the admitted source record were kept.",
             "citation_corrections": [],
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official",
-            "official_upgrade": {
-                "probe_checked_at": "2026-10-02T17:17:17-07:00",
-                "probe_result": "upgraded"
-            },
+            "authority_tier": "secondary",
             "excerpt_anchors": {
-                "https://gov.georgia.gov/document/2023-signed-legislation/sb-148/download": {
+                "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
                     "14-3-870": {
                         "version": 1,
                         "token": "14-3-870",
                         "model": "claude-haiku-5",
-                        "at": "2026-10-13T11:12:25-07:00",
+                        "at": "2026-10-13T17:47:52-07:00",
                         "page_kind": "section_text",
-                        "version_note": "Only one version of O.C.G.A. \u00a7 14-3-870 appears on the page, a bill text (S.B. 148), so no version choice was needed.",
-                        "notes": "The start quote omits the heading '14-3-870.' because it sits on the previous line, separated by a line number, and the end quote is taken from a single line to avoid a line-number break.",
-                        "status": "unverified",
-                        "retry_after": "2027-01-11T10:12:10-08:00"
+                        "version_note": "Only one version is printed, the text enacted by Ga. L. 2023, p. 419, effective July 1, 2023, so it is the version in force on October 13, 2026.",
+                        "notes": "The page is a codified-code page whose Full text section prints the operative text of \u00a7 14-3-870, followed by its history note; the table of contents entry alone is not the operative text.",
+                        "status": "located",
+                        "start_quote": "\u00a7 14-3-870 Procedures for disclaimer of business opportunities",
+                        "end_quote": "establish that the director or officer breached a duty to the corporation in the circumstances."
                     }
                 }
-            }
+            },
+            "replaced_urls": [
+                {
+                    "url": "https://gov.georgia.gov/document/2023-signed-legislation/sb-148/download",
+                    "replaced_by": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
+                    "validated": true,
+                    "at": "2026-10-13T17:47:34-07:00",
+                    "reason": "Screening found that this page is a bill, session law or other legislative paper, not the codified statute; the URL was removed because another validated URL in this source carries the cited section.",
+                    "kind": "proposed_bill_removed"
+                }
+            ],
+            "link_content_hash": "975d0c742d8da9d4c1c43bd4d959eb62da1baff39eb383b44dc62303ee39b4a6"
         },
         {
             "citation": "O.C.G.A. \u00a7 14-3-202",
@@ -2291,6 +2377,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "e1f215801e74bac20e1536e526db3b1475c3d3baeddad85a4a9ba1551c462abe",
             "link_url_status": {
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
@@ -2299,6 +2386,8 @@
                     "checked_at": "2026-10-13T11:22:21-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2396,6 +2485,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "d780335971e597b508b8c59dc9ab5fb3f522c77c38d95c0cd8297ad97d919eb4",
             "link_url_status": {
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
@@ -2404,6 +2494,8 @@
                     "checked_at": "2026-10-13T11:22:21-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2501,6 +2593,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "68237fdf1cf7e435696f44f4621c3c8fe2dc7d2061d4e80fc0880caba0a51c8a",
             "link_url_status": {
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
@@ -2509,6 +2602,8 @@
                     "checked_at": "2026-10-13T11:22:21-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2602,6 +2697,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "1ea38a30aa522c505f66587a0aca62c032bf221d9b7e8fc7847d7bf7e4fc81d6",
             "link_url_status": {
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
@@ -2610,6 +2706,8 @@
                     "checked_at": "2026-10-13T11:22:21-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2703,6 +2801,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "7b72f0a245d60327539078e36a176626d022ef71f052ec572dfeb0c72b3dd72a",
             "link_url_status": {
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
@@ -2711,6 +2810,8 @@
                     "checked_at": "2026-10-13T11:22:22-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2804,6 +2905,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "a1ec27fcbab054c6dde63fd7b634a74eff30fca23e927ccd5804ee97f556519c",
             "link_url_status": {
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
@@ -2812,6 +2914,8 @@
                     "checked_at": "2026-10-13T11:22:22-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2905,6 +3009,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "14594332cc3a92711b0e6ed1a2e4fcab7c107ed5f95e4d79559572456d1e42da",
             "link_url_status": {
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
@@ -2913,6 +3018,8 @@
                     "checked_at": "2026-10-13T11:22:22-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3120,6 +3227,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "636467ac9a7dea35eeef39c25d5764996be5b4d5dafc02ec7879244a6a2ccd50",
             "link_url_status": {
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
@@ -3128,6 +3236,8 @@
                     "checked_at": "2026-10-13T11:22:22-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3225,6 +3335,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "f9303603364b4f1e28490fc1da7e6f2ac254ffa103d96bc2348c51b8f2ac8c72",
             "link_url_status": {
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
@@ -3233,6 +3344,8 @@
                     "checked_at": "2026-10-13T11:22:22-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3286,6 +3399,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "fffe76026c6196fff5b48ede37f9de507d51b50a6cc91a06fa44bdcf3d98f264",
             "link_url_status": {
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
@@ -3294,6 +3408,8 @@
                     "checked_at": "2026-10-13T11:22:23-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "Folded into O.C.G.A. \u00a7\u00a7 14-3-851 to 14-3-859, which covers this section and its neighbours for the same subject.",
             "admission_rejected_at": "2026-10-02T14:30:07-07:00",
             "admission_rejected_by": "auto_consolidated",
@@ -3330,6 +3446,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "7c8c020e23ee3c3bb00a000079becca9725090e53f853efcf02e17c9f4c07338",
             "link_url_status": {
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
@@ -3338,6 +3455,8 @@
                     "checked_at": "2026-10-13T11:22:23-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "Folded into O.C.G.A. \u00a7\u00a7 14-3-851 to 14-3-859, which covers this section and its neighbours for the same subject.",
             "admission_rejected_at": "2026-10-02T14:30:07-07:00",
             "admission_rejected_by": "auto_consolidated",
@@ -3374,6 +3493,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "8694f5bf0f9b2c8a572ee847b1961bca8a85fe3f9bc8cc73cb2c56fdbc2e6c1b",
             "link_url_status": {
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
@@ -3382,6 +3502,8 @@
                     "checked_at": "2026-10-13T11:22:23-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "Folded into O.C.G.A. \u00a7\u00a7 14-3-851 to 14-3-859, which covers this section and its neighbours for the same subject.",
             "admission_rejected_at": "2026-10-02T14:30:07-07:00",
             "admission_rejected_by": "auto_consolidated",
@@ -3418,6 +3540,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "1c01f11feecf7da90077e885870247c511ce6f47a81010e360be8f653059639d",
             "link_url_status": {
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
@@ -3426,6 +3549,8 @@
                     "checked_at": "2026-10-13T11:22:23-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "Folded into O.C.G.A. \u00a7\u00a7 14-3-851 to 14-3-859, which covers this section and its neighbours for the same subject.",
             "admission_rejected_at": "2026-10-02T14:30:07-07:00",
             "admission_rejected_by": "auto_consolidated",
@@ -3462,6 +3587,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "25e28928b4825aee960adc77eea8057f69cdd9b7bd8e11f703ba87357d842711",
             "link_url_status": {
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
@@ -3470,6 +3596,8 @@
                     "checked_at": "2026-10-13T11:22:23-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "Folded into O.C.G.A. \u00a7\u00a7 14-3-851 to 14-3-859, which covers this section and its neighbours for the same subject.",
             "admission_rejected_at": "2026-10-02T14:30:07-07:00",
             "admission_rejected_by": "auto_consolidated",
@@ -3506,6 +3634,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "ba7414d93b2d6f3b0a58808a2bacfd44c99748e0cf6dacf3b877d88174a57522",
             "link_url_status": {
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
@@ -3514,6 +3643,8 @@
                     "checked_at": "2026-10-13T11:22:23-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "Folded into O.C.G.A. \u00a7\u00a7 14-3-851 to 14-3-859, which covers this section and its neighbours for the same subject.",
             "admission_rejected_at": "2026-10-02T14:30:07-07:00",
             "admission_rejected_by": "auto_consolidated",
@@ -3550,6 +3681,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "5dc5df57e6778a3cafd8cb690f416eac0be3c57a38c15caddbb1949be9d2df46",
             "link_url_status": {
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
@@ -3558,6 +3690,8 @@
                     "checked_at": "2026-10-13T11:22:23-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "Folded into O.C.G.A. \u00a7\u00a7 14-3-851 to 14-3-859, which covers this section and its neighbours for the same subject.",
             "admission_rejected_at": "2026-10-02T14:30:07-07:00",
             "admission_rejected_by": "auto_consolidated",
@@ -3594,6 +3728,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "98008b9c5ed2e3fd2c4d1bb7364c18508008fe135528e259b449e4cd84766aa2",
             "link_url_status": {
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
@@ -3602,6 +3737,8 @@
                     "checked_at": "2026-10-13T11:22:24-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "Folded into O.C.G.A. \u00a7\u00a7 14-3-851 to 14-3-859, which covers this section and its neighbours for the same subject.",
             "admission_rejected_at": "2026-10-02T14:30:07-07:00",
             "admission_rejected_by": "auto_consolidated",
@@ -3638,6 +3775,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "33aadfc8b4d5702965ef4bb674dc8adecc56e75c3d16883140048a6b1c4d7f75",
             "link_url_status": {
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
@@ -3646,6 +3784,8 @@
                     "checked_at": "2026-10-13T11:22:24-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "Folded into O.C.G.A. \u00a7\u00a7 14-3-861 to 14-3-863, which covers this section and its neighbours for the same subject.",
             "admission_rejected_at": "2026-10-02T14:30:07-07:00",
             "admission_rejected_by": "auto_consolidated",
@@ -3722,6 +3862,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "522d327915f406c18062efc5252857abd572f42a57bf2463f5b61eaa55e6d0d5",
             "link_url_status": {
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
@@ -3730,6 +3871,8 @@
                     "checked_at": "2026-10-13T11:22:24-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3823,6 +3966,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "0cc0f09c19da4c8441ecba692b6915d237d45efa9749d0f50b313b220b5782f3",
             "link_url_status": {
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
@@ -3831,6 +3975,8 @@
                     "checked_at": "2026-10-13T11:22:24-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3924,6 +4070,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "381879e0f24536409e5d85c3294fe8e18bd4dcfd078f0a1b4b897398389e4d34",
             "link_url_status": {
                 "https://www.hopb.co/georgia-condominium-act-title-44-chapter-3-title-3": {
@@ -3932,6 +4079,8 @@
                     "checked_at": "2026-10-13T11:22:24-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -4026,6 +4175,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "da256ecc584ba7595a19f452ae918e8b968ac7903654d42aa00af4d0de6ca68d",
             "link_url_status": {
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
@@ -4034,6 +4184,8 @@
                     "checked_at": "2026-10-13T11:22:25-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -4141,6 +4293,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "cc66fb9c1154d39ca310e230d897fdb9549cd39e8d2f41c6577a600a162bb2df",
             "link_url_status": {
                 "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
@@ -4149,6 +4302,8 @@
                     "checked_at": "2026-10-13T11:22:25-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",

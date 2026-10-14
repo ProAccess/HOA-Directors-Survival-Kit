@@ -448,6 +448,13 @@ $source_validation_policy = [
     // Pages that never passed are always read. Statutes change on fixed effective dates, so a
     // monthly re-read still catches an amendment long before the year-end review.
     'rescreen_after_days' => (int)(getenv('SOURCE_VALIDATION_RESCREEN_AFTER_DAYS') ?: 30),
+    // Stamped on a source each time its pages are screened. A page that passed under an older number is read again by
+    // 'Check Source Health' whatever its age, so an improvement to screening reaches sources already marked ok instead of
+    // waiting for them to fall due. Raise it whenever screening can judge a page differently than before; it is code, not
+    // a setting, which is why it is not read from the environment.
+    //   1  the original screening (sources never stamped count as 1)
+    //   2  2026-10-13: bills and session laws recognised from the whole page, and by the AI reader's bill-first prompt
+    'screening_version' => 2,
 ];
 if ($source_validation_policy['fetch_timeout_secs'] < 5) {
     $source_validation_policy['fetch_timeout_secs'] = 5;

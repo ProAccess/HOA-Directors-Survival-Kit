@@ -63,6 +63,29 @@ $check('a code problem asks once', $d['attempts'] === 1 && count($client->prompt
 $check('a code problem keeps the developer report', str_contains($d['developer_report'], 'looksLikeDifferentSectionHeading'));
 $check('a code problem proposes no rule', $d['rule'] === null);
 
+// Temporary failures keep the incident open for a later retry, not as a decision about the law.
+$transientDiagnosis = ['ok' => true, 'classification' => 'transient', 'rule' => null, 'proof' => null];
+$check('a transient diagnosis is marked for later retry', readerDiagnosisIncidentStatus($transientDiagnosis) === 'transient');
+$check('a transient diagnosis does not offer release of held readings', !readerCanReleaseHeld(['diagnosis' => ['classification' => 'transient']]));
+$check('a genuine law change can still be released', readerCanReleaseHeld(['diagnosis' => ['classification' => 'law_changed']]));
+$blockedSamples = [['live_fetch' => ['status' => 403]], ['live_fetch' => ['status' => 403]]];
+$check('a blocked site change has a distinct status', readerDiagnosisIncidentStatus(['ok' => true, 'classification' => 'site_changed'], false, 'blocked') === 'site_blocked');
+$check('observed 403 evidence overrides a conflicting transient classification', readerDiagnosisIncidentStatus($transientDiagnosis, false, 'section_missing', $blockedSamples) === 'site_blocked');
+$check('a stored 403 evidence summary recognizes the same access block', readerHasAutomatedAccessBlockEvidence([['live' => '403 text/html, 0 chars']]));
+$check('a blocked site remains open for follow-up', in_array('site_blocked', READER_INCIDENT_OPEN_STATES, true));
+$check('a site block cannot release held readings', !readerCanReleaseHeld(['diagnosis' => ['classification' => 'site_changed']]));
+$check('stored 403 evidence prevents release even after a law-change classification', !readerCanReleaseHeld(['diagnosis' => ['classification' => 'law_changed'], 'evidence_summary' => [['live' => '403 text/html, 0 chars']]]));
+$check('a wrong source can still be released', readerCanReleaseHeld(['diagnosis' => ['classification' => 'source_wrong']]));
+$siteChangedDisplay = readerIncidentDisplayDiagnosis(['verdict' => 'blocked', 'diagnosis' => ['classification' => 'site_changed'], 'evidence_summary' => [['live' => '403 text/html, 0 chars']]]);
+$transientDisplay = readerIncidentDisplayDiagnosis(['verdict' => 'section_missing', 'diagnosis' => ['classification' => 'transient'], 'evidence_summary' => [['live' => '403 text/html, 0 chars']]]);
+$check('different AI classifications with the same 403 evidence get the same displayed diagnosis',
+    $siteChangedDisplay === $transientDisplay && ($siteChangedDisplay['classification'] ?? '') === 'automated access blocked', json_encode([$siteChangedDisplay, $transientDisplay]));
+$check('an evidence-based diagnosis does not replace the original AI classification',
+    ($transientDiagnosis['classification'] ?? '') === 'transient' && ($transientDisplay['classification'] ?? '') === 'automated access blocked');
+$check('a blocked-access explanation avoids claiming whether the block is temporary or permanent',
+    str_contains((string)($transientDisplay['explanation'] ?? ''), 'This can occur if a site resists automated access like this; it does not establish whether the block is temporary or permanent. The last good readings remain held. Re-check later or investigate a permitted access method.'));
+$check('a failed diagnosis remains open for another attempt', readerDiagnosisIncidentStatus(['ok' => false]) === 'open');
+
 // An answer that is not JSON is retried; an unknown classification is treated as ours.
 $client = new ScriptedAiClient(['Sorry, I cannot help.', ['classification' => 'aliens', 'explanation' => 'x', 'proposed_rule' => null]]);
 $d = readerDiagnose($incident, $packet, $client);
