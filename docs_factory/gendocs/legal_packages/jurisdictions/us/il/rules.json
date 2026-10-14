@@ -133,6 +133,8 @@
                     "checked_at": "2026-10-13T19:26:59-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: \u00a7 765. Not carried over: \u00a7 160 (no page could be found that displays it); \u00a7 1-45 (no page could be found that displays it).",
             "admission_rejected_at": "2026-09-30T13:44:48-07:00",
             "admission_rejected_by": "auto_split",
@@ -341,6 +343,8 @@
                     "checked_at": "2026-10-13T19:27:03-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: \u00a7 765 (its own text does not address corp_structure/governing_hierarchy); \u00a7 160 (no page could be found that displays it); \u00a7 1-20 (no page could be found that displays it). No cited section addresses corp_structure/governing_hierarchy, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-30T13:46:01-07:00",
             "admission_rejected_by": "auto_split",
@@ -513,6 +517,8 @@
                     "checked_at": "2026-10-13T19:27:08-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: \u00a7 765 (its own text does not address corp_structure/quasi_government); \u00a7 160 (no page could be found that displays it); \u00a7 1-30 (no page could be found that displays it). No cited section addresses corp_structure/quasi_government, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-30T13:46:16-07:00",
             "admission_rejected_by": "auto_split",
@@ -631,6 +637,8 @@
                     "checked_at": "2026-10-13T19:27:13-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: \u00a7 765. Not carried over: \u00a7 160 (no page could be found that displays it); \u00a7 1-35 (no page could be found that displays it).",
             "admission_rejected_at": "2026-09-30T13:46:54-07:00",
             "admission_rejected_by": "auto_split",
@@ -834,6 +842,8 @@
                     "checked_at": "2026-10-13T19:27:17-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: \u00a7 765. Not carried over: \u00a7 160 (no page could be found that displays it); \u00a7 1-25 (no page could be found that displays it).",
             "admission_rejected_at": "2026-09-30T13:47:10-07:00",
             "admission_rejected_by": "auto_split",
@@ -1212,6 +1222,8 @@
                     "checked_at": "2026-10-13T19:27:18-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1340,6 +1352,8 @@
                     "checked_at": "2026-10-13T19:27:22-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: \u00a7 765. Not carried over: \u00a7 160 (no page could be found that displays it); \u00a7 1-40 (no page could be found that displays it).",
             "admission_rejected_at": "2026-09-30T13:48:18-07:00",
             "admission_rejected_by": "auto_split",
@@ -2296,6 +2310,8 @@
                     "checked_at": "2026-10-13T19:27:22-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3529,7 +3545,7 @@
             "citation": "765 ILCS 605/12 (Illinois Condominium Property Act, Insurance)",
             "url": "https://www.hopb.co/illinois-condominium-property-act-765-ilcs-605#s12",
             "last_verified": "2026-10-13T19:18:22-07:00",
-            "last_change_check": "2026-10-13T19:26:53-07:00",
+            "last_change_check": "2026-10-13T19:47:08-07:00",
             "last_verified_method": "ai",
             "content_hash": "4f92c076c5245f7130fccee69a0ac1d2b9bb42e32ff7475d87ac54ec6c93cf82",
             "notes": "The retrieved hopb.co page for the Condominium Property Act contains text requiring directors and officers liability coverage at a level the board deems reasonable, if the declaration or bylaws don't set one. That coverage must extend to contracts and other actions the board takes. I could not confirm which section that passage sits under, because the search excerpts did not show the heading. The page's table of contents lists \u00a7 12 as Insurance, so I am assuming it falls there. This covers only condominium associations. It addresses D&O insurance, not personal liability, volunteer immunity or indemnification. I could not retrieve the text of the director-liability and indemnification sections of the General Not For Profit Corporation Act (805 ILCS 105). That act is already set aside at chapter level. Its hopb.co page, https://www.hopb.co/illinois-general-not-for-profit-corporation-act-of-1986-805-ilcs-105, describes those sections but did not display their text in my results.",
@@ -3569,7 +3585,7 @@
                         "excerpt_opening": "\u00a7 12 Insurance (a) Required coverage. No policy of insurance shall be issued or delivered to a condominium association, and no policy of insurance issued to a condominium association shall be renewed, unless the insurance coverage under the policy includes the following: (1) Property insurance. Property insurance (i) on the common elements and the units, including the limited common elements and e",
                         "topic_match": "uncertain",
                         "topic_match_reason": "The fetched text is only a general summary of the whole Illinois Condominium Property Act (765 ILCS 605) and does not reproduce Section 12 or its insurance provisions. It mentions the association and board but not personal liability or D&O insurance, so it cannot confirm that Section 12 covers this ",
-                        "last_change_check": "2026-10-13T19:26:53-07:00",
+                        "last_change_check": "2026-10-13T19:47:08-07:00",
                         "excerpt_url": "https://www.hopb.co/illinois-condominium-property-act-765-ilcs-605#s12",
                         "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
@@ -3592,14 +3608,14 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T19:26:53-07:00",
+            "link_checked_at": "2026-10-13T19:47:08-07:00",
             "link_screen_version": 2,
             "link_content_hash": "86dbdab39f729657a2764c9493060b24c1d51bda28079f5f35b67168505fde29",
             "link_url_status": {
                 "https://www.hopb.co/illinois-condominium-property-act-765-ilcs-605#s12": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T19:27:29-07:00"
+                    "checked_at": "2026-10-13T19:47:19-07:00"
                 }
             },
             "admission_rejected_reason": "",
@@ -3624,6 +3640,7 @@
             "excerpt_anchors": {
                 "https://www.hopb.co/illinois-condominium-property-act-765-ilcs-605#s12": {
                     "12": {
+                        "checked_at": "2026-10-13T19:47:19-07:00",
                         "version": 1,
                         "token": "12",
                         "model": "claude-haiku-5",

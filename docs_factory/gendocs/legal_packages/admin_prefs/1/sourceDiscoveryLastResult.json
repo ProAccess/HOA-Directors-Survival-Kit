@@ -1,6 +1,6 @@
 {
     "value": {
-        "saved_at": "2026-10-14T01:55:22.174Z",
+        "saved_at": "2026-10-14T17:06:42.815Z",
         "data": {
             "ok": true,
             "layer": "system",
@@ -15,39 +15,17 @@
                 "admitted": 1,
                 "needs_review": 0,
                 "blocked": 0,
-                "no_authority_found": 8,
+                "no_authority_found": 1,
                 "request_errors": 0,
-                "skipped_already_reliable": 6,
-                "skipped_recently_searched": 20
+                "skipped_already_reliable": 20,
+                "skipped_recently_searched": 13
             },
-            "sources_saved": 4,
+            "sources_saved": 1,
             "caps_reached": [],
-            "document_admissions": [
-                {
-                    "jurisdiction": "us/ms",
-                    "citation": "Miss. Code Ann. \u00a7 79-11-753",
-                    "topic_key": "meetings/virtual_meetings",
-                    "how": "document",
-                    "from": ""
-                },
-                {
-                    "jurisdiction": "us/ms",
-                    "citation": "Miss. Code Ann. \u00a7 79-11-759",
-                    "topic_key": "fiduciary/liability_exposure",
-                    "how": "document",
-                    "from": ""
-                },
-                {
-                    "jurisdiction": "us/ms",
-                    "citation": "Miss. Code Ann. \u00a7 79-11-285",
-                    "topic_key": "disclosures/general_disclosures",
-                    "how": "document",
-                    "from": ""
-                }
-            ],
+            "document_admissions": [],
             "outcomes": [
                 {
-                    "jurisdiction": "us/ms",
+                    "jurisdiction": "us/ia",
                     "topic_key": "architectural/appeal_rights",
                     "registered": false,
                     "registered_reliable": false,
@@ -63,7 +41,7 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ms",
+                    "jurisdiction": "us/ia",
                     "topic_key": "architectural/approval_authority",
                     "registered": false,
                     "registered_reliable": false,
@@ -79,7 +57,7 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ms",
+                    "jurisdiction": "us/ia",
                     "topic_key": "architectural/decision_timeline",
                     "registered": false,
                     "registered_reliable": false,
@@ -95,68 +73,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ms",
+                    "jurisdiction": "us/ia",
                     "topic_key": "assessments/general_and_notices",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "Miss. Code Ann. \u00a7 89-9-17(5)(i) (Mississippi Condominium Law, Title 89, Ch. 9)",
-                    "registered_url": "https://www.hopb.co/mississippi-condominium-law-title-89-chapter-9",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
-                },
-                {
-                    "jurisdiction": "us/ms",
-                    "topic_key": "assessments/regular_assessment_procedures",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "Miss. Code Ann. \u00a7 89-9-17 (Mississippi Condominium Law, assessment provision in subsection (5))",
-                    "registered_url": "https://www.hopb.co/mississippi-condominium-law-title-89-chapter-9",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
-                },
-                {
-                    "jurisdiction": "us/ms",
-                    "topic_key": "assessments/special_assessment_procedures",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "Miss. Code Ann. \u00a7 89-9-17(5) (Mississippi Condominium Law: declaration of restrictions may provide for reasonable assessments and a reasonable method for notice and levy)",
-                    "registered_url": "https://www.hopb.co/mississippi-condominium-law-title-89-chapter-9",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
-                },
-                {
-                    "jurisdiction": "us/ms",
-                    "topic_key": "corp_structure/entity_type",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "A citation was found but no page displayed it \u2014 searched Sep 30, 2026. Due to be re-checked Oct 30, 2026. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                        "No official source governs this subject here \u2014 searched Sep 30, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -165,30 +89,107 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ms",
+                    "jurisdiction": "us/ia",
+                    "topic_key": "assessments/regular_assessment_procedures",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "A source was found for this subject, but reading its sections showed none addresses it \u2014 checked Sep 30, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
+                },
+                {
+                    "jurisdiction": "us/ia",
+                    "topic_key": "assessments/special_assessment_procedures",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "This jurisdiction imposes no requirement of this kind \u2014 settled on Sep 30, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
+                },
+                {
+                    "jurisdiction": "us/ia",
+                    "topic_key": "corp_structure/entity_type",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Iowa Code \u00a7 504.1705",
+                    "registered_url": "https://www.legis.iowa.gov/docs/code/504.pdf",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
+                },
+                {
+                    "jurisdiction": "us/ia",
                     "topic_key": "corp_structure/governing_hierarchy",
                     "registered": false,
                     "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "A citation was found but no page displayed it \u2014 searched Sep 30, 2026. Due to be re-checked Oct 30, 2026. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.legis.iowa.gov/docs/code/504.206.pdf",
+                            "origin": "official_pattern",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
                     ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 2,
+                    "input_tokens": 23287,
+                    "output_tokens": 1226,
+                    "query": "Iowa Horizontal Property Act (Chapter 499B, Horizontal Property (Condominiums)) order of priority void to the extent inconsistent with this chapter provisions of this chapter prevail declaration, bylaws, and rules articles of incorporation control over the bylaws amendment inconsistent with this chapter rule that conflicts with the declaration is void bylaws may not conflict",
+                    "search_queries": [
+                        "Iowa Code 504.206 bylaws not inconsistent with law or articles of incorporation",
+                        "Iowa Code 499B.21 OR 499B.17 bylaws declaration conflict condominium legis.iowa.gov"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Iowa Code \u00a7 504.206 (Bylaws), Revised Iowa Nonprofit Corporation Act, Chapter 504",
+                    "url": "https://www.legis.iowa.gov/docs/code/504.206.pdf",
+                    "authority_tier": "official",
+                    "confidence": 0.4,
+                    "governs_topic": "partial",
+                    "topic_match": "uncertain",
+                    "coverage": "partial",
+                    "sections_observed": [
+                        "504.206"
+                    ],
+                    "content_hash": "74fffe177712128c1bd7b3e3ccb2e135cf2e7483f2803abbd5491536b11d0939",
+                    "notes": "Iowa has no general HOA act that ranks statutes, CC&Rs, bylaws and rules. Section 504.206(2) says bylaws may contain any provision for regulating and managing the corporation's affairs that is not inconsistent with law or the articles of incorporation. For an HOA organized as a nonprofit corporation, that puts statute and articles above bylaws. It does not address CC&Rs/declarations or rules, so only part of the requested hierarchy is covered. The Justia page shows the single section. The official legis.iowa.gov page I retrieved is the whole-chapter PDF, which also contains \u00a7 504.206. Condominium-specific \u00a7 499B.21 and \u00a7 499C.105 were set aside as instructed.",
+                    "reasons": [],
+                    "parallels_admitted": []
                 },
                 {
-                    "jurisdiction": "us/ms",
+                    "jurisdiction": "us/ia",
                     "topic_key": "corp_structure/quasi_government",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "A citation was found but no page displayed it \u2014 searched Sep 30, 2026. Due to be re-checked Oct 30, 2026. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                        "No official source governs this subject here \u2014 searched Sep 30, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -197,12 +198,12 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ms",
+                    "jurisdiction": "us/ia",
                     "topic_key": "disclosures/general_disclosures",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "Miss. Code Ann. \u00a7 79-11-285",
-                    "registered_url": "https://www.hopb.co/mississippi-nonprofit-corporation-act-title-79-chapter-11",
+                    "registered_citation": "Iowa Code \u00a7 499C.2 (Unit Owners Associations \u2014 Access to Records: Records and documents \u2014 access)",
+                    "registered_url": "https://www.legis.iowa.gov/docs/code/499C.pdf|https://www.legis.iowa.gov/docs/code/499C.2.pdf",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -215,14 +216,16 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ms",
+                    "jurisdiction": "us/ia",
                     "topic_key": "disclosures/resale_disclosure",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Iowa Code \u00a7 499B.19 (Common expenses after voluntary conveyance), Horizontal Property Act (Condominiums), 2026 Code",
+                    "registered_url": "https://www.legis.iowa.gov/docs/code/2026/499B.19.pdf|https://www.legis.iowa.gov/docs/code/499B.19.pdf",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
                     "reasons": [
-                        "No official source governs this subject here \u2014 searched Sep 30, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                        "A verified source already covers this subject, so it was not searched again."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -231,63 +234,52 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ms",
+                    "jurisdiction": "us/ia",
                     "topic_key": "election/ballot_requirements",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "regime": "",
-                    "candidates_tried": [],
-                    "search_requests": 3,
-                    "input_tokens": 52428,
-                    "output_tokens": 829,
-                    "query": "Mississippi Condominium Law secret ballot double envelope written ballot voting by absentee ballot ballot shall be mailed to each member identity of the voter ballots shall not be identifiable to the voter sealed ballot deposited ballot without a meeting voting by electronic ballot",
-                    "search_queries": [
-                        "Mississippi Condominium Act unit owners association voting ballot Miss. Code 89-9",
-                        "Mississippi Code homeowners association secret ballot mail ballot election directors",
-                        "Mississippi Code 79-11 nonprofit corporation members action by written ballot without meeting"
-                    ],
-                    "legs": 1,
-                    "model": "claude-sonnet-5-5",
-                    "status": "no_authority_found",
-                    "reason_code": "no_authority_found",
-                    "fallback_recommendation": "",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Iowa Code \u00a7 504.708",
+                    "registered_url": "https://www.legis.iowa.gov/docs/code/504.pdf",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
                     "reasons": [
-                        "I found no Mississippi statute that requires secret ballots, double envelopes, or sets mail-ballot procedures for HOA or condominium elections. The Mississippi Condominium Law (Title 89, Ch. 9) leaves voting majorities, quorums, notices and meeting rules to the recorded declaration (\u00a7 89-9-17). The only statutory ballot provision I found is Miss. Code Ann. \u00a7 79-11-211 (written ballot without a meeting, Nonprofit Corporation Act). That section was already set aside, so I did not report it. Secondary sources say Mississippi has no HOA election statute and no mandated secret ballot. I did not retrieve an official legislative page confirming that no other provision applies, so this conclusion rests partly on secondary sources."
-                    ]
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ms",
+                    "jurisdiction": "us/ia",
                     "topic_key": "election/candidate_eligibility",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "regime": "",
-                    "candidates_tried": [],
-                    "search_requests": 2,
-                    "input_tokens": 22487,
-                    "output_tokens": 824,
-                    "query": "Mississippi Condominium Law disqualified from serving eligible to serve as a director nominee for the board self-nomination convicted of a felony co-owner of the same separate interest term limits for directors not eligible for election to the board",
-                    "search_queries": [
-                        "Mississippi Code condominium association board of directors eligibility unit owner qualification \u00a7 89-9",
-                        "Mississippi Code homeowners association director candidate eligibility disqualified"
-                    ],
-                    "legs": 1,
-                    "model": "claude-sonnet-5-5",
-                    "status": "no_authority_found",
-                    "reason_code": "no_authority_found",
-                    "fallback_recommendation": "",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Iowa Code \u00a7 504.802",
+                    "registered_url": "https://www.legis.iowa.gov/docs/code/504.pdf",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
                     "reasons": [
-                        "I found no Mississippi statute that sets candidate qualification or disqualification rules for association boards. The Mississippi Condominium Law (Miss. Code Ann. \u00a7\u00a7 89-9-1 to 89-9-37) has no director-eligibility provision. Section 89-9-17 only lets the recorded declaration of restrictions provide for a management body, which may be the owners, a board of governors elected by the owners, or a management agent. It also lets the declaration set voting majorities, quorums, notices, meeting dates and other rules for that body. Mississippi has no general HOA act. Non-condominium associations run on their recorded covenants and bylaws, and on the Nonprofit Corporation Act (Title 79, ch. 11) if incorporated. The Nonprofit Corporation Act's director-qualification section, \u00a7 79-11-233, was already reviewed and set aside, so I did not report it. The search results I retrieved were mostly secondary sources, and one (hoa.com) says Mississippi has no felony bar and no delinquency disqualification for HOA board elections. I did not retrieve the text of any official page confirming the absence of such a rule."
-                    ]
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ms",
+                    "jurisdiction": "us/ia",
                     "topic_key": "election/inspector",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Iowa Code \u00a7 504.719 (Inspectors of election), Revised Iowa Nonprofit Corporation Act",
+                    "registered_url": "https://www.legis.iowa.gov/docs/code/504.pdf|https://www.legis.iowa.gov/docs/code/504.719.pdf",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
                     "reasons": [
-                        "No official source governs this subject here \u2014 searched Sep 30, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                        "A verified source already covers this subject, so it was not searched again."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -296,97 +288,16 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ms",
+                    "jurisdiction": "us/ia",
                     "topic_key": "election/quorum",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "regime": "",
-                    "candidates_tried": [
-                        {
-                            "url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
-                            "origin": "search_result",
-                            "authority_tier": "official",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "url": "https://www.sos.ms.gov/content/documents/pol_res/2010%20Study%20Groups/Corporation%20Laws/Minutes%20of%20Meeting%204%20Corporations%20Laws%20Study%20Group%2010.06.10%20unsigned.pdf",
-                            "origin": "search_result",
-                            "authority_tier": "official",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "url": "https://law.justia.com/codes/mississippi/title-89/chapter-9/section-89-9-17/",
-                            "origin": "model_choice",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "Page could not be retrieved."
-                        },
-                        {
-                            "url": "https://codes.findlaw.com/ms/title-89-real-and-personal-property/ms-code-sect-89-9-17/",
-                            "origin": "model_alternate",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "Page could not be retrieved."
-                        },
-                        {
-                            "url": "https://law.justia.com/codes/mississippi/2010/title-89/9/89-9-17",
-                            "origin": "search_result",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "Page could not be retrieved."
-                        },
-                        {
-                            "url": "https://law.justia.com/codes/mississippi/title-89/chapter-9/section-89-9-25/",
-                            "origin": "search_result",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "Page could not be retrieved."
-                        },
-                        {
-                            "url": "https://www.steadily.com/blog/mississippi-hoa-laws-regulations",
-                            "origin": "search_result",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "url": "https://www.hoamanagement.com/hoa-state-laws/mississippi/",
-                            "origin": "search_result",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        }
-                    ],
-                    "search_requests": 2,
-                    "input_tokens": 24943,
-                    "output_tokens": 1096,
-                    "query": "Mississippi Condominium Law quorum quorum requirement present in person or by proxy members entitled to vote percentage of the voting power quorum shall consist of no quorum is required to elect directors one-third of the voting interests adjourned meeting quorum",
-                    "search_queries": [
-                        "Mississippi Code 89-9 condominium association meeting quorum unit owners",
-                        "Mississippi Code 79-11 nonprofit corporation members quorum meeting 79-11-251"
-                    ],
-                    "legs": 1,
-                    "model": "claude-sonnet-5-5",
-                    "authority_preference": "official_first",
-                    "status": "no_authority_found",
-                    "reason_code": "no_verifiable_page",
-                    "citation": "Miss. Code Ann. \u00a7 89-9-17 (Mississippi Condominium Law) \u2013 declaration of restrictions may provide for management bodies, voting majorities, quorums, notices and meeting dates",
-                    "fallback_recommendation": "",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Iowa Code \u00a7 504.713 (Revised Iowa Nonprofit Corporation Act), Quorum requirements",
+                    "registered_url": "https://www.legis.iowa.gov/docs/code/504.713.pdf",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
                     "reasons": [
-                        "A citation was proposed but no retrieved page displayed that section, so it could not be verified."
-                    ]
-                },
-                {
-                    "jurisdiction": "us/ms",
-                    "topic_key": "election/timeline",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "A citation was found but no page displayed it \u2014 searched Sep 30, 2026. Due to be re-checked Oct 30, 2026. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                        "A verified source already covers this subject, so it was not searched again."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -395,7 +306,25 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ms",
+                    "jurisdiction": "us/ia",
+                    "topic_key": "election/timeline",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Iowa Code \u00a7 504.705 (Revised Iowa Nonprofit Corporation Act), Notice of meeting",
+                    "registered_url": "https://www.legis.iowa.gov/docs/code/504.pdf|https://www.legis.iowa.gov/docs/code/504.705.pdf",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
+                },
+                {
+                    "jurisdiction": "us/ia",
                     "topic_key": "enforcement/adrs",
                     "registered": false,
                     "registered_reliable": false,
@@ -411,14 +340,16 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ms",
+                    "jurisdiction": "us/ia",
                     "topic_key": "enforcement/due_process",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Iowa Code \u00a7 504.622 (Revised Iowa Nonprofit Corporation Act) \u2013 Termination, expulsion, or suspension",
+                    "registered_url": "https://www.legis.iowa.gov/docs/code/504.pdf|https://www.legis.iowa.gov/docs/code/504.622.pdf",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
                     "reasons": [
-                        "No official source governs this subject here \u2014 searched Sep 30, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                        "A verified source already covers this subject, so it was not searched again."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -427,23 +358,31 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ms",
+                    "jurisdiction": "us/ia",
                     "topic_key": "enforcement/fine_schedule",
                     "registered": false,
                     "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "No official source governs this subject here \u2014 searched Sep 30, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
-                    ],
+                    "regime": "",
                     "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 2,
+                    "input_tokens": 37115,
+                    "output_tokens": 807,
+                    "query": "Iowa Horizontal Property Act (Chapter 499B, Horizontal Property (Condominiums)) may not exceed per violation levy reasonable fines for violations fine for each day the violation continues aggregate amount of the fines adopted and distributed schedule of fines fine may not constitute a lien increase in the amount of the fine schedule of fines monetary penalty continuing violation",
+                    "search_queries": [
+                        "Iowa Code 499B fines violations association declaration bylaws legis.iowa.gov",
+                        "Iowa Code 504.302 general powers nonprofit corporation impose dues, assessments, fines members"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "status": "no_authority_found",
+                    "reason_code": "no_authority_found",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "I found no Iowa statute that limits or guides fine amounts for HOA or condominium infractions. I retrieved the Iowa Legislature's listing for Chapter 499B (Horizontal Property), and no section title refers to fines or penalties. I retrieved the text of \u00a7499B.15 (bylaws contents) and \u00a7499B.21 (effect of documents), and neither sets fine limits or procedures. \u00a7504.302 (nonprofit general powers) lets a corporation impose dues, assessments and fees on members. As retrieved, it does not mention fines or any cap on them. Iowa Code \u00a7499C.201 was already set aside. I did not read every section of Chapter 499B in full, so a fine provision elsewhere in it is unlikely but not ruled out. Fine amounts appear to be left to the declaration, bylaws and rules."
+                    ]
                 },
                 {
-                    "jurisdiction": "us/ms",
+                    "jurisdiction": "us/ia",
                     "topic_key": "enforcement/idrs",
                     "registered": false,
                     "registered_reliable": false,
@@ -459,259 +398,66 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ms",
+                    "jurisdiction": "us/ia",
                     "topic_key": "fiduciary/business_judgment",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "regime": "",
-                    "candidates_tried": [
-                        {
-                            "url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
-                            "origin": "search_result",
-                            "authority_tier": "official",
-                            "passed": false,
-                            "reason": "Page is a bill or session law, not the codified statute; it may not be in effect and is superseded once codified."
-                        },
-                        {
-                            "url": "https://www.sos.ms.gov/content/documents/pol_res/llcs/1revisedLLCact.pdf",
-                            "origin": "search_result",
-                            "authority_tier": "official",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "url": "https://law.justia.com/codes/mississippi/title-79/chapter-11/mississippi-nonprofit-corporation-act/section-79-11-137/",
-                            "origin": "model_choice",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "Page could not be retrieved."
-                        },
-                        {
-                            "url": "https://law.justia.com/codes/mississippi/title-79/chapter-11/mississippi-nonprofit-corporation-act/section-79-11-281/",
-                            "origin": "search_result",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "Page could not be retrieved."
-                        },
-                        {
-                            "url": "https://law.justia.com/codes/mississippi/2010/title-79/11/",
-                            "origin": "search_result",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "Page could not be retrieved."
-                        },
-                        {
-                            "url": "https://law.justia.com/codes/mississippi/2019/title-79/chapter-11/mississippi-nonprofit-corporation-act/",
-                            "origin": "search_result",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "Page could not be retrieved."
-                        },
-                        {
-                            "url": "https://law.justia.com/codes/mississippi/2013/title-79/chapter-11/mississippi-nonprofit-corporation-act/section-79-11-281",
-                            "origin": "search_result",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "Page could not be retrieved."
-                        },
-                        {
-                            "url": "https://law.justia.com/codes/mississippi/title-79/chapter-11/mississippi-nonprofit-corporation-act/",
-                            "origin": "search_result",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "Page could not be retrieved."
-                        }
-                    ],
-                    "search_requests": 3,
-                    "input_tokens": 47798,
-                    "output_tokens": 1785,
-                    "query": "Mississippi nonprofit corporation act business judgment rule director liability good faith ordinarily prudent person board of directors discharging the duties of a director reasonably believes to be in the best interests",
-                    "search_queries": [
-                        "Mississippi Code 79-11 nonprofit director standards of conduct good faith liability immunity directors",
-                        "Mississippi Code 79-11-271 liability of directors nonprofit corporation",
-                        "Mississippi Code 79-11-123 articles of incorporation liability of a director may be eliminated or limited nonprofit"
-                    ],
-                    "legs": 1,
-                    "model": "claude-sonnet-5-5",
-                    "authority_preference": "official_first",
-                    "status": "no_authority_found",
-                    "reason_code": "no_verifiable_page",
-                    "citation": "Miss. Code Ann. \u00a7 79-11-137(4) (Mississippi Nonprofit Corporation Act), contents of articles of incorporation: elimination or limitation of director liability",
-                    "fallback_recommendation": "",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Iowa Code \u00a7 504.832 (Revised Iowa Nonprofit Corporation Act), Standards of liability for directors",
+                    "registered_url": "https://www.legis.iowa.gov/docs/ico/chapter/504.pdf",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
                     "reasons": [
-                        "A citation was proposed but no retrieved page displayed that section, so it could not be verified."
-                    ]
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ms",
+                    "jurisdiction": "us/ia",
                     "topic_key": "fiduciary/due_diligence",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "regime": "",
-                    "candidates_tried": [
-                        {
-                            "url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
-                            "origin": "search_result",
-                            "authority_tier": "official",
-                            "passed": false,
-                            "reason": "Page is a bill or session law, not the codified statute; it may not be in effect and is superseded once codified."
-                        },
-                        {
-                            "url": "https://www.sos.ms.gov/content/documents/pol_res/llcs/1revisedLLCact.pdf",
-                            "origin": "search_result",
-                            "authority_tier": "official",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "url": "https://billstatus.ls.state.ms.us/documents/2012/html/SB/2600-2699/SB2635IN.htm",
-                            "origin": "search_result",
-                            "authority_tier": "official",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "url": "https://law.justia.com/codes/mississippi/title-79/chapter-11/mississippi-nonprofit-corporation-act/",
-                            "origin": "model_choice",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "Page could not be retrieved."
-                        },
-                        {
-                            "url": "https://law.justia.com/codes/mississippi/2010/title-79/11/",
-                            "origin": "model_alternate",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "Page could not be retrieved."
-                        },
-                        {
-                            "url": "https://unicourt.github.io/cic-code-ms/transforms/ms/ocms/r74/gov.ms.code.title.79.html",
-                            "origin": "search_result",
-                            "authority_tier": "secondary",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ],
-                    "search_requests": 3,
-                    "input_tokens": 44195,
-                    "output_tokens": 1401,
-                    "query": "Mississippi nonprofit corporation act reasonable inquiry informed decision reliance on reports reliance on experts officers and directors entitled to rely on information opinions reports or statements professional or expert competence",
-                    "search_queries": [
-                        "Mississippi Code 79-11 nonprofit directors standards of conduct reasonable inquiry rely on information reports",
-                        "Mississippi Code 79-11-267 general standards for directors",
-                        "Mississippi Code \u00a7 79-11-275 Officers to act in best interests of corporation; reliance upon others for information"
-                    ],
-                    "legs": 1,
-                    "model": "claude-sonnet-5-5",
-                    "authority_preference": "official_first",
-                    "status": "admitted",
-                    "reason_code": "admitted",
-                    "citation": "Miss. Code Ann. \u00a7 79-11-275 (Mississippi Nonprofit Corporation Act), officers to act in best interests of corporation; reliance upon others for information; liability of officers",
-                    "url": "https://unicourt.github.io/cic-code-ms/transforms/ms/ocms/r74/gov.ms.code.title.79.html",
-                    "authority_tier": "secondary",
-                    "confidence": 0.3,
-                    "governs_topic": "partial",
-                    "topic_match": "uncertain",
-                    "coverage": "partial",
-                    "sections_observed": [
-                        "79-11-275"
-                    ],
-                    "content_hash": "4316847eabe5959271b82b06bde181bd05ecb83757be0d427fe9fdf27d8fe143",
-                    "notes": "The only other Mississippi Nonprofit Corporation Act section I found on this topic is \u00a7 79-11-275, which covers officers. The Justia chapter index, 2025 and 2010 versions, lists it by a title that mentions reliance on others for information. I could not retrieve a page showing the section's text, so I cannot confirm what it says about informed decisions or reasonable inquiry. The URL is the chapter index, not a page for the section itself, because I did not retrieve one. The director provision, \u00a7 79-11-267, was already set aside and is not reported. Its text, as reproduced in an unofficial code annotation, included a reliance-on-reports provision. I found no official Mississippi legislative page for either section. Coverage is partial because \u00a7 79-11-275 applies to officers, not directors.",
-                    "reasons": [],
-                    "parallels_admitted": []
-                },
-                {
-                    "jurisdiction": "us/ms",
-                    "topic_key": "fiduciary/duty_of_loyalty",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "regime": "",
-                    "candidates_tried": [
-                        {
-                            "url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
-                            "origin": "search_result",
-                            "authority_tier": "official",
-                            "passed": false,
-                            "reason": "Page is a bill or session law, not the codified statute; it may not be in effect and is superseded once codified."
-                        },
-                        {
-                            "url": "https://www.sos.ms.gov/content/documents/pol_res/llcs/1revisedLLCact.pdf",
-                            "origin": "search_result",
-                            "authority_tier": "official",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "url": "https://billstatus.ls.state.ms.us/documents/2012/html/SB/2600-2699/SB2635IN.htm",
-                            "origin": "search_result",
-                            "authority_tier": "official",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "url": "https://law.justia.com/codes/mississippi/title-79/chapter-11/mississippi-nonprofit-corporation-act/",
-                            "origin": "model_choice",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "Page could not be retrieved."
-                        },
-                        {
-                            "url": "https://www.hopb.co/mississippi-nonprofit-corporation-act-title-79-chapter-11",
-                            "origin": "model_alternate",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "This citation was already set aside for this jurisdiction, so it was not accepted again."
-                        },
-                        {
-                            "url": "https://law.justia.com/codes/mississippi/2010/title-79/11/",
-                            "origin": "search_result",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "Page could not be retrieved."
-                        },
-                        {
-                            "url": "https://law.justia.com/codes/mississippi/2013/title-79/chapter-11/mississippi-nonprofit-corporation-act/section-79-11-269",
-                            "origin": "search_result",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "Page could not be retrieved."
-                        },
-                        {
-                            "url": "https://law.justia.com/codes/mississippi/title-79/chapter-11/mississippi-nonprofit-corporation-act/section-79-11-269/",
-                            "origin": "search_result",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "Page could not be retrieved."
-                        }
-                    ],
-                    "search_requests": 3,
-                    "input_tokens": 43626,
-                    "output_tokens": 1388,
-                    "query": "Mississippi nonprofit corporation act duty of loyalty conflict of interest self-dealing interested director transaction disclosure of interest",
-                    "search_queries": [
-                        "Mississippi Code 79-11 nonprofit directors conflict of interest standards of conduct directors",
-                        "Mississippi Code 79-11-267 general standards for directors",
-                        "Mississippi Code \u00a7 79-11-267 Director to act in best interests of corporation justia"
-                    ],
-                    "legs": 1,
-                    "model": "claude-sonnet-5-5",
-                    "authority_preference": "official_first",
-                    "status": "no_authority_found",
-                    "reason_code": "citation_set_aside",
-                    "citation": "Miss. Code Ann. \u00a7 79-11-267 (Mississippi Nonprofit Corporation Act \u2013 director to act in best interests of corporation; reliance upon others for information; liability of directors)",
-                    "fallback_recommendation": "",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Iowa Code \u00a7 504.831 (General standards for directors), Revised Iowa Nonprofit Corporation Act, ch. 504",
+                    "registered_url": "https://www.legis.iowa.gov/docs/code/504.831.pdf|https://www.legis.iowa.gov/docs/code/504.pdf",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
                     "reasons": [
-                        "The search proposed Miss. Code Ann. \u00a7 79-11-267 (Mississippi Nonprofit Corporation Act \u2013 director to act in best interests of corporation; reliance upon others for information; liability of directors), which was set aside earlier for this jurisdiction, so it was not accepted again. No other section was proposed."
-                    ]
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ms",
+                    "jurisdiction": "us/ia",
+                    "topic_key": "fiduciary/duty_of_loyalty",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Iowa Code \u00a7 504.831 (General standards for directors), Revised Iowa Nonprofit Corporation Act, ch. 504",
+                    "registered_url": "https://www.legis.iowa.gov/docs/code/504.831.pdf|https://www.legis.iowa.gov/docs/code/504.pdf",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
+                },
+                {
+                    "jurisdiction": "us/ia",
                     "topic_key": "fiduciary/liability_exposure",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "Miss. Code Ann. \u00a7 79-11-759",
-                    "registered_url": "https://www.hopb.co/mississippi-hoa-managing-agents-and-association-funds",
+                    "registered_citation": "Iowa Code \u00a7 504.901 (Revised Iowa Nonprofit Corporation Act) \u2013 Personal liability",
+                    "registered_url": "https://www.legis.iowa.gov/docs/code/504.901.pdf",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -724,38 +470,34 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ms",
+                    "jurisdiction": "us/ia",
                     "topic_key": "fiduciary/standard_of_care",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "regime": "",
-                    "candidates_tried": [],
-                    "search_requests": 2,
-                    "input_tokens": 22460,
-                    "output_tokens": 1098,
-                    "query": "Mississippi nonprofit corporation act standard of care duty of care ordinarily prudent person in a like position good faith best interests of the corporation standards of conduct for directors under similar circumstances reasonably believes",
-                    "search_queries": [
-                        "Mississippi Code 79-11 nonprofit directors general standards of conduct good faith ordinarily prudent person",
-                        "Mississippi Code 79-11-267 directors standards of conduct nonprofit corporation"
-                    ],
-                    "legs": 1,
-                    "model": "claude-sonnet-5-5",
-                    "status": "no_authority_found",
-                    "reason_code": "no_authority_found",
-                    "fallback_recommendation": "",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Iowa Code \u00a7 504.831 (General standards for directors), Revised Iowa Nonprofit Corporation Act, ch. 504",
+                    "registered_url": "https://www.legis.iowa.gov/docs/code/504.831.pdf|https://www.legis.iowa.gov/docs/code/504.pdf",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
                     "reasons": [
-                        "The only director standard-of-conduct provision in the Mississippi Nonprofit Corporation Act is \u00a7 79-11-267, which was already set aside, so I did not report it. The search results showed no other Nonprofit Act section setting a prudent-person duty of care for directors. Section 79-4-8.30 of the Mississippi Business Corporation Act has an ordinarily-prudent-person standard, but I did not retrieve its text and it covers business corporations rather than nonprofit HOAs. Sections 79-11-269 (conflict of interest) and 79-11-275 (officers) address different subjects."
-                    ]
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ms",
+                    "jurisdiction": "us/ia",
                     "topic_key": "meetings/executive_session",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Iowa Code \u00a7 499B.15(2) (Horizontal Property (Condominiums) \u2013 Contents of bylaws)",
+                    "registered_url": "https://www.legis.iowa.gov/docs/code/2024/499B.15.pdf|https://www.legis.iowa.gov/docs/code/499B.15.pdf",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
                     "reasons": [
-                        "No official source governs this subject here \u2014 searched Sep 30, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                        "A verified source already covers this subject, so it was not searched again."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -764,14 +506,16 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ms",
+                    "jurisdiction": "us/ia",
                     "topic_key": "meetings/member_participation",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Iowa Code \u00a7 499B.15(2) (Horizontal Property (Condominiums) \u2013 Contents of bylaws)",
+                    "registered_url": "https://www.legis.iowa.gov/docs/code/2024/499B.15.pdf|https://www.legis.iowa.gov/docs/code/499B.15.pdf",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
                     "reasons": [
-                        "No official source governs this subject here \u2014 searched Sep 30, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                        "A verified source already covers this subject, so it was not searched again."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -780,121 +524,48 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ms",
+                    "jurisdiction": "us/ia",
                     "topic_key": "meetings/minutes_requirement",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "regime": "",
-                    "candidates_tried": [
-                        {
-                            "url": "https://www.ethics.ms.gov/thepublicrecordact",
-                            "origin": "search_result",
-                            "authority_tier": "official",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "url": "https://www.sos.ms.gov/content/documents/pol_res/llcs/1revisedLLCact.pdf",
-                            "origin": "search_result",
-                            "authority_tier": "official",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "url": "https://law.justia.com/codes/mississippi/title-79/chapter-11/mississippi-nonprofit-corporation-act/section-79-11-285/",
-                            "origin": "model_choice",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "Page could not be retrieved."
-                        },
-                        {
-                            "url": "https://law.justia.com/codes/mississippi/2013/title-79/chapter-11/mississippi-nonprofit-corporation-act/section-79-11-285/",
-                            "origin": "model_alternate",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "Page could not be retrieved."
-                        },
-                        {
-                            "url": "https://www.steadily.com/blog/mississippi-hoa-laws-regulations",
-                            "origin": "search_result",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "url": "https://law.justia.com/codes/mississippi/2010/title-89/9/89-9-17",
-                            "origin": "search_result",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "Page could not be retrieved."
-                        },
-                        {
-                            "url": "https://microhoa.com/mississippi/",
-                            "origin": "search_result",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "url": "https://www.runhoa.com/mississippi-laws/",
-                            "origin": "search_result",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        }
-                    ],
-                    "search_requests": 3,
-                    "input_tokens": 51359,
-                    "output_tokens": 1120,
-                    "query": "Mississippi Condominium Law minutes of the meeting keep minutes minutes shall be maintained record of the votes cast action taken by the board made available within a reasonable time written record of the proceedings minute book retained for a period of request for a copy of the minutes",
-                    "search_queries": [
-                        "Mississippi Condominium Act minutes of meetings association records available for examination Miss. Code 89-9",
-                        "Mississippi Code 79-11-267 corporate records minutes nonprofit corporation members inspect",
-                        "Mississippi Code 79-11-285 members' right to inspect and copy corporation records"
-                    ],
-                    "legs": 1,
-                    "model": "claude-sonnet-5-5",
-                    "authority_preference": "official_first",
-                    "status": "no_authority_found",
-                    "reason_code": "no_verifiable_page",
-                    "citation": "Miss. Code Ann. \u00a7 79-11-285 (Mississippi Nonprofit Corporation Act: members' right to inspect and copy corporation records)",
-                    "fallback_recommendation": "",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Iowa Code \u00a7 499C.1 (Unit Owners Associations \u2014 Access to Records)",
+                    "registered_url": "https://www.legis.iowa.gov/docs/code/2024/499C.pdf",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
                     "reasons": [
-                        "A citation was proposed but no retrieved page displayed that section, so it could not be verified."
-                    ]
-                },
-                {
-                    "jurisdiction": "us/ms",
-                    "topic_key": "meetings/notice_requirement",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "regime": "",
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
                     "candidates_tried": [],
-                    "search_requests": 3,
-                    "input_tokens": 50275,
-                    "output_tokens": 959,
-                    "query": "Mississippi Condominium Law notice of the meeting notice of a board meeting at least ten days before the meeting days before the meeting hand delivery or first-class mail notice by electronic mail posted on the association website time date and location of the meeting emergency meeting without notice notice shall state affidavit of mailing or posting",
-                    "search_queries": [
-                        "Mississippi Code condominium association board meeting notice unit owners \u00a7 89-9",
-                        "Mississippi homeowners association board meetings notice statute",
-                        "Mississippi Code \u00a7 79-11-261 notice of regular and special meetings of board of directors"
-                    ],
-                    "legs": 1,
-                    "model": "claude-sonnet-5-5",
-                    "status": "no_authority_found",
-                    "reason_code": "no_authority_found",
-                    "fallback_recommendation": "",
-                    "reasons": [
-                        "Mississippi has no HOA statute for planned communities. The Condominium Law (Miss. Code Ann. \u00a7 89-9-17) only says a declaration may provide for notices and meeting dates. It sets no notice period or delivery method. The Nonprofit Corporation Act is the only statute I found that sets a board-meeting notice rule: \u00a7 79-11-259 gives a two-day default for special meetings and none for regular meetings. That section is on the set-aside list, so I did not report it. The other sections I retrieved do not set a board-meeting notice period or delivery method. \u00a7 79-11-255 covers where meetings are held and remote participation. \u00a7 79-11-261 covers waiver of notice. Note that \u00a7 79-11-205 (10 to 60 days) applies to member meetings, not board meetings. I did not retrieve it from an official source."
-                    ]
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ms",
+                    "jurisdiction": "us/ia",
+                    "topic_key": "meetings/notice_requirement",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Iowa Code \u00a7 499B.15(2) (Horizontal Property (Condominiums) \u2013 Contents of bylaws)",
+                    "registered_url": "https://www.legis.iowa.gov/docs/code/2024/499B.15.pdf|https://www.legis.iowa.gov/docs/code/499B.15.pdf",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
+                },
+                {
+                    "jurisdiction": "us/ia",
                     "topic_key": "meetings/virtual_meetings",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "Miss. Code Ann. \u00a7 79-11-753",
-                    "registered_url": "https://www.hopb.co/mississippi-hoa-managing-agents-and-association-funds",
+                    "registered_citation": "Iowa Code \u00a7 504.702A (Remote participation in meetings of members), Revised Iowa Nonprofit Corporation Act",
+                    "registered_url": "https://www.legis.iowa.gov/docs/ico/chapter/504.pdf",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -907,7 +578,7 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ms",
+                    "jurisdiction": "us/ia",
                     "topic_key": "reserves/disclosures",
                     "registered": false,
                     "registered_reliable": false,
@@ -923,7 +594,7 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ms",
+                    "jurisdiction": "us/ia",
                     "topic_key": "reserves/funding_standard",
                     "registered": false,
                     "registered_reliable": false,
@@ -939,7 +610,7 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ms",
+                    "jurisdiction": "us/ia",
                     "topic_key": "reserves/study_requirement",
                     "registered": false,
                     "registered_reliable": false,
@@ -955,14 +626,16 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ms",
+                    "jurisdiction": "us/ia",
                     "topic_key": "rules/amendment_procedures",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Iowa Code \u00a7 499B.14 (Horizontal Property Act, Bylaws)",
+                    "registered_url": "https://www.legis.iowa.gov/docs/code/499B.html",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
                     "reasons": [
-                        "No official source governs this subject here \u2014 searched Sep 30, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                        "A verified source already covers this subject, so it was not searched again."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -971,7 +644,7 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/ms",
+                    "jurisdiction": "us/ia",
                     "topic_key": "rules/enforcement_consistency",
                     "registered": false,
                     "registered_reliable": false,
@@ -988,22 +661,22 @@
                 }
             ],
             "url_patterns": {
-                "us/ms": {
-                    "status": "settled",
-                    "detail": "Already attempted with this many official links; tried again once more are on file."
+                "us/ia": {
+                    "status": "failed",
+                    "detail": "The pattern did not build a page displaying 499C.1."
                 }
             },
             "spend_ledger": {
-                "scope": "sl_43c7b57c1c4ea492",
-                "spent_usd": 1.08,
-                "limit_usd": 5,
+                "scope": "sl_fe00c5b260a5f428",
+                "spent_usd": 0.28,
+                "limit_usd": 200,
                 "reached": false
             }
         },
         "jurisdictions": [
-            "us/ms"
+            "us/ia"
         ],
         "topic_keys": []
     },
-    "updated_at": "2026-10-13T18:55:22-07:00"
+    "updated_at": "2026-10-14T10:06:42-07:00"
 }

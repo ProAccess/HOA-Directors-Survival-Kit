@@ -808,6 +808,13 @@ function sourceDuplicateConsolidationKey(array $source): string
     $citation = normalizeSourceCitation((string)($source['citation'] ?? ''));
     $parts = preg_split('/§+/u', $citation, 2);
     $authority = trim((string)($parts[0] ?? ''));
+    // With no section sign ("RCW 64.90.405", "C.R.S. 7-128-401 — General standards...") the whole citation was the authority, so the
+    // same provision cited with and without its title was never grouped: the authority is what comes before the section number.
+    if (count($parts) < 2) {
+        $token = sourceExtractPrimarySectionToken($citation);
+        $at = $token === '' ? false : mb_stripos($citation, $token);
+        if ($at !== false && $at > 0) $authority = trim(mb_substr($citation, 0, $at));
+    }
     $signature = sourceCitationSignature((string)($source['citation'] ?? ''));
     if ($authority !== '' && $signature !== '') {
         $authority = mb_strtolower((string)preg_replace('/[^\p{L}\p{N}]+/u', '', $authority));
@@ -862,9 +869,10 @@ function sourceExtractPrimarySectionToken(string $citation): string
     // numeric pattern extractCitedSectionTokens() already uses, so both agree on what a
     // "section number" looks like.
     // "Michigan Condominium Act, 1978 PA 59, MCL 559.157" names a year before its section; the cited-section reader skips years.
-    $cited = extractCitedSectionTokens($primary);
+    // The same reviewed tokens screening uses, so the URL builders never read an act's number ("765 ILCS 160/1-45") as the section.
+    $cited = citationVerificationTokens($primary);
     if ($cited) return trim((string)$cited[0]);
-    if (preg_match('/\b\d+[A-Za-z]?(?:[.\-]\d+[A-Za-z]?)+\b|\b\d{3,6}[A-Za-z]?\b/', $primary, $m)) {
+    if (preg_match('/\b\d+[A-Za-z]?(?:[.\-]\d+[A-Za-z]?)+\b|\b\d{3,6}[A-Za-z]?\b/', citationWithoutActPrefixes($primary), $m)) {
         return trim($m[0]);
     }
     return '';
@@ -2947,13 +2955,10 @@ function verifyCandidateContainsSection(string $url, string $citation, int $time
     $policy = sourceValidationPolicy();
     if ($timeoutSecs <= 0) $timeoutSecs = $policy['fetch_timeout_secs'];
 
+    // The AI reviews each citation once (which numbers are sections, which an act's number or range), so a style the parser
+    // does not know, or a number it reads wrongly, does not wait for the parser to be patched for that state.
+    aiCitationTokensEnsure($citation);
     $tokens = citationVerificationTokens($citation);
-    // A citation the parser cannot read is read by the AI once, so a new style of citation (Massachusetts's "Mass. Gen. Laws
-    // ch. 183A, § 6" was flagged "no section number" by a section that plainly has one) does not wait for the parser to learn it.
-    if (!$tokens) {
-        aiCitationTokensEnsure($citation);
-        $tokens = citationVerificationTokens($citation);
-    }
     $source = ['citation' => $citation, 'url' => $url];
 
     $unreachable = [];
@@ -8171,8 +8176,9 @@ function extractCitedSectionTokens(string $citation): array
 function citationVerificationTokens(string $citation): array
 {
     $parsed = citationParsedTokens($citation);
-    // A citation in a style the parser cannot read gets the section the AI read from it, once (aiCitationTokensEnsure()).
-    return $parsed ?: aiCitationTokensLookup($citation);
+    // The AI's review of the citation, once it has been made (aiCitationTokensEnsure()), corrects the parser both ways.
+    $entry = aiCitationEntry($citation);
+    return $entry === null ? $parsed : citationMergeTokens($citation, $parsed, array_map('strval', (array)$entry['tokens']));
 }
 
 /** What the code's own parser reads from a citation, without the AI's answers for citations it cannot read. */
@@ -15270,6 +15276,11 @@ switch ($action) {
                 ]);
             }
             $purged = sourceSplitPurgeReplacedOriginals($jKey, $layer, true);
+            // A disputed page whose every section and topic another source already holds is set aside, and the report says so.
+            $redundant = sourceIntegrityRejectRedundantDisputes($jKey, $layer, true);
+            if ($redundant) {
+                appendAuditLog('sourceRedundantDisputeRejected', ['jurisdiction' => $jKey, 'layer' => $layer, 'rejected' => $redundant]);
+            }
             $superseded = sourceIntegrityPurgeSupersededRepairs($jKey, $layer, true);
             if ($superseded) {
                 appendAuditLog('sourceSupersededRepairsPurged', ['jurisdiction' => $jKey, 'layer' => $layer, 'deleted' => array_column($superseded, 'citation')]);
@@ -15303,6 +15314,7 @@ switch ($action) {
                 // Automatic must not mean invisible: the operator is told what was set aside
                 // and what came back, with the citations, not left to notice a changed count.
                 'auto_rejected' => $settled['rejected'],
+                'auto_redundant' => $redundant,
                 'auto_restored' => $settled['restored'],
                 'auto_purged' => $purged,
                 'auto_retired_topics' => $retiredTopics,

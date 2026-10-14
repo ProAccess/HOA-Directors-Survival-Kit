@@ -3,7 +3,7 @@
     "jurisdiction_label": "United States \u2014 Iowa",
     "version": "0.3",
     "effective_date": "",
-    "last_verified": "2026-10-06T17:37:18-07:00",
+    "last_verified": "2026-10-14T10:06:21-07:00",
     "next_review_due": "2028-01-01",
     "sources": [
         {
@@ -3368,6 +3368,96 @@
                 "free_checked_at": "2026-10-13T17:56:26-07:00",
                 "free_result": "official_page_failed: Page could not be retrieved."
             }
+        },
+        {
+            "citation": "Iowa Code \u00a7 504.206 (Bylaws), Revised Iowa Nonprofit Corporation Act, Chapter 504",
+            "url": "https://www.legis.iowa.gov/docs/code/504.206.pdf",
+            "last_verified": "2026-10-14T10:06:21-07:00",
+            "last_change_check": "2026-10-14T10:06:21-07:00",
+            "last_verified_method": "",
+            "content_hash": "74fffe177712128c1bd7b3e3ccb2e135cf2e7483f2803abbd5491536b11d0939",
+            "notes": "Iowa has no general HOA act that ranks statutes, CC&Rs, bylaws and rules. Section 504.206(2) says bylaws may contain any provision for regulating and managing the corporation's affairs that is not inconsistent with law or the articles of incorporation. For an HOA organized as a nonprofit corporation, that puts statute and articles above bylaws. It does not address CC&Rs/declarations or rules, so only part of the requested hierarchy is covered. The Justia page shows the single section. The official legis.iowa.gov page I retrieved is the whole-chapter PDF, which also contains \u00a7 504.206. Condominium-specific \u00a7 499B.21 and \u00a7 499C.105 were set aside as instructed.",
+            "topic_keys": [
+                "corp_structure/governing_hierarchy"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.4,
+            "discovered_at": "2026-10-14T10:06:21-07:00",
+            "topic_discovery": {
+                "corp_structure/governing_hierarchy": {
+                    "confidence": 0.4,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-14T10:06:21-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-14T10:06:21-07:00",
+                        "verified_url": "https://www.legis.iowa.gov/docs/code/504.206.pdf",
+                        "content_hash": "74fffe177712128c1bd7b3e3ccb2e135cf2e7483f2803abbd5491536b11d0939",
+                        "excerpt_url": "https://www.legis.iowa.gov/docs/code/504.206.pdf",
+                        "method": "section_containment",
+                        "excerpt_method": "code",
+                        "authority_tier": "official",
+                        "citation_claimed": "Iowa Code \u00a7 504.206 (Bylaws), Revised Iowa Nonprofit Corporation Act, Chapter 504",
+                        "sections_observed": [
+                            "504.206"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 376,
+                        "excerpt_opening": "504.206 Bylaws. 1. The incorporators or board of directors of a corporation shall adopt bylaws for the corporation. 2. The bylaws may contain any provision for regulating and managing the affairs of the corporation that is not inconsistent with law or the articles of incorporation. 2004 Acts, ch 1049, \u00a722, 192 Fri Dec 12 21:57:33 2025 Iowa Code 2026, Section 504.206 (19, 0)",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "Section 504.206(2) says bylaws may not be inconsistent with law or the articles of incorporation, which implies part of the hierarchy (statutes and articles above bylaws). It does not mention CC&Rs, rules, or an explicit priority order, so it only partially addresses the topic."
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.legis.iowa.gov",
+                            "origin": "official_pattern",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-14T10:06:21-07:00",
+            "link_screen_version": 0,
+            "link_content_hash": "74fffe177712128c1bd7b3e3ccb2e135cf2e7483f2803abbd5491536b11d0939",
+            "link_url_status": {
+                "https://www.legis.iowa.gov/docs/code/504.206.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-14T10:06:21-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
         }
     ],
     "topic_status": {
@@ -3472,16 +3562,16 @@
         "corp_structure/governing_hierarchy": {
             "status": "admitted",
             "reason_code": "admitted",
-            "detail": "Found by reading the whole document at www.legis.iowa.gov.",
-            "citation_proposed": "Iowa Code \u00a7 499C.105",
+            "detail": "",
+            "citation_proposed": "Iowa Code \u00a7 504.206 (Bylaws), Revised Iowa Nonprofit Corporation Act, Chapter 504",
             "authority_tier": "official",
             "fallback_recommendation": "",
-            "candidates_tried": 0,
+            "candidates_tried": 1,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-10-05T15:02:18-07:00",
-            "recheck_after": "2026-11-04T14:02:18-08:00",
-            "attempts": 3
+            "checked_at": "2026-10-14T10:06:21-07:00",
+            "recheck_after": "2026-11-13T09:06:21-08:00",
+            "attempts": 4
         },
         "corp_structure/quasi_government": {
             "status": "no_authority_found",
@@ -3624,18 +3714,18 @@
             "attempts": 1
         },
         "enforcement/fine_schedule": {
-            "status": "admitted",
-            "reason_code": "admitted",
-            "detail": "Found by reading the whole document at www.legis.iowa.gov.",
-            "citation_proposed": "Iowa Code \u00a7 499C.201",
-            "authority_tier": "official",
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no Iowa statute that limits or guides fine amounts for HOA or condominium infractions. I retrieved the Iowa Legislature's listing for Chapter 499B (Horizontal Property), and no section title refers to fines or penalties. I retrieved the text of \u00a7499B.15 (bylaws contents) and \u00a7499B.21 (effect of documents), and neither sets fine limits or procedures. \u00a7504.302 (nonprofit general powers) lets a corporation impose dues, assessments and fees on members. As retrieved, it does not mention fines or any cap on them. Iowa Code \u00a7499C.201 was already set aside. I did not read every section of Chapter 499B in full, so a fine provision elsewhere in it is unlikely but not ruled out. Fine amounts appear to be left to the declaration, bylaws and rules.",
+            "citation_proposed": "",
+            "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-10-05T15:02:18-07:00",
-            "recheck_after": "2026-11-04T14:02:18-08:00",
-            "attempts": 2
+            "checked_at": "2026-10-14T10:06:34-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 3
         },
         "enforcement/idrs": {
             "status": "no_authority_found",
@@ -3863,8 +3953,8 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-10-13T17:56:26-07:00",
-        "healthy": false
+        "checked_at": "2026-10-14T10:06:43-07:00",
+        "healthy": true
     },
     "source_discovery": {
         "publisher_probe": {
@@ -3972,10 +4062,6 @@
         },
         "corp_structure/governing_hierarchy": {
             "sources_signature": "v2:78711077632ce46a68e41991952784ef91621fc24fd5a11d7a3d3018da2f6b2d",
-            "recorded_at": "2026-10-12T23:48:56-07:00"
-        },
-        "enforcement/fine_schedule": {
-            "sources_signature": "v2:61fbdc473b99ca6921b077894bfe0f5882bb875bd340f7a46a9113a3169cffaa",
             "recorded_at": "2026-10-12T23:48:56-07:00"
         }
     }

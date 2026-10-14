@@ -1,6 +1,6 @@
 {
-    "run_id": "run_0045e8cf748efc74",
-    "checked_at": "2026-10-13T17:28:51-07:00",
+    "run_id": "run_286f07a65872dc2f",
+    "checked_at": "2026-10-14T10:07:16-07:00",
     "jurisdiction": "us/co",
     "level": "system",
     "category": "all",
@@ -30,7 +30,7 @@
                 {
                     "citation": "C.R.S. § 38-33.3-302(3)(b)",
                     "consulted_at": "2026-10-04T21:03:30-07:00",
-                    "source_index": 9,
+                    "source_index": 8,
                     "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
                     "change_effective_date": "2026-05-30",
                     "snapshot_hash": "bf0595dbd43442e44e4b5e9694ba38b3f67a14ddaece901231280c40286013a8",
@@ -126,7 +126,7 @@
                 {
                     "citation": "C.R.S. 38-33.3-302 — Powers of unit owners' association",
                     "consulted_at": "2026-10-04T21:03:30-07:00",
-                    "source_index": 7,
+                    "source_index": 6,
                     "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf|https://colorado.public.law/statutes/crs_38-33.3-302",
                     "change_effective_date": "2026-05-30",
                     "snapshot_hash": "279a0f1cb701db79a0ea6c16d2f8ef53d4e4968d9e0d6e98ef96a1c8c4293e9e",
@@ -138,7 +138,7 @@
                 {
                     "citation": "C.R.S. 38-33-106(1) (Condominium Ownership Act, Condominium bylaws - contents - exemptions)",
                     "consulted_at": "2026-10-04T21:03:30-07:00",
-                    "source_index": 35,
+                    "source_index": 34,
                     "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
                     "change_effective_date": "2026-05-30",
                     "snapshot_hash": "d1e54d9e7da5ae54ede1f81aff3a34306332f112247a89a6b0e2b3a5d5cf9f4d",
@@ -220,7 +220,7 @@
                 {
                     "citation": "C.R.S. § 38-33.3-302(3)(b)",
                     "consulted_at": "2026-10-04T21:03:30-07:00",
-                    "source_index": 9,
+                    "source_index": 8,
                     "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
                     "change_effective_date": "2026-05-30",
                     "snapshot_hash": "bf0595dbd43442e44e4b5e9694ba38b3f67a14ddaece901231280c40286013a8",
@@ -311,7 +311,7 @@
                 {
                     "citation": "Colo. Rev. Stat. § 38-33.3-315",
                     "consulted_at": "2026-10-04T21:04:19-07:00",
-                    "source_index": 10,
+                    "source_index": 9,
                     "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
                     "change_effective_date": "2026-05-30",
                     "snapshot_hash": "87700b706c381d45fa52928e171e0025a8ed92eb17efb16afe8a7aaccf2dc029",
@@ -400,7 +400,7 @@
                 {
                     "citation": "Colo. Rev. Stat. § 38-33.3-303(4)(a)",
                     "consulted_at": "2026-10-04T21:04:19-07:00",
-                    "source_index": 11,
+                    "source_index": 10,
                     "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
                     "change_effective_date": "2026-05-30",
                     "snapshot_hash": "3477cda6a71bb0793c31c782fec3d368943ddafe80381a6872e9d590297fbeb6",
@@ -489,7 +489,7 @@
                 {
                     "citation": "Colo. Rev. Stat. § 38-33.3-303(4)(a)(II) (2024)",
                     "consulted_at": "2026-10-04T21:04:19-07:00",
-                    "source_index": 12,
+                    "source_index": 11,
                     "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
                     "change_effective_date": "2026-05-30",
                     "snapshot_hash": "5d13f5f612183280ceb34cbba86f4597ed24d7687f6feed6a735f5a38344a133",
@@ -578,7 +578,7 @@
                 {
                     "citation": "Colo. Rev. Stat. § 38-33.3-301 (Organization of unit owners' association), part of the Colorado Common Interest Ownership Act",
                     "consulted_at": "2026-10-04T21:05:40-07:00",
-                    "source_index": 13,
+                    "source_index": 12,
                     "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2016-title-38.pdf",
                     "change_effective_date": "2026-05-30",
                     "snapshot_hash": "cc7ef3c80aef0e5e8c4e1fe9cd7e100cee9cc55a08edbfd47f674fbb42ba1adf",
@@ -590,7 +590,7 @@
                 {
                     "citation": "C.R.S. 38-33-106(3)(h) (Condominium Ownership Act, condominium bylaws – contents – exemptions)",
                     "consulted_at": "2026-10-04T21:05:40-07:00",
-                    "source_index": 36,
+                    "source_index": 35,
                     "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
                     "change_effective_date": "2026-05-30",
                     "snapshot_hash": "d1e54d9e7da5ae54ede1f81aff3a34306332f112247a89a6b0e2b3a5d5cf9f4d",
@@ -677,7 +677,7 @@
                 {
                     "citation": "C.R.S. 38-33.3-203 (Construction and validity of declaration and bylaws), Colorado Common Interest Ownership Act",
                     "consulted_at": "2026-10-04T21:05:40-07:00",
-                    "source_index": 37,
+                    "source_index": 36,
                     "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
                     "change_effective_date": "2026-05-30",
                     "snapshot_hash": "7a6fc407a485fd9ffb84d09c533f9bc45abb84101c47d86ac3c470143f2b4714",
@@ -758,7 +758,7 @@
                 {
                     "citation": "§ 38-33.3-209.4",
                     "consulted_at": "2026-10-04T21:06:54-07:00",
-                    "source_index": 45,
+                    "source_index": 44,
                     "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
                     "change_effective_date": "2026-05-30",
                     "snapshot_hash": "06c6caadbddce7361c85e14fbe4b972e0a352f72968016035333238ee81c937e",
@@ -843,7 +843,7 @@
                 {
                     "citation": "Colo. Rev. Stat. § 38-33.3-316(8) (Lien for assessments — liens for fines, fees, charges, costs, and attorney fees — limitations)",
                     "consulted_at": "2026-10-04T21:06:54-07:00",
-                    "source_index": 17,
+                    "source_index": 16,
                     "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
                     "change_effective_date": "2026-05-30",
                     "snapshot_hash": "4c9b00c7d1e200a39fae293b7139e52dc99b0d4cb9784241985c0814503a0af6",
@@ -928,7 +928,7 @@
                 {
                     "citation": "Colo. Rev. Stat. § 38-33.3-310 (2024)",
                     "consulted_at": "2026-10-04T21:07:40-07:00",
-                    "source_index": 18,
+                    "source_index": 17,
                     "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
                     "change_effective_date": "2026-05-30",
                     "snapshot_hash": "4db2ace010d1b2ee8f90ff6f4ad3bb20c4afd68f9a936deb821ace4de1c0b756",
@@ -940,7 +940,7 @@
                 {
                     "citation": "C.R.S. § 38-33.3-310(1)(b) (Colorado Common Interest Ownership Act, Voting - proxies)",
                     "consulted_at": "2026-10-04T21:07:40-07:00",
-                    "source_index": 39,
+                    "source_index": 38,
                     "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
                     "change_effective_date": "2026-05-30",
                     "snapshot_hash": "4db2ace010d1b2ee8f90ff6f4ad3bb20c4afd68f9a936deb821ace4de1c0b756",
@@ -1022,7 +1022,7 @@
                 {
                     "citation": "Colo. Rev. Stat. § 38-33.3-303(3)(a)",
                     "consulted_at": "2026-10-04T21:07:40-07:00",
-                    "source_index": 19,
+                    "source_index": 18,
                     "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
                     "change_effective_date": "2026-05-30",
                     "snapshot_hash": "5d13f5f612183280ceb34cbba86f4597ed24d7687f6feed6a735f5a38344a133",
@@ -1103,7 +1103,7 @@
                 {
                     "citation": "C.R.S. § 38-33.3-310(1)(b)(I)(C)",
                     "consulted_at": "2026-10-04T21:07:40-07:00",
-                    "source_index": 20,
+                    "source_index": 19,
                     "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
                     "change_effective_date": "2026-05-30",
                     "snapshot_hash": "4db2ace010d1b2ee8f90ff6f4ad3bb20c4afd68f9a936deb821ace4de1c0b756",
@@ -1185,7 +1185,7 @@
                 {
                     "citation": "Colo. Rev. Stat. § 38-33.3-309 (Quorums)",
                     "consulted_at": "2026-10-04T21:07:40-07:00",
-                    "source_index": 21,
+                    "source_index": 20,
                     "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
                     "change_effective_date": "2026-05-30",
                     "snapshot_hash": "baeb8786d49af070acc551daf337ea8c87271bb9b3686ff2bd4ce62352643397",
@@ -1280,7 +1280,7 @@
                 {
                     "citation": "C.R.S. § 38-33.3-308(1) (as made applicable to pre-1992 condominiums governed by the Condominium Ownership Act via C.R.S. § 38-33.3-117(1))",
                     "consulted_at": "2026-10-04T21:07:40-07:00",
-                    "source_index": 32,
+                    "source_index": 31,
                     "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
                     "change_effective_date": "2026-05-30",
                     "snapshot_hash": "1557aae2bd690f75abfcc92dadb0e78dd0d7ddadca154ad3c5bdb2e2a0df2bb6",
@@ -1361,7 +1361,7 @@
                 {
                     "citation": "Colo. Rev. Stat. § 38-33.3-124 (Legislative declaration - alternative dispute resolution encouraged - policy statement required)",
                     "consulted_at": "2026-10-04T21:09:34-07:00",
-                    "source_index": 22,
+                    "source_index": 21,
                     "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
                     "change_effective_date": "2026-05-30",
                     "snapshot_hash": "24a1e939dfd7e858d35b0c1739894c81d1300ca85866cb1bb11a7bf49ca03e97",
@@ -1454,7 +1454,7 @@
                 {
                     "citation": "Colo. Rev. Stat. § 38-33.3-302",
                     "consulted_at": "2026-10-04T21:09:34-07:00",
-                    "source_index": 15,
+                    "source_index": 14,
                     "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
                     "change_effective_date": "2026-05-30",
                     "snapshot_hash": "a0abe0db66d44579ca9c1eb338e4929e0204ecc13bdbd791443b66aa7d0e4074",
@@ -1537,7 +1537,7 @@
                 {
                     "citation": "Colo. Rev. Stat. § 38-33.3-302",
                     "consulted_at": "2026-10-04T21:09:34-07:00",
-                    "source_index": 15,
+                    "source_index": 14,
                     "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
                     "change_effective_date": "2026-05-30",
                     "snapshot_hash": "a0abe0db66d44579ca9c1eb338e4929e0204ecc13bdbd791443b66aa7d0e4074",
@@ -1622,7 +1622,7 @@
                 {
                     "citation": "Colo. Rev. Stat. § 38-33.3-124 (Legislative declaration - alternative dispute resolution encouraged - policy statement required)",
                     "consulted_at": "2026-10-04T21:09:34-07:00",
-                    "source_index": 22,
+                    "source_index": 21,
                     "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
                     "change_effective_date": "2026-05-30",
                     "snapshot_hash": "24a1e939dfd7e858d35b0c1739894c81d1300ca85866cb1bb11a7bf49ca03e97",
@@ -1716,7 +1716,7 @@
                 {
                     "citation": "Colo. Rev. Stat § 7-128-401",
                     "consulted_at": "2026-10-04T21:10:43-07:00",
-                    "source_index": 8,
+                    "source_index": 7,
                     "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-07.pdf",
                     "change_effective_date": "2026-05-30",
                     "snapshot_hash": "557e5d4dafce4efa7f98f0771f1fd7a6350c468cb727892490080bf11093dc11",
@@ -1798,7 +1798,7 @@
                 {
                     "citation": "C.R.S. 7-128-401",
                     "consulted_at": "2026-10-04T21:10:43-07:00",
-                    "source_index": 6,
+                    "source_index": 5,
                     "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-07.pdf|https://colorado.public.law/statutes/crs_7-128-401",
                     "change_effective_date": "2026-05-30",
                     "snapshot_hash": "d05a0ecd0f7dd2e42f7ae4bfb2f7a73b12800e0e536546569a700e4a1c658b9c",
@@ -1810,7 +1810,7 @@
                 {
                     "citation": "Colo. Rev. Stat § 7-128-401",
                     "consulted_at": "2026-10-04T21:10:43-07:00",
-                    "source_index": 8,
+                    "source_index": 7,
                     "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-07.pdf",
                     "change_effective_date": "2026-05-30",
                     "snapshot_hash": "557e5d4dafce4efa7f98f0771f1fd7a6350c468cb727892490080bf11093dc11",
@@ -1824,7 +1824,7 @@
                 {
                     "citation": "C.R.S. 38-33.3-303 (Colorado Common Interest Ownership Act), Executive board members and officers - powers and duties",
                     "consulted_at": "2026-10-04T21:10:43-07:00",
-                    "source_index": 40,
+                    "source_index": 39,
                     "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
                     "change_effective_date": "2026-05-30",
                     "snapshot_hash": "5d13f5f612183280ceb34cbba86f4597ed24d7687f6feed6a735f5a38344a133",
@@ -1908,7 +1908,7 @@
                 {
                     "citation": "§ 38-33.3-310.5",
                     "consulted_at": "2026-10-04T21:10:43-07:00",
-                    "source_index": 26,
+                    "source_index": 25,
                     "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
                     "change_effective_date": "2026-05-30",
                     "snapshot_hash": "f9e81df313bb4a4f533084f3202eb14713bd517c1b562a4630c88a2c5ad16974",
@@ -1920,7 +1920,7 @@
                 {
                     "citation": "§ 7-128-501",
                     "consulted_at": "2026-10-04T21:10:43-07:00",
-                    "source_index": 27,
+                    "source_index": 26,
                     "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-07.pdf",
                     "change_effective_date": "2026-05-30",
                     "snapshot_hash": "02abc4e12ae37629f7da7488f4f49af3363c81188c0db81d077c04a82bace8eb",
@@ -2004,7 +2004,7 @@
                 {
                     "citation": "Colo. Rev. Stat. § 7-128-402 (Limitation of Certain Liabilities of Directors and Officers), Colorado Revised Nonprofit Corporation Act",
                     "consulted_at": "2026-10-04T21:10:43-07:00",
-                    "source_index": 34,
+                    "source_index": 33,
                     "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-07.pdf",
                     "change_effective_date": "2026-05-30",
                     "snapshot_hash": "6555613bd83a45dba229231c50619314a643ae408f3400e2eb65d5d37dd29397",
@@ -2097,7 +2097,7 @@
                 {
                     "citation": "Colo. Rev. Stat § 7-128-401",
                     "consulted_at": "2026-10-04T21:10:43-07:00",
-                    "source_index": 8,
+                    "source_index": 7,
                     "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-07.pdf",
                     "change_effective_date": "2026-05-30",
                     "snapshot_hash": "557e5d4dafce4efa7f98f0771f1fd7a6350c468cb727892490080bf11093dc11",
@@ -2111,7 +2111,7 @@
                 {
                     "citation": "C.R.S. § 38-33.3-303(1) (Colorado Common Interest Ownership Act), Executive board members and officers - powers and duties",
                     "consulted_at": "2026-10-04T21:10:43-07:00",
-                    "source_index": 41,
+                    "source_index": 40,
                     "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
                     "change_effective_date": "2026-05-30",
                     "snapshot_hash": "5d13f5f612183280ceb34cbba86f4597ed24d7687f6feed6a735f5a38344a133",
@@ -2210,7 +2210,7 @@
                 {
                     "citation": "C.R.S. § 38-33.3-308(3)-(5) (Colorado Common Interest Ownership Act, 'Meetings')",
                     "consulted_at": "2026-10-04T21:13:18-07:00",
-                    "source_index": 28,
+                    "source_index": 27,
                     "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
                     "change_effective_date": "2026-05-30",
                     "snapshot_hash": "bc316d1f28016235d33eb6596b2ca5040c9aa37d9a8d44ef60bc0e8870a8a51f",
@@ -2309,7 +2309,7 @@
                 {
                     "citation": "C.R.S. § 38-33.3-308(2)(a)–(b) (Colorado Common Interest Ownership Act), made applicable to pre-1992 communities by C.R.S. § 38-33.3-117(4)",
                     "consulted_at": "2026-10-04T21:13:18-07:00",
-                    "source_index": 42,
+                    "source_index": 41,
                     "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
                     "change_effective_date": "2026-05-30",
                     "snapshot_hash": "1557aae2bd690f75abfcc92dadb0e78dd0d7ddadca154ad3c5bdb2e2a0df2bb6",
@@ -2397,7 +2397,7 @@
                 {
                     "citation": "§ 38-33.3-209.4",
                     "consulted_at": "2026-10-04T21:13:18-07:00",
-                    "source_index": 45,
+                    "source_index": 44,
                     "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
                     "change_effective_date": "2026-05-30",
                     "snapshot_hash": "06c6caadbddce7361c85e14fbe4b972e0a352f72968016035333238ee81c937e",
@@ -2606,7 +2606,7 @@
                 {
                     "citation": "C.R.S. 7-127-108 (Colorado Nonprofit Corporation Act, Meetings by Telecommunication)",
                     "consulted_at": "2026-10-04T21:13:18-07:00",
-                    "source_index": 43,
+                    "source_index": 42,
                     "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-07.pdf",
                     "change_effective_date": "2026-05-30",
                     "snapshot_hash": "d3f583d1c1be9741df0453356662296cd570c8d2d31b28ada4622f875cc6c024",
@@ -2691,7 +2691,7 @@
                 {
                     "citation": "Colo. Rev. Stat. § 38-33.3-209.4(2)(d) (2024)",
                     "consulted_at": "2026-10-04T21:15:25-07:00",
-                    "source_index": 30,
+                    "source_index": 29,
                     "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
                     "change_effective_date": "2026-05-30",
                     "snapshot_hash": "7eea407069c9fb398b21df83de773940fdfd62f4109ad4c47879eec74200c02e",
@@ -2942,7 +2942,7 @@
                 {
                     "citation": "Colo. Rev. Stat. § 38-33.3-209.5(1)(b)(VII) (Responsible Governance Policies)",
                     "consulted_at": "2026-10-04T21:16:21-07:00",
-                    "source_index": 31,
+                    "source_index": 30,
                     "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
                     "change_effective_date": "2026-05-30",
                     "snapshot_hash": "2d3c39b1684d74628af27e8e1e4a4233601547837ecac164b59316303c5c360c",
@@ -2954,7 +2954,7 @@
                 {
                     "citation": "C.R.S. 38-33.3-302(1)(a) (Colorado Common Interest Ownership Act, powers of unit owners' association)",
                     "consulted_at": "2026-10-04T21:16:21-07:00",
-                    "source_index": 44,
+                    "source_index": 43,
                     "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
                     "change_effective_date": "2026-05-30",
                     "snapshot_hash": "bf0595dbd43442e44e4b5e9694ba38b3f67a14ddaece901231280c40286013a8",
@@ -3036,7 +3036,7 @@
                 {
                     "citation": "C.R.S. § 38-33.3-302(3)(b) (Colorado Common Interest Ownership Act, Powers of unit owners' association)",
                     "consulted_at": "2026-10-04T21:16:21-07:00",
-                    "source_index": 9,
+                    "source_index": 8,
                     "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2023-title-38.pdf",
                     "change_effective_date": "2026-05-30",
                     "snapshot_hash": "672027360bb0ef04d8883be84fb997b43882fe51f831a1ef69d43c443ff45c5c",
@@ -3118,7 +3118,7 @@
                 {
                     "citation": "Colo. Rev. Stat. § 38-33.3-302",
                     "consulted_at": "2026-10-09T20:27:22-07:00",
-                    "source_index": 15,
+                    "source_index": 14,
                     "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
                     "change_effective_date": "2026-05-30",
                     "snapshot_hash": "a0abe0db66d44579ca9c1eb338e4929e0204ecc13bdbd791443b66aa7d0e4074",
@@ -3187,7 +3187,7 @@
             }
         }
     ],
-    "updated_at": "2026-10-13T17:28:51-07:00",
-    "sources_fingerprint": "9cbea883017ed226329c8f5466fe038f5a1cd29d409b11e477cfee5d0d7ae0eb",
-    "evidence_fingerprint": "7af3cd6907ad52efac411ec004a96bffb7992f9a821271fed66b9ae7e75a3a0b"
+    "updated_at": "2026-10-14T10:07:16-07:00",
+    "sources_fingerprint": "e4c6af989bbd0afb6dea10c08f723a97bd23339d95decd08cc3d0a660721a9f5",
+    "evidence_fingerprint": "33609e040c4572693eef2458e0abdb11170e3a4f1d973cba02b35afc94c90cd5"
 }

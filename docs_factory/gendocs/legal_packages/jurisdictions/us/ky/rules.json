@@ -71,6 +71,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "b7f7fa15c38a318f0d26dbb3f2275a215fb02560506fb95d138a9fed14ae17d4",
             "link_url_status": {
                 "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=40010": {
@@ -79,6 +80,8 @@
                     "checked_at": "2026-10-13T11:22:36-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -254,6 +257,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "cbc5ba22c86c53f9ee23edf51cefeb2e7803e0524a4e0c37ee061c7421f015c6",
             "link_url_status": {
                 "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53668": {
@@ -262,6 +266,8 @@
                     "checked_at": "2026-10-13T11:22:36-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This source was filed under subjects its own text had never been checked against. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: KRS \u00a7 381.797. Not carried over: KRS \u00a7 381.785 (no page could be found that displays it); KRS \u00a7 381.801 (no page could be found that displays it).",
             "admission_rejected_at": "2026-09-30T18:32:18-07:00",
             "admission_rejected_by": "auto_split",
@@ -405,6 +411,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "965bc6a16d45a99f525b77238c35583b586b32ef9d23fe8ff2c9791e85972ee2",
             "link_url_status": {
                 "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53656": {
@@ -413,6 +420,8 @@
                     "checked_at": "2026-10-13T11:22:37-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This source was filed under subjects its own text had never been checked against. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: KRS \u00a7 381.785. Not carried over: KRS \u00a7 381.787 (no page could be found that displays it); KRS \u00a7 381.801 (no page could be found that displays it). No cited section addresses corp_structure/quasi_government, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-30T18:32:22-07:00",
             "admission_rejected_by": "auto_split",
@@ -509,6 +518,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "6882202700022fbafa6ba1ad9f8fa0ba03f3735723039fb5ed662e6df46a1f85",
             "link_url_status": {
                 "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53665": {
@@ -517,6 +527,8 @@
                     "checked_at": "2026-10-13T11:22:37-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -665,6 +677,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "a5982815f4553222e770bbba5f3e1a88b3793630b6fcbfac9fd049a2d631a928",
             "link_url_status": {
                 "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=40017": {
@@ -673,6 +686,8 @@
                     "checked_at": "2026-10-13T11:22:37-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -927,6 +942,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "b561e996c1d643bee2febf0f1e71ed81efef170492b3edb10f4ac7843df1a30d",
             "link_url_status": {
                 "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53663": {
@@ -935,6 +951,8 @@
                     "checked_at": "2026-10-13T11:22:38-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This source was filed under subjects its own text had never been checked against. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: KRS \u00a7 381.792. Not carried over: KRS \u00a7 381.785 (no page could be found that displays it); KRS \u00a7 381.801 (no page could be found that displays it).",
             "admission_rejected_at": "2026-09-30T18:32:37-07:00",
             "admission_rejected_by": "auto_split",
@@ -1018,6 +1036,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "cbc5ba22c86c53f9ee23edf51cefeb2e7803e0524a4e0c37ee061c7421f015c6",
             "link_url_status": {
                 "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53668": {
@@ -1026,6 +1045,8 @@
                     "checked_at": "2026-10-13T11:22:38-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1132,6 +1153,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "eccdaf737286e95ffcbcd881d51e7669fe3623149c2240d66f40a830b7ae49b2",
             "link_url_status": {
                 "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=40011": {
@@ -1140,6 +1162,8 @@
                     "checked_at": "2026-10-13T11:22:38-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1381,6 +1405,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "d3356574c47fdf126eadca052dfb8cf0cbd19d591e4304c2cc1b3ff2585f2479",
             "link_url_status": {
                 "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=13633": {
@@ -1389,6 +1414,8 @@
                     "checked_at": "2026-10-13T11:22:39-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1501,6 +1528,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "4306c727f83356bd390633d7a3438f6cbdd4a62a6fd93870698dc52308a534f6",
             "link_url_status": {
                 "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53664": {
@@ -1509,6 +1537,8 @@
                     "checked_at": "2026-10-13T11:22:39-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1550,7 +1580,7 @@
             "citation": "KRS 381.793 Quorum -- Open board meetings -- Standards for board directors (Kentucky Planned Community Act, KRS 381.785 to 381.801), subsection (2)",
             "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53664",
             "last_verified": "2026-10-09T11:57:38-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-13T19:47:08-07:00",
             "last_verified_method": "ai",
             "content_hash": "a46732aecc51ba4dcfb199434cef4f552786cabc6f3a08ce651d40d8c5366b2d",
             "notes": "Subsection (2) opens board meetings to owners except during executive sessions, unless the bylaws provide otherwise. It does not give owners a right to speak, a comment period, or rules for member comments. The retrieved page text shows no such provision. The Planned Community Act covers planned communities only. For condominiums, the Kentucky Condominium Act's KRS 381.9177 (https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=36855) covers association meetings, with notice and agenda requirements. The retrieved text of 381.9177 has no open-meeting or right-to-speak language. A secondary source, not an official one, says Kentucky condominium board meetings have no open-meeting mandate. Secondary sources say the 2023 Act applies to communities formed after June 29, 2023. I did not verify that applicability limit on an official page.",
@@ -1591,14 +1621,15 @@
                         "excerpt_opening": "381.793 Quorum -- Open board meetings -- Standards for board directors. (1) (2) (3) Unless the bylaws specify a larger percentage, a quorum of a board is established if fifty-one percent (51%) of the directors are present at the beginning of the meeting. Unless otherwise specified in the bylaws, board meetings shall be open to the owners except during executive sessions. A board director of an uni",
                         "topic_match": "yes",
                         "topic_match_reason": "Subsection (2) of KRS 381.793 says board meetings are open to owners unless the bylaws provide otherwise, except during executive sessions. This covers owners' right to attend open meetings. The text does not mention a right to speak, so that part is only partly addressed.",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-13T19:47:08-07:00",
                         "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
                             "at": "2026-10-13T11:21:32-07:00",
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "4306c727f83356bd390633d7a3438f6cbdd4a62a6fd93870698dc52308a534f6"
-                        }
+                        },
+                        "excerpt_url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53664"
                     },
                     "candidates": [
                         {
@@ -1613,13 +1644,14 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-13T19:47:08-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "4306c727f83356bd390633d7a3438f6cbdd4a62a6fd93870698dc52308a534f6",
             "link_url_status": {
                 "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53664": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:22:39-07:00"
+                    "checked_at": "2026-10-13T19:47:08-07:00"
                 }
             },
             "admission_rejected_reason": "",
@@ -1644,7 +1676,7 @@
             "excerpt_anchors": {
                 "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53664": {
                     "381.793": {
-                        "checked_at": "2026-10-13T11:22:39-07:00",
+                        "checked_at": "2026-10-13T19:47:08-07:00",
                         "version": 1,
                         "token": "381.793",
                         "model": "claude-haiku-5",
@@ -1655,18 +1687,6 @@
                         "status": "located",
                         "start_quote": "381.793 Quorum -- Open board meetings -- Standards for board directors.",
                         "end_quote": "in accordance with the standards set forth in KRS 273.215 and 273.229."
-                    },
-                    "381.785": {
-                        "version": 1,
-                        "token": "381.785",
-                        "status": "not_on_page",
-                        "at": "2026-10-13T11:11:01-07:00"
-                    },
-                    "381.801": {
-                        "version": 1,
-                        "token": "381.801",
-                        "status": "not_on_page",
-                        "at": "2026-10-13T11:11:01-07:00"
                     }
                 }
             }
@@ -1729,6 +1749,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "c4ec3d0a678d227c9e2e1e18d6549065085b9ea1620cb430d4779215d4eb21bb",
             "link_url_status": {
                 "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=48306": {
@@ -1737,6 +1758,8 @@
                     "checked_at": "2026-10-13T11:22:40-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: KRS 381.795 Examination of records by owner (Kentucky Revised Statutes, planned communities, KRS 381.785 to 381.801).",
             "admission_rejected_at": "2026-09-30T18:34:08-07:00",
             "admission_rejected_by": "auto_repair",
@@ -1893,6 +1916,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "31e13578daf17a8a61141d1232cc52ee19c0314fbd0ae8adbec32048ee060a4c",
             "link_url_status": {
                 "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53668": {
@@ -1901,6 +1925,8 @@
                     "checked_at": "2026-10-13T11:22:40-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1998,6 +2024,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "78e252edc1ba6ad69acb24c4b12de55f9823f43c124013498934569fe5e0fe4f",
             "link_url_status": {
                 "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53656": {
@@ -2006,6 +2033,8 @@
                     "checked_at": "2026-10-13T11:22:40-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2241,6 +2270,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "0c6cf48b282f66223392c10bf6116150df3d47260dc6ff489c2a3b34fc916b3f",
             "link_url_status": {
                 "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53663": {
@@ -2249,6 +2279,8 @@
                     "checked_at": "2026-10-13T11:22:40-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2294,7 +2326,7 @@
             "citation": "KRS 381.795 Examination of records by owner (Kentucky Revised Statutes, planned communities, KRS 381.785 to 381.801)",
             "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53666",
             "last_verified": "2026-10-09T11:57:38-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-13T19:47:08-07:00",
             "last_verified_method": "ai",
             "content_hash": "133978281ba06526f6e0de26bc6c71c6baccd3f40260ba0c01c7b3eb81bb35ee",
             "notes": "The retrieved page says an owner may examine and copy the association's books, records, and minutes. Access follows reasonable standards in the declaration, bylaws, or board rules, including copying fees and the time and place of examination. Under subsection (2), the board must approve access to some categories: personnel matters, legal-counsel communications, contracts under negotiation, assessment-collection information, and information whose disclosure is prohibited by law. The page does not require the association to keep minutes, set content standards for minutes, or set a retention period. It covers only the availability side of the topic. History on the page: created by 2023 Ky. Acts ch. 23, sec. 11, effective June 29, 2023. A 2026 bill (SB 9) was mentioned in search results but not retrieved, so any later amendment is unchecked. For condominiums, KRS 381.9197(1) (https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=40015) says financial and other records must be reasonably available for examination by unit owners. It does not mention minutes specifically. I did not retrieve KRS 381.9177 (condominium association meetings) or KRS 381.793 (planned community board meetings), so I can't say whether either addresses minutes.",
@@ -2335,14 +2367,15 @@
                         "excerpt_opening": "381.795 Examination of records by owner. (1) (2) Except as provided in subsection (2) of this section, an owner may examine and copy the books, records, and minutes of the association pursuant to reasonable standards set forth in the declaration, bylaws, or other rules and regulations promulgated by the board, including standards governing the type of documents to be examined and copies and the ti",
                         "topic_match": "uncertain",
                         "topic_match_reason": "KRS 381.795 lets owners examine and copy association minutes, which bears on their availability. It does not require the association to record or keep minutes, so it only partly covers the topic's 'recording' obligation. The fetched text is also truncated.",
-                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "last_change_check": "2026-10-13T19:47:08-07:00",
                         "excerpt_method": "ai_reader_v2",
                         "rebaselined": {
                             "at": "2026-10-13T11:21:32-07:00",
                             "from_method": "ai_reader_v1",
                             "to_method": "ai_reader_v2",
                             "previous_content_hash": "6def6a5af911dd4e75d03fd25750e7dc1a0a16e7e40062f9cea9b6e900b65833"
-                        }
+                        },
+                        "excerpt_url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53666"
                     },
                     "candidates": [
                         {
@@ -2357,13 +2390,14 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_checked_at": "2026-10-13T19:47:08-07:00",
+            "link_screen_version": 2,
             "link_content_hash": "6def6a5af911dd4e75d03fd25750e7dc1a0a16e7e40062f9cea9b6e900b65833",
             "link_url_status": {
                 "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53666": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:22:40-07:00"
+                    "checked_at": "2026-10-13T19:47:09-07:00"
                 }
             },
             "admission_rejected_reason": "",
@@ -2388,7 +2422,7 @@
             "excerpt_anchors": {
                 "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53666": {
                     "381.795": {
-                        "checked_at": "2026-10-13T11:22:40-07:00",
+                        "checked_at": "2026-10-13T19:47:09-07:00",
                         "version": 1,
                         "token": "381.795",
                         "model": "claude-haiku-5",
@@ -2399,18 +2433,6 @@
                         "status": "located",
                         "start_quote": "381.795 Examination of records by owner. (1) (2) Except as provided in subsection (2) of this section,",
                         "end_quote": "(e) Information the disclosure of which is prohibited by state or federal law."
-                    },
-                    "381.785": {
-                        "version": 1,
-                        "token": "381.785",
-                        "status": "not_on_page",
-                        "at": "2026-10-13T11:11:02-07:00"
-                    },
-                    "381.801": {
-                        "version": 1,
-                        "token": "381.801",
-                        "status": "not_on_page",
-                        "at": "2026-10-13T11:11:02-07:00"
                     }
                 }
             }
@@ -2472,6 +2494,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "95cd4b7ca22c6f76c0ddf62ea7e0d4b857d54002001f57e4106e6c9063bd50d0",
             "link_url_status": {
                 "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=36818": {
@@ -2485,6 +2508,8 @@
                     "checked_at": "2026-10-06T16:35:14-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2583,6 +2608,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "1200229e923f7db80d12a094ff50fd76ec188f0cc54f7ef447b811f1fbbf99bc",
             "link_url_status": {
                 "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=36831": {
@@ -2596,6 +2622,8 @@
                     "checked_at": "2026-10-06T16:35:20-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2694,6 +2722,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "4654367e5d1836262fd7cab288fc56c14350ffed1d8470e1c9744241b36bfe32",
             "link_url_status": {
                 "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=36850": {
@@ -2707,6 +2736,8 @@
                     "checked_at": "2026-10-06T16:35:28-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2804,6 +2835,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "4a89401bd11c8b00ec38cf0d70af2043082a96a3ef638e1f84f8de2d1ee59ba6",
             "link_url_status": {
                 "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=44387": {
@@ -2812,6 +2844,8 @@
                     "checked_at": "2026-10-13T11:22:42-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2905,6 +2939,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "e319a3d8bbe597173ed7ad55f69d2de64808258140c4d2e8157f6dae28a17fa7",
             "link_url_status": {
                 "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=48304": {
@@ -2913,6 +2948,8 @@
                     "checked_at": "2026-10-13T11:22:42-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3006,6 +3043,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "3f1cdc91ad0557e48f47dae6de648572ff5066174d3b64910003e1b33d3edd14",
             "link_url_status": {
                 "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=13647": {
@@ -3014,6 +3052,8 @@
                     "checked_at": "2026-10-13T11:22:43-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",

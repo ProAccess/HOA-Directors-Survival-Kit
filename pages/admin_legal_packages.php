@@ -2880,6 +2880,29 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
     </div>
 
     <!-- ============ ATTORNEY REVIEW MODAL ============ -->
+    <div class="modal fade" id="duplicateMergeModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable" role="document" style="max-width:min(1150px, 96vw)">
+            <div class="modal-content">
+                <div class="modal-header flex-wrap" style="row-gap:6px">
+                    <h5 class="modal-title" id="dmTitle">Merge duplicate source records</h5>
+                    <div class="d-flex flex-wrap align-items-center" style="gap:6px;margin-left:auto;margin-right:12px">
+                        <button type="button" class="btn btn-sm btn-secondary" data-dmcancel>Cancel</button>
+                        <button type="button" class="btn btn-sm btn-primary" data-dmmerge></button>
+                    </div>
+                    <button type="button" class="close" data-dmcancel>&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-muted" style="font-size:0.9em">Each group is one provision recorded more than once. The KEEP record stays; the MERGE records are removed after their topic links and citation and note variants are added to it.</p>
+                    <div id="dmGroups"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dmcancel>Cancel</button>
+                    <button type="button" class="btn btn-primary" data-dmmerge></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div class="modal fade" id="attorneyReviewModal" tabindex="-1" role="dialog">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
@@ -8657,24 +8680,53 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
         }
 
+        // Lists every group in a dialog whose Merge button is in the header and the footer, so it is reachable however long the
+        // list is (a native confirm() cannot scroll or resize, and a long list pushed its buttons off the screen). Resolves true
+        // only when Merge is clicked.
+        function _confirmDuplicateMerge(jurisdiction, plan) {
+            const count = Number(plan.records_to_remove || 0);
+            const groups = Array.isArray(plan.duplicate_groups) ? plan.duplicate_groups : [];
+            const label = 'Merge ' + count + ' duplicate record' + (count === 1 ? '' : 's');
+            const $modal = $('#duplicateMergeModal');
+            document.getElementById('dmTitle').textContent = 'Merge ' + count + ' duplicate source record' + (count === 1 ? '' : 's') + ' for ' + jurisdiction + '?';
+            $modal.find('[data-dmmerge]').text(label);
+            let html = '';
+            groups.forEach(group => {
+                html += '<div class="border rounded p-2 mb-2" style="font-size:0.9em">';
+                (Array.isArray(group.records) ? group.records : []).forEach(record => {
+                    const isKeep = String(record.role || '') === 'keep';
+                    html += '<div class="d-flex" style="gap:8px;padding:2px 0">' +
+                        '<span class="badge ' + (isKeep ? 'badge-success' : 'badge-secondary') + '" style="min-width:4.8em;flex-shrink:0;align-self:flex-start">' + (isKeep ? 'KEEP' : 'MERGE') + '</span>' +
+                        '<span><strong>#' + (Number(record.index || 0) + 1) + '</strong> ' + escapeHtml(String(record.citation || '(no citation)')) + '</span></div>';
+                });
+                html += '</div>';
+            });
+            document.getElementById('dmGroups').innerHTML = html;
+            return new Promise(resolve => {
+                let decided = false;
+                const decide = (value) => {
+                    if (decided) return;
+                    decided = true;
+                    $modal.off('.dm');
+                    if (document.activeElement && $modal[0].contains(document.activeElement)) document.activeElement.blur();
+                    $modal.modal('hide');
+                    resolve(value);
+                };
+                $modal.off('.dm');
+                $modal.on('click.dm', '[data-dmmerge]', () => decide(true));
+                $modal.on('click.dm', '[data-dmcancel]', () => decide(false));
+                // Escape, or a click outside the dialog, is a cancel.
+                $modal.on('hidden.bs.modal.dm', () => decide(false));
+                $modal.modal('show');
+            });
+        }
+
         async function _srcApplyDuplicateConsolidation(jKey) {
             const state = _srcAccordionState[jKey] || {};
             const plan = state.duplicatePlan || {};
             const count = Number(plan.records_to_remove || 0);
             if (count === 0) return;
-            const groups = Array.isArray(plan.duplicate_groups) ? plan.duplicate_groups : [];
-            let detail = '';
-            groups.slice(0, 10).forEach(group => {
-                const records = Array.isArray(group.records) ? group.records : [];
-                const keeper = records.find(r => String(r.role || '') === 'keep');
-                const merged = records.filter(r => String(r.role || '') !== 'keep');
-                detail += '\n\nKEEP  #' + (Number(keeper?.index ?? 0) + 1) + ': ' + String(keeper?.citation || '(no citation)');
-                merged.forEach(r => {
-                    detail += '\nMERGE #' + (Number(r.index || 0) + 1) + ': ' + String(r.citation || '(no citation)');
-                });
-            });
-            if (groups.length > 10) detail += '\n\n…and ' + (groups.length - 10) + ' more group(s).';
-            if (!confirm('Merge ' + count + ' duplicate source record' + (count === 1 ? '' : 's') + ' for ' + jKey + '?' + detail + '\n\nTopic links and prior citation/note variants are retained on the kept record.')) return;
+            if (!(await _confirmDuplicateMerge(jKey, plan))) return;
             try {
                 const result = await call('applySourceDuplicateConsolidation', {
                     jurisdiction: jKey,
@@ -10833,9 +10885,17 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const ruleChanges = (result && result.auto_act_rule_changes) || [];
             const actRestored = (result && result.auto_act_restored) || [];
             const actFolded = (result && result.auto_act_folded) || [];
-            if (!rejected.length && !restored.length && !purged.length && !retiredTopics.length && !mergedCount && !ruleChanges.length && !actRestored.length && !actFolded.length) return '';
+            const redundant = (result && result.auto_redundant) || [];
+            if (!rejected.length && !restored.length && !purged.length && !retiredTopics.length && !mergedCount && !ruleChanges.length && !actRestored.length && !actFolded.length && !redundant.length) return '';
 
             let html = '';
+            if (redundant.length) {
+                html += '<div class="mt-2 mb-1"><span class="badge badge-secondary">Redundant</span> <strong>' + redundant.length + ' source(s) set aside as redundant.</strong> ' +
+                    '<span class="text-muted">The AI reader judged each page to be a summary rather than the law\'s text, and every section and subject it stood for is already on file from sources read successfully. ' +
+                    'Each stays on file marked Rejected and can be restored in one click.</span>' +
+                    redundant.map(r => '<div class="text-muted" style="font-size:0.95em">• ' + escapeHtml(_srcTruncate(String((r && r.citation) || ''), 90)) +
+                        ((r && r.covered_by && r.covered_by.length) ? ' <em>(held by ' + escapeHtml(r.covered_by.join(', ')) + ')</em>' : '') + '</div>').join('') + '</div>';
+            }
             if (ruleChanges.length) {
                 html += '<div class="mt-2 mb-1"><span class="badge badge-info">Acts corrected</span> <strong>' + ruleChanges.length + ' recorded act(s) corrected automatically.</strong> ' +
                     '<span class="text-muted">Each rule now matches the sections the act itself records. The previous rule is kept with the act.</span>' +
@@ -11632,7 +11692,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 // sending its whole list back, so a stale copy here could quietly undo those changes.
                 const removed = Number((r && r.auto_merged) || 0) + ((r && r.auto_purged) || []).length;
                 const changed = removed > 0 || ((r && r.auto_rejected) || []).length > 0 || ((r && r.auto_restored) || []).length > 0 ||
-                    ((r && r.auto_act_rule_changes) || []).length > 0 || ((r && r.auto_act_restored) || []).length > 0 || ((r && r.auto_act_folded) || []).length > 0;
+                    ((r && r.auto_act_rule_changes) || []).length > 0 || ((r && r.auto_act_restored) || []).length > 0 || ((r && r.auto_act_folded) || []).length > 0 || ((r && r.auto_redundant) || []).length > 0;
                 if (removed > 0) {
                     state.sessionVerifiedSources = {};
                     state.sessionVerifiedSourceModes = {};
@@ -14625,15 +14685,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const jurisdiction = String(plan.jurisdiction || '');
             const layer = String(plan.layer || 'system');
             const count = Number(plan.records_to_remove || 0);
-            let detail = '';
-            (plan.duplicate_groups || []).slice(0, 10).forEach(group => {
-                (Array.isArray(group.records) ? group.records : []).forEach(record => {
-                    const isKeep = String(record.role || '') === 'keep';
-                    detail += '\n' + (isKeep ? 'KEEP  ' : 'MERGE ') + '#' + (Number(record.index || 0) + 1) + ': ' + String(record.citation || '(no citation)');
-                });
-                detail += '\n';
-            });
-            if (count === 0 || !confirm('Merge ' + count + ' duplicate source record' + (count === 1 ? '' : 's') + ' for ' + jurisdiction + '?\n' + detail + '\nThe retained record will keep all topic links and source-history details.')) return false;
+            if (count === 0 || !(await _confirmDuplicateMerge(jurisdiction, plan))) return false;
             try {
                 const result = await call('applySourceDuplicateConsolidation', {
                     jurisdiction,

@@ -179,5 +179,13 @@ echo "\nMichigan's own section number is not a second section\n";
 $check('MCL 559.206 (Sec. 106) is one section', sourceSplitPieces('us/mi', 'Michigan Condominium Act, 1978 PA 59, MCL 559.206 (Sec. 106), Default by co-owner; relief') === []);
 $check('two real sections still split', count(sourceSplitPieces('us/mi', 'MCL 559.205; MCL 450.2541')) === 2);
 
+echo "\nA citation with no section sign is the same provision with or without its title\n";
+$keyOf = static fn(string $citation): string => sourceDuplicateConsolidationKey(['citation' => $citation, 'url' => '']);
+$check('"RCW § 64.90.405" and "RCW 64.90.405" are one provision', $keyOf('RCW § 64.90.405') === $keyOf('RCW 64.90.405'), $keyOf('RCW § 64.90.405') . ' / ' . $keyOf('RCW 64.90.405'));
+$check('a title after the number does not make a new provision', $keyOf('C.R.S. 7-128-401') === $keyOf('C.R.S. 7-128-401 — General standards of conduct for directors and officers'));
+$check('a different section is a different provision', $keyOf('RCW 64.90.405') !== $keyOf('RCW 64.90.505'));
+$check('so is a different subsection', $keyOf('AS 34.08.330(a)') !== $keyOf('AS 34.08.330(b)'));
+$check('and the same number under another code', $keyOf('RCW 64.90.405') !== $keyOf('NRS 64.90.405'));
+
 echo "\n$pass passed, $fail failed\n";
 exit($fail === 0 ? 0 : 1);

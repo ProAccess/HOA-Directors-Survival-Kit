@@ -378,6 +378,118 @@ function sourceIntegrityUnmatchedCitationFinding(array $source, string $citation
 }
 
 /**
+ * Other admitted sources in the state that cite the same section and were read successfully with no AI dispute of their
+ * own, by list index. A disputed page that another source already covers is redundant. A bare small number ("5") is too
+ * common across a state's codes to say the same section, so only a distinctive number counts.
+ *
+ * @return array<int,int>
+ */
+function sourceIntegrityOtherCopyIndexes(array $sources, int $skipIndex, string $token): array
+{
+    $token = strtolower(trim($token));
+    if (strlen($token) < 4 || !preg_match('/[.\-:]/', $token)) return [];
+    $found = [];
+    foreach ($sources as $i => $other) {
+        if ((int)$i === $skipIndex || !is_array($other)) continue;
+        if ((string)($other['admission_status'] ?? '') === 'rejected' || (string)($other['link_status'] ?? '') !== 'ok') continue;
+        if (aiExcerptOpenDisputes($other)) continue;
+        if (!in_array($token, array_map('strtolower', citationVerificationTokens((string)($other['citation'] ?? ''))), true)) continue;
+        if (!sourceIntegrityHoldsSectionText($other, $token)) continue;
+        $found[] = (int)$i;
+    }
+    return $found;
+}
+
+/** Whether a source's page was shown to hold the section's own text: a located AI anchor for it, or a page a site-specific reader extracts the section from. */
+function sourceIntegrityHoldsSectionText(array $source, string $token): bool
+{
+    foreach (explode('|', (string)($source['url'] ?? '')) as $url) {
+        $url = trim($url);
+        if ($url === '') continue;
+        foreach (aiExcerptAnchorsFor($source, $url) as $anchorToken => $anchor) {
+            if (strtolower((string)$anchorToken) === $token && (string)($anchor['status'] ?? '') === 'located') return true;
+        }
+        if (sourceUrlUsesSpecializedContentFetcher($url)) return true;
+    }
+    return false;
+}
+
+/**
+ * The same sources as "#N (host)" labels, numbered as the admin list numbers them, for a finding to name.
+ *
+ * @return array<int,string>
+ */
+function sourceIntegrityOtherCopies(array $sources, int $skipIndex, string $token): array
+{
+    $labels = [];
+    foreach (sourceIntegrityOtherCopyIndexes($sources, $skipIndex, $token) as $i) {
+        $host = (string)parse_url((string)explode('|', (string)($sources[$i]['url'] ?? ''))[0], PHP_URL_HOST);
+        $labels[] = '#' . ($i + 1) . ($host !== '' ? ' (' . $host . ')' : '');
+    }
+    return array_slice($labels, 0, 4);
+}
+
+/**
+ * Rejects a source the AI reader judged not to hold the law's own words when other sources already hold everything it
+ * stands for: every section it cites is on another source read successfully with no dispute of its own, and every topic
+ * it is linked to is linked from one of those, so nothing is lost. A person's "Keep this source" closes the dispute, so
+ * such a source is never reached. The source stays on file marked Rejected (admission_rejected_by = auto_redundant),
+ * restorable in one click, and no repair step restores it by itself.
+ *
+ * @return array<int,array{index:int,citation:string,covered_by:array<int,string>}>
+ */
+function sourceIntegrityRejectRedundantDisputes(string $jKey, string $layer = 'system', bool $apply = true): array
+{
+    $done = [];
+    $decide = static function (array $sources): array {
+        $plan = [];
+        foreach ($sources as $i => $source) {
+            if (!is_array($source) || (string)($source['admission_status'] ?? '') === 'rejected') continue;
+            $disputes = aiExcerptOpenDisputes($source);
+            if (!$disputes) continue;
+            $tokens = citationVerificationTokens((string)($source['citation'] ?? ''));
+            if (!$tokens) continue;
+            $copies = [];
+            foreach ($tokens as $token) {
+                $held = sourceIntegrityOtherCopyIndexes($sources, (int)$i, $token);
+                if (!$held) continue 2;
+                $copies = array_merge($copies, $held);
+            }
+            $copies = array_values(array_unique($copies));
+            $heldTopics = [];
+            foreach ($copies as $c) foreach ((array)($sources[$c]['topic_keys'] ?? []) as $t) $heldTopics[(string)$t] = true;
+            foreach ((array)($source['topic_keys'] ?? []) as $t) if (!isset($heldTopics[(string)$t])) continue 2;
+            $plan[(int)$i] = ['copies' => $copies, 'kind' => (string)$disputes[0]['page_kind'], 'token' => (string)$disputes[0]['token']];
+        }
+        return $plan;
+    };
+
+    $rules = loadRulesJson($jKey, $layer);
+    $sources = is_array($rules['sources'] ?? null) ? $rules['sources'] : [];
+    $plan = $decide($sources);
+    foreach ($plan as $i => $p) {
+        $done[] = ['index' => $i, 'citation' => (string)($sources[$i]['citation'] ?? ''), 'covered_by' => sourceIntegrityOtherCopies($sources, $i, $p['token'])];
+    }
+    if (!$apply || !$plan) return $done;
+
+    updateRulesJson($jKey, $layer, static function (array &$rules) use ($decide, $plan): bool {
+        // Decided again under the lock, so a source changed meanwhile is not rejected on a stale view.
+        $now = $decide(is_array($rules['sources'] ?? null) ? $rules['sources'] : []);
+        $changed = false;
+        foreach (array_intersect_key($now, $plan) as $i => $p) {
+            $labels = sourceIntegrityOtherCopies($rules['sources'], $i, $p['token']);
+            $rules['sources'][$i]['admission_status'] = 'rejected';
+            $rules['sources'][$i]['admission_rejected_by'] = 'auto_redundant';
+            $rules['sources'][$i]['admission_rejected_at'] = date('c');
+            $rules['sources'][$i]['admission_rejected_reason'] = 'The AI reader judged this page to be a summary or explanation of the law, not its text, and every section and topic it stands for is already on file from ' . implode(', ', $labels) . ', each read successfully. Rejected automatically; restorable in one click.';
+            $changed = true;
+        }
+        return $changed;
+    });
+    return $done;
+}
+
+/**
  * Every defect found in one jurisdiction's stored sources.
  *
  * @return array<int,array{severity:string,code:string,topic_key:string,citation:string,url:string,detail:string,repair:string,source_index:int}>
@@ -690,13 +802,16 @@ function sourceIntegrityFindings(string $jKey, string $layer = 'system'): array
                 'contents', 'heading_list' => 'a contents list or list of headings',
                 default => 'a page without the section\'s own text',
             };
+            $copies = sourceIntegrityOtherCopies((array)($rules['sources'] ?? []), (int)$sourceIndex, (string)$dispute['token']);
             $add(
                 'review',
                 'ai_disputes_page',
                 '',
                 'The AI excerpt reader judged that this page is ' . $kind . ', not the text of § ' . $dispute['token']
                     . ($dispute['notes'] !== '' ? ' (' . rtrim($dispute['notes'], '.') . ')' : '') . '. The code\'s reader found the section number on it, so the source is still in use.',
-                'Check Source Health\'s automatic fixes move a disputed source to the state\'s own page when the AI reader finds the section there; this one remains because no such page was found or confirmed. Open \'Show me\'. If the page does print the section\'s own words, click \'Keep this source\'. If it only explains or cites the law, use Review to replace or reject the source, or run \'New Search for Official Sources\' for its subjects.'
+                $copies
+                    ? 'The same section is also on file from ' . implode(', ', $copies) . ', each read successfully with no dispute recorded, so this source adds nothing they do not hold. Open \'Show me\'; unless this page is worth keeping as a plain-language reference (then click \'Keep this source\'), use Review to reject it.'
+                    : 'Check Source Health\'s automatic fixes move a disputed source to the state\'s own page when the AI reader finds the section there; this one remains because no such page was found or confirmed. Open \'Show me\'. If the page does print the section\'s own words, click \'Keep this source\'. If it only explains or cites the law, use Review to replace or reject the source, or run \'New Search for Official Sources\' for its subjects.'
             );
         }
     }

@@ -129,5 +129,9 @@ $check('legis.state.pa.us is official', sourceDiscoveryIsLikelyOfficialHost('www
 $check('palegis.us is official', sourceDiscoveryIsLikelyOfficialHost('www.palegis.us'));
 $check('a publisher is not', !sourceDiscoveryIsLikelyOfficialHost('www.hopb.co') && !sourceDiscoveryIsLikelyOfficialHost('www.esign.com'));
 
+echo "\nK: the primary section is never an act's number\n";
+$check('765 ILCS 160/1-45 is section 1-45', sourceExtractPrimarySectionToken('765 ILCS 160/1-45 (Common Interest Community Association Act)') === '1-45', sourceExtractPrimarySectionToken('765 ILCS 160/1-45'));
+$check('a whole act names no section', sourceExtractPrimarySectionToken('765 ILCS 160') === '', sourceExtractPrimarySectionToken('765 ILCS 160'));
+
 echo "\n$pass passed, $fail failed\n";
 exit($fail === 0 ? 0 : 1);

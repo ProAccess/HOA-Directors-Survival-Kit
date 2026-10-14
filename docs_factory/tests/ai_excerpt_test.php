@@ -40,6 +40,13 @@ final class ScriptedExcerptClient
 $log = sys_get_temp_dir() . '/ai_excerpt_test_' . getmypid() . '.jsonl';
 @unlink($log);
 aiExcerptLogPath($log);
+// The citation answers and their log are the test's own: results must not depend on what the estate has already asked.
+$citBasePath = sys_get_temp_dir() . '/ai_citation_base_' . getmypid() . '.json';
+$citLogPath = sys_get_temp_dir() . '/ai_citation_log_' . getmypid() . '.jsonl';
+@unlink($citBasePath);
+@unlink($citLogPath);
+aiCitationTokensPath($citBasePath);
+aiCitationLogPath($citLogPath);
 aiExcerptEnabled(true);
 
 // A South Carolina chapter page: the code's reader ran on through the next sections (they are in capitals).
@@ -187,6 +194,51 @@ $check('keeping the source closes the dispute', aiExcerptKeepDisputedSource($kep
 file_put_contents($ddir . '/rules.json', json_encode(['jurisdiction_label' => 'Dispute Test', 'sources' => [$kept]]));
 $check('and the finding is gone', array_filter(sourceIntegrityFindings($dj, 'system'), static fn($f) => $f['code'] === 'ai_disputes_page') === []);
 $check('and the page is not asked about again for years', strtotime($kept['excerpt_anchors']['https://red.nv.gov/manual.pdf']['116.31152']['retry_after']) > time() + 3000 * 86400);
+
+// Another source that already holds the section makes the disputed one redundant, and the finding says which.
+$locatedAnchor = static fn(string $url): array => [$url => ['116.31152' => ['status' => 'located', 'version' => AI_EXCERPT_VERSION, 'token' => '116.31152']]];
+$officialUrl = 'https://www.leg.state.nv.us/nrs/nrs-116.html#NRS116Sec31152';
+$official = ['citation' => 'NRS 116.31152', 'url' => $officialUrl, 'admission_status' => 'admitted', 'link_status' => 'ok', 'topic_keys' => ['reserves/study_requirement'], 'excerpt_anchors' => $locatedAnchor($officialUrl)];
+$unproven = ['citation' => 'NRS 116.31152', 'url' => 'https://example.gov/e', 'admission_status' => 'admitted', 'link_status' => 'ok'];
+$rejectedCopy = ['citation' => 'NRS 116.31152', 'url' => 'https://example.gov/a', 'admission_status' => 'rejected', 'link_status' => 'ok'] + $official;
+$brokenCopy = ['citation' => 'NRS 116.31152', 'url' => 'https://example.gov/b', 'admission_status' => 'admitted', 'link_status' => 'not_found'] + $official;
+$other = ['citation' => 'NRS 116.3115', 'url' => 'https://example.gov/c', 'admission_status' => 'admitted', 'link_status' => 'ok'] + $official;
+$copies = sourceIntegrityOtherCopies([$disputed, $official, $rejectedCopy, $brokenCopy, $other, $disputed, $unproven], 0, '116.31152');
+$check('a source read successfully that cites the same section is named, numbered as the list numbers it', $copies === ['#2 (www.leg.state.nv.us)'], json_encode($copies));
+$check('a rejected or unreadable one, another section, a source with its own dispute, and one never shown to hold the text are not', count($copies) === 1);
+$check('a bare small number is too common to say it is the same section', sourceIntegrityOtherCopies([$disputed, ['citation' => 'NRS § 6', 'link_status' => 'ok', 'url' => 'https://example.gov/d']], 0, '6') === []);
+file_put_contents($ddir . '/rules.json', json_encode(['jurisdiction_label' => 'Dispute Test', 'sources' => [$disputed, $official]]));
+$covered = array_values(array_filter(sourceIntegrityFindings($dj, 'system'), static fn($f) => $f['code'] === 'ai_disputes_page'));
+$check('the finding then says the source adds nothing the other holds', count($covered) === 1 && str_contains($covered[0]['repair'], '#2 (www.leg.state.nv.us)') && str_contains($covered[0]['repair'], 'reject it'), json_encode($covered));
+
+// A disputed source whose every section and topic is held elsewhere is set aside automatically; otherwise it is left to a person.
+$disputed['topic_keys'] = ['reserves/study_requirement'];
+$preview = sourceIntegrityRejectRedundantDisputes($dj, 'system', false);
+file_put_contents($ddir . '/rules.json', json_encode(['jurisdiction_label' => 'Dispute Test', 'sources' => [$disputed, $official]]));
+$preview = sourceIntegrityRejectRedundantDisputes($dj, 'system', false);
+$check('a preview names it and changes nothing', count($preview) === 1 && $preview[0]['index'] === 0 && loadRulesJson($dj, 'system')['sources'][0]['admission_status'] === 'admitted', json_encode($preview));
+$rejected = sourceIntegrityRejectRedundantDisputes($dj, 'system', true);
+$after = loadRulesJson($dj, 'system')['sources'];
+$check('it is rejected, with who, when and why recorded', count($rejected) === 1 && $after[0]['admission_status'] === 'rejected' && $after[0]['admission_rejected_by'] === 'auto_redundant' && str_contains($after[0]['admission_rejected_reason'], '#2 (www.leg.state.nv.us)'), json_encode($after[0]['admission_rejected_by'] ?? null));
+$check('the covering source is untouched', $after[1]['admission_status'] === 'admitted');
+sourceIntegritySettleExhaustedSources($dj, 'system', true);
+$check('no repair step restores it by itself', loadRulesJson($dj, 'system')['sources'][0]['admission_rejected_by'] === 'auto_redundant');
+$check('and the finding is gone', array_filter(sourceIntegrityFindings($dj, 'system'), static fn($f) => $f['code'] === 'ai_disputes_page') === []);
+
+$noTopic = $official;
+$noTopic['topic_keys'] = ['reserves/other_subject'];
+file_put_contents($ddir . '/rules.json', json_encode(['jurisdiction_label' => 'Dispute Test', 'sources' => [$disputed, $noTopic]]));
+$check('a subject only the disputed source carries keeps it, so no subject loses its source', sourceIntegrityRejectRedundantDisputes($dj, 'system', true) === [] && loadRulesJson($dj, 'system')['sources'][0]['admission_status'] === 'admitted');
+$two = $disputed;
+$two['citation'] = 'NRS 116.31152 and NRS 116.3115';
+file_put_contents($ddir . '/rules.json', json_encode(['jurisdiction_label' => 'Dispute Test', 'sources' => [$two, $official]]));
+$check('a section no other source holds keeps it too', sourceIntegrityRejectRedundantDisputes($dj, 'system', true) === []);
+file_put_contents($ddir . '/rules.json', json_encode(['jurisdiction_label' => 'Dispute Test', 'sources' => [$disputed, $unproven]]));
+$check('a copy never shown to hold the text does not count', sourceIntegrityRejectRedundantDisputes($dj, 'system', true) === []);
+$keptByPerson = $disputed;
+aiExcerptKeepDisputedSource($keptByPerson, 'tester');
+file_put_contents($ddir . '/rules.json', json_encode(['jurisdiction_label' => 'Dispute Test', 'sources' => [$keptByPerson, $official]]));
+$check('a source a person chose to keep is never rejected', sourceIntegrityRejectRedundantDisputes($dj, 'system', true) === []);
 array_map('unlink', glob($ddir . '/*') ?: []);
 @rmdir($ddir);
 
@@ -396,14 +448,18 @@ $check('anything but a plain section number is refused', aiCitationTokensEnsure(
 $check('a number with a comma in it (Nebraska\'s 76-1,100) is a section number', aiCitationTokensClean('Neb. Rev. Stat. § 76-1,100', ['76-1,100']) === ['76-1,100']);
 $check('a trailing comma, a semicolon, or a space is not', aiCitationTokensClean('Neb. Rev. Stat. § 76-1,100', ['76-1,', '76;1', '76 1']) === []);
 $check('a section the citation only implies (the middle of a range) is not invented', aiCitationTokensClean('Ala. Code § 35-8A-302 through § 35-8A-304', ['35-8A-302', '35-8A-303', '35-8A-304']) === ['35-8A-302', '35-8A-304']);
-$none = new ScriptedExcerptClient([['sections' => ['5']], ['sections' => ['5']]]);
+$none = new ScriptedExcerptClient([['sections' => ['720.303']], ['sections' => ['5']]]);
 aiExcerptClient($none, true);
 $check('a whole chapter is not sent to the AI to find a section', aiCitationTokensEnsure('Wonderland Code, chapter 5') === [] && count($none->prompts) === 0);
-$check('a citation the parser reads is not sent either', aiCitationTokensEnsure('Fla. Stat. § 720.303') === [] && count($none->prompts) === 0);
+$check('nor is a whole act that carries only the act\'s own number', aiCitationTokensEnsure('765 ILCS 160 (Illinois Common Interest Community Association Act)') === [] && count($none->prompts) === 0);
+$check('a citation the parser reads is shown to the AI once, to review', aiCitationTokensEnsure('Fla. Stat. § 720.303') === ['720.303'] && count($none->prompts) === 1);
+aiCitationTokensEnsure('Fla. Stat. § 720.303');
+$check('and not again', count($none->prompts) === 1);
 aiExcerptEnabled(false);
-$check('with the AI reader off nothing is asked, and nothing is kept', aiCitationTokensEnsure('Wonderland Code, § 11') === [] && count($none->prompts) === 0 && aiCitationTokensLookup('Wonderland Code, § 11') === []);
+$check('with the AI reader off nothing is asked, and nothing is kept', aiCitationTokensEnsure('Wonderland Code, § 11') === [] && count($none->prompts) === 1 && aiCitationTokensLookup('Wonderland Code, § 11') === []);
+$check('and the parser stands alone for a citation it can read', citationVerificationTokens('Fla. Stat. § 720.304') === ['720.304'] && aiCitationTokensEnsure('Fla. Stat. § 720.304') === ['720.304'] && count($none->prompts) === 1);
 aiExcerptEnabled(true);
-$check('and it is asked when the reader is back on', aiCitationTokensEnsure('Wonderland Code, § 5 (Dues)') === ['5'] && count($none->prompts) === 1);
+$check('and it is asked when the reader is back on', aiCitationTokensEnsure('Wonderland Code, § 5 (Dues)') === ['5'] && count($none->prompts) === 2);
 aiCitationTokensPath($realCitPath);
 @unlink($citPath);
 @unlink($citPath . '.lock');
@@ -424,6 +480,46 @@ $check('and the whole-act citation is not sent to the AI', aiCitationTokensEnsur
 aiCitationTokensPath($realCitPath);
 @unlink($ilPath);
 @unlink($ilPath . '.lock');
+
+// --- The act and chapter the AI reads alongside the sections -------------------------------------------------------------------
+$stPath = sys_get_temp_dir() . '/ai_citation_structure_' . getmypid() . '.json';
+@unlink($stPath);
+aiCitationTokensPath($stPath);
+$stClient = new ScriptedExcerptClient([
+    ['sections' => ['1-45'], 'act' => '765 ILCS 160', 'chapter' => ''],
+    ['sections' => ['6'], 'act' => 'Mass. Gen. Laws ch. 183A', 'chapter' => 'ch. 183A'],
+    ['sections' => ['9'], 'act' => 'The Made-Up Act of 1999', 'chapter' => 'Chapter 77'],
+    ['sections' => ['3-108'], 'act' => 'Wonderland Code', 'chapter' => ''],
+]);
+aiExcerptClient($stClient, true);
+aiExcerptEnabled(true);
+$ilCite = '765 ILCS 160/1-45 (Common Interest Community Association Act)';
+$check('before it is asked, there is no structure', aiCitationStructure($ilCite) === null && aiCitationFromStructure($ilCite) === null && aiCitationIdentity($ilCite) === null);
+$st = aiCitationStructureEnsure($ilCite);
+$check('the act and the sections come back together', $st !== null && $st['act'] === '765 ILCS 160' && $st['sections'] === ['1-45'], json_encode($st));
+$check('written as a citation, the AI\'s reading is matched like any other', aiCitationFromStructure($ilCite) === '765 ILCS 160 § 1-45', (string)aiCitationFromStructure($ilCite));
+$check('the act the AI names is one the parser reads too', citationActs((string)aiCitationFromStructure($ilCite)) === citationActs($ilCite) && citationActs($ilCite) === ['765 ILCS 160'], json_encode(citationActs((string)aiCitationFromStructure($ilCite))));
+aiCitationStructureEnsure($ilCite);
+$check('it is asked once', count($stClient->prompts) === 1);
+$check('an act the citation does not contain is dropped, not trusted', aiCitationStructureClean('Wonderland Code § 9', ['act' => 'The Made-Up Act of 1999', 'chapter' => 'Chapter 77']) === ['act' => '', 'chapter' => '']);
+$check('punctuation and case do not matter to that test', aiCitationStructureClean('M.G.L. c. 183A, § 6', ['act' => 'm.g.l.', 'chapter' => 'C. 183A']) === ['act' => 'm.g.l.', 'chapter' => 'C. 183A']);
+$check('a long or non-text act is refused', aiCitationStructureClean('Wonderland Code § 9', ['act' => ['Wonderland'], 'chapter' => str_repeat('Wonderland Code ', 10)]) === ['act' => '', 'chapter' => '']);
+// An entry that already holds sections (all 1,364 saved before the structure existed) keeps them when the structure is added.
+aiCitationStore('Wonderland Code § 3-108', ['tokens' => ['3-108'], 'at' => date('c')]);
+$check('an older answer has sections and no structure', aiCitationEntry('Wonderland Code § 3-108') !== null && aiCitationStructure('Wonderland Code § 3-108') === null);
+$stClient2 = new ScriptedExcerptClient([['sections' => ['108'], 'act' => 'Wonderland Code', 'chapter' => '']]);
+aiExcerptClient($stClient2, true);
+$check('asking for the structure adds it', aiCitationStructureEnsure('Wonderland Code § 3-108')['act'] === 'Wonderland Code');
+$check('and leaves the sections the verification already uses unchanged', aiCitationTokensLookup('Wonderland Code § 3-108') === ['3-108'] && citationVerificationTokens('Wonderland Code § 3-108') === ['3-108']);
+$check('two citations of one provision share an identity, however the sections are listed', (function () {
+    aiCitationStore('Ill. 765 ILCS 160/1-45', ['tokens' => ['1-45'], 'act' => '765 ILCS 160', 'chapter' => '', 'at' => date('c')]);
+    aiCitationStore('765 ILCS 160 / 1-45 (CICAA)', ['tokens' => ['1-45'], 'act' => '765 ILCS 160', 'chapter' => '', 'at' => date('c')]);
+    return aiCitationIdentity('Ill. 765 ILCS 160/1-45') === aiCitationIdentity('765 ILCS 160 / 1-45 (CICAA)');
+})());
+aiExcerptClient($none, true);
+aiCitationTokensPath($realCitPath);
+@unlink($stPath);
+@unlink($stPath . '.lock');
 // The dispute the AI wrote when it was asked for "section 765" (2026-10-13): a page that holds sections 1-1 to 99-5.
 $staleAnchor = ['status' => 'not_found', 'disputes_code' => true, 'page_kind' => 'other', 'notes' => 'No section numbered 765 appears on the page, which holds sections 1-1 through 99-5.', 'version' => AI_EXCERPT_VERSION];
 $ilUrl = 'https://www.hopb.co/illinois-common-interest-community-association-act-765-ilcs-160';
@@ -447,6 +543,49 @@ foreach ([
 }
 $check('a number after "chapter" with no section sign is not a section', citationParsedTokens('Texas Property Code chapter 82') === [] && citationParsedTokens('Conn. Gen. Stat. chapter 828') === []);
 $check('but the same number after a section sign still is', citationParsedTokens('Cal. Civ. Code § 4000') === ['4000']);
+
+// --- The AI reviews the parser's numbers (audit of 1,371 citations, 2026-10-13) -----------------------------------------------
+foreach ([
+    ['KY: an act\'s range is not three cited sections', 'KRS 381.793 Quorum (Kentucky Planned Community Act, KRS 381.785 to 381.801), subsection (2)', ['381.793', '381.785', '381.801'], ['381.793'], ['381.793']],
+    ['MD: "et seq." names the act, not a section', 'Md. Code, Corporations and Associations § 5-6B-15, part of the Cooperative Housing Corporation Act, § 5-6B-01 et seq.', ['5-6B-15', '5-6B-01'], ['5-6B-15'], ['5-6B-15']],
+    ['OR: an act\'s range', 'ORS 62.803(4) (Cooperative Corporation Act, ORS 62.800 to 62.815)', ['62.803', '62.800', '62.815'], ['62.803'], ['62.803']],
+    ['IL: an act\'s own numbers', '765 ILCS 160/1-35 (Common Interest Community Association Act)', ['765', '160', '1-35'], ['1-35'], ['1-35']],
+    ['VA: a chapter and a title', 'Va. Code § 55.1-2310 (Resale Disclosure Act, Chapter 23.1, Title 55.1)', ['55.1-2310', '23.1', '55.1'], ['55.1-2310'], ['55.1-2310']],
+    ['MA: a style the parser cannot read', 'Mass. Gen. Laws ch. 183A, § 6 (Common profits and expenses; lien)', [], ['6'], ['6']],
+    ['IL: a small section after the act', '765 ILCS 605/12 (Illinois Condominium Property Act, Insurance)', [], ['12'], ['12']],
+    ['a fragment the parser read, and the whole the AI gave', 'Va. Code § 55.1-2310', ['55.1'], ['55.1-2310'], ['55.1-2310']],
+    ['NH: a section the parser missed is added', 'N.H. Rev. Stat. Ann. § 356-B:13 (Complementarity), read with § 6-a', ['356-B:13'], ['356-B:13', '356-B:6-a'], ['356-B:13', '356-B:6-a']],
+    ['NH: the parent of a lettered section is not a second section', 'N.H. Rev. Stat. Ann. § 356-B:37-c (Meetings of the Board)', ['356-B:37-c'], ['356-B:37-c', '356-B:37'], ['356-B:37-c']],
+    // Where the AI is less specific the parser's form stands: the page prints the whole number.
+    ['MI: the AI trims 559.184a to the Act\'s own 84a', 'MCL 559.184a (Michigan Condominium Act, 1978 PA 59, Sec. 84a)', ['559.184a'], ['84a'], ['559.184a']],
+    ['NC: the AI trims 47C-3-108 to 3-108', 'N.C. Gen. Stat § 47C-3-108', ['47C-3-108'], ['3-108'], ['47C-3-108']],
+    ['RI: the AI trims 34-36.1-3.08 to 3.08', 'R.I. Gen. Laws § 34-36.1-3.08', ['34-36.1-3.08'], ['3.08'], ['34-36.1-3.08']],
+    ['SC: the AI trims 33-31-830 to 830', 'S.C. Code Ann. § 33-31-830 (General standards for directors)', ['33-31-830'], ['830'], ['33-31-830']],
+    // Where the AI qualifies the number with a title, the parser's form stands: it is found inside the longer one.
+    ['LA: the AI gives 9:1141.21', 'La. R.S. 9:1141.21(A) (Louisiana Homeowners Association Planned Community Act)', ['1141.21'], ['9:1141.21'], ['1141.21']],
+    ['NJ: the AI gives 45:22A-44.2', 'N.J.S.A. 45:22A-44.2 (Planned real estate development)', ['22A-44.2'], ['45:22A-44.2'], ['22A-44.2']],
+    ['both agree', 'Fla. Stat. § 720.303', ['720.303'], ['720.303'], ['720.303']],
+] as [$label, $cite, $parsedTokens, $aiTokens, $expect]) {
+    $got = citationMergeTokens($cite, $parsedTokens, $aiTokens);
+    $check($label, $got === $expect, json_encode($got));
+}
+$check('the AI found no section and the citation says it names one: the parser stands', citationMergeTokens('N.H. Rev. Stat. Ann § 356', ['356'], []) === ['356']);
+$check('the AI found none and the citation names none: the whole act', citationMergeTokens('765 ILCS 160 (Illinois Act)', ['765', '160'], []) === []);
+
+// End to end: the AI's answer is kept, merged with the parser's, and the difference is logged as a test case.
+aiCitationTokensPath($citBasePath);
+@unlink($citBasePath);
+@unlink($citLogPath);
+aiExcerptClient($rev = new ScriptedExcerptClient([['sections' => ['381.793']], ['sections' => ['381.793']]]), true);
+$kyCite = 'KRS 381.793 Quorum (Kentucky Planned Community Act, KRS 381.785 to 381.801), subsection (2)';
+$check('before the review the parser\'s three numbers are all that is known', citationVerificationTokens($kyCite) === ['381.793', '381.785', '381.801']);
+$check('after it, only the section cited', aiCitationTokensEnsure($kyCite) === ['381.793'] && citationVerificationTokens($kyCite) === ['381.793'] && count($rev->prompts) === 1);
+$check('so the AI excerpt reader is asked for one section, not three', aiExcerptReadsOwed(['citation' => $kyCite, 'url' => 'https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=1']) <= 1);
+$logged = is_file($citLogPath) ? array_map(fn($l) => json_decode($l, true), file($citLogPath, FILE_IGNORE_NEW_LINES)) : [];
+$check('the disagreement is logged with both readings', count($logged) === 1 && $logged[0]['parser'] === ['381.793', '381.785', '381.801'] && $logged[0]['ai'] === ['381.793'] && $logged[0]['used'] === ['381.793'], json_encode($logged));
+aiCitationTokensEnsure('Fla. Stat. § 720.303');
+$check('agreement is not logged', count(file($citLogPath, FILE_IGNORE_NEW_LINES)) === 1);
+@unlink($citLogPath);
 
 // --- Switching reader re-baselines quietly ------------------------------------------------------------------------------
 $jKey = 'test/ai-excerpt-' . getmypid();
@@ -496,5 +635,8 @@ array_map('unlink', glob($evidenceDir . '/*.txt') ?: []);
 @rmdir($evidenceDir);
 @rmdir(dirname($evidenceDir));
 @unlink($log);
+@unlink($citBasePath);
+@unlink($citBasePath . '.lock');
+@unlink($citLogPath);
 echo "\n$pass passed, $fail failed\n";
 exit($fail ? 1 : 0);

@@ -10443,10 +10443,12 @@
             "reader": 2
         },
         "https://www.legis.iowa.gov/docs/code/504.833.pdf": {
-            "read_at": "2026-10-02T13:14:44-07:00",
+            "read_at": "2026-10-14T10:06:07-07:00",
             "designation": "Iowa Code",
             "sections": [],
-            "too_few": 1
+            "too_few": 1,
+            "contents_checked": true,
+            "reader": 2
         },
         "https://www.legis.iowa.gov/docs/code/504.901.pdf": {
             "read_at": "2026-10-11T18:40:27-07:00",

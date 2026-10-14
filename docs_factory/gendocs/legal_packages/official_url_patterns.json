@@ -449,42 +449,26 @@
         "ai_notes": "The section template is unchanged. I retrieved the chapter-level PDF for chapter 504 (docs/code/504.pdf). It contains the full text of the chapter's sections, so it shows every section number. For an alphanumeric chapter such as 499B, {chapter} would be '499B', which is the same as {parent}. I did not retrieve that chapter page, so the pattern is confirmed only for chapter 504. A web-page listing",
         "human_confirmed": false,
         "proof": {
-            "passed": true,
+            "passed": false,
             "reasons": [
-                "The chapter index did not list 499C.1, so it is not used."
+                "The pattern did not build a page displaying 499C.1."
             ],
             "tests": [
                 {
-                    "citation": "Iowa Code \u00a7 499B.14 (Horizontal Property Act, Bylaws)",
-                    "section": "499B.14",
-                    "url": "https://www.legis.iowa.gov/docs/code/499B.14.pdf",
-                    "passed": true
-                },
-                {
                     "citation": "Iowa Code \u00a7 499C.1 (Unit Owners Associations \u2014 Access to Records)",
                     "section": "499C.1",
-                    "url": "https://www.legis.iowa.gov/docs/code/499C.1.pdf",
-                    "passed": true
-                },
-                {
-                    "citation": "Iowa Code \u00a7 504.702A (Remote participation in meetings of members), Revised Iowa Nonprofit Corporation Act",
-                    "section": "504.702A",
-                    "url": "https://www.legis.iowa.gov/docs/code/504.702A.pdf",
-                    "passed": true
+                    "url": "",
+                    "passed": false
                 }
             ],
-            "proven_chapters": [
-                "499b",
-                "499c",
-                504
-            ],
+            "proven_chapters": [],
             "chapter_wide": false,
             "index_passed": false,
-            "checked_at": "2026-09-30T18:07:10-07:00"
+            "checked_at": "2026-10-14T10:06:34-07:00"
         },
         "attempt": {
-            "on": "2026-09-30T18:07:12-07:00",
-            "evidence": 18,
+            "on": "2026-10-14T10:06:41-07:00",
+            "evidence": 20,
             "ai_used": true
         }
     },

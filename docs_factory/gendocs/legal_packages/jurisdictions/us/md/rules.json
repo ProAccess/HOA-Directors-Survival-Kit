@@ -145,6 +145,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "80e5f3d032944a01c896d0ea71daa60e59fd7f83980a221082ae347722a6345d",
             "link_url_status": {
                 "https://www.hopb.co/maryland-homeowners-association-act-title-11b#s11b-112-2": {
@@ -153,6 +154,8 @@
                     "checked_at": "2026-10-13T11:22:00-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This source was filed under subjects its own text had never been checked against. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: Real Property \u00a7 11B-112.2. No cited section addresses assessments/special_assessment_procedures, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-30T20:42:31-07:00",
             "admission_rejected_by": "auto_split",
@@ -182,7 +185,7 @@
             "citation": "Md. Code, Corporations and Associations \u00a7 5-6B-15 (Applicability of general corporation law), part of the Maryland Cooperative Housing Corporation Act, \u00a7 5-6B-01 et seq.",
             "url": "https://www.hopb.co/maryland-cooperative-housing-corporation-act-article-corporations-and-associations-title-5-special-types-of-corporations-subtitle-6b",
             "last_verified": "2026-10-06T17:42:31-07:00",
-            "last_change_check": "2026-10-13T11:21:32-07:00",
+            "last_change_check": "2026-10-13T19:47:08-07:00",
             "last_verified_method": "ai",
             "content_hash": "a19e97ecca8ac019c7b25200c11a667e4cdd692eb0f5383516a8bf204d9563d9",
             "notes": "The hopb.co page for Subtitle 6B showed only a section index, labelled 'Current through the 2022 Regular Session'. It listed \u00a7 5-6B-15, 'Applicability of general corporation law', but I did not retrieve the section's text, so I could not confirm what it says. It applies only to cooperative housing corporations, not to HOAs generally. I found no Maryland statute that requires an HOA to take a particular entity type. A hopb.co overview page says most Maryland associations are nonstock corporations. The nonstock corporation page (Corp. & Assoc. \u00a7 5-201, 'Application of Maryland General Corporation Law') was also an index only. The hopb.co Title 11B page says it reproduces the full HOA Act, but I did not retrieve the section text from it. Treat this as the closest related provision, not a confirmed entity-type rule.",
@@ -207,7 +210,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T20:11:29-07:00",
                         "verified_url": "https://www.hopb.co/maryland-cooperative-housing-corporation-act-article-corporations-and-associations-title-5-special-types-of-corporations-subtitle-6b",
-                        "content_hash": "a19e97ecca8ac019c7b25200c11a667e4cdd692eb0f5383516a8bf204d9563d9",
+                        "content_hash": "f9d4dc0a37e36bb0e143fecebeb09997fe704ba4200e4347ba3e3646b40d00f1",
                         "method": "section_containment",
                         "authority_tier": "secondary",
                         "citation_claimed": "Md. Code, Corporations and Associations \u00a7 5-6B-15 (Applicability of general corporation law), part of the Maryland Cooperative Housing Corporation Act, \u00a7 5-6B-01 et seq.",
@@ -217,11 +220,19 @@
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 4160,
-                        "excerpt_opening": "\u00a7 5-6B-15 Applicability of general corporation law To the extent not inconsistent with this subtitle, the provisions of this article applicable to stock and nonstock corporations shall apply to all cooperative housing corporations. \u00a7 5-6B-01 Definitions (a) In this subtitle the following terms have the meanings indicated. (b) \u201cArticles of incorporation\u201d means the charter by which a cooperative hou",
+                        "excerpt_chars": 231,
+                        "excerpt_opening": "\u00a7 5-6B-15 Applicability of general corporation law To the extent not inconsistent with this subtitle, the provisions of this article applicable to stock and nonstock corporations shall apply to all cooperative housing corporations.",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 5-6B-15 applies the general stock and nonstock corporation law to cooperative housing corporations, and the definitions in \u00a7 5-6B-01 treat them as incorporated entities. That addresses how the entity is classified and which corporate law governs it, which fits the entity-type topic.",
-                        "last_change_check": "2026-10-13T11:21:32-07:00"
+                        "last_change_check": "2026-10-13T19:47:08-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "excerpt_url": "https://www.hopb.co/maryland-cooperative-housing-corporation-act-article-corporations-and-associations-title-5-special-types-of-corporations-subtitle-6b",
+                        "rebaselined": {
+                            "at": "2026-10-13T19:47:08-07:00",
+                            "from_method": "code",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "a19e97ecca8ac019c7b25200c11a667e4cdd692eb0f5383516a8bf204d9563d9"
+                        }
                     },
                     "candidates": [
                         {
@@ -236,13 +247,14 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-13T11:21:32-07:00",
-            "link_content_hash": "a19e97ecca8ac019c7b25200c11a667e4cdd692eb0f5383516a8bf204d9563d9",
+            "link_checked_at": "2026-10-13T19:47:08-07:00",
+            "link_screen_version": 2,
+            "link_content_hash": "f9d4dc0a37e36bb0e143fecebeb09997fe704ba4200e4347ba3e3646b40d00f1",
             "link_url_status": {
                 "https://www.hopb.co/maryland-cooperative-housing-corporation-act-article-corporations-and-associations-title-5-special-types-of-corporations-subtitle-6b": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-13T11:22:01-07:00"
+                    "checked_at": "2026-10-13T19:47:09-07:00"
                 }
             },
             "admission_rejected_reason": "",
@@ -267,7 +279,7 @@
             "excerpt_anchors": {
                 "https://www.hopb.co/maryland-cooperative-housing-corporation-act-article-corporations-and-associations-title-5-special-types-of-corporations-subtitle-6b": {
                     "5-6B-15": {
-                        "checked_at": "2026-10-13T11:22:01-07:00",
+                        "checked_at": "2026-10-13T19:47:09-07:00",
                         "version": 1,
                         "token": "5-6B-15",
                         "model": "claude-haiku-5",
@@ -278,17 +290,6 @@
                         "status": "located",
                         "start_quote": "\u00a7 5-6B-15 Applicability of general corporation law To the extent not inconsistent with this subtitle,",
                         "end_quote": "applicable to stock and nonstock corporations shall apply to all cooperative housing corporations."
-                    },
-                    "5-6B-01": {
-                        "version": 1,
-                        "token": "5-6B-01",
-                        "model": "claude-haiku-5",
-                        "at": "2026-10-13T11:11:40-07:00",
-                        "page_kind": "section_text",
-                        "version_note": "Only one version of the section is printed, so it is the version in force on October 13, 2026 as shown on the page.",
-                        "notes": "The page reproduces the full Act, and \u00a7 5-6B-15 matches the citation's heading; the section_number field says 5-6B-01, but I used the cited \u00a7 5-6B-15.",
-                        "status": "unverified",
-                        "retry_after": "2027-01-11T10:11:33-08:00"
                     }
                 }
             }
@@ -351,6 +352,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "61b94a9fc4bf2cf43dd73d4f529b104cb25f9454610814d198cf238ceea53628",
             "link_url_status": {
                 "https://www.hopb.co/maryland-homeowners-association-act-title-11b#s11b-103": {
@@ -359,6 +361,8 @@
                     "checked_at": "2026-10-13T11:22:02-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: Md. Code, Real Property \u00a7 11B-103 (Maryland Homeowners Association Act).",
             "admission_rejected_at": "2026-09-30T20:43:20-07:00",
             "admission_rejected_by": "auto_repair",
@@ -560,6 +564,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "537651ab22080efbd3982ca93b5370eba87e8295223091ee56108c52487df6db",
             "link_url_status": {
                 "https://www.hopb.co/maryland-homeowners-association-act-title-11b#s11b-111": {
@@ -568,6 +573,8 @@
                     "checked_at": "2026-10-13T11:22:02-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: Md. Code, Corporations and Associations \u00a7 5-6B-15 (Applicability of general corporation law), Maryland Cooperative Housing Corporation Act, Title 5, Subtitle 6B.",
             "admission_rejected_at": "2026-09-30T20:43:38-07:00",
             "admission_rejected_by": "auto_repair",
@@ -694,6 +701,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "8abb57d8ece74b50bf0f327c43e18a7a85c7c17870d51e87524b0416637f7508",
             "link_url_status": {
                 "https://www.hopb.co/maryland-homeowners-association-act-title-11b#s11b-112": {
@@ -702,6 +710,8 @@
                     "checked_at": "2026-10-13T11:22:03-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: Md. Code, Real Property \u00a7 11B-112 \u2014 Books and records of homeowners association; disclosures to be deposited into depository.",
             "admission_rejected_at": "2026-09-30T20:44:57-07:00",
             "admission_rejected_by": "auto_repair",
@@ -909,6 +919,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "694984ee34e7712103406a9c965529522aaf3d2fe375b91708195ae8bd5ce82b",
             "link_url_status": {
                 "https://www.hopb.co/maryland-homeowners-association-act-title-11b#s11b-118": {
@@ -917,6 +928,8 @@
                     "checked_at": "2026-10-13T11:22:03-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This source was filed under subjects its own text had never been checked against. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: Real Property \u00a7 11B-118. No cited section addresses election/candidate_eligibility, election/timeline, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-30T20:42:55-07:00",
             "admission_rejected_by": "auto_split",
@@ -1118,6 +1131,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "ad814a63cdecc12faf9923ade8d9c017476c331f5a5a8966825a206da0b573f6",
             "link_url_status": {
                 "https://www.hopb.co/maryland-homeowners-association-act-title-11b#s11b-111-10": {
@@ -1126,6 +1140,8 @@
                     "checked_at": "2026-10-13T11:22:04-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This source was filed under subjects its own text had never been checked against. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: Real Property \u00a7 11B-111.10. No cited section addresses enforcement/fine_schedule, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-30T20:43:04-07:00",
             "admission_rejected_by": "auto_split",
@@ -1210,6 +1226,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "5f6357c7c2a319da0d6f69f19dd9e2d5eaa24f75d0a564d419b4e34bb2c3d745",
             "link_url_status": {
                 "https://www.hopb.co/maryland-non-stock-corporation-act-article-corporations-and-associations-title-5-special-types-of-corporations-subtitle-2": {
@@ -1218,6 +1235,8 @@
                     "checked_at": "2026-10-13T11:22:04-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: Corporations and Associations \u00a7 2-419. Not carried over: Corporations and Associations \u00a7 5-201 (its own text does not address fiduciary/duty_of_loyalty).",
             "admission_rejected_at": "2026-09-30T20:29:26-07:00",
             "admission_rejected_by": "auto_split",
@@ -1292,6 +1311,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "2a826c5435987fe69215bf0352588344c92385fb7f9e0011191fe42d288f1f53",
             "link_url_status": {
                 "https://www.hopb.co/maryland-non-stock-corporation-act-article-corporations-and-associations-title-5-special-types-of-corporations-subtitle-2": {
@@ -1300,6 +1320,8 @@
                     "checked_at": "2026-10-13T11:22:04-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. A replacement search was run for this subject and confirmed nothing, so the source was rejected rather than left standing as authority.",
             "admission_rejected_at": "2026-09-30T20:45:50-07:00",
             "admission_rejected_by": "auto_repair",
@@ -1440,6 +1462,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "d14cc02253e763e6be19ff82d0259a9b83ac51a926cfe4c0d9b45a392284f932",
             "link_url_status": {
                 "https://www.hopb.co/maryland-homeowners-association-act-title-11b#s11b-112-3": {
@@ -1448,6 +1471,8 @@
                     "checked_at": "2026-10-13T11:22:05-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1560,6 +1585,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "ec154482bf199248e16d1071279b2315d2e3d76ffa1fd780d024611aaa3110a8",
             "link_url_status": {
                 "https://www.hopb.co/maryland-homeowners-association-act-title-11b#s11b-116": {
@@ -1568,6 +1594,8 @@
                     "checked_at": "2026-10-13T11:22:05-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1743,6 +1771,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "69a083e4a417fb652d044065538a6ff29bff308c9b2058fff5008a476779257b",
             "link_url_status": {
                 "https://www.hopb.co/maryland-homeowners-association-act-title-11b#s11b-111-10": {
@@ -1751,6 +1780,8 @@
                     "checked_at": "2026-10-13T11:22:05-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. A replacement search was run for this subject and confirmed nothing, so the source was rejected rather than left standing as authority.",
             "admission_rejected_at": "2026-09-30T20:48:28-07:00",
             "admission_rejected_by": "auto_repair",
@@ -1862,6 +1893,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "f9d4dc0a37e36bb0e143fecebeb09997fe704ba4200e4347ba3e3646b40d00f1",
             "link_url_status": {
                 "https://www.hopb.co/maryland-cooperative-housing-corporation-act-article-corporations-and-associations-title-5-special-types-of-corporations-subtitle-6b#s5-6b-15": {
@@ -1870,6 +1902,8 @@
                     "checked_at": "2026-10-13T11:22:06-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2124,6 +2158,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "efc674580156f9dd65723591875a018d8701ae5bcea6b12e5b02cc0b0cc66bf5",
             "link_url_status": {
                 "https://www.hopb.co/maryland-homeowners-association-act-title-11b": {
@@ -2132,6 +2167,8 @@
                     "checked_at": "2026-10-13T11:22:06-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2305,6 +2342,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "cddf2389d4256c993db59db6a747f9ff4af6bea925f0fd0938493e5732a4ff32",
             "link_url_status": {
                 "https://www.hopb.co/maryland-homeowners-association-act-title-11b": {
@@ -2313,6 +2351,8 @@
                     "checked_at": "2026-10-13T11:22:06-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2486,6 +2526,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "608d608c5d2564529bc7af0aec4ab33cfaf712a05b2a965a4cc44df309f5be3b",
             "link_url_status": {
                 "https://www.hopb.co/maryland-homeowners-association-act-title-11b": {
@@ -2494,6 +2535,8 @@
                     "checked_at": "2026-10-13T11:22:07-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2606,6 +2649,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "61b94a9fc4bf2cf43dd73d4f529b104cb25f9454610814d198cf238ceea53628",
             "link_url_status": {
                 "https://www.hopb.co/maryland-homeowners-association-act-title-11b": {
@@ -2614,6 +2658,8 @@
                     "checked_at": "2026-10-13T11:22:07-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: Md. Code, Real Property \u00a7 11B-103 (Maryland Homeowners Association Act: the Act may not be varied by agreement and its rights may not be waived).",
             "admission_rejected_at": "2026-09-30T21:10:00-07:00",
             "admission_rejected_by": "auto_repair",
@@ -2703,6 +2749,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "ad814a63cdecc12faf9923ade8d9c017476c331f5a5a8966825a206da0b573f6",
             "link_url_status": {
                 "https://www.hopb.co/maryland-homeowners-association-act-title-11b": {
@@ -2711,6 +2758,8 @@
                     "checked_at": "2026-10-13T11:22:07-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. A replacement search was run for this subject and confirmed nothing, so the source was rejected rather than left standing as authority.",
             "admission_rejected_at": "2026-09-30T21:10:40-07:00",
             "admission_rejected_by": "auto_repair",
@@ -2791,6 +2840,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "cf77d319928489242c0d71c317365ca9d1836e0e756fa4a6834fa8dda068ae27",
             "link_url_status": {
                 "https://www.hopb.co/maryland-homeowners-association-act-title-11b": {
@@ -2799,6 +2849,8 @@
                     "checked_at": "2026-10-13T11:22:07-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2892,6 +2944,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "4d4a74de7a53e60a7ed87166906bc0c3f51a95d06ae554a46ad4c52a7b4f02c1",
             "link_url_status": {
                 "https://www.hopb.co/maryland-homeowners-association-act-title-11b": {
@@ -2900,6 +2953,8 @@
                     "checked_at": "2026-10-13T11:22:07-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2993,6 +3048,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "0cc8755f23ab234394036fc15ab6556fba63e345b781ce2e2cced452bf50feb8",
             "link_url_status": {
                 "https://www.hopb.co/maryland-homeowners-association-act-title-11b": {
@@ -3001,6 +3057,8 @@
                     "checked_at": "2026-10-13T11:22:07-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3094,6 +3152,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "fcea52d2de390936ad2df24af8ddd704d37b8db201420807250a78deb3dec67e",
             "link_url_status": {
                 "https://www.hopb.co/maryland-homeowners-association-act-title-11b": {
@@ -3102,6 +3161,8 @@
                     "checked_at": "2026-10-13T11:22:07-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3219,6 +3280,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "f545f7a22890c09cd79699884aae21ba41a6c926779203f48036e504dcd9cae9",
             "link_url_status": {
                 "https://www.hopb.co/maryland-homeowners-association-act-title-11b": {
@@ -3227,6 +3289,8 @@
                     "checked_at": "2026-10-13T11:22:07-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This source was filed under subjects its own text had never been checked against. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: Real Property \u00a7 11B-106.1. No cited section addresses election/timeline, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-10-02T17:41:23-07:00",
             "admission_rejected_by": "auto_split",
@@ -3308,6 +3372,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "2ce9c0a93760fe9879bc97c38dea4681cbeeeced166cbc65bcdbadbbc7271398",
             "link_url_status": {
                 "https://www.hopb.co/maryland-homeowners-association-act-title-11b": {
@@ -3316,6 +3381,8 @@
                     "checked_at": "2026-10-13T11:22:07-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3409,6 +3476,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "f51f7765dc38df67f26d64fded53541f79cd96172cd4d20ef42683c358a07d93",
             "link_url_status": {
                 "https://www.hopb.co/maryland-homeowners-association-act-title-11b": {
@@ -3417,6 +3485,8 @@
                     "checked_at": "2026-10-13T11:22:07-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3548,6 +3618,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "396737b098485345ca4c8920714e8b716ffbdc0d2a3f4688d3469706165aad55",
             "link_url_status": {
                 "https://www.hopb.co/maryland-homeowners-association-act-title-11b": {
@@ -3556,6 +3627,8 @@
                     "checked_at": "2026-10-13T11:22:07-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3653,6 +3726,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "8b4f9e30839d9048b856bc6964f8201151ad4d137cb54cc2a041e3b041ef0f19",
             "link_url_status": {
                 "https://www.hopb.co/maryland-homeowners-association-act-title-11b": {
@@ -3661,6 +3735,8 @@
                     "checked_at": "2026-10-13T11:22:07-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3758,6 +3834,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "b0f022b96a7375ccfaa549eca4e8dda94760d43bb542f4688bc74ea13a730003",
             "link_url_status": {
                 "https://msa.maryland.gov/megafile/msa/speccol/sc5300/sc5339/000113/018000/018115/unrestricted/20132134e.pdf": {
@@ -3766,6 +3843,8 @@
                     "checked_at": "2026-10-13T11:22:11-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3859,6 +3938,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "b4377d310868f58cb1ba6396a28de9ec65f64403361ed2b1aff2a3ff16c2a25e",
             "link_url_status": {
                 "https://msa.maryland.gov/megafile/msa/speccol/sc5300/sc5339/000113/018000/018115/unrestricted/20132134e.pdf": {
@@ -3867,6 +3947,8 @@
                     "checked_at": "2026-10-13T11:22:11-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3960,6 +4042,7 @@
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_screen_version": 0,
             "link_content_hash": "2029a90003aceb7146e008f3f3516d581796ce45bca94a7e8a79c50aa8d5a726",
             "link_url_status": {
                 "https://msa.maryland.gov/megafile/msa/speccol/sc5300/sc5339/000113/018000/018115/unrestricted/20132134e.pdf": {
@@ -3968,6 +4051,8 @@
                     "checked_at": "2026-10-13T11:22:11-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
