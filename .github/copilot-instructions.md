@@ -491,6 +491,15 @@ If agent demonstrates missing architecture understanding:
       grep -Pn '\)\s*\n\s*\{(width|position|fill|pdf\.|cap_|style|adjust|height|class)' \
         "docs_factory/authorfiles/1/templates/Directors_Handbook/Directors Handbook core.md"
       ```
+17. **🚨 Never write a bare `{name}` in a template `.md` file unless it is a real, intended variable or expression**:
+    - This does NOT restrict intended customization: profile variables (`{assn_name}`), conditional expressions, `{adaptiveTopic(...)}` and `{requireOnce(...)}` remain the correct way to customize documents and draft Adaptive Topics (see Adaptive Topic Drafting Mode). The rule targets only brace notation that is *not meant to evaluate*, such as documentation that merely describes code.
+    - The template engine evaluates every `{identifier}` and `{function(...)}` in prose **and inside inline backticks**. Only fenced code blocks (```` ``` ````) are protected.
+    - When documenting code that uses placeholder tokens (URL patterns, `site_rules.json` templates, etc.), do NOT copy brace notation into prose. Use the code's own notation if it isn't braces (e.g. `[code]`, `[chapter]`), describe the token in words, or put the example in a fenced block.
+    - Never edit, remove, or "fix" existing `{variables}` or `{expressions}` (e.g. `{assn_name}`, `{adaptiveTopic("...")}`, `{requireOnce("...")}`) — they are intentional.
+    - **After ANY edit to a template `.md` file, list the braces outside fenced blocks that you added and confirm each is a real variable or expression:**
+      ```bash
+      git diff -U0 -- "path/to/file.md" | grep -nE '^\+.*\{[^{}]*\}'
+      ```
 
 ## Testing & Debugging
 - Files with `copy` or 'exper' (experiment) anywhere in their name are versions and should not be changed
