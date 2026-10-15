@@ -3283,13 +3283,13 @@ function segment_line(txt)
                         string.gsub(
                             line_tmplt,
                             "%[L%]",
-                            line_text)
+                            function() return line_text end)
             else
                 accum_text =
                     string.gsub(
                         lines_tmplt,
                         "%[F%]",
-                        accum_text)
+                        function() return accum_text end)
             end
             print(
                 "accum_text: " ..
@@ -3307,7 +3307,7 @@ function segment_line(txt)
                     string.gsub(
                         line_tmplt,
                         "%[L%]",
-                        line_text)
+                        function() return line_text end)
                 -- print("LINE: " .. line_text)
                 accum_text =
                     accum_text ..
@@ -3326,19 +3326,19 @@ end
 
 -- Substitute characters so latex doesn't have a cow
 function clean_txt_for_ltx(txt)
-    txt = string.gsub(txt, "\\",
-        "\\textbackslash ")
-    txt = string.gsub(txt, "_",
-        "\\_")
-    txt = string.gsub(txt, "%%",
-        "\\%%%%")
-    txt = string.gsub(txt, "{",
-        "\\{")
-    txt = string.gsub(txt, "}",
-        "\\}")
-    txt = string.gsub(txt, "#",
-        "\\#")
-    return txt
+    local escapes = {
+        ["\\"] = "\\textbackslash{}",
+        ["{"] = "\\{",
+        ["}"] = "\\}",
+        ["$"] = "\\$",
+        ["&"] = "\\&",
+        ["#"] = "\\#",
+        ["%"] = "\\%",
+        ["_"] = "\\_",
+        ["^"] = "\\textasciicircum{}",
+        ["~"] = "\\textasciitilde{}"
+    }
+    return (txt:gsub("[\\{}$&#%%_^~]", escapes))
 end
 
 -- Check entry against simple table of allowed values and return true if valid

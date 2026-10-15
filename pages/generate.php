@@ -2064,7 +2064,7 @@
 
                         // Properly await the getFile call
                         const result = await getFile(current_template_folder_path + filePath);
-                        processedContent = processedContent.replace(fullMatch, result);
+                        processedContent = processedContent.replace(fullMatch, () => markPublicationSource(result, filePath));
                         includesProcessed = true;
                         includeExpansionsCount++;
                         contentChanged = true;

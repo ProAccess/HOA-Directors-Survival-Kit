@@ -18346,7 +18346,7 @@ You can test various expressions:
                         
                         Logger.verbose(`Included file validated: ${filePath}`);
                         
-                        currentTextContent = currentTextContent.replace(fullMatch, fileContent);
+                        currentTextContent = currentTextContent.replace(fullMatch, () => markPublicationSource(fileContent, filePath));
                         includesProcessed = true;
                         regex.lastIndex = 0; // Reset regex index after modification
 

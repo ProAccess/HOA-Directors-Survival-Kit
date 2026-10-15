@@ -165,7 +165,7 @@ Background and findings: [Technical Guide, Chapter 11](Technical_Guide.md). All 
   + /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/document_ingest.php --jurisdiction=us/in --coverage (free: what the section index knows per subject)
   + /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/document_ingest.php --jurisdiction=us/in --url=URL [--apply] [--all-topics] (costs money: one AI reading per section plus one check per subject it names)
   + The readings are always saved to the section index (Technical Guide 12.29); `--apply` only admits sources, and admitting from saved readings is free. Without `--all-topics` only subjects with no reliable source are confirmed and admitted.
-  + A discovery run reads at most 500 sections per state and stops reading at about $100 of its own spend across all states in the run; the rest wait for the next run. A read run prints the tokens used and the cost per section.
+  + A discovery run reads at most 500 sections per state and stops reading at about \$100 of its own spend across all states in the run; the rest wait for the next run. A read run prints the tokens used and the cost per section.
   + Use when a state's act is published as one document (a PDF) and topic-by-topic searching ends "no verifiable page". Indiana: 8 subjects covered from one PDF on 2026-10-01 (Technical Guide 12.28).
 * Fold sources admitted one section at a time into one source per run of adjacent sections for the same subject:
   + /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/consolidate_adjacent_sources.php --jurisdiction=us/ga [--apply] (dry run by default; no AI)

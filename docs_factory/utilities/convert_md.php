@@ -1021,6 +1021,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         return $content;
     }
 
+    $chapterLinkFilterArg = '--lua-filter=' . dirname(__DIR__) . '/gendocs/chapter-links.lua';
+
     if ($engine === 'rmarkdown') {
         // Use RMarkdown for supported formats
         $rExecutablePath = R_BIN;
@@ -1054,7 +1056,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $workingDirectory = dirname($originalInputPath);
             $templatePath = "../../../../gendocs/templates/eisvogel.latex";
             $pdfHeaderInclude = "css-md/pdf.tex";
-            $luaFilters = "c('--lua-filter=../../../../gendocs/place-image.lua', '--lua-filter=../../../../gendocs/facelift.lua', '--lua-filter=../../../../gendocs/sectionator.lua', '--lua-filter=../../../../gendocs/index.lua', '" . $indexFeatureMetaArg . "')";
+            $luaFilters = "c(" . json_encode($chapterLinkFilterArg, JSON_UNESCAPED_SLASHES) . ", '--lua-filter=../../../../gendocs/place-image.lua', '--lua-filter=../../../../gendocs/facelift.lua', '--lua-filter=../../../../gendocs/sectionator.lua', '--lua-filter=../../../../gendocs/index.lua', '" . $indexFeatureMetaArg . "')";
 
             $rExpression = sprintf(
                 "tryCatch({
@@ -1791,6 +1793,7 @@ LUA;
                 // DOCX-specific metadata suppression: avoid propagating author fields
                 // into Word footer/header fields that resolve from document properties.
                 $docxPandocArgs = $pandocArgs;
+                array_unshift($docxPandocArgs, $chapterLinkFilterArg);
                 $docxPandocArgs[] = '--metadata=author=';
                 $docxPandocArgs[] = '--metadata=author-meta=';
                 if (!empty($docxCoverTitleBlockFilter)) {
@@ -1823,6 +1826,7 @@ LUA;
                         "tryCatch({
                     rmarkdown::render('%s', output_options = list(
                         self_contained = FALSE,
+                        pandoc_args = chapter_link_args,
                         toc = TRUE,
                         toc_float = list(collapsed = FALSE, smooth_scroll = TRUE)
                     ))
@@ -1842,7 +1846,7 @@ LUA;
                 } else {
                     $rExpression = sprintf(
                         "tryCatch({
-                    rmarkdown::render('%s', output_options = list(self_contained = FALSE))
+                    rmarkdown::render('%s', output_options = list(self_contained = FALSE, pandoc_args = chapter_link_args))
                 }, error = function(e) {
                     # More robust error handling with better pattern matching
                     tryCatch({
@@ -1861,7 +1865,7 @@ LUA;
                 // Original expression for other non-PDF formats
                 $rExpression = sprintf(
                     "tryCatch({
-                rmarkdown::render('%s', output_format = '%s')
+                rmarkdown::render('%s', output_format = '%s', output_options = list(pandoc_args = chapter_link_args))
             }, error = function(e) {
                 # More robust error handling with better pattern matching
                 tryCatch({
@@ -1879,6 +1883,16 @@ LUA;
             }
         }
 
+        // Preserve format-specific YAML filters, with chapter links resolved before
+        // formatting filters alter heading text.
+        $rExpression = 'chapter_link_yaml <- rmarkdown:::yaml_front_matter('
+            . json_encode($rInputPath, JSON_UNESCAPED_SLASHES) . ')' . "\n"
+            . 'chapter_link_output <- if (is.list(chapter_link_yaml$output)) chapter_link_yaml$output[['
+            . json_encode($format) . ']] else NULL' . "\n"
+            . 'chapter_link_args <- c(' . json_encode($chapterLinkFilterArg, JSON_UNESCAPED_SLASHES)
+            . ', unlist(chapter_link_yaml$pandoc_args), '
+            . 'if (is.list(chapter_link_output)) unlist(chapter_link_output$pandoc_args) else NULL)' . "\n"
+            . $rExpression;
         $escapedRExpression = escapeshellarg($rExpression);
         $command = $rExecutablePath . " -e " . $escapedRExpression;
     } elseif ($engine === 'pandoc') {
@@ -1889,7 +1903,8 @@ LUA;
         $escapedInputFileName = escapeshellarg($inputFileName);
         $outputFileName = pathinfo($markdown_path_file, PATHINFO_FILENAME) . '.' . $outputFileExtension;
         $escapedOutputFileName = escapeshellarg($outputFileName);
-        $command = $pandocExecutablePath . " " . $escapedInputFileName . " -o " . $escapedOutputFileName . " -t " . $format;
+        $command = $pandocExecutablePath . " " . $escapedInputFileName . " -o " . $escapedOutputFileName . " -t " . $format
+            . ' ' . escapeshellarg($chapterLinkFilterArg);
     } else {
         $response['message'] = "Unsupported engine: $engine";
         if (ob_get_length()) {
@@ -2133,7 +2148,7 @@ LUA;
                                      template = '%s',
                                      includes = rmarkdown::includes(in_header = '%s'),
                                      latex_engine = 'xelatex',
-                                     pandoc_args = c('--pdf-engine-opt=-shell-escape', '--lua-filter=../../../../gendocs/place-image.lua', '--lua-filter=../../../../gendocs/facelift.lua', '--lua-filter=../../../../gendocs/sectionator.lua', '--lua-filter=../../../../gendocs/index.lua')
+                                     pandoc_args = c(%s, '--pdf-engine-opt=-shell-escape', '--lua-filter=../../../../gendocs/place-image.lua', '--lua-filter=../../../../gendocs/facelift.lua', '--lua-filter=../../../../gendocs/sectionator.lua', '--lua-filter=../../../../gendocs/index.lua')
                                  ))
             }, error = function(e) {
                 cat('RECOVERY ERROR:', e$message, '\\n')
@@ -2143,7 +2158,8 @@ LUA;
                 $rInputPath,
                 $keepTexR,
                 $templatePath,
-                $pdfHeaderInclude
+                $pdfHeaderInclude,
+                json_encode($chapterLinkFilterArg, JSON_UNESCAPED_SLASHES)
             );
 
             $escapedRecoveryExpression = escapeshellarg($recoveryExpression);

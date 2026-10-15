@@ -5911,7 +5911,7 @@
                         }
                     }
 
-                    currentTextContent = currentTextContent.replace(fullMatch, fileContent);
+                    currentTextContent = currentTextContent.replace(fullMatch, () => markPublicationSource(fileContent, filePath));
                     Logger.debug(`🔄 AFTER REPLACE - currentTextContent length: ${currentTextContent.length} chars`);
                     includesProcessed = true;
                     includedFiles.push(filePath);

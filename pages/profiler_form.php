@@ -12372,6 +12372,11 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             console.log('🔄 Include registry reset');
         }
 
+        function markPublicationSource(content, sourcePath) {
+            return '\n\n<!--hoa-source:start:' + encodeURIComponent(sourcePath) + '-->\n\n' +
+                content + '\n\n<!--hoa-source:end-->\n\n';
+        }
+
         async function getFile(file) {
             // Included/required template files are fetched by direct URL, so the browser's HTTP
             // cache can otherwise serve pre-edit content during Generate/Test Publish.

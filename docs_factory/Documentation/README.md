@@ -70,7 +70,44 @@ To add a chapter, create the file in `sections/admin/` or `sections/author/` and
 `{requireOnce("sections/.../ChapterName.md")}` line to the relevant master file, in the
 position where it should appear. No other code change is needed.
 
+### Links between published chapters
+
+Keep chapter links in Markdown source form, relative to the chapter containing
+the link (for example, `Technical_Guide.md#layer-separation`). During generation
+and Test Publish, included chapters receive invisible source-boundary comments.
+The publishing converter runs `docs_factory/gendocs/chapter-links.lua` before
+heading-formatting filters. It uses Pandoc's heading IDs to turn links to chapters
+actually included in that publication into internal links. A link without a
+fragment goes to the chapter's first heading; a link with a fragment goes to that
+heading, including when another chapter caused Pandoc to suffix its ID.
+Existing template-root paths are also recognized when no source-relative chapter
+matches; filenames alone are never used to guess a destination.
+
+External URLs, images, existing fragment-only links, and links to chapters not
+included in the publication are unchanged. Links to absent chapters therefore
+still need an independently published destination; publishing does not invent
+one. An unknown fragment in an included chapter produces a Pandoc warning rather
+than silently redirecting to the wrong heading.
+
+Source-boundary comments are removed from published output. Do not delete them
+from generated Markdown that will be published again. Existing generated
+documents need to be regenerated from their master template (or Test Published
+again) to obtain the source context and corrected links; merely reopening old
+HTML does not update it.
+
+Run the focused regression test with
+`php docs_factory/tests/run_tests.php chapter_links` (requires Pandoc).
+
 ### Brace safety when documenting template syntax
+
+PDF inline-code formatting in `gendocs/place-image.lua` escapes LaTeX-special
+characters, including currency signs and percent signs. Keep code examples
+literal in Markdown; do not add LaTeX escapes inside backticks to work around PDF
+formatting. Run `php docs_factory/tests/run_tests.php inline_code_latex` after
+changing this formatting (requires Pandoc).
+In plain prose outside code spans, write currency with an escaped dollar sign
+(for example, `\$200`) so Pandoc cannot interpret it as the start of inline math.
+This does not apply to dollar signs inside code spans or template expressions.
 
 These guides document template syntax, so they will contain literal text such as `{assn_ID}`
 

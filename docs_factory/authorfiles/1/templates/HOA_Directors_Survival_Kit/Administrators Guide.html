@@ -120,8 +120,7 @@
     <link href="Customized_Administrators-Guide_files/pagedtable-1.1/css/pagedtable.css" rel="stylesheet" />
     <script src="Customized_Administrators-Guide_files/pagedtable-1.1/js/pagedtable.js"></script>
       <link rel="stylesheet" href="css-md/mdstyles.css" />
-      <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
-    <!--[if lt IE 9]>
+      <!--[if lt IE 9]>
     <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
   <![endif]-->
 <style>
@@ -475,7 +474,7 @@ nav ul li {
 #cover-page img, #cover-page object { display: block; width: 100%; height: auto; margin: 0; padding: 0; }
 @media print { #cover-page { page-break-after: always; } body { margin: 0; } }
 </style></head>
-<body>
+<body><div id="cover-page"><img src="https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-example-1.jpg" alt="Cover" /></div>
     <!-- Title block intentionally removed; cover image renders title/subtitle/author/date -->
     <nav id="TOC" role="doc-toc">
         <ul>
@@ -864,7 +863,7 @@ nav ul li {
     <div id="who-this-chapter-is-for" class="section level2">
     <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Who This Chapter Is For</h2>
     <p>Read this chapter first if you are new to the Jurisdiction Context Engine — the part of this application that makes generated HOA documents match the law of the state (or country) where the HOA is located. It assumes no prior knowledge of this system. It uses plain language and introduces every term you need before the rest of the Administrators Guide uses it.</p>
-    <p>If you already know this system well, skip ahead to the <a href="Technical_Guide.md">Technical Guide</a> (for maintainers) or the <a href="Adaptive_Topics_User_Guide.md">Adaptive Topics User Guide</a> (for day-to-day operators).</p>
+    <p>If you already know this system well, skip ahead to the <a href="#jurisdiction-context-engine-technical-guide">Technical Guide</a> (for maintainers) or the <a href="#adaptive-topics-user-guide-chapter-draft">Adaptive Topics User Guide</a> (for day-to-day operators).</p>
     </div>
     <div id="the-problem-this-system-solves" class="section level2">
     <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>The Problem This System Solves</h2>
@@ -879,7 +878,7 @@ nav ul li {
     </div>
     <div id="every-adaptive-topic-belongs-to-one-topic-and-topics-come-from-one-fixed-list" class="section level3">
     <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>2. Every Adaptive Topic belongs to one topic, and topics come from one fixed list</h3>
-    <p>The system does not invent topics on the fly. There is a single governed list of topics and subtopics (fiduciary duty, open meetings, elections, assessments, architectural review, disclosures, and so on), stored in one file: <code>manifest.json</code> . Every Adaptive Topic is filed under one of these topic keys, and every jurisdiction can have at most one Adaptive Topic per topic. See the <a href="Topic_Subtopic_Taxonomy_Guide.md">Topic/Subtopic Taxonomy Guide</a> for how that list is maintained.</p>
+    <p>The system does not invent topics on the fly. There is a single governed list of topics and subtopics (fiduciary duty, open meetings, elections, assessments, architectural review, disclosures, and so on), stored in one file: <code>manifest.json</code> . Every Adaptive Topic is filed under one of these topic keys, and every jurisdiction can have at most one Adaptive Topic per topic. See the <a href="#topicsubtopic-taxonomy-guide">Topic/Subtopic Taxonomy Guide</a> for how that list is maintained.</p>
     </div>
     <div id="content-is-organized-by-jurisdiction-and-jurisdictions-fall-back-gracefully" class="section level3">
     <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>3. Content is organized by jurisdiction, and jurisdictions fall back gracefully</h3>
@@ -893,7 +892,7 @@ nav ul li {
     </div>
     <div id="content-has-two-layers-system-and-author" class="section level3">
     <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>4. Content has two layers: system and author</h3>
-    <p><strong>System-layer</strong> content is the shared baseline everyone starts from. <strong>Author-layer</strong> content is a local override an individual template author can add without changing the shared baseline for everyone else. Keeping these separate means one author’s experiment can never silently break another author’s templates. See <a href="Technical_Guide.md#layer-separation">Layer Separation</a> in the Technical Guide.</p>
+    <p><strong>System-layer</strong> content is the shared baseline everyone starts from. <strong>Author-layer</strong> content is a local override an individual template author can add without changing the shared baseline for everyone else. Keeping these separate means one author’s experiment can never silently break another author’s templates. See <a href="#layer-separation">Layer Separation</a> in the Technical Guide.</p>
     </div>
     <div id="a-template-pulls-in-a-adaptive-topic-with-one-function-call" class="section level3">
     <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>5. A template pulls in a Adaptive Topic with one function call</h3>
@@ -905,13 +904,13 @@ nav ul li {
     <p>This is the workflow you will use when completing the library for a new state or country. In plain terms:</p>
     <ol style="list-style-type: decimal">
     <li><strong>Find the official source.</strong> A human or an AI research pass identifies the authoritative statute (or, when none exists, a respected best-practice source) for a topic in a jurisdiction, and records its citation and URL as a <strong>source</strong>.</li>
-    <li><strong>Verify the source is real and accessible.</strong> The Jurisdiction Sources tab can check that a citation’s URL actually resolves to the right official page. See the <a href="Verify_Source_Process_Guide.md">Verify Source Process Guide</a>.</li>
+    <li><strong>Verify the source is real and accessible.</strong> The Jurisdiction Sources tab can check that a citation’s URL actually resolves to the right official page. See the <a href="#verify-source-process-guide">Verify Source Process Guide</a>.</li>
     <li><strong>Draft or update the Adaptive Topic.</strong> AI assistance (or a human editor) proposes entry text grounded in that source.</li>
-    <li><strong>A human reviews and decides.</strong> Every proposed change becomes a review record with a decision: accepted, accepted with edits, rejected, or deferred. Nothing is rewritten automatically — see <a href="Technical_Guide.md#review-before-write-back">Review Before Write-Back</a>.</li>
+    <li><strong>A human reviews and decides.</strong> Every proposed change becomes a review record with a decision: accepted, accepted with edits, rejected, or deferred. Nothing is rewritten automatically — see <a href="#review-before-write-back">Review Before Write-Back</a>.</li>
     <li><strong>Apply the accepted text.</strong> Clicking <code>Apply Accepted Text</code> writes the reviewed text to the actual Adaptive Topic file that templates use. Until this step, generated documents keep showing the previous text.</li>
     <li><strong>The fallback chain does the rest.</strong> Once a jurisdiction-specific Adaptive Topic exists, templates automatically prefer it over the broader default the next time a document is generated for that jurisdiction.</li>
     </ol>
-    <p>The <a href="Rollout_Workflow.md">Rollout Workflow</a> chapter is the step-by-step playbook for repeating this process across many jurisdictions, and the <a href="Utility_Inventory.md">Utility Inventory</a> lists the command-line tools that make bulk research and verification practical instead of one-by-one manual work.</p>
+    <p>The <a href="#ai-jurisdiction-context-engine-rollout-workflow">Rollout Workflow</a> chapter is the step-by-step playbook for repeating this process across many jurisdictions, and the <a href="#jurisdiction-context-engine-utility-inventory">Utility Inventory</a> lists the command-line tools that make bulk research and verification practical instead of one-by-one manual work.</p>
     </div>
     <div id="one-more-layer-per-hoa-customization-from-uploaded-governing-documents" class="section level2">
     <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>One More Layer: Per-HOA Customization From Uploaded Governing Documents</h2>
@@ -989,16 +988,16 @@ nav ul li {
     <div id="where-to-go-next" class="section level2">
     <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Where To Go Next</h2>
     <ul>
-    <li>Operating the Jurisdiction Sources tab day to day, reviewing suggestions, applying changes: <a href="Adaptive_Topics_User_Guide.md">Adaptive Topics User Guide</a></li>
-    <li>Architecture, resolver behavior, and safe-change rules for maintainers: <a href="Technical_Guide.md">Technical Guide</a></li>
-    <li>Expanding coverage to a new state or country: <a href="Rollout_Workflow.md">Rollout Workflow</a></li>
+    <li>Operating the Jurisdiction Sources tab day to day, reviewing suggestions, applying changes: <a href="#adaptive-topics-user-guide-chapter-draft">Adaptive Topics User Guide</a></li>
+    <li>Architecture, resolver behavior, and safe-change rules for maintainers: <a href="#jurisdiction-context-engine-technical-guide">Technical Guide</a></li>
+    <li>Expanding coverage to a new state or country: <a href="#ai-jurisdiction-context-engine-rollout-workflow">Rollout Workflow</a></li>
     </ul>
     </div>
     </div>
     <div id="jurisdiction-context-engine-technical-guide" class="section level1">
     <h1><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Jurisdiction Context Engine Technical Guide</h1>
     <blockquote>
-    <p>New to this system? Read <a href="Jurisdiction_Context_Orientation.md">Start Here: How Jurisdiction Customization Works</a> first for plain-language orientation and a glossary of terms used below.</p>
+    <p>New to this system? Read <a href="#start-here-how-jurisdiction-customization-works">Start Here: How Jurisdiction Customization Works</a> first for plain-language orientation and a glossary of terms used below.</p>
     </blockquote>
     <div id="purpose" class="section level2">
     <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Purpose</h2>
@@ -2520,7 +2519,7 @@ nav ul li {
     <p><code>document_ingest.php</code> reads the document instead. <code>documentIngestSegment()</code> splits its text into the sections of the state’s recorded acts. A section number appears several times in such a document (contents list, running header, real heading), so the occurrence with the longest body is kept. <code>documentIngestJudge()</code> asks the AI once per section which subjects its own text addresses, then confirms each proposal (for subjects still lacking a reliable source) with the same per-section relevance check admission uses. Only a confirmed “yes” counts, and every answer is kept in the section index (12.29). Each section first passes the ordinary page check, so repealed, heading-only and contents-list text is refused here as elsewhere, and a section a person rejected is skipped. Admission goes through <code>addAdmittedDiscoveredSource()</code>, so a section already on file gains the subject rather than being added twice.</p>
     <p>Section anchoring did not recognize Indiana’s “IC” heading designation, so every Indiana section anchored on the document’s contents list and the relevance check read a list of section numbers. <code>IC</code> is now an accepted heading prefix (declared in Indiana’s citation profile, 12.31), and <code>sectionHeadingTokenAt()</code> is the one place that recognizes a heading. Indiana’s stored excerpts change with this; the next screening reads the real sections and its automatic comparison should settle the differences as a change in reading, not in the law.</p>
     <p>The button is ‘Read a whole document’ in each jurisdiction’s Sources register. It offers the documents already on file (a PDF, or a page that two or more sources share) and also accepts a typed address. A typed address must be public http or https, because the server fetches it.</p>
-    <p><strong>Read before searching.</strong> A source search now first reads every document on file that has not been read yet (<code>documentIngestReadPending()</code>): a PDF, or a page that two or more sources share. A document is read again only when it owes work (12.29); a page holding fewer than five of the state’s sections is recorded without any AI reading. One discovery run reads at most 2,000 sections per state (<code>document_read_sections_per_state</code>, far above the largest state’s whole backlog of 472) and stops reading at about <span class="math inline">\(300 of its own spend across all states in the run (`document_read_run_budget_usd`); both are in `config.php` under `\)</span>source_discovery_policy<code>and can be set there or by environment variable (</code>SOURCE_DISCOVERY_DOCUMENT_SECTIONS_PER_STATE<code>,</code>SOURCE_DISCOVERY_DOCUMENT_RUN_BUDGET_USD`). They are guards against a runaway, not budgets: a run that reaches either shows a red box in the results panel naming the state and what was left, and records it in the audit log; what is left stays owed for the next run. Measured 2026-10-02 on Idaho’s 107-section nonprofit act: 229,111 input and 6,233 output tokens, $0.78 at the Sonnet rate, $0.0073 per section and about 1.9 seconds per section. Allowing for more confirmations where subjects are wanted, plan on $0.007 to $0.012 per section; the whole estate’s 5,000 unjudged sections is therefore about $35 to $60. A subject the reading covers is then skipped by the search as already covered, so the paid per-subject search runs only for what is left. A subject that already has a reliable source was already skipped; it is searched again only when a person asks for a re-search, when a state with several acts lacks a source under one of them, or when a repair replaces a defective source.</p>
+    <p><strong>Read before searching.</strong> A source search now first reads every document on file that has not been read yet (<code>documentIngestReadPending()</code>): a PDF, or a page that two or more sources share. A document is read again only when it owes work (12.29); a page holding fewer than five of the state’s sections is recorded without any AI reading. One discovery run reads at most 2,000 sections per state (<code>document_read_sections_per_state</code>, far above the largest state’s whole backlog of 472) and stops reading at about $300 of its own spend across all states in the run (<code>document_read_run_budget_usd</code>); both are in <code>config.php</code> under <code>$source_discovery_policy</code> and can be set there or by environment variable (<code>SOURCE_DISCOVERY_DOCUMENT_SECTIONS_PER_STATE</code>, <code>SOURCE_DISCOVERY_DOCUMENT_RUN_BUDGET_USD</code>). They are guards against a runaway, not budgets: a run that reaches either shows a red box in the results panel naming the state and what was left, and records it in the audit log; what is left stays owed for the next run. Measured 2026-10-02 on Idaho’s 107-section nonprofit act: 229,111 input and 6,233 output tokens, $0.78 at the Sonnet rate, $0.0073 per section and about 1.9 seconds per section. Allowing for more confirmations where subjects are wanted, plan on $0.007 to $0.012 per section; the whole estate’s 5,000 unjudged sections is therefore about $35 to $60. A subject the reading covers is then skipped by the search as already covered, so the paid per-subject search runs only for what is left. A subject that already has a reliable source was already skipped; it is searched again only when a person asks for a re-search, when a state with several acts lacks a source under one of them, or when a repair replaces a defective source.</p>
     <p><strong>Outside the recorded acts is not a reason to reject.</strong> A source whose citation falls under no recorded act is flagged for repair. If the repair search finds no replacement, the source is now kept and noted as information (<code>repair_checked.outcome = no_replacement_found</code>), because every such case examined on 2026-10-01 was a gap in the recorded acts rather than wrong law. Other citation faults (an uncodified or insecure link, a section that does not exist) are still rejected when nothing replaces them. A state with no acts recorded at all no longer flags its sources this way.</p>
     </div>
     <div id="remembering-what-was-read-the-section-index" class="section level3">
@@ -2616,12 +2615,12 @@ nav ul li {
     <li><em>A search’s follow-up check keys on every source it saved.</em> <code>runAiSourceDiscovery</code> returns <code>sources_saved</code>, which includes sources read from a document already on file; <code>summary.admitted</code> counts only sources the AI search itself admitted. A document read can file one source under several subjects with nothing yet checked, which blocks drafting, so the follow-up check runs when either figure is above zero.</li>
     </ul>
     <p><strong>One search routine.</strong> Every source search runs through <code>_sourceSearchRun()</code>: ‘New Search for Official Sources’ (the search setup’s button and a row’s Next step) and both batch search steps, ‘Search for official sources’ (<code>checks.searchFirst</code>, run before the automatic fixes, whether or not the state’s sources are settled, with the selected Topic/Subtopics and the search setup’s two options) and ‘Then search for missing sources’ (<code>checks.searchMissing</code>, settled states only). It allows one search at a time (<code>_sourceSearchOwner</code> names which one is running), polls progress for its caller to display, shows and saves results (a batch adds each state’s to the panel), runs the free records check on what was saved, the paid automatic fixes only when the caller asks, and the duplicate screen. Callers decide only what to ask and how to report it, so the paths cannot drift. Before any subject is searched, a search reads documents already on file and compares matching sections of sibling acts (<code>sectionParallelSweep()</code>, inside the same reading ceiling and Stop), and <code>previewSourceDiscovery</code> counts both, so a search with only those owed still runs.</p>
-    <p><strong>A batch run has a spending limit.</strong> <code>$max_batch_dollar_limit</code> (config.php, <span class="math inline">\(200 by default, 0 for none) caps the approximate AI spending of one &#39;Process Selected Jurisdictions&#39; run across all its states and steps. The run opens a ledger (`openSpendLedger`, `HOAKit\AI\AiSpendLedger`); `call()` sends its scope with every request while the run lasts; `ProviderAiClient` costs each AI response under that scope at the `\)</span>ai_cost_estimates<code>rates (the same estimate as</code>estimateAiSpendUsd()<code>) and, once spending reaches the limit, sends nothing more. The refusal does not touch the site-wide account notice. The long loops (drafting, the discovery topic loop, document reading and section comparisons) check</code>aiSpendLimitReached()<code>beside their Cancel checks and stop cleanly, because a refused call recorded as an answer would read as a placeholder draft or "nothing found". Every response reports the ledger (</code>spend_ledger<code>); at the limit the page pauses the run at the end of the step in hand, keeps the interrupted state as the place to resume, and asks how much more to allow, offering the configured amount. The amount entered is checked on the server (</code>raiseSpendLedger<code>, above zero and at most</code>BATCH_SPEND_STEP_MAX_USD<code>per entry) and recorded in the audit log. Cancel leaves the run paused, and 'Resume' continues the same ledger and asks again. A call already under way when the limit is reached completes, so a run can end slightly above it. The search for a state's governing acts runs in a separate process (</code>bootstrap_jurisdiction_regimes.php<code>); it now receives the run's scope (</code>–spend-scope`) and is not started once the limit is reached. Until 2026-10-14 its AI calls were spent outside every run’s limit.</p>
+    <p><strong>A batch run has a spending limit.</strong> <code>$max_batch_dollar_limit</code> (config.php, $200 by default, 0 for none) caps the approximate AI spending of one ‘Process Selected Jurisdictions’ run across all its states and steps. The run opens a ledger (<code>openSpendLedger</code>, <code>HOAKit\AI\AiSpendLedger</code>); <code>call()</code> sends its scope with every request while the run lasts; <code>ProviderAiClient</code> costs each AI response under that scope at the <code>$ai_cost_estimates</code> rates (the same estimate as <code>estimateAiSpendUsd()</code>) and, once spending reaches the limit, sends nothing more. The refusal does not touch the site-wide account notice. The long loops (drafting, the discovery topic loop, document reading and section comparisons) check <code>aiSpendLimitReached()</code> beside their Cancel checks and stop cleanly, because a refused call recorded as an answer would read as a placeholder draft or “nothing found”. Every response reports the ledger (<code>spend_ledger</code>); at the limit the page pauses the run at the end of the step in hand, keeps the interrupted state as the place to resume, and asks how much more to allow, offering the configured amount. The amount entered is checked on the server (<code>raiseSpendLedger</code>, above zero and at most <code>BATCH_SPEND_STEP_MAX_USD</code> per entry) and recorded in the audit log. Cancel leaves the run paused, and ‘Resume’ continues the same ledger and asks again. A call already under way when the limit is reached completes, so a run can end slightly above it. The search for a state’s governing acts runs in a separate process (<code>bootstrap_jurisdiction_regimes.php</code>); it now receives the run’s scope (<code>--spend-scope</code>) and is not started once the limit is reached. Until 2026-10-14 its AI calls were spent outside every run’s limit.</p>
     <p><strong>Automatic follow-up.</strong> A ‘Next step’ the software can do itself is started without a click (<code>_autoFollowUp()</code>, <code>$auto_follow_up_policy</code> in config.php). Once the Jurisdiction Sources table has worked out every state’s Next step, the states whose first step is initial source screening, ‘Run Check Source Health’, or ‘Search for missing sources’ with <code>missing_source_searches</code> on, are run one at a time by the same runner as ‘Run Next Steps for Selected’: screening, the automatic fixes, the search for missing sources where the sources are settled, and the settling rounds. Initial screening no longer starts separately when readiness loads; it shares the daily gate, region restrictions, and spending limit. It never drafts or writes Adaptive Topics. Progress, Pause and Stop are in ‘Setup &amp; Maintenance’, and the screen is not taken over. Guards:</p>
     <ul>
     <li><strong>Regions:</strong> only jurisdictions whose key starts with a prefix in <code>jurisdictions</code> (<code>AUTO_FOLLOW_UP_JURISDICTIONS</code>, default <code>us</code>). Others keep their button for a person.</li>
     <li><strong>Established jurisdictions only:</strong> a jurisdiction with no sources on file is never run. Its ‘check’ is setting the jurisdiction up with paid searches for its governing acts, not follow-up. The first trial on 2026-10-14 picked 76 jurisdictions, mostly non-US placeholders, and was stopped at the first (Ajman), whose acts search had run.</li>
-    <li><strong>One spending limit per page load:</strong> <code>spend_limit_usd</code> (<span class="math inline">\(10 by default, never above `\)</span>max_batch_dollar_limit`; 0 turns automatic runs off). At the limit the run pauses without asking. ‘Resume’ asks, as for any run.</li>
+    <li><strong>One spending limit per page load:</strong> <code>spend_limit_usd</code> ($10 by default, never above <code>$max_batch_dollar_limit</code>; 0 turns automatic runs off). At the limit the run pauses without asking. ‘Resume’ asks, as for any run.</li>
     <li><strong>Once a day across all admins:</strong> <code>once_daily</code> (<code>AUTO_FOLLOW_UP_ONCE_DAILY</code>, default on) permits at most one automatic follow-up run per calendar day in the server’s timezone. The first nonempty queue reserves the day under the same server lock as its jurisdiction claims, before work starts. Reloading, opening another browser, changing the reasons, or closing an unfinished run does not start another automatic run that day. An empty queue does not use the day’s allowance. Manual checks and searches remain available; turning this flag off restores the previous per-page behavior.</li>
     <li><strong>No repeats for the same reasons, from any page or admin:</strong> a run first claims its states on the server (<code>claimAutoFollowUp</code>, <code>autoFollowUpMemoryUpdate()</code>, <code>cache/auto_follow_up.json</code>, under a lock) and records each one when it finishes (<code>recordAutoFollowUp</code>). A state finished for the same step and reasons is not run again, so a step the run cannot clear stays listed for a person instead of being paid for on every page load. A state claimed by another open page is left to that page. A claim that never finishes (the run paused at its limit, or the page was closed) lapses after <code>AUTO_FOLLOW_UP_CLAIM_HOURS</code> (6). The first version kept this in each browser, and a second browser opened on 2026-10-14 could have run the same states again.</li>
     <li><strong>Never beside a person’s run:</strong> it does not start while another run is in progress, and it starts no step that needs a person.</li>
@@ -2821,18 +2820,18 @@ nav ul li {
     <li><a href="../../tests/README.md">docs_factory/tests/README.md</a> — regression suite (<code>composer test</code>)</li>
     <li><a href="../../gendocs/legal_packages/README.md">docs_factory/gendocs/legal_packages/README.md</a></li>
     <li><a href="../../Documentation/docs/project-summary.md">docs/project-summary.md</a></li>
-    <li><a href="Topic_Subtopic_Taxonomy_Guide.md">Topic/Subtopic Taxonomy Guide</a></li>
-    <li><a href="Verify_Source_Process_Guide.md">Verify Source Process Guide</a></li>
-    <li><a href="Composition_Tier_Implementation_Guide.md">Composition Tier Implementation Guide</a></li>
-    <li><a href="Utility_Inventory.md">Utility Inventory</a></li>
-    <li><a href="Architecture_Diagrams.md">Architecture Diagrams</a> (rendered images; editable <code>.drawio</code> sources in <code>diagrams/</code> at the template root)</li>
+    <li><a href="#topicsubtopic-taxonomy-guide">Topic/Subtopic Taxonomy Guide</a></li>
+    <li><a href="#verify-source-process-guide">Verify Source Process Guide</a></li>
+    <li><a href="#composition-tier-implementation-guide-phases-1-2">Composition Tier Implementation Guide</a></li>
+    <li><a href="#jurisdiction-context-engine-utility-inventory">Utility Inventory</a></li>
+    <li><a href="#architecture-diagrams">Architecture Diagrams</a> (rendered images; editable <code>.drawio</code> sources in <code>diagrams/</code> at the template root)</li>
     </ul>
     </div>
     </div>
     <div id="adaptive-topics-user-guide-chapter-draft" class="section level1">
     <h1><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Adaptive Topics User Guide Chapter Draft</h1>
     <blockquote>
-    <p>New to this system? Read <a href="Jurisdiction_Context_Orientation.md">Start Here: How Jurisdiction Customization Works</a> first for plain-language orientation and a glossary of terms used below.</p>
+    <p>New to this system? Read <a href="#start-here-how-jurisdiction-customization-works">Start Here: How Jurisdiction Customization Works</a> first for plain-language orientation and a glossary of terms used below.</p>
     </blockquote>
     <div id="placement-note" class="section level2">
     <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Placement Note</h2>
@@ -3302,9 +3301,9 @@ nav ul li {
     <ul>
     <li><a href="../author/AI_Phase0_Operator_Runbook.md">AI Phase 0 Operator Runbook</a></li>
     <li><a href="../author/Jurisdiction_Author_System_Layers.md">Jurisdiction Author/System Layers Diagram</a></li>
-    <li><a href="Verify_Source_Process_Guide.md">Verify Source Process Guide</a></li>
-    <li><a href="Rollout_Workflow.md">Rollout Workflow</a></li>
-    <li><a href="Technical_Guide.md">Technical Guide, Chapter 12</a> — the underlying mechanics behind the health checks, repair, and rejection behavior described above.</li>
+    <li><a href="#verify-source-process-guide">Verify Source Process Guide</a></li>
+    <li><a href="#ai-jurisdiction-context-engine-rollout-workflow">Rollout Workflow</a></li>
+    <li><a href="#jurisdiction-context-engine-technical-guide">Technical Guide, Chapter 12</a> — the underlying mechanics behind the health checks, repair, and rejection behavior described above.</li>
     </ul>
     </div>
     </div>
@@ -3405,7 +3404,7 @@ nav ul li {
     <div id="california-preferred-source-paths" class="section level2">
     <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>California Preferred Source Paths</h2>
     <ul>
-    <li>See: <a href="reference-rollout/CA_Official_Source_Paths.md">CA_Official_Source_Paths.md</a></li>
+    <li>See: <a href="#california-official-source-paths">CA_Official_Source_Paths.md</a></li>
     <li>Use those anchor URLs as the default starting point for California source discovery before section-level extraction.</li>
     </ul>
     </div>
@@ -3579,7 +3578,7 @@ nav ul li {
     <ul>
     <li>/Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/verify_jurisdiction_source_access.php –seed=<seed_csv> –jurisdiction=<jurisdiction_key> –anchor-url=<expanded_branch_or_toc_url> –section-url-template=&lt;url_with_[section]&gt; –title-pattern=&lt;title_with_[section]&gt; –output=<report_csv></li>
     <li>California example output: docs_factory/Documentation/AI_Jurisdiction_Context_Engine_Rollout/CA_Access_Verification_Report_Generic.csv</li>
-    <li>Strategy reference: <a href="Cross_Jurisdiction_Access_Strategy.md">Cross_Jurisdiction_Access_Strategy.md</a></li>
+    <li>Strategy reference: <a href="#cross-jurisdiction-access-strategy">Cross_Jurisdiction_Access_Strategy.md</a></li>
     </ul></li>
     <li>Build California rewrite evidence bundle (retrieval-first):
     <ul>
@@ -3598,7 +3597,7 @@ nav ul li {
     </div>
     <div id="source-qualification-and-regime-analysis" class="section level2">
     <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Source Qualification And Regime Analysis</h2>
-    <p>Background and findings: <a href="Technical_Guide.md">Technical Guide, Chapter 11</a>. All read-only and free except the probe, which is marked.</p>
+    <p>Background and findings: <a href="#jurisdiction-context-engine-technical-guide">Technical Guide, Chapter 11</a>. All read-only and free except the probe, which is marked.</p>
     <ul>
     <li>Validate the jurisdiction regime registry (run after any hand-edit; exits non-zero on structural errors):
     <ul>
@@ -3878,8 +3877,8 @@ nav ul li {
     <li><p><code>docs_factory/gendocs/legal_packages/manifest.json</code></p></li>
     <li><p><code>docs_factory/gendocs/legal_packages/adaptive_topic_catalog.json</code></p></li>
     <li><p><code>docs_factory/utilities/legal_maint.php</code></p></li>
-    <li><p><a href="Technical_Guide.md">Technical Guide</a></p></li>
-    <li><p><a href="Verify_Source_Process_Guide.md">Verify Source Process Guide</a></p></li>
+    <li><p><a href="#jurisdiction-context-engine-technical-guide">Technical Guide</a></p></li>
+    <li><p><a href="#verify-source-process-guide">Verify Source Process Guide</a></p></li>
     </ul>
     </div>
     </div>
@@ -3888,7 +3887,7 @@ nav ul li {
     <div id="purpose-4" class="section level2">
     <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Purpose</h2>
     <p>This guide explains how the Jurisdiction Sources tab <code>Verify Source</code> action builds its topic list, why topic overlap across sources is expected, what the discovery outcomes mean, and what steps are required to make accepted updates live for template <code>adaptiveTopic()</code> resolution.</p>
-    <p>This document is part of the Jurisdiction Context Engine documentation set. For the qualification model behind the outcomes described below, see <a href="Technical_Guide.md">Technical Guide, Chapter 11</a>.</p>
+    <p>This document is part of the Jurisdiction Context Engine documentation set. For the qualification model behind the outcomes described below, see <a href="#jurisdiction-context-engine-technical-guide">Technical Guide, Chapter 11</a>.</p>
     </div>
     <div id="short-answer-to-the-observed-behavior" class="section level2">
     <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Short Answer To The Observed Behavior</h2>
@@ -3934,7 +3933,7 @@ nav ul li {
     <p>Shared vocabulary is not the only reason a topic appears under several sources. In most states a citation may name more than one act, because several parallel acts genuinely govern different associations: a condominium act, a planned community or homeowners association act, and often the nonprofit corporation act on top.</p>
     <p>This matters when reading a topic list:</p>
     <ol style="list-style-type: decimal">
-    <li>A source whose citation spans several acts is relevant to the topic for <strong>some</strong> associations, not all of them, in a jurisdiction that genuinely declares several parallel acts. It is reported as ambiguous by the regime coverage report in that case. It is not automatically a defect, though: a single act can legitimately cover several association types at once (California’s Davis-Stirling Act covers condominiums, planned developments, and cooperatives together), so a citation spanning acts is not evidence of a mistake by itself. ‘Check Source Health’ in the Jurisdiction Sources tab reports this as an informational note for exactly that reason — see <a href="Technical_Guide.md">Technical Guide, section 12.5</a>.</li>
+    <li>A source whose citation spans several acts is relevant to the topic for <strong>some</strong> associations, not all of them, in a jurisdiction that genuinely declares several parallel acts. It is reported as ambiguous by the regime coverage report in that case. It is not automatically a defect, though: a single act can legitimately cover several association types at once (California’s Davis-Stirling Act covers condominiums, planned developments, and cooperatives together), so a citation spanning acts is not evidence of a mistake by itself. ‘Check Source Health’ in the Jurisdiction Sources tab reports this as an informational note for exactly that reason — see <a href="#jurisdiction-context-engine-technical-guide">Technical Guide, section 12.5</a>.</li>
     <li>A citation naming both an association act and the nonprofit corporation act is usually <strong>correct law rather than an error</strong>. Several association acts expressly adopt the corporate standard of care by cross-reference, so the corporate act applies in addition to, not instead of, the association act.</li>
     <li>A source can look clean and still be wrong for half the associations in the state, because an unqualified search may silently pick one act without saying so.</li>
     </ol>
@@ -4031,7 +4030,7 @@ nav ul li {
     </table>
     <p><strong>“Not required here” is a result, not a gap.</strong> The clearest example is reserve studies in Florida: chapter 720 imposes no reserve-study duty on homeowners associations, because that obligation is the Structural Integrity Reserve Study in chapter 718 and reaches condominiums only. Before this outcome existed, discovery returned the nearest related provision with high confidence and it was admitted as though it were the reserve-study authority. Recording the absence also stops the topic being re-searched at cost on every future sweep.</p>
     <p>A source may also be admitted but marked <strong>partial coverage</strong>, meaning the provision addresses only part of the topic. Such a record carries an explicit review reason and should not be relied on as a complete statement of the duty without a reviewer confirming what it leaves out.</p>
-    <p>A source can also become <strong>Rejected</strong> without a reviewer clicking anything. ‘Check Source Health’ (a different, separate check from the discovery run described above) can find that a source’s own citation is defective — the wrong body of law, or an unsecure or uncodified link. If an AI-search repair is then attempted and confirms no replacement, the source is rejected automatically: it stays on file with its reason recorded, marked Rejected, and can be restored in one click, exactly like a reviewer’s own manual reject. See <a href="Technical_Guide.md">Technical Guide, section 12.4</a> for the full model and why this is not the same as deleting a source.</p>
+    <p>A source can also become <strong>Rejected</strong> without a reviewer clicking anything. ‘Check Source Health’ (a different, separate check from the discovery run described above) can find that a source’s own citation is defective — the wrong body of law, or an unsecure or uncodified link. If an AI-search repair is then attempted and confirms no replacement, the source is rejected automatically: it stays on file with its reason recorded, marked Rejected, and can be restored in one click, exactly like a reviewer’s own manual reject. See <a href="#jurisdiction-context-engine-technical-guide">Technical Guide, section 12.4</a> for the full model and why this is not the same as deleting a source.</p>
     </div>
     <div id="critical-step-making-accepted-changes-live" class="section level2">
     <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Critical Step: Making Accepted Changes Live</h2>
@@ -4071,7 +4070,7 @@ nav ul li {
     <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Known Limits Of Verification</h2>
     <p>Two limits are worth holding in mind when judging a verified source.</p>
     <ol style="list-style-type: decimal">
-    <li><strong>Verification proves display, not relevance, on its own.</strong> The core check answers “is this section actually on this page?” and never answered “does this section govern this topic?” by itself. A newly admitted source now also gets a separate, deterministic reading of the fetched text against the topic (<code>verify_topic_match</code> — see <a href="Technical_Guide.md">Technical Guide, section 11.11</a>), which can downgrade a source to partial coverage when the text plainly does not address the topic. It flags rather than rejects, and it runs only at admission, so a source admitted before it existed carries no verdict either way — absence of the field is not a passing result.</li>
+    <li><strong>Verification proves display, not relevance, on its own.</strong> The core check answers “is this section actually on this page?” and never answered “does this section govern this topic?” by itself. A newly admitted source now also gets a separate, deterministic reading of the fetched text against the topic (<code>verify_topic_match</code> — see <a href="#jurisdiction-context-engine-technical-guide">Technical Guide, section 11.11</a>), which can downgrade a source to partial coverage when the text plainly does not address the topic. It flags rather than rejects, and it runs only at admission, so a source admitted before it existed carries no verdict either way — absence of the field is not a passing result.</li>
     <li><strong>A passing check may be a partial check.</strong> Verification passes when <em>any</em> cited section is found on the page, not all of them. For a citation naming several acts, a pass confirms only one of them. Treat <code>ok</code> as “at least one cited section is displayed,” not “this citation is fully correct.”</li>
     </ol>
     <p>The <code>governs_topic</code> judgement described above is the gate that addresses the first limit at admission time. It is deliberately separate from the confidence score, which grades whether the citation is correct rather than whether the duty exists; measured on live results, confidence alone caught none of the proposals the model itself reported as non-governing.</p>
@@ -4289,7 +4288,7 @@ nav ul li {
     </div>
     <div id="diagram-references" class="section level2">
     <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Diagram References</h2>
-    <p>Rendered images are in the <a href="Architecture_Diagrams.md">Architecture Diagrams</a> chapter. Editable sources:</p>
+    <p>Rendered images are in the <a href="#architecture-diagrams">Architecture Diagrams</a> chapter. Editable sources:</p>
     <p><code>diagrams/</code> (template root)</p>
     <ul>
     <li><code>composition_process_flow.drawio</code></li>
@@ -4335,7 +4334,7 @@ nav ul li {
     </div>
     <div id="architecture-diagrams" class="section level1">
     <h1><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Architecture Diagrams</h1>
-    <p>Visual companions to the <a href="Technical_Guide.md">Technical Guide</a> and the <a href="Composition_Tier_Implementation_Guide.md">Composition Tier Implementation Guide</a>. Editable <code>.drawio</code> sources for these images live in <code>diagrams/</code> at the template root.</p>
+    <p>Visual companions to the <a href="#jurisdiction-context-engine-technical-guide">Technical Guide</a> and the <a href="#composition-tier-implementation-guide-phases-1-2">Composition Tier Implementation Guide</a>. Editable <code>.drawio</code> sources for these images live in <code>diagrams/</code> at the template root.</p>
     <div id="jurisdiction-context-system-architecture-simplified" class="section level2">
     <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Jurisdiction Context System Architecture — Simplified</h2>
     <p>Board-level view: what exists, who manages it, and how templates consume it.</p>
@@ -4350,7 +4349,7 @@ nav ul li {
     </div>
     <div id="composition-tier-process-flow" class="section level2">
     <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Composition Tier: Process Flow</h2>
-    <p>How <code>adaptiveTopic()</code> resolves through prescan and screening during document generation. See <a href="Composition_Tier_Implementation_Guide.md">Composition Tier Implementation Guide</a> for the full explanation.</p>
+    <p>How <code>adaptiveTopic()</code> resolves through prescan and screening during document generation. See <a href="#composition-tier-implementation-guide-phases-1-2">Composition Tier Implementation Guide</a> for the full explanation.</p>
     <p><div id='fig_3' style='margin-right:auto; margin-left:auto; padding: 14.4px 0px 14.4px 0px ; width:50%; '><div style='width:90%; margin:auto; text-align:center; padding-bottom:14.4px'><span style='font-family:; font-style:italic; font-size:smaller; '><span style='font-style:normal; font-weight:normal; '></span>Composition Tier process flow diagram</span></div><img src='images-md/composition_process_flow.png' width='100%'/></div>
     </p>
     </div>
@@ -4492,7 +4491,7 @@ nav ul li {
     <h1><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Server Deployment Guide (Cookbook)</h1>
     <p>This chapter is written for an administrator who does <strong>not</strong> have a technical or software background. You do not need to understand <em>why</em> each step works — just follow them in order. Any command shown in a gray box is meant to be copied and pasted exactly as written, except where a word is described as something you should replace (like a website address or a password).</p>
     <blockquote>
-    <p>Looking for the engineering rationale instead — architecture decisions, TLS internals, the migration tool, deep troubleshooting? See the companion <a href="Server_Deployment_Technical_Reference.md">Server Deployment Technical Reference</a>.</p>
+    <p>Looking for the engineering rationale instead — architecture decisions, TLS internals, the migration tool, deep troubleshooting? See the companion <a href="#server-deployment-technical-reference">Server Deployment Technical Reference</a>.</p>
     </blockquote>
     <p>If a term here is unfamiliar, check the glossary at the end of this chapter before skipping ahead.</p>
     <div id="what-this-app-needs-to-run" class="section level2">
@@ -4582,7 +4581,7 @@ nav ul li {
     <div id="not-yet-set-up-know-before-you-need-it" class="section level2">
     <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Not Yet Set Up (Know Before You Need It)</h2>
     <ul>
-    <li><strong>The app currently runs on one server only.</strong> If usage grows to the point that one server isn’t enough, moving member files to shared storage has to happen first — this is a real project for a developer, not a quick setting change. See “Known Limitations” in the <a href="Server_Deployment_Technical_Reference.md">Server Deployment Technical Reference</a> for the full picture.</li>
+    <li><strong>The app currently runs on one server only.</strong> If usage grows to the point that one server isn’t enough, moving member files to shared storage has to happen first — this is a real project for a developer, not a quick setting change. See “Known Limitations” in the <a href="#server-deployment-technical-reference">Server Deployment Technical Reference</a> for the full picture.</li>
     </ul>
     </div>
     <div id="glossary-1" class="section level2">
@@ -4601,7 +4600,7 @@ nav ul li {
     <h1><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Server Deployment Technical Reference</h1>
     <p>This chapter is the engineering reference for deploying and administering the HOA Directors’ Survival Kit on a production server: the architecture decisions behind the setup, and the commands/gotchas a developer needs for anything beyond the basic copy-paste steps. It is a living reference, not a change log — update it in place as the setup evolves rather than appending dated notes.</p>
     <blockquote>
-    <p>Looking for plain-language, copy-paste steps instead? See the companion <a href="Server_Deployment_Guide.md">Server Deployment Guide</a> — that chapter explains <em>what to type</em>, this one explains <em>why</em>. Keep both in sync when the deployment process changes.</p>
+    <p>Looking for plain-language, copy-paste steps instead? See the companion <a href="#server-deployment-guide-cookbook">Server Deployment Guide</a> — that chapter explains <em>what to type</em>, this one explains <em>why</em>. Keep both in sync when the deployment process changes.</p>
     </blockquote>
     <div id="architecture-decision" class="section level2">
     <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Architecture Decision</h2>

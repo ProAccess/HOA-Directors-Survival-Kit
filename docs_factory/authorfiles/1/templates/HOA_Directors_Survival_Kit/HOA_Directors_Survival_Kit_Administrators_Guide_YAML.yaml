@@ -86,18 +86,33 @@ subtitle: ''
 author: George Markle
 author_id: '1'
 date: August 21, 2026
-cover: {}
+cover:
+  template: cover-example-1.svg
+  template_source: author
+  photo_href: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/images-md/meadow.jpg
+  photo_path: templates/HOA_Directors_Survival_Kit/images-md/meadow.jpg
+  output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-example-1.png
+  output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-example-1.jpg
+  output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-example-1.pdf
+  export_format: jpeg-high
+  export_quality: 0.9
+  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-example-1.svg
+  author_omit_byline_permission: false
+  photo_local_path: docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/images-md/meadow.jpg
+  photo_id: photo-1
+  output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-example-1.jpg
+  byline: George Markle, Author, HOA Directors Survival Kit
 description: ''
 author_prefix: ''
 author_suffix: ''
-author_position: ''
-author_organization: ''
-author_byline: ''
+author_position: Author
+author_organization: HOA Directors Survival Kit
+author_byline: George Markle, Author, HOA Directors Survival Kit
 author_omit_byline_permission: false
 toc_separate: false
 toc_float: true
 number_sections: false
-preferred_format: html
+preferred_format: pdf
 accent_color: '#5cac34'
 accent_palette:
   accent-darkest: '#294d17'
@@ -113,6 +128,20 @@ index:
   columns: 2
   headings: true
   heading_style: ''
-cover_template: ''
+cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-example-1.svg
+cover_enabled: true
+byline: George Markle, Author, HOA Directors Survival Kit
+special_author_overrides:
+  enabled: false
+  budget:
+    operating_pct: 67
+    reserves_pct: 33
+  utilities_pct_of_utilities:
+    electricity: 18
+    water: 29
+    sewer: 24
+    garbage: 18
+    gas: 9
+    telecom: 3
 
 ---
