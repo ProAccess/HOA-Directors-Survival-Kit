@@ -205,10 +205,14 @@ A proposed improvement that violates one of these invariants is an architectural
 
 Each topic can exist as two distinct files:
 
+::: table-widths-20-60-20
+
 | Role                 | Path                                                               | Visible in admin dialog |
 | -------------------- | ------------------------------------------------------------------ | ----------------------- |
 | Base entry           | `gendocs/legal_packages/jurisdictions/[jurisdiction]/[topic].md` | Yes, Topics tab         |
 | Association override | `userfiles/[assn_id]/Govdoc_Modified/[topic].md`                 | No                      |
+
+:::
 
 When an override exists, `adaptiveTopic()` returns it and never reaches the base entry.
 
@@ -616,13 +620,17 @@ Stating the association's attributes removes the ambiguity entirely. Measured wi
 
 Five attributes have been measured as changing the governing authority. They are structurally different from one another and must not be modelled the same way.
 
+::: table-widths-22-40-38
+
 | Axis             | Effect on the answer                                                                                                            | Evidence                                                                                                      |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| Association type | Selects a different**act**                                                                                                | Oregon ORS 94 vs 100; Florida 720 vs 718 vs 719                                                               |
-| Adoption vintage | Selects a different**act**                                                                                                | Washington RCW 64.90 vs 64.38                                                                                 |
-| Incorporation    | Adds an**overlay act**, additively                                                                                        | ORS 94.640 expressly adopts the ORS 65.357 standard of care                                                   |
-| Number of homes  | Adds an**applicability/classification section** that gates whether the substantive section reaches the association at all | Oregon: an 8-lot association returned ORS 94.570 and 94.550(3), which 30-lot and 400-lot associations did not |
-| Annual budget    | Selects a different**subsection tier** of one section                                                                     | Florida: \$90,000 revenue returned 720.303(7)(b); \$2,400,000 returned 720.303(7)(a)                            |
+| Association type | Selects a different **act**                                                                                                | Oregon ORS 94 vs 100; Florida 720 vs 718 vs 719                                                               |
+| Adoption vintage | Selects a different **act**                                                                                                | Washington RCW 64.90 vs 64.38                                                                                 |
+| Incorporation    | Adds an **overlay act**, additively                                                                                        | ORS 94.640 expressly adopts the ORS 65.357 standard of care                                                   |
+| Number of homes  | Adds an **applicability/classification section** that gates whether the substantive section reaches the association at all | Oregon: an 8-lot association returned ORS 94.570 and 94.550(3), which 30-lot and 400-lot associations did not |
+| Annual budget    | Selects a different **subsection tier** of one section                                                                     | Florida: \$90,000 revenue returned 720.303(7)(b); \$2,400,000 returned 720.303(7)(a)                            |
+
+:::
 
 Three consequences follow directly:
 

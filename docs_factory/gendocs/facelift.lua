@@ -1416,6 +1416,151 @@ local function handle_formline_inline(
     return nil
 end
 
+local function style_publication_tables(doc)
+    local default = doc.meta.table_font_size and stringify(doc.meta.table_font_size)
+    local function size_points(value)
+        local size = tonumber(value and value:match("^(%d+%.?%d*)pt$"))
+        if not size or size < 8 or size > 24 then
+            error("Table font size must be between 8pt and 24pt")
+        end
+        return size
+    end
+    if default then size_points(default) end
+    local table_number = 0
+    local function docx_table_size(tbl, points)
+        local half_points = math.floor(points * 2 + 0.5)
+        local size_xml = string.format('<w:sz w:val="%d"/><w:szCs w:val="%d"/>',
+            half_points, half_points)
+        local function size_runs(xml)
+            return (xml:gsub("(<w:r[%s>].-)</w:r>", function(run)
+                local properties = run:match("<w:rPr>(.-)</w:rPr>") or ""
+                properties = properties:gsub("<w:sz[^>]*/>", ""):gsub("<w:szCs[^>]*/>", "")
+                run = run:gsub("<w:rPr>.-</w:rPr>", ""):gsub("<w:rPr%s*/>", "")
+                return (run:gsub("^(<w:r[^>]*>)", function(open)
+                    return open .. "<w:rPr>" .. properties .. size_xml .. "</w:rPr>"
+                end)) .. "</w:r>"
+            end))
+        end
+        local inline_properties = {
+            Strong = "<w:b/>", Emph = "<w:i/>",
+            Strikeout = "<w:strike/>", Underline = '<w:u w:val="single"/>',
+            Superscript = '<w:vertAlign w:val="superscript"/>',
+            Subscript = '<w:vertAlign w:val="subscript"/>',
+            SmallCaps = "<w:smallCaps/>"
+        }
+        local function inlines(items, inherited)
+            local result = {}
+            for _, inline in ipairs(items) do
+                if inline.t == "Str" or inline.t == "Space" or inline.t == "Code" then
+                    local text = inline.t == "Space" and " " or inline.text
+                    local properties = size_xml .. (inherited or "")
+                    if inline.t == "Code" then
+                        properties = properties .. '<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New"/>'
+                    end
+                    result[#result + 1] = pandoc.RawInline("openxml",
+                        '<w:r><w:rPr>' .. properties ..
+                        '</w:rPr><w:t xml:space="preserve">' .. escape_xml(text) .. '</w:t></w:r>')
+                elseif inline.t == "RawInline" and inline.format == "openxml" then
+                    inline.text = size_runs(inline.text)
+                    result[#result + 1] = inline
+                else
+                    if inline.content and inline.t ~= "Image" then
+                        inline.content = inlines(inline.content,
+                            (inherited or "") .. (inline_properties[inline.t] or ""))
+                    end
+                    result[#result + 1] = inline
+                end
+            end
+            return result
+        end
+        return pandoc.walk_block(tbl, {
+            Plain = function(block) block.content = inlines(block.content); return block end,
+            Para = function(block) block.content = inlines(block.content); return block end,
+            Header = function(block) block.content = inlines(block.content); return block end,
+            RawBlock = function(block)
+                if block.format == "openxml" then
+                    block.text = size_runs(block.text)
+                    return block
+                end
+            end
+        })
+    end
+    local function style_table(tbl, size, widths)
+            if widths then
+                local values, total = {}, 0
+                for token in widths:gmatch("%S+") do
+                    local value = tonumber(token)
+                    if not value or value <= 0 then error("Table widths must be positive numbers") end
+                    values[#values + 1] = value
+                    total = total + value
+                end
+                if #values ~= #tbl.colspecs then error("Table widths must match the number of columns") end
+                for index, value in ipairs(values) do
+                    tbl.colspecs[index][2] = value / total
+                end
+            end
+            if size then
+                local points = size_points(size)
+                if FORMAT:match("latex") then
+                    return {
+                        pandoc.RawBlock("latex", string.format(
+                            "\\begingroup\\fontsize{%.2fpt}{%.2fpt}\\selectfont", points, points * 1.2)),
+                        tbl,
+                        pandoc.RawBlock("latex", "\\endgroup")
+                    }
+                elseif FORMAT:match("html") then
+                    table_number = table_number + 1
+                    local id = "facelift-table-" .. table_number
+                    local selector = "#" .. id
+                    local css = string.format(
+                        '<style>%s table,%s th,%s td,%s code{font-size:%.2fpt!important}</style>',
+                        selector, selector, selector, selector, points)
+                    return {
+                        pandoc.RawBlock("html", css),
+                        pandoc.Div({tbl}, pandoc.Attr(id))
+                    }
+                elseif FORMAT:match("docx") then
+                    return docx_table_size(tbl, points)
+                end
+            end
+            return tbl
+    end
+    local function blocks(items, size, widths)
+        local result = {}
+        for _, block in ipairs(items) do
+            if block.t == "Div" then
+                local local_size = block.attributes["table-size"]
+                local local_widths = block.attributes["table-widths"]
+                -- Class-only fenced Divs avoid introducing brace expressions
+                -- into templates processed by the customization engine.
+                for _, class in ipairs(block.classes) do
+                    local points, weights = class:match("^table%-(%d+pt)%-([%d%-]+)$")
+                    local_size = local_size or points or class:match("^table%-(%d+pt)$")
+                    weights = weights or class:match("^table%-widths%-([%d%-]+)$")
+                    if weights then local_widths = local_widths or weights:gsub("%-", " ") end
+                end
+                block.content = blocks(block.content,
+                    local_size or size,
+                    local_widths or widths)
+                result[#result + 1] = block
+            elseif block.t == "Table" then
+                local styled = style_table(block, size, widths)
+                if styled.t then
+                    result[#result + 1] = styled
+                else
+                    for _, item in ipairs(styled) do result[#result + 1] = item end
+                end
+            else
+                result[#result + 1] = pandoc.walk_block(block, {
+                    Table = function(tbl) return style_table(tbl, size, widths) end
+                })
+            end
+        end
+        return result
+    end
+    return blocks(doc.blocks, default, nil)
+end
+
 function Pandoc(doc)
     -- Unconditional trace to confirm filter execution in logs
     io.stderr:write(
@@ -1436,6 +1581,7 @@ function Pandoc(doc)
     -- For docx we must keep style markers intact so paragraph/header handlers can parse them for colors.
     -- They will strip markers after applying styles, so avoid pre-stripping here.
 
+    doc.blocks = style_publication_tables(doc)
     return doc
 end
 
@@ -2269,4 +2415,3 @@ return {{Para=Para, Plain=Plain,
     Str=handle_formline_inline,
     RawInline=handle_formline_inline,
     Pandoc=Pandoc}}
-

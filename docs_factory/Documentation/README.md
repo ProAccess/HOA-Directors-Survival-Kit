@@ -98,6 +98,38 @@ HTML does not update it.
 Run the focused regression test with
 `php docs_factory/tests/run_tests.php chapter_links` (requires Pandoc).
 
+### Guide table typography
+
+The Author and Administrator guide YAML settings opt into `table_font_size: 10pt`
+and `flowing_inline_code: true`. PDF tables use the specified size within a local
+group, so following prose retains its normal size. HTML uses table-scoped CSS
+for header cells, body cells, and inline code; DOCX uses explicit text-run sizes
+inside table cells. Table defaults and overrides apply to all three formats,
+without resizing surrounding prose. Inline code in PDF retains its gray
+background but can wrap at the available column width without forcing a line
+break after each snippet. Other publications retain their existing behavior.
+
+Use a fenced Div around a table for an override:
+
+````markdown
+::: table-9pt-20-60-20
+
+| Role | Path | Visibility |
+| --- | --- | --- |
+| Base | `some/long/path.md` | Yes |
+
+:::
+````
+
+Use `::: table-9pt` for size alone or `::: table-widths-20-60-20` for widths
+alone. These class-only markers do not introduce braces that the template
+expression engine might evaluate. Font sizes accept whole points from 8pt through
+24pt; column widths are positive integer relative weights, one per column. Widths apply to
+all output formats; font sizes apply to PDF/LaTeX, HTML, and DOCX.
+Prefer whole-table sizing to inconsistent cell or row sizes. Start with 10pt
+and use 9pt only when wrapping and column proportions are insufficient.
+Run `php docs_factory/tests/run_tests.php guide_table_typography` after changes.
+
 ### Brace safety when documenting template syntax
 
 PDF inline-code formatting in `gendocs/place-image.lua` escapes LaTeX-special

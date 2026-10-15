@@ -306,8 +306,11 @@ local real_doctype = doctype
 
 local ptr -- General purpose counter/pointer
 
+local flowing_inline_code = false
+
 -- META FUNCTION — Meta stores variables used in images filter
 function Meta(meta)
+    flowing_inline_code = meta.flowing_inline_code == true
     update_debug_flag(meta)
     local err = ""
     local papersize -- Printed page size
@@ -3242,6 +3245,29 @@ end
 function Code(el, s, attr)
     if (FORMAT:match "latex") or
         (FORMAT:match "pdf") then
+        if flowing_inline_code then
+            local parts = {}
+            -- Each character remains boxed for the existing background style,
+            -- but TeX can wrap between characters at the available line width.
+            local characters = {}
+            for _, codepoint in utf8.codes(el.text) do
+                characters[#characters + 1] = utf8.char(codepoint)
+            end
+            for index, char in ipairs(characters) do
+                if char == " " then
+                    parts[#parts + 1] = "\\ \\kern0pt"
+                else
+                    parts[#parts + 1] = "\\colorbox{light-gray}{\\texttt{" ..
+                        clean_txt_for_ltx(char) .. "}}"
+                    if index < #characters then
+                        parts[#parts + 1] = char:match("[/_.%-]") and
+                            "\\allowbreak{}" or "\\penalty200\\hskip0pt{}"
+                    end
+                end
+            end
+            return pandoc.RawInline("latex",
+                "{\\setlength{\\fboxsep}{0pt}\\kern0pt " .. table.concat(parts) .. "}")
+        end
         results =
             segment_line(
                 tostring(el.text))
@@ -3283,13 +3309,19 @@ function segment_line(txt)
                         string.gsub(
                             line_tmplt,
                             "%[L%]",
-                            function() return line_text end)
+                            function()
+                                return
+                                    line_text
+                            end)
             else
                 accum_text =
                     string.gsub(
                         lines_tmplt,
                         "%[F%]",
-                        function() return accum_text end)
+                        function()
+                            return
+                                accum_text
+                        end)
             end
             print(
                 "accum_text: " ..
@@ -3307,7 +3339,10 @@ function segment_line(txt)
                     string.gsub(
                         line_tmplt,
                         "%[L%]",
-                        function() return line_text end)
+                        function()
+                            return
+                                line_text
+                        end)
                 -- print("LINE: " .. line_text)
                 accum_text =
                     accum_text ..
@@ -3326,19 +3361,19 @@ end
 
 -- Substitute characters so latex doesn't have a cow
 function clean_txt_for_ltx(txt)
-    local escapes = {
-        ["\\"] = "\\textbackslash{}",
-        ["{"] = "\\{",
-        ["}"] = "\\}",
-        ["$"] = "\\$",
-        ["&"] = "\\&",
-        ["#"] = "\\#",
-        ["%"] = "\\%",
-        ["_"] = "\\_",
-        ["^"] = "\\textasciicircum{}",
-        ["~"] = "\\textasciitilde{}"
-    }
-    return (txt:gsub("[\\{}$&#%%_^~]", escapes))
+    local escapes =
+        {["\\"]="\\textbackslash{}",
+            ["{"]="\\{",
+            ["}"]="\\}",
+            ["$"]="\\$",
+            ["&"]="\\&",
+            ["#"]="\\#",
+            ["%"]="\\%",
+            ["_"]="\\_",
+            ["^"]="\\textasciicircum{}",
+            ["~"]="\\textasciitilde{}"}
+    return (txt:gsub(
+        "[\\{}$&#%%_^~]", escapes))
 end
 
 -- Check entry against simple table of allowed values and return true if valid

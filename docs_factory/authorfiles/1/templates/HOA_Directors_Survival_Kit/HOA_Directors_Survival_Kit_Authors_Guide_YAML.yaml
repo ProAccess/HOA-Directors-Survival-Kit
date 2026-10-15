@@ -1,4 +1,6 @@
 ---
+flowing_inline_code: true
+table_font_size: 10pt
 titlepage: 'no'
 titlepage-background: ../../../../publications/images-common/title-page.pdf
 titlepage-rule-color: 1b75bb
