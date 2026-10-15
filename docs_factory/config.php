@@ -594,6 +594,7 @@ if (!defined('BATCH_SPEND_STEP_MAX_USD')) define('BATCH_SPEND_STEP_MAX_USD', (fl
 //   missing_source_searches  'Search for missing sources' also runs, in states whose sources are settled; usually the
 //                            largest spend, so it has its own switch
 //   spend_limit_usd          what one page load's automatic run may spend in all, across states; 0 stops automatic runs
+//   once_daily               at most one automatic run per calendar day, shared by all admins (server timezone)
 //   jurisdictions            which jurisdictions it may run in, by key prefix ('us' covers us/ca, us/tx...); a comma list,
 //                            e.g. AUTO_FOLLOW_UP_JURISDICTIONS=us,ca. Others keep their 'Next step' button for a person.
 // A jurisdiction with no sources on file is never run automatically: its step is setting the jurisdiction up (paid searches
@@ -601,6 +602,7 @@ if (!defined('BATCH_SPEND_STEP_MAX_USD')) define('BATCH_SPEND_STEP_MAX_USD', (fl
 $auto_follow_up_policy = [
     'health_checks' => filter_var(getenv('AUTO_FOLLOW_UP_HEALTH_CHECKS') ?: 'on', FILTER_VALIDATE_BOOLEAN),
     'missing_source_searches' => filter_var(getenv('AUTO_FOLLOW_UP_MISSING_SOURCE_SEARCHES') ?: 'on', FILTER_VALIDATE_BOOLEAN),
+    'once_daily' => filter_var(getenv('AUTO_FOLLOW_UP_ONCE_DAILY') !== false ? getenv('AUTO_FOLLOW_UP_ONCE_DAILY') : 'on', FILTER_VALIDATE_BOOLEAN),
     'spend_limit_usd' => max(0.0, (float)(getenv('AUTO_FOLLOW_UP_SPEND_LIMIT_USD') !== false ? getenv('AUTO_FOLLOW_UP_SPEND_LIMIT_USD') : 10)),
     'jurisdictions' => array_values(array_filter(array_map(
         static fn(string $p): string => strtolower(trim($p, " \t/")),

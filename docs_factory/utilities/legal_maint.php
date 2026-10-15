@@ -1927,40 +1927,62 @@ function autoFollowUpMemoryPath(?string $override = null): string
  * Claims states for an automatic run ($state 'claimed'), or records them finished ('done'), under one lock. A state is
  * not claimed when it was finished for the same reasons, or claimed for them within AUTO_FOLLOW_UP_CLAIM_HOURS: the same
  * step for the same reasons is not paid for twice, by any page or admin. Returns the states claimed or recorded.
+ * With once_daily enabled, a nonempty claim also reserves today's run for the whole system under this same lock.
  *
  * @param array<string,string> $reasons jurisdiction => its step and reasons
  * @return array<int,string>
  */
-function autoFollowUpMemoryUpdate(array $reasons, string $state): array
+function autoFollowUpMemoryUpdate(array $reasons, string $state, ?int $now = null): array
 {
+    global $auto_follow_up_policy;
     $path = autoFollowUpMemoryPath();
     $dir = dirname($path);
-    if (!is_dir($dir)) @mkdir($dir, 0775, true);
+    if (!is_dir($dir) && !mkdir($dir, 0775, true) && !is_dir($dir)) {
+        throw new RuntimeException('Unable to create automatic follow-up storage.');
+    }
     $lock = @fopen($path . '.lock', 'c');
-    if ($lock) flock($lock, LOCK_EX);
+    if (!$lock) throw new RuntimeException('Unable to open the automatic follow-up lock.');
     $taken = [];
     try {
-        $raw = is_file($path) ? json_decode((string)file_get_contents($path), true) : null;
-        $memory = is_array($raw) ? $raw : [];
-        $now = time();
+        if (!flock($lock, LOCK_EX)) throw new RuntimeException('Unable to lock automatic follow-up storage.');
+        $memory = [];
+        if (is_file($path)) {
+            $raw = file_get_contents($path);
+            if ($raw === false) throw new RuntimeException('Unable to read automatic follow-up storage.');
+            $memory = json_decode($raw, true, 512, JSON_THROW_ON_ERROR);
+            if (!is_array($memory)) throw new RuntimeException('Invalid automatic follow-up storage.');
+        }
+        $now ??= time();
+        $today = date('Y-m-d', $now);
+        $onceDaily = !empty($auto_follow_up_policy['once_daily']);
+        if ($state === 'claimed' && $onceDaily && ($memory['_daily_run']['date'] ?? '') === $today) return [];
         foreach ($reasons as $jKey => $reason) {
             $held = is_array($memory[$jKey] ?? null) ? $memory[$jKey] : [];
             if ($state === 'claimed' && (string)($held['reason'] ?? '') === $reason) {
                 if (($held['state'] ?? '') === 'done') continue;
                 if ((strtotime((string)($held['at'] ?? '')) ?: 0) > $now - AUTO_FOLLOW_UP_CLAIM_HOURS * 3600) continue;
             }
-            $memory[$jKey] = ['reason' => $reason, 'state' => $state, 'at' => date('c')];
+            $memory[$jKey] = ['reason' => $reason, 'state' => $state, 'at' => date('c', $now)];
             $taken[] = (string)$jKey;
         }
         if ($taken) {
+            // Reserve the day before work starts, including runs interrupted by closing the page.
+            if ($state === 'claimed' && $onceDaily) {
+                $memory['_daily_run'] = ['date' => $today, 'at' => date('c', $now)];
+            }
             $tmp = $path . '.tmp' . getmypid();
-            if (@file_put_contents($tmp, json_encode($memory, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)) !== false) @rename($tmp, $path);
+            try {
+                $json = json_encode($memory, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
+                if (file_put_contents($tmp, $json) === false || !rename($tmp, $path)) {
+                    throw new RuntimeException('Unable to save the automatic follow-up claim; no run was started.');
+                }
+            } finally {
+                if (is_file($tmp)) unlink($tmp);
+            }
         }
     } finally {
-        if ($lock) {
-            flock($lock, LOCK_UN);
-            fclose($lock);
-        }
+        flock($lock, LOCK_UN);
+        fclose($lock);
     }
     return $taken;
 }
@@ -16040,7 +16062,13 @@ switch ($action) {
                 if ($jKey === '') jsonExit(['error' => 'Missing jurisdiction.'], 400);
                 $candidates[$jKey] = mb_substr((string)($params['reason'] ?? ''), 0, 2000);
             }
-            jsonExit(['ok' => true, 'claimed' => autoFollowUpMemoryUpdate($candidates, $action === 'claimAutoFollowUp' ? 'claimed' : 'done')]);
+            try {
+                $claimed = autoFollowUpMemoryUpdate($candidates, $action === 'claimAutoFollowUp' ? 'claimed' : 'done');
+            } catch (RuntimeException | JsonException $e) {
+                error_log('Automatic follow-up claim failed: ' . $e->getMessage());
+                jsonExit(['error' => $e->getMessage()], 500);
+            }
+            jsonExit(['ok' => true, 'claimed' => $claimed]);
         }
 
         // Free, no AI or fetching. Runs the estate-wide checks when the last report is over 20 hours old.

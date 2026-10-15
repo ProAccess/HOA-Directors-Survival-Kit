@@ -4384,7 +4384,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     if (cell && fresh[i]) cell.replaceWith(fresh[i]);
                 });
             }
-            _autoScreenUnscreened(jurisdictions);
         }
 
         // Reading every source file for every state takes a while; small batches fill the table as they
@@ -4430,11 +4429,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             _reviewSyncSelectionUi();
         }
 
-        // Free and quick, so it is not left for someone to click. Each state is tried once per page
-        // load: a page that fails is then recorded as failing, and the report takes over.
-        const _autoScreenAttempted = new Set();
-        let _autoScreenQueue = Promise.resolve();
-
         // Automatic follow-up ($auto_follow_up_policy, config.php): a 'Next step' the software does itself is started without a
         // click, once the table knows every state's step. Never a step for a person, never Adaptive Topics.
         const AUTO_FOLLOW_UP = <?php echo json_encode([
@@ -4449,7 +4443,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (_autoFollowUpStarted || !AUTO_FOLLOW_UP.health_checks || !(AUTO_FOLLOW_UP.spend_limit_usd > 0)) return;
             if (_estateHealthRun && _estateHealthRun.running) return;
             const layer = String(document.getElementById('reviewLayer')?.value || 'system') === 'author' ? 'author' : 'system';
-            const runnable = AUTO_FOLLOW_UP.missing_source_searches ? ['check', 'search'] : ['check'];
+            const runnable = AUTO_FOLLOW_UP.missing_source_searches ? ['screen', 'check', 'search'] : ['screen', 'check'];
             const reasons = {};
             for (const jKey of Object.keys(_reviewReadiness)) {
                 if (jKey.endsWith('/default')) continue;
@@ -4473,16 +4467,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
             if (!Object.keys(reasons).length) return;
             _autoFollowUpStarted = true;
-            // Pages never screened are being read already; the run waits for them rather than reading them twice.
-            await _autoScreenQueue;
-            if (_estateHealthRun && _estateHealthRun.running) return;
             // Claimed on the server, so a state finished for the same reasons, or being run from another page, is left out.
             let picked = [];
             try {
                 picked = ((await call('claimAutoFollowUp', {
                     candidates: reasons
                 })) || {}).claimed || [];
-            } catch (_) {
+            } catch (e) {
+                alert('Automatic follow-up could not start: ' + e.message);
                 return;
             }
             picked = picked.filter(j => reasons[j]).sort();
@@ -4510,15 +4502,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     acceptDrafts: false,
                     writeAccepted: false,
                 },
-            });
-        }
-
-        function _autoScreenUnscreened(jurisdictions) {
-            (jurisdictions || []).forEach(jKey => {
-                const step = ((_reviewReadiness[jKey] || {}).next_steps || []).find(s => s.key === 'screen');
-                if (!step || _autoScreenAttempted.has(jKey)) return;
-                _autoScreenAttempted.add(jKey);
-                _autoScreenQueue = _autoScreenQueue.then(() => _screenUnscreenedPages(jKey, step.indexes || [])).catch(() => {});
             });
         }
 

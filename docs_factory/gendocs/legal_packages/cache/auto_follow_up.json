@@ -3,5 +3,9 @@
         "reason": "system|search|Some subjects have no source of this state's own yet. Paid: the preview shows the cost before anything is spent.",
         "state": "done",
         "at": "2026-10-14T13:45:34-07:00"
+    },
+    "_daily_run": {
+        "date": "2026-10-14",
+        "at": "2026-10-14T13:45:34-07:00"
     }
 }
