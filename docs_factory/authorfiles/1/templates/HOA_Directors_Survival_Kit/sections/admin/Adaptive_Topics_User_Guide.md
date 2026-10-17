@@ -383,7 +383,6 @@ The remaining sections of this chapter should be drafted next in this order:
 
 ## Companion References
 
-* [AI Phase 0 Operator Runbook](../author/AI_Phase0_Operator_Runbook.md)
 * [Jurisdiction Author/System Layers Diagram](../author/Jurisdiction_Author_System_Layers.md)
 * [Verify Source Process Guide](Verify_Source_Process_Guide.md)
 * [Rollout Workflow](Rollout_Workflow.md)

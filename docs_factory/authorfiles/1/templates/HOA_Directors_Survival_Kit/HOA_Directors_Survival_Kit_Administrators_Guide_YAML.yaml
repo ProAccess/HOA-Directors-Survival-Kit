@@ -83,28 +83,28 @@ header-includes:
 editor_options:
   markdown:
     wrap: 90
-title: HOA Directors Survival Kit
-subtitle: ''
+title: HOA Directors Survival Kit — Administrator's Guide
+subtitle: An explanation of underlying software architecture and guide for setting up and maintaining software and server
 author: George Markle
 author_id: '1'
-date: August 21, 2026
+date: November 1, 2026
 cover:
-  template: cover-example-1.svg
+  template: cover-technical-guide.svg
   template_source: author
   photo_href: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/images-md/meadow.jpg
   photo_path: templates/HOA_Directors_Survival_Kit/images-md/meadow.jpg
-  output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-example-1.png
-  output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-example-1.jpg
-  output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-example-1.pdf
   export_format: jpeg-high
   export_quality: 0.9
-  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-example-1.svg
   author_omit_byline_permission: false
   photo_local_path: docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/images-md/meadow.jpg
   photo_id: photo-1
-  output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-example-1.jpg
   byline: George Markle, Author, HOA Directors Survival Kit
-description: ''
+  output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-technical-guide.png
+  output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-technical-guide.jpg
+  output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-technical-guide.pdf
+  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-technical-guide.svg
+  output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-technical-guide.jpg
+description: This contains technical descriptions of underlying architecture that enable customization of documents for an HOA's jurisdiction, CC&Rs and Bylaws. It provides *how-to* information for the systems that locate and maintain jurisdiction authoritative sources, extraction of information related to HOA topics and subtopics, and their integration and customization of HOA templates and documents.
 author_prefix: ''
 author_suffix: ''
 author_position: Author
@@ -130,7 +130,7 @@ index:
   columns: 2
   headings: true
   heading_style: ''
-cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-example-1.svg
+cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-technical-guide.svg
 cover_enabled: true
 byline: George Markle, Author, HOA Directors Survival Kit
 special_author_overrides:

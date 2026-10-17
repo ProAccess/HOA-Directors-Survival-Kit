@@ -24,8 +24,8 @@
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
     <meta name="author" content="George Markle" />
-          <meta name="description" content="As a new director, where do you start? The Directors’ Handbook explores key concepts as well as practical “how to” information in a well-organized orientation. Existing material can easily be integrated to provide a customized reference for future directors. This will become key document infrastructure, that you can edit and augment as your compendium of invaluable institutional knowledge essential for a successful business." />
-    <title>{assn_name} Directors Handbook</title>
+          <meta name="description" content="The Homeowners Association Directors Survival Kit also contains tools that allow attorneys and other HOA industry professionals to create their own customizable templates. They can be displayed in the menu of templates from which HOA directors and managers can select for publishing for their own associations." />
+    <title>HOA Directors Survival Kit — Author’s Guide</title>
   <style>
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
@@ -411,7 +411,7 @@ nav ul li {
 #cover-page img, #cover-page object { display: block; width: 100%; height: auto; margin: 0; padding: 0; }
 @media print { #cover-page { page-break-after: always; } body { margin: 0; } }
 </style></head>
-<body>
+<body><div id="cover-page"><img src="https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-author-guide.jpg" alt="Cover" /></div>
     <!-- Title block intentionally removed; cover image renders title/subtitle/author/date -->
     <nav id="TOC" role="doc-toc">
         <ul>
@@ -458,17 +458,6 @@ nav ul li {
         </ul></li>
         <li><a href="#relationship-to-technical-documentation"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Relationship To Technical Documentation</a></li>
         </ul></li>
-        <li><a href="#ai-phase-0-operator-runbook"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>AI Phase 0 Operator Runbook</a>
-        <ul>
-        <li><a href="#purpose-1"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Purpose</a></li>
-        <li><a href="#preconditions"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Preconditions</a></li>
-        <li><a href="#where-to-check"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Where To Check</a></li>
-        <li><a href="#expected-workflow"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Expected Workflow</a></li>
-        <li><a href="#friendly-message-behavior"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Friendly Message Behavior</a></li>
-        <li><a href="#audit-trail"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Audit Trail</a></li>
-        <li><a href="#troubleshooting"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Troubleshooting</a></li>
-        <li><a href="#next-phase"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Next Phase</a></li>
-        </ul></li>
         <li><a href="#cover-guide-for-normal-users"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Cover Guide for Normal Users</a>
         <ul>
         <li><a href="#what-you-can-do"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>What You Can Do</a></li>
@@ -489,7 +478,7 @@ nav ul li {
         </ul></li>
         <li><a href="#cover-system-internal-reference"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Cover System Internal Reference</a>
         <ul>
-        <li><a href="#purpose-2"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Purpose</a></li>
+        <li><a href="#purpose-1"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Purpose</a></li>
         <li><a href="#key-finding-root-cause-fixed"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Key Finding (Root Cause Fixed)</a></li>
         <li><a href="#fix-summary"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Fix Summary</a></li>
         <li><a href="#runtime-modes"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Runtime Modes</a>
@@ -501,62 +490,6 @@ nav ul li {
         <li><a href="#known-related-risks"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Known Related Risks</a></li>
         <li><a href="#verification-checklist"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Verification Checklist</a></li>
         <li><a href="#primary-files"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Primary Files</a></li>
-        </ul></li>
-        <li><a href="#adaptive-topics-user-guide-chapter-draft"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Adaptive Topics User Guide Chapter Draft</a>
-        <ul>
-        <li><a href="#placement-note"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Placement Note</a></li>
-        <li><a href="#purpose-3"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Purpose</a></li>
-        <li><a href="#what-the-system-does"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>What The System Does</a></li>
-        <li><a href="#core-concepts"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Core Concepts</a>
-        <ul>
-        <li><a href="#adaptive-topic"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Adaptive Topic</a></li>
-        <li><a href="#jurisdiction-layers"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Jurisdiction Layers</a></li>
-        <li><a href="#source-verification"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Source Verification</a></li>
-        <li><a href="#suggested-changes"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Suggested Changes</a></li>
-        </ul></li>
-        <li><a href="#recommended-workflow"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Recommended Workflow</a>
-        <ul>
-        <li><a href="#routine-maintenance-workflow"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Routine Maintenance Workflow</a></li>
-        <li><a href="#fast-triage-workflow"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Fast Triage Workflow</a></li>
-        </ul></li>
-        <li><a href="#interpreting-common-status-signals"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Interpreting Common Status Signals</a>
-        <ul>
-        <li><a href="#change-recommended"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Change Recommended</a></li>
-        <li><a href="#change-accepted"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Change Accepted</a></li>
-        <li><a href="#verified"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Verified</a></li>
-        <li><a href="#pending"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Pending</a></li>
-        </ul></li>
-        <li><a href="#working-in-the-sources-tab"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Working In The Sources Tab</a>
-        <ul>
-        <li><a href="#setting-up-a-new-jurisdiction"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Setting Up A New Jurisdiction</a></li>
-        <li><a href="#maintaining-sources-you-already-have"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Maintaining Sources You Already Have</a></li>
-        <li><a href="#when-a-subject-is-searched-again"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>When A Subject Is Searched Again</a></li>
-        </ul></li>
-        <li><a href="#working-in-the-topics-tab"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Working In The Topics Tab</a>
-        <ul>
-        <li><a href="#generating-only-what-needs-it"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Generating Only What Needs It</a></li>
-        <li><a href="#what-the-dialog-after-generate-means"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>What The Dialog After Generate Means</a></li>
-        <li><a href="#why-accepted-text-becomes-read-only"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Why Accepted Text Becomes Read-Only</a></li>
-        <li><a href="#the-red-dot-on-a-topic-cell"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>The Red Dot On A Topic Cell</a></li>
-        </ul></li>
-        <li><a href="#troubleshooting-common-operator-problems"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Troubleshooting Common Operator Problems</a>
-        <ul>
-        <li><a href="#interpreting-an-integrity-report"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Interpreting An Integrity Report</a></li>
-        <li><a href="#reject-a-wrong-source-do-not-delete-it"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Reject A Wrong Source; Do Not Delete It</a></li>
-        <li><a href="#choosing-which-topics-a-source-covers"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Choosing Which Topics A Source Covers</a></li>
-        <li><a href="#what-the-confidence-numbers-mean"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>What The Confidence Numbers Mean</a></li>
-        <li><a href="#deleting-rejecting-and-discarding-what-each-does"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Deleting, Rejecting, And Discarding: What Each Does</a></li>
-        <li><a href="#reading-the-review-status-tables-health-column"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Reading The Review Status Table’s Health Column</a></li>
-        <li><a href="#what-the-governing-acts-are-for"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>What The Governing Acts Are For</a></li>
-        <li><a href="#this-states-governing-acts-have-not-been-confirmed-yet"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>“This State’s Governing Acts Have Not Been Confirmed Yet”</a></li>
-        <li><a href="#when-a-recommendation-will-not-accept"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>When A Recommendation Will Not Accept</a></li>
-        <li><a href="#checking-many-jurisdictions-at-once"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Checking Many Jurisdictions At Once</a></li>
-        <li><a href="#running-next-steps-for-several-states"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Running Next Steps For Several States</a></li>
-        <li><a href="#working-on-several-states-at-once-in-separate-tabs"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Working On Several States At Once, In Separate Tabs</a></li>
-        <li><a href="#quick-reference-symptom-to-likely-cause"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Quick Reference: Symptom To Likely Cause</a></li>
-        </ul></li>
-        <li><a href="#chapter-draft-outline"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Chapter Draft Outline</a></li>
-        <li><a href="#companion-references"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Companion References</a></li>
         </ul></li>
         <li><a href="#jurisdiction-and-authorsystem-layers---quick-diagram"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Jurisdiction and Author/System Layers - Quick Diagram</a>
         <ul>
@@ -819,8 +752,8 @@ nav ul li {
     </ul>
     <p><strong>For full step-by-step detail and additional troubleshooting, see the standalone cover guides:</strong></p>
     <ul>
-    <li><a href="./Cover_Normal_Mode.md">Normal User Cover Guide</a></li>
-    <li><a href="./Cover_Author_Mode.md">Author Mode Cover Guide</a></li>
+    <li><a href="#cover-guide-for-normal-users">Normal User Cover Guide</a></li>
+    <li><a href="#cover-guide-for-authors">Author Mode Cover Guide</a></li>
     </ul>
     <hr />
     </div>
@@ -869,71 +802,6 @@ nav ul li {
     <ul>
     <li><a href="../admin/Technical_Guide.md">Jurisdiction Context Engine Technical Guide</a></li>
     </ul>
-    </div>
-    </div>
-    <div id="ai-phase-0-operator-runbook" class="section level1">
-    <h1><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>AI Phase 0 Operator Runbook</h1>
-    <p>This runbook explains how to verify AI Phase 0 setup from the Legal Packages admin page.</p>
-    <div id="purpose-1" class="section level2">
-    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Purpose</h2>
-    <p>Phase 0 confirms that: - AI configuration is present - provider/model metadata are visible in UI - connection tests can be run by authorized users</p>
-    <p>No legal text updates or source rewrites occur in Phase 0.</p>
-    </div>
-    <div id="preconditions" class="section level2">
-    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Preconditions</h2>
-    <ol style="list-style-type: decimal">
-    <li>You are signed in.</li>
-    <li>Your account has access to Legal Packages admin.</li>
-    <li>Environment variables are set on the server (especially <code>AI_API_KEY</code>).</li>
-    </ol>
-    </div>
-    <div id="where-to-check" class="section level2">
-    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Where To Check</h2>
-    <ol style="list-style-type: decimal">
-    <li>Open Legal Packages Administration page.</li>
-    <li>Go to the <strong>Jurisdiction Sources</strong> tab.</li>
-    <li>Find the <strong>AI Phase 0 Status</strong> panel.</li>
-    </ol>
-    </div>
-    <div id="expected-workflow" class="section level2">
-    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Expected Workflow</h2>
-    <ol style="list-style-type: decimal">
-    <li>Click <strong>Refresh Status</strong>.</li>
-    <li>Verify panel displays:
-    <ul>
-    <li>provider</li>
-    <li>model</li>
-    <li>prompt version</li>
-    <li>soft budget threshold</li>
-    <li>configured/missing API key badge</li>
-    </ul></li>
-    <li>Click <strong>Test Connection</strong>.</li>
-    <li>Confirm one of these outcomes:
-    <ul>
-    <li><strong>Connection OK</strong> (success)</li>
-    <li>Friendly failure message (configuration/network/access issue)</li>
-    </ul></li>
-    </ol>
-    </div>
-    <div id="friendly-message-behavior" class="section level2">
-    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Friendly Message Behavior</h2>
-    <p>User-facing messages intentionally avoid technical backend wording. - Access limitations are shown as simple access messages. - Connection failures are shown as generic connection guidance. - Internal permission labels are not shown to lay users.</p>
-    </div>
-    <div id="audit-trail" class="section level2">
-    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Audit Trail</h2>
-    <p>A connection test writes an audit event: - <code>aiPhase0ConnectionTest</code></p>
-    <p>Audit fields include: - provider - model - prompt version - result status - HTTP status - request ID (if available)</p>
-    </div>
-    <div id="troubleshooting" class="section level2">
-    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Troubleshooting</h2>
-    <p>If status shows <strong>Missing API key</strong>: - Add <code>AI_API_KEY</code> in runtime environment. - Restart/reload the PHP runtime host as needed.</p>
-    <p>If connection test fails repeatedly: - Confirm outbound network access to <code>api.anthropic.com</code>. - Verify <code>AI_API_BASE</code> and timeout values. - Recheck API key validity and account limits.</p>
-    <p>If user cannot run connection test: - Confirm account access settings in admin permissions. - Use an authorized admin account to perform infrastructure tests.</p>
-    </div>
-    <div id="next-phase" class="section level2">
-    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Next Phase</h2>
-    <p>After Phase 0 passes, proceed to Phase 1 skeleton: - run placeholder source checks - retrieve check results - dismiss check records</p>
-    <p>Actions exposed by backend endpoint: - <code>runSourceValidityCheck</code> - <code>getCheckResults</code> - <code>dismissCheckResult</code></p>
     </div>
     </div>
     <div id="cover-guide-for-normal-users" class="section level1">
@@ -1031,7 +899,7 @@ nav ul li {
     </div>
     <div id="cover-system-internal-reference" class="section level1">
     <h1><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Cover System Internal Reference</h1>
-    <div id="purpose-2" class="section level2">
+    <div id="purpose-1" class="section level2">
     <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Purpose</h2>
     <p>This reference documents how cover selection, composition, YAML persistence, and publish-time cover application work across normal mode and author mode.</p>
     </div>
@@ -1101,485 +969,6 @@ nav ul li {
     </ul>
     </div>
     </div>
-    <div id="adaptive-topics-user-guide-chapter-draft" class="section level1">
-    <h1><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Adaptive Topics User Guide Chapter Draft</h1>
-    <blockquote>
-    <p>New to this system? Read <a href="Jurisdiction_Context_Orientation.md">Start Here: How Jurisdiction Customization Works</a> first for plain-language orientation and a glossary of terms used below.</p>
-    </blockquote>
-    <div id="placement-note" class="section level2">
-    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Placement Note</h2>
-    <p>This document is chapter-draft content intended for inclusion in the overall app user guide:</p>
-    <ul>
-    <li><a href="../author/App_User_Guide.md">Directors’ Survival Kit App User Guide</a></li>
-    </ul>
-    <p>It remains here temporarily so Adaptive Topics material can be iterated without blocking app-wide guide assembly.</p>
-    </div>
-    <div id="purpose-3" class="section level2">
-    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Purpose</h2>
-    <p>This chapter is for people who operate Jurisdiction Context Engine workflows in the app. That includes authors, legal editors, and system operators who maintain sources, run verification, review suggested changes, and apply approved Adaptive Topic updates.</p>
-    <p>The goal is not to teach code. The goal is to help you make good decisions, understand what the system is doing, and move confidently from source review to approved Adaptive Topic content.</p>
-    </div>
-    <div id="what-the-system-does" class="section level2">
-    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>What The System Does</h2>
-    <p>The Jurisdiction Context Engine stores reusable legal content in a structured library. Templates can then pull that content into published documents through a controlled fallback chain.</p>
-    <p>In plain terms, the system helps you do four things well:</p>
-    <ol style="list-style-type: decimal">
-    <li>Store legal guidance in one authoritative place.</li>
-    <li>Reuse that guidance across many documents and jurisdictions.</li>
-    <li>Verify source authority before accepting changes.</li>
-    <li>Keep an audit trail of what was reviewed, accepted, rejected, or applied.</li>
-    </ol>
-    </div>
-    <div id="core-concepts" class="section level2">
-    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Core Concepts</h2>
-    <div id="adaptive-topic" class="section level3">
-    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Adaptive Topic</h3>
-    <p>A Adaptive Topic is the canonical legal content unit used by the Jurisdiction Context Engine.</p>
-    <p>Each Adaptive Topic should be publication-ready and practical for volunteer directors. Keep language concise when possible, but include additional detail when clarity or compliance context requires it.</p>
-    </div>
-    <div id="jurisdiction-layers" class="section level3">
-    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Jurisdiction Layers</h3>
-    <p>The system resolves legal content through a hierarchy.</p>
-    <ol style="list-style-type: decimal">
-    <li>Specific jurisdiction</li>
-    <li><code>us/default</code></li>
-    <li><code>global/default</code></li>
-    </ol>
-    <p>That means a state- or province-specific Adaptive Topic can override broader fallback guidance, while still allowing the system to produce useful output when a local Adaptive Topic has not yet been written.</p>
-    </div>
-    <div id="source-verification" class="section level3">
-    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Source Verification</h3>
-    <p>Every jurisdiction package can hold multiple sources. Those sources should reflect the authority or best-practice basis for the Adaptive Topic content in that jurisdiction.</p>
-    <p>The Jurisdiction Sources tab lets you:</p>
-    <ol style="list-style-type: decimal">
-    <li>add and edit source entries</li>
-    <li>mark a source as manually verified</li>
-    <li>run source-by-source or jurisdiction-wide verification</li>
-    <li>review suggested Adaptive Topic updates generated from verification findings</li>
-    </ol>
-    <p>Important status behavior:</p>
-    <ol style="list-style-type: decimal">
-    <li>If verification produces one or more suggested updates, the source verification timestamp can be auto-stamped for that run.</li>
-    <li>If verification produces zero suggested updates, the source is not auto-marked verified.</li>
-    <li>In a zero-suggestion run, use <code>Mark as Verified</code> only after manual source review confirms the citation URL and authority text are valid for your workflow.</li>
-    <li>In the source card UI, session provenance badges clarify how a source reached verified state in the current session:</li>
-    </ol>
-    <ul>
-    <li><code>Verified by AI</code> = verification run produced suggestions and auto-stamped verification.</li>
-    <li><code>Verified manually</code> = operator clicked <code>Mark as Verified</code>.</li>
-    </ul>
-    <ol start="5" style="list-style-type: decimal">
-    <li>Source cards also show an explicit verification-state badge:</li>
-    </ol>
-    <ul>
-    <li><code>Not verified yet</code> (neutral blue)</li>
-    <li><code>Timestamp only (no check result yet)</code> (neutral blue)</li>
-    <li><code>Verified current</code> (green)</li>
-    <li><code>Stale</code> (yellow)</li>
-    <li><code>Overdue</code> (red)</li>
-    </ul>
-    </div>
-    <div id="suggested-changes" class="section level3">
-    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Suggested Changes</h3>
-    <p>Verification does not automatically rewrite your legal content. Instead, it creates review records.</p>
-    <p>Each record may show:</p>
-    <ol style="list-style-type: decimal">
-    <li>no meaningful change recommended</li>
-    <li>a change recommended</li>
-    <li>an accepted or rejected decision</li>
-    <li>whether an accepted recommendation has been applied back to the insert files</li>
-    </ol>
-    </div>
-    </div>
-    <div id="recommended-workflow" class="section level2">
-    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Recommended Workflow</h2>
-    <div id="routine-maintenance-workflow" class="section level3">
-    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Routine Maintenance Workflow</h3>
-    <p>Use this workflow when you are reviewing a jurisdiction package as part of normal upkeep.</p>
-    <ol style="list-style-type: decimal">
-    <li>Open the jurisdiction in Sources.</li>
-    <li>Confirm the source list is complete and current.</li>
-    <li>Run <code>Verify All Sources</code> when you want a full jurisdiction pass.</li>
-    <li>Use <code>Verify Source</code> when only one citation needs review.</li>
-    <li>Open the review results.</li>
-    <li>Review each recommended change carefully.</li>
-    <li>Accept, reject, or defer each recommendation.</li>
-    <li>Apply accepted changes back to Adaptive Topic files.</li>
-    <li>Confirm timestamps, source review status, and audit entries.</li>
-    </ol>
-    </div>
-    <div id="fast-triage-workflow" class="section level3">
-    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Fast Triage Workflow</h3>
-    <p>Use this workflow when the AI check produced many suggestions and you want to sort them quickly.</p>
-    <ol style="list-style-type: decimal">
-    <li>Run verification.</li>
-    <li>Scan for records marked <code>Change recommended</code>.</li>
-    <li>Use confidence and max-change-size thresholds to auto-accept only the safest records.</li>
-    <li>Manually review anything that is legally sensitive, unusually large, or poorly sourced.</li>
-    <li>Apply accepted changes only after the accepted set looks coherent.</li>
-    </ol>
-    </div>
-    </div>
-    <div id="interpreting-common-status-signals" class="section level2">
-    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Interpreting Common Status Signals</h2>
-    <div id="change-recommended" class="section level3">
-    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Change Recommended</h3>
-    <p>This means the system believes the insert should be updated. It does not mean the insert has already changed.</p>
-    </div>
-    <div id="change-accepted" class="section level3">
-    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Change Accepted</h3>
-    <p>This means a human reviewer accepted the recommendation. The Adaptive Topic file may still need to be updated through the apply step if it has not already been written back to disk.</p>
-    </div>
-    <div id="verified" class="section level3">
-    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Verified</h3>
-    <p>In the Sources workflow, verified means the source has been reviewed and its verification timestamp has been updated. It does not automatically mean every related Adaptive Topic file changed.</p>
-    <p>Also note:</p>
-    <ol style="list-style-type: decimal">
-    <li>A run with zero suggested updates does not by itself set verified status.</li>
-    <li>Zero suggested updates can mean no matching insert files exist yet, or that the source URL is not directly extractable (for example, a gateway/index page).</li>
-    <li>A source with no verification date is shown as <code>Not verified yet</code> in neutral blue (not overdue red).</li>
-    <li>A source with a fresh verification timestamp but no persisted check result evidence is shown as <code>Timestamp only (no check result yet)</code>, not <code>Verified current</code>.</li>
-    </ol>
-    </div>
-    <div id="pending" class="section level3">
-    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Pending</h3>
-    <p>Pending means the recommendation still needs a decision. It remains part of the active review queue.</p>
-    </div>
-    </div>
-    <div id="working-in-the-sources-tab" class="section level2">
-    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Working In The Sources Tab</h2>
-    <p>This section walks through the two situations you will actually face at the keyboard: setting up a jurisdiction that has nothing in it yet, and keeping an existing jurisdiction’s sources healthy over time. Both happen in the Jurisdiction Sources tab.</p>
-    <div id="setting-up-a-new-jurisdiction" class="section level3">
-    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Setting Up A New Jurisdiction</h3>
-    <p>Almost every jurisdiction you will ever need is already registered — the country and state/province list already covers the standard set. <strong>Add Jurisdiction</strong> exists only for the rare case where the jurisdiction genuinely is not in that list yet. If yours is already there, skip step 1 and start at step 2, in the <strong>Setup</strong> section of the Jurisdiction Sources tab.</p>
-    <ol style="list-style-type: decimal">
-    <li><strong>Add the jurisdiction — only if it is not already registered.</strong> Click <strong>Add Jurisdiction</strong> at the top right of the tab bar. Pick the country, then the state/province, or use the inline <strong>+ Add new country</strong> / <strong>+ Add new region</strong> fields if it genuinely does not exist in the list yet. This step only registers the jurisdiction; it adds no legal content.</li>
-    <li><strong>Open the Jurisdiction Sources tab and expand the jurisdiction.</strong> A jurisdiction with no sources yet opens with an empty source list and a <strong>Setup</strong> section above it. One that has no source file at all says <strong>Not set up yet</strong> at the top; the controls below it still work, and the file is created when the first source is saved.</li>
-    <li><strong>Choose your scope.</strong> In the Setup section, click <strong>Select Jurisdictions…</strong> and <strong>Select Topic/Subtopics…</strong> to pick which state(s) and which subjects you want sources for. Leaving topics blank means all of them.</li>
-    <li><strong>Check the preview, then click “New Search for Official Sources.”</strong> Below the button, a preview says what the search will do before anything is spent: for each state, how many subjects already have a verified source or a recent answer (both are skipped), how many will be searched, and roughly how many paid searches that means. “Which subjects” lists them. A subject whose only source the AI rated below 0.5 for it is searched here too, unless you have confirmed that source covers the subject (see “Choosing Which Topics A Source Covers” below). Ticking ‘Also search subjects that already have a source, or that were searched in the last 30 days’ updates the preview to show what re-checking everything would add. The search asks AI to find an official statute, regulation, or court decision for each subject still needing one. It costs money and can take several minutes for a full jurisdiction — the panel shows a running count and, for a longer run, an estimate before you commit. While it runs, the second line of the progress box reports how the previous subject turned out and ends with <strong>Saved so far</strong>, the number of sources added to this jurisdiction during the run.</li>
-    <li><strong>Read the results.</strong> Each row lands in one of a few states:
-    <ul>
-    <li><strong>Added</strong> — a citation was found and its cited section was confirmed to actually appear on the linked page. Nothing more to do.</li>
-    <li><strong>Needs review</strong> — a plausible source was found but a person should look at it before it counts as authority. Click <strong>Review</strong> to accept, edit, or reject it.</li>
-    <li><strong>Cannot use</strong> — the attempt failed for a technical reason (bad link, no citation returned). Safe to try again later.</li>
-    <li><strong>Not required here</strong> — the state genuinely imposes no requirement of this kind. This is a finding, not a gap; nothing needs to be added.</li>
-    <li><strong>Already listed</strong> — this subject already has a source, so nothing new was searched for it. If it reads <strong>Listed (unverified origin)</strong> instead, the existing source predates this app’s provenance tracking and has not been re-verified — treat it as worth a closer look, not as settled.</li>
-    </ul></li>
-    <li><strong>Read the automatic check.</strong> When the search finishes, the app runs ‘Check Source Health’ on the searched jurisdictions by itself. The closing message says either that no problems were found or how many items need a look. There is no separate check to remember to run afterward; if items need a look, open the jurisdiction’s Sources accordion, where the report is already filled in. For a jurisdiction searched for the first time, the report usually also offers <strong>Confirm this state’s governing acts</strong> — click it next (see “This State’s Governing Acts Have Not Been Confirmed Yet” below).</li>
-    <li><strong>For anything you already have a citation for by hand</strong>, use <strong>+ Add Source</strong> instead of the AI search. Fill in the citation, the web address, and which Topic/Subtopics it covers; save it directly.</li>
-    <li><strong>Repeat for other topics or jurisdictions</strong> using the same Setup section — the jurisdiction and topic pickers persist your last selection.</li>
-    </ol>
-    <p>None of this searching removes or overwrites an existing source. A fresh search that finds nothing better always leaves what you already had in place.</p>
-    </div>
-    <div id="maintaining-sources-you-already-have" class="section level3">
-    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Maintaining Sources You Already Have</h3>
-    <p>Once a jurisdiction has sources, three free checks keep them honest over time. All three live in the same jurisdiction’s Sources accordion, and all three can also be run across many jurisdictions at once from the panel above the jurisdiction table on the Review Status tab — see “Checking Many Jurisdictions At Once” below.</p>
-    <ol style="list-style-type: decimal">
-    <li><strong>Check Source Health.</strong> Screens each source’s page, checks relevance, and reads what is on file for structural issues: a link that turns out to be a table of contents rather than the actual section, a citation that does not match any act this state is known to have, and similar. It then does on its own what the report would otherwise ask you to click: it confirms the state’s governing acts, and it splits any source that bundles several acts into one source per section, each kept only for the subjects its own text addresses. Those two steps can make small paid AI calls, but each runs at most once per act or source and is never repeated, and nothing is deleted. A box at the top of the report says what was done. See “Interpreting An Integrity Report” below for what to do with anything left.</li>
-    <li><strong>Screen source pages.</strong> Fetches every saved source’s actual web page and confirms the cited section is still displayed there. This is the check that catches a link going stale after the fact — a site redesign, a renumbered section, a dead page.</li>
-    <li><strong>Verify All Source Relevance.</strong> A fast, deterministic keyword/citation match between each source and each topic — not an AI reading of the page. It tells you which subjects a source is currently matched to; it does not judge whether the source is legally correct.</li>
-    </ol>
-    <p>Run them roughly in that order: the integrity check is instant and free, so there is no reason not to run it first; link screening is the next cheapest; relevance verification is the slowest of the three.</p>
-    </div>
-    <div id="when-a-subject-is-searched-again" class="section level3">
-    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>When A Subject Is Searched Again</h3>
-    <p>A source search remembers its answer for each subject, so you never pay twice for the same question. The preview under “New Search for Official Sources” counts those subjects as recently answered and skips them. How long an answer is kept depends on what could change it:</p>
-    <ul>
-    <li><strong>The search could not run</strong> (a network problem, an unreadable reply): offered again the next day.</li>
-    <li><strong>A citation was found, but no page displayed it:</strong> offered again after 30 days, because websites change often.</li>
-    <li><strong>No law governs the subject here</strong>, or <strong>a source was found but none of its sections addresses the subject:</strong> offered again on the next <strong>January 1 or July 1</strong>. Only a change in the law can alter these answers, and most states’ new laws take effect on one of those two dates.</li>
-    </ul>
-    <p>One exception: if a subject has never been searched under one of the state’s acts, that search is still offered, because it is a new place to look. The two dates are a setting in the app’s configuration and can be changed there.</p>
-    <p>A second exception is deleting a source. If you delete a source, or reject it, or untick a topic it covers, any subject that source alone covered is offered again at once, whatever its date says, because removing a source is how you ask for a replacement. Subjects another source still covers are left as they are. Discarding a draft does not do this: a draft is text, not a source, and the search only ever looks at sources.</p>
-    <p>In the search summary, “Not searched, source on file” counts subjects that already have a source, and “Not searched, answered recently” counts subjects answered inside the windows above. The checkbox ‘Also search subjects that already have a source, or that were searched in the last 30 days’ overrides both.</p>
-    <p>A normal search skips any subject that already has a verified source, whichever act that source comes from. In a state with several acts, that can leave one act unrepresented for a subject, and the report says so (“none from the Cooperative Act”, for example). To fill those gaps, tick <strong>Also search each act with no source yet</strong> in the search setup. The preview shows how many searches it adds before anything is spent.</p>
-    </div>
-    </div>
-    <div id="working-in-the-topics-tab" class="section level2">
-    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Working In The Topics Tab</h2>
-    <p>The Topics tab is where source-backed language is generated, reviewed, and accepted. Three things here regularly raise questions.</p>
-    <div id="generating-only-what-needs-it" class="section level3">
-    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Generating Only What Needs It</h3>
-    <p>Beside <strong>Force regenerate</strong> is a second checkbox, <strong>Only missing or out of date</strong>. With it ticked, <strong>Generate Jurisdiction-aligned Language</strong> skips every topic that is already current and drafts only two kinds:</p>
-    <ul>
-    <li><strong>Missing</strong> — the jurisdiction has sources for the topic but no text of its own yet.</li>
-    <li><strong>Out of date</strong> — the wording of a law behind one of the topic’s sources has changed since its text was accepted. This is the same signal the integrity report shows as “The law changed — confirm your guidance.” Re-checking a source that has not changed does not count.</li>
-    </ul>
-    <p>To make that judgment against today’s law rather than an old check, the app first re-reads every active source’s page once, before drafting anything. That costs nothing, but it adds time in proportion to the number of sources, so expect a short pause before the first topic starts. Topics it skips are listed in the closing message, so you can see what it decided.</p>
-    <p>Use <strong>Force regenerate</strong> instead when you want a fresh draft of topics whose text and sources are both unchanged — for example, after editing a topic’s guidance.</p>
-    </div>
-    <div id="what-the-dialog-after-generate-means" class="section level3">
-    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>What The Dialog After Generate Means</h3>
-    <p>The message after <strong>Generate</strong> says what this request drafted, not how many drafts the state holds. ‘N topic draft(s) generated and ready for review’ counts only drafts created just now; if earlier drafts were kept, it says how many. ‘Nothing new was generated’ means every topic in scope already had a current draft or text, or the earlier run was reused because its text and sources still match; the message then lists how many of the existing drafts are activated, accepted but not yet written, or awaiting your review. Tick <strong>Force regenerate</strong> to draft them again.</p>
-    </div>
-    <div id="why-accepted-text-becomes-read-only" class="section level3">
-    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Why Accepted Text Becomes Read-Only</h3>
-    <p>After you accept a recommendation, its <strong>Accepted Text</strong> box turns grey and the decision buttons are disabled. That is deliberate. The review is now settled: the decision, the text, and who made it are recorded in the audit trail, and the lock keeps that record from being changed by accident. It unlocks by itself when a newer check or regeneration produces a fresh recommendation for the same topic.</p>
-    <p>Acceptance does not lock the topic’s actual text. To revise the wording, either open the topic in the editor and change it directly, or regenerate it to get a new recommendation to review.</p>
-    </div>
-    <div id="the-red-dot-on-a-topic-cell" class="section level3">
-    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>The Red Dot On A Topic Cell</h3>
-    <p>In the jurisdiction columns of the Topics table, a colored square means text exists for that topic at that level. A small <strong>red dot</strong> on the square’s corner means the text exists but no source has been confirmed for that topic at that level. The text is not necessarily wrong, but it currently rests on general guidance or on nothing verified. The same meaning applies to the red ‘No source confirmed’ tag beside a draft in the review list, and the green ‘Source verified’ tag is its opposite. A topic counts as having a confirmed source when an active (not rejected) source is on file for it, unless that source’s own record says it does not govern the topic; a source’s rating does not change this.</p>
-    <p>To clear it, find and confirm a source for the topic in the Jurisdiction Sources tab, then regenerate or review the topic’s text against it.</p>
-    </div>
-    </div>
-    <div id="troubleshooting-common-operator-problems" class="section level2">
-    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Troubleshooting Common Operator Problems</h2>
-    <div id="interpreting-an-integrity-report" class="section level3">
-    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Interpreting An Integrity Report</h3>
-    <p>‘Check Source Health’ groups whatever it finds into a small number of categories, each with its own <strong>What to do</strong> line. Read the category label before deciding how urgent something is:</p>
-    <ul>
-    <li><strong>A colored pill with a count</strong> (“Do not rely on this yet” / “Someone should look at this”) is a real, currently actionable finding — a button is usually offered right there to fix it.</li>
-    <li><strong>“For information”</strong> is not a defect. It is a true fact the check thought worth surfacing (for example, a citation naming more than one governing act, which is often the correct, fuller answer rather than a mistake).</li>
-    <li><strong>A collapsed “N other finding(s) — not actionable right now”</strong> section holds findings that genuinely have no automated next step at the moment — most often because the state’s governing acts could not be confirmed even after a real search was already tried. These are not urgent and are not hidden from you; they are just not asking you to do anything today.</li>
-    </ul>
-    <p>When a fix is offered, it is one of two kinds, and the difference matters for planning:</p>
-    <ul>
-    <li><strong>A free rebuild</strong> (for example, “Rebuild these links from the citations”) costs nothing and runs instantly. Always safe to try.</li>
-    <li><strong>An AI-assisted repair</strong> (“Repair using AI”) spends money and searches again. If it finds nothing that verifies, the source is not silently left broken — it is marked <strong>Rejected</strong>, with the reason recorded, and general guidance is used for that subject in the meantime. A rejected source is never deleted; it can be restored in one click if a reviewer disagrees.</li>
-    </ul>
-    </div>
-    <div id="reject-a-wrong-source-do-not-delete-it" class="section level3">
-    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Reject A Wrong Source; Do Not Delete It</h3>
-    <p>When you decide a source is wrong — for example, it cites a business-corporation statute for a subject that belongs to the association act — use <strong>Review → Reject Source</strong> and leave the record in place. Deleting it feels tidier, but the rejected record is doing a job:</p>
-    <ul>
-    <li><strong>It stops the same mistake coming back.</strong> Before a new search accepts a citation, it checks the jurisdiction’s rejected sources and refuses any citation already set aside. That list is made from the rejected records themselves. Delete the record and its subject looks uncovered again, so the next search can find the same citation, confirm it on the page, and add it back.</li>
-    <li><strong>It has no effect on your documents.</strong> A rejected source is not used as authority, and it is left out of the problem counts, so it will not show up as something needing a look.</li>
-    <li><strong>It can be undone.</strong> If you later decide it was right, restore it in one click with its history intact.</li>
-    </ul>
-    <p>Delete a source only when it is clutter — an exact duplicate or a test entry — never because you judged its citation wrong.</p>
-    </div>
-    <div id="choosing-which-topics-a-source-covers" class="section level3">
-    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Choosing Which Topics A Source Covers</h3>
-    <p>Click <strong>Review</strong> on a source card to open its panel. The box <strong>Topics this source covers</strong> lists each subject with a checkbox, and the checkboxes are the only control for what the source covers.</p>
-    <ul>
-    <li><strong>The AI’s topics come first</strong>, under the heading ‘Topics adopted by AI’ at the top of the panel. Each row shows the AI’s rating for that subject and, underneath, the reason the AI gave. A subject starts ticked when the AI rated it 0.5 or higher, or gave no rating. One rated lower starts unticked and says so.</li>
-    <li><strong>A ticked subject counts as covered by this source.</strong> Drafting can use it, and ‘New Search for Official Sources’ does not search for that subject again. Tick a subject the AI rated low when you have read the source and it does cover it.</li>
-    <li><strong>Untick a subject the source does not really cover.</strong> The source stops counting for it, and if no other source covers it, the next search looks again. The AI’s original link stays on file, marked “unticked by you” with the date, so you can tick it back.</li>
-    <li><strong>‘Other topics’ lists every other subject the system manages</strong>, in three groups: the same category as the AI’s topics, subjects with no source yet in this jurisdiction (marked ‘no source yet’), and everything else. Tick any the AI missed. Such a subject is marked “added by you” and has no AI rating; the app does not check that the page mentions it, so that judgment is yours.</li>
-    </ul>
-    <p>Nothing is saved until you click <strong>Save Changes</strong> at the bottom of the panel. <strong>Done</strong> leaves without saving.</p>
-    </div>
-    <div id="what-the-confidence-numbers-mean" class="section level3">
-    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>What The Confidence Numbers Mean</h3>
-    <p>Three different things share the word “confidence”.</p>
-    <ul>
-    <li><strong>In the evidence list</strong>, a record is either 0.9 (the source matched the subject) or 0.3 (it did not clearly match). That is a flag, not a rating, which is why you never see anything lower than 0.3 there. It is also not a reliable guide to whether a source is any good.</li>
-    <li><strong>On a draft topic</strong>, it is the AI’s rating of its own draft. It is capped at 0.3 when a source link cannot be reached and at 0.6 when the cited section could not be found on its page, so such a draft is never accepted in bulk on rating alone.</li>
-    <li><strong>On a source, for each subject</strong> (shown in the Review panel), it is the AI’s opinion of how well that source covers that subject. There is no lower limit, though values below 0.3 are rare.</li>
-    </ul>
-    <p>A low source rating does not mean the page is a landing or index page, and a high one does not mean it is not. The check that matters for that is ‘Screen source pages’, which confirms the cited section is displayed on the page.</p>
-    </div>
-    <div id="deleting-rejecting-and-discarding-what-each-does" class="section level3">
-    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Deleting, Rejecting, And Discarding: What Each Does</h3>
-    <table>
-    <colgroup>
-    <col width="33%" />
-    <col width="33%" />
-    <col width="33%" />
-    </colgroup>
-    <thead>
-    <tr class="header">
-    <th>You click</th>
-    <th>What happens</th>
-    <th>Effect on searching</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr class="odd">
-    <td>The red trash button on a source</td>
-    <td>The source is removed from the file for good.</td>
-    <td>Subjects it alone covered are searched again.</td>
-    </tr>
-    <tr class="even">
-    <td><strong>Reject Source</strong></td>
-    <td>The source stays on file, is treated as not in effect, and can be restored.</td>
-    <td>Same: its subjects are searched again, and the citation cannot be re-adopted.</td>
-    </tr>
-    <tr class="odd">
-    <td><strong>Discard Draft</strong> or <strong>Discard Selected Drafts</strong></td>
-    <td>One AI draft is removed from the review list. Nothing about sources changes.</td>
-    <td>None. Sources are unchanged, so a new search skips the subject. To get a new draft, draft again; use <strong>Force regenerate</strong> if the topic already has text.</td>
-    </tr>
-    <tr class="even">
-    <td><strong>Reject Selected</strong> or <strong>Dismiss</strong> on a draft</td>
-    <td>The draft is marked rejected and kept.</td>
-    <td>None.</td>
-    </tr>
-    </tbody>
-    </table>
-    <p>Many of the sources under ‘Show rejected’ were rejected by the app itself while splitting or repairing citations, not by you; the reason recorded on a rejected source says which. Drafts and sources are separate records, so judging a draft unusable never removes the source behind it.</p>
-    </div>
-    <div id="reading-the-review-status-tables-health-column" class="section level3">
-    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Reading The Review Status Table’s Health Column</h3>
-    <p>The Health column on the main jurisdiction table is a snapshot of what the checks above have already found — it does not run anything itself, and clicking on it does nothing. Three readings:</p>
-    <ul>
-    <li><strong>A green check</strong> — checked, nothing wrong.</li>
-    <li><strong>A colored number</strong> — the count of sources affected by the worst problem found; a trailing <strong>+</strong> means other, lesser findings also exist (hover for the full list).</li>
-    <li><strong>A grey dash</strong> — this jurisdiction has no sources on file yet. This is not the same as “OK.” It means nothing has been checked because there is nothing to check.</li>
-    </ul>
-    </div>
-    <div id="what-the-governing-acts-are-for" class="section level3">
-    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>What The Governing Acts Are For</h3>
-    <p>Above a jurisdiction’s sources, the <strong>Governing acts</strong> cards list the laws that govern associations in that state. Many states have more than one: Illinois has the Common Interest Community Association Act and the Condominium Property Act, and nonprofit corporation law often applies on top. Recording them lets the app answer questions that counting sources cannot, such as whether a state really has one unified act or whether you have only collected sources for one of several.</p>
-    <ul>
-    <li><strong>How an act is found.</strong> A paid AI step proposes each act and its range of section numbers (a card reading “Governs: PROPOSED BY BOOTSTRAP — requires review” is still that proposal). A targeted search then finds an official page and quotes the passage showing the act exists, and the app checks the quote word for word against the page. An act whose proof checks out is confirmed automatically. You can also confirm or remove an act yourself, or add one with ‘Add an act…’. The state counts as confirmed once every act is.</li>
-    <li><strong>What it is used for.</strong> Each source’s citation is matched to an act, which is how the health check spots a citation that falls under no recorded act and how each card knows how many sources cite it. In a confirmed state with several acts, a search can run once per act, so a subject covered under one act and not another shows up as a gap. The act names also tell the AI which body of law to cite when it drafts.</li>
-    <li><strong>When it goes wrong.</strong> The section-number rule is the weak point: a range that is too narrow makes good sources look like they fall outside the acts. If a source is rejected as “outside the acts” and you know it is right, check the act’s range first. ‘last section not verified’ or ‘none known’ on a card means the proof is partial.</li>
-    </ul>
-    </div>
-    <div id="this-states-governing-acts-have-not-been-confirmed-yet" class="section level3">
-    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>“This State’s Governing Acts Have Not Been Confirmed Yet”</h3>
-    <p>Some findings can only be repaired once the app knows which act(s) actually govern associations in a state. <strong>Confirm this state’s governing acts</strong> re-reads whatever proof is already on file, for free. If nothing is on file, it offers a paid search for the missing proof, with the cost and expected search count shown before you commit.</p>
-    <p>This is a step not yet finished, not a fault, so it is shown as a grey <strong>Not yet confirmed</strong> note rather than a red health verdict. The health badge answers a different question — whether anything already on file is wrong — and a state whose sources are all sound can sit here unconfirmed indefinitely without that being a problem.</p>
-    <p>The reasons listed underneath say which of three situations applies to each act, because they call for different responses:</p>
-    <ul>
-    <li><strong>Nothing has been recorded</strong> — the act genuinely has not been found yet. A search may help.</li>
-    <li><strong>The section was read, but the recorded passage is not in it</strong> — either the law has been amended since, or the passage was never quite right. The app re-reads the current text and refreshes the passage itself where it can, keeping the old one on file so you can see what changed.</li>
-    <li><strong>The page could not be read at all</strong> — nothing has been learned either way. This is not a verdict on the act; it means the check could not be completed, and the cause stays unknown until the page can be read.</li>
-    </ul>
-    <p>Only the first means the act itself is unknown. Note that a passage failing to verify does <strong>not</strong> automatically mean a website is at fault — it may equally mean the law changed, which is precisely the kind of thing this check exists to catch.</p>
-    <p>When the proof on file is not enough, the panel offers a paid search. It looks for each act that is still missing its passage by that act’s own name, reading the act’s opening sections first, which costs almost nothing, and searching official sources only if that fails. Every passage it finds is checked against the official page before it counts. If an act is still missing its passage afterward, the panel names it.</p>
-    <p>Once a search has already looked for every act and still could not confirm them, the panel says so plainly and does not invite you to spend money running the identical search again. At that point there is no further button to click; automated methods have been exhausted for now, and the affected findings sit in the “not actionable right now” section described above rather than in the active problem list. If the app later gains a better way to search, it offers the search again by itself.</p>
-    </div>
-    <div id="when-a-recommendation-will-not-accept" class="section level3">
-    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>When A Recommendation Will Not Accept</h3>
-    <p>Occasionally a recommendation that reads as complete refuses to be accepted, reporting that it “appears truncated or incomplete.” Generation appends a short confidence marker after the entry text; if it runs out of budget part-way through writing that marker, the leftover dashes stay attached to the entry and make finished prose look cut off.</p>
-    <p>This now clears itself. The leftovers are stripped when the record is read, and any stale truncation warning attached to it is dropped once the text is confirmed complete, so no regeneration is needed. If the message persists after reloading the panel, the text really is cut short and needs regenerating.</p>
-    <p>The app counts text as cut short in three cases: it stops mid-sentence, it leaves an emphasis marker (an asterisk) unclosed, or it ends inside a template expression. It does not count these as cut short:</p>
-    <ul>
-    <li><strong>A list whose items carry no closing punctuation</strong>, when the last item is written like the others. A bulleted or numbered list in which every earlier item ends without a full stop is taken as a style, not a cut-off. A list whose other items do end in full stops, and whose last item does not, is still flagged.</li>
-    <li><strong>Asterisk bullets.</strong> A line that begins with an asterisk and a space is a list marker, not emphasis.</li>
-    </ul>
-    <p>Every record is checked this way each time it is read, so a draft flagged under an older, stricter check clears the next time you open it. If you find text the check wrongly accepts, or one it wrongly refuses, the check lives in one place (<code>looksTruncated()</code> in <code>AbstractAiClient.php</code>) and is covered by <code>truncation_check_test.php</code>.</p>
-    </div>
-    <div id="checking-many-jurisdictions-at-once" class="section level3">
-    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Checking Many Jurisdictions At Once</h3>
-    <p>Rather than opening jurisdictions one at a time, the panel above the jurisdiction table on the Review Status tab lets you pick a set of jurisdictions (using the same Select Jurisdictions… picker from Setup) and run the checks above across all of them in one pass. It shows an estimate of how many jurisdictions and how much time before you start, confirms plainly that none of the three checks use AI, and can be paused or stopped mid-run without losing anything already found. Each jurisdiction’s Health cell updates live as its turn finishes, so the table itself becomes the progress display.</p>
-    </div>
-    <div id="running-next-steps-for-several-states" class="section level3">
-    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Running Next Steps For Several States</h3>
-    <p>The first column of the jurisdiction table holds a checkbox for each state. Ticking a box is the same as choosing that state with ‘Select Jurisdictions…’: the two always agree, and the box in the column heading ticks or unticks every state currently shown.</p>
-    <p>With states ticked, click ‘Run Next Steps for Selected’ above the table. A dialog lets you choose whether to search for missing sources and whether to draft Adaptive Topics. For topics you can draft ‘Only missing or out of date’, the usual choice, or ‘Every topic, freshly drafted’, which is for use after changing the drafting guidance. The paid AI work, as an upper limit, updates as you change the options, and nothing starts until you click ‘Run’. The app then takes each state in turn and does every Next step it can do on its own:</p>
-    <ol style="list-style-type: decimal">
-    <li>Screens source pages that are due and checks and repairs the saved sources, confirming the governing acts where it can.</li>
-    <li>Searches for missing sources, but only once the state’s sources are settled.</li>
-    <li>Drafts the state’s Adaptive Topics that are not started or out of date, again only once its sources are settled. The drafts wait for your review in the Topics tab; nothing is written to file until you accept it.</li>
-    </ol>
-    <p>Finishing one step can reveal the next, so the app keeps going within a run. When a state’s steps are done it looks again at what is still owed, and repeats whatever it can do itself within the options you ticked: checking the sources again, screening any pages left, writing accepted topics, and drafting topics that were missing. It makes up to four rounds and stops when nothing is left, when a round changes nothing, or at a step that needs you. A draft waiting for your review does not hold up drafting the other topics, unless drafting would replace that very draft (a topic with no text yet, or an out-of-date one); in that case the run drafts nothing for that state until you accept or discard the draft.</p>
-    <p>What a state still lists afterward is therefore work for you, or a paid step you did not tick. The usual work for you is confirming a state’s governing acts, approving proposed sources, and reviewing drafts that fell outside the acceptance limits (‘Review N drafted Adaptive Topic(s)’). The run log’s line for each state says what was done, including what it did in these extra rounds.</p>
-    <p>A draft whose subject has lost its last source is not counted in either list, because it cannot be written until a new source is found. If you meet one in the Topics tab, discard it or find a source for the subject. A draft marked as truncated, or one whose rating is below the acceptance limit, stays on the list for you to read: the run will not accept it for you.</p>
-    <p>On a single row, a Next step button works the same way for source work: after ‘Run Check Source Health’ it carries on to screening or searching if those become due. Topic steps do their work too, but each stops to ask first: ‘Generate Adaptive Topics’ says how many topics it will draft and that each uses AI, then drafts only topics that are missing or out of date and opens the Topics tab for your review; ‘Write N accepted Adaptive Topic(s) to file’ is free and replaces each topic’s file with the accepted text. Neither carries on to a further step, so you decide when to continue.</p>
-    <p>Steps that need a person, such as reviewing proposed sources or confirming acts the app could not settle, are skipped rather than waited on. When the run ends, a ‘What’s next’ list shows what is left for each state, with the people-only steps first. Progress appears in ‘Setup &amp; Maintenance’, where you can pause, stop, or later resume the run.</p>
-    <p>Drafting Adaptive Topics reports in its own strip directly under the ‘Setup &amp; Maintenance’ heading, apart from the source checks and searches, so you can watch both at once. It shows one line per state being drafted, with a progress bar and the topic in hand; it stays visible when ‘Setup &amp; Maintenance’ is collapsed, and it is hidden when nothing is being drafted. When a state finishes, its line reads “N topic draft(s) ready for review” with a ‘Go to Topics to Review’ button that opens that state in the Topics tab. Use ‘Dismiss’ (or ‘Clear finished’) to remove finished lines. The strip appears on the Review Status tab only; the Topics tab keeps its own progress display.</p>
-    <p><strong>Your ticked group stays put.</strong> Only the column-1 checkboxes and ‘Select Jurisdictions…’ change which states are ticked. Working on one state never changes them: you can click a row’s Next step, run ‘Check Source Health’ or generate topics on a single state’s page, or pick a state in the Topics tab, and the group is still there to run afterward. A row’s ‘Search for missing sources’ searches only that state, after a confirmation that says so, and the status line afterward says the other ticked states were not searched. A one-off search also ignores the panel’s ‘Also re-search’ and ‘Also search each act’ options, which belong to group searches. ‘Show Last Source Search’ reopens the results without changing the ticked states. If you ran a one-off search and then want the group searched, use ‘New Search for Official Sources’ in ‘Setup &amp; Maintenance’.</p>
-    </div>
-    <div id="working-on-several-states-at-once-in-separate-tabs" class="section level3">
-    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Working On Several States At Once, In Separate Tabs</h3>
-    <p>You can work on different states at the same time by opening this page in more than one browser tab — one tab per state, or one tab per group of states run through ‘Process Selected Jurisdictions’ or ‘Run Next Steps for Selected’. Each tab tracks its own progress, so pausing or stopping in one tab does not affect another.</p>
-    <p>Keep two things in mind:</p>
-    <ul>
-    <li><strong>Give each tab its own states.</strong> Working on the <em>same</em> state in two tabs at once is not supported, and the app prevents it. While something is changing a state’s sources or topics, in this tab, another tab or by another admin, the buttons that would start a conflicting task for that state are greyed out. Hover over one, or click it, to see what is running and since when; it becomes available again by itself when that task finishes. Other states stay available, so you can keep working on them in parallel. Splitting states across tabs so none overlap avoids waiting entirely.</li>
-    <li><strong>A handful of tabs at a time, not dozens.</strong> Four tabs is a reasonable practical limit. Beyond that, the browser itself limits how many requests it will make to the site at once, and a state’s health check or topic generation already takes a while on its own; running many at once mostly makes each one slower rather than saving time. Running several states also means the AI is billing for all of them at once — if the provider starts refusing requests because of that, each tab will report it separately, the same message you would see in one tab alone.</li>
-    </ul>
-    </div>
-    <div id="quick-reference-symptom-to-likely-cause" class="section level3">
-    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Quick Reference: Symptom To Likely Cause</h3>
-    <table>
-    <colgroup>
-    <col width="33%" />
-    <col width="33%" />
-    <col width="33%" />
-    </colgroup>
-    <thead>
-    <tr class="header">
-    <th>You see</th>
-    <th>Likely cause</th>
-    <th>What to do</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr class="odd">
-    <td>Health shows a grey dash</td>
-    <td>No sources on file for this jurisdiction yet</td>
-    <td>Set it up — see “Setting Up A New Jurisdiction” above</td>
-    </tr>
-    <tr class="even">
-    <td>A source reads “Listed (unverified origin)”</td>
-    <td>The source predates this app’s provenance tracking</td>
-    <td>Not urgent by itself, but it will be re-searched rather than skipped if you run a fresh search over that subject</td>
-    </tr>
-    <tr class="odd">
-    <td>“For information” pill you were not expecting</td>
-    <td>The check found a true, harmless fact, not a defect</td>
-    <td>No action needed unless the detail text says otherwise</td>
-    </tr>
-    <tr class="even">
-    <td>A finding sits in “not actionable right now”</td>
-    <td>Acts confirmation already failed for this state</td>
-    <td>Nothing to click today; revisit if the underlying law changes or new evidence becomes available</td>
-    </tr>
-    <tr class="odd">
-    <td>A source is marked Rejected</td>
-    <td>An AI repair was attempted and confirmed no replacement</td>
-    <td>Review the recorded reason; restore it in one click if you disagree</td>
-    </tr>
-    <tr class="even">
-    <td>A source you judge to be wrong</td>
-    <td>Its citation is the wrong body of law</td>
-    <td>Reject it; do not delete it — see “Reject A Wrong Source; Do Not Delete It”</td>
-    </tr>
-    <tr class="odd">
-    <td>A search ends with “N item(s) need a look”</td>
-    <td>The automatic check found something in the saved sources</td>
-    <td>Open that jurisdiction’s Sources accordion; the report is already there</td>
-    </tr>
-    <tr class="even">
-    <td>Accepted text is greyed out</td>
-    <td>The review is settled and locked for the audit trail</td>
-    <td>Edit the topic directly, or regenerate it for a new recommendation</td>
-    </tr>
-    <tr class="odd">
-    <td>A red dot on a topic cell</td>
-    <td>The topic has text but no confirmed source at that level</td>
-    <td>Confirm a source in the Jurisdiction Sources tab, then regenerate or review the text</td>
-    </tr>
-    <tr class="even">
-    <td>A button is greyed out and its tooltip says a task “is running for” a state</td>
-    <td>Another task is changing that state’s sources or topics, here or in another tab</td>
-    <td>Nothing to do; it becomes available when that task finishes. Work on another state meanwhile</td>
-    </tr>
-    <tr class="odd">
-    <td>“…is already running for…, in this tab, another tab, or by another admin”</td>
-    <td>Two tabs (or two admins) tried to act on the same state at the same moment</td>
-    <td>Wait for the first task to finish; work that state from one tab only</td>
-    </tr>
-    </tbody>
-    </table>
-    </div>
-    </div>
-    <div id="chapter-draft-outline" class="section level2">
-    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Chapter Draft Outline</h2>
-    <p>The remaining sections of this chapter should be drafted next in this order:</p>
-    <ol style="list-style-type: decimal">
-    <li>Reviewing Suggested Changes</li>
-    <li>Applying Accepted Changes Safely</li>
-    <li>Adaptive Topic Authoring Guidelines</li>
-    <li>Understanding Fallback Content</li>
-    <li>Glossary Of Terms Used In The UI</li>
-    </ol>
-    </div>
-    <div id="companion-references" class="section level2">
-    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Companion References</h2>
-    <ul>
-    <li><a href="../author/AI_Phase0_Operator_Runbook.md">AI Phase 0 Operator Runbook</a></li>
-    <li><a href="../author/Jurisdiction_Author_System_Layers.md">Jurisdiction Author/System Layers Diagram</a></li>
-    <li><a href="Verify_Source_Process_Guide.md">Verify Source Process Guide</a></li>
-    <li><a href="Rollout_Workflow.md">Rollout Workflow</a></li>
-    <li><a href="Technical_Guide.md">Technical Guide, Chapter 12</a> — the underlying mechanics behind the health checks, repair, and rejection behavior described above.</li>
-    </ul>
-    </div>
-    </div>
     <div id="jurisdiction-and-authorsystem-layers---quick-diagram" class="section level1">
     <h1><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Jurisdiction and Author/System Layers - Quick Diagram</h1>
     <p>This one-page map is meant for new contributors. It separates two often-confused stacks:</p>
@@ -1615,6 +1004,8 @@ nav ul li {
     </div>
     <div id="object-notes" class="section level2">
     <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Object Notes</h2>
+    <style>#facelift-table-1 table,#facelift-table-1 th,#facelift-table-1 td,#facelift-table-1 code{font-size:10.00pt!important}</style>
+    <div id="facelift-table-1">
     <table>
     <colgroup>
     <col width="33%" />
@@ -1686,6 +1077,7 @@ nav ul li {
     </tr>
     </tbody>
     </table>
+    </div>
     </div>
     <div id="rule-of-thumb" class="section level2">
     <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Rule of Thumb</h2>

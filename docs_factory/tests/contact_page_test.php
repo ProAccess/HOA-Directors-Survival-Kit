@@ -1,0 +1,52 @@
+<?php
+
+$root = dirname(__DIR__, 2);
+$script = <<<'PHP'
+chdir($argv[1] . '/pages');
+$_SERVER['REQUEST_METHOD'] = 'GET';
+$_SERVER['PHP_SELF'] = '/pages/contact.php';
+$_SERVER['REQUEST_URI'] = '/pages/contact.php';
+$_SERVER['HTTP_HOST'] = 'localhost';
+$_SERVER['SERVER_NAME'] = 'localhost';
+$_SERVER['SERVER_PORT'] = '443';
+$_SERVER['HTTPS'] = 'on';
+putenv('DB_HOST=invalid-contact-test.invalid');
+include 'contact.php';
+foreach (get_included_files() as $file) {
+    if (basename($file) === 'hoa_kit_db.php') {
+        fwrite(STDERR, "Public contact page unexpectedly opened a database connection\n");
+        exit(1);
+    }
+}
+PHP;
+$process = proc_open(
+    [PHP_BINARY, '-r', $script, $root],
+    [['pipe', 'r'], ['pipe', 'w'], ['pipe', 'w']],
+    $pipes
+);
+if (!is_resource($process)) {
+    throw new RuntimeException('Could not start contact page test');
+}
+fclose($pipes[0]);
+$html = stream_get_contents($pipes[1]);
+$errors = stream_get_contents($pipes[2]);
+fclose($pipes[1]);
+fclose($pipes[2]);
+$status = proc_close($process);
+$pass = 0;
+$fail = 0;
+$check = function (string $label, bool $ok) use (&$pass, &$fail): void {
+    echo ($ok ? 'PASS ' : 'FAIL ') . $label . "\n";
+    $ok ? $pass++ : $fail++;
+};
+$check('public contact page renders without a database dependency', $status === 0);
+$check('contact form and navigation remain present',
+    str_contains($html, 'id="msg_form"') && str_contains($html, 'Login/New account'));
+$check('message and attachment form behavior remains available',
+    str_contains($html, 'name="message"') && str_contains($html, 'multipart/form-data')
+    && str_contains($html, 'onClick="sendMessage()"'));
+if ($status !== 0) {
+    fwrite(STDERR, $errors);
+}
+echo "\n$pass passed, $fail failed\n";
+exit($fail === 0 ? 0 : 1);

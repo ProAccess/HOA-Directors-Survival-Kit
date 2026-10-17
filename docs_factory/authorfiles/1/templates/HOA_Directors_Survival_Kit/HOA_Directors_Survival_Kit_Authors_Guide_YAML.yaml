@@ -83,28 +83,28 @@ header-includes:
 editor_options:
   markdown:
     wrap: 90
-title: '{assn_name} Directors Handbook'
-subtitle: An orientation and guide for operating {assn_name}
+title: HOA Directors Survival Kit — Author's Guide
+subtitle: An authors guide for creating HOA Kit-compatible customizable templates
 author: George Markle
 author_id: '1'
-date: Rev. May 1, 2026
+date: Rev. November 1, 2026
 cover:
-  template: cover-example-2.svg
+  template: cover-author-guide.svg
   template_source: author
   export_format: jpeg-high
   export_quality: 0.9
   author_omit_byline_permission: false
-  photo_href: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/images-md/Pool and gazebo panorama.jpg
-  photo_path: templates/HOA_Directors_Survival_Kit/images-md/Pool and gazebo panorama.jpg
-  photo_local_path: docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/images-md/Pool and gazebo panorama.jpg
+  photo_href: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/images-md/meadow.jpg
+  photo_path: templates/HOA_Directors_Survival_Kit/images-md/meadow.jpg
+  photo_local_path: docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/images-md/meadow.jpg
   photo_id: photo-1
   byline: George Markle, Author, HOA Directors Survival Kit
-  output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-example-2.jpg
-  output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-example-2.pdf
-  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-example-2.svg
-  output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-example-2.png
-  output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-example-2.jpg
-description: As a new director, where do you start? The Directors' Handbook explores key concepts as well as practical &ldquo;how to&rdquo; information in a well-organized orientation. Existing material can easily be integrated to provide a customized reference for future directors. This will become key document infrastructure, that you can edit and augment as your compendium of invaluable <em>institutional knowledge essential for a successful business.</em>
+  output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-author-guide.jpg
+  output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-author-guide.pdf
+  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-author-guide.svg
+  output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-author-guide.png
+  output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-author-guide.jpg
+description: The Homeowners Association Directors Survival Kit also contains tools that allow attorneys and other HOA industry professionals to create their own customizable templates. They can be displayed in the menu of templates from which HOA directors and managers can select for publishing for their own associations.
 author_prefix: ''
 author_suffix: ''
 author_position: Author
@@ -125,11 +125,11 @@ accent_palette:
   accent-light: '#99e673'
   accent-lighter: '#d2f2c2'
   accent-lightest: '#eeffe6'
-cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.svg
+cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-author-guide.svg
 cover_enabled: true
 byline: George Markle, Author, HOA Directors Survival Kit
 special_author_overrides:
-  enabled: false
+  enabled: true
   budget:
     operating_pct: 67
     reserves_pct: 33

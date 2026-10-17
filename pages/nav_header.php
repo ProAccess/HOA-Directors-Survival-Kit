@@ -73,8 +73,7 @@
             <ul class="navbar-nav mr-auto">
                 <li class="nav-item"> <a class="nav-link" href="/index.php">Home</a> </li>
                 <li class="nav-item"> <a class="nav-link" href="/pages/pdfexamples.php">Example Documents</a> </li>
-                <li class="nav-item"> <a class="nav-link" href="/pages/profiler_form.php">Create Customized HOA Documents</a> </li>
-                <li class="nav-item"> <a class="nav-link" href="https://www.amazon.com/Homeowners-Association-Directors-Survival-Kit/dp/057804854X/ref=sr_1_1?ie=UTF8&qid=1492842729&sr=8-1&keywords=homeowners+association+directors+survival+kit" target="_blank">Buy</a> </li>
+                <li class="nav-item"> <a class="nav-link" href="/pages/profiler_form.php">Create Documents</a> </li>
                 <li class="nav-item"> <a class="nav-link" href="/pages/contact.php">Contact</a> </li>
             </ul>
 
