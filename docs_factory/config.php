@@ -2,20 +2,26 @@
 
 $site_name = "Directors' Survival Kit"; // Name of site
 define('OUR_AUTHOR_ID', '1');  // Our own author ID for published templates
-$service_email = "service@proaccess.com"; // Service email
-$noreply_email = "no-reply@proaccess.com"; // No reply email
-$admin_email = "georgemarkle@icloud.com"; // Legacy contact/admin email (no longer used for role authorization).
+$service_email = "service@hoakit.com"; // Service email
+$noreply_email = "no-reply@hoakit.com"; // No reply email
+$admin_email = "admin@hoakit.com"; // Legacy contact/admin email (no longer used for role authorization).
 
 // Site globals used to set up the site and provide security.
 $app_version = "1.0.0"; // Version of the site
 $debug = false;   // Detailed technical debugging (Developer Mode)
 $verbose = false; // User-friendly status messages
 
-// Load .env file for environment configuration (local development and Docker)
-// When moving to Docker: copy the same .env to the server (keep it outside git)
-if (file_exists(__DIR__ . '/../.env')) {
+// Compose injects production settings; Apache must not read the root-owned .env.
+// Local installations without an injected production environment still load it.
+if (getenv('APP_ENV') !== 'production' && file_exists(__DIR__ . '/../.env')) {
+    if (!is_readable(__DIR__ . '/../.env')) {
+        throw new RuntimeException('Local environment configuration is not readable.');
+    }
     $usesMampMysqlSocket = file_exists('/Applications/MAMP/tmp/mysql/mysql.sock');
     $lines = file(__DIR__ . '/../.env', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+    if ($lines === false) {
+        throw new RuntimeException('Could not read local environment configuration.');
+    }
     foreach ($lines as $line) {
         if (strpos(trim($line), '#') === 0) continue;  // Skip comments
         if (strpos($line, '=') === false) continue;

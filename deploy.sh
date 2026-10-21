@@ -39,6 +39,6 @@ echo "Running LIVE deploy to ${DEPLOY_HOST}:${DEPLOY_PATH}"
 # restrictive umask); the container bind-mounts this tree directly, so fix
 # perms on every deploy or Apache gets AH00529 "ensure it is executable".
 echo "Fixing permissions on ${DEPLOY_HOST}:${DEPLOY_PATH}"
-ssh "${DEPLOY_HOST}" "chmod -R a+rX '${DEPLOY_PATH}'"
+ssh "${DEPLOY_HOST}" "find '${DEPLOY_PATH}' -name '.env*' -type f -exec chmod 600 {} + && find '${DEPLOY_PATH}' ! -name '.env*' -exec chmod a+rX {} +"
 
 echo "Deploy complete."

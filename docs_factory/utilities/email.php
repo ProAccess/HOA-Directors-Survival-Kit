@@ -37,6 +37,41 @@ if (!function_exists('send_app_email')) {
             return true;
         }
 
-        return mail($to, $subject, $body, $headersText);
+        // The authenticated mailbox is the sender for every production message.
+        // Visitor/author addresses belong in Reply-To, not From.
+        $sender = trim((string)(getenv('SMTP_FROM') ?: ''));
+        if ($sender !== '') {
+            if (!filter_var($sender, FILTER_VALIDATE_EMAIL) || preg_match('/[\r\n]/', $sender)) {
+                error_log('Application email rejected: invalid configured sender.');
+                return false;
+            }
+            $lines = preg_split('/\r\n|\r|\n/', $headersText);
+            $kept = [];
+            $droppingFrom = false;
+            foreach ($lines as $line) {
+                if (preg_match('/^[ \t]/', $line)) {
+                    if (!$droppingFrom) {
+                        $kept[] = $line;
+                    }
+                    continue;
+                }
+                $droppingFrom = preg_match('/^(?:From|Sender|Return-Path)\s*:/i', $line) === 1;
+                if (!$droppingFrom && $line !== '') {
+                    $kept[] = $line;
+                }
+            }
+            $headersText = implode("\r\n", array_merge(['From: ' . $sender], $kept));
+        }
+
+        try {
+            // PHP warnings may contain recipients; report failure without message content.
+            $accepted = @mail($to, $subject, $body, $headersText);
+        } catch (Throwable $error) {
+            $accepted = false;
+        }
+        if (!$accepted) {
+            error_log('Application email failed: relay did not accept the message.');
+        }
+        return $accepted;
     }
 }

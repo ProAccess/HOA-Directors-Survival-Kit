@@ -52,6 +52,10 @@ if (!function_exists('log_turnstile_debug')) {
 if (!function_exists('is_turnstile_local_bypass_allowed')) {
     function is_turnstile_local_bypass_allowed(): bool
     {
+        // Production reverse proxies may connect from loopback for public visitors.
+        if (!defined('APP_ENV') || APP_ENV !== 'development') {
+            return false;
+        }
         if (!defined('TURNSTILE_ALLOW_LOCAL_BYPASS') || !TURNSTILE_ALLOW_LOCAL_BYPASS) {
             return false;
         }

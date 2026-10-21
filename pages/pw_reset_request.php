@@ -10,6 +10,8 @@ use HOAKit\Db;
 
 // Get submitted e-mail address
 $email = isset($_GET['em']) ? (string)$_GET['em'] : '';
+$row = null;
+$resetMailSent = false;
 // Was this password reset authorized?
 if (!empty($_SESSION["resetpassword"])) {
 	$row = Db::fetchOne(
@@ -22,12 +24,12 @@ if (!empty($_SESSION["resetpassword"])) {
 		$resetkey = genhash("", $email);	// Create the unique user password reset key
 		$tm = time(); // Get seconds timestamp
 		// Create a url which we will direct them to reset their password
-		$pwrurl = 'https://' . $_SERVER['SERVER_NAME'] . "/pages/pw_reset_form.php?em=" . $email . "&hs=" . $resetkey . "&tm=" . $tm;
+		$pwrurl = 'https://' . $_SERVER['SERVER_NAME'] . "/pages/pw_reset_form.php?" . http_build_query(['em' => $email, 'hs' => $resetkey, 'tm' => $tm]);
 		// Set no-reply header
-		$headers = '[From: ' . $noreply_email . ']'; // [Not working with this ISP]
+		$headers = 'From: ' . $noreply_email;
 		// Mail them their key
 		$mailbody = "(Replies to this e-mail address are not serviced.)\n\nSomeone has asked to reset the password for '" . $site_name . ".' If this was you, please click the link below. (If it does not work, please paste it into your web browser address bar.)\n\n" . $pwrurl . "\n\nThanks,\nWeb administrator";
-		send_app_email($email, "Password Reset - HOA Directors' Survival Kit", $mailbody, $headers);
+		$resetMailSent = send_app_email($email, "Password Reset - HOA Directors' Survival Kit", $mailbody, $headers);
 		//		echo "Your password recovery key has been sent to your e-mail address.";
 		//echo "<script type='text/javascript'>alert('tm: " . $tm . "');</script>";
 	}
@@ -65,10 +67,12 @@ if (!empty($_SESSION["resetpassword"])) {
 			<section class="section_well_translucent" style="max-width: 800px; margin-left: auto; margin-right: auto">
 				<h3>Password Reset</h3>
 				<p>
-					<?php if (mysqli_num_rows($result) !== 1) {	// If e-mail not found in db
+					<?php if ($row === null) {	// If e-mail not found or reset not authorized
 						echo ("The e-mail address you entered has not been registered with this website. Please return to previous page to reenter.</p><p>&nbsp;</p><p style='text-align: center'><button class='btn-success btn-sm' onclick='goBack()'>Go Back</button>");
+					} elseif (!$resetMailSent) {
+						echo ("We could not send your password reset instructions. Please try again later or contact support.");
 					} else {
-						echo ("Instructions for resetting your password have been sent to the e-mail address you previously provided us. If you haven't received it within a few minutes, please check your junk folder.");
+						echo ("Instructions for resetting your password have been accepted for delivery to the e-mail address you previously provided us. If you haven't received them within a few minutes, please check your junk folder.");
 					} ?>
 				</p>
 			</section>

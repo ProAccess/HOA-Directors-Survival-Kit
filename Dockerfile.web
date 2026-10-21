@@ -94,3 +94,14 @@ RUN mkdir -p \
     /var/www/html/docs_factory/userfiles \
     /var/www/html/docs_factory/authorfiles \
     /var/www/html/docs_factory/gendocs
+
+# Configure the relay at container start, never while building the image.
+RUN apt-get update && apt-get install -y --no-install-recommends msmtp ca-certificates \
+    && rm -rf /var/lib/apt/lists/* \
+    && printf 'sendmail_path = "/usr/bin/msmtp --file=/etc/msmtprc -t -i"\n' \
+       > /usr/local/etc/php/conf.d/mail.ini
+COPY docker/configure-smtp.php /usr/local/lib/hoa-configure-smtp.php
+COPY docker/entrypoint.sh /usr/local/bin/hoa-entrypoint
+RUN chmod 755 /usr/local/bin/hoa-entrypoint
+ENTRYPOINT ["hoa-entrypoint"]
+CMD ["apache2-foreground"]

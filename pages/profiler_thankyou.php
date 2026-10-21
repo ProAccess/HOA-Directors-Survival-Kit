@@ -210,7 +210,7 @@ width="360" height="222" border="0" align="BOTTOM"></a></p>
 	  for the future of your homeowners association!</font></b></p><!-- #BeginLibraryItem "/Library/LinkList-Standard.lbi" --><p class="Link_list">| <a href="../index.php">Home</a> | <a href="what.htm">What is in it?</a> | <a href="how.htm">How do we get it?</a> | <a href="download.htm">Download</a> 
 		| <a href="https://www.amazon.com/Homeowners-Association-Directors-Survival-Kit/dp/057804854X/ref=sr_1_1?ie=UTF8&qid=1492842729&sr=8-1&keywords=homeowners+association+directors+survival+kit">Buy</a> | <a href="/pages/profiler_form.php" target="_blank">Create
           	Profile</a> | <a href="faq.htm">FAQ</a> 
-		| <a href="contact.php">Contact ProAccess</a> |</p>
+		| <a href="contact.php?return_url=<?php echo htmlspecialchars(rawurlencode($_SERVER['REQUEST_URI'] ?? '/index.php'), ENT_QUOTES, 'UTF-8'); ?>">Contact ProAccess</a> |</p>
 <!-- #EndLibraryItem --></div>
 </DIV>
 	<div id="Left2">

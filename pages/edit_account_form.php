@@ -216,13 +216,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") { // If form submitted
         if ($existing_user) {
             // User already exists - log details and send reset email
             error_log("Registration: Blocked duplicate registration attempt for '$login_email' (uid=" . $existing_user['uid'] . ")");
-            $_SESSION['sMsg'] = "An account already exists for that e-mail address. An email has been sent for confirmation. Please check your email and follow the instructions to reset your password.";
-
             $reset_link = "https://" . $_SERVER['SERVER_NAME'] . "/pages/reset_password.php";
             $subject = "Account Confirmation";
             $message = "Someone has requested either to open an account or to reset a password related to an account using this e-mail address: " . $login_email . " If this was you, please click here to confirm your account and reset your password: " . $reset_link . " Otherwise, you need not take any action.";
-            $headers = "From: no-reply@" . $_SERVER['SERVER_NAME'];
-            send_app_email($login_email, $subject, $message, $headers);
+            $headers = "From: " . $noreply_email;
+            $confirmationSent = send_app_email($login_email, $subject, $message, $headers);
+            $_SESSION['sMsg'] = $confirmationSent
+                ? "An account already exists for that e-mail address. A confirmation email has been accepted for delivery. Please check your email and follow the instructions to reset your password."
+                : "An account already exists for that e-mail address, but we could not send the confirmation email. Please try password recovery later or contact support.";
         } else if (empty($password1_err) && empty($password2_err) && empty($captcha_err)) {
             // Create new user account
             $hash = genHash($password1, $login_email);

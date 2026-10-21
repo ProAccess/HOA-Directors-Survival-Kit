@@ -10,6 +10,10 @@ $_SERVER['HTTP_HOST'] = 'localhost';
 $_SERVER['SERVER_NAME'] = 'localhost';
 $_SERVER['SERVER_PORT'] = '443';
 $_SERVER['HTTPS'] = 'on';
+if (isset($argv[2]) && $argv[2] !== '') {
+    $_GET['return_url'] = $argv[2];
+}
+$_SERVER['HTTP_REFERER'] = $argv[3] ?? '';
 putenv('DB_HOST=invalid-contact-test.invalid');
 include 'contact.php';
 foreach (get_included_files() as $file) {
@@ -45,6 +49,32 @@ $check('contact form and navigation remain present',
 $check('message and attachment form behavior remains available',
     str_contains($html, 'name="message"') && str_contains($html, 'multipart/form-data')
     && str_contains($html, 'onClick="sendMessage()"'));
+foreach ([
+    ['/pages/profiler_form.php?tab=edit&mode=author', '', '/pages/profiler_form.php?tab=edit&amp;mode=author'],
+    ['https://outside.example/', '', '/index.php'],
+    ['', 'https://localhost/home.php', '/home.php'],
+    ['', 'https://outside.example/home.php', '/index.php'],
+    ['/pages/contact.php', '', '/index.php'],
+] as [$returnPath, $referrer, $expectedPath]) {
+    $child = proc_open(
+        [PHP_BINARY, '-r', $script, $root, $returnPath, $referrer],
+        [['pipe', 'r'], ['pipe', 'w'], ['pipe', 'w']],
+        $childPipes
+    );
+    if (!is_resource($child)) {
+        throw new RuntimeException('Could not start return navigation render test');
+    }
+    fclose($childPipes[0]);
+    $childHtml = stream_get_contents($childPipes[1]);
+    $childErrors = stream_get_contents($childPipes[2]);
+    fclose($childPipes[1]);
+    fclose($childPipes[2]);
+    $childStatus = proc_close($child);
+    $check('return button renders safe destination ' . $expectedPath,
+        $childStatus === 0 && $childErrors === ''
+        && str_contains($childHtml, 'href="' . $expectedPath . '">Return to ')
+        && str_contains($childHtml, 'id="contact_return" hidden'));
+}
 if ($status !== 0) {
     fwrite(STDERR, $errors);
 }

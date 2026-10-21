@@ -27,7 +27,6 @@ vendor/
 
 # Local/container tooling not needed in web root deploy
 docker-compose.yml
-.dockerignore
 
 # Runtime data on VPS (must be preserved)
 docs_factory/userfiles/

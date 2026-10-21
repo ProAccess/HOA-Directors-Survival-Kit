@@ -79,7 +79,7 @@ include_once("./docs_factory/config.php"); // Inlude globals;
                     <h4>
                         <font color="#888">AI makes this possible — Homeowners association handbooks customized for your association from your association's CC&Rs and state laws, and <em>profile</em> information you provide. Fully-editable in Microsoft Word®.</font>
                     </h4>
-                    <p style="font-size: 10px; color:#777"><strong>IMPORTANT:</strong> DO NOT PUBLISH OR DISTRIBUTE ANY DOCUMENTS DERIVED FROM THIS SOFTWARE OR SERVICE WITHOUT THE APPROVAL OF YOUR ASSOCIATION’S ATTORNEY SPECIALIZING IN COMMON INTEREST DEVELOPMENT LAW.</p>
+                    <p style="font-size: 10px; color:#777"><strong>IMPORTANT:</strong> DO NOT PUBLISH OR DISTRIBUTE ANY DOCUMENTS DERIVED FROM THIS WITHOUT THE APPROVAL OF YOUR ASSOCIATION’S ATTORNEY SPECIALIZING IN COMMON INTEREST DEVELOPMENT LAW.</p>
                 </div>
                 <div style="margin: auto; width: 70%; clear:both">
                     <div align="center"> <a class="btn btn-success btn-md" href="pages/demo-youtube.htm" target="_blank" role="button" style="margin: 15px">See Demo</a></div>
@@ -135,8 +135,8 @@ include_once("./docs_factory/config.php"); // Inlude globals;
                 <div class="col-md-6"> <img src="images/legal_packages_architecture_cleaned.png" class="img-fluid" alt="Jurisdiction context engine diagram"> </div>
                 <div class="col-md-6">
                     <h2 class="text-left">Powerful AI-driven Jurisdiction Context Engine</h2>
-                    <p>Technology-driven and powered by advanced Anthropic AI, the Jurisdiction Context Engine helps ensure that your association's documents will be aligned with current legal and regulatory requirements. It is intended to intelligently analyzes your inputs and generate contextually accurate content, saving you time and reducing the risk of errors. While it does the heavy lifting, you remain in control, reviewing and approving the final output to ensure it meets your association's unique needs.</p>
-                    <p>IMPORTANT: AI IS IMPERFECT AND CAN MAKE MISTAKES. DO NOT PUBLISH OR DISTRIBUTE ANY DOCUMENTS DERIVED FROM THIS SOFTWARE OR SERVICE WITHOUT THE APPROVAL OF YOUR ASSOCIATION’S ATTORNEY SPECIALIZING IN COMMON INTEREST DEVELOPMENT LAW.</p>
+                    <p>Powered by advanced Anthropic AI, the Jurisdiction Context Engine helps ensure your association's documents will be aligned with current legal and regulatory requirements for any of 50 US states and DC. It is intended to intelligently analyze your inputs and generate contextually accurate content. While it does the heavy lifting, you remain in control, reviewing and approving the final output to ensure it meets your association's unique needs.</p>
+                    <p><strong>IMPORTANT:</strong> AI IS IMPERFECT AND CAN MAKE MISTAKES. DO NOT PUBLISH OR DISTRIBUTE ANY DOCUMENTS DERIVED FROM THIS SOFTWARE OR SERVICE WITHOUT THE APPROVAL OF YOUR ASSOCIATION’S ATTORNEY SPECIALIZING IN COMMON INTEREST DEVELOPMENT LAW.</p>
                 </div>
             </div>
         </div>
@@ -179,7 +179,7 @@ include_once("./docs_factory/config.php"); // Inlude globals;
                     <h2 class="card-header" align="center">Developers</h2>
                     <p class="card-body" style="margin: 10px">After your attorney prepares the Declaration and Bylaws, you still need to setup and organize your new homeowners association. That’s what this Kit is for. It will provide essential infrastructure and orient new directors how to actually operate their association. <br>
                         <br>
-                        When the time comes to turn management over to the homeowners, what happens to your new community may be determined by the decision you make now. Considering the copious resources, headaches and millions of dollars you have invested in creating your new community, how can you afford not to make such a modest investment to help protect its value?
+                        When the time comes to turn management over to the homeowners, what happens to your new community may be determined by the decision you make now. Considering the copious resources, headaches and millions of dollars you have invested in creating your new community, how can you afford not to ensure they have best-practice governance guidance to help protect its value?
                     </p>
                 </div>
             </div>

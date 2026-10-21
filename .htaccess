@@ -24,7 +24,7 @@
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
-    RewriteRule ^(\.git|\.github|\.vscode|vendor|node_modules|certs|database|Connections)(/|$) - [F,L]
+    RewriteRule ^(\.git|\.github|\.vscode|vendor|node_modules|certs|database|Connections|docker)(/|$) - [F,L]
 
     # Force HTTPS on production only (Nginx terminates TLS on 443 and proxies
     # to Apache on 80, setting X-Forwarded-Proto). Scoped to hoakit.org so

@@ -22,6 +22,8 @@ services:
     restart: unless-stopped
     network_mode: host
     env_file:
+      # SMTP_HOST/PORT/USER/PASSWORD/FROM are consumed only at container startup.
+      # Keep this host file root-owned mode 600; never bake it into the image.
       - .env
     environment:
       APP_ENV: ${APP_ENV:-production}

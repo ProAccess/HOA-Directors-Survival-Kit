@@ -72,9 +72,9 @@
         <div class="collapse navbar-collapse" id="navbarSupportedContent1">
             <ul class="navbar-nav mr-auto">
                 <li class="nav-item"> <a class="nav-link" href="/index.php">Home</a> </li>
-                <li class="nav-item"> <a class="nav-link" href="/pages/pdfexamples.php">Example Documents</a> </li>
+                <!-- <li class="nav-item"> <a class="nav-link" href="/pages/pdfexamples.php">Example Documents</a> </li> -->
                 <li class="nav-item"> <a class="nav-link" href="/pages/profiler_form.php">Create Documents</a> </li>
-                <li class="nav-item"> <a class="nav-link" href="/pages/contact.php">Contact</a> </li>
+                <li class="nav-item"> <a class="nav-link" href="/pages/contact.php?return_url=<?php echo htmlspecialchars(rawurlencode($_SERVER['REQUEST_URI'] ?? '/index.php'), ENT_QUOTES, 'UTF-8'); ?>">Contact</a> </li>
             </ul>
 
             <?php

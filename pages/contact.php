@@ -4,6 +4,20 @@ session_start();
 include_once("../docs_factory/config.php"); // Inlude globals;
 include_once("../docs_factory/utilities/turnstile.php"); // Turnstile verification helpers
 include_once("../docs_factory/utilities/email.php"); // send_app_email() helper
+require_once("../docs_factory/utilities/contact_navigation.php");
+$contactReturnPath = contact_return_path($_GET['return_url'] ?? null);
+if ($contactReturnPath === null && !isset($_GET['return_url'])) {
+    $referrer = parse_url($_SERVER['HTTP_REFERER'] ?? '');
+    $currentHost = parse_url('https://' . ($_SERVER['HTTP_HOST'] ?? ''), PHP_URL_HOST);
+    if (is_array($referrer) && is_string($currentHost)
+        && isset($referrer['host']) && strcasecmp($referrer['host'], $currentHost) === 0
+        && in_array($referrer['scheme'] ?? '', ['http', 'https'], true)) {
+        $contactReturnPath = contact_return_path(
+            ($referrer['path'] ?? '/') . (isset($referrer['query']) ? '?' . $referrer['query'] : '')
+        );
+    }
+}
+$contactReturnPath ??= '/index.php';
 $file_num_max = 4; // Max num of files to be attached
 $file_size_max_mb = 8; // Size limit
 $file_size_limit = $file_size_max_mb * 1000000;
@@ -38,12 +52,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     ) {
         $attach_emsg .= "File is too large. Limit is " . $file_size_max_mb . "MB.";
     } else {
-        $action = $_POST["action"];
-        //if ($action == "send_message") {
         $to = trim($_POST["email_to"]);
         $subject = trim($_POST["subject"]);
         $message = trim($_POST["message"]);
         $user_email = trim($_POST["user_email"]);
+        if (!filter_var($user_email, FILTER_VALIDATE_EMAIL) || preg_match('/[\r\n]/', $user_email)) {
+            http_response_code(400);
+            header('Content-Type: text/plain; charset=UTF-8');
+            echo 'Please provide a valid reply email address.';
+            exit;
+        }
         $user_name = trim($_POST["user_name"]);
         $file_num_max = $_POST["file_num_max"];
         $file_size_max_mb = $_POST["file_size_max_mb"];
@@ -80,7 +98,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
  */
         $boundary = md5("random"); // define boundary with a md5 hashed value
         $headers = "MIME-Version: 1.0\n"; // Defining the MIME version
-        $headers .= "From:" . $user_email . "\n"; // Sender Email
+        $headers .= "From: " . $noreply_email . "\n"; // Application sender
         $headers .= "Reply-To: " . $user_email . "\n"; // Email address to reach back
         $headers .= "Content-Type: multipart/mixed;"; // Defining Content-Type
         $headers .= "boundary = $boundary\n"; //Defining the Boundary
@@ -111,14 +129,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
         $body .= "--$boundary--\n";
         $formError = $user_email_emsg . $user_name_emsg . $subject_emsg . $message_emsg . $attach_emsg;
-        if (strlen($formError) == "") {
+        if ($formError === '') {
             $sentMailResult = send_app_email($service_email, $subject, $body, $headers);
-            $attach_error = $f['error']; // get the error (if any)
-            if ($sentMailResult == 1) {   // If message sent
-                if (strlen($filename) > 0) {
-                    unlink($filename); // delete the file after attachment sent.
-                }
-            }
+            // PHP removes upload temporary files at request end; client filenames
+            // must never be used as paths to delete application files.
         } else {
             $status_msg = '<span class="error_msg">Message could not be sent.</span>';
         }
@@ -240,32 +254,45 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         async function fetchSendResponse(url, data) { // Send e-mail with any attachments
             var resultMsg;
-            const response = await fetch(url, {
-                method: 'POST',
-                body: data
-            });
-            const serverMessage = (await response.text()).trim();
+            let sent = false;
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    body: data
+                });
+                const serverMessage = (await response.text()).trim();
 
-            if (response.status == 200) {
-                resultMsg = '<span class="success_msg"><img src="../images/symbol_checkmark.svg" height="1.5em"> Successfully sent</span>';
-            } else if (response.status > 200 && response.status < 300) {
-                resultMsg = '<img src="../images/loading.gif" height="1.5em">Sending...';
-            } else if (response.status == 401 || response.status == 403) {
-                resultMsg = '<span class="error_msg">An attachment file is not authorized to be sent.</span>';
-            } else if (response.status == 413) {
-                resultMsg = '<span class="error_msg">Attachment file(s) too large to be sent.</span>';
-            } else if (serverMessage.length > 0) {
-                resultMsg = '<span class="error_msg">' + serverMessage + '</span>';
-            } else {
-                resultMsg = '<span class="error_msg">Unable to send for reasons I cannot fathom,</span>';
+                if (response.status == 200) {
+                    sent = true;
+                    resultMsg = '<span class="success_msg"><img src="../images/symbol_checkmark.svg" height="1.5em"> Successfully sent</span>';
+                    document.forms["msg_form"].elements["user_name"].value = '';
+                    document.forms["msg_form"].elements["user_email"].value = '';
+                    document.getElementById("contact_return").hidden = false;
+                } else if (response.status > 200 && response.status < 300) {
+                    resultMsg = '<img src="../images/loading.gif" height="1.5em">Sending...';
+                } else if (response.status == 401 || response.status == 403) {
+                    resultMsg = '<span class="error_msg">An attachment file is not authorized to be sent.</span>';
+                } else if (response.status == 413) {
+                    resultMsg = '<span class="error_msg">Attachment file(s) too large to be sent.</span>';
+                } else if (serverMessage.length > 0) {
+                    resultMsg = '<span class="error_msg">' + serverMessage + '</span>';
+                } else {
+                    resultMsg = '<span class="error_msg">Unable to send for reasons I cannot fathom,</span>';
+                }
+            } catch (error) {
+                console.error('Contact message request failed:', error);
+                resultMsg = '<span class="error_msg">Unable to confirm sending. Please check your connection before trying again.</span>';
             }
             document.getElementById("result_msg_top").innerHTML = resultMsg; // Display status
             document.getElementById("result_msg_bottom").innerHTML = resultMsg;
-            document.getElementById("send").disabled = false; // Re-enable Send button
+            document.getElementById("send").disabled = sent;
         }
 
         function sendMessage() {
-            formData = new FormData(document.getElementById("msg_form"));
+            if (document.getElementById("send").disabled) {
+                return;
+            }
+            const formData = new FormData(document.getElementById("msg_form"));
             /*             for (let i = 0; i < uploadFileList.files.length; i++) { // Add files to send
                             if (uploadFileList.files[i].name.length > 0) {
                                 formData.append('ul_file-' + i, uploadFileList.files[i]);
@@ -273,10 +300,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         }
              */
             if (validate_all_fields()) { // Send remaining form vars
+                document.getElementById("send").disabled = true;
                 document.getElementById("result_msg_bottom").innerHTML = '<img src="../images/loading.gif" width="24px">';
                 document.getElementById("result_msg_top").innerHTML = '';
-                response = fetchSendResponse("<?php echo $_SERVER['PHP_SELF']; ?>", formData);
-                console.log("response.statusText: " + response.statusText);
+                fetchSendResponse(document.getElementById("msg_form").action, formData);
             }
         }
 
@@ -439,7 +466,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                 </div>
                             </div>
                         <?php endif; ?>
+                    </div>
                 </form>
+                <p id="contact_return" hidden style="text-align: right; margin-top: 1rem;">
+                    <a class="btn btn-secondary" href="<?php echo htmlspecialchars($contactReturnPath, ENT_QUOTES, 'UTF-8'); ?>"><?php echo $contactReturnPath === '/index.php' ? 'Return to Home' : 'Return to previous page'; ?></a>
+                </p>
             </div>
         </div>
     </section>
