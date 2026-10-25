@@ -37,9 +37,12 @@ contact visitors and submitting authors remain in Reply-To.
 
 Contact links preserve the originating page in a validated local `return_url`.
 After successful sending, the contact page shows a return button (Home if no
-valid origin is available), clears the name and email fields, and disables Send.
+valid origin is available), clears the name, email, subject, and message fields,
+and disables Send.
 Send is also disabled while a request is pending. Failed requests preserve the
-fields and allow retry; no automatic navigation interrupts the confirmation.
+fields and allow retry. Successful sending displays "Success! Your message has
+been sent." for three seconds, then navigates to the validated return destination.
+The return button remains available during that interval.
 Production Turnstile verification never permits the local-development bypass,
 even if its environment flag is enabled or the reverse proxy connects over
 loopback. Keep `TURNSTILE_ALLOW_LOCAL_BYPASS=0` on the VPS.

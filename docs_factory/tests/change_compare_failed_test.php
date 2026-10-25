@@ -52,14 +52,8 @@ try {
     $check('owed without a reason when nothing has been tried', str_contains($why(), 'changed section(s) to compare') && !str_contains($why(), 'could not run'), $why());
 
     $failing = new class {
-        public function resolveEffectiveModel(): string
-        {
-            return 'stub';
-        }
-        public function createMessage(): array
-        {
-            return ['ok' => false, 'error' => 'stub'];
-        }
+        public function resolveEffectiveModel(): string { return 'stub'; }
+        public function createMessage(): array { return ['ok' => false, 'error' => 'stub']; }
     };
     $r = sourceReviewTextChanges($failing, $jKey, 'system');
     $check('the failure is counted', $r['failed'] === 1 && $r['judged'] === 0, json_encode($r));
@@ -69,10 +63,7 @@ try {
 
     echo "\nB: a later success clears the note\n";
     $ok = new class {
-        public function resolveEffectiveModel(): string
-        {
-            return 'stub';
-        }
+        public function resolveEffectiveModel(): string { return 'stub'; }
         public function createMessage(): array
         {
             return ['ok' => true, 'response' => ['content' => [['type' => 'text', 'text' => '{"verdict":"law_changed","summary":"A deadline changed."}']]]];

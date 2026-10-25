@@ -72,14 +72,15 @@ include_once("./docs_factory/config.php"); // Inlude globals;
                 <div id="topOfPage" class="col-md-7 col-lg-8" style="margin-top: 15px">
                     <div class="box-photo-container">
                         <img src="images/Box-photo-1000.jpg" class="img-fluid" alt="Product box">
-                        <p class="product-photo-caption box-photo-notice">No longer shipped in this box, everything you need for creating your customized HOA documents is downloadable here. Binders, tabs and materials must be purchased separately.</p>
+                        <p class="product-photo-caption box-photo-notice">No longer shipped in this box, everything you need for creating your customized HOA document Word files is downloadable here. You provide your own binders, tabs and materials.</p>
                     </div>
                 </div>
                 <div class="col-md-5 col-lg-4" style="align-self: center">
                     <h4>
-                        <font color="#888">AI makes this possible — Homeowners association handbooks customized for your association from your association's CC&Rs and state laws, and <em>profile</em> information you provide. Fully-editable in Microsoft Word®.</font>
+                        <p style="color:#777; font-weight: bold">AI makes it possible —</p>
+                        <p style="color:#777">Homeowners association handbooks customized for your association from information you provide, as well as your association's CC&Rs and Bylaws, and state laws. Fully-editable in Microsoft Word®.</p>
                     </h4>
-                    <p style="font-size: 10px; color:#777"><strong>IMPORTANT:</strong> DO NOT PUBLISH OR DISTRIBUTE ANY DOCUMENTS DERIVED FROM THIS WITHOUT THE APPROVAL OF YOUR ASSOCIATION’S ATTORNEY SPECIALIZING IN COMMON INTEREST DEVELOPMENT LAW.</p>
+                    <p style=" font-size: 10px; color:#777"><strong>IMPORTANT DISCLAIMER:</strong> DO NOT PUBLISH OR DISTRIBUTE ANY DOCUMENTS DERIVED FROM THIS WITHOUT THE APPROVAL OF YOUR ASSOCIATION’S ATTORNEY SPECIALIZING IN COMMON INTEREST DEVELOPMENT LAW.</p>
                 </div>
                 <div style="margin: auto; width: 70%; clear:both">
                     <div align="center"> <a class="btn btn-success btn-md" href="pages/demo-youtube.htm" target="_blank" role="button" style="margin: 15px">See Demo</a></div>
@@ -103,7 +104,7 @@ include_once("./docs_factory/config.php"); // Inlude globals;
             </div>
             <div class="text-center col-md-7 col-lg-8">
                 <img src="images/Binder set 1000.jpg" class="img-fluid" alt="Product image">
-                <p class="product-photo-caption">Binders, tabs and materials must be purchased separately.</p>
+                <p class="product-photo-caption">We provide the Microsoft Word documents; you provide the binders, tabs and other materials.</p>
             </div>
         </div>
     </div>

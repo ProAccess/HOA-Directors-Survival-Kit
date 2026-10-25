@@ -12,18 +12,32 @@ async function checkSend(status, networkFailure = false) {
     const elements = {
         send: { disabled: false },
         contact_return: { hidden: true },
+        contact_success_alert: { hidden: true },
         result_msg_top: { innerHTML: '' },
         result_msg_bottom: { innerHTML: '' },
         msg_form: { action: '/pages/contact.php' },
     };
-    const fields = { user_name: { value: 'Visitor' }, user_email: { value: 'visitor@example.test' } };
+    const fields = {
+        user_name: { value: 'Visitor' },
+        user_email: { value: 'visitor@example.test' },
+        subject: { value: 'Test subject' },
+        message: { value: 'Test message' },
+    };
     let calls = 0;
     let completeRequest;
+    const timers = [];
+    const navigations = [];
     const context = vm.createContext({
         document: {
             getElementById: id => elements[id],
             forms: { msg_form: { elements: fields } },
+            querySelector: selector => {
+                assert.equal(selector, '#contact_return a');
+                return { href: 'https://example.test/origin.php' };
+            },
         },
+        window: { location: { assign: url => navigations.push(url) } },
+        setTimeout: (callback, delay) => timers.push({ callback, delay }),
         FormData: class {},
         console: { error() {} },
         validate_all_fields: () => true,
@@ -45,10 +59,18 @@ async function checkSend(status, networkFailure = false) {
     const sent = status === 200 && !networkFailure;
     assert.equal(elements.send.disabled, sent);
     assert.equal(elements.contact_return.hidden, !sent);
+    assert.equal(elements.contact_success_alert.hidden, !sent);
+    assert.equal(navigations.length, 0, 'no immediate redirect');
+    assert.equal(timers.length, sent ? 1 : 0, 'only successful sends schedule a redirect');
     assert.equal(fields.user_name.value, sent ? '' : 'Visitor');
     assert.equal(fields.user_email.value, sent ? '' : 'visitor@example.test');
+    assert.equal(fields.subject.value, sent ? '' : 'Test subject');
+    assert.equal(fields.message.value, sent ? '' : 'Test message');
     assert.match(elements.result_msg_bottom.innerHTML, sent ? /Successfully sent/ : /could not|Unable to confirm/);
     if (sent) {
+        assert.equal(timers[0].delay, 3000, 'success alert remains for three seconds');
+        timers[0].callback();
+        assert.deepEqual(navigations, ['https://example.test/origin.php']);
         vm.runInContext('sendMessage()', context);
         assert.equal(calls, 1, 'cannot resend after success');
     }

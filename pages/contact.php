@@ -267,7 +267,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     resultMsg = '<span class="success_msg"><img src="../images/symbol_checkmark.svg" height="1.5em"> Successfully sent</span>';
                     document.forms["msg_form"].elements["user_name"].value = '';
                     document.forms["msg_form"].elements["user_email"].value = '';
+                    document.forms["msg_form"].elements["subject"].value = '';
+                    document.forms["msg_form"].elements["message"].value = '';
                     document.getElementById("contact_return").hidden = false;
+                    document.getElementById("contact_success_alert").hidden = false;
+                    setTimeout(() => {
+                        window.location.assign(document.querySelector('#contact_return a').href);
+                    }, 3000);
                 } else if (response.status > 200 && response.status < 300) {
                     resultMsg = '<img src="../images/loading.gif" height="1.5em">Sending...';
                 } else if (response.status == 401 || response.status == 403) {
@@ -385,6 +391,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 </head>
 
 <body>
+    <div id="contact_success_alert" class="alert alert-success" role="alert" hidden
+        style="position:fixed; top:20px; left:50%; transform:translateX(-50%); z-index:2000; width:max-content; max-width:90%; text-align:center;">
+        Success! Your message has been sent.
+    </div>
     <?php include_once("../pages/nav_header.php"); // Inlude navigation header 
     ?>
     <section>

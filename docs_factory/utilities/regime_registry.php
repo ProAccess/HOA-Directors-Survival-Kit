@@ -25,127 +25,12 @@ function regimeRegistryPath(): string
     return systemBase() . '/jurisdiction_regimes.json';
 }
 
-/** Words that mark a remark about the retrieval or the name, not part of an act's name. */
-const REGIME_LABEL_COMMENTARY = '/\b(?:no (?:formal )?short title|short title|no formal|retrieved|chapter (?:heading|description|title|index)|publisher (?:gives|gave|shows|states)|secondary sources|label used|not (?:directly )?(?:found|shown|seen|retrieved|confirmed|visible|verified)|un(?:confirmed|verified)|\\bconfirmed\\b|was not|\\bI\\s+(?:did|saw|only|could|retrieved)|(?:pages?|code page)\b[^;,.]*\b(?:give|gives|gave|show|shows|did not))\b/i';
-
-/**
- * An act's name without the model's remarks about how it found it.
- *
- * The bootstrap asks for the act's name as the statute states it, and the model sometimes adds what it could not find:
- * "Cooperative affordable housing corporations (Title 13, Chapter 85, Subchapter 2). The retrieved pages give no formal
- * short title." Twenty names in fourteen states carried such remarks (2026-10-12). The name is shown to administrators,
- * woven into sentences of the reports, and joined into the statutory framing of the AI search prompts, where a remark
- * about retrieval is noise at best. What is removed is returned as a note, so nothing is lost.
- *
- * Three shapes are removed: a sentence of remark after the name's closing parenthesis; a trailing ", which is …" or
- * "; …" clause outside parentheses; and a remark clause inside parentheses ("(D.C. Code Title 42, Chapter 19; the
- * chapter heading, no formal short title retrieved)" keeps "(D.C. Code Title 42, Chapter 19)"). A name with no remark
- * is returned exactly as given: "D.C. Code" and "Pa.C.S." contain periods that are not sentence ends.
- *
- * @return array{label:string,note:string}
- */
-function regimeCleanActLabel(string $raw): array
-{
-    return regimeStripRemarks($raw, false);
-}
-
-/**
- * The shared work of regimeCleanActLabel() and regimeCleanCitationPrefix(). $sentenceAfterWord also accepts a remark
- * sentence that follows a word ("…is confirmed as part of the act. The first and last section numbers were not
- * retrieved."), which a citation range has and an act name does not: a name's periods are abbreviations ("D.C. Code").
- *
- * @return array{label:string,note:string}
- */
-function regimeStripRemarks(string $raw, bool $sentenceAfterWord): array
-{
-    $original = trim((string)preg_replace('/\s+/', ' ', $raw));
-    $label = $original;
-    $notes = [];
-    $isRemark = static fn(string $s): bool => preg_match(REGIME_LABEL_COMMENTARY, $s) === 1;
-
-    // A sentence of remark after the closing parenthesis.
-    $sentenceEnd = $sentenceAfterWord ? '(?:\)|[a-z]{3,})' : '\)';
-    if (preg_match('/^(.*?' . $sentenceEnd . ')\.\s+((?:The|This|It|I|No|Nothing|Secondary|Not|Only)\b.*)$/s', $label, $m) && $isRemark($m[2])) {
-        $notes[] = trim($m[2]);
-        $label = $m[1];
-    }
-
-    // A trailing clause outside parentheses, cut from the right so that a clause which is itself part of the name survives.
-    for ($guard = 0; $guard < 4; $guard++) {
-        $cut = -1;
-        $depth = 0;
-        for ($i = 0, $n = strlen($label); $i < $n; $i++) {
-            $c = $label[$i];
-            if ($c === '(') $depth++;
-            elseif ($c === ')') $depth = max(0, $depth - 1);
-            elseif ($depth === 0 && ($c === ';' || strncasecmp(substr($label, $i), ', which ', 8) === 0)) $cut = $i;
-        }
-        if ($cut < 0 || !$isRemark(substr($label, $cut))) break;
-        $notes[] = trim(ltrim(substr($label, $cut), ';, '));
-        $label = rtrim(substr($label, 0, $cut));
-    }
-
-    // Remark clauses inside a parenthesis.
-    $label = (string)preg_replace_callback('/\(([^()]*)\)/', static function (array $m) use ($isRemark, &$notes): string {
-        $kept = [];
-        foreach (explode(';', $m[1]) as $clause) {
-            if ($isRemark($clause)) $notes[] = trim($clause);
-            else $kept[] = trim($clause);
-        }
-        $kept = array_values(array_filter($kept, static fn($c) => $c !== ''));
-        return $kept ? '(' . implode('; ', $kept) . ')' : '';
-    }, $label);
-
-    if (!$notes) return ['label' => $original, 'note' => ''];
-    $label = trim((string)preg_replace('/\s+/', ' ', rtrim($label, " .;,")));
-    // "et seq." ends with a period that belongs to it.
-    if (preg_match('/\bet seq$/i', $label)) $label .= '.';
-    if (mb_strlen($label) < 3) return ['label' => $original, 'note' => ''];
-    return ['label' => $label, 'note' => mb_substr(implode(' ', $notes), 0, 500)];
-}
-
-/**
- * A citation range as people and AI prompts should see it, without the model's notes on what it could not retrieve:
- * "Title 13, §1742 to §1764 (Chapter 85, Subchapter 2). I did not retrieve the subchapter's first section, so the start
- * of the range is unconfirmed." shows as "Title 13, §1742 to §1764 (Chapter 85, Subchapter 2)". Display only: the stored
- * range is parsed to build matching rules (regimeParseCitationRange, regimeRuleFromSpan), so it is never rewritten.
- *
- * @return array{text:string,note:string}
- */
-function regimeCleanCitationPrefix(string $raw): array
-{
-    $text = trim((string)preg_replace('/\s+/', ' ', $raw));
-    $notes = [];
-    // "47-04.1-01 to 47-04.1-[last section not retrieved]" is an open-ended range.
-    if (preg_match('/\s+to\s+\S*?\[([^\]]*)\]/', $text, $m) && preg_match(REGIME_LABEL_COMMENTARY, $m[1])) {
-        $notes[] = trim($m[1]);
-        $text = (string)preg_replace('/\s+to\s+\S*?\[[^\]]*\]/', ' et seq.', $text, 1);
-    }
-    $stripped = regimeStripRemarks($text, true);
-    if ($stripped['note'] !== '') {
-        $notes[] = $stripped['note'];
-        $text = $stripped['label'];
-    }
-    if (!$notes) return ['text' => trim((string)preg_replace('/\s+/', ' ', $raw)), 'note' => ''];
-    return ['text' => $text, 'note' => mb_substr(implode(' ', $notes), 0, 500)];
-}
-
 function loadRegimeRegistry(): array
 {
-    // Decoding the registry (~870 KB) costs ~4 ms, and act matching calls this once per citation: a health check of
-    // one state spent seconds here. Reading the file is ~0.04 ms, so the decoded copy is reused only while the text is
-    // byte-for-byte the same; any writer, in this request or another, is seen at once.
-    static $raw = null;
-    static $decoded = [];
     $path = regimeRegistryPath();
     if (!is_file($path)) return [];
-    $text = (string)file_get_contents($path);
-    if ($text !== $raw) {
-        $data = json_decode($text, true);
-        $decoded = is_array($data['jurisdictions'] ?? null) ? $data['jurisdictions'] : [];
-        $raw = $text;
-    }
-    return $decoded;
+    $data = json_decode((string)file_get_contents($path), true);
+    return is_array($data['jurisdictions'] ?? null) ? $data['jurisdictions'] : [];
 }
 
 /**
@@ -215,63 +100,6 @@ function actsReviewSourcesByAct(string $jKey): array
         }
     }
     return $out;
-}
-
-/**
- * What is known about an act without reading any page. Pure.
- * person_confirmed | no_evidence | confirmed (its state was confirmed) | the last blocked result | unchecked
- */
-function regimeActStoredStatus(array $entry, array $node): string
-{
-    if (!empty($node['person_confirmed'])) return 'person_confirmed';
-    if (empty($node['evidence'])) return 'no_evidence';
-    if (!empty($entry['verified'])) return 'confirmed';
-    $last = (string)($entry['ratify_last']['acts'][(string)($node['key'] ?? '')] ?? '');
-    return $last !== '' ? $last : 'unchecked';
-}
-
-/**
- * A state's recorded acts for display beside its sources. Reads the registry and the saved sources only:
- * no page fetches, so it is cheap enough to load with the source list.
- *
- * @return array{verified:bool,label:string,acts:array<int,array<string,mixed>>}
- */
-function regimeActsSummary(string $jKey): array
-{
-    $entry = (array)(loadRegimeRegistry()[$jKey] ?? []);
-    $citing = actsReviewSourcesByAct($jKey);
-    $acts = [];
-    foreach (['regimes' => 'act', 'overlays' => 'overlay'] as $bucket => $kind) {
-        foreach ((array)($entry[$bucket] ?? []) as $node) {
-            if (!is_array($node)) continue;
-            $key = (string)($node['key'] ?? '');
-            $evidence = array_values(array_map(static fn($r): array => [
-                'authority' => (string)($r['authority'] ?? ''),
-                'url' => (string)($r['url'] ?? ''),
-                'quote' => (string)($r['quote'] ?? ''),
-            ], array_filter((array)($node['evidence'] ?? []), 'is_array')));
-            $acts[] = [
-                'key' => $key,
-                'kind' => $kind,
-                'label' => (string)($node['label'] ?? $key),
-                'citation' => regimeCleanCitationPrefix((string)($node['citation_prefix'] ?? ''))['text'],
-                'applies_when' => (string)($node['applies_when'] ?? ''),
-                'confidence' => array_key_exists('bootstrap_confidence', $node) ? (float)$node['bootstrap_confidence'] : null,
-                'sources' => (int)($citing[$key]['any'] ?? 0),
-                'sources_only' => (int)($citing[$key]['only'] ?? 0),
-                'evidence' => $evidence,
-                'has_passage' => (bool)array_filter($evidence, static fn(array $r): bool => trim($r['quote']) !== ''),
-                'status' => regimeActStoredStatus($entry, $node),
-                'person_confirmed' => is_array($node['person_confirmed'] ?? null) ? [
-                    'by' => (string)($node['person_confirmed']['by'] ?? ''),
-                    'on' => (string)($node['person_confirmed']['on'] ?? ''),
-                ] : null,
-                'text_pages' => array_values(array_filter((array)($node['text_pages'] ?? []), 'is_string')),
-                'text_pages_by' => (string)($node['text_pages_by'] ?? ''),
-            ];
-        }
-    }
-    return ['verified' => !empty($entry['verified']), 'label' => (string)($entry['label'] ?? $jKey), 'acts' => $acts];
 }
 
 /** Raised when the targeted search improves, so acts it could not settle are searched again. */
@@ -449,18 +277,6 @@ function regimeSectionInRange(string $section, array $range): bool
     return $value >= (float)($range['min'] ?? 0) && $value <= (float)($range['max'] ?? 0);
 }
 
-/**
- * Whether an act's section numbers can be read in the code a section was cited in. An act that names its code
- * (match.code, a citation_profile code_names label) refuses a section cited in another code: California's
- * Corporations Code numbers sections inside the Civil Code's Davis-Stirling range. A citation naming no code
- * is not refused, as there is nothing to tell the two apart.
- */
-function regimeCodeAdmits(array $regime, string $code): bool
-{
-    $own = trim((string)($regime['match']['code'] ?? ''));
-    return $own === '' || $code === '' || strcasecmp($own, $code) === 0;
-}
-
 function matchDeclaredRegimes(string $jKey, string $citation): array
 {
     return matchRegimesInEntry(loadRegimeRegistry()[$jKey] ?? [], $citation, $jKey);
@@ -482,27 +298,23 @@ function matchRegimesInEntry(array $entry, string $citation, string $jKey = ''):
     $prefixMap = [];
     foreach ($regimes as $regime) {
         foreach ((array)($regime['match']['section_prefixes'] ?? []) as $prefix) {
-            $prefixMap[(string)$prefix][] = $regime;
+            $prefixMap[(string)$prefix] = (string)$regime['key'];
         }
     }
-    uksort($prefixMap, static fn($a, $b) => strlen((string)$b) <=> strlen((string)$a));
+    uksort($prefixMap, static fn($a, $b) => strlen($b) <=> strlen($a));
 
     $hits = [];
-    $codes = citationSectionCodes($citation, $jKey);
     foreach (citationSectionSignature($citation, $jKey) as $section) {
-        $code = $codes[$section] ?? '';
-        foreach ($prefixMap as $prefix => $owners) {
-            if (!str_starts_with($section, (string)$prefix)) continue;
-            $owners = array_filter($owners, static fn(array $r): bool => regimeCodeAdmits($r, $code));
-            if (!$owners) continue;
-            foreach ($owners as $owner) $hits[(string)$owner['key']] = true;
-            break;
+        foreach ($prefixMap as $prefix => $key) {
+            if (str_starts_with($section, $prefix)) {
+                $hits[$key] = true;
+                break;
+            }
         }
 
         // Flat-numbered codes have no shared prefix: California's Davis-Stirling Act spans
         // Civil Code 4000-6150, where 4200 and 6150 have no common leading string.
         foreach ($regimes as $regime) {
-            if (!regimeCodeAdmits($regime, $code)) continue;
             foreach ((array)($regime['match']['section_ranges'] ?? []) as $range) {
                 if (regimeSectionInRange($section, (array)$range)) $hits[(string)$regime['key']] = true;
             }
@@ -714,7 +526,6 @@ function regimeRepairEntry(array $entry, array $stored): array
 
             $label = (string)($act['label'] ?? $key);
             $candidate = regimeRuleFromSpan((string)($act['citation_prefix'] ?? ''));
-            if ($candidate && trim((string)($act['match']['code'] ?? '')) !== '') $candidate = ['code' => (string)$act['match']['code']] + $candidate;
             if (!$candidate || $candidate == array_filter((array)($act['match'] ?? []))) {
                 $unresolved[] = $label . ': its rule does not match its own ' . $missed[0][0] . ' (' . $missed[0][1] . '), and no better rule can be derived from its recorded span.';
                 continue;
@@ -776,56 +587,35 @@ function regimeRepairMatchRules(string $jKey, string $layer, bool $apply): array
 }
 
 /**
- * Records, or withdraws, a person's confirmation of acts in one state's entry. Pure.
+ * Undoes a person's acceptance of a state's acts, leaving the state unconfirmed as it was before.
+ * Only a person's acceptance can be withdrawn; an automatic confirmation rests on its evidence and
+ * is re-checked on its own. The withdrawn acceptance is kept on the entry for the record.
  *
- * A confirmed act needs no proof and cannot hold its state back. Withdrawing one leaves the state
- * unconfirmed until the checks say otherwise, and keeps the withdrawn confirmation on the act.
- *
- * @param string[] $actKeys
- * @return array{entry:array,changed:int}
+ * @return array{ok:bool,message:string}
  */
-function regimeApplyActConfirmation(array $entry, array $actKeys, string $by, bool $withdraw, string $now): array
-{
-    $changed = 0;
-    foreach (['regimes', 'overlays'] as $bucket) {
-        foreach ((array)($entry[$bucket] ?? []) as $i => $node) {
-            if (!is_array($node) || !in_array((string)($node['key'] ?? ''), $actKeys, true)) continue;
-            if ($withdraw) {
-                if (empty($node['person_confirmed'])) continue;
-                $entry[$bucket][$i]['confirmation_withdrawn'][] = (array)$node['person_confirmed'] + ['withdrawn_by' => $by, 'withdrawn_on' => $now];
-                unset($entry[$bucket][$i]['person_confirmed']);
-            } else {
-                if (!empty($node['person_confirmed'])) continue;
-                $entry[$bucket][$i]['person_confirmed'] = ['by' => $by, 'on' => $now];
-            }
-            $changed++;
-        }
-    }
-    if ($changed && $withdraw) {
-        $entry['verified'] = false;
-        unset($entry['verified_by'], $entry['verified_on']);
-    }
-    return ['entry' => $entry, 'changed' => $changed];
-}
-
-/** regimeApplyActConfirmation() on the saved registry, under its lock. @return array{ok:bool,message:string,changed:int} */
-function regimeSaveActConfirmation(string $jKey, array $actKeys, string $by, bool $withdraw): array
+function regimeWithdrawPersonAcceptance(string $jKey, string $who): array
 {
     $path = regimeRegistryPath();
     $lock = @fopen(legalDataLockPath($path), 'c');
     if ($lock) flock($lock, LOCK_EX);
     try {
         $document = json_decode((string)@file_get_contents($path), true);
-        if (!is_array($document['jurisdictions'][$jKey] ?? null)) return ['ok' => false, 'message' => 'No governing acts are recorded for this state.', 'changed' => 0];
-        $result = regimeApplyActConfirmation($document['jurisdictions'][$jKey], $actKeys, $by, $withdraw, date('c'));
-        if (!$result['changed']) {
-            return ['ok' => false, 'message' => $withdraw ? 'You have not confirmed that act, so there is nothing to withdraw.' : 'That act is already confirmed, or is no longer recorded for this state.', 'changed' => 0];
+        $entry = $document['jurisdictions'][$jKey] ?? null;
+        if (!is_array($entry)) return ['ok' => false, 'message' => 'No governing acts are recorded for this state.'];
+        if (!str_starts_with((string)($entry['verified_by'] ?? ''), 'person:')) {
+            return ['ok' => false, 'message' => 'These acts were not accepted by a person, so there is no acceptance to withdraw.'];
         }
-        $document['jurisdictions'][$jKey] = $result['entry'];
-        if (@file_put_contents($path, json_encode($document, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)) === false) {
-            return ['ok' => false, 'message' => 'The change could not be saved.', 'changed' => 0];
-        }
-        return ['ok' => true, 'message' => '', 'changed' => $result['changed']];
+        $entry['acceptance_withdrawn'][] = [
+            'accepted_by' => (string)$entry['verified_by'],
+            'accepted_on' => (string)($entry['verified_on'] ?? ''),
+            'withdrawn_by' => $who,
+            'withdrawn_on' => date('c'),
+        ];
+        unset($entry['verified_by'], $entry['verified_on']);
+        $entry['verified'] = false;
+        $document['jurisdictions'][$jKey] = $entry;
+        file_put_contents($path, json_encode($document, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
+        return ['ok' => true, 'message' => 'Your acceptance was withdrawn. This state\'s acts are unconfirmed again, as they were before you accepted them.'];
     } finally {
         if ($lock) {
             flock($lock, LOCK_UN);
@@ -873,17 +663,6 @@ function regimeBuildActNode(array $input, array $entry, string $who, string $now
     }
 
     $existing = array_merge(is_array($entry['regimes'] ?? null) ? $entry['regimes'] : [], is_array($entry['overlays'] ?? null) ? $entry['overlays'] : []);
-    // A start that is the beginning of another act's own start would file that act's sections here too ("1" for
-    // Massachusetts's chapter 157B also matches 183A, 180 and every other chapter beginning with 1).
-    foreach ((array)($match['section_prefixes'] ?? []) as $mine) {
-        foreach ($existing as $node) {
-            foreach ((array)($node['match']['section_prefixes'] ?? []) as $theirs) {
-                if ((string)$theirs !== (string)$mine && str_starts_with((string)$theirs, (string)$mine)) {
-                    return ['ok' => false, 'message' => 'The start "' . $mine . '" would also match sections of the ' . (string)($node['label'] ?? $node['key'] ?? 'act') . ', whose sections start "' . $theirs . '". Use a longer start that only this act\'s sections begin with.'];
-                }
-            }
-        }
-    }
     $normalized = static function (array $m): string {
         foreach ($m as &$list) if (is_array($list) && array_is_list($list) && !is_array($list[0] ?? null)) sort($list);
         unset($list);
@@ -934,14 +713,11 @@ function regimeAddAct(string $jKey, array $input, string $who): array
         $built = regimeBuildActNode($input, $entry, $who, date('c'));
         if (empty($built['ok'])) return ['ok' => false, 'message' => (string)$built['message']];
         $entry[$built['bucket']][] = $built['node'];
-        // The state is confirmed only while every act is, and this one is not yet.
-        $entry['verified'] = false;
-        unset($entry['verified_by'], $entry['verified_on']);
         $document['jurisdictions'][$jKey] = $entry;
         if (@file_put_contents($path, json_encode($document, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)) === false) {
             return ['ok' => false, 'message' => 'The act could not be saved.'];
         }
-        return ['ok' => true, 'message' => 'Added "' . $built['node']['label'] . '". It has no passage on file yet showing which associations it governs; citations to it are now recognised. It is unconfirmed until you confirm it or a passage is found.'];
+        return ['ok' => true, 'message' => 'Added "' . $built['node']['label'] . '". It has no passage on file yet showing which associations it governs; citations to it are now recognised.'];
     } finally {
         if ($lock) {
             flock($lock, LOCK_UN);
@@ -993,7 +769,7 @@ function regimeTextPages(string $jKey): array
  * @param string[] $urls
  * @return array{ok:bool,message:string}
  */
-function regimeSetTextPages(string $jKey, string $actKey, array $urls, string $by, bool $probed = false, int $finder = 0): array
+function regimeSetTextPages(string $jKey, string $actKey, array $urls, string $by, bool $probed = false): array
 {
     $path = regimeRegistryPath();
     $lock = @fopen(legalDataLockPath($path), 'c');
@@ -1014,7 +790,6 @@ function regimeSetTextPages(string $jKey, string $actKey, array $urls, string $b
                     unset($ref['text_pages'], $ref['text_pages_by'], $ref['text_pages_on']);
                 }
                 if ($by === 'auto') $ref['text_pages_searched_on'] = date('c');
-                if ($by === 'auto' && $finder > 0) $ref['text_pages_finder'] = $finder;
                 if ($by === 'auto' && $probed) $ref['text_pages_probed_on'] = date('c');
                 unset($ref);
                 if (@file_put_contents($path, json_encode($document, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)) === false) return ['ok' => false, 'message' => 'The pages could not be saved.'];
@@ -1675,9 +1450,6 @@ function regimeRegistryProblems(): array
         foreach ((array)($rawProfile['code_names'] ?? []) as $label => $pattern) {
             if (!isset($profile['code_names'][(string)$label])) $errors[] = "$where citation_profile code_names '$label' is not a valid regular expression";
         }
-        if (!empty($rawProfile['chapter_scoped']) && !$profile['chapter_scoped']) {
-            $errors[] = "$where citation_profile chapter_scoped needs a 'code' and a valid 'url_pattern' regular expression";
-        }
 
         $path = $base . '/jurisdictions/' . $jKey . '/rules.json';
         $corpusSections = [];
@@ -1698,18 +1470,7 @@ function regimeRegistryProblems(): array
         $seenPrefixes = [];
         $prefixHits = [];
         $regimes = is_array($entry['regimes'] ?? null) ? $entry['regimes'] : [];
-        if (!$regimes) $errors[] = "$where declares no regimes" . (!empty($entry['overlays']) ? ' (only additional acts)' : '');
-
-        $regimeKeys = array_flip(array_map(static fn($r): string => (string)($r['key'] ?? ''), array_filter($regimes, 'is_array')));
-        foreach ((array)($entry['section_parallels'] ?? []) as $n => $group) {
-            $acts = (array)($group['acts'] ?? []);
-            if (count($acts) < 2) $errors[] = "$where section_parallels[$n] names fewer than two acts";
-            foreach ($acts as $act => $spec) {
-                if (!isset($regimeKeys[(string)$act])) $errors[] = "$where section_parallels[$n] names '$act', which is not a recorded act";
-                if (!is_int($spec) && !(is_string($spec) && $spec !== '')) $errors[] = "$where section_parallels[$n] entry for '$act' is neither a number offset nor a section prefix";
-            }
-            if (count(array_unique(array_map('gettype', $acts))) > 1) $errors[] = "$where section_parallels[$n] mixes number offsets and section prefixes";
-        }
+        if (!$regimes) $errors[] = "$where declares no regimes";
 
         foreach ($regimes as $regime) {
             $key = (string)($regime['key'] ?? '');
@@ -1742,10 +1503,6 @@ function regimeRegistryProblems(): array
             }
             if ($actIds && citationNormalizeProfile((array)($entry['citation_profile'] ?? []))['act_prefix'] === '') {
                 $errors[] = "$where/$key matches by acts, but the state's citation_profile has no usable act_prefix to read them with";
-            }
-            $actCode = trim((string)($regime['match']['code'] ?? ''));
-            if ($actCode !== '' && !isset($profile['code_names'][$actCode])) {
-                $errors[] = "$where/$key match code '$actCode' is not one of the state's citation_profile code_names";
             }
             foreach ($patterns as $pattern) {
                 if (@preg_match('/' . str_replace('/', '\/', (string)$pattern) . '/iu', '') === false) $errors[] = "$where/$key citation_pattern '$pattern' is not a valid regular expression";
@@ -1896,11 +1653,6 @@ function regimeAutoRatifyAssessment(string $jKey, array $entry): array
 
     foreach ($claims as $claim) {
         $node = (array)$claim['node'];
-        // A person's decision about an act stands in for its proof, so the act is neither re-checked nor blocking.
-        if (!empty($node['person_confirmed'])) {
-            $claimResults[(string)($node['key'] ?? '')] = ['status' => 'person_confirmed', 'plain' => []];
-            continue;
-        }
         $evidence = (array)($node['evidence'] ?? []);
         $name = trim((string)($node['label'] ?? '')) !== ''
             ? trim((string)$node['label'])
@@ -2048,9 +1800,8 @@ function regimeFindingMatchesNode(array $finding, array $node, string $bucket): 
 
     if ($type !== '' && $type === strtolower(trim((string)($node['key'] ?? '')))) return true;
 
-    // Cleaned both sides: a name the model padded with remarks and the same name without them are one act.
-    $actName = regimeNormalizeForQuote(regimeCleanActLabel((string)($finding['act_name'] ?? ''))['label']);
-    return $actName !== '' && $actName === regimeNormalizeForQuote(regimeCleanActLabel((string)($node['label'] ?? ''))['label']);
+    $actName = regimeNormalizeForQuote((string)($finding['act_name'] ?? ''));
+    return $actName !== '' && $actName === regimeNormalizeForQuote((string)($node['label'] ?? ''));
 }
 
 /**
