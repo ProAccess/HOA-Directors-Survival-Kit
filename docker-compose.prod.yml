@@ -8,6 +8,8 @@
 # - Bind-mounts the live repo root (same path deploy.sh rsyncs into) instead of
 #   baking code into the image, so the existing rsync deploy workflow is unchanged;
 #   this image only replaces what runs PHP/Apache/R, not how code gets onto the box.
+# - Runtime data (userfiles, publications, authorfiles) is mounted from
+#   HOAKIT_DATA_ROOT (default /srv/hoakit-data), outside the deployed code tree.
 #
 # Usage on the VPS (from /var/www/html):
 #   docker compose -f docker-compose.prod.yml build
@@ -42,6 +44,26 @@ services:
       AI_TIMEOUT_SECS: ${AI_TIMEOUT_SECS:-45}
     volumes:
       - ./:/var/www/html
+      # Runtime data lives outside the code tree, in HOAKIT_DATA_ROOT, so a code deploy
+      # can never reach it (moved there once by `./deploy.sh --relocate-data`). Mounted at
+      # the same container paths, so app paths and URLs are unchanged. create_host_path:
+      # false makes the container refuse to start if a data folder is missing, rather
+      # than start against an empty folder.
+      - type: bind
+        source: ${HOAKIT_DATA_ROOT:-/srv/hoakit-data}/userfiles
+        target: /var/www/html/docs_factory/userfiles
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${HOAKIT_DATA_ROOT:-/srv/hoakit-data}/publications
+        target: /var/www/html/docs_factory/publications
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${HOAKIT_DATA_ROOT:-/srv/hoakit-data}/authorfiles
+        target: /var/www/html/docs_factory/authorfiles
+        bind:
+          create_host_path: false
     healthcheck:
       test: [ "CMD", "curl", "-fsS", "http://127.0.0.1/index.php" ]
       interval: 30s

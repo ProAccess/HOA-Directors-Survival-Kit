@@ -4,7 +4,7 @@
 
 # and must remain web-accessible — do not blanket-deny this directory.
 
-<FilesMatch "^(build_ca_rewrite_evidence_bundle|composition_selftest|import_priority1_queue_to_rules|report_source_research_progress|test_governing_extraction|validate_ai_research_output_csv|verify_ca_source_access|verify_jurisdiction_source_access)\.php$">
+<FilesMatch "^(build_ca_rewrite_evidence_bundle|composition_selftest|import_priority1_queue_to_rules|report_source_research_progress|submit_template_cli|test_governing_extraction|validate_ai_research_output_csv|verify_ca_source_access|verify_jurisdiction_source_access)\.php$">
 
     <IfModule mod_authz_core.c>
         Require all denied

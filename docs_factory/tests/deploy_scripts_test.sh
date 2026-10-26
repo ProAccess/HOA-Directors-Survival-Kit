@@ -1,0 +1,195 @@
+#!/usr/bin/env bash
+# Exercises deploy.sh and deploy-template.sh against a sandbox "server" on this machine.
+# Fake ssh runs the remote commands locally; fake docker, mysqldump and curl record
+# their calls. Nothing touches the network, a real server, or a real database.
+#
+#   bash docs_factory/tests/deploy_scripts_test.sh
+set -euo pipefail
+
+REPO="$(cd "$(dirname "$0")/../.." && pwd)"
+SANDBOX="$(mktemp -d)"
+trap 'rm -rf "$SANDBOX"' EXIT
+pass=0
+ok() { echo "PASS $1"; pass=$((pass + 1)); }
+fail() { echo "FAIL $1" >&2; exit 1; }
+check() { if eval "$1"; then ok "$2"; else fail "$2"; fi; }
+
+LOCAL="$SANDBOX/local"
+SERVER="$SANDBOX/server"
+CODE="$SERVER/www"
+DATA="$SERVER/data"
+BACKUPS="$SERVER/backups"
+FAKE="$SANDBOX/bin"
+export FAKE_LOG="$SANDBOX/calls.log" FAKE_STATE="$SANDBOX/state" FAKE_DATA="$DATA"
+mkdir -p "$FAKE" "$FAKE_STATE"
+touch "$FAKE_LOG"
+
+# --- Local repository: the real scripts plus a small code tree -----------------------
+mkdir -p "$LOCAL/scripts" "$LOCAL/pages" "$LOCAL/docs_factory/userfiles/local-assoc" \
+    "$LOCAL/docs_factory/authorfiles/1/templates/Guide/1_Guide"
+cp "$REPO/deploy.sh" "$REPO/deploy-template.sh" "$REPO/deploy-exclude.txt" "$REPO/docker-compose.prod.yml" "$LOCAL/"
+cp "$REPO"/scripts/*.sh "$LOCAL/scripts/"
+echo "v2" > "$LOCAL/pages/app.php"
+echo "new" > "$LOCAL/pages/new.php"
+echo "local only" > "$LOCAL/docs_factory/userfiles/local-assoc/doc.md"
+GUIDE="$LOCAL/docs_factory/authorfiles/1/templates/Guide"
+echo '{"template_id":"guide"}' > "$GUIDE/_publications.json"
+echo "# Guide" > "$GUIDE/Guide.md"
+echo "local package" > "$GUIDE/1_Guide/stale.txt"
+echo "zip" > "$GUIDE/1_Guide.zip"
+
+# --- Server: code tree with runtime data still inside it ------------------------------
+mkdir -p "$CODE/pages" "$CODE/docs_factory/userfiles/assoc9" \
+    "$CODE/docs_factory/publications/authors/2/templates/Other" \
+    "$CODE/docs_factory/authorfiles/1/templates/Guide/1_Guide" "$CODE/docs_factory/authorfiles/2"
+echo "v1" > "$CODE/pages/app.php"
+echo "stray" > "$CODE/pages/stray.php"
+# rsync compares size and time; make the old server copy clearly older
+touch -t 202001010000 "$CODE/pages/app.php"
+echo "member document" > "$CODE/docs_factory/userfiles/assoc9/doc.md"
+echo "other author" > "$CODE/docs_factory/publications/authors/2/templates/Other/Other.md"
+echo "author 2 profile" > "$CODE/docs_factory/authorfiles/2/profile.json"
+echo "edited on server" > "$CODE/docs_factory/authorfiles/1/templates/Guide/server-only.md"
+echo "server package" > "$CODE/docs_factory/authorfiles/1/templates/Guide/1_Guide/keep.txt"
+cat > "$CODE/.env" <<'ENV'
+DB_HOST=127.0.0.1
+DB_NAME=hoa_kit
+DB_USER=hoa_user
+DB_PASSWORD=p"w\d#1
+ENV
+
+# --- Fake tools ------------------------------------------------------------------------
+cat > "$FAKE/ssh" <<'SH'
+#!/bin/bash
+while [[ "$1" == -* ]]; do shift; done
+shift # host
+echo "ssh: $*" >> "$FAKE_LOG"
+exec bash -c "$*"
+SH
+cat > "$FAKE/docker" <<'SH'
+#!/bin/bash
+echo "docker: $*" >> "$FAKE_LOG"
+args="$*"
+case "$args" in
+    *" up -d"*) touch "$FAKE_STATE/mounted" ;;
+    *" stop web"*) rm -f "$FAKE_STATE/mounted" ;;
+    *"exec -T web test -f /var/www/html/docs_factory/"*)
+        [[ -f "$FAKE_STATE/mounted" ]] || exit 1
+        test -f "$FAKE_DATA/${args##*/var/www/html/docs_factory/}" ;;
+    *"ps --status running --services"*) [[ -n "${FAKE_NOT_RUNNING:-}" ]] || echo web ;;
+    *"migrate.php apply"*)
+        [[ -z "${FAKE_MIGRATE_FAIL:-}" ]] || exit 1
+        echo "All pending migrations applied." ;;
+    *submit_template_cli.php*) echo "Template submitted (fake)." ;;
+esac
+SH
+cat > "$FAKE/mysqldump" <<'SH'
+#!/bin/bash
+for arg in "$@"; do
+    case "$arg" in --defaults-extra-file=*) options="${arg#*=}" ;; esac
+done
+echo "mysqldump: $*" >> "$FAKE_LOG"
+cp "$options" "$FAKE_STATE/last_options"
+[[ -z "${FAKE_DUMP_FAIL:-}" ]] || exit 2
+echo "-- dump of ${*: -1}"
+SH
+printf '#!/bin/bash\necho "curl: $*" >> "$FAKE_LOG"\n' > "$FAKE/curl"
+chmod +x "$FAKE"/*
+
+export PATH="$FAKE:$PATH" DEPLOY_SSH="$FAKE/ssh" DEPLOY_HOST="fakehost" DEPLOY_PATH="$CODE" \
+    HOAKIT_DATA_ROOT="$DATA" HOAKIT_BACKUP_ROOT="$BACKUPS" HOAKIT_BACKUP_KEEP=2 HOAKIT_WEB_OWNER="$(id -u):$(id -g)"
+
+tree_state() { (cd "$SERVER" && find . -type f -print0 | sort -z | xargs -0 cksum); }
+inode() { ls -i "$1" | awk '{print $1}'; }
+snapshots() { ls -1d "$BACKUPS"/*/ 2>/dev/null | wc -l | tr -d ' '; }
+newest_snapshot() { ls -1d "$BACKUPS"/*/ | sort | tail -n 1; }
+
+echo "A: preview and guardrails"
+before=$(tree_state)
+out=$("$LOCAL/deploy.sh" --dry-run)
+check '[[ "$(tree_state)" == "$before" ]]' 'dry run changes nothing on the server'
+check 'grep -q "pages/stray.php" <<<"$out"' 'dry run lists files that would be deleted'
+check '! grep -q "assoc9\|authors/2" <<<"$out"' 'dry run never plans to delete runtime data'
+sed -i.bak '/^docs_factory\/publications\/$/d' "$LOCAL/deploy-exclude.txt"
+if out=$("$LOCAL/deploy.sh" --live --yes 2>&1); then fail 'live deploy refused without data excludes'; fi
+check 'grep -q "docs_factory/publications/" <<<"$out" && [[ "$(tree_state)" == "$before" ]]' 'live deploy refused when a data folder is not excluded'
+mv "$LOCAL/deploy-exclude.txt.bak" "$LOCAL/deploy-exclude.txt"
+if echo no | "$LOCAL/deploy.sh" --live >/dev/null 2>&1; then fail 'declined confirmation cancels deploy'; fi
+check '[[ "$(tree_state)" == "$before" ]]' 'declining the confirmation changes nothing'
+
+echo
+echo "B: live deploy"
+"$LOCAL/deploy.sh" --live --yes > "$SANDBOX/out1" 2>&1
+check '[[ "$(cat "$CODE/pages/app.php")" == v2 && -f "$CODE/pages/new.php" && ! -e "$CODE/pages/stray.php" ]]' 'code is synced and stray code removed'
+check '[[ "$(cat "$CODE/docs_factory/userfiles/assoc9/doc.md")" == "member document" ]]' 'member documents untouched'
+check '[[ -f "$CODE/docs_factory/publications/authors/2/templates/Other/Other.md" && -f "$CODE/docs_factory/authorfiles/2/profile.json" ]]' 'other authors'"'"' publications and files untouched'
+check '[[ ! -e "$CODE/docs_factory/userfiles/local-assoc" ]]' 'local runtime data never reaches the server'
+snap1=$(newest_snapshot)
+check '[[ -f "$snap1/COMPLETE" && -f "$snap1/data/userfiles/assoc9/doc.md" && -f "$snap1/data/publications/authors/2/templates/Other/Other.md" ]]' 'backup snapshot holds the server data'
+check 'gunzip -c "$snap1/database.sql.gz" | grep -q "dump of hoa_kit"' 'backup snapshot holds the database dump'
+expected_password='password="p"w\\d#1"'   # backslash doubled for the MySQL options file
+check 'grep -qxF "$expected_password" "$FAKE_STATE/last_options" && grep -qxF "user=\"hoa_user\"" "$FAKE_STATE/last_options"' 'database credentials are passed in a private options file'
+check '! grep -qF "p\"w" "$FAKE_LOG"' 'database password never appears on a command line'
+check 'grep -q "exec -T web php migrate.php apply" "$FAKE_LOG" && grep -q "curl: .*127.0.0.1/index.php" "$FAKE_LOG"' 'migrations applied and site checked'
+check 'grep -q "Deploy complete" "$SANDBOX/out1"' 'deploy reports completion'
+
+sleep 1
+"$LOCAL/deploy.sh" --live --yes >/dev/null 2>&1
+snap2=$(newest_snapshot)
+check '[[ "$snap2" != "$snap1" && $(inode "$snap1/data/userfiles/assoc9/doc.md") == $(inode "$snap2/data/userfiles/assoc9/doc.md") ]]' 'unchanged files are hard-linked between snapshots'
+sleep 1
+"$LOCAL/deploy.sh" --live --yes >/dev/null 2>&1
+check '[[ $(snapshots) == 2 && ! -d "$snap1" ]]' 'only the newest snapshots are kept'
+
+echo
+echo "C: failures stop safely"
+echo "v3" > "$LOCAL/pages/app.php"
+count=$(snapshots)
+if FAKE_DUMP_FAIL=1 "$LOCAL/deploy.sh" --live --yes >/dev/null 2>&1; then fail 'failed backup stops the deploy'; fi
+check '[[ "$(cat "$CODE/pages/app.php")" == v2 && $(snapshots) == "$count" && -f "$(newest_snapshot)/COMPLETE" ]]' 'failed backup stops the deploy, keeps earlier backups, leaves no partial snapshot'
+if FAKE_MIGRATE_FAIL=1 "$LOCAL/deploy.sh" --live --yes >/dev/null 2>&1; then fail 'failed migration is reported'; fi
+check '[[ "$(cat "$CODE/pages/app.php")" == v3 ]]' 'failed migration exits with an error after syncing code'
+echo "version 4" > "$LOCAL/pages/app.php"
+if FAKE_NOT_RUNNING=1 "$LOCAL/deploy.sh" --live --yes > "$SANDBOX/out8" 2>&1; then fail 'stopped app is reported'; fi
+check 'grep -q "container is not running" "$SANDBOX/out8" && [[ "$(cat "$CODE/pages/app.php")" == "version 4" ]]' 'stopped app container is reported instead of a migration error'
+
+echo
+echo "D: one-time data relocation"
+mkdir -p "$DATA/publications"
+stops=$(grep -c "stop web" "$FAKE_LOG" || true)
+if "$LOCAL/deploy.sh" --relocate-data --yes > "$SANDBOX/out2" 2>&1; then fail 'relocation refuses data in both places'; fi
+check 'grep -q "Both" "$SANDBOX/out2" && [[ $(grep -c "stop web" "$FAKE_LOG" || true) == "$stops" && -f "$CODE/docs_factory/userfiles/assoc9/doc.md" ]]' 'relocation stops before any change when data exists in both places'
+rmdir "$DATA/publications"
+"$LOCAL/deploy.sh" --relocate-data --yes > "$SANDBOX/out3" 2>&1
+check '[[ -f "$DATA/userfiles/assoc9/doc.md" && -f "$DATA/publications/authors/2/templates/Other/Other.md" && -f "$DATA/authorfiles/2/profile.json" ]]' 'runtime data moved to the data root'
+check '[[ -d "$CODE/docs_factory/userfiles" && -z "$(ls -A "$CODE/docs_factory/userfiles")" ]]' 'empty mount points remain in the code tree'
+check 'grep -q "mounted from $DATA/publications" "$SANDBOX/out3" && [[ -z "$(find "$DATA" -name ".hoakit-mount-check-*")" ]]' 'container sees each mounted folder; check markers removed'
+check '[[ -f "$(newest_snapshot)/data/userfiles/assoc9/doc.md" ]]' 'relocation is preceded by a backup'
+"$LOCAL/deploy.sh" --relocate-data --yes > "$SANDBOX/out4" 2>&1
+check 'grep -q "already in" "$SANDBOX/out4"' 'relocation is safe to re-run'
+"$LOCAL/deploy.sh" --live --yes > "$SANDBOX/out5" 2>&1
+check 'grep -q "copied from $DATA/userfiles" "$SANDBOX/out5" && [[ -f "$DATA/userfiles/assoc9/doc.md" ]]' 'later deploys back up and leave the relocated data alone'
+
+echo
+echo "E: template promotion"
+before=$(tree_state)
+out=$("$LOCAL/deploy-template.sh" Guide --dry-run)
+check '[[ "$(tree_state)" == "$before" ]] && grep -q "server-only.md" <<<"$out"' 'template dry run changes nothing and lists deletions'
+"$LOCAL/deploy-template.sh" Guide --yes > "$SANDBOX/out6" 2>&1
+TPL="$DATA/authorfiles/1/templates/Guide"
+check '[[ -f "$TPL/Guide.md" && ! -e "$TPL/server-only.md" ]]' 'template folder mirrors the local source'
+check '[[ -f "$TPL/1_Guide/keep.txt" && ! -e "$TPL/1_Guide/stale.txt" && ! -e "$TPL/1_Guide.zip" ]]' 'package folder and ZIP are not synced'
+check '[[ -f "$DATA/authorfiles/2/profile.json" && -f "$DATA/publications/authors/2/templates/Other/Other.md" ]]' 'other authors untouched by template promotion'
+check 'grep -q "exec -T -u www-data web php docs_factory/utilities/submit_template_cli.php --author 1 --template Guide" "$FAKE_LOG"' 'server packages and submits as www-data'
+check 'ls -1d "$BACKUPS"/*pre-template-Guide* >/dev/null 2>&1' 'template promotion is preceded by a backup'
+calls=$(grep -c submit_template_cli "$FAKE_LOG")
+echo "edited guide" >> "$GUIDE/Guide.md"
+"$LOCAL/deploy-template.sh" Guide --source-only --yes > "$SANDBOX/out7" 2>&1
+check 'grep -q "edited guide" "$TPL/Guide.md" && [[ $(grep -c submit_template_cli "$FAKE_LOG") == "$calls" ]]' 'source-only sync updates files without catalog submission'
+if "$LOCAL/deploy-template.sh" ../Guide --yes >/dev/null 2>&1; then fail 'unsafe template name rejected'; fi
+ok 'unsafe template name rejected'
+if "$LOCAL/deploy-template.sh" Missing --yes >/dev/null 2>&1; then fail 'missing template rejected'; fi
+ok 'missing template rejected'
+
+echo
+echo "$pass passed"

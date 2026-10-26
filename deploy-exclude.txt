@@ -28,22 +28,22 @@ vendor/
 # Local/container tooling not needed in web root deploy
 docker-compose.yml
 
-# Runtime data on VPS (must be preserved)
+# Runtime data on VPS (must be preserved). deploy.sh refuses to run unless all three
+# runtime data folders below are listed. Once `./deploy.sh --relocate-data` has run,
+# this data lives in /srv/hoakit-data, outside the synced folder; these excludes keep
+# the empty mount points in place as a second safeguard.
 docs_factory/userfiles/
 docs_factory/publications/
 
 # For development only
 Construction_Notes/
 
-# Author runtime content can be server-specific (profiles, generated assets).
-# Keep excluded in the main sync to avoid accidental deletion of server-side author data.
-# If you need canonical author seed content (author 1), run a second targeted sync.
-# NOTE (2026-08-20): author 1's HOA_Directors_Survival_Kit template is now also the
-# single source of truth for the Authors Guide and Administrators Guide (chapters
-# live directly under its sections/admin, sections/author, appendices, and
-# reference-rollout folders -- there is no separate Documentation/ copy anymore).
-# Editing a guide chapter now requires that same second targeted sync to reach a
-# deployed VPS, exactly like any other author-1 template change.
+# Author working copies (profiles, cover templates, legal packages, templates) are
+# server data too. Never sync this folder wholesale: promote one template at a time
+# with ./deploy-template.sh <TemplateFolder>, which syncs only that template's source
+# and submits it to the catalog. Internal templates that must stay out of the catalog,
+# such as author 1's HOA_Directors_Survival_Kit (the Authors and Administrators
+# Guides), use ./deploy-template.sh <TemplateFolder> --source-only.
 docs_factory/authorfiles/
 
 # Misc transient backups/temp

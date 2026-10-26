@@ -33,11 +33,9 @@ file_put_contents($root . '/Binder/Cover_Inserts_YAML.yaml', $yaml);
 file_put_contents($root . '/Binder/Spine_YAML.yaml', "title: Spine\n");
 file_put_contents($root . '/Binder/Binder_YAML.yaml', "title: Wrong metadata\ndescription: ''\n");
 
-// Load only the catalog metadata functions, without the database/HTTP dispatcher.
-$catalog = file_get_contents(dirname(__DIR__) . '/utilities/publish_to_catalog.php');
-$start = strpos($catalog, 'function parseYamlMetadata(');
-$end = strpos($catalog, 'function publishToCatalogShouldSkipEntry(', $start);
-eval(substr($catalog, $start, $end - $start));
+// Catalog metadata functions (no database or HTTP dispatcher is involved)
+require_once dirname(__DIR__) . '/utilities/catalog_submission.php';
+$catalog = file_get_contents(dirname(__DIR__) . '/utilities/catalog_submission.php');
 try {
     $result = packageTemplateForPublication('1', 'Binder', 'Cover Inserts.md');
     checkPackage($result['success'], 'manifest-based template packages successfully');
@@ -97,7 +95,7 @@ try {
         }
     }
     checkPackage(str_contains($catalog, 'getPublicationYamlPath($destPath, $publication)'), 'catalog reads each manifest publication YAML after copying');
-    checkPackage(strpos($catalog, 'requirePackagedPublicationsManifest($sourcePath)') < strpos($catalog, 'if (is_dir($destPath))'), 'catalog validates package before replacing existing template');
+    checkPackage(strpos($catalog, 'requirePackagedPublicationsManifest($sourcePath)') < strpos($catalog, 'deleteDirectoryRecursive($destPath)'), 'catalog validates package before replacing existing template');
 } finally {
     // Delete only the unique temporary fixture created by this test.
     $iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::CHILD_FIRST);

@@ -51,8 +51,14 @@ one-word command:
 ```
 
 This copies the app's code onto the server. It does **not** touch anything member
-associations have already saved (documents, profiles) — those are protected and never
-overwritten.
+associations have already saved (documents, profiles) — those are kept in a separate
+folder on the server that code updates can't reach.
+
+On a brand-new server, the first run ends with a message that the app isn't running yet.
+That's expected; continue with the next steps. Your technical contact follows the
+"Day-One Setup" steps in the
+[Server Deployment Technical Reference](Server_Deployment_Technical_Reference.md), which
+also create that separate data folder.
 
 ### Step 3: Provide the secret settings file
 
@@ -115,8 +121,31 @@ first. If it looks right, run the real update:
 ./deploy.sh --live
 ```
 
-That's it for most updates — the app picks up the new files automatically within a
-few seconds; nothing else needs to run.
+It lists any files on the server that will be deleted and asks you to type `yes` before
+it changes anything. It then:
+
+1. saves a backup of members' files and the database on the server;
+2. copies the new code;
+3. applies any database changes the new code needs;
+4. checks that the website responds.
+
+If the backup fails, nothing else happens and nothing on the server changes. Send the
+message to your technical contact.
+
+### Publishing an updated template
+
+When a template (for example, the Directors Handbook) has been updated on a developer's
+computer, publish it to members with:
+
+```bash
+./deploy-template.sh Directors_Handbook
+```
+
+This saves a backup, copies only that template's files, and adds the new version to the
+template menu members see. Other templates, other authors' work, and members' documents
+are not touched. The Authors and Administrators Guides are internal and never go in that
+menu; your technical contact updates them with `--source-only` added to the end of the
+command.
 
 ### When you're told to "rebuild" (rare)
 
@@ -138,19 +167,22 @@ cd /var/www/html
 docker compose -f docker-compose.prod.yml restart
 ```
 
-## Backups (Ask Your Technical Contact to Confirm These Are Scheduled)
+## Backups
 
-Two things need regular backup, separately from each other:
+**Automatic, before every update.** Each code or template update first saves a backup on
+the server, in the `/srv/hoakit-backups/` folder. The 10 most recent are kept. Restoring
+one is a job for your technical contact.
 
-1. **The database** — every association's saved records. Ask for a nightly backup
-   (a "dump") to be saved somewhere other than the server itself.
-2. **Member files** — uploaded documents and generated PDFs/Word files, found in three
-   folders: `docs_factory/userfiles/`, `docs_factory/authorfiles/`, and
-   `docs_factory/gendocs/`. These should also be backed up on a schedule, separate from
-   the app's code (they are not part of the code and are not restored by `deploy.sh`).
+**Still needed: a nightly copy kept somewhere else.** Those automatic backups are on the
+same server, so they won't survive the server itself failing. Ask your technical contact
+to schedule a nightly copy of these, saved somewhere other than the server:
 
-As of this writing, these backups are a recommendation, not yet an automatic, scheduled
-task — confirm with your technical contact whether this has been set up.
+1. **The database** — every association's saved records.
+2. **Member files** — uploaded documents, generated PDF and Word files, and the template
+   menu, all in the `/srv/hoakit-data/` folder on the server.
+
+As of this writing, the nightly off-server copy is a recommendation, not yet an automatic,
+scheduled task — confirm with your technical contact whether it has been set up.
 
 ## If Something Goes Wrong
 
@@ -177,8 +209,13 @@ This is usually a permissions problem with the member-file folders mentioned in
 yourself:
 
 ```bash
-ls -la /var/www/html/docs_factory/userfiles /var/www/html/docs_factory/authorfiles /var/www/html/docs_factory/gendocs
+ls -la /srv/hoakit-data /var/www/html/docs_factory/gendocs
 ```
+
+**The app won't start after a restart, mentioning "bind source path does not exist."**
+One of the member-file folders in `/srv/hoakit-data/` is missing. Don't create it by
+hand — an empty folder would hide the real data. Send the message to your technical
+contact; the latest backup can restore it.
 
 ## Not Yet Set Up (Know Before You Need It)
 

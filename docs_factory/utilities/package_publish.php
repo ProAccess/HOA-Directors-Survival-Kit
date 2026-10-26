@@ -175,15 +175,17 @@ function copyDirectoryRecursive($src, $dst, $replaceExisting = false)
  * @param string $author_id - Author ID for package folder naming
  * @param string $template_folder - Template folder name 
  * @param string $markdown_file - Main markdown file path
+ * @param string|null $templates_base_path - Author templates folder; defaults to the session's
+ *                                           author-mode path (the CLI passes it explicitly)
  * @return array - Success status and package info
  */
-function packageTemplateForPublication($author_id, $template_folder, $markdown_file)
+function packageTemplateForPublication($author_id, $template_folder, $markdown_file, ?string $templates_base_path = null)
 {
     try {
         global $publish_config;
 
         // Determine base paths
-        $authorfiles_base = getFileOperationBasePath($author_id);
+        $authorfiles_base = $templates_base_path ?? getFileOperationBasePath($author_id);
         $template_path = $authorfiles_base . $template_folder;
 
         $packagingRules = $publish_config['packaging_rules'] ?? [];

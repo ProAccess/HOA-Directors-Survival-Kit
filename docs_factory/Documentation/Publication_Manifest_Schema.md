@@ -43,16 +43,14 @@ file uses the same stem. Packaging and catalog submission therefore require:
 
 **Deployment:** migrations `0002_add_publication_catalog_identity.sql` and
 `0003_backfill_publication_catalog_identity.sql` add the identity columns and
-fill them in for the Directors Handbook and Binder entries. Apply them on each
-environment immediately after syncing this code; until then, Create Documents
-cannot query the new columns. On the VPS:
+fill them in for the Directors Handbook and Binder entries. `./deploy.sh --live`
+applies pending migrations right after syncing code, so new code and the schema
+it needs arrive together (applied to the VPS on 2026-10-26).
 
-```bash
-docker compose -f docker-compose.prod.yml exec web php migrate.php apply
-```
-
-Afterwards, any catalog row that still has no `pub_template_folder` is not
-listed in Create Documents; resubmit its template to give it an identity.
+Any catalog row that still has no `pub_template_folder` is not listed in Create
+Documents; resubmit its template, for example with
+`./deploy-template.sh <TemplateFolder>` (see the Server Deployment Technical
+Reference, "Promoting Templates").
 
 Both steps reject missing manifests, invalid mappings, missing publication
 files, and file paths outside the template folder. Catalog submission validates

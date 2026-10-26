@@ -1,5 +1,13 @@
 # Deployment Guide
 
+> **Superseded — not maintained.** The current deployment documentation is the
+> Administrators Guide chapter
+> `docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/sections/admin/Server_Deployment_Technical_Reference.md`
+> (engineering) and its companion `Server_Deployment_Guide.md` (step by step). This
+> file predates the move of runtime data to `/srv/hoakit-data/`, automatic pre-deploy
+> backups, and `deploy-template.sh`; its author-files sync instructions are unsafe on
+> an established server.
+
 Current, authoritative **engineering** reference for deploying and administering the HOA
 Directors' Survival Kit on a production server. This is a plain reference, not a change
 log — update it in place as the setup evolves rather than appending dated notes.

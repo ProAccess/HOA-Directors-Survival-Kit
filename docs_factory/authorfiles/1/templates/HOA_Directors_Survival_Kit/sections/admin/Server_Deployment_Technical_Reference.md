@@ -35,6 +35,23 @@ Why this shape, specifically:
   `deploy.sh` syncs files, the running container picks them up immediately, no image
   rebuild needed for a code-only change. Rebuild only when `Dockerfile.web` itself changes
   (a new system dependency, a PHP extension, etc.).
+- **Runtime data outside the code tree.** `userfiles`, `publications`, and `authorfiles`
+  live in `/srv/hoakit-data/` on the host, not in `/var/www/html/`, and
+  `docker-compose.prod.yml` bind-mounts each one back at its usual container path
+  (`/var/www/html/docs_factory/...`). App paths and URLs don't change, but a code deploy
+  physically cannot reach member documents or the catalog — not even through an edited
+  exclude list or a mistyped `rsync` flag. Bind mounts are used rather than symlinks
+  because the app's path validation resolves real paths, which a symlink would move
+  outside the app root. Each mount sets `create_host_path: false`, so a missing data
+  folder stops the container from starting instead of letting it run against an empty
+  folder.
+- **Every deploy backs up first.** `deploy.sh` and `deploy-template.sh` snapshot the data
+  folders and dump the database on the server before changing anything, and stop if the
+  backup fails (see "Backups").
+- **Templates move through the catalog, not file sync.** Locally developed templates
+  reach the server with `deploy-template.sh`, which syncs one template's source and runs
+  the same packaging and catalog submission as the app's Package & Publish. The server's
+  catalog entries, other authors' work, and member documents are never overwritten.
 - **`network_mode: host`.** The container reaches the host's native MySQL at `127.0.0.1`
   without extra networking configuration, and port 80 is exposed directly. This is a
   reasonable simplification for a single-app, single-VPS deployment; revisit if the box
@@ -119,19 +136,32 @@ Renewal is automatic via `systemctl enable --now certbot.timer` (no cron needed)
 ## Day-One Setup (new server)
 
 ```bash
-# 1. From your local machine: dry-run, then real sync of the code to the server.
+# 1. On the server: create the code folder and provision .env (see Prerequisites #3).
+mkdir -p /var/www/html     # then scp .env into it and chmod 600 it
+
+# 2. From your local machine: preview, then sync the code. The backup step needs .env
+#    and the database (Prerequisites #2). The run ends with "The app container is not
+#    running" — expected, since nothing has started yet.
 cd /path/to/HOA-Directors-Survival-Kit
 ./deploy.sh --dry-run
 ./deploy.sh --live
 
-# 2. On the server: provision .env manually (scp it over, or create it directly), then:
-cd /var/www/html
-docker compose -f docker-compose.prod.yml build
-docker compose -f docker-compose.prod.yml up -d
+# 3. Create the data folders in /srv/hoakit-data and start the app. --relocate-data
+#    builds the image if needed, starts the container, and confirms each mount. Its
+#    final "site did not respond" warning is expected until step 4 installs PHP packages.
+./deploy.sh --relocate-data
 
-# 3. Verify the container is healthy and the app responds.
+# 4. On the server: install PHP dependencies into the bind-mounted tree (see
+#    Troubleshooting for why), then verify the app responds.
+cd /var/www/html
+docker compose -f docker-compose.prod.yml exec web composer install --no-dev --optimize-autoloader
 docker compose -f docker-compose.prod.yml ps
 curl -fsS http://127.0.0.1/index.php >/dev/null && echo OK
+
+# 5. From your local machine: run the deploy again to apply database migrations, then
+#    promote each template that belongs in the catalog.
+./deploy.sh --live
+./deploy-template.sh Directors_Handbook
 ```
 
 Then run the smoke tests in "Post-Deploy Verification" below.
@@ -147,6 +177,20 @@ cd /path/to/HOA-Directors-Survival-Kit
 ./deploy.sh --live
 ```
 
+`./deploy.sh --live`:
+
+1. Refuses to run unless `deploy-exclude.txt` lists all three runtime data folders.
+2. Shows how many files will change and lists every file that would be **deleted** on
+   the server, then asks you to type `yes` (`--live --yes` skips the prompt).
+3. Backs up the data folders and the database on the server; stops if that fails.
+4. Syncs the code, then fixes file permissions.
+5. Applies pending database migrations (`migrate.php apply` in the container).
+6. Checks that the site responds.
+
+If migrations fail, the code is already deployed; the script stops with the command to
+re-run once the migration is fixed. Restore from the backup only if the new code itself
+is the problem.
+
 Only rebuild the image when `Dockerfile.web` changes (a new system package, PHP
 extension, or R package):
 
@@ -154,14 +198,69 @@ extension, or R package):
 ssh root@<host> "cd /var/www/html && docker compose -f docker-compose.prod.yml up -d --build"
 ```
 
+Settings — host, server paths, data and backup locations, retention — live in
+`scripts/deploy_common.sh` and can be overridden per run through the environment, for
+example `DEPLOY_HOST=root@203.0.113.10 ./deploy.sh --dry-run`.
+
+## Promoting Templates (deploy-template.sh)
+
+Templates you develop locally reach users through the catalog, the same way any author's
+templates do:
+
+```bash
+./deploy-template.sh Directors_Handbook --dry-run   # preview the file changes
+./deploy-template.sh Directors_Handbook
+```
+
+This:
+
+1. Backs up the server's data and database.
+2. Syncs **only** `docs_factory/authorfiles/1/templates/Directors_Handbook/` to the
+   server's copy, mirroring it: a file deleted locally is deleted from that one folder on
+   the server. The template's package folder and ZIP are not synced; the server builds
+   its own. The folder is then given to `www-data`, which writes the package.
+3. Runs `docs_factory/utilities/submit_template_cli.php` in the container as `www-data`.
+   It packages the template and submits it to the catalog with the same validation as
+   Package & Publish. Existing catalog entries keep their `pub_id` and their
+   enabled/disabled setting; a new entry starts enabled only if its metadata is valid.
+
+Use `--author <id>` for another author's template. For internal templates that must stay
+out of the catalog — author 1's `HOA_Directors_Survival_Kit`, the source of the Authors
+and Administrators Guides — add `--source-only` to sync the files without packaging or
+submitting.
+
+Never copy `docs_factory/publications/` to the server: it would bypass the catalog
+database and overwrite other authors' publications.
+
+## One-Time Data Relocation (existing servers)
+
+Servers set up before data moved out of the code tree keep it in
+`/var/www/html/docs_factory/`. After the first deploy that includes the new
+`docker-compose.prod.yml`, move it once:
+
+```bash
+./deploy.sh --live            # delivers the new compose file and scripts
+./deploy.sh --relocate-data   # backs up, then moves the data
+```
+
+`--relocate-data` checks every folder before changing anything and stops if a folder
+already has files in both places. It then stops the app briefly, moves each folder to
+`/srv/hoakit-data/` (an instant rename on the same disk), leaves an empty mount point in
+the code tree, creates any missing folder owned by `www-data`, restarts the app with the
+data mounts, and confirms the container sees each folder. It is safe to run again.
+
+To undo it, stop the app, move the folders back into `/var/www/html/docs_factory/`, and
+start the app with the previous `docker-compose.prod.yml` (from git history).
+
 ## What Gets Synced, and What Doesn't
 
 `deploy-exclude.txt` governs `rsync`. Notably excluded (server-owned, never overwritten by a deploy):
 
 - `docs_factory/userfiles/` — per-association user data
 - `docs_factory/publications/` — server-side author-published templates
-- `docs_factory/authorfiles/` — author template working copies (run a second, targeted
-  `rsync` for `authorfiles/1/`, the canonical template library, when that content changes)
+- `docs_factory/authorfiles/` — author working copies: profiles, cover templates, legal
+  packages, templates. Promote individual templates with `deploy-template.sh`; never sync
+  this folder wholesale.
 - `.env`, `certs/`, `node_modules/`, `vendor/` (server installs its own via Composer)
 - Transient Jurisdiction Context Engine caches — `cache/source_discovery_progress/`,
   `cache/last_saved/`, `dependency_index_*.json` and `*.lock`. These are per-run scratch
@@ -178,27 +277,14 @@ outside the excluded paths (a stray file dropped straight into `/var/www/html` f
 quick test will vanish on the next deploy). Always run `--dry-run` first if unsure what a
 deploy will remove.
 
-`rsync`'s `--exclude-from` does **not** support git-style `!` negation. For an exception
-(like syncing only `authorfiles/1/`), sync that subtree directly instead of trying to
-carve out an include/exclude rule against the whole-repo sync — an `--include=
-'docs_factory/authorfiles/1/***'` / `--exclude='docs_factory/authorfiles/***'` combo
-looks right but silently syncs nothing: the parent directory `docs_factory/authorfiles/`
-itself never matches the narrow include pattern, so the broader exclude rule blocks
-rsync from ever recursing into `1/` in the first place, with no error. Use this instead:
+`deploy.sh` refuses to run if any of `docs_factory/userfiles/`, `docs_factory/publications/`,
+or `docs_factory/authorfiles/` is missing from `deploy-exclude.txt`. After relocation the
+data isn't in the synced folder at all; the excludes remain as a second safeguard for the
+empty mount points.
 
-```bash
-ssh root@<host> "mkdir -p /var/www/html/docs_factory/authorfiles/1"   # first time only
-rsync -avz --delete \
-  docs_factory/authorfiles/1/ root@<host>:/var/www/html/docs_factory/authorfiles/1/
-ssh root@<host> "chmod -R a+rX /var/www/html/docs_factory/authorfiles/1"
-```
-
-On a brand-new server this directory won't exist at all yet (it's excluded from the main
-deploy specifically to protect server-side author edits from an ordinary deploy — but
-there's nothing to protect until this first push happens). Confirm with your technical
-contact whether any template edits have been made directly on the server (via the app's
-Author Mode) before ever re-running this against an established install — this sync uses
-`--delete` and treats the local repo as authoritative.
+`rsync`'s `--exclude-from` does **not** support git-style `!` negation — another reason
+single templates go through `deploy-template.sh`, which syncs that one folder directly,
+rather than through include/exclude exceptions to the whole-repo sync.
 
 ## Initial Database Setup / Migration
 
@@ -250,11 +336,14 @@ where), use `migrate.php` at the repo root instead of hand-editing each environm
    keep each migration to one focused change.
 3. Run `php migrate.php apply` locally — this both verifies the file's SQL is correct and
    records it in a `schema_migrations` table so it won't be re-applied.
-4. Commit the migration file, deploy the code as usual (`deploy.sh`), then run the same
-   command against the VPS so its schema catches up:
+4. Commit the migration file and deploy the code as usual. `./deploy.sh --live` applies
+   pending migrations on the VPS right after syncing, so new code and the schema it needs
+   arrive together. To run it by hand:
    ```bash
    docker compose -f docker-compose.prod.yml exec web php migrate.php apply
    ```
+   A migration that changes rows (not just schema) must work on any environment: match
+   rows by rule rather than by local names, and expect rows it can't match.
 5. `php migrate.php status` (either environment) lists applied vs. pending migrations
    without changing anything — the Site Administration dashboard (`pages/admin.php`) also
    shows this same read-only status under "Database Migrations". Applying is intentionally
@@ -263,11 +352,32 @@ where), use `migrate.php` at the repo root instead of hand-editing each environm
 
 ## Backups
 
-- **Database:** nightly `mysqldump` to storage separate from the app server.
-- **User data:** back up `docs_factory/userfiles/`, `docs_factory/authorfiles/`, and
-  `docs_factory/gendocs/` on a schedule — these are runtime data, not code, and are not
-  part of the git repository.
-- Test the restore path periodically, not just the backup step.
+**Before every deploy.** `deploy.sh --live`, `deploy.sh --relocate-data`, and
+`deploy-template.sh` run `scripts/vps_backup.sh` on the server first and stop if it fails.
+Each snapshot is a folder in `/srv/hoakit-backups/`, named
+`<date>-<time>-<sequence>-<reason>` (for example `20261026-104433-01-pre-deploy`):
+
+- `data/userfiles/`, `data/publications/`, `data/authorfiles/` — full copies. Files that
+  haven't changed since the previous snapshot are hard links to it, so each snapshot
+  costs only the space of what changed.
+- `database.sql.gz` — `mysqldump` of `DB_NAME`, using the credentials in the server's
+  `.env` through a private options file (the password never appears in the process list).
+- `COMPLETE` — written last. Only complete snapshots are kept or used as a base.
+
+The newest 10 are kept (`HOAKIT_BACKUP_KEEP` in `scripts/deploy_common.sh`). The host
+needs the MySQL client tools (`mysqldump`).
+
+To restore, stop the app, then on the server:
+
+```bash
+snapshot=/srv/hoakit-backups/<snapshot>
+rsync -a --delete "$snapshot/data/publications/" /srv/hoakit-data/publications/   # per folder needed
+gunzip -c "$snapshot/database.sql.gz" | mysql -u hoa_kit_user -p hoa_kit
+```
+
+**Still needed: scheduled, off-server backups.** Pre-deploy snapshots live on the same
+disk as the data. Schedule a nightly `mysqldump` and a copy of `/srv/hoakit-data/` to
+storage separate from the app server, and test the restore path periodically.
 
 ## Post-Deploy Verification
 
@@ -275,8 +385,8 @@ where), use `migrate.php` at the repo root instead of hand-editing each environm
 2. Normal mode loads the last-used profile.
 3. Author mode switch succeeds and a test profile's data populates correctly.
 4. Publish flow renders at least one PDF and one DOCX.
-5. `docs_factory/publications/` is unchanged after the deploy (confirms the exclude rule
-   held).
+5. Create Documents lists the expected templates, and `/srv/hoakit-data/` is unchanged
+   after the deploy.
 6. AI connectivity: as a system legal maintainer, open Legal Packages admin
    (`pages/admin_legal_packages.php`) and run the AI status/test-connection check (calls
    `legal_maint.php` actions `getAIPhase0Status` / `testAIPhase0Connection`). Confirms
@@ -288,9 +398,13 @@ where), use `migrate.php` at the repo root instead of hand-editing each environm
 - **Container won't start / exits immediately:** `docker compose -f docker-compose.prod.yml logs web`.
 - **App can't reach the database:** confirm MySQL is listening on `127.0.0.1:3306` on the
   host (`ss -tlnp | grep 3306`) and that `.env`'s `DB_*` values are correct.
-- **File writes fail (profile save, document generation):** confirm
-  `docs_factory/userfiles/`, `authorfiles/`, and `gendocs/` are writable by the container's
-  `www-data` user on the host filesystem.
+- **File writes fail (profile save, document generation, packaging):** confirm the
+  folders in `/srv/hoakit-data/` and `docs_factory/gendocs/` are writable by `www-data`
+  (uid 33) on the host. `deploy-template.sh` hands each promoted template folder to
+  `www-data`; other `authorfiles` folders keep their existing owner.
+- **Container won't start: "bind source path does not exist":** a folder in
+  `/srv/hoakit-data/` is missing. Restore it from the newest backup, or run
+  `./deploy.sh --relocate-data` on a server that hasn't been relocated yet.
 - **PDF/DOCX generation fails:** exec into the container and confirm the toolchain
   directly: `docker compose -f docker-compose.prod.yml exec web bash`, then check
   `R --version`, `pandoc --version`, `which rsvg-convert qpdf gs pdftotext`. A missing `pdftotext`
@@ -320,5 +434,6 @@ where), use `migrate.php` at the repo root instead of hand-editing each environm
   require first centralizing that storage (S3-compatible object storage or a shared
   network filesystem); this has not been done and is a real code-level project, not a
   config change.
-- **Backups are not yet automated.** The schedule above is a recommendation, not an
+- **Off-server backups are not yet automated.** Deploys snapshot data and the database on
+  the server itself; a nightly copy to separate storage is still a recommendation, not an
   implemented cron job.

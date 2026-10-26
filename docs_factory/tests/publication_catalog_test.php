@@ -103,8 +103,8 @@ try {
     file_put_contents("$package/Cover Inserts.md", "# Cover\n");
     file_put_contents("$package/Cover_Inserts_YAML.yaml", "title: '{assn_name} Binder'\nsubtitle: Inserts\ndescription: Binder art.\n");
     file_put_contents("$package/Binder_YAML.yaml", "title: Stale\ndescription: ''\n");
-    // Each submission runs in its own process (the endpoint declares functions) against a
-    // temporary table seeded with the previous run's rows, and sandbox folders.
+    // Each submission runs in its own process (the endpoint and CLI declare functions and
+    // exit) against a temporary table seeded with the previous run's rows, and sandbox folders.
     $harness = $sandbox . '/harness.php';
     file_put_contents($harness, '<?php
 chdir(' . var_export(getcwd(), true) . ');
@@ -113,30 +113,39 @@ require "docs_factory/config.php";
 require "hoa_kit_db.php";
 $conn->query("CREATE TEMPORARY TABLE publications_test_schema LIKE publications");
 $conn->query("CREATE TEMPORARY TABLE publications LIKE publications_test_schema");
-foreach (json_decode(file_get_contents($argv[1]), true) as $row) {
+foreach (json_decode(file_get_contents(getenv("HARNESS_ROWS")), true) as $row) {
     HOAKit\Db::execute("INSERT INTO publications (" . implode(",", array_keys($row)) . ") VALUES (" . implode(",", array_fill(0, count($row), "?")) . ")", array_values($row));
 }
-$path_authorfiles = $argv[2] . "/authorfiles/";
-$path_publications = $argv[2] . "/publications/";
+$path_authorfiles = getenv("HARNESS_SANDBOX") . "/authorfiles/";
+$path_publications = getenv("HARNESS_SANDBOX") . "/publications/";
+register_shutdown_function(static function (): void {
+    file_put_contents(getenv("HARNESS_ROWS"), json_encode(HOAKit\Db::fetchAll("SELECT * FROM publications")));
+});
+if (getenv("HARNESS_MODE") === "cli") {
+    include "docs_factory/utilities/submit_template_cli.php";
+}
 $_SERVER["REQUEST_METHOD"] = "POST";
 $_POST = ["action" => "publishToCatalog", "authorId" => "1", "templateName" => "Binder"];
-ob_start();
 include "docs_factory/utilities/publish_to_catalog.php";
-$response = json_decode((string)ob_get_clean(), true);
-fwrite(STDOUT, json_encode(["response" => $response, "rows" => HOAKit\Db::fetchAll("SELECT * FROM publications")]));
 ');
     $catalogRows = [];
-    $submit = function () use ($sandbox, $harness, &$catalogRows): array {
+    $run = function (string $mode, array $args = []) use ($sandbox, $harness, &$catalogRows): array {
         file_put_contents($sandbox . '/rows.json', json_encode($catalogRows));
-        $process = proc_open([PHP_BINARY, $harness, $sandbox . '/rows.json', $sandbox], [['pipe', 'r'], ['pipe', 'w'], ['pipe', 'w']], $pipes);
+        $env = ['HARNESS_ROWS' => $sandbox . '/rows.json', 'HARNESS_SANDBOX' => $sandbox, 'HARNESS_MODE' => $mode] + getenv();
+        $process = proc_open(array_merge([PHP_BINARY, $harness], $args), [['pipe', 'r'], ['pipe', 'w'], ['pipe', 'w']], $pipes, null, $env);
         fclose($pipes[0]);
         $output = stream_get_contents($pipes[1]);
+        $errors = stream_get_contents($pipes[2]);
         fclose($pipes[1]);
         fclose($pipes[2]);
-        proc_close($process);
-        $decoded = json_decode((string)$output, true) ?? throw new RuntimeException('Harness output: ' . $output);
-        $catalogRows = array_map(fn($row) => array_filter($row, fn($v) => $v !== null), $decoded['rows']);
-        return $decoded['response'];
+        $exitCode = proc_close($process);
+        $rows = json_decode((string)file_get_contents($sandbox . '/rows.json'), true) ?? throw new RuntimeException('Harness failed: ' . $output . $errors);
+        $catalogRows = array_map(fn($row) => array_filter($row, fn($v) => $v !== null), $rows);
+        return ['output' => (string)$output, 'errors' => (string)$errors, 'exit' => $exitCode];
+    };
+    $submit = function () use ($run): array {
+        $result = $run('endpoint');
+        return json_decode($result['output'], true) ?? throw new RuntimeException('Endpoint output: ' . $result['output'] . $result['errors']);
     };
     try {
         $result = $submit();
@@ -160,6 +169,29 @@ fwrite(STDOUT, json_encode(["response" => $response, "rows" => HOAKit\Db::fetchA
         file_put_contents("$package/_publications.json", json_encode($manifest));
         $result = $submit();
         $check(empty($result['success']) && str_contains((string)$result['error'], '"binder"'), 'copied template_id rejected at submission');
+
+        echo "\nE: command-line template promotion\n";
+        $source = $sandbox . '/authorfiles/1/templates/Guide';
+        mkdir($source, 0777, true);
+        file_put_contents("$source/_publications.json", json_encode([
+            'template_id' => 'guide', 'template_label' => 'Guide', 'primary_publication' => 'board-guide',
+            'publications' => [['id' => 'board-guide', 'label' => 'Board Guide', 'entry_file' => 'Board-Guide.md', 'yaml_file' => 'Board_Guide_YAML.yaml']],
+        ]));
+        file_put_contents("$source/Board-Guide.md", "# Board Guide\n");
+        file_put_contents("$source/Board_Guide_YAML.yaml", "title: Board Guide\ndescription: For new directors.\n");
+        $cli = $run('cli', ['--author', '1', '--template', 'Guide']);
+        $guideRow = array_values(array_filter($catalogRows, fn($r) => $r['pub_template_folder'] === 'Guide'))[0] ?? null;
+        $check($cli['exit'] === 0 && str_contains($cli['output'], 'created, enabled'), 'CLI packages and submits a new template');
+        $check(!str_contains($cli['output'] . $cli['errors'], 'copyDirectoryRecursive'), 'CLI keeps per-file packaging detail out of its output');
+        $check($guideRow !== null && $guideRow['pub_filename'] === 'Board-Guide.md', 'CLI entry keeps a hyphenated entry file name');
+        $check(is_file("$source/1_Guide/_publications.json") && is_file($sandbox . '/publications/authors/1/templates/Guide/Board-Guide.md'), 'CLI builds the package and the catalog copy');
+        $cli = $run('cli', ['--author', '1', '--template', 'Guide']);
+        $check($cli['exit'] === 0 && str_contains($cli['output'], 'pub_id ' . $guideRow['pub_id']) && str_contains($cli['output'], 'updated'), 'CLI resubmission updates the same entry');
+        unlink("$source/_publications.json");
+        $cli = $run('cli', ['--author', '1', '--template', 'Guide']);
+        $check($cli['exit'] === 1 && str_contains($cli['errors'], '_publications.json'), 'CLI reports failure with a non-zero exit code');
+        $cli = $run('cli', ['--template', 'Guide']);
+        $check($cli['exit'] === 1 && str_contains($cli['errors'], 'Usage'), 'CLI requires author and template');
     } finally {
         $iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($sandbox, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::CHILD_FIRST);
         foreach ($iterator as $item) {
