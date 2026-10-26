@@ -78,7 +78,7 @@ include_once("./docs_factory/config.php"); // Inlude globals;
                 <div class="col-md-5 col-lg-4" style="align-self: center">
                     <h4>
                         <p style="color:#777; font-weight: bold">AI makes it possible —</p>
-                        <p style="color:#777">Homeowners association handbooks customized for your association from information you provide, as well as your association's CC&Rs and Bylaws, and state laws. Fully-editable in Microsoft Word®.</p>
+                        <p style="color:#777">Homeowners association handbooks customized for your association from information you provide, as well as from your association's CC&Rs and Bylaws, and from state laws. Fully-editable in Microsoft Word®.</p>
                     </h4>
                     <p style=" font-size: 10px; color:#777"><strong>IMPORTANT DISCLAIMER:</strong> DO NOT PUBLISH OR DISTRIBUTE ANY DOCUMENTS DERIVED FROM THIS WITHOUT THE APPROVAL OF YOUR ASSOCIATION’S ATTORNEY SPECIALIZING IN COMMON INTEREST DEVELOPMENT LAW.</p>
                 </div>
