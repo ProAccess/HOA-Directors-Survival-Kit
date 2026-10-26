@@ -6,6 +6,7 @@ include_once("../hoa_kit_db.php");  // Include database connection
 // Load TemplateExpressionHandler for dynamic metadata evaluation
 require_once(__DIR__ . '/../vendor/autoload.php');
 require_once(__DIR__ . '/../docs_factory/src/TemplateExpressionHandler.php');
+require_once(__DIR__ . '/../docs_factory/utilities/publication_catalog.php');
 
 use HOAKit\Db;
 
@@ -50,13 +51,16 @@ if (empty($profileData)) {
 }
 
 // Query to fetch all publications with author information
-// Only include enabled publications (pub_enable = 1) from authors with publishing enabled (enable_publishing = 1)
+// Only include enabled publications (pub_enable = 1) from authors with publishing enabled (enable_publishing = 1).
+// Each row names its template folder and entry file explicitly (see publication_catalog.php).
 $publications = Db::fetchAll(
     "SELECT p.*, u.*, p.pub_filename
      FROM publications p
      JOIN user_info u ON p.pub_author_ID = u.uid
      WHERE p.pub_enable = 1
      AND u.enable_publishing = 1
+     AND p.pub_template_folder IS NOT NULL
+     AND p.pub_publication_key IS NOT NULL
      ORDER BY p.pub_id, p.pub_title, p.pub_rating"
 );
 
@@ -126,19 +130,17 @@ if (count($publications) > 0) {
         // Use pub_author_ID as the author identifier (author_id column may not exist)
         $author_id = clean_input($row['pub_author_ID']);
 
-        // Use pub_filename from database (e.g., "Directors Handbook.md" - friendly with spaces)
-        $pub_filename = !empty($row['pub_filename']) ? clean_input($row['pub_filename']) : $pub_title . '.md';
+        // The catalog row names the template folder and the manifest's entry file
+        $template_dir_name = (string)$row['pub_template_folder'];
+        $base_pub_filename = (string)$row['pub_filename']; // e.g., "Directors Handbook.md"
+        if (!isSafeCatalogFolderName($template_dir_name) || basename($base_pub_filename) !== $base_pub_filename
+            || strtolower(pathinfo($base_pub_filename, PATHINFO_EXTENSION)) !== 'md') {
+            error_log("publications.php: skipping pub_id {$pub_id} with invalid template folder or entry file");
+            continue;
+        }
 
-        // Ensure .md extension
-        $base_pub_filename = (pathinfo($pub_filename, PATHINFO_EXTENSION) === 'md')
-            ? $pub_filename
-            : $pub_filename . '.md';
-
-        // Create folder name: remove .md extension, then replace spaces with underscores for filesystem
-        $template_dir_name = str_replace(' ', '_', pathinfo($pub_filename, PATHINFO_FILENAME));
-
-        // Generate example filenames from pub_filename base (no separate DB fields needed)
-        $example_base = pathinfo($pub_filename, PATHINFO_FILENAME); // e.g., "Directors Handbook"
+        // Example outputs are named for the entry file
+        $example_base = pathinfo($base_pub_filename, PATHINFO_FILENAME); // e.g., "Directors Handbook"
         $link_example_pdf = $example_base . '.pdf';
         $link_example_html = $example_base . '.html';
 
@@ -157,8 +159,13 @@ if (count($publications) > 0) {
         $pub_examples_folder_url = $template_folder_url . "examples/";
 
 
-        // Generate the folder name where user documents will be saved (no pub_id prefix)
-        $generated_doc_folder_base = $template_dir_name;
+        if (!is_file($template_folder_filesystem_path . $base_pub_filename)) {
+            error_log("publications.php: skipping pub_id {$pub_id}; entry file not found: {$template_folder_filesystem_path}{$base_pub_filename}");
+            continue;
+        }
+
+        // The user's document folder is named for the entry file, matching its YAML file name
+        $generated_doc_folder_base = derivePublicationFolderStem($base_pub_filename);
 
         echo "<div class='pub-container' 
                   data-pub-id='" . htmlspecialchars($pub_id, ENT_QUOTES, 'UTF-8') . "'
@@ -168,6 +175,7 @@ if (count($publications) > 0) {
                   data-position='" . htmlspecialchars($position, ENT_QUOTES, 'UTF-8') . "'
                   data-organization='" . htmlspecialchars($organization, ENT_QUOTES, 'UTF-8') . "'
                   data-template-folder-path='" . htmlspecialchars($template_folder_url, ENT_QUOTES, 'UTF-8') . "'
+                  data-template-folder-name='" . htmlspecialchars($template_dir_name, ENT_QUOTES, 'UTF-8') . "'
                   data-template-filename='" . htmlspecialchars($base_pub_filename, ENT_QUOTES, 'UTF-8') . "'
                   data-author-id='" . htmlspecialchars($author_id, ENT_QUOTES, 'UTF-8') . "'
                   data-generated-doc-folder-base='" . htmlspecialchars($generated_doc_folder_base, ENT_QUOTES, 'UTF-8') . "'

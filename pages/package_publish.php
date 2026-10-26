@@ -905,8 +905,6 @@ if (!defined('APP_ROOT')) {
             existingCheckFormData.append('authorId', authorId);
             existingCheckFormData.append('templateName', templateName);
 
-            let existingPubId = null; // track pub_id to reuse during publish
-
             const existingCheckResponse = await fetch('/docs_factory/utilities/publish_to_catalog.php', {
                 method: 'POST',
                 body: existingCheckFormData
@@ -917,7 +915,6 @@ if (!defined('APP_ROOT')) {
                 console.log('📥 Existing publication check result:', existingCheckResult);
 
                 if (existingCheckResult.exists) {
-                    existingPubId = existingCheckResult.pub_id || null;
                     const publicationFolderExists = existingCheckResult.folderExists !== false;
 
                     if (!publicationFolderExists) {
@@ -1006,9 +1003,6 @@ if (!defined('APP_ROOT')) {
                 publishFormData.append('action', 'publishToCatalog');
                 publishFormData.append('authorId', authorId);
                 publishFormData.append('templateName', templateName);
-                if (existingPubId) {
-                    publishFormData.append('pubId', existingPubId);
-                }
 
                 console.log('📤 Sending publication request to backend...');
                 console.log('📤 Request URL: /docs_factory/utilities/publish_to_catalog.php');

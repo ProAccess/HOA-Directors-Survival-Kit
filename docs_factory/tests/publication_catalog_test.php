@@ -1,0 +1,219 @@
+<?php
+
+/**
+ * Catalog identity: one `publications` row per manifest publication, matched by
+ * author + template folder + publication id, and Create Documents reading the
+ * folder and entry file from that row. Database work runs against a TEMPORARY
+ * table that shadows `publications` for this connection only.
+ */
+
+chdir(dirname(__DIR__, 2));
+require_once 'vendor/autoload.php';
+require_once 'docs_factory/config.php';
+require_once 'hoa_kit_db.php';
+require_once 'docs_factory/utilities/publication_catalog.php';
+
+use HOAKit\Db;
+
+// config.php installs a quiet exception handler; a failing test must be loud.
+set_exception_handler(static function (Throwable $e): void {
+    fwrite(STDERR, get_class($e) . ': ' . $e->getMessage() . "\n");
+    exit(1);
+});
+$pass = 0;
+$check = function (bool $ok, string $label) use (&$pass): void {
+    if (!$ok) {
+        throw new RuntimeException('FAIL ' . $label);
+    }
+    $pass++;
+    echo "PASS $label\n";
+};
+
+echo "A: naming rules\n";
+$pub = fn(string $entry, ?string $yaml = null) => ['id' => 'x', 'entry_file' => $entry] + ($yaml ? ['yaml_file' => $yaml] : []);
+$check(catalogPublicationNamingError($pub('Directors Handbook.md', 'Directors_Handbook_YAML.yaml')) === null, 'Handbook names are valid');
+$check(catalogPublicationNamingError($pub('Directors Binder Cover Inserts.md', 'Directors_Binder_Cover_Inserts_YAML.yaml')) === null, 'Binder names are valid');
+$check(catalogPublicationNamingError($pub('Directors Handbook.md')) === null, 'omitted yaml_file uses the derived name');
+$check(catalogPublicationNamingError($pub('Authors_Guide.md', 'Authors_Guide_YAML.yaml')) === null, 'underscores allowed in entry file');
+$check(catalogPublicationNamingError($pub('Board-Guide v2.md', 'Board_Guide_v2_YAML.yaml')) === null, 'hyphens and other punctuation allowed in entry file');
+$check(str_contains((string)catalogPublicationNamingError($pub('sub/Guide.md')), 'Markdown file in the template folder'), 'paths rejected');
+$check(str_contains((string)catalogPublicationNamingError($pub('.hidden.md')), 'Markdown file in the template folder'), 'hidden files rejected');
+$check(str_contains((string)catalogPublicationNamingError($pub('Guide.txt')), 'Markdown file in the template folder'), 'non-Markdown entry rejected');
+$check(str_contains((string)catalogPublicationNamingError($pub('Board-Guide.md', 'Board-Guide_YAML.yaml')), 'Board_Guide_YAML.yaml'), 'YAML name must use the derived stem');
+$check(str_contains((string)catalogPublicationNamingError($pub('Authors Guide.md', 'HOA_Directors_Survival_Kit_Authors_Guide_YAML.yaml')), 'Authors_Guide_YAML.yaml'), 'YAML name must match entry file');
+$check(derivePublicationFolderStem('Directors Binder Cover Inserts.md') === 'Directors_Binder_Cover_Inserts', 'document folder named for entry file');
+$check(templateIdMismatchError(['template_id' => 'directors_handbook'], 'Directors_Handbook') === null, 'template_id matching its folder accepted');
+$check(str_contains((string)templateIdMismatchError(['template_id' => 'hoa_directors_survival_kit'], 'Directors_Handbook'), '"directors_handbook"'), 'template_id copied from another template rejected');
+foreach (['Directors_Handbook', 'HOA_Directors_Survival_Kit', 'Directors_Binder_Cover_Art_Inserts'] as $folder) {
+    $activeManifest = loadPublicationsManifest('docs_factory/authorfiles/1/templates/' . $folder);
+    $check(templateIdMismatchError($activeManifest, $folder) === null, "$folder template_id matches its folder");
+}
+$validation = validatePublicationsManifest([
+    'template_id' => 't', 'template_label' => 'T', 'primary_publication' => 'a',
+    'publications' => [['id' => 'a', 'label' => 'A', 'entry_file' => 'A-B.md'], ['id' => 'b', 'label' => 'B', 'entry_file' => 'A B.md']],
+]);
+$check(!$validation['ok'] && str_contains(implode(' ', $validation['errors']), 'Duplicate yaml_file'), 'entries that would share a document folder are rejected');
+$check(isSafeCatalogFolderName('Directors_Handbook') && !isSafeCatalogFolderName('../x') && !isSafeCatalogFolderName('.hidden') && !isSafeCatalogFolderName(''), 'folder names cannot escape the templates directory');
+
+echo "\nB: create and update catalog rows\n";
+$realCount = (int)Db::fetchOne('SELECT COUNT(*) n FROM publications')['n'];
+Db::execute('CREATE TEMPORARY TABLE publications_test_schema LIKE publications');
+Db::execute('CREATE TEMPORARY TABLE publications LIKE publications_test_schema');
+Db::execute('DROP TEMPORARY TABLE publications_test_schema');
+try {
+    $check((int)Db::fetchOne('SELECT COUNT(*) n FROM publications')['n'] === 0, 'test runs against an empty temporary table');
+    $meta = ['title' => '{assn_name} Binder', 'subtitle' => 'Sub', 'description' => 'Useful.'];
+    $binder = ['id' => 'cover-inserts', 'entry_file' => 'Cover Inserts.md'];
+
+    $first = upsertCatalogPublication(1, 'Binder', $binder, $meta, true);
+    $check($first['created'] && $first['enabled'], 'valid new publication is created enabled');
+    $row = Db::fetchOne('SELECT * FROM publications WHERE pub_id = ?', [$first['pub_id']]);
+    $check($row['pub_template_folder'] === 'Binder' && $row['pub_publication_key'] === 'cover-inserts' && $row['pub_filename'] === 'Cover Inserts.md', 'row stores folder, publication id, and entry file');
+
+    Db::execute('UPDATE publications SET pub_enable = 0 WHERE pub_id = ?', [$first['pub_id']]);
+    $again = upsertCatalogPublication(1, 'Binder', ['id' => 'cover-inserts', 'entry_file' => 'Renamed Inserts.md'], ['title' => 'New', 'subtitle' => '', 'description' => 'D'], true);
+    $row = Db::fetchOne('SELECT * FROM publications WHERE pub_id = ?', [$first['pub_id']]);
+    $check(!$again['created'] && $again['pub_id'] === $first['pub_id'], 'resubmission keeps pub_id');
+    $check(!$again['enabled'] && (int)$row['pub_enable'] === 0, 'resubmission keeps the disabled setting');
+    $check($row['pub_title'] === 'New' && $row['pub_filename'] === 'Renamed Inserts.md', 'resubmission refreshes metadata and entry file');
+
+    $invalid = upsertCatalogPublication(1, 'Binder', ['id' => 'spine', 'entry_file' => 'Spine.md'], $meta, false);
+    $check($invalid['created'] && !$invalid['enabled'] && $invalid['pub_id'] !== $first['pub_id'], 'second publication in a template gets its own disabled row');
+    $other = upsertCatalogPublication(2, 'Binder', $binder, $meta, true);
+    $check($other['pub_id'] !== $first['pub_id'], 'same names from another author are a separate entry');
+    $check(count(findCatalogPublicationsForTemplate(1, 'Binder')) === 2, 'template lookup finds only that author\'s rows');
+    $duplicateRejected = false;
+    try {
+        Db::execute("INSERT INTO publications (pub_author_ID, pub_filename, pub_template_folder, pub_publication_key) VALUES (1, 'x.md', 'Binder', 'spine')");
+    } catch (mysqli_sql_exception $e) {
+        $duplicateRejected = true;
+    }
+    $check($duplicateRejected, 'database rejects a duplicate identity');
+
+    echo "\nD: catalog submission endpoint\n";
+    $sandbox = realpath(sys_get_temp_dir()) . '/catalog-submit-' . bin2hex(random_bytes(6));
+    $package = $sandbox . '/authorfiles/1/templates/Binder/1_Binder';
+    mkdir($package, 0777, true);
+    mkdir($sandbox . '/publications', 0777, true);
+    $manifest = [
+        'template_id' => 'binder', 'template_label' => 'Binder', 'primary_publication' => 'cover-inserts',
+        'publications' => [['id' => 'cover-inserts', 'label' => 'Cover Inserts', 'entry_file' => 'Cover Inserts.md', 'yaml_file' => 'Cover_Inserts_YAML.yaml']],
+    ];
+    file_put_contents("$package/_publications.json", json_encode($manifest));
+    file_put_contents("$package/Cover Inserts.md", "# Cover\n");
+    file_put_contents("$package/Cover_Inserts_YAML.yaml", "title: '{assn_name} Binder'\nsubtitle: Inserts\ndescription: Binder art.\n");
+    file_put_contents("$package/Binder_YAML.yaml", "title: Stale\ndescription: ''\n");
+    // Each submission runs in its own process (the endpoint declares functions) against a
+    // temporary table seeded with the previous run's rows, and sandbox folders.
+    $harness = $sandbox . '/harness.php';
+    file_put_contents($harness, '<?php
+chdir(' . var_export(getcwd(), true) . ');
+require "vendor/autoload.php";
+require "docs_factory/config.php";
+require "hoa_kit_db.php";
+$conn->query("CREATE TEMPORARY TABLE publications_test_schema LIKE publications");
+$conn->query("CREATE TEMPORARY TABLE publications LIKE publications_test_schema");
+foreach (json_decode(file_get_contents($argv[1]), true) as $row) {
+    HOAKit\Db::execute("INSERT INTO publications (" . implode(",", array_keys($row)) . ") VALUES (" . implode(",", array_fill(0, count($row), "?")) . ")", array_values($row));
+}
+$path_authorfiles = $argv[2] . "/authorfiles/";
+$path_publications = $argv[2] . "/publications/";
+$_SERVER["REQUEST_METHOD"] = "POST";
+$_POST = ["action" => "publishToCatalog", "authorId" => "1", "templateName" => "Binder"];
+ob_start();
+include "docs_factory/utilities/publish_to_catalog.php";
+$response = json_decode((string)ob_get_clean(), true);
+fwrite(STDOUT, json_encode(["response" => $response, "rows" => HOAKit\Db::fetchAll("SELECT * FROM publications")]));
+');
+    $catalogRows = [];
+    $submit = function () use ($sandbox, $harness, &$catalogRows): array {
+        file_put_contents($sandbox . '/rows.json', json_encode($catalogRows));
+        $process = proc_open([PHP_BINARY, $harness, $sandbox . '/rows.json', $sandbox], [['pipe', 'r'], ['pipe', 'w'], ['pipe', 'w']], $pipes);
+        fclose($pipes[0]);
+        $output = stream_get_contents($pipes[1]);
+        fclose($pipes[1]);
+        fclose($pipes[2]);
+        proc_close($process);
+        $decoded = json_decode((string)$output, true) ?? throw new RuntimeException('Harness output: ' . $output);
+        $catalogRows = array_map(fn($row) => array_filter($row, fn($v) => $v !== null), $decoded['rows']);
+        return $decoded['response'];
+    };
+    try {
+        $result = $submit();
+        $row = $catalogRows[0];
+        $check(!empty($result['success']) && $result['published'] === true && $result['validation']['valid'], 'first submission creates an enabled entry');
+        $check($row['pub_filename'] === 'Cover Inserts.md' && $row['pub_publication_key'] === 'cover-inserts' && $row['pub_description'] === 'Binder art.', 'entry uses manifest identity and primary YAML, not the stale folder-named YAML');
+        $catalogRows[0]['pub_enable'] = 0;
+        $result = $submit();
+        $check(!empty($result['success']) && $result['published'] === false && $result['publications'][0]['pub_id'] === (int)$row['pub_id'], 'resubmission keeps pub_id and disabled setting');
+        $check(count($catalogRows) === 1, 'resubmission does not duplicate the entry');
+
+        $manifest['publications'][0]['yaml_file'] = 'Binder_YAML.yaml';
+        file_put_contents("$package/_publications.json", json_encode($manifest));
+        unlink($sandbox . '/publications/authors/1/templates/Binder/Cover Inserts.md');
+        $result = $submit();
+        $check(empty($result['success']) && str_contains((string)$result['error'], 'Cover_Inserts_YAML.yaml'), 'mismatched YAML name rejected');
+        $check(!is_file($sandbox . '/publications/authors/1/templates/Binder/Cover Inserts.md'), 'rejected package does not replace the catalog folder');
+
+        $manifest['publications'][0]['yaml_file'] = 'Cover_Inserts_YAML.yaml';
+        $manifest['template_id'] = 'directors_handbook';
+        file_put_contents("$package/_publications.json", json_encode($manifest));
+        $result = $submit();
+        $check(empty($result['success']) && str_contains((string)$result['error'], '"binder"'), 'copied template_id rejected at submission');
+    } finally {
+        $iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($sandbox, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::CHILD_FIRST);
+        foreach ($iterator as $item) {
+            $item->isDir() ? rmdir($item->getPathname()) : unlink($item->getPathname());
+        }
+        rmdir($sandbox);
+    }
+
+    echo "\nC: Create Documents catalog\n";
+    Db::execute('DELETE FROM publications');
+    $rows = [
+        [1, 'Directors_Handbook', 'directors-handbook', 'Directors Handbook.md', 'Handbook'],
+        [1, 'Directors_Binder_Cover_Art_Inserts', 'directors-binder-cover-art-inserts', 'Directors Binder Cover Inserts.md', 'Binder'],
+        [1, 'Directors_Binder_Cover_Art_Inserts', 'missing-entry', 'Directors Binder Cover Art Inserts.md', 'Missing'],
+        [1, '../escape', 'escape', 'Directors Handbook.md', 'Escape'],
+    ];
+    foreach ($rows as [$author, $folder, $key, $entry, $title]) {
+        Db::execute(
+            'INSERT INTO publications (pub_author_ID, pub_title, pub_subtitle, pub_description, pub_filename, pub_template_folder, pub_publication_key, pub_enable) VALUES (?, ?, "", "", ?, ?, ?, 1)',
+            [$author, $title, $entry, $folder, $key]
+        );
+    }
+    Db::execute("INSERT INTO publications (pub_author_ID, pub_title, pub_filename, pub_enable) VALUES (1, 'No identity', 'Directors Handbook.md', 1)");
+
+    ob_start();
+    $previousDir = getcwd();
+    chdir('pages');
+    $_SESSION['assn_ID'] = '';
+    @include 'publications.php';
+    chdir($previousDir);
+    $html = (string)ob_get_clean();
+
+    $container = function (string $title) use ($html): ?string {
+        return preg_match("/<div class='pub-container'[^>]*data-pub-title='" . preg_quote($title, '/') . "'[^>]*>/s", $html, $m) ? $m[0] : null;
+    };
+    $binderHtml = (string)$container('Binder');
+    $check(str_contains($binderHtml, "data-template-folder-name='Directors_Binder_Cover_Art_Inserts'"), 'Binder copies from its catalog folder');
+    $check(str_contains($binderHtml, "data-template-filename='Directors Binder Cover Inserts.md'"), 'Binder opens the manifest entry file');
+    $check(str_contains($binderHtml, "data-generated-doc-folder-base='Directors_Binder_Cover_Inserts'"), 'Binder document folder matches its YAML name');
+    $handbookHtml = (string)$container('Handbook');
+    $check(str_contains($handbookHtml, "data-generated-doc-folder-base='Directors_Handbook'"), 'Handbook keeps the existing document folder');
+    $check($container('Missing') === null, 'entry file missing from the catalog folder is skipped');
+    $check($container('Escape') === null, 'unsafe folder name is skipped');
+    $check($container('No identity') === null, 'row without identity is not listed');
+} finally {
+    // publications.php closes the shared connection, which also drops the temporary table.
+    try {
+        Db::execute('DROP TEMPORARY TABLE IF EXISTS publications');
+    } catch (Throwable $e) {
+    }
+}
+$freshConnection = (function () {
+    require 'hoa_kit_db.php';
+    return $conn;
+})();
+$check((int)$freshConnection->query('SELECT COUNT(*) FROM publications')->fetch_row()[0] === $realCount, 'real catalog unchanged');
+echo "\n$pass passed\n";

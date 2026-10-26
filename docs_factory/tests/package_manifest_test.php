@@ -71,6 +71,12 @@ try {
     file_put_contents($root . '/Binder/_publications.json', json_encode($invalid));
     $failure = packageTemplateForPublication('1', 'Binder', 'Cover Inserts.md');
     checkPackage(!$failure['success'] && str_contains($failure['message'], 'primary_publication'), 'undefined primary publication is rejected');
+    $copied = $manifest;
+    $copied['template_id'] = 'directors_handbook';
+    file_put_contents($root . '/Binder/_publications.json', json_encode($copied));
+    file_put_contents($root . '/Binder/Spine_YAML.yaml', "title: Spine\n");
+    $failure = packageTemplateForPublication('1', 'Binder', 'Cover Inserts.md');
+    checkPackage(!$failure['success'] && str_contains($failure['message'], 'template_id'), 'template_id copied from another template blocks packaging');
 
     $manifest['publications'][1]['yaml_file'] = '../outside_YAML.yaml';
     file_put_contents($root . '/outside_YAML.yaml', 'title: Outside');
@@ -90,7 +96,7 @@ try {
             checkPackage(validateTemplateMetadata($activeMetadata, $name)['valid'], "{$publication['id']} has required catalog metadata");
         }
     }
-    checkPackage(str_contains($catalog, "\$yamlFileInDest = \$destPath . '/' . \$yamlFilename;"), 'catalog uses manifest-selected YAML after copying');
+    checkPackage(str_contains($catalog, 'getPublicationYamlPath($destPath, $publication)'), 'catalog reads each manifest publication YAML after copying');
     checkPackage(strpos($catalog, 'requirePackagedPublicationsManifest($sourcePath)') < strpos($catalog, 'if (is_dir($destPath))'), 'catalog validates package before replacing existing template');
 } finally {
     // Delete only the unique temporary fixture created by this test.

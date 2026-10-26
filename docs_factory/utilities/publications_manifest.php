@@ -22,13 +22,34 @@ declare(strict_types=1);
  */
 function derivePublicationYamlFilename(string $entryFile): string
 {
+    return derivePublicationFolderStem($entryFile) . '_YAML.yaml';
+}
+
+/**
+ * Filesystem stem shared by a publication's YAML file and the folder a user's
+ * generated document is saved in. "Directors Handbook.md" -> "Directors_Handbook".
+ */
+function derivePublicationFolderStem(string $entryFile): string
+{
     $stem = pathinfo($entryFile, PATHINFO_FILENAME);
     $stem = preg_replace('/[^A-Za-z0-9]+/', '_', $stem);
     $stem = trim((string)$stem, '_');
-    if ($stem === '') {
-        $stem = 'publication';
-    }
-    return $stem . '_YAML.yaml';
+    return $stem === '' ? 'publication' : $stem;
+}
+
+/** Manifest template_id for a template folder. "Directors_Handbook" -> "directors_handbook". */
+function deriveTemplateId(string $templateFolder): string
+{
+    return (string)preg_replace('/[^a-z0-9_]+/', '_', strtolower($templateFolder));
+}
+
+/** Catches manifests copied from another template without updating template_id. */
+function templateIdMismatchError(array $manifest, string $templateFolder): ?string
+{
+    $expected = deriveTemplateId($templateFolder);
+    $actual = (string)($manifest['template_id'] ?? '');
+    return $actual === $expected ? null
+        : "Manifest template_id \"{$actual}\" must be \"{$expected}\" to match template folder \"{$templateFolder}\".";
 }
 
 /**

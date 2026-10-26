@@ -207,6 +207,10 @@ function packageTemplateForPublication($author_id, $template_folder, $markdown_f
         }
 
         $manifest = requirePackagedPublicationsManifest($template_path);
+        $templateIdError = templateIdMismatchError($manifest, (string)$template_folder);
+        if ($templateIdError !== null) {
+            throw new RuntimeException($templateIdError);
+        }
         $primaryPublication = getPrimaryPublicationFromManifest($manifest);
 
         // Create package folder name: author_id + "_" + template_folder

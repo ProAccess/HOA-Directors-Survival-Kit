@@ -591,7 +591,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($manifest === null) {
             $folderName = basename($templatePath);
             $manifest = [
-                'template_id' => preg_replace('/[^a-z0-9_]+/i', '_', strtolower((string)$folderName)),
+                'template_id' => deriveTemplateId((string)$folderName),
                 'template_label' => str_replace('_', ' ', (string)$folderName),
                 'template_description' => '',
                 'primary_publication' => '',
@@ -3604,15 +3604,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         exit;
     } elseif ($action === 'copyTemplateDirectory') {
-        // Copy entire template directory to user's document area
-        $templateFolderName = $_POST['templateFolderName'] ?? null; // e.g., "Directors_Handbook"
+        // Copy a catalog template folder into the user's document area
+        $templateFolderName = $_POST['templateFolderName'] ?? null; // Catalog folder, e.g., "Directors_Handbook"
+        $destinationFolderName = $_POST['destinationFolderName'] ?? null; // Named for the entry file
         $authorId = $_POST['authorId'] ?? null;
         $overwrite = isset($_POST['overwrite']) && $_POST['overwrite'] === 'true';
 
         header('Content-Type: application/json');
 
-        if (!$assn_ID || !$templateFolderName || !$authorId) {
+        if (!$assn_ID || !$templateFolderName || !$destinationFolderName || !$authorId) {
             echo json_encode(['success' => false, 'message' => 'Missing required parameters for template directory copy.']);
+            exit;
+        }
+
+        $isSafeFolder = static fn(string $name): bool => basename($name) === $name && $name[0] !== '.';
+        if (!$isSafeFolder($templateFolderName) || !$isSafeFolder($destinationFolderName) || !ctype_digit((string)$authorId)) {
+            echo json_encode(['success' => false, 'message' => 'Invalid template or document folder name.']);
             exit;
         }
 
@@ -3621,7 +3628,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $sourcePath = APP_ROOT . '/docs_factory/publications/authors/' . $authorId . '/templates/' . $templateFolderName;
 
             // Destination: user's documents area
-            $destinationPath = $rel_pages_base_dir . $templateFolderName;
+            $destinationPath = $rel_pages_base_dir . $destinationFolderName;
 
             // Validate source exists
             if (!is_dir($sourcePath)) {
@@ -3657,7 +3664,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             echo json_encode([
                 'success' => true,
                 'message' => 'Template directory copied successfully.',
-                'folderName' => $templateFolderName
+                'folderName' => $destinationFolderName
             ]);
         } catch (Exception $e) {
             echo json_encode(['success' => false, 'message' => 'Error copying template directory: ' . $e->getMessage()]);

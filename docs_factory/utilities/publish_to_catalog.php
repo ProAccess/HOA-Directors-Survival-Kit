@@ -5,16 +5,16 @@
  * 
  * Processes a packaged template for publication by:
  * 1. Copying the unzipped folder to the publications directory
- * 2. Reading metadata from the manifest's primary publication YAML
- * 3. Inserting/updating the publications database table
- * 4. Setting pub_enable based on validation results
+ * 2. Reading each manifest publication's YAML metadata
+ * 3. Recording one catalog row per publication (author + template folder + publication id)
+ * 4. Enabling new rows only when valid; existing rows keep their pub_id and enabled setting
  */
 
 session_start();
 require_once(__DIR__ . '/../config.php');
 require_once(__DIR__ . '/../../hoa_kit_db.php');
 require_once(__DIR__ . '/../../vendor/autoload.php');
-require_once(__DIR__ . '/publications_manifest.php');
+require_once(__DIR__ . '/publication_catalog.php');
 
 use HOAKit\Db;
 
@@ -41,57 +41,27 @@ if ($action === 'checkExistingPublication') {
         exit;
     }
 
-    // NOTE: pub_filename stores the primary markdown filename (template name with spaces, not underscores)
-    // Check if publication exists for this specific author (try both spaced and underscored variants)
-    $pubFilenameSpace = str_replace('_', ' ', $templateName);
-    $pubFilenameRaw = $templateName;
-    $pubFilenameSpaceMd = $pubFilenameSpace . '.md';
-    $pubFilenameRawMd = $pubFilenameRaw . '.md';
-    $checkSql = "SELECT pub_id, pub_title, pub_author_ID, pub_filename 
-                                 FROM publications 
-                                 WHERE pub_author_ID = ? 
-                                     AND (pub_filename = ? OR pub_filename = ? OR pub_filename = ? OR pub_filename = ? )";
-    $checkRows = Db::fetchAll($checkSql, [$authorId, $pubFilenameSpace, $pubFilenameRaw, $pubFilenameSpaceMd, $pubFilenameRawMd]);
-    $rowsFound = count($checkRows);
-    $destPath = $path_publications . 'authors/' . $authorId . '/templates/' . $templateName;
-    $publicationFolderExists = is_dir($destPath);
-    error_log("📚 checkExistingPublication rows=" . $rowsFound . " (authorId={$authorId}, names=['{$pubFilenameSpace}','{$pubFilenameRaw}','{$pubFilenameSpaceMd}','{$pubFilenameRawMd}'])");
-
-    if ($rowsFound > 0) {
-        $row = $checkRows[0];
-        echo json_encode([
-            'success' => true,
-            'exists' => true,
-            'folderExists' => $publicationFolderExists,
-            'destPath' => $destPath,
-            'publicationTitle' => $row['pub_title'],
-            'pub_id' => $row['pub_id'] ?? null,
-            'matches' => $rowsFound,
-            'matchedFilename' => $row['pub_filename'] ?? null,
-            'attemptedFilenames' => [$pubFilenameSpace, $pubFilenameRaw]
-        ]);
-    } else {
-        // Also return what filenames were attempted so frontend can see the variants
-        // Additionally, provide a sample of existing filenames for this author for debugging
-        $sampleFilenames = Db::fetchAll('SELECT pub_id, pub_filename FROM publications WHERE pub_author_ID = ? LIMIT 5', [$authorId]);
-
-        echo json_encode([
-            'success' => true,
-            'exists' => false,
-            'folderExists' => $publicationFolderExists,
-            'destPath' => $destPath,
-            'matches' => 0,
-            'attemptedFilenames' => [$pubFilenameSpace, $pubFilenameRaw, $pubFilenameSpaceMd, $pubFilenameRawMd],
-            'sampleExisting' => $sampleFilenames
-        ]);
+    if (!isSafeCatalogFolderName($templateName)) {
+        echo json_encode(['success' => false, 'error' => 'Invalid template folder name.']);
+        exit;
     }
+
+    $rows = findCatalogPublicationsForTemplate($authorId, $templateName);
+    $destPath = $path_publications . 'authors/' . $authorId . '/templates/' . $templateName;
+    echo json_encode([
+        'success' => true,
+        'exists' => count($rows) > 0,
+        'folderExists' => is_dir($destPath),
+        'destPath' => $destPath,
+        'publicationTitle' => $rows[0]['pub_title'] ?? null,
+        'matches' => count($rows),
+    ]);
     exit;
 } elseif ($action === 'publishToCatalog') {
     $authorId = isset($_POST['authorId']) ? (int)$_POST['authorId'] : 0;
     $templateName = trim($_POST['templateName'] ?? '');
-    $pubId = isset($_POST['pubId']) && $_POST['pubId'] !== '' ? (int)$_POST['pubId'] : null;
 
-    error_log("📚 publishToCatalog inputs: authorId={$authorId}, templateName={$templateName}, pubId=" . ($pubId ?? 'null'));
+    error_log("📚 publishToCatalog inputs: authorId={$authorId}, templateName={$templateName}");
 
     error_log("📚 Publish to Catalog: Starting publication process for author $authorId, template $templateName");
 
@@ -113,15 +83,26 @@ if ($action === 'checkExistingPublication') {
         $destBasePath = $path_publications . 'authors/' . $authorId . '/templates/';
         $destPath = $destBasePath . $templateName; // Just the template name, no prefix
 
+        if (!isSafeCatalogFolderName($templateName)) {
+            throw new RuntimeException('Invalid template folder name.');
+        }
+
         // Validate the package before changing anything already in the catalog.
         $manifest = requirePackagedPublicationsManifest($sourcePath);
-        $primaryPublication = getPrimaryPublicationFromManifest($manifest);
-        $yamlFilename = $primaryPublication['yaml_file'] ?? derivePublicationYamlFilename($primaryPublication['entry_file']);
-        $yamlFilePath = $sourcePath . '/' . $yamlFilename;
+        $templateIdError = templateIdMismatchError($manifest, $templateName);
+        if ($templateIdError !== null) {
+            throw new RuntimeException($templateIdError);
+        }
+        foreach ($manifest['publications'] as $publication) {
+            $namingError = catalogPublicationNamingError($publication);
+            if ($namingError !== null) {
+                throw new RuntimeException($namingError);
+            }
+        }
+        $primaryKey = (string)$manifest['primary_publication'];
 
         error_log("📚 Source path: $sourcePath");
         error_log("📚 Destination path: $destPath");
-        error_log("📚 YAML file path: $yamlFilePath");
 
         // 1. Verify source folder exists
         if (!is_dir($sourcePath)) {
@@ -174,160 +155,64 @@ if ($action === 'checkExistingPublication') {
 
         error_log("✅ Folder copied successfully to: $destPath");
 
-        // 3. Parse YAML file for metadata
-        error_log("📚 Step 2: Parsing YAML metadata...");
-
-        $yamlFileInDest = $destPath . '/' . $yamlFilename;
-
-        if (!file_exists($yamlFileInDest)) {
-            error_log("❌ YAML file not found: $yamlFileInDest");
-            echo json_encode([
-                'success' => false,
-                'error' => 'YAML metadata file not found in package.'
-            ]);
-            exit;
+        // 3. Read each publication's metadata from the copied package
+        error_log("📚 Step 2: Reading publication metadata...");
+        $catalogEntries = [];
+        $allIssues = [];
+        $labelIssues = count($manifest['publications']) > 1;
+        foreach ($manifest['publications'] as $publication) {
+            $yamlPath = getPublicationYamlPath($destPath, $publication);
+            if ($yamlPath === null) {
+                throw new RuntimeException("YAML metadata for publication {$publication['id']} was not copied to the catalog.");
+            }
+            $entryMetadata = parseYamlMetadata((string)file_get_contents($yamlPath));
+            $entryValidation = validateTemplateMetadata($entryMetadata, $templateName);
+            foreach ($entryValidation['issues'] as $issue) {
+                $allIssues[] = ($labelIssues ? $publication['label'] . ': ' : '') . $issue;
+            }
+            $catalogEntries[] = [
+                'publication' => $publication,
+                'metadata' => $entryMetadata,
+                'valid' => $entryValidation['valid'],
+            ];
         }
-
-        $yamlContent = file_get_contents($yamlFileInDest);
-
-        // Parse YAML content for key fields
-        $metadata = parseYamlMetadata($yamlContent);
-
-        error_log("📚 Parsed metadata: " . json_encode($metadata));
-
-        // 4. Validate metadata
-        error_log("📚 Step 3: Validating metadata...");
-
-        $validationResult = validateTemplateMetadata($metadata, $templateName);
-
+        $validationResult = ['valid' => empty($allIssues), 'issues' => $allIssues];
         if (!$validationResult['valid']) {
-            error_log("⚠️ Validation issues found: " . implode(', ', $validationResult['issues']));
-        } else {
-            error_log("✅ Metadata validation passed");
+            error_log("⚠️ Validation issues found: " . implode(', ', $allIssues));
         }
 
-        // 5. Insert/Update publications table
-        error_log("📚 Step 4: Updating publications database...");
-
-        // Default enable state derived from validation (used for new inserts; existing records preserve current enable)
-        $pubEnable = $validationResult['valid'] ? 1 : 0;
-
-        // Check if publication already exists for this specific author
-        // Prefer explicit pubId when provided (more reliable than name match)
-        $existingRow = null;
-
-        if ($pubId) {
-            $checkSqlById = "SELECT pub_id, pub_enable, pub_rating, pub_filename FROM publications WHERE pub_id = ? AND pub_author_ID = ?";
-            $existingRow = Db::fetchOne($checkSqlById, [$pubId, $authorId]);
-            error_log("📚 Lookup by pub_id: rows=" . ($existingRow !== null ? 1 : 0) . " (pub_id={$pubId}, authorId={$authorId})");
-        }
-
-        // Fallback to filename match if pubId not provided or not found
-        if (!$existingRow) {
-            $pubFilenameSpace = str_replace('_', ' ', $templateName);
-            $pubFilenameRaw = $templateName;
-            $pubFilenameSpaceMd = $pubFilenameSpace . '.md';
-            $pubFilenameRawMd = $pubFilenameRaw . '.md';
-            $checkSql = "SELECT pub_id, pub_enable, pub_rating, pub_filename FROM publications WHERE pub_author_ID = ? AND (pub_filename = ? OR pub_filename = ? OR pub_filename = ? OR pub_filename = ?)";
-            $existingRow = Db::fetchOne($checkSql, [$authorId, $pubFilenameSpace, $pubFilenameRaw, $pubFilenameSpaceMd, $pubFilenameRawMd]);
-            error_log("📚 Lookup by filename variants: rows=" . ($existingRow !== null ? 1 : 0) . " (pub_filename_space={$pubFilenameSpace}, pub_filename_raw={$pubFilenameRaw}, pub_filename_space_md={$pubFilenameSpaceMd}, pub_filename_raw_md={$pubFilenameRawMd}, authorId={$authorId})");
-        }
-
-        if ($existingRow) {
-            // Update existing publication; prefer targeting by pub_id when available to avoid duplicate inserts
-            if (isset($existingRow['pub_enable'])) {
-                $pubEnable = (int)$existingRow['pub_enable'];
+        // 4. Record one catalog row per manifest publication
+        error_log("📚 Step 3: Updating publications database...");
+        $savedEntries = Db::transaction(static function () use ($catalogEntries, $authorId, $templateName) {
+            $saved = [];
+            foreach ($catalogEntries as $entry) {
+                $saved[] = upsertCatalogPublication($authorId, $templateName, $entry['publication'], $entry['metadata'], $entry['valid'])
+                    + ['title' => $entry['metadata']['title']];
             }
-            $targetPubId = $existingRow['pub_id'] ?? null;
-            error_log("📚 Updating existing publication record while preserving non-YAML fields (pub_id=" . ($targetPubId ?? 'unknown') . ")");
-
-            $updated = false;
-
-            if ($targetPubId) {
-                $updateSql = "UPDATE publications 
-                             SET pub_title = ?, 
-                                 pub_subtitle = ?, 
-                                 pub_description = ?, 
-                                 pub_author_ID = ?
-                             WHERE pub_id = ? AND pub_author_ID = ?";
-
-                try {
-                    Db::execute($updateSql, [$metadata['title'], $metadata['subtitle'], $metadata['description'], $authorId, $targetPubId, $authorId]);
-                    // Even if affected_rows is 0 (data unchanged), treat as success because the record exists
-                    $updated = true;
-                } catch (\Throwable $e) {
-                    error_log("⚠️ Update by pub_id failed to execute. pub_id={$targetPubId}, authorId={$authorId}, error=" . $e->getMessage());
-                    echo json_encode([
-                        'success' => false,
-                        'error' => 'Failed to update existing publication by pub_id.'
-                    ]);
-                    exit;
-                }
+            return $saved;
+        });
+        $published = !in_array(false, array_column($savedEntries, 'enabled'), true);
+        $metadata = [];
+        foreach ($catalogEntries as $entry) {
+            if ($entry['publication']['id'] === $primaryKey) {
+                $metadata = $entry['metadata'];
             }
-
-            if (!$updated) {
-                // Fallback to filename match (legacy behavior)
-                $updateSql = "UPDATE publications 
-                             SET pub_title = ?, 
-                                 pub_subtitle = ?, 
-                                 pub_description = ?, 
-                                 pub_author_ID = ?
-                             WHERE pub_filename = ? AND pub_author_ID = ?";
-
-                try {
-                    Db::execute($updateSql, [$metadata['title'], $metadata['subtitle'], $metadata['description'], $authorId, $pubFilename, $authorId]);
-                    // Even if affected_rows is 0 (data unchanged), treat as success because the record exists
-                    $updated = true;
-                } catch (\Throwable $e) {
-                    error_log("⚠️ Update by filename failed to execute. filename={$pubFilename}, authorId={$authorId}, error=" . $e->getMessage());
-                    echo json_encode([
-                        'success' => false,
-                        'error' => 'Failed to update existing publication by filename.'
-                    ]);
-                    exit;
-                }
-            }
-
-            error_log("✅ Database record updated successfully (non-YAML fields preserved)");
-        } else {
-            // Insert new publication
-            error_log("📚 Creating new publication record");
-
-            $insertSql = "INSERT INTO publications 
-                         (pub_title, pub_subtitle, pub_description, pub_author_ID, pub_filename, pub_enable, pub_rating) 
-                         VALUES (?, ?, ?, ?, ?, ?, ?)";
-
-            $rating = 5; // Default rating
-            // NOTE: pub_filename stores the primary markdown filename (template name with spaces, not underscores)
-            $pubFilename = str_replace('_', ' ', $templateName);
-
-            try {
-                Db::execute($insertSql, [$metadata['title'], $metadata['subtitle'], $metadata['description'], $authorId, $pubFilename, $pubEnable, $rating]);
-            } catch (\Throwable $e) {
-                error_log("❌ Database insert failed: " . $e->getMessage());
-                echo json_encode([
-                    'success' => false,
-                    'error' => 'Failed to insert publication database record.'
-                ]);
-                exit;
-            }
-
-            error_log("✅ Database record created successfully");
         }
 
         // 6. Prepare response
         $response = [
             'success' => true,
-            'published' => $pubEnable === 1,
+            'published' => $published,
             'packageFolderName' => $packageFolderName,
             'metadata' => $metadata,
-            'validation' => $validationResult
+            'validation' => $validationResult,
+            'publications' => $savedEntries
         ];
 
         if (!$validationResult['valid']) {
             $response['message'] = 'Template submitted to catalog with validation issues: ' .
                 implode(', ', $validationResult['issues']);
-        } elseif ($pubEnable !== 1) {
+        } elseif (!$published) {
             $response['message'] = 'Template submitted successfully and metadata validation passed. '
                 . 'The existing catalog entry remains disabled and is not available to users. '
                 . 'Resubmission preserves its enabled/disabled setting.';
@@ -336,7 +221,7 @@ if ($action === 'checkExistingPublication') {
         }
 
         error_log("✅ Publication process completed successfully");
-        error_log("📚 Published: " . ($pubEnable ? 'Yes' : 'No (disabled)'));
+        error_log("📚 Published: " . ($published ? 'Yes' : 'No (disabled)'));
 
         echo json_encode($response);
     } catch (Exception $e) {

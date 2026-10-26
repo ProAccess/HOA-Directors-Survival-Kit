@@ -8,9 +8,51 @@ The `_publications.json` file in a template folder defines all publication varia
 Packages require a valid `_publications.json`. Packaging validates every
 publication's Markdown entry and YAML file, then includes the manifest and
 publication files unchanged in the package folder and ZIP. Catalog submission
-uses the primary publication's `yaml_file` for the catalog title, subtitle,
-and description, not a YAML filename inferred from the template folder name.
-Publication metadata remains in YAML; the manifest only identifies the files.
+creates or updates one catalog entry per manifest publication, reading each
+publication's own `yaml_file` for its title, subtitle, and description. It never
+infers a YAML filename from the template folder name. Publication metadata
+remains in YAML; the manifest only identifies the files.
+
+### Catalog identity
+
+Each row in the `publications` table is identified by author
+(`pub_author_ID`), template folder (`pub_template_folder`), and manifest
+publication id (`pub_publication_key`); the database enforces uniqueness.
+`pub_filename` stores the manifest's entry file. Create Documents copies the
+template from `pub_template_folder` and opens `pub_filename`; it no longer
+derives folder or file names from the title. Entries without identity, with an
+unsafe folder name, or whose entry file is missing from the catalog folder are
+not listed.
+
+Resubmitting a template refreshes title, subtitle, description, and entry file
+but keeps each entry's `pub_id` (referenced by usage history) and its enabled
+setting. A new entry starts enabled only when its metadata passes validation.
+
+A user's document is saved under the entry file's name, in a folder named with
+the entry file's stem (`Directors Handbook.md` -> `Directors_Handbook`); the YAML
+file uses the same stem. Packaging and catalog submission therefore require:
+
+- Each entry file is a Markdown file in the template folder. Spaces, hyphens,
+  underscores, and other punctuation are allowed.
+- Each `yaml_file` is the derived name, e.g. `Directors_Handbook_YAML.yaml`.
+  Entries whose names reduce to the same stem (`A-B.md` and `A B.md`) are
+  rejected as duplicate YAML files, since they would share a document folder.
+- `template_id` is derived from the template folder name
+  (`Directors_Handbook` -> `directors_handbook`). This catches a manifest copied
+  from another template without being updated.
+
+**Deployment:** migrations `0002_add_publication_catalog_identity.sql` and
+`0003_backfill_publication_catalog_identity.sql` add the identity columns and
+fill them in for the Directors Handbook and Binder entries. Apply them on each
+environment immediately after syncing this code; until then, Create Documents
+cannot query the new columns. On the VPS:
+
+```bash
+docker compose -f docker-compose.prod.yml exec web php migrate.php apply
+```
+
+Afterwards, any catalog row that still has no `pub_template_folder` is not
+listed in Create Documents; resubmit its template to give it an identity.
 
 Both steps reject missing manifests, invalid mappings, missing publication
 files, and file paths outside the template folder. Catalog submission validates

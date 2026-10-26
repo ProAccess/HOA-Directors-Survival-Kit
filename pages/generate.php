@@ -961,21 +961,27 @@
             // STEP 1: Copy entire template directory BEFORE processing
             // This ensures include() statements can find all necessary files
             const assn_ID = fields.assn_ID.value;
-            // Use the pre-calculated folder name from pub_filename
+            // User's document folder, named for the publication's entry file
             const templateFolderName = sel_pub_generated_folder;
 
             // Get author ID from the publication container with checked checkbox
             const checkedCheckbox = document.querySelector('.pub-checkbox:checked');
             const pubContainer = checkedCheckbox?.closest('.pub-container');
             const authorId = pubContainer?.dataset.authorId || '1';
+            // Catalog template folder the document is copied from
+            const sourceTemplateFolder = pubContainer?.dataset.templateFolderName || '';
 
-            console.log(`Step 1: Copying template directory: ${templateFolderName} from author: ${authorId}`);
+            console.log(`Step 1: Copying template directory ${sourceTemplateFolder} to ${templateFolderName} from author: ${authorId}`);
 
             const copyTemplateDirectory = async (overwrite = false) => {
+                if (!sourceTemplateFolder) {
+                    throw new Error('The selected publication does not identify its template folder.');
+                }
                 const copyFormData = new FormData();
                 copyFormData.append('action', 'copyTemplateDirectory');
                 copyFormData.append('assn_ID', assn_ID);
-                copyFormData.append('templateFolderName', templateFolderName);
+                copyFormData.append('templateFolderName', sourceTemplateFolder);
+                copyFormData.append('destinationFolderName', templateFolderName);
                 copyFormData.append('authorId', authorId);
                 if (overwrite) {
                     copyFormData.append('overwrite', 'true');
@@ -2764,8 +2770,8 @@
             }
 
             const assn_ID = fields.assn_ID.value;
-            // Canonical output file name rule: folder name with underscores replaced by spaces, plus .md
-            const output_filename = `${(sel_pub_generated_folder || '').replace(/_/g, ' ')}.md`;
+            // The user's document keeps the catalog entry file's name
+            const output_filename = sel_pub_filename;
             // Use the pre-calculated folder name from pub_filename (no pub_id prefix)
             gen_doc_folder = `${sel_pub_generated_folder}/`;
             console.log("Generated doc folder set to: " + gen_doc_folder);
