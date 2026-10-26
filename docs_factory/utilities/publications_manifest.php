@@ -115,6 +115,33 @@ function getPrimaryPublicationFromManifest(array $manifest): ?array
 }
 
 /**
+ * Require a distributable manifest and all of its publication entry/YAML files.
+ * Used before packaging and before replacing an existing catalog template.
+ */
+function requirePackagedPublicationsManifest(string $templatePath): array
+{
+    $manifest = loadPublicationsManifest($templatePath);
+    if ($manifest === null) {
+        throw new RuntimeException('A valid _publications.json manifest is required. Rebuild the package from the author template.');
+    }
+    $validation = validatePublicationsManifest($manifest);
+    if (!$validation['ok']) {
+        throw new RuntimeException('Invalid publication manifest: ' . implode('; ', $validation['errors']));
+    }
+    $root = realpath($templatePath);
+    foreach ($manifest['publications'] as $publication) {
+        foreach (['entry_file', 'yaml_file'] as $key) {
+            $file = $publication[$key] ?? ($key === 'yaml_file' ? derivePublicationYamlFilename($publication['entry_file']) : '');
+            $path = realpath($templatePath . '/' . $file);
+            if (!$root || !$path || !is_file($path) || !str_starts_with($path, $root . DIRECTORY_SEPARATOR)) {
+                throw new RuntimeException("Publication {$publication['id']}: missing or invalid {$key}: {$file}");
+            }
+        }
+    }
+    return $manifest;
+}
+
+/**
  * Get a specific publication by ID.
  *
  * @param array  $manifest Loaded manifest

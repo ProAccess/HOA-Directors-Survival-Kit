@@ -60,10 +60,32 @@ The output will be: "Dr. Jane Smith, PhD, Chief Engineer, Acme Corporation"
 
 ### Automatic Loading
 When a template is evaluated, the system:
-1. Loads the publication's `{publicationName}_YAML.txt` file
+1. Loads the publication's `{publicationName}_YAML.yaml` file
 2. Parses the YAML content
-3. Merges all YAML fields into the `fields` object with `pub_` prefix
+3. Resolves expressions in publication text metadata using the active profile and stores the results in the `fields` object with the `pub_` prefix
 4. Makes them available to both Symfony and JavaScript evaluation contexts
+
+### Reusable Author Metadata
+
+Keep profile expressions in the source YAML, for example:
+
+```yaml
+title: '{assn_name} Directors Handbook'
+subtitle: 'An orientation and guide for operating {assn_name}'
+```
+
+With the RedWood Acres profile selected, `fields.pub_title.value` becomes
+`RedWood Acres Directors Handbook`. Selecting a different test profile and
+generating again refreshes the publication fields from the original expressions.
+
+Metadata uses the existing single-expression evaluator (Symfony first, JavaScript
+fallback), not the full document/include pipeline. This avoids recursive metadata
+loading. Invalid expressions stop publishing with an error.
+
+Publishing reloads the selected YAML, refreshes the runtime publication fields,
+and sends a resolved YAML copy for the generated RMarkdown front matter. It does
+not save the resolved values back to the author's YAML. Nested publishing
+settings, including LaTeX commands and cover configuration, remain unchanged.
 
 ### Manual Loading (Advanced)
 For custom workflows, you can manually load publication metadata:

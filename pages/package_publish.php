@@ -177,6 +177,40 @@ if (!defined('APP_ROOT')) {
     // Package & Publish JavaScript Functions
     // Note: These functions exist in shared global scope with profiler_form.php
 
+    function displayPackageSubmissionOutcome(result) {
+        const indicator = document.getElementById('submitCheckmark');
+        const issues = result?.validation?.issues || [];
+        const hasIssues = issues.length > 0 || result?.validation?.valid === false;
+        let title;
+        let message;
+        let type;
+        if (!result?.success) {
+            title = 'Publication Failed';
+            message = result?.error || 'The package could not be submitted to the catalog.';
+            type = 'error';
+            indicator.textContent = 'Submission failed';
+            indicator.style.color = '#dc3545';
+        } else if (hasIssues) {
+            title = 'Submitted with Validation Issues';
+            message = 'Template submitted to catalog with validation issues: ' + issues.join(', ') +
+                (result.published ? ' The catalog entry is currently enabled.' : ' The catalog entry is disabled.');
+            type = 'warning';
+            indicator.textContent = 'Submitted — validation issues';
+            indicator.style.color = '#856404';
+        } else if (!result.published) {
+            title = 'Submitted — Catalog Entry Disabled';
+            message = result.message || 'Submission succeeded and validation passed. The existing catalog entry remains disabled.';
+            type = 'warning';
+            indicator.textContent = 'Submitted — catalog disabled';
+            indicator.style.color = '#856404';
+        } else {
+            indicator.textContent = '✓ Submitted and enabled';
+            indicator.style.color = '#28a745';
+        }
+        indicator.style.visibility = 'visible';
+        if (message) showAlert(message, title, type);
+    }
+
     /**
      * Initialize Package & Publish page with template from Test & Publish
      */
@@ -699,6 +733,7 @@ if (!defined('APP_ROOT')) {
      * Sends email submission to service team
      */
     async function submitPackage() {
+        document.getElementById('submitCheckmark').style.visibility = 'hidden';
         console.log('📤 ========== SUBMIT PACKAGE START ==========');
         console.log('📤 Step 1: Checking template data...');
 
@@ -856,6 +891,8 @@ if (!defined('APP_ROOT')) {
                 );
                 document.getElementById('finalizeCheckmark').style.visibility = 'visible';
                 document.getElementById('packageCheckmark').style.visibility = 'visible';
+                document.getElementById('submitCheckmark').textContent = '✓ Submitted for review';
+                document.getElementById('submitCheckmark').style.color = '#28a745';
                 document.getElementById('submitCheckmark').style.visibility = 'visible';
                 console.log('📤 ========== ADMIN PACKAGE SUBMISSION SUCCESS ==========');
                 return;
@@ -991,14 +1028,7 @@ if (!defined('APP_ROOT')) {
                         publicationSuccess = true;
                         console.log('✅ Template published to catalog successfully!');
 
-                        if (!publishResult.published) {
-                            console.warn('⚠️ Template published but DISABLED:', publishResult.validation.issues);
-                            publicationMessage = 'Template published to catalog but disabled due to validation issues: ' +
-                                publishResult.validation.issues.join(', ');
-                        } else {
-                            console.log('✅ Template is ENABLED and available to users');
-                            publicationMessage = 'Template successfully published to catalog and enabled for users.';
-                        }
+                        publicationMessage = publishResult.message;
                     } else {
                         console.error('❌ Publication to catalog failed:', publishResult.error);
                         publicationMessage = 'Publication to catalog failed: ' + publishResult.error;
@@ -1011,6 +1041,8 @@ if (!defined('APP_ROOT')) {
                 console.error('❌ Exception during catalog publication:', publishError);
                 publicationMessage = 'Publication encountered an error: ' + publishError.message;
             }
+
+            displayPackageSubmissionOutcome(publishResult || { success: false, error: publicationMessage });
 
             if (publicationSuccess && !requiresAdminSubmission) {
                 console.log('📤 Step 6: Sending self-publish notice to admin...');
@@ -1076,33 +1108,15 @@ if (!defined('APP_ROOT')) {
                 if (result.success) {
                     console.log('✅ Email notification sent successfully!');
 
-                    // Show appropriate alert based on publication outcome
-                    if (publicationSuccess) {
-                        if (publishResult && !publishResult.published) {
-                            showAlert(
-                                publicationMessage,
-                                'Template Published (Disabled)',
-                                'warning'
-                            );
-                        }
-                    } else {
-                        showAlert(
-                            publicationMessage,
-                            'Publication Failed',
-                            'error'
-                        );
-                    }
-
                     console.log('📤 Step 11: Displaying success indicators...');
 
                     // Show all checkmarks - submission requires all previous steps
                     document.getElementById('finalizeCheckmark').style.visibility = 'visible';
                     document.getElementById('packageCheckmark').style.visibility = 'visible';
-                    document.getElementById('submitCheckmark').style.visibility = 'visible';
                     console.log('✅ All checkmarks displayed');
 
                     console.log('📤 Step 12: Launching confetti celebration...');
-                    confetti({ // All published. Celebrate!
+                    if (publicationSuccess && publishResult.published && publishResult.validation?.valid !== false) confetti({
                         particleCount: 150,
                         spread: 90,
                         origin: {

@@ -1,0 +1,102 @@
+<?php
+
+require_once dirname(__DIR__) . '/utilities/package_publish.php';
+
+$root = realpath(sys_get_temp_dir()) . '/package-manifest-' . bin2hex(random_bytes(8));
+mkdir($root);
+mkdir($root . '/Binder');
+$publish_config = [];
+function getFileOperationBasePath($authorId)
+{
+    global $root;
+    return $root . '/';
+}
+function checkPackage(bool $ok, string $label): void
+{
+    if (!$ok) throw new RuntimeException($label);
+    echo "PASS $label\n";
+}
+$manifest = [
+    'template_id' => 'binder',
+    'template_label' => 'Binder',
+    'primary_publication' => 'cover-inserts',
+    'publications' => [
+        ['id' => 'cover-inserts', 'label' => 'Cover Inserts', 'entry_file' => 'Cover Inserts.md', 'yaml_file' => 'Cover_Inserts_YAML.yaml'],
+        ['id' => 'spine', 'label' => 'Spine', 'entry_file' => 'Spine.md', 'yaml_file' => 'Spine_YAML.yaml'],
+    ],
+];
+$yaml = "title: '{assn_name} Binder'\nsubtitle: Cover Inserts\ndescription: A useful binder cover.\nauthor: Author\n";
+file_put_contents($root . '/Binder/_publications.json', json_encode($manifest));
+file_put_contents($root . '/Binder/Cover Inserts.md', "# Cover\n");
+file_put_contents($root . '/Binder/Spine.md', "# Spine\n");
+file_put_contents($root . '/Binder/Cover_Inserts_YAML.yaml', $yaml);
+file_put_contents($root . '/Binder/Spine_YAML.yaml', "title: Spine\n");
+file_put_contents($root . '/Binder/Binder_YAML.yaml', "title: Wrong metadata\ndescription: ''\n");
+
+// Load only the catalog metadata functions, without the database/HTTP dispatcher.
+$catalog = file_get_contents(dirname(__DIR__) . '/utilities/publish_to_catalog.php');
+$start = strpos($catalog, 'function parseYamlMetadata(');
+$end = strpos($catalog, 'function publishToCatalogShouldSkipEntry(', $start);
+eval(substr($catalog, $start, $end - $start));
+try {
+    $result = packageTemplateForPublication('1', 'Binder', 'Cover Inserts.md');
+    checkPackage($result['success'], 'manifest-based template packages successfully');
+    checkPackage($result['package_info']['yaml_file'] === 'Cover_Inserts_YAML.yaml', 'package reports primary YAML rather than last scanned YAML');
+    $package = $result['package_info']['package_path'];
+    $packagedManifest = requirePackagedPublicationsManifest($package);
+    $primary = getPrimaryPublicationFromManifest($packagedManifest);
+    $metadata = parseYamlMetadata(file_get_contents(getPublicationYamlPath($package, $primary)));
+    checkPackage($metadata['description'] === 'A useful binder cover.', 'catalog resolves description from primary YAML, not folder-named decoy');
+    checkPackage($metadata['title'] === '{assn_name} Binder', 'catalog preserves intentional profile expressions');
+    checkPackage(validateTemplateMetadata($metadata, 'Binder')['valid'], 'primary metadata passes catalog validation');
+    $zip = new ZipArchive();
+    checkPackage($zip->open($result['zip_path']) === true, 'package ZIP opens');
+    checkPackage($zip->getFromName('_publications.json') === json_encode($manifest), 'ZIP includes manifest without modification');
+    checkPackage($zip->getFromName('Cover_Inserts_YAML.yaml') === $yaml, 'ZIP preserves complete source YAML');
+    checkPackage($zip->getFromName('Spine_YAML.yaml') !== false, 'ZIP includes secondary publication YAML');
+    $zip->close();
+
+    unlink($root . '/Binder/Spine_YAML.yaml');
+    $failure = packageTemplateForPublication('1', 'Binder', 'Cover Inserts.md');
+    checkPackage(!$failure['success'] && str_contains($failure['message'], 'Spine_YAML.yaml'), 'missing secondary YAML blocks packaging');
+    checkPackage(is_file($package . '/_publications.json'), 'validation failure leaves previous package intact');
+    unlink($root . '/Binder/_publications.json');
+    $failure = packageTemplateForPublication('1', 'Binder', 'Cover Inserts.md');
+    checkPackage(!$failure['success'] && str_contains($failure['message'], '_publications.json'), 'no legacy fallback without manifest');
+    file_put_contents($root . '/Binder/_publications.json', '{invalid json');
+    $failure = packageTemplateForPublication('1', 'Binder', 'Cover Inserts.md');
+    checkPackage(!$failure['success'], 'malformed manifest is rejected');
+    $invalid = $manifest;
+    $invalid['primary_publication'] = 'not-defined';
+    file_put_contents($root . '/Binder/_publications.json', json_encode($invalid));
+    $failure = packageTemplateForPublication('1', 'Binder', 'Cover Inserts.md');
+    checkPackage(!$failure['success'] && str_contains($failure['message'], 'primary_publication'), 'undefined primary publication is rejected');
+
+    $manifest['publications'][1]['yaml_file'] = '../outside_YAML.yaml';
+    file_put_contents($root . '/outside_YAML.yaml', 'title: Outside');
+    file_put_contents($root . '/Binder/_publications.json', json_encode($manifest));
+    try {
+        requirePackagedPublicationsManifest($root . '/Binder');
+        throw new RuntimeException('Escaping path was accepted');
+    } catch (RuntimeException $e) {
+        checkPackage(str_contains($e->getMessage(), 'missing or invalid yaml_file'), 'manifest paths must remain inside template folder');
+    }
+    foreach (['Directors_Handbook', 'HOA_Directors_Survival_Kit', 'Directors_Binder_Cover_Art_Inserts'] as $name) {
+        $active = requirePackagedPublicationsManifest(dirname(__DIR__) . '/authorfiles/1/templates/' . $name);
+        checkPackage(getPrimaryPublicationFromManifest($active) !== null, "$name supports manifest-only packaging");
+        $activeRoot = dirname(__DIR__) . '/authorfiles/1/templates/' . $name;
+        foreach ($active['publications'] as $publication) {
+            $activeMetadata = parseYamlMetadata(file_get_contents(getPublicationYamlPath($activeRoot, $publication)));
+            checkPackage(validateTemplateMetadata($activeMetadata, $name)['valid'], "{$publication['id']} has required catalog metadata");
+        }
+    }
+    checkPackage(str_contains($catalog, "\$yamlFileInDest = \$destPath . '/' . \$yamlFilename;"), 'catalog uses manifest-selected YAML after copying');
+    checkPackage(strpos($catalog, 'requirePackagedPublicationsManifest($sourcePath)') < strpos($catalog, 'if (is_dir($destPath))'), 'catalog validates package before replacing existing template');
+} finally {
+    // Delete only the unique temporary fixture created by this test.
+    $iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::CHILD_FIRST);
+    foreach ($iterator as $item) {
+        $item->isDir() ? rmdir($item->getPathname()) : unlink($item->getPathname());
+    }
+    rmdir($root);
+}

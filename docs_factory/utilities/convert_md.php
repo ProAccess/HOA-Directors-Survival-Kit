@@ -374,8 +374,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         return null;
     }
 
-    // Build a DOCX-friendly raster from an SVG cover while resolving image hrefs to local data URIs.
-    function rasterize_cover_svg_for_docx($svgPath, $docDir, $preferredPhotoPath = null)
+    // Make the vector cover self-contained for offline PDF conversion and Word.
+    function prepare_cover_svg($svgPath, $docDir, $preferredPhotoPath = null)
     {
         if (!$svgPath || !file_exists($svgPath)) return null;
         $svgXml = @file_get_contents($svgPath);
@@ -476,26 +476,100 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                     if (!$local || !is_file($local)) {
                         $missedCount++;
-                        cover_log('DOCX rasterize: unresolved image href=' . $href . ' id=' . $imgId . ' svg=' . $svgPath);
+                        cover_log('Vector cover: unresolved image href=' . $href . ' id=' . $imgId . ' svg=' . $svgPath);
                         continue;
                     }
                     $bin = @file_get_contents($local);
-                    if ($bin === false || $bin === '') continue;
-                    // Write photo to a temp file and use file:// URI so magick can load it.
-                    $tmpPhoto = tempnam(sys_get_temp_dir(), 'cover_photo_') . '.' . strtolower(pathinfo($local, PATHINFO_EXTENSION));
-                    if (@file_put_contents($tmpPhoto, $bin) === false) continue;
-                    $photoFileUri = 'file://' . str_replace(' ', '%20', $tmpPhoto);
-                    $img->setAttribute('href', $photoFileUri);
-                    $img->setAttribute('xlink:href', $photoFileUri);
+                    if ($bin === false || $bin === '') {
+                        $missedCount++;
+                        continue;
+                    }
+                    $mime = (new finfo(FILEINFO_MIME_TYPE))->file($local);
+                    $imageUri = 'data:' . $mime . ';base64,' . base64_encode($bin);
+                    $img->setAttribute('href', $imageUri);
+                    $img->setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', $imageUri);
                     $inlinedCount++;
                 }
                 $svgXml = $doc->saveXML();
             }
         }
-        cover_log('DOCX rasterize: svg=' . $svgPath . ' inlined=' . $inlinedCount . ' unresolved=' . $missedCount);
+        cover_log('Prepare vector cover: svg=' . $svgPath . ' inlined=' . $inlinedCount . ' unresolved=' . $missedCount);
         libxml_clear_errors();
         libxml_use_internal_errors($prevUse);
+        if (!$doc->documentElement || $missedCount > 0) {
+            cover_log('Vector cover unavailable: invalid SVG or unresolved linked images: ' . $svgPath);
+            return null;
+        }
+        return $svgXml;
+    }
 
+    function resolve_cover_svg($coverMeta, $docDir)
+    {
+        $candidates = [$coverMeta['output_svg'] ?? null];
+        if (!empty($coverMeta['template'])) {
+            $candidates[] = 'cover/' . basename($coverMeta['template']);
+        }
+        foreach ($candidates as $candidate) {
+            $path = resolve_cover_path($candidate, $docDir);
+            if ($path && strtolower(pathinfo($path, PATHINFO_EXTENSION)) === 'svg') {
+                return $path;
+            }
+        }
+        return null;
+    }
+
+    function resolve_cover_svg_for_html($coverMeta, $docDir)
+    {
+        $svgPath = resolve_cover_svg($coverMeta, $docDir);
+        if (!$svgPath) return null;
+        $svgXml = prepare_cover_svg($svgPath, $docDir);
+        if ($svgXml === null) {
+            cover_log('HTML SVG cover preparation failed; trying raster assets.');
+            return null;
+        }
+        return 'data:image/svg+xml;base64,' . base64_encode($svgXml);
+    }
+
+    function embed_cover_svg_in_docx($zip, $relsDom, $coverXml, $svgXml)
+    {
+        $ctDom = new DOMDocument();
+        if (!$ctDom->loadXML($zip->getFromName('[Content_Types].xml'))) {
+            throw new RuntimeException('Cannot read DOCX content types for SVG cover.');
+        }
+        $ctXpath = new DOMXPath($ctDom);
+        $ctXpath->registerNamespace('ct', 'http://schemas.openxmlformats.org/package/2006/content-types');
+        if (!$ctXpath->query('/ct:Types/ct:Default[translate(@Extension,"SVG","svg")="svg"]')->length) {
+            $type = $ctDom->createElementNS('http://schemas.openxmlformats.org/package/2006/content-types', 'Default');
+            $type->setAttribute('Extension', 'svg');
+            $type->setAttribute('ContentType', 'image/svg+xml');
+            $ctDom->documentElement->appendChild($type);
+        }
+        $usedIds = [];
+        foreach ($relsDom->documentElement->childNodes as $node) {
+            if ($node instanceof DOMElement) $usedIds[] = $node->getAttribute('Id');
+        }
+        $rid = 'rIdCoverSvg';
+        while (in_array($rid, $usedIds, true)) $rid .= '_';
+        $rel = $relsDom->createElementNS('http://schemas.openxmlformats.org/package/2006/relationships', 'Relationship');
+        $rel->setAttribute('Id', $rid);
+        $rel->setAttribute('Type', 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/image');
+        $rel->setAttribute('Target', 'media/cover_prepend.svg');
+        $relsDom->documentElement->appendChild($rel);
+        if (!$zip->addFromString('word/media/cover_prepend.svg', $svgXml) ||
+            !$zip->addFromString('[Content_Types].xml', $ctDom->saveXML())) {
+            throw new RuntimeException('Cannot embed SVG cover in DOCX.');
+        }
+        // Office reads svgBlip; older viewers keep using the existing raster blip.
+        $extension = '<a:extLst><a:ext uri="{96DAC541-7B7A-43D3-8B79-37D633B846F1}">'
+            . '<asvg:svgBlip xmlns:asvg="http://schemas.microsoft.com/office/drawing/2016/SVG/main" r:embed="'
+            . $rid . '"/></a:ext></a:extLst>';
+        return preg_replace('/(<a:blip\b[^>]*?)\/>/', '$1>' . $extension . '</a:blip>', $coverXml, 1);
+    }
+
+    function rasterize_cover_svg_for_docx($svgPath, $docDir, $preferredPhotoPath = null)
+    {
+        $svgXml = prepare_cover_svg($svgPath, $docDir, $preferredPhotoPath);
+        if ($svgXml === null) return null;
         $tmpSvgBase = tempnam(sys_get_temp_dir(), 'cover_docx_svg_');
         if (!$tmpSvgBase) return null;
         $tmpSvgPath = $tmpSvgBase . '.svg';
@@ -508,30 +582,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $tmpJpg = $tmpSvgBase . '.jpg';
         $tmpPng = $tmpSvgBase . '.png';
         $cmds = [
-            // magick handles embedded data-URI base64 images; prefer it first for DOCX cover.
+            RSVG_BIN . ' --dpi-x 150 --dpi-y 150 -f png -o ' . escapeshellarg($tmpPng) . ' ' . escapeshellarg($tmpSvgPath),
+            'rsvg-convert --dpi-x 150 --dpi-y 150 -f png -o ' . escapeshellarg($tmpPng) . ' ' . escapeshellarg($tmpSvgPath),
             '/opt/homebrew/bin/magick -density 600 ' . escapeshellarg($tmpSvgPath) . ' -quality 95 ' . escapeshellarg($tmpJpg),
             'magick -density 600 ' . escapeshellarg($tmpSvgPath) . ' -quality 95 ' . escapeshellarg($tmpJpg),
             '/opt/homebrew/bin/convert -density 600 ' . escapeshellarg($tmpSvgPath) . ' -quality 95 ' . escapeshellarg($tmpJpg),
-            'convert -density 600 ' . escapeshellarg($tmpSvgPath) . ' -quality 95 ' . escapeshellarg($tmpJpg),
-            // rsvg-convert fallback: may not handle embedded data URIs, but try anyway.
-            RSVG_BIN . ' --dpi-x 600 --dpi-y 600 -f png -o ' . escapeshellarg($tmpPng) . ' ' . escapeshellarg($tmpSvgPath),
-            'rsvg-convert --dpi-x 600 --dpi-y 600 -f png -o ' . escapeshellarg($tmpPng) . ' ' . escapeshellarg($tmpSvgPath)
+            'convert -density 600 ' . escapeshellarg($tmpSvgPath) . ' -quality 95 ' . escapeshellarg($tmpJpg)
         ];
 
         foreach ($cmds as $cmd) {
             $out = [];
             $ret = 1;
             @exec($cmd . ' 2>&1', $out, $ret);
-            if (file_exists($tmpJpg) && filesize($tmpJpg) > 0) {
+            if ($ret === 0 && file_exists($tmpJpg) && filesize($tmpJpg) > 0) {
                 @unlink($tmpSvgPath);
                 @unlink($tmpSvgBase);
                 return ['path' => $tmpJpg, 'ext' => 'jpg'];
             }
-            if (file_exists($tmpPng) && filesize($tmpPng) > 0) {
+            if ($ret === 0 && file_exists($tmpPng) && filesize($tmpPng) > 0) {
                 @unlink($tmpSvgPath);
                 @unlink($tmpSvgBase);
                 return ['path' => $tmpPng, 'ext' => 'png'];
             }
+            cover_log('SVG cover raster fallback conversion failed: ' . implode(' | ', $out));
         }
 
         @unlink($tmpSvgPath);
@@ -611,8 +684,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             return ['path' => $assetPath, 'is_temp' => false];
         }
 
-        $tmpPdf = tempnam(sys_get_temp_dir(), 'cover_pdf_') . '.pdf';
-        @unlink($tmpPdf);
+        $tmpBase = tempnam(sys_get_temp_dir(), 'cover_pdf_');
+        if ($tmpBase === false) return null;
+        $tmpPdf = $tmpBase . '.pdf';
+        $tmpSvg = null;
 
         $cmds = [];
         if (in_array($ext, ['png', 'jpg', 'jpeg'], true)) {
@@ -623,11 +698,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'convert ' . escapeshellarg($assetPath) . ' ' . escapeshellarg($tmpPdf),
             ];
         } elseif ($ext === 'svg') {
+            $svgXml = prepare_cover_svg($assetPath, dirname($assetPath));
+            if ($svgXml === null) {
+                unlink($tmpBase);
+                return null;
+            }
+            $tmpSvg = $tmpBase . '.svg';
+            if (file_put_contents($tmpSvg, $svgXml) === false) {
+                unlink($tmpBase);
+                return null;
+            }
+            $assetPath = $tmpSvg;
             $cmds = [
                 RSVG_BIN . ' -f pdf -o ' . escapeshellarg($tmpPdf) . ' ' . escapeshellarg($assetPath),
                 'rsvg-convert -f pdf -o ' . escapeshellarg($tmpPdf) . ' ' . escapeshellarg($assetPath),
-                '/opt/homebrew/bin/magick -density 300 ' . escapeshellarg($assetPath) . ' ' . escapeshellarg($tmpPdf),
-                'magick -density 300 ' . escapeshellarg($assetPath) . ' ' . escapeshellarg($tmpPdf),
             ];
         }
 
@@ -636,24 +720,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $ret = 1;
             @exec($cmd . ' 2>&1', $out, $ret);
             if ($ret === 0 && file_exists($tmpPdf) && filesize($tmpPdf) > 0) {
+                if ($tmpSvg) unlink($tmpSvg);
+                unlink($tmpBase);
                 return ['path' => $tmpPdf, 'is_temp' => true];
             }
+            cover_log('Cover PDF conversion failed: ' . implode(' | ', $out));
         }
 
+        if ($tmpSvg) unlink($tmpSvg);
+        unlink($tmpBase);
         @unlink($tmpPdf);
         return null;
     }
 
     function resolve_cover_pdf_for_prepend($coverMeta, $docDir)
     {
-        // Prefer raster-derived cover assets first (often freshest with photo), then explicit PDF.
+        // Render the saved SVG first to preserve vector text and artwork.
         $candidates = [
+            resolve_cover_svg($coverMeta, $docDir),
+            $coverMeta['output_pdf'] ?? null,
             $coverMeta['output_png'] ?? null,
             $coverMeta['output_jpg'] ?? null,
             $coverMeta['output_jpeg'] ?? null,
             $coverMeta['output_path'] ?? null,
-            $coverMeta['output_pdf'] ?? null,
-            $coverMeta['output_svg'] ?? null,
         ];
 
         foreach ($candidates as $cand) {
@@ -663,8 +752,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             $pdf = convert_cover_asset_to_pdf($resolved);
             if ($pdf && !empty($pdf['path'])) {
+                cover_log('PDF cover selected: ' . $resolved);
                 return $pdf;
             }
+            cover_log('PDF cover candidate failed; trying next asset: ' . $resolved);
         }
 
         return null;
@@ -2410,18 +2501,17 @@ LUA;
                             $coverChoice = null;
                             if ($coverEnabled) {
                                 $jpgPath = resolve_cover_path_for_html($coverMeta['output_jpg'], $docDir);
-                                $svgPath = resolve_cover_path_for_html($coverMeta['output_svg'], $docDir);
+                                $svgSource = resolve_cover_svg_for_html($coverMeta, $docDir);
                                 $pngPath = resolve_cover_path_for_html($coverMeta['output_png'], $docDir);
-                                if ($jpgPath) {
+                                if ($svgSource) {
+                                    $coverChoice = 'svg';
+                                    $coverSrc = $svgSource;
+                                } elseif ($jpgPath) {
                                     $coverChoice = 'jpg';
                                     $coverSrc = (strpos($coverMeta['output_jpg'] ?? '', 'http') === 0) ? ($coverMeta['output_jpg']) : ltrim(str_replace($docDir . '/', '', $jpgPath), '/');
                                 } elseif ($pngPath) {
                                     $coverChoice = 'png';
                                     $coverSrc = (strpos($coverMeta['output_png'] ?? '', 'http') === 0) ? ($coverMeta['output_png']) : ltrim(str_replace($docDir . '/', '', $pngPath), '/');
-                                } elseif ($svgPath) {
-                                    $coverChoice = 'svg';
-                                    // Prefer relative path when under the same directory
-                                    $coverSrc = (strpos($coverMeta['output_svg'] ?? '', 'http') === 0) ? ($coverMeta['output_svg']) : ltrim(str_replace($docDir . '/', '', $svgPath), '/');
                                 }
 
                                 if ($coverSrc) {
@@ -2433,7 +2523,7 @@ LUA;
                                         $coverHtml = '<div id="cover-page"><img src="' . htmlspecialchars($coverSrc, ENT_QUOTES) . '" alt="Cover" /></div>';
                                         // Insert cover immediately after <body>
                                         $htmlContent = preg_replace('/(<body[^>]*>)/i', '$1' . $coverHtml, $htmlContent, 1);
-                                        cover_log('HTML cover injected using ' . $coverChoice . ' asset: ' . $coverSrc);
+                                        cover_log('HTML cover injected using ' . $coverChoice . ' asset: ' . ($coverChoice === 'svg' ? 'embedded SVG' : $coverSrc));
                                     }
                                 } else {
                                     cover_log('HTML cover skipped (no cover asset resolved)');
@@ -2832,12 +2922,15 @@ $(document).ready(function() {
                                         }
                                     }
 
-                                    // Optional cover prepend for DOCX (prefer PNG/JPG; fall back to PDF first-page raster).
+                                    // Embed SVG artwork with a raster fallback for older Word viewers.
                                     if ($coverEnabled && $firstBodyChild && !$docxCoverPrependedInSource) {
                                         $coverImagePath = null;
                                         $coverImageExt = null;
+                                        $coverSvgPath = resolve_cover_svg($coverMeta, $docDir);
+                                        $coverSvgXml = $coverSvgPath ? prepare_cover_svg($coverSvgPath, $docDir) : null;
+                                        $coverRasterTemp = null;
 
-                                        // DOCX policy: use pre-composed raster assets only (no SVG rasterization in this path).
+                                        // Saved raster assets remain available if SVG rendering is unavailable.
                                         $pickCoverImage = function () use (&$coverMeta, $docDir) {
                                             $candidates = [];
                                             // Strongest candidates first: explicit composed JPEG outputs.
@@ -2866,7 +2959,11 @@ $(document).ready(function() {
                                             return null;
                                         };
 
-                                        $coverImagePath = $pickCoverImage();
+                                        if ($coverSvgXml !== null) {
+                                            $coverRasterTemp = rasterize_cover_svg_for_docx($coverSvgPath, $docDir);
+                                            $coverImagePath = $coverRasterTemp['path'] ?? null;
+                                        }
+                                        if (!$coverImagePath) $coverImagePath = $pickCoverImage();
                                         if ($coverImagePath) {
                                             $coverImageExt = strtolower(pathinfo($coverImagePath, PATHINFO_EXTENSION));
                                             cover_log('DOCX ZIP prepend: raster candidate selected ' . $coverImagePath . ' ext=' . $coverImageExt);
@@ -2902,7 +2999,10 @@ $(document).ready(function() {
                                         if ($coverImagePath && in_array($coverImageExt, ['png', 'jpg', 'jpeg'], true)) {
                                             $mediaExt = ($coverImageExt === 'jpeg') ? 'jpg' : $coverImageExt;
                                             $mediaTarget = 'word/media/cover_prepend.' . $mediaExt;
-                                            if ($zip->addFile($coverImagePath, $mediaTarget)) {
+                                            $imgInfo = getimagesize($coverImagePath);
+                                            $coverImageBytes = file_get_contents($coverImagePath);
+                                            if ($coverRasterTemp) unlink($coverRasterTemp['path']);
+                                            if ($coverImageBytes !== false && $zip->addFromString($mediaTarget, $coverImageBytes)) {
                                                 // Ensure content type exists for image extension.
                                                 $ctXml = $zip->getFromName('[Content_Types].xml');
                                                 if ($ctXml !== false) {
@@ -2952,7 +3052,6 @@ $(document).ready(function() {
                                                 $maxWemu = $maxWtw * 635;
                                                 $maxHemu = $maxHtw * 635;
 
-                                                $imgInfo = @getimagesize($coverImagePath);
                                                 $imgW = $imgInfo[0] ?? 1;
                                                 $imgH = $imgInfo[1] ?? 1;
                                                 $ratio = ($imgH > 0) ? ($imgW / $imgH) : 1;
@@ -2964,6 +3063,12 @@ $(document).ready(function() {
                                                 }
 
                                                 $coverXml = '<w:p xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:drawing><wp:inline><wp:extent cx="' . $cx . '" cy="' . $cy . '"/><wp:docPr id="7001" name="Cover" descr="Cover"/><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="7002" name="Cover"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="' . $coverRid . '"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="' . $cx . '" cy="' . $cy . '"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>';
+                                                if ($coverSvgXml !== null) {
+                                                    $coverXml = embed_cover_svg_in_docx($zip, $relsDom, $coverXml, $coverSvgXml);
+                                                    cover_log('DOCX vector cover embedded: ' . $coverSvgPath);
+                                                } else {
+                                                    cover_log('DOCX vector cover unavailable; using raster fallback.');
+                                                }
                                                 $coverPara = $docDom->createDocumentFragment();
                                                 if ($coverPara->appendXML($coverXml)) {
                                                     // End the cover with a dedicated section break that

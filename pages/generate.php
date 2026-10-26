@@ -1316,20 +1316,29 @@
         // Ensure publication metadata variables are available during expression evaluation.
         // Some include files rely on {pub_title}; if metadata is not loaded yet,
         // that expression can collapse to an empty string.
-        if (typeof fields !== 'undefined' && fields && !isAuthorModeTestPublish) {
+        if (typeof fields !== 'undefined' && fields) {
             const fallbackPubTitle = String(sel_pub_name || generatedFolderForRun || '')
                 .replace(/_/g, ' ')
                 .trim();
 
             try {
                 if (typeof loadPublicationMetadata === 'function') {
-                    const metadataKey = String(generatedFolderForRun || '').trim();
+                    const metadataKey = String(
+                        isAuthorModeTestPublish ? authorTemplateFolderForRun : generatedFolderForRun
+                    ).trim();
                     if (metadataKey !== '') {
-                        await loadPublicationMetadata(metadataKey);
+                        if (!await loadPublicationMetadata(metadataKey)) {
+                            throw new Error('Unable to resolve publication metadata for the active profile.');
+                        }
                     }
                 }
             } catch (pubMetaErr) {
-                console.warn('⚠️ Publication metadata load failed during generation:', pubMetaErr);
+                console.error('Publication metadata load failed during generation:', pubMetaErr);
+                return {
+                    success: false,
+                    errorType: 'PUBLICATION_METADATA_FAILED',
+                    message: pubMetaErr.message
+                };
             }
 
             if (!fields.pub_title || typeof fields.pub_title !== 'object') {

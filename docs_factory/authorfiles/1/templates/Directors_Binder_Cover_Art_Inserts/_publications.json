@@ -1,20 +1,21 @@
 {
-    "template_id": "directors_binder_cover_art_inserts",
-    "template_label": "Directors Binder Cover Art Inserts",
-    "template_description": "",
-    "primary_publication": "directors-binder-cover-art-inserts",
-    "publications": [
-        {
-            "id": "directors-binder-cover-art-inserts",
-            "label": "Directors Binder Cover Inserts",
-            "entry_file": "Directors Binder Cover Art Inserts.md",
-            "yaml_file": "Directors_Binder_Cover_Art_Inserts_YAML.yaml",
-            "type": "publication",
-            "intended_for": [],
-            "version": "1.0.0",
-            "last_published": null,
-            "created": "2026-10-24T19:33:59-07:00",
-            "created_by": 1
-        }
-    ]
+  "template_id": "directors_binder_cover_art_inserts",
+  "template_label": "Directors Binder Cover Art Inserts",
+  "template_description": "",
+  "primary_publication": "directors-binder-cover-art-inserts",
+  "publications": [
+    {
+      "id": "directors-binder-cover-art-inserts",
+      "label": "Directors Binder Cover Inserts",
+      "entry_file": "Directors Binder Cover Inserts.md",
+      "yaml_file": "Directors_Binder_Cover_Inserts_YAML.yaml",
+      "type": "publication",
+      "intended_for": [
+      ],
+      "version": "1.0.0",
+      "last_published": null,
+      "created": "2026-10-24T19:33:59-07:00",
+      "created_by": 1
+    }
+  ]
 }

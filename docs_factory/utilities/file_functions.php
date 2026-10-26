@@ -3872,7 +3872,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $assn_ID,
                 $markdownFileRelativePath,
                 $yamlFileRelativePath,
-                $outputRmdFileRelativePath
+                $outputRmdFileRelativePath,
+                $_POST['runtimeYamlContent'] ?? null
             );
             error_log("prepareRmdFile: prepareRmdDocument returned - success: " . ($result['success'] ? 'true' : 'false') . ", message: " . $result['message']);
         } catch (Exception $e) {
@@ -7352,9 +7353,10 @@ function detectUnevaluatedTemplateExpressions($content, $contextLabel = 'content
  * @param string $markdownPath Relative path to markdown file
  * @param string $yamlPath Relative path to YAML file
  * @param string $outputRmdPath Relative path for output Rmd file
+ * @param string|null $runtimeYamlContent Resolved metadata copy; never written to the source YAML
  * @return array Result with success status and message
  */
-function prepareRmdDocument($assn_ID, $markdownPath, $yamlPath, $outputRmdPath)
+function prepareRmdDocument($assn_ID, $markdownPath, $yamlPath, $outputRmdPath, $runtimeYamlContent = null)
 {
     error_log("prepareRmdDocument: START - assn_ID: $assn_ID, markdownPath: $markdownPath, yamlPath: $yamlPath");
 
@@ -7480,8 +7482,16 @@ function prepareRmdDocument($assn_ID, $markdownPath, $yamlPath, $outputRmdPath)
             }
         }
 
-        // NEW: Process template expressions in YAML content using existing unified evaluation system
-        $yamlContent = processYamlTemplateExpressions($yamlContent, $assn_ID);
+        // The browser resolves publication fields with the active profile. Only the
+        // generated Rmd receives this copy; the author's source YAML stays reusable.
+        if ($runtimeYamlContent !== null) {
+            if (!is_string($runtimeYamlContent) || trim($runtimeYamlContent) === '') {
+                throw new Exception('Resolved publication YAML must be a non-empty string.');
+            }
+            $yamlContent = $runtimeYamlContent;
+        } else {
+            $yamlContent = processYamlTemplateExpressions($yamlContent, $assn_ID);
+        }
 
         // Convert format indicators if needed
         //$yamlContent = convert_format_indicators($yamlContent);

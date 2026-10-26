@@ -1281,6 +1281,15 @@
         return defaultValue;
     }
 
+    function savePublicationTocSetting(yamlObj, enabled, selectedFormat) {
+        const formatKey = PUBLISH_CONFIG.supported_formats[selectedFormat]?.format || 'html_document';
+        yamlObj.toc = enabled;
+        // Format-specific values take precedence both when loading and rendering.
+        if (yamlObj.output?.[formatKey] && typeof yamlObj.output[formatKey] === 'object') {
+            yamlObj.output[formatKey].toc = enabled;
+        }
+    }
+
     async function loadYamlPropertiesToForm(assn_ID, publicationName, specificSelectedFileRelativePath) {
         const yamlFormContainer = document.getElementById('yamlEditorControlsContainer');
         const errMsgEl = document.getElementById('publish_pubGenErrMsg');
@@ -1418,7 +1427,7 @@
             const titlepage = getYamlValue(parsedYaml, selectedFormatKey, 'titlepage', true);
             setCheckboxValue('yamlTitlePage', titlepage === true || String(titlepage).toLowerCase() === 'yes');
 
-            const toc = getYamlValue(parsedYaml, selectedFormatKey, 'toc', false);
+            const toc = getYamlValue(parsedYaml, selectedFormatKey, 'toc', true);
             setCheckboxValue('yamlToc', toc === true || String(toc).toLowerCase() === 'true');
 
             setElementValue('yamlTocLevels', getYamlValue(parsedYaml, selectedFormatKey, 'toc_depth', 3));
@@ -3492,6 +3501,7 @@
             // Only add titlepage for formats that support it (pdf, latex)
             // Always add these standard properties
             outputBlock.toc = formValues.toc;
+            savePublicationTocSetting(yamlOutputObject, formValues.toc, selectedFormat);
             outputBlock.toc_depth = formValues.tocDepth;
 
             // Handle properties that are only valid for certain formats to avoid errors
@@ -3609,6 +3619,35 @@
         const selectedYamlFileForMdSource = resolveYamlPathForMarkdown(pub.markdownFile) || `${publicationName}/${publicationName}_YAML.yaml`;
         const generatedRmdOutputPath = `${fileDetails.dirName}/${fileDetails.baseName}${PUBLISH_CONFIG.temp_suffixes.generated}`;
 
+        // Read the selected publication afresh so profile switches and YAML edits cannot
+        // reuse another publication's resolved metadata. This copy is never saved.
+        const metadataFormData = new FormData();
+        metadataFormData.append('action', 'getYamlData');
+        metadataFormData.append('assn_ID', assn_ID);
+        metadataFormData.append('yamlFileRelativePath', selectedYamlFileForMdSource);
+        appendExplicitModeFlags(metadataFormData, authorModeActive);
+        const metadataResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
+            method: 'POST',
+            body: metadataFormData
+        });
+        const metadataResult = await metadataResponse.json();
+        if (!metadataResponse.ok || !metadataResult.success || typeof metadataResult.data !== 'string') {
+            throw new Error(metadataResult.message || 'Failed to load publication metadata.');
+        }
+        const yamlText = metadataResult.data.trim()
+            .replace(/^---[ \t]*\r?\n/, '')
+            .replace(/\r?\n---[ \t]*$/, '');
+        const runtimeYaml = jsyaml.load(yamlText, { schema: jsyaml.CORE_SCHEMA });
+        if (!runtimeYaml || typeof runtimeYaml !== 'object' || Array.isArray(runtimeYaml)) {
+            throw new Error('Publication YAML must contain a metadata object.');
+        }
+        const resolvedMetadata = await evaluatePublicationMetadataFields(runtimeYaml);
+        for (const key of Object.keys(runtimeYaml)) {
+            if (Object.prototype.hasOwnProperty.call(resolvedMetadata, key)) {
+                runtimeYaml[key] = resolvedMetadata[key];
+            }
+        }
+
         // Call the shared utility to prepare the file
         const prepareMdFormData = new FormData();
         prepareMdFormData.append('action', 'prepareRmdFile');
@@ -3618,6 +3657,11 @@
         prepareMdFormData.append('outputRmdFileRelativePath', generatedRmdOutputPath);
         prepareMdFormData.append('isAuthorMode', authorModeActive ? 'true' : 'false');
         prepareMdFormData.append('forceAuthorMode', authorModeActive ? 'true' : 'false');
+        prepareMdFormData.append('runtimeYamlContent', "---\n" + jsyaml.dump(runtimeYaml, {
+            indent: 2,
+            lineWidth: -1,
+            noRefs: true
+        }) + "\n---");
 
         const prepareMdResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
             method: 'POST',
@@ -10068,7 +10112,7 @@
                 }
             };
 
-            yamlData.toc = getCheckboxValue('modal_yamlToc');
+            savePublicationTocSetting(yamlData, getCheckboxValue('modal_yamlToc'), lastSelection.formatKey);
             yamlData.toc_separate = getCheckboxValue('modal_yamlTocSeparate');
             yamlData.toc_depth = parseInt(getElementValue('modal_yamlTocLevels', '3'), 10) || 3;
             yamlData.toc_float = getCheckboxValue('modal_yamlTocFloat');
@@ -10390,7 +10434,7 @@
 
             // Keep global publication metadata fields in sync for expression evaluation contexts
             if (typeof window.syncPublicationMetadataFieldsFromYaml === 'function') {
-                window.syncPublicationMetadataFieldsFromYaml(yamlData);
+                await evaluatePublicationMetadataFields(yamlData);
             }
 
             // Refresh saved-cover label in the dialog to reflect the just-saved template
@@ -20050,7 +20094,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                         authorComplete: authorBylineVal,
                         byline: authorBylineVal,
                         date: getYamlValue(yamlObj, selectedFormatKey, 'date', ''),
-                        toc: getYamlValue(yamlObj, selectedFormatKey, 'toc', false),
+                        toc: getYamlValue(yamlObj, selectedFormatKey, 'toc', true),
                         tocSeparate: getYamlValue(yamlObj, selectedFormatKey, 'toc_separate', false),
                         tocLevels: getYamlValue(yamlObj, selectedFormatKey, 'toc_depth', '3'),
                         tocFloat: getYamlValue(yamlObj, selectedFormatKey, 'toc_float', false),
@@ -20264,7 +20308,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                 fullYamlObj.special_author_overrides = yamlData.special_author_overrides;
             }
 
-            fullYamlObj.toc = yamlData.toc || false;
+            savePublicationTocSetting(fullYamlObj, yamlData.toc ?? true, getLastPublicationSelection()?.formatKey);
             fullYamlObj.toc_separate = yamlData.tocSeparate || false;
             fullYamlObj.toc_depth = yamlData.tocLevels || '3';
             fullYamlObj.toc_float = yamlData.tocFloat || false;
@@ -20373,7 +20417,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
 
             // Refresh global publication metadata fields so expression checks see latest YAML values
             if (typeof window.syncPublicationMetadataFieldsFromYaml === 'function') {
-                window.syncPublicationMetadataFieldsFromYaml(fullYamlObj);
+                await evaluatePublicationMetadataFields(fullYamlObj);
             }
 
             console.log(`✅ YAML saved successfully - structure preserved`);

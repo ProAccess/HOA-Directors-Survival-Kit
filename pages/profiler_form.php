@@ -12021,6 +12021,39 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             return true;
         }
 
+        async function evaluatePublicationMetadataFields(yamlObj) {
+            if (!syncPublicationMetadataFieldsFromYaml(yamlObj)) {
+                throw new Error('Profile fields are not available for publication metadata evaluation.');
+            }
+            const resolved = {};
+            for (const key of ['title', 'subtitle', 'description', 'author', 'author_prefix',
+                'author_suffix', 'author_position', 'author_organization', 'author_complete', 'date']) {
+                const raw = String(fields[`pub_${key}`].value ?? '');
+                let value = '';
+                let offset = 0;
+                for (const expression of findBalancedExpressions(raw)) {
+                    if (expression.isIncomplete) {
+                        throw new Error(`Publication ${key}: incomplete expression ${expression.fullMatch}`);
+                    }
+                    // Evaluate individual expressions, never the document/include pipeline.
+                    const data = {};
+                    for (const [name, field] of Object.entries(fields)) {
+                        data[name] = field && typeof field === 'object' && 'value' in field ?
+                            (field.type === 'checkbox' && field.options ? field.options : field.value) : field;
+                    }
+                    const result = await evaluateExpression(expression.innerExpression, data);
+                    if (!result.success) {
+                        throw new Error(`Publication ${key}: ${result.error || 'Expression evaluation failed'}`);
+                    }
+                    value += raw.slice(offset, expression.startIndex) + String(result.value ?? '');
+                    offset = expression.endIndex;
+                }
+                resolved[key] = value + raw.slice(offset);
+                fields[`pub_${key}`].value = resolved[key];
+            }
+            return resolved;
+        }
+
         // Load publication metadata from YAML file and merge into fields object
         async function loadPublicationMetadata(publicationName) {
             console.log('📄 Loading publication metadata for:', publicationName);
@@ -12070,59 +12103,14 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     }
                     cleaned = cleaned.trim();
 
-                    // Parse the cleaned content
-                    try {
-                        parsedYaml = jsyaml.load(cleaned, {
-                            schema: jsyaml.CORE_SCHEMA
-                        }) || {};
-                    } catch (parseError) {
-                        console.error('❌ YAML parsing failed:', parseError);
-                        parsedYaml = {};
-                    }
+                    parsedYaml = jsyaml.load(cleaned, {
+                        schema: jsyaml.CORE_SCHEMA
+                    }) || {};
                 }
 
                 // Merge publication metadata into fields object with pub_ prefix
-                if (typeof parsedYaml === 'object') {
-                    // 🔄 EVALUATE EXPRESSIONS: Publication metadata may contain template expressions
-                    // that need to be evaluated (e.g., title: "{assn_name} Directors Handbook")
-                    const evaluateMetadataValue = async (value) => {
-                        // 🚨 CRITICAL FIX: Disable metadata evaluation - causes infinite loop
-                        // The evalExpressions call processes includes which recursively calls evalExpressions
-                        // For Test & Debug, raw metadata values are sufficient - they'll be available
-                        // as fields.pub_title etc. for use in documents
-                        return value; // Return raw value without evaluation
-
-                        /* DISABLED - Causes infinite loop:
-                        if (typeof value === 'string' && value.includes('{') && value.includes('}')) {
-                            // [old code disabled]
-                        }
-                        return value;
-                        */
-                    };
-
-                    // Evaluate all metadata values that might contain expressions
-                    const title = await evaluateMetadataValue(parsedYaml.title || '');
-                    const subtitle = await evaluateMetadataValue(parsedYaml.subtitle || '');
-                    const description = await evaluateMetadataValue(parsedYaml.description || '');
-                    const author = await evaluateMetadataValue(parsedYaml.author || '');
-                    const authorPrefix = await evaluateMetadataValue(parsedYaml.author_prefix || '');
-                    const authorSuffix = await evaluateMetadataValue(parsedYaml.author_suffix || '');
-                    const authorPosition = await evaluateMetadataValue(parsedYaml.author_position || '');
-                    const authorOrganization = await evaluateMetadataValue(parsedYaml.author_organization || '');
-                    const authorComplete = await evaluateMetadataValue(parsedYaml.author_complete || '');
-
-                    syncPublicationMetadataFieldsFromYaml({
-                        ...parsedYaml,
-                        title,
-                        subtitle,
-                        description,
-                        author,
-                        author_prefix: authorPrefix,
-                        author_suffix: authorSuffix,
-                        author_position: authorPosition,
-                        author_organization: authorOrganization,
-                        author_complete: authorComplete
-                    });
+                if (parsedYaml && typeof parsedYaml === 'object' && !Array.isArray(parsedYaml)) {
+                    await evaluatePublicationMetadataFields(parsedYaml);
 
                     console.log('✅ Publication metadata loaded:', {
                         title: fields.pub_title.value,

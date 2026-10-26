@@ -10,6 +10,7 @@
  */
 
 // Note: This file is included by file_functions.php, so session and config are already available
+require_once __DIR__ . '/publications_manifest.php';
 
 /**
  * Recursively delete a directory and all its contents
@@ -205,6 +206,9 @@ function packageTemplateForPublication($author_id, $template_folder, $markdown_f
             ];
         }
 
+        $manifest = requirePackagedPublicationsManifest($template_path);
+        $primaryPublication = getPrimaryPublicationFromManifest($manifest);
+
         // Create package folder name: author_id + "_" + template_folder
         $package_folder_name = $author_id . "_" . $template_folder;
         $package_path = $template_path . "/" . $package_folder_name;
@@ -259,7 +263,7 @@ function packageTemplateForPublication($author_id, $template_folder, $markdown_f
         $package_info = [
             'md_files' => [],
             'images' => [],
-            'yaml_file' => null,
+            'yaml_file' => $primaryPublication['yaml_file'] ?? derivePublicationYamlFilename($primaryPublication['entry_file']),
             'examples' => [],
             'package_folder' => $package_folder_name,
             'package_path' => $package_path
@@ -281,8 +285,12 @@ function packageTemplateForPublication($author_id, $template_folder, $markdown_f
                 $should_copy = false;
                 $destination = null;
 
+                if ($item === '_publications.json') {
+                    $should_copy = true;
+                    $destination = $package_path . '/' . $item;
+                }
                 // Copy ALL .md files (templates may use include() function)
-                if ($mdMode === 'all' && pathinfo($item, PATHINFO_EXTENSION) === 'md') {
+                elseif ($mdMode === 'all' && pathinfo($item, PATHINFO_EXTENSION) === 'md') {
                     // Skip temporary files (temp_, _temp patterns, but NOT html_dependencies_ or Customized_ files)
                     if (
                         (strpos($item, 'temp_') === 0 && strpos($item, 'html_dependencies_') !== 0) ||
@@ -301,7 +309,6 @@ function packageTemplateForPublication($author_id, $template_folder, $markdown_f
                 elseif (str_ends_with($item, $yamlSuffix) || str_ends_with($item, '_YAML.txt')) {
                     $should_copy = true;
                     $destination = $package_path . "/" . $item;
-                    $package_info['yaml_file'] = $item;
                     error_log("Packaging: Including YAML file: " . $item);
                 }
                 // Collect .html and .pdf files for examples folder (exclude temp_ files but include html_dependencies_ and Customized_ files)
@@ -333,12 +340,15 @@ function packageTemplateForPublication($author_id, $template_folder, $markdown_f
                     }
 
                     // Copy file
-                    if (copy($item_path, $destination)) {
-                        $copied_files[] = $item;
+                    if (!copy($item_path, $destination)) {
+                        throw new RuntimeException('Failed to copy required package file: ' . $item);
                     }
+                    $copied_files[] = $item;
                 }
             }
         }
+
+        requirePackagedPublicationsManifest($package_path);
 
         // 2. Handle images-md folder specifically (if it exists)
         $images_md_path = $template_path . '/images-md';
@@ -688,6 +698,7 @@ function packageTemplateForPublication($author_id, $template_folder, $markdown_f
             'zip_path' => $zip_path
         ];
     } catch (Exception $e) {
+        error_log('packageTemplateForPublication: ' . $e->getMessage());
         return [
             'success' => false,
             'message' => 'Packaging error: ' . $e->getMessage()

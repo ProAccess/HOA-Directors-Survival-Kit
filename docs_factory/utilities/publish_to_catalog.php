@@ -5,7 +5,7 @@
  * 
  * Processes a packaged template for publication by:
  * 1. Copying the unzipped folder to the publications directory
- * 2. Parsing the _YAML.yaml file for metadata (legacy .txt supported)
+ * 2. Reading metadata from the manifest's primary publication YAML
  * 3. Inserting/updating the publications database table
  * 4. Setting pub_enable based on validation results
  */
@@ -14,6 +14,7 @@ session_start();
 require_once(__DIR__ . '/../config.php');
 require_once(__DIR__ . '/../../hoa_kit_db.php');
 require_once(__DIR__ . '/../../vendor/autoload.php');
+require_once(__DIR__ . '/publications_manifest.php');
 
 use HOAKit\Db;
 
@@ -112,10 +113,11 @@ if ($action === 'checkExistingPublication') {
         $destBasePath = $path_publications . 'authors/' . $authorId . '/templates/';
         $destPath = $destBasePath . $templateName; // Just the template name, no prefix
 
-        $yamlFilePath = $sourcePath . '/' . $templateName . '_YAML.yaml';
-        if (!file_exists($yamlFilePath)) {
-            $yamlFilePath = $sourcePath . '/' . $templateName . '_YAML.txt'; // legacy
-        }
+        // Validate the package before changing anything already in the catalog.
+        $manifest = requirePackagedPublicationsManifest($sourcePath);
+        $primaryPublication = getPrimaryPublicationFromManifest($manifest);
+        $yamlFilename = $primaryPublication['yaml_file'] ?? derivePublicationYamlFilename($primaryPublication['entry_file']);
+        $yamlFilePath = $sourcePath . '/' . $yamlFilename;
 
         error_log("📚 Source path: $sourcePath");
         error_log("📚 Destination path: $destPath");
@@ -175,7 +177,7 @@ if ($action === 'checkExistingPublication') {
         // 3. Parse YAML file for metadata
         error_log("📚 Step 2: Parsing YAML metadata...");
 
-        $yamlFileInDest = $destPath . '/' . $templateName . '_YAML.yaml';
+        $yamlFileInDest = $destPath . '/' . $yamlFilename;
 
         if (!file_exists($yamlFileInDest)) {
             error_log("❌ YAML file not found: $yamlFileInDest");
@@ -323,8 +325,12 @@ if ($action === 'checkExistingPublication') {
         ];
 
         if (!$validationResult['valid']) {
-            $response['message'] = 'Template published to catalog but disabled due to validation issues: ' .
+            $response['message'] = 'Template submitted to catalog with validation issues: ' .
                 implode(', ', $validationResult['issues']);
+        } elseif ($pubEnable !== 1) {
+            $response['message'] = 'Template submitted successfully and metadata validation passed. '
+                . 'The existing catalog entry remains disabled and is not available to users. '
+                . 'Resubmission preserves its enabled/disabled setting.';
         } else {
             $response['message'] = 'Template successfully published to catalog and enabled for users.';
         }

@@ -3,6 +3,58 @@
 ## Overview
 The `_publications.json` file in a template folder defines all publication variants available for that template. Each variant can have distinct output configurations, intended audiences, and publication metadata.
 
+## Packaging and catalog submission
+
+Packages require a valid `_publications.json`. Packaging validates every
+publication's Markdown entry and YAML file, then includes the manifest and
+publication files unchanged in the package folder and ZIP. Catalog submission
+uses the primary publication's `yaml_file` for the catalog title, subtitle,
+and description, not a YAML filename inferred from the template folder name.
+Publication metadata remains in YAML; the manifest only identifies the files.
+
+Both steps reject missing manifests, invalid mappings, missing publication
+files, and file paths outside the template folder. Catalog submission validates
+the package mapping before replacing an existing catalog template.
+There is no fallback to the old folder-named YAML convention. Rebuild existing
+packages from their author templates before submitting them again.
+
+Catalog submission continues to preserve an existing record's enabled/disabled
+setting. Republishing a corrected package does not override an administrator's
+decision to disable a catalog record.
+
+Submission status distinguishes catalog-enabled, catalog-disabled, validation
+issues, and failed submission. A successful notification email does not change
+the catalog outcome. The administration dashboard currently has no catalog
+enable/disable control; the stored `publications.pub_enable` setting is not
+editable through an application panel.
+
+## Table-of-contents setting in publication YAML
+
+In Publication Properties, Table of Contents defaults to checked when neither
+the selected output format nor the top-level YAML defines `toc`. An explicit
+`false` remains unchecked. Saving writes the top-level setting and updates the
+selected format's existing output block, since format-specific values take
+precedence when loading and publishing. Other formats' overrides are preserved.
+
+## Cover artwork in published files
+
+HTML publishing prefers the saved SVG and embeds it directly as an image data
+URI, including its linked photos. The cover therefore remains available when
+the HTML file is downloaded or moved without its source artwork folder.
+JPEG/PNG covers remain fallbacks when no usable SVG is available.
+
+PDF publishing prefers the saved `cover.output_svg`, converted to vector PDF
+with `rsvg-convert`. If the SVG is unavailable or cannot be converted, it tries
+the saved cover PDF before raster assets. Asset selection and conversion
+failures are recorded in the cover log.
+
+Word publishing embeds the saved SVG as native Office SVG artwork, with a
+raster fallback for older Word versions and other viewers without SVG support.
+The fallback is rendered from the same SVG when possible. Linked cover photos
+are embedded in the SVG so the document does not depend on local file paths or
+authenticated URLs. Photos remain raster images; SVG text and shapes retain
+their vector quality. Source cover files are not modified.
+
 ## Schema Definition
 
 ```json
