@@ -60,171 +60,218 @@ $publications = Db::fetchAll(
      WHERE p.pub_enable = 1
      AND u.enable_publishing = 1
      AND p.pub_template_folder IS NOT NULL
-     AND p.pub_publication_key IS NOT NULL
-     ORDER BY p.pub_id, p.pub_title, p.pub_rating"
+     AND p.pub_publication_key IS NOT NULL"
 );
 
-if (count($publications) > 0) {
+// Pass 1: evaluate each entry's text for this profile and resolve its files.
+$entries = [];
+foreach ($publications as $row) {
+    $pub_id = clean_input($row['pub_id']);
+    $pub_title = clean_input($row['pub_title']);
+    $pub_subtitle = clean_input($row['pub_subtitle']);
+
+    // Extract author information with new fields
+    $name_first = clean_input($row['name_first']);
+    $name_last = clean_input($row['name_last']);
+    $prefix = clean_input($row['prefix'] ?? '');
+    $suffix = clean_input($row['suffix'] ?? '');
+    $organization = clean_input($row['organization'] ?? '');
+    $position = clean_input($row['position'] ?? '');
+
+    // Build author name with prefix and suffix
+    $pub_author = trim(($prefix ? $prefix . ' ' : '') . $name_first . ' ' . $name_last . ($suffix ? ', ' . $suffix : ''));
+
+    $pub_description = $row['pub_description'];
+
+    // Evaluate template expressions in metadata fields
+    if (strpos($pub_title, '{') !== false || strpos($pub_subtitle, '{') !== false || strpos($pub_description, '{') !== false) {
+        $expressionHandler = new \HOAKit\TemplateExpressionHandler();
+
+        // Evaluate pub_title
+        if (strpos($pub_title, '{') !== false) {
+            $titleResult = $expressionHandler->processTemplate($pub_title, $profileData);
+            if (!$titleResult['hasErrors']) {
+                $pub_title = $titleResult['processedContent'];
+            } elseif ($isAuthorMode) {
+                $pub_title .= ' ⚠️';
+            }
+        }
+
+        // Evaluate pub_subtitle
+        if (strpos($pub_subtitle, '{') !== false) {
+            $subtitleResult = $expressionHandler->processTemplate($pub_subtitle, $profileData);
+            if (!$subtitleResult['hasErrors']) {
+                $pub_subtitle = $subtitleResult['processedContent'];
+            } elseif ($isAuthorMode) {
+                $pub_subtitle .= ' ⚠️';
+            }
+        }
+
+        // Evaluate pub_description
+        if (strpos($pub_description, '{') !== false) {
+            $descResult = $expressionHandler->processTemplate($pub_description, $profileData);
+            if (!$descResult['hasErrors']) {
+                $pub_description = $descResult['processedContent'];
+            } elseif ($isAuthorMode) {
+                // In author mode, append error details
+                $pub_description .= '<div style="color: #d9534f; background: #fff3cd; padding: 8px; margin-top: 8px; border-left: 4px solid #d9534f; font-size: 12px;">';
+                $pub_description .= '<strong>Expression Errors:</strong><br>';
+                foreach ($descResult['errors'] as $error) {
+                    $pub_description .= htmlspecialchars($error['error']) . '<br>';
+                }
+                $pub_description .= '</div>';
+            }
+        }
+    }
+
+    // Extract author information
+    // Use pub_author_ID as the author identifier (author_id column may not exist)
+    $author_id = clean_input($row['pub_author_ID']);
+
+    // The catalog row names the template folder and the manifest's entry file
+    $template_dir_name = (string)$row['pub_template_folder'];
+    $base_pub_filename = (string)$row['pub_filename']; // e.g., "Directors Handbook.md"
+    if (!isSafeCatalogFolderName($template_dir_name) || basename($base_pub_filename) !== $base_pub_filename
+        || strtolower(pathinfo($base_pub_filename, PATHINFO_EXTENSION)) !== 'md') {
+        error_log("publications.php: skipping pub_id {$pub_id} with invalid template folder or entry file");
+        continue;
+    }
+
+    // Example outputs are named for the entry file
+    $example_base = pathinfo($base_pub_filename, PATHINFO_FILENAME); // e.g., "Directors Handbook"
+    $link_example_pdf = $example_base . '.pdf';
+    $link_example_html = $example_base . '.html';
+
+    if ($isAuthorMode && !empty($author_id)) {
+        // Author Mode: Use authorfiles structure with config.php functions
+        $template_folder_filesystem_path = getAuthorfilesTemplateBasePath($author_id, $template_dir_name);
+        $template_folder_url = getAuthorfilesTemplateBaseUrl($author_id, $template_dir_name);
+    } else {
+        // Normal Mode: Use publications structure with config.php functions
+        $effective_author_id = !empty($author_id) ? $author_id : OUR_AUTHOR_ID;
+        $template_folder_filesystem_path = getPubAuthorTemplatePath($effective_author_id, $template_dir_name);
+        $template_folder_url = getPubAuthorTemplateUrl($effective_author_id, $template_dir_name);
+    }
+    $pub_examples_folder_filesystem = $template_folder_filesystem_path . "examples/";
+    // For links in HTML, use the URL path
+    $pub_examples_folder_url = $template_folder_url . "examples/";
+
+
+    if (!is_file($template_folder_filesystem_path . $base_pub_filename)) {
+        error_log("publications.php: skipping pub_id {$pub_id}; entry file not found: {$template_folder_filesystem_path}{$base_pub_filename}");
+        continue;
+    }
+
+    // The user's document folder is named for the entry file, matching its YAML file name
+    $generated_doc_folder_base = derivePublicationFolderStem($base_pub_filename);
+
+    // The user's document folder is named for the entry file, matching its YAML file name
+    $generated_doc_folder_base = derivePublicationFolderStem($base_pub_filename);
+
+    $entries[] = compact(
+        'pub_id', 'pub_title', 'pub_subtitle', 'pub_author', 'position', 'organization',
+        'pub_description', 'author_id', 'template_dir_name', 'base_pub_filename',
+        'link_example_pdf', 'link_example_html', 'pub_examples_folder_filesystem',
+        'pub_examples_folder_url', 'template_folder_url', 'generated_doc_folder_base'
+    ) + [
+        'kind' => (string)($row['pub_kind'] ?? 'publication'),
+        'pin_order' => $row['pub_pin_order'] === null ? null : (int)$row['pub_pin_order'],
+    ];
+}
+
+// Pass 2: publications before companion items; within each, featured entries in the
+// administrator's order, then the rest by title as this association sees it.
+usort($entries, static function (array $a, array $b): int {
+    return [$a['kind'] === 'companion', $a['pin_order'] === null, $a['pin_order'] ?? 0]
+        <=> [$b['kind'] === 'companion', $b['pin_order'] === null, $b['pin_order'] ?? 0]
+        ?: strnatcasecmp($a['pub_title'], $b['pub_title'])
+        ?: (int)$a['pub_id'] <=> (int)$b['pub_id'];
+});
+
+if (count($entries) > 0) {
     echo "<div>";
-
-    foreach ($publications as $row) {
-        $pub_id = clean_input($row['pub_id']);
-        $pub_title = clean_input($row['pub_title']);
-        $pub_subtitle = clean_input($row['pub_subtitle']);
-
-        // Extract author information with new fields
-        $name_first = clean_input($row['name_first']);
-        $name_last = clean_input($row['name_last']);
-        $prefix = clean_input($row['prefix'] ?? '');
-        $suffix = clean_input($row['suffix'] ?? '');
-        $organization = clean_input($row['organization'] ?? '');
-        $position = clean_input($row['position'] ?? '');
-
-        // Build author name with prefix and suffix
-        $pub_author = trim(($prefix ? $prefix . ' ' : '') . $name_first . ' ' . $name_last . ($suffix ? ', ' . $suffix : ''));
-
-        $pub_description = $row['pub_description'];
-
-        // Evaluate template expressions in metadata fields
-        if (strpos($pub_title, '{') !== false || strpos($pub_subtitle, '{') !== false || strpos($pub_description, '{') !== false) {
-            $expressionHandler = new \HOAKit\TemplateExpressionHandler();
-
-            // Evaluate pub_title
-            if (strpos($pub_title, '{') !== false) {
-                $titleResult = $expressionHandler->processTemplate($pub_title, $profileData);
-                if (!$titleResult['hasErrors']) {
-                    $pub_title = $titleResult['processedContent'];
-                } elseif ($isAuthorMode) {
-                    $pub_title .= ' ⚠️';
-                }
-            }
-
-            // Evaluate pub_subtitle
-            if (strpos($pub_subtitle, '{') !== false) {
-                $subtitleResult = $expressionHandler->processTemplate($pub_subtitle, $profileData);
-                if (!$subtitleResult['hasErrors']) {
-                    $pub_subtitle = $subtitleResult['processedContent'];
-                } elseif ($isAuthorMode) {
-                    $pub_subtitle .= ' ⚠️';
-                }
-            }
-
-            // Evaluate pub_description
-            if (strpos($pub_description, '{') !== false) {
-                $descResult = $expressionHandler->processTemplate($pub_description, $profileData);
-                if (!$descResult['hasErrors']) {
-                    $pub_description = $descResult['processedContent'];
-                } elseif ($isAuthorMode) {
-                    // In author mode, append error details
-                    $pub_description .= '<div style="color: #d9534f; background: #fff3cd; padding: 8px; margin-top: 8px; border-left: 4px solid #d9534f; font-size: 12px;">';
-                    $pub_description .= '<strong>Expression Errors:</strong><br>';
-                    foreach ($descResult['errors'] as $error) {
-                        $pub_description .= htmlspecialchars($error['error']) . '<br>';
-                    }
-                    $pub_description .= '</div>';
-                }
-            }
+    $companionHeadingShown = false;
+    foreach ($entries as $entry) {
+        if ($entry['kind'] === 'companion' && !$companionHeadingShown) {
+            echo "<div class='pub-section-heading' style='margin: 30px 0 12px; padding-bottom: 4px; border-bottom: 2px solid #183F71; font-size: 1.1rem; font-weight: 600;'>"
+                . "Companion items<div style='font-size: .8rem; font-weight: 400; font-style: italic;'>"
+                . "Supporting materials, such as inserts for the binders that hold your documents.</div></div>";
+            $companionHeadingShown = true;
         }
-
-        // Extract author information
-        // Use pub_author_ID as the author identifier (author_id column may not exist)
-        $author_id = clean_input($row['pub_author_ID']);
-
-        // The catalog row names the template folder and the manifest's entry file
-        $template_dir_name = (string)$row['pub_template_folder'];
-        $base_pub_filename = (string)$row['pub_filename']; // e.g., "Directors Handbook.md"
-        if (!isSafeCatalogFolderName($template_dir_name) || basename($base_pub_filename) !== $base_pub_filename
-            || strtolower(pathinfo($base_pub_filename, PATHINFO_EXTENSION)) !== 'md') {
-            error_log("publications.php: skipping pub_id {$pub_id} with invalid template folder or entry file");
-            continue;
-        }
-
-        // Example outputs are named for the entry file
-        $example_base = pathinfo($base_pub_filename, PATHINFO_FILENAME); // e.g., "Directors Handbook"
-        $link_example_pdf = $example_base . '.pdf';
-        $link_example_html = $example_base . '.html';
-
-        if ($isAuthorMode && !empty($author_id)) {
-            // Author Mode: Use authorfiles structure with config.php functions
-            $template_folder_filesystem_path = getAuthorfilesTemplateBasePath($author_id, $template_dir_name);
-            $template_folder_url = getAuthorfilesTemplateBaseUrl($author_id, $template_dir_name);
-        } else {
-            // Normal Mode: Use publications structure with config.php functions
-            $effective_author_id = !empty($author_id) ? $author_id : OUR_AUTHOR_ID;
-            $template_folder_filesystem_path = getPubAuthorTemplatePath($effective_author_id, $template_dir_name);
-            $template_folder_url = getPubAuthorTemplateUrl($effective_author_id, $template_dir_name);
-        }
-        $pub_examples_folder_filesystem = $template_folder_filesystem_path . "examples/";
-        // For links in HTML, use the URL path
-        $pub_examples_folder_url = $template_folder_url . "examples/";
-
-
-        if (!is_file($template_folder_filesystem_path . $base_pub_filename)) {
-            error_log("publications.php: skipping pub_id {$pub_id}; entry file not found: {$template_folder_filesystem_path}{$base_pub_filename}");
-            continue;
-        }
-
-        // The user's document folder is named for the entry file, matching its YAML file name
-        $generated_doc_folder_base = derivePublicationFolderStem($base_pub_filename);
-
-        echo "<div class='pub-container' 
-                  data-pub-id='" . htmlspecialchars($pub_id, ENT_QUOTES, 'UTF-8') . "'
-                  data-pub-title='" . htmlspecialchars($pub_title, ENT_QUOTES, 'UTF-8') . "'
-                  data-pub-subtitle='" . htmlspecialchars($pub_subtitle, ENT_QUOTES, 'UTF-8') . "'
-                  data-pub-author='" . htmlspecialchars($pub_author, ENT_QUOTES, 'UTF-8') . "'
-                  data-position='" . htmlspecialchars($position, ENT_QUOTES, 'UTF-8') . "'
-                  data-organization='" . htmlspecialchars($organization, ENT_QUOTES, 'UTF-8') . "'
-                  data-template-folder-path='" . htmlspecialchars($template_folder_url, ENT_QUOTES, 'UTF-8') . "'
-                  data-template-folder-name='" . htmlspecialchars($template_dir_name, ENT_QUOTES, 'UTF-8') . "'
-                  data-template-filename='" . htmlspecialchars($base_pub_filename, ENT_QUOTES, 'UTF-8') . "'
-                  data-author-id='" . htmlspecialchars($author_id, ENT_QUOTES, 'UTF-8') . "'
-                  data-generated-doc-folder-base='" . htmlspecialchars($generated_doc_folder_base, ENT_QUOTES, 'UTF-8') . "'
-                  >";
-
-        echo "<div class='pub-header'>";
-        echo "<div class='pub-select'><label for='selectBox_$pub_id' style='font-size:9px; padding:0px 0px'>SELECT</label><input type='checkbox' id='selectBox_$pub_id' name='selectBox' value='$pub_id' class='pub-checkbox' style='width: 18px;height:18px;'></div>";
-        echo "<div class='pub-title'>" . htmlspecialchars($pub_title) . "</div><div class='pub-subtitle'>" . htmlspecialchars($pub_subtitle) . "</div>";
-
-        // Build complete author identification
-        $author_display = $pub_author; // This already includes prefix and suffix
-
-        // Add position and organization on new line if present
-        $additional_info = '';
-        if (!empty($position) || !empty($organization)) {
-            $additional_info = '<br>';
-            if (!empty($position)) {
-                $additional_info .= htmlspecialchars($position);
-                if (!empty($organization)) {
-                    $additional_info .= ', ' . htmlspecialchars($organization);
-                }
-            } else if (!empty($organization)) {
-                $additional_info .= htmlspecialchars($organization);
-            }
-        }
-
-        echo "<div class='pub-author'><span>&mdash;&nbsp;" . htmlspecialchars($author_display) . $additional_info . "</span></div>";
-        echo "</div>";
-
-        echo "<div class='pub-examples'>";
-        echo "<div class='pub-examples-label'>EXAMPLE</div>";
-        if (strlen($link_example_pdf) > 0 || strlen($link_example_html) > 0) {
-            if (strlen($link_example_pdf) > 0 && file_exists($pub_examples_folder_filesystem . $link_example_pdf)) {
-                echo "<div class='pub-example'><a href='" . htmlspecialchars($pub_examples_folder_url . $link_example_pdf, ENT_QUOTES, 'UTF-8') . "' target='_blank'><img src='" . htmlspecialchars($url_path_kit_images, ENT_QUOTES, 'UTF-8') . "pdf_icon.svg'></a></div>";
-            }
-            if (strlen($link_example_html) > 0 && file_exists($pub_examples_folder_filesystem . $link_example_html)) {
-                echo "<div class='pub-example'><a href='" . htmlspecialchars($pub_examples_folder_url . $link_example_html, ENT_QUOTES, 'UTF-8') . "' target='_blank'><img src='" . htmlspecialchars($url_path_kit_images, ENT_QUOTES, 'UTF-8') . "www-icon.svg'></a></div>";
-            }
-        }
-        echo "</div>";
-
-        echo "<div class='pub-description'>$pub_description</div>";
-        echo "<div class='pub-legal'>Only an attorney specializing in HOA law can review and provide final approval for distribution and use. A customized version of the document will be generated for the jurisdiction that optionally (using the AI Enhance checkbox) may be further optimized for association governing documents and corrected for document assembly deficiencies using artificial intelligence. But AI is subject to errors and document must not be distributed or used without such legal review.";
-        echo "</div>";
-        echo "</div>";
+        renderPublicationEntry($entry, $url_path_kit_images);
     }
     echo "</div>";
 } else {
     echo "No publications found.";
+}
+
+/** Render one catalog entry. Its data attributes are read by generate.php and publish.php. */
+function renderPublicationEntry(array $entry, string $url_path_kit_images): void
+{
+    extract($entry);
+    $attr = static fn($value): string => htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
+
+    echo "<div class='pub-container'
+                  data-pub-id='" . $attr($pub_id) . "'
+                  data-pub-title='" . $attr($pub_title) . "'
+                  data-pub-subtitle='" . $attr($pub_subtitle) . "'
+                  data-pub-author='" . $attr($pub_author) . "'
+                  data-position='" . $attr($position) . "'
+                  data-organization='" . $attr($organization) . "'
+                  data-template-folder-path='" . $attr($template_folder_url) . "'
+                  data-template-folder-name='" . $attr($template_dir_name) . "'
+                  data-template-filename='" . $attr($base_pub_filename) . "'
+                  data-author-id='" . $attr($author_id) . "'
+                  data-generated-doc-folder-base='" . $attr($generated_doc_folder_base) . "'
+                  data-pub-kind='" . $attr($kind) . "'
+                  >";
+
+    echo "<div class='pub-header'>";
+    echo "<div class='pub-select'><label for='selectBox_$pub_id' style='font-size:9px; padding:0px 0px'>SELECT</label><input type='checkbox' id='selectBox_$pub_id' name='selectBox' value='$pub_id' class='pub-checkbox' style='width: 18px;height:18px;'></div>";
+    $featured = $pin_order !== null
+        ? "<span class='pub-featured' style='margin-left: 10px; padding: 1px 6px; border-radius: 3px; background: #f5c542; color: #183F71; font-size: .7rem; font-weight: 600; vertical-align: middle;'>&#9733; Featured</span>"
+        : '';
+    echo "<div class='pub-title'>" . htmlspecialchars($pub_title) . $featured . "</div><div class='pub-subtitle'>" . htmlspecialchars($pub_subtitle) . "</div>";
+
+    // Build complete author identification
+    $author_display = $pub_author; // This already includes prefix and suffix
+
+    // Add position and organization on new line if present
+    $additional_info = '';
+    if (!empty($position) || !empty($organization)) {
+        $additional_info = '<br>';
+        if (!empty($position)) {
+            $additional_info .= htmlspecialchars($position);
+            if (!empty($organization)) {
+                $additional_info .= ', ' . htmlspecialchars($organization);
+            }
+        } else if (!empty($organization)) {
+            $additional_info .= htmlspecialchars($organization);
+        }
+    }
+
+    echo "<div class='pub-author'><span>&mdash;&nbsp;" . htmlspecialchars($author_display) . $additional_info . "</span></div>";
+    echo "</div>";
+
+    echo "<div class='pub-examples'>";
+    echo "<div class='pub-examples-label'>EXAMPLE</div>";
+    if (strlen($link_example_pdf) > 0 || strlen($link_example_html) > 0) {
+        if (strlen($link_example_pdf) > 0 && file_exists($pub_examples_folder_filesystem . $link_example_pdf)) {
+            echo "<div class='pub-example'><a href='" . htmlspecialchars($pub_examples_folder_url . $link_example_pdf, ENT_QUOTES, 'UTF-8') . "' target='_blank'><img src='" . htmlspecialchars($url_path_kit_images, ENT_QUOTES, 'UTF-8') . "pdf_icon.svg'></a></div>";
+        }
+        if (strlen($link_example_html) > 0 && file_exists($pub_examples_folder_filesystem . $link_example_html)) {
+            echo "<div class='pub-example'><a href='" . htmlspecialchars($pub_examples_folder_url . $link_example_html, ENT_QUOTES, 'UTF-8') . "' target='_blank'><img src='" . htmlspecialchars($url_path_kit_images, ENT_QUOTES, 'UTF-8') . "www-icon.svg'></a></div>";
+        }
+    }
+    echo "</div>";
+
+    echo "<div class='pub-description'>$pub_description</div>";
+    // Companion items (e.g. binder inserts) are not legal documents
+    if ($kind !== 'companion') {
+        echo "<div class='pub-legal'>Only an attorney specializing in HOA law can review and provide final approval for distribution and use. A customized version of the document will be generated for the jurisdiction that optionally (using the AI Enhance checkbox) may be further optimized for association governing documents and corrected for document assembly deficiencies using artificial intelligence. But AI is subject to errors and document must not be distributed or used without such legal review.";
+        echo "</div>";
+    }
+    echo "</div>";
 }
 mysqli_close($conn);
 

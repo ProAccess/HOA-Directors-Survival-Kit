@@ -6,8 +6,9 @@
  * Each catalog row in `publications` is one manifest publication, identified by
  * author + template folder + manifest publication id. The row stores the entry
  * file named by the manifest, so Create Documents never infers file names from
- * folder names. Title, subtitle, and description are copies of the publication
- * YAML; pub_id and pub_enable belong to the catalog and survive resubmission.
+ * folder names. Title, subtitle, description, and type (pub_kind) are copies of
+ * the template's own files; pub_id, pub_enable, and pub_pin_order belong to the
+ * catalog administrator and survive resubmission.
  */
 
 declare(strict_types=1);
@@ -52,6 +53,42 @@ function findCatalogPublicationsForTemplate(int $authorId, string $templateFolde
 }
 
 /**
+ * Manifest publications that belong in the catalog: everything except "internal".
+ *
+ * @return list<array<string,mixed>>
+ * @throws RuntimeException when the template has no catalog publications
+ */
+function catalogPublicationsInManifest(array $manifest): array
+{
+    $catalog = array_values(array_filter(
+        $manifest['publications'],
+        static fn(array $publication): bool => publicationType($publication) !== 'internal'
+    ));
+    if (empty($catalog)) {
+        throw new RuntimeException('This template is marked internal in _publications.json, so it is not '
+            . 'submitted to the catalog. To update its files on the server, use: '
+            . './deploy-template.sh <TemplateFolder> --source-only');
+    }
+    return $catalog;
+}
+
+/**
+ * Administrator settings for one catalog entry: shown to users or not, and its
+ * featured position (null = not featured).
+ */
+function updateCatalogAdminSettings(int $pubId, bool $enabled, ?int $pinOrder): bool
+{
+    if ($pinOrder !== null && ($pinOrder < 1 || $pinOrder > 999)) {
+        throw new InvalidArgumentException('Featured position must be between 1 and 999.');
+    }
+    if (Db::fetchOne('SELECT pub_id FROM publications WHERE pub_id = ?', [$pubId]) === null) {
+        return false;
+    }
+    Db::execute('UPDATE publications SET pub_enable = ?, pub_pin_order = ? WHERE pub_id = ?', [$enabled ? 1 : 0, $pinOrder, $pubId]);
+    return true;
+}
+
+/**
  * Create or refresh the catalog row for one manifest publication.
  * Existing rows keep their pub_id and enabled setting; a new row is enabled
  * only when its metadata passed validation.
@@ -62,6 +99,10 @@ function upsertCatalogPublication(int $authorId, string $templateFolder, array $
 {
     $key = (string)$publication['id'];
     $entryFile = (string)$publication['entry_file'];
+    $kind = publicationType($publication);
+    if ($kind === 'internal') {
+        throw new InvalidArgumentException("Publication {$key} is internal and does not belong in the catalog.");
+    }
     $existing = Db::fetchOne(
         'SELECT pub_id, pub_enable FROM publications
          WHERE pub_author_ID = ? AND pub_template_folder = ? AND pub_publication_key = ?',
@@ -70,24 +111,70 @@ function upsertCatalogPublication(int $authorId, string $templateFolder, array $
 
     if ($existing !== null) {
         Db::execute(
-            'UPDATE publications SET pub_title = ?, pub_subtitle = ?, pub_description = ?, pub_filename = ? WHERE pub_id = ?',
-            [$metadata['title'], $metadata['subtitle'], $metadata['description'], $entryFile, (int)$existing['pub_id']]
+            'UPDATE publications SET pub_title = ?, pub_subtitle = ?, pub_description = ?, pub_filename = ?, pub_kind = ? WHERE pub_id = ?',
+            [$metadata['title'], $metadata['subtitle'], $metadata['description'], $entryFile, $kind, (int)$existing['pub_id']]
         );
         return [
             'pub_id' => (int)$existing['pub_id'],
             'publication_key' => $key,
             'enabled' => (int)$existing['pub_enable'] === 1,
             'created' => false,
+            'kind' => $kind,
         ];
     }
 
     $pubId = Db::insertGetId(
         'INSERT INTO publications
             (pub_title, pub_subtitle, pub_description, pub_author_ID, pub_filename,
-             pub_template_folder, pub_publication_key, pub_enable, pub_rating)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+             pub_template_folder, pub_publication_key, pub_kind, pub_enable, pub_rating)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
         [$metadata['title'], $metadata['subtitle'], $metadata['description'], $authorId, $entryFile,
-            $templateFolder, $key, $enableIfNew ? 1 : 0, 5]
+            $templateFolder, $key, $kind, $enableIfNew ? 1 : 0, 5]
     );
-    return ['pub_id' => $pubId, 'publication_key' => $key, 'enabled' => $enableIfNew, 'created' => true];
+    return ['pub_id' => $pubId, 'publication_key' => $key, 'enabled' => $enableIfNew, 'created' => true, 'kind' => $kind];
+}
+
+/**
+ * Catalog entries with their author, for the Site Administration catalog panel.
+ *
+ * @return list<array<string,mixed>>
+ */
+function fetchCatalogEntriesForAdmin(?int $pubId = null): array
+{
+    $sql = 'SELECT p.pub_id, p.pub_title, p.pub_subtitle, p.pub_author_ID, p.pub_filename,
+                   p.pub_template_folder, p.pub_publication_key, p.pub_kind, p.pub_enable, p.pub_pin_order,
+                   ui.name_first, ui.name_last, ui.organization,
+                   IFNULL(ui.enable_publishing, 0) AS enable_publishing,
+                   (SELECT COUNT(*) FROM published d WHERE d.pub_id = p.pub_id) AS uses
+            FROM publications p LEFT JOIN user_info ui ON ui.uid = p.pub_author_ID';
+    if ($pubId !== null) {
+        return Db::fetchAll($sql . ' WHERE p.pub_id = ?', [$pubId]);
+    }
+    return Db::fetchAll($sql . ' ORDER BY p.pub_kind = \'companion\', p.pub_pin_order IS NULL, p.pub_pin_order, p.pub_title, p.pub_id');
+}
+
+/**
+ * Whether Create Documents lists an entry, and if not, why. Mirrors the checks in
+ * pages/publications.php.
+ *
+ * @return array{listed:bool, reason:string}
+ */
+function catalogEntryStatus(array $entry, string $publicationsRoot): array
+{
+    $folder = (string)($entry['pub_template_folder'] ?? '');
+    $file = (string)($entry['pub_filename'] ?? '');
+    if ($folder === '' || (string)($entry['pub_publication_key'] ?? '') === '') {
+        return ['listed' => false, 'reason' => 'Not listed: resubmit the template to give this entry its catalog identity.'];
+    }
+    if ((int)$entry['enable_publishing'] !== 1) {
+        return ['listed' => false, 'reason' => "Not listed: the author's publishing permission is off."];
+    }
+    $entryPath = rtrim($publicationsRoot, '/') . '/authors/' . (int)$entry['pub_author_ID'] . '/templates/' . $folder . '/' . $file;
+    if (!isSafeCatalogFolderName($folder) || basename($file) !== $file || !is_file($entryPath)) {
+        return ['listed' => false, 'reason' => 'Not listed: the catalog files are missing on this server; resubmit the template.'];
+    }
+    if ((int)$entry['pub_enable'] !== 1) {
+        return ['listed' => false, 'reason' => 'Hidden by an administrator.'];
+    }
+    return ['listed' => true, 'reason' => 'Listed in Create Documents.'];
 }

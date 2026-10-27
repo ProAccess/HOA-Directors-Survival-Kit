@@ -32,6 +32,7 @@ use HOAKit\Db;
 
 include_once("../docs_factory/config.php");
 include_once("../hoa_kit_db.php");
+require_once(__DIR__ . '/../docs_factory/utilities/publication_catalog.php');
 
 // ============================================================================
 // SECURITY: Admin-only access control
@@ -463,6 +464,13 @@ $users_for_perms = Db::fetchAll(
     ORDER BY u.uid ASC'
 );
 
+// Template catalog: what Create Documents lists, and administrator settings for each entry
+$catalog_entries = fetchCatalogEntriesForAdmin();
+foreach ($catalog_entries as &$catalog_entry) {
+    $catalog_entry['status'] = catalogEntryStatus($catalog_entry, $path_publications);
+}
+unset($catalog_entry);
+
 // Initialize dashboard
 $dashboard = new AdminDashboard($conn);
 $stats = $dashboard->getStatistics();
@@ -883,6 +891,87 @@ $stats = $dashboard->getStatistics();
             </div>
         </div>
 
+        <!-- ================================================================
+             TEMPLATE CATALOG SECTION
+             ================================================================ -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="chart-section">
+                    <h2><i class="fas fa-book"></i> Template Catalog</h2>
+                    <div id="catalogActionAlerts"></div>
+                    <p class="text-muted" style="font-size:0.88em">
+                        Entries are created and updated when authors submit templates; titles, files, and type come
+                        from the template and are refreshed on each submission. The settings here belong to
+                        administrators and survive resubmission.<br>
+                        <strong>Shown</strong> &mdash; Listed in Create Documents (unchecked hides the entry; nothing is deleted).<br>
+                        <strong>Featured</strong> &mdash; Position at the top of its section (1 = first) with a &#9733; Featured badge; blank = not featured.
+                        Other entries follow alphabetically by title.
+                    </p>
+                    <?php if (empty($catalog_entries)): ?>
+                        <div class="alert alert-info" style="margin-bottom:0;">No templates have been submitted to the catalog yet.</div>
+                    <?php else: ?>
+                        <div class="table-responsive">
+                            <table class="table table-sm table-hover" style="font-size:0.9em">
+                                <thead class="thead-light">
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Title</th>
+                                        <th>Author</th>
+                                        <th>Template / entry file</th>
+                                        <th class="text-center">Type</th>
+                                        <th class="text-center">Uses</th>
+                                        <th class="text-center">Shown</th>
+                                        <th class="text-center">Featured<br>(1-999)</th>
+                                        <th>Status</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <?php foreach ($catalog_entries as $entry): ?>
+                                        <tr data-pub-id="<?php echo (int)$entry['pub_id']; ?>">
+                                            <td><?php echo (int)$entry['pub_id']; ?></td>
+                                            <td>
+                                                <?php echo htmlspecialchars((string)$entry['pub_title']); ?>
+                                                <?php if (!empty($entry['pub_subtitle'])): ?>
+                                                    <div class="text-muted" style="font-size:0.85em;"><?php echo htmlspecialchars((string)$entry['pub_subtitle']); ?></div>
+                                                <?php endif; ?>
+                                            </td>
+                                            <td>
+                                                <?php echo htmlspecialchars(trim(($entry['name_first'] ?? '') . ' ' . ($entry['name_last'] ?? '')) ?: ('Author #' . (int)$entry['pub_author_ID'])); ?>
+                                                <?php if (!empty($entry['organization'])): ?>
+                                                    <div class="text-muted" style="font-size:0.85em;"><?php echo htmlspecialchars((string)$entry['organization']); ?></div>
+                                                <?php endif; ?>
+                                            </td>
+                                            <td style="font-size:0.85em;">
+                                                <?php echo htmlspecialchars((string)($entry['pub_template_folder'] ?? '')); ?><br>
+                                                <code><?php echo htmlspecialchars((string)$entry['pub_filename']); ?></code>
+                                            </td>
+                                            <td class="text-center"><?php echo $entry['pub_kind'] === 'companion' ? 'Companion' : 'Publication'; ?></td>
+                                            <td class="text-center"><?php echo number_format((int)$entry['uses']); ?></td>
+                                            <td class="text-center">
+                                                <input type="checkbox" class="catalog-enabled" <?php echo (int)$entry['pub_enable'] === 1 ? 'checked' : ''; ?>>
+                                            </td>
+                                            <td class="text-center">
+                                                <input type="number" min="1" max="999" step="1" class="catalog-pin-order form-control form-control-sm" style="width:80px; display:inline-block;"
+                                                    value="<?php echo $entry['pub_pin_order'] === null ? '' : (int)$entry['pub_pin_order']; ?>">
+                                            </td>
+                                            <td class="catalog-status" style="font-size:0.85em;">
+                                                <span class="badge <?php echo $entry['status']['listed'] ? 'badge-success' : 'badge-secondary'; ?>"><?php echo $entry['status']['listed'] ? 'Listed' : 'Not listed'; ?></span>
+                                                <div class="catalog-status-reason text-muted"><?php echo htmlspecialchars($entry['status']['reason']); ?></div>
+                                            </td>
+                                            <td>
+                                                <button type="button" class="btn btn-sm btn-outline-primary catalog-action-save">Save</button>
+                                            </td>
+                                        </tr>
+                                    <?php endforeach; ?>
+                                </tbody>
+                            </table>
+                        </div>
+                    <?php endif; ?>
+                </div>
+            </div>
+        </div>
+
         <!-- Legal Packages admin moved to nav dropdown (accessible to legal-maint users, not just admin) -->
 
         <!-- Additional Stats Row -->
@@ -1023,6 +1112,62 @@ $stats = $dashboard->getStatistics();
                         showAlert('Network error deleting user.', 'danger');
                     });
                 }
+            });
+        })();
+    </script>
+
+    <!-- Template Catalog actions (AJAX, same pattern as User Permissions) -->
+    <script>
+        (function() {
+            const ENDPOINT = '/docs_factory/utilities/admin_catalog_actions.php';
+
+            function showCatalogAlert(message, type) {
+                const container = document.getElementById('catalogActionAlerts');
+                if (!container) return;
+                const div = document.createElement('div');
+                div.className = 'alert alert-' + type + ' alert-dismissible';
+                div.appendChild(document.createTextNode(message));
+                const closeBtn = document.createElement('button');
+                closeBtn.type = 'button';
+                closeBtn.className = 'close';
+                closeBtn.setAttribute('data-dismiss', 'alert');
+                closeBtn.innerHTML = '&times;';
+                div.appendChild(closeBtn);
+                container.prepend(div);
+            }
+
+            document.addEventListener('click', function(e) {
+                const saveBtn = e.target.closest('.catalog-action-save');
+                if (!saveBtn) return;
+                const row = saveBtn.closest('tr');
+                const payload = {
+                    action: 'update_catalog_entry',
+                    pub_id: row.dataset.pubId,
+                    enabled: row.querySelector('.catalog-enabled').checked ? '1' : '0',
+                    pin_order: row.querySelector('.catalog-pin-order').value.trim()
+                };
+                saveBtn.disabled = true;
+                fetch(ENDPOINT, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded'
+                    },
+                    body: new URLSearchParams(payload).toString()
+                }).then((r) => r.json()).then((res) => {
+                    saveBtn.disabled = false;
+                    showCatalogAlert(res.message, res.success ? 'success' : 'danger');
+                    if (!res.success) return;
+                    row.querySelector('.catalog-enabled').checked = String(res.enabled) === '1';
+                    row.querySelector('.catalog-pin-order').value = res.pin_order === null ? '' : res.pin_order;
+                    const badge = row.querySelector('.catalog-status .badge');
+                    badge.textContent = res.listed ? 'Listed' : 'Not listed';
+                    badge.classList.toggle('badge-success', res.listed);
+                    badge.classList.toggle('badge-secondary', !res.listed);
+                    row.querySelector('.catalog-status-reason').textContent = res.status;
+                }).catch(() => {
+                    saveBtn.disabled = false;
+                    showCatalogAlert('Network error saving the catalog entry.', 'danger');
+                });
             });
         })();
     </script>

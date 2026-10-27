@@ -43,6 +43,7 @@ other guide — without renaming anything.
   + `Rollout_Workflow.md`,  `Utility_Inventory.md`,  `Cross_Jurisdiction_Access_Strategy.md` — How to populate and expand jurisdiction coverage, and the CLI utilities that support it.
   + `Topic_Subtopic_Taxonomy_Guide.md`,  `Verify_Source_Process_Guide.md`,  `Composition_Tier_Implementation_Guide.md` — Deep-dive companions to the Technical Guide and Adaptive Topics User Guide.
   + `Architecture_Diagrams.md` — Rendered illustrations for the Technical Guide and Composition Tier Implementation Guide.
+  + `Template_Catalog_Administration.md` — Showing, hiding, and featuring templates in Create Documents from Site Administration.
   + `Server_Deployment_Guide.md` — Cookbook-style production deployment/ops guide for administrators without a technical background.
   + `Server_Deployment_Technical_Reference.md` — Engineering companion to the above: architecture decisions, TLS setup, database migrations, troubleshooting. Update both together when the deployment process changes.
 * **sections/author/** — Authors Guide chapters:

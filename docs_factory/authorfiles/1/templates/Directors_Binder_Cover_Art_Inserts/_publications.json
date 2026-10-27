@@ -9,9 +9,8 @@
       "label": "Directors Binder Cover Inserts",
       "entry_file": "Directors Binder Cover Inserts.md",
       "yaml_file": "Directors_Binder_Cover_Inserts_YAML.yaml",
-      "type": "publication",
-      "intended_for": [
-      ],
+      "type": "companion",
+      "intended_for": [],
       "version": "1.0.0",
       "last_published": null,
       "created": "2026-10-24T19:33:59-07:00",

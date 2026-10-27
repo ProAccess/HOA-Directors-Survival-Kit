@@ -11,7 +11,7 @@
  * Steps:
  *  1. Validate the package: manifest, template_id, and catalog naming rules.
  *  2. Replace the catalog copy at publications/authors/{author}/templates/{template}.
- *  3. Read each manifest publication's YAML metadata.
+ *  3. Read each catalog publication's YAML metadata (internal publications are skipped).
  *  4. Record one catalog row per publication (see publication_catalog.php).
  */
 
@@ -49,7 +49,8 @@ function submitTemplateToCatalog(int $authorId, string $templateName, string $au
     if ($templateIdError !== null) {
         throw new RuntimeException($templateIdError);
     }
-    foreach ($manifest['publications'] as $publication) {
+    $catalogPublications = catalogPublicationsInManifest($manifest);
+    foreach ($catalogPublications as $publication) {
         $namingError = catalogPublicationNamingError($publication);
         if ($namingError !== null) {
             throw new RuntimeException($namingError);
@@ -70,8 +71,8 @@ function submitTemplateToCatalog(int $authorId, string $templateName, string $au
     // 3. Read each publication's metadata from the copied package
     $catalogEntries = [];
     $allIssues = [];
-    $labelIssues = count($manifest['publications']) > 1;
-    foreach ($manifest['publications'] as $publication) {
+    $labelIssues = count($catalogPublications) > 1;
+    foreach ($catalogPublications as $publication) {
         $yamlPath = getPublicationYamlPath($destPath, $publication);
         if ($yamlPath === null) {
             throw new RuntimeException("YAML metadata for publication {$publication['id']} was not copied to the catalog.");

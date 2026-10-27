@@ -53,6 +53,27 @@ $validation = validatePublicationsManifest([
     'publications' => [['id' => 'a', 'label' => 'A', 'entry_file' => 'A-B.md'], ['id' => 'b', 'label' => 'B', 'entry_file' => 'A B.md']],
 ]);
 $check(!$validation['ok'] && str_contains(implode(' ', $validation['errors']), 'Duplicate yaml_file'), 'entries that would share a document folder are rejected');
+foreach (['publication', 'companion', 'internal'] as $type) {
+    $typed = validatePublicationsManifest(['template_id' => 't', 'template_label' => 'T', 'primary_publication' => 'a',
+        'publications' => [['id' => 'a', 'label' => 'A', 'entry_file' => 'A.md', 'type' => $type]]]);
+    $check($typed['ok'], "manifest type '$type' accepted");
+}
+$typed = validatePublicationsManifest(['template_id' => 't', 'template_label' => 'T', 'primary_publication' => 'a',
+    'publications' => [['id' => 'a', 'label' => 'A', 'entry_file' => 'A.md', 'type' => 'variant']]]);
+$check(!$typed['ok'] && str_contains(implode(' ', $typed['errors']), 'publication, companion, internal'), 'unknown manifest type rejected');
+$check(publicationType(['id' => 'a']) === 'publication', 'omitted type means publication');
+$catalogOnly = catalogPublicationsInManifest(['publications' => [['id' => 'a', 'type' => 'internal'], ['id' => 'b', 'type' => 'companion'], ['id' => 'c']]]);
+$check(array_column($catalogOnly, 'id') === ['b', 'c'], 'internal publications are left out of the catalog');
+try {
+    catalogPublicationsInManifest(['publications' => [['id' => 'a', 'type' => 'internal']]]);
+    $check(false, 'all-internal template rejected');
+} catch (RuntimeException $e) {
+    $check(str_contains($e->getMessage(), '--source-only'), 'all-internal template rejected with the --source-only hint');
+}
+foreach (['Directors_Handbook' => ['publication'], 'Directors_Binder_Cover_Art_Inserts' => ['companion'], 'HOA_Directors_Survival_Kit' => ['internal', 'internal']] as $folder => $types) {
+    $activeManifest = loadPublicationsManifest('docs_factory/authorfiles/1/templates/' . $folder);
+    $check(array_map('publicationType', $activeManifest['publications']) === $types, "$folder is typed " . implode('/', $types));
+}
 $check(isSafeCatalogFolderName('Directors_Handbook') && !isSafeCatalogFolderName('../x') && !isSafeCatalogFolderName('.hidden') && !isSafeCatalogFolderName(''), 'folder names cannot escape the templates directory');
 
 echo "\nB: create and update catalog rows\n";
@@ -90,6 +111,33 @@ try {
     }
     $check($duplicateRejected, 'database rejects a duplicate identity');
 
+    $companion = upsertCatalogPublication(1, 'Inserts', ['id' => 'inserts', 'entry_file' => 'Inserts.md', 'type' => 'companion'], $meta, true);
+    $check($companion['kind'] === 'companion' && Db::fetchOne('SELECT pub_kind FROM publications WHERE pub_id = ?', [$companion['pub_id']])['pub_kind'] === 'companion', 'companion type is recorded');
+    try {
+        upsertCatalogPublication(1, 'Guides', ['id' => 'authors-guide', 'entry_file' => 'Authors Guide.md', 'type' => 'internal'], $meta, true);
+        $check(false, 'internal publication cannot be added to the catalog');
+    } catch (InvalidArgumentException $e) {
+        $check(true, 'internal publication cannot be added to the catalog');
+    }
+    $check(updateCatalogAdminSettings($companion['pub_id'], false, 3), 'administrator settings saved');
+    $row = Db::fetchOne('SELECT pub_enable, pub_pin_order FROM publications WHERE pub_id = ?', [$companion['pub_id']]);
+    $check((int)$row['pub_enable'] === 0 && (int)$row['pub_pin_order'] === 3, 'entry hidden and featured third');
+    upsertCatalogPublication(1, 'Inserts', ['id' => 'inserts', 'entry_file' => 'Inserts.md'], ['title' => 'Renamed', 'subtitle' => '', 'description' => 'D'], true);
+    $row = Db::fetchOne('SELECT pub_enable, pub_pin_order, pub_kind, pub_title FROM publications WHERE pub_id = ?', [$companion['pub_id']]);
+    $check((int)$row['pub_enable'] === 0 && (int)$row['pub_pin_order'] === 3, 'resubmission keeps administrator settings');
+    $check($row['pub_kind'] === 'publication' && $row['pub_title'] === 'Renamed', 'resubmission refreshes the type from the manifest');
+    updateCatalogAdminSettings($companion['pub_id'], true, null);
+    $check(Db::fetchOne('SELECT pub_pin_order FROM publications WHERE pub_id = ?', [$companion['pub_id']])['pub_pin_order'] === null, 'featured position can be cleared');
+    foreach ([0, 1000] as $badOrder) {
+        try {
+            updateCatalogAdminSettings($companion['pub_id'], true, $badOrder);
+            $check(false, "featured position $badOrder rejected");
+        } catch (InvalidArgumentException $e) {
+            $check(true, "featured position $badOrder rejected");
+        }
+    }
+    $check(updateCatalogAdminSettings(999999, true, null) === false, 'missing entry reported');
+
     echo "\nD: catalog submission endpoint\n";
     $sandbox = realpath(sys_get_temp_dir()) . '/catalog-submit-' . bin2hex(random_bytes(6));
     $package = $sandbox . '/authorfiles/1/templates/Binder/1_Binder';
@@ -124,14 +172,21 @@ register_shutdown_function(static function (): void {
 if (getenv("HARNESS_MODE") === "cli") {
     include "docs_factory/utilities/submit_template_cli.php";
 }
+if (getenv("HARNESS_MODE") === "admin") {
+    session_start();
+    $_SESSION = ["login" => true, "uid" => (int)getenv("HARNESS_UID")];
+    $_SERVER["REQUEST_METHOD"] = getenv("HARNESS_METHOD") ?: "POST";
+    $_POST = json_decode(getenv("HARNESS_POST"), true);
+    include "docs_factory/utilities/admin_catalog_actions.php";
+}
 $_SERVER["REQUEST_METHOD"] = "POST";
 $_POST = ["action" => "publishToCatalog", "authorId" => "1", "templateName" => "Binder"];
 include "docs_factory/utilities/publish_to_catalog.php";
 ');
     $catalogRows = [];
-    $run = function (string $mode, array $args = []) use ($sandbox, $harness, &$catalogRows): array {
+    $run = function (string $mode, array $args = [], array $extraEnv = []) use ($sandbox, $harness, &$catalogRows): array {
         file_put_contents($sandbox . '/rows.json', json_encode($catalogRows));
-        $env = ['HARNESS_ROWS' => $sandbox . '/rows.json', 'HARNESS_SANDBOX' => $sandbox, 'HARNESS_MODE' => $mode] + getenv();
+        $env = $extraEnv + ['HARNESS_ROWS' => $sandbox . '/rows.json', 'HARNESS_SANDBOX' => $sandbox, 'HARNESS_MODE' => $mode] + getenv();
         $process = proc_open(array_merge([PHP_BINARY, $harness], $args), [['pipe', 'r'], ['pipe', 'w'], ['pipe', 'w']], $pipes, null, $env);
         fclose($pipes[0]);
         $output = stream_get_contents($pipes[1]);
@@ -169,6 +224,53 @@ include "docs_factory/utilities/publish_to_catalog.php";
         file_put_contents("$package/_publications.json", json_encode($manifest));
         $result = $submit();
         $check(empty($result['success']) && str_contains((string)$result['error'], '"binder"'), 'copied template_id rejected at submission');
+
+        $manifest['template_id'] = 'binder';
+        $manifest['publications'][0]['type'] = 'internal';
+        file_put_contents("$package/_publications.json", json_encode($manifest));
+        $rowsBefore = $catalogRows;
+        $result = $submit();
+        $check(empty($result['success']) && str_contains((string)$result['error'], 'marked internal'), 'internal template rejected at submission');
+        $check($catalogRows == $rowsBefore, 'internal template leaves the catalog unchanged');
+        $manifest['publications'][0]['type'] = 'companion';
+        $manifest['publications'][] = ['id' => 'binder-notes', 'label' => 'Binder Notes', 'entry_file' => 'Binder Notes.md', 'yaml_file' => 'Binder_Notes_YAML.yaml', 'type' => 'internal'];
+        file_put_contents("$package/_publications.json", json_encode($manifest));
+        file_put_contents("$package/Binder Notes.md", "# Notes\n");
+        file_put_contents("$package/Binder_Notes_YAML.yaml", "title: Notes\n");
+        $result = $submit();
+        $binderRows = array_values(array_filter($catalogRows, fn($r) => $r['pub_template_folder'] === 'Binder'));
+        $check(!empty($result['success']) && count($binderRows) === 1 && $binderRows[0]['pub_kind'] === 'companion', 'only non-internal publications are submitted; type recorded');
+        $check($result['validation']['valid'], 'internal publication metadata is not validated for the catalog');
+
+        echo "\nF: administrator catalog settings endpoint\n";
+        $adminUid = (int)(Db::fetchOne('SELECT uid FROM users WHERE user_type = ? ORDER BY uid LIMIT 1', [USER_TYPE_ADMIN])['uid'] ?? 0);
+        $check($adminUid > 0, 'an administrator account exists for the endpoint test');
+        $binderId = (string)$binderRows[0]['pub_id'];
+        $admin = function (array $post, int $uid, string $method = 'POST') use ($run): array {
+            $result = $run('admin', [], ['HARNESS_UID' => (string)$uid, 'HARNESS_POST' => json_encode($post), 'HARNESS_METHOD' => $method]);
+            return json_decode($result['output'], true) ?? throw new RuntimeException('Admin output: ' . $result['output'] . $result['errors']);
+        };
+        $res = $admin(['action' => 'update_catalog_entry', 'pub_id' => $binderId, 'enabled' => '0', 'pin_order' => '2'], $adminUid);
+        $binderRow = array_values(array_filter($catalogRows, fn($r) => (string)$r['pub_id'] === $binderId))[0];
+        $check($res['success'] && (int)$binderRow['pub_enable'] === 0 && (int)$binderRow['pub_pin_order'] === 2, 'administrator hides and features an entry');
+        $check($res['listed'] === false && str_contains($res['status'], 'Hidden by an administrator'), 'response explains why the entry is not listed');
+        $res = $admin(['action' => 'update_catalog_entry', 'pub_id' => $binderId, 'enabled' => '1', 'pin_order' => ''], $adminUid);
+        $binderRow = array_values(array_filter($catalogRows, fn($r) => (string)$r['pub_id'] === $binderId))[0];
+        $check($res['success'] && $res['pin_order'] === null && !isset($binderRow['pub_pin_order']) && (int)$binderRow['pub_enable'] === 1, 'administrator shows the entry and clears its featured position');
+        $res = $admin(['action' => 'update_catalog_entry', 'pub_id' => $binderId, 'enabled' => '1', 'pin_order' => '1.5'], $adminUid);
+        $check(!$res['success'] && str_contains($res['message'], 'whole number'), 'non-integer featured position rejected');
+        $res = $admin(['action' => 'update_catalog_entry', 'pub_id' => $binderId, 'enabled' => 'yes', 'pin_order' => ''], $adminUid);
+        $check(!$res['success'], 'invalid shown value rejected');
+        $res = $admin(['action' => 'update_catalog_entry', 'pub_id' => '999999', 'enabled' => '1', 'pin_order' => ''], $adminUid);
+        $check(!$res['success'] && str_contains($res['message'], 'no longer exists'), 'missing entry reported by the endpoint');
+        $res = $admin(['action' => 'update_catalog_entry', 'pub_id' => $binderId, 'enabled' => '0', 'pin_order' => ''], $adminUid, 'GET');
+        $check(!$res['success'] && str_contains($res['message'], 'POST'), 'endpoint accepts only POST');
+        $nonAdmin = (int)(Db::fetchOne('SELECT uid FROM users WHERE IFNULL(user_type, 0) <> ? ORDER BY uid LIMIT 1', [USER_TYPE_ADMIN])['uid'] ?? 0);
+        foreach (array_filter([0, $nonAdmin]) + [0 => 0] as $uid) {
+            $before = $catalogRows;
+            $res = $admin(['action' => 'update_catalog_entry', 'pub_id' => $binderId, 'enabled' => '0', 'pin_order' => '5'], $uid);
+            $check(!$res['success'] && $catalogRows == $before, $uid === 0 ? 'signed-out request refused' : 'non-administrator refused');
+        }
 
         echo "\nE: command-line template promotion\n";
         $source = $sandbox . '/authorfiles/1/templates/Guide';
@@ -214,7 +316,34 @@ include "docs_factory/utilities/publish_to_catalog.php";
             [$author, $title, $entry, $folder, $key]
         );
     }
+    Db::execute("UPDATE publications SET pub_kind = 'companion' WHERE pub_publication_key = 'directors-binder-cover-art-inserts'");
+    // Same files as the Handbook, to test ordering: titles sort after profile evaluation
+    $orderRows = [
+        ['ordering-zeta', '{assn_name} Zeta Policies', null],
+        // Raw text sorts last ("{" follows letters); evaluated text sorts first
+        ['ordering-evaluated', '{upperCase("aardvark")} Notes', null],
+        ['ordering-alpha', 'Alpha Guide', null],
+        ['ordering-featured-2', 'Second Featured', 2],
+        ['ordering-featured-1', 'Zz First Featured', 1],
+    ];
+    foreach ($orderRows as [$key, $title, $pin]) {
+        Db::execute(
+            'INSERT INTO publications (pub_author_ID, pub_title, pub_subtitle, pub_description, pub_filename, pub_template_folder, pub_publication_key, pub_enable, pub_pin_order) VALUES (1, ?, "", "", "Directors Handbook.md", "Directors_Handbook", ?, 1, ?)',
+            [$title, $key, $pin]
+        );
+    }
+    Db::execute("INSERT INTO publications (pub_author_ID, pub_title, pub_filename, pub_template_folder, pub_publication_key, pub_enable) VALUES (1, 'Hidden', 'Directors Handbook.md', 'Directors_Handbook', 'hidden-entry', 0)");
+
     Db::execute("INSERT INTO publications (pub_author_ID, pub_title, pub_filename, pub_enable) VALUES (1, 'No identity', 'Directors Handbook.md', 1)");
+    $statusById = [];
+    foreach (fetchCatalogEntriesForAdmin() as $adminEntry) {
+        $statusById[$adminEntry['pub_publication_key'] ?? 'none'] = catalogEntryStatus($adminEntry, 'docs_factory/publications');
+    }
+    $check($statusById['directors-handbook']['listed'], 'status: a valid enabled entry is listed');
+    $check(!$statusById['hidden-entry']['listed'] && str_contains($statusById['hidden-entry']['reason'], 'Hidden by an administrator'), 'status: hidden entry explained');
+    $check(!$statusById['missing-entry']['listed'] && str_contains($statusById['missing-entry']['reason'], 'catalog files are missing'), 'status: missing files explained');
+    $check(!$statusById['none']['listed'] && str_contains($statusById['none']['reason'], 'resubmit'), 'status: entry without identity explained');
+    $check(!$statusById['escape']['listed'], 'status: unsafe folder not listed');
 
     ob_start();
     $previousDir = getcwd();
@@ -231,6 +360,15 @@ include "docs_factory/utilities/publish_to_catalog.php";
     $check(str_contains($binderHtml, "data-template-folder-name='Directors_Binder_Cover_Art_Inserts'"), 'Binder copies from its catalog folder');
     $check(str_contains($binderHtml, "data-template-filename='Directors Binder Cover Inserts.md'"), 'Binder opens the manifest entry file');
     $check(str_contains($binderHtml, "data-generated-doc-folder-base='Directors_Binder_Cover_Inserts'"), 'Binder document folder matches its YAML name');
+    preg_match_all("/data-pub-title='([^']*)'/", $html, $titlesInOrder);
+    $check($titlesInOrder[1] === ['Zz First Featured', 'Second Featured', 'AARDVARK Notes', 'Alpha Guide', 'Handbook', 'Your Community Association Zeta Policies', 'Binder'],
+        'featured entries first in administrator order, then titles as evaluated for the profile, companions last');
+    $check(substr_count($html, 'pub-section-heading') === 1 && strpos($html, 'pub-section-heading') < strpos($html, "data-pub-title='Binder'")
+        && strpos($html, 'pub-section-heading') > strpos($html, "data-pub-title='Your Community Association Zeta Policies'"), 'companion items appear under their own heading');
+    $binderBlock = substr($html, strpos($html, "data-pub-title='Binder'"));
+    $check(!str_contains($binderBlock, 'pub-legal') && str_contains($html, 'pub-legal'), 'companion items omit the legal-review notice');
+    $check(substr_count($html, '&#9733; Featured') === 2 && str_contains($binderHtml, "data-pub-kind='companion'"), 'featured badges and type attribute rendered');
+    $check(!str_contains($html, "data-pub-title='Hidden'"), 'hidden entry not listed');
     $handbookHtml = (string)$container('Handbook');
     $check(str_contains($handbookHtml, "data-generated-doc-folder-base='Directors_Handbook'"), 'Handbook keeps the existing document folder');
     $check($container('Missing') === null, 'entry file missing from the catalog folder is skipped');

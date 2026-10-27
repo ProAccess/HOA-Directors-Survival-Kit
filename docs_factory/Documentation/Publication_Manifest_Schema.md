@@ -3,6 +3,20 @@
 ## Overview
 The `_publications.json` file in a template folder defines all publication variants available for that template. Each variant can have distinct output configurations, intended audiences, and publication metadata.
 
+## Publication types
+
+Each manifest publication has a `type` (omitted means `publication`):
+
+| Type | Meaning | Catalog behavior |
+|---|---|---|
+| `publication` | A document users generate (handbooks, policies) | Listed in Create Documents with the legal-review notice |
+| `companion` | A supporting item, such as binder cover and spine inserts | Listed after publications under "Companion items", without the legal-review notice |
+| `internal` | Never offered to users (the Authors and Administrators Guides) | Not submitted; a template whose publications are all internal is rejected, and `deploy-template.sh` asks for `--source-only` |
+
+Catalog submission stores the type in `publications.pub_kind` and refreshes it on every
+submission. Current templates: Directors Handbook `publication`; Directors Binder Cover
+Art Inserts `companion`; HOA Directors Survival Kit (both guides) `internal`.
+
 ## Packaging and catalog submission
 
 Packages require a valid `_publications.json`. Packaging validates every
@@ -59,8 +73,31 @@ There is no fallback to the old folder-named YAML convention. Rebuild existing
 packages from their author templates before submitting them again.
 
 Catalog submission continues to preserve an existing record's enabled/disabled
-setting. Republishing a corrected package does not override an administrator's
-decision to disable a catalog record.
+setting and featured position. Republishing a corrected package does not override an
+administrator's decision to disable or feature a catalog record.
+
+### Catalog administration and ordering
+
+Site Administration (`pages/admin.php`) has a **Template Catalog** panel listing every
+entry with its author, files, type, and number of documents generated from it. Per
+entry, an administrator sets:
+
+- **Shown** — `pub_enable`. Unchecked hides the entry from Create Documents; nothing is
+  deleted.
+- **Featured** — `pub_pin_order`, 1–999, or blank for none.
+
+Saves go through `docs_factory/utilities/admin_catalog_actions.php` (admin-only, POST).
+Each row shows whether Create Documents lists the entry and, if not, why: hidden by an
+administrator, the author's publishing permission (`user_info.enable_publishing`) is
+off, catalog files missing on this server, or no catalog identity yet. The status uses
+the same checks as `pages/publications.php` (`catalogEntryStatus()` in
+`publication_catalog.php`).
+
+Create Documents order: publications, then companion items under their own heading.
+Within each, featured entries come first in featured order (with a Featured badge), then
+the rest alphabetically by title **as evaluated for the user's profile**, so a title like
+`{assn_name} Directors Handbook` sorts by the association's name rather than its
+expression.
 
 Submission status distinguishes catalog-enabled, catalog-disabled, validation
 issues, and failed submission. A successful notification email does not change
@@ -110,20 +147,13 @@ their vector quality. Source cover files are not modified.
       "description": "string (optional)",
       "entry_file": "string (required, e.g., 'Authors_Guide_Master.md')",
       "yaml_file": "string (optional, derived from entry_file if omitted)",
-      "type": "enum (primary|variant) (required)",
+      "type": "enum (publication|companion|internal) (optional; default publication)",
       "intended_for": ["string (board_members|template_authors|system_admins|normal_mode|author_mode)"],
       "output_formats": ["string (html|pdf|docx|latex)"],
       "version": "string (semantic versioning, e.g., '2.1.0')",
       "last_published": "ISO8601 datetime or null",
       "created": "ISO8601 datetime",
       "created_by": "string (user_id)",
-      "metadata": {
-        "accent_color": "string (hex, optional)",
-        "preferred_format": "string (html|pdf|docx|latex)",
-        "number_sections": "boolean",
-        "toc": "boolean",
-        "index_enabled": "boolean"
-      },
       "sections": [
         {
           "type": "enum (section|include|appendix)",
@@ -138,6 +168,10 @@ their vector quality. Source cover files are not modified.
 ```
 
 ## Field Explanations
+
+Publication and rendering settings (title, accent color, table of contents, and so on)
+belong in the publication's YAML file. The validator rejects a `metadata` object in the
+manifest so there is one source for them.
 
 ### Top Level
 
@@ -159,14 +193,13 @@ Each publication variant entry:
 | `description` | string | Short description (shown in variant selector) |
 | `entry_file` | string | Markdown filename that serves as the master for this variant |
 | `yaml_file` | string | Optional YAML filename (auto-derived as `{entry_file_stem}_YAML.yaml` if omitted) |
-| `type` | enum | `primary` (main template) or `variant` (derivative) |
+| `type` | enum | `publication` (default), `companion`, or `internal`; see "Publication types" |
 | `intended_for` | array | Audience tags for documentation/filtering |
 | `output_formats` | array | Supported output formats (controls which buttons appear on Publish page) |
 | `version` | string | Semantic version (e.g., `1.0.0`) — bumped on each publication |
 | `last_published` | ISO8601 or null | Timestamp of last publication (null if never published) |
 | `created` | ISO8601 | Timestamp when variant was created |
 | `created_by` | string | User ID of creator |
-| `metadata` | object | Publication-specific metadata (accent color, TOC settings, etc.) |
 | `sections` | array | Composition: which files comprise this publication and in what order |
 
 ### Sections Array (Composition)
@@ -196,7 +229,7 @@ Example:
     "id": "directors-handbook",
     "entry_file": "Directors_Handbook.md",
     "yaml_file": "Directors_Handbook_YAML.yaml",
-    "type": "primary"
+    "type": "publication"
   }
   ```
 
@@ -215,20 +248,13 @@ Example:
       "description": "Complete operational handbook for HOA board members",
       "entry_file": "Directors_Handbook.md",
       "yaml_file": "Directors_Handbook_YAML.yaml",
-      "type": "primary",
+      "type": "publication",
       "intended_for": ["board_members", "normal_mode"],
       "output_formats": ["html", "pdf", "docx"],
       "version": "2.1.0",
       "last_published": "2026-07-02T14:30:00Z",
       "created": "2025-06-01T09:00:00Z",
       "created_by": "1",
-      "metadata": {
-        "accent_color": "#5cac34",
-        "preferred_format": "html",
-        "number_sections": false,
-        "toc": true,
-        "index_enabled": true
-      },
       "sections": []
     },
     {
@@ -237,20 +263,13 @@ Example:
       "description": "Guide for creating custom templates using the HOA Directors Survival Kit",
       "entry_file": "Authors_Guide_Master.md",
       "yaml_file": "Authors_Guide_YAML.yaml",
-      "type": "variant",
+      "type": "internal",
       "intended_for": ["template_authors", "author_mode"],
       "output_formats": ["html", "pdf"],
       "version": "1.0.0",
       "last_published": null,
       "created": "2026-07-03T10:00:00Z",
       "created_by": "1",
-      "metadata": {
-        "accent_color": "#5cac34",
-        "preferred_format": "pdf",
-        "number_sections": true,
-        "toc": true,
-        "index_enabled": true
-      },
       "sections": [
         {
           "type": "section",
@@ -278,20 +297,13 @@ Example:
       "description": "System administration and jurisdiction management guide",
       "entry_file": "Admins_Guide_Master.md",
       "yaml_file": "Admins_Guide_YAML.yaml",
-      "type": "variant",
+      "type": "internal",
       "intended_for": ["system_admins"],
       "output_formats": ["html", "pdf"],
       "version": "1.0.0",
       "last_published": null,
       "created": "2026-07-03T10:00:00Z",
       "created_by": "1",
-      "metadata": {
-        "accent_color": "#5cac34",
-        "preferred_format": "pdf",
-        "number_sections": true,
-        "toc": true,
-        "index_enabled": true
-      },
       "sections": []
     }
   ]
@@ -306,6 +318,8 @@ Example:
 4. If `yaml_file` is omitted, it defaults to `{entry_file_stem}_YAML.yaml`
 5. `version` must follow semver: `{major}.{minor}.{patch}`
 6. `sections[].order` values should be unique within a publication (but not enforced)
+7. `type`, if present, is `publication`, `companion`, or `internal`
+8. A `metadata` object is rejected; publication settings belong in the YAML file
 
 ## Canonical Naming Convention (Required)
 

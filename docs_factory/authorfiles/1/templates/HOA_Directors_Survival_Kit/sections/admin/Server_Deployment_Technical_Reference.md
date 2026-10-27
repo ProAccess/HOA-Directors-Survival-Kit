@@ -132,6 +132,13 @@ Renewal is automatic via `systemctl enable --now certbot.timer` (no cron needed)
    `AI_*` keys the app needs. See `docs_factory/config.php` for the full list of
    environment variables the app reads.
 4. SSH key-based access configured for the deploying machine.
+5. A private Backblaze B2 bucket and an application key limited to it, for off-site backups
+   (see "Backups"). The host's MySQL client tools provide `mysqldump`; restic is installed
+   by `./offsite-backup.sh setup`.
+
+Software installed on the host, outside the Docker image, must be installed by a script
+run from the deploying machine so a new server is reproducible — as `restic` is by
+`./offsite-backup.sh setup`. Software the app itself uses belongs in `Dockerfile.web`.
 
 ## Day-One Setup (new server)
 
@@ -162,6 +169,14 @@ curl -fsS http://127.0.0.1/index.php >/dev/null && echo OK
 #    promote each template that belongs in the catalog.
 ./deploy.sh --live
 ./deploy-template.sh Directors_Handbook
+./deploy-template.sh HOA_Directors_Survival_Kit --source-only   # internal guides: files only
+
+# 6. Off-site backups. On the server, enter the bucket and key in
+#    /root/.hoakit-offsite.env (mode 600; see "Backups"), then from your local machine:
+./offsite-backup.sh setup     # installs restic, creates the repository and password, schedules the job
+./offsite-backup.sh run
+./offsite-backup.sh verify
+# Copy /root/.hoakit-restic-password and the server's .env into the password manager.
 ```
 
 Then run the smoke tests in "Post-Deploy Verification" below.
@@ -227,7 +242,12 @@ This:
 Use `--author <id>` for another author's template. For internal templates that must stay
 out of the catalog — author 1's `HOA_Directors_Survival_Kit`, the source of the Authors
 and Administrators Guides — add `--source-only` to sync the files without packaging or
-submitting.
+submitting. A template whose manifest marks every publication `internal` is refused
+without `--source-only` before anything is backed up or synced.
+
+What users then see — whether an entry is shown, and which are featured — is set in Site
+Administration's Template Catalog panel (Administrators Guide, "Managing the Template
+Catalog").
 
 Never copy `docs_factory/publications/` to the server: it would bypass the catalog
 database and overwrite other authors' publications.

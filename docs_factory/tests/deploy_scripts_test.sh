@@ -186,6 +186,13 @@ calls=$(grep -c submit_template_cli "$FAKE_LOG")
 echo "edited guide" >> "$GUIDE/Guide.md"
 "$LOCAL/deploy-template.sh" Guide --source-only --yes > "$SANDBOX/out7" 2>&1
 check 'grep -q "edited guide" "$TPL/Guide.md" && [[ $(grep -c submit_template_cli "$FAKE_LOG") == "$calls" ]]' 'source-only sync updates files without catalog submission'
+mkdir -p "$LOCAL/docs_factory/authorfiles/1/templates/Guides"
+echo '{"template_id":"guides","publications":[{"id":"a","type":"internal"},{"id":"b","type":"internal"}]}' > "$LOCAL/docs_factory/authorfiles/1/templates/Guides/_publications.json"
+calls=$(grep -c "ssh:" "$FAKE_LOG")
+if out=$("$LOCAL/deploy-template.sh" Guides --yes 2>&1); then fail 'internal template refused without --source-only'; fi
+check 'grep -q -- "--source-only" <<<"$out" && [[ $(grep -c "ssh:" "$FAKE_LOG") == "$calls" ]]' 'internal template refused locally, before any server contact'
+"$LOCAL/deploy-template.sh" Guides --source-only --yes > /dev/null 2>&1
+check '[[ -f "$DATA/authorfiles/1/templates/Guides/_publications.json" ]]' 'internal template syncs with --source-only'
 if "$LOCAL/deploy-template.sh" ../Guide --yes >/dev/null 2>&1; then fail 'unsafe template name rejected'; fi
 ok 'unsafe template name rejected'
 if "$LOCAL/deploy-template.sh" Missing --yes >/dev/null 2>&1; then fail 'missing template rejected'; fi

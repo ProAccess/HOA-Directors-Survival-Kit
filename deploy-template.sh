@@ -63,6 +63,17 @@ if [[ ! -f "$SOURCE/_publications.json" ]]; then
     echo "Error: $TEMPLATE has no _publications.json manifest." >&2
     exit 1
 fi
+# Internal templates never go to the catalog; stop before backing up or syncing.
+if [[ "$SOURCE_ONLY" != "1" ]] && command -v python3 >/dev/null 2>&1 && python3 - "$SOURCE/_publications.json" <<'PY'
+import json, sys
+publications = json.load(open(sys.argv[1])).get("publications", [])
+sys.exit(0 if publications and all(p.get("type") == "internal" for p in publications) else 1)
+PY
+then
+    echo "Error: $TEMPLATE is marked internal in _publications.json, so it isn't submitted to the catalog." >&2
+    echo "To update its files on the server: $0 $TEMPLATE --source-only" >&2
+    exit 1
+fi
 
 # Before relocation the server's data is still inside the code tree.
 AUTHORFILES_ROOT=$(remote "if [ -d $(printf '%q' "$HOAKIT_DATA_ROOT/authorfiles") ]; then echo $(printf '%q' "$HOAKIT_DATA_ROOT/authorfiles"); else echo $(printf '%q' "${DEPLOY_PATH}docs_factory/authorfiles"); fi")

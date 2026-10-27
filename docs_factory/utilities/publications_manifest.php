@@ -37,6 +37,20 @@ function derivePublicationFolderStem(string $entryFile): string
     return $stem === '' ? 'publication' : $stem;
 }
 
+/**
+ * Publication types, from the manifest entry's "type" (default "publication"):
+ *   publication  a document users generate (handbooks, policies)
+ *   companion    a supporting item, listed separately in Create Documents (binder inserts)
+ *   internal     never submitted to the catalog (the Authors and Administrators Guides)
+ */
+const PUBLICATION_TYPES = ['publication', 'companion', 'internal'];
+
+function publicationType(array $publication): string
+{
+    $type = (string)($publication['type'] ?? '');
+    return $type === '' ? 'publication' : $type;
+}
+
 /** Manifest template_id for a template folder. "Directors_Handbook" -> "directors_handbook". */
 function deriveTemplateId(string $templateFolder): string
 {
@@ -203,8 +217,7 @@ function addPublicationVariant(
         'label' => $label,
         'entry_file' => $entryFile,
         'yaml_file' => $yamlFile,
-        // Optional classification only; publish flow is driven by entry_file + yaml_file.
-        'type' => 'publication',
+        'type' => 'publication', // publication, companion, or internal (see PUBLICATION_TYPES)
         'intended_for' => [],
         'version' => '1.0.0',
         'last_published' => null,
@@ -304,10 +317,8 @@ function validatePublicationsManifest(array $manifest, string $templatePath = ''
         }
         $yamlFiles[strtolower($yamlFile)] = true;
 
-        // Optional classification fields.
-        $type = (string)($pub['type'] ?? '');
-        if ($type !== '' && $type !== 'publication') {
-            $errors[] = "{$prefix}.type must be 'publication' (or omitted)";
+        if (!in_array(publicationType($pub), PUBLICATION_TYPES, true)) {
+            $errors[] = "{$prefix}.type must be one of: " . implode(', ', PUBLICATION_TYPES) . ' (or omitted)';
         }
 
         // Enforce single source of truth: render/publication properties belong in YAML only.

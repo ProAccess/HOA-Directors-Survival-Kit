@@ -1401,9 +1401,10 @@ if (isset($_SESSION['user_email'])) {
 }
 
 if (!isset($_SESSION['homepage'])) { // If homepage not yet determined
-    $host = $_SERVER['SERVER_NAME'];
+    $host = $_SERVER['SERVER_NAME'] ?? 'localhost';
     $protocol = resolveAppProtocol($host);
-    $port = ($_SERVER['SERVER_PORT'] != '80' && $_SERVER['SERVER_PORT'] != '443') ? ':' . $_SERVER['SERVER_PORT'] : '';
+    $serverPort = (string)($_SERVER['SERVER_PORT'] ?? '80'); // Unset when run from the command line
+    $port = ($serverPort != '80' && $serverPort != '443') ? ':' . $serverPort : '';
     $_SESSION['homepage'] = $protocol . '://' . $host . $port . '/pages/profiler_form.php'; // Get home page url
 }
 
