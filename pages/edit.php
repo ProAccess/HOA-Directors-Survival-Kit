@@ -5767,7 +5767,7 @@ setTimeout(() => {
                     // For untitled files, also clear it
                     lastSavedTimestamp = null;
                 }
-                updateLastSavedDisplay();
+                updateEditorLastSavedDisplay();
 
             } catch (e) {
                 console.error("Error updating file state:", e);
@@ -6801,7 +6801,7 @@ setTimeout(() => {
         }
 
         // Function to update the last saved timestamp display
-        function updateLastSavedDisplay() {
+        function updateEditorLastSavedDisplay() {
             const showLastSavedElement = document.getElementById("showLastSaved");
             if (showLastSavedElement) {
                 if (lastSavedTimestamp) {
@@ -6837,7 +6837,7 @@ setTimeout(() => {
         function startAutoSave() {
             // Always start the "last saved" display update timer (runs every minute)
             setInterval(() => {
-                updateLastSavedDisplay();
+                updateEditorLastSavedDisplay();
             }, 60000); // Update every minute
             
             // Check if auto-save is enabled (0 = disabled)
@@ -14372,7 +14372,7 @@ setTimeout(() => {
                     console.log("File saved successfully:", currentFile);
                     isDocumentChanged = false; // Reset change flag
                     lastSavedTimestamp = new Date(); // Record the save timestamp
-                    updateLastSavedDisplay(); // Update the display
+                    updateEditorLastSavedDisplay(); // Update the display
                     
                     // 🔄 AUTO-INVALIDATION: Remove validation status when template files change
                     console.log(`🔧 AUTO-INVALIDATION CHECK: cleanPathFile="${cleanPathFile}", invalidateTemplate=${typeof invalidateTemplate}`);
@@ -14529,7 +14529,7 @@ setTimeout(() => {
                     updateFileState(currentPath, newFileName, fullPathToSave);
                     isDocumentChanged = false; // Reset change flag after saving
                     lastSavedTimestamp = new Date(); // Record the save timestamp
-                    updateLastSavedDisplay(); // Update the display
+                    updateEditorLastSavedDisplay(); // Update the display
 
                     // 🔄 AUTO-INVALIDATION: Remove validation status when template files change
                     if (fullPathToSave && typeof invalidateTemplate === 'function') {

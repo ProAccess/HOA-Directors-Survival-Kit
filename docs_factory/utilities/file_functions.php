@@ -3207,7 +3207,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 throw new Exception('No valid profile data found');
             }
 
-            echo json_encode(['success' => true, 'profileData' => $profileData]);
+            echo json_encode(['success' => true, 'profileData' => $profileData, 'savedAt' => filemtime($profilePath)]);
         } catch (Exception $e) {
             error_log("Error loading profile: " . $e->getMessage());
             http_response_code(500);

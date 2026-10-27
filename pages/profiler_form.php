@@ -1221,6 +1221,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     activateCollapsible("profile");
                 }
 
+                // The other mode keeps its profiles elsewhere; its own load sets the time again
+                updateProfileLastSaved(null);
+
                 // Notify other components about the mode change
                 notifyAuthorModeChange(isAuthorMode);
 
@@ -12945,12 +12948,17 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             }
         }
 
-        function updateLastSavedDisplay(dateInput = new Date()) {
+        // Shows when the profile on screen was last saved: the file's time on load, now on
+        // save, blank for a profile not yet saved. (edit.php has its own editor label.)
+        function updateProfileLastSaved(dateInput) {
             const saveInfoDiv = document.getElementById('lastSavedSpan');
             if (!saveInfoDiv) return;
 
-            const dateValue = dateInput instanceof Date ? dateInput : new Date(dateInput);
-            if (Number.isNaN(dateValue.getTime())) return;
+            const dateValue = dateInput instanceof Date ? dateInput : new Date(dateInput ?? NaN);
+            if (dateInput == null || Number.isNaN(dateValue.getTime())) {
+                saveInfoDiv.innerHTML = '&nbsp;';
+                return;
+            }
 
             const localTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
             const formatter = new Intl.DateTimeFormat(undefined, {
@@ -12967,7 +12975,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         }
 
         function showProfileSaveSuccess(errorDiv, message, color) {
-            updateLastSavedDisplay(new Date());
+            updateProfileLastSaved(new Date());
 
             if (!errorDiv) return;
 
@@ -13225,6 +13233,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 }
 
                 const profileData = await response.json();
+                const savedAt = Number(response.headers.get('X-Profile-Saved-At'));
 
                 // Profile loaded successfully - NOW close the dialog
                 const loadDialog = document.getElementById('modal_dialog') ?? document.getElementById('nonModal_dialog');
@@ -13260,6 +13269,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 if (loadInfoDiv && fields.formal_name) { // Check if elements/data exist
                     loadInfoDiv.innerHTML = fields.formal_name.value;
                 }
+                updateProfileLastSaved(savedAt > 0 ? new Date(savedAt * 1000) : null);
 
                 checkSectionsVerified(false); // Check if all sections verified
 
@@ -13474,6 +13484,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
             // Clear current form to start fresh
             clearFormForNewTestProfile();
+            updateProfileLastSaved(null);
 
             // Set test profile context
             setCurrentTestProfile(newProfileName + '.json', true);
@@ -13555,6 +13566,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     if (loadInfoDiv && fields.formal_name) {
                         loadInfoDiv.innerHTML = fields.formal_name.value || '';
                     }
+                    updateProfileLastSaved(result.savedAt ? new Date(result.savedAt * 1000) : null);
 
                     // Set test profile context
                     setCurrentTestProfile(filename, false);

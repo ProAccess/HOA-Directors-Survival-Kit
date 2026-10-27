@@ -8,6 +8,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $filePath = $path_userfiles . $assn_ID . "/Profile_" . $assn_ID . ".json";
     if (file_exists($filePath)) {
       $jsonData = file_get_contents($filePath);
+      // The save time travels in a header so the profile JSON itself is unchanged
+      header('X-Profile-Saved-At: ' . filemtime($filePath));
       echo $jsonData;
     } else {
       http_response_code(404);
