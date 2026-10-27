@@ -9,6 +9,7 @@
 #                                               to the previous snapshot, so repeated
 #                                               snapshots use little extra space
 #   database.sql.gz                             mysqldump of DB_NAME from <code_path>/.env
+#                                               (hoakit_db_dump, vps_db_dump_lib.sh)
 #   COMPLETE                                    written last; only complete snapshots
 #                                               are used as a base or kept
 # The newest <keep> complete snapshots are kept.
@@ -21,13 +22,9 @@ KEEP="$4"
 LABEL="$5"
 
 snapshot=""
-options_file=""
 
 finish() {
     local status=$?
-    if [[ -n "$options_file" ]]; then
-        rm -f "$options_file"
-    fi
     # Remove only a snapshot this run created; never an earlier one.
     if [[ $status -ne 0 && -n "$snapshot" ]]; then
         rm -rf "$snapshot"
@@ -81,49 +78,13 @@ for dir in userfiles publications authorfiles; do
     echo "  $dir: copied from $source_dir"
 done
 
-# Database credentials come from the server's .env, passed to mysqldump in a
-# private options file so the password never appears in the process list.
-# .env values are read literally (unquoted, as on the server); surrounding quotes are removed.
-env_value() {
-    local line
-    line=$(grep -E "^$1=" "$CODE_PATH/.env" | tail -n 1 || true)
-    line="${line#*=}"
-    line="${line%$'\r'}"
-    if [[ "$line" == \"*\" || "$line" == \'*\' ]]; then
-        line="${line:1:${#line}-2}"
-    fi
-    printf '%s' "$line"
-}
-# MySQL option files strip one pair of surrounding quotes and treat backslash as an
-# escape, so wrap the value in quotes and double its backslashes. Inner quotes are
-# kept as they are.
-option_value() {
-    printf '"%s"' "${1//\\/\\\\}"
-}
-
-db_name=$(env_value DB_NAME)
-if [[ -z "$db_name" ]]; then
-    echo "DB_NAME is not set in $CODE_PATH/.env" >&2
-    exit 1
+# Database dump: hoakit_db_dump comes from vps_db_dump_lib.sh, which deploy_common.sh
+# streams ahead of this script (or which sits beside it on the server).
+if ! declare -F hoakit_db_dump >/dev/null; then
+    source "$(dirname "${BASH_SOURCE[0]}")/vps_db_dump_lib.sh"
 fi
-if ! command -v mysqldump >/dev/null 2>&1; then
-    echo "mysqldump is not installed on the server (install the MySQL client tools)." >&2
-    exit 1
-fi
-db_host=$(env_value DB_HOST)
-db_port=$(env_value DB_PORT)
-options_file=$(mktemp)
-chmod 600 "$options_file"
-{
-    echo "[client]"
-    echo "user=$(option_value "$(env_value DB_USER)")"
-    echo "password=$(option_value "$(env_value DB_PASSWORD)")"
-    echo "host=$(option_value "${db_host:-127.0.0.1}")"
-    echo "port=${db_port:-3306}"
-} > "$options_file"
-mysqldump --defaults-extra-file="$options_file" --single-transaction --routines --triggers \
-    --no-tablespaces "$db_name" | gzip > "$snapshot/database.sql.gz"
-echo "  database: $db_name"
+hoakit_db_dump "$CODE_PATH" "$snapshot/database.sql.gz"
+echo "  database: database.sql.gz"
 
 touch "$snapshot/COMPLETE"
 

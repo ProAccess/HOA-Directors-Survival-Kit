@@ -12,6 +12,8 @@ DEPLOY_PATH="${DEPLOY_PATH%/}/"
 HOAKIT_DATA_ROOT="${HOAKIT_DATA_ROOT:-/srv/hoakit-data}"
 HOAKIT_BACKUP_ROOT="${HOAKIT_BACKUP_ROOT:-/srv/hoakit-backups}"
 HOAKIT_BACKUP_KEEP="${HOAKIT_BACKUP_KEEP:-10}"
+# Off-site (restic) backup state on the server; see offsite-backup.sh.
+HOAKIT_OFFSITE_STATE="${HOAKIT_OFFSITE_STATE:-/var/lib/hoakit-offsite}"
 # Owner (uid:gid) of runtime files on the server: www-data is 33:33 both on the
 # Debian/Ubuntu host and inside the php:apache container.
 HOAKIT_WEB_OWNER="${HOAKIT_WEB_OWNER:-33:33}"
@@ -59,8 +61,10 @@ confirm() {
 # calling script (set -e) if the backup fails.
 remote_backup() {
     echo "Backing up server data and database..."
-    remote_script "$SCRIPT_DIR/scripts/vps_backup.sh" \
-        "$DEPLOY_PATH" "$HOAKIT_DATA_ROOT" "$HOAKIT_BACKUP_ROOT" "$HOAKIT_BACKUP_KEEP" "$1"
+    # The dump helper is streamed with the script, so a new server needs no deployed copy.
+    cat "$SCRIPT_DIR/scripts/vps_db_dump_lib.sh" "$SCRIPT_DIR/scripts/vps_backup.sh" |
+        "$DEPLOY_SSH" "$DEPLOY_HOST" "bash -s --$(quote_args \
+            "$DEPLOY_PATH" "$HOAKIT_DATA_ROOT" "$HOAKIT_BACKUP_ROOT" "$HOAKIT_BACKUP_KEEP" "$1")"
 }
 
 # Print rsync's pending deletions (lines starting "*deleting") from itemized output.

@@ -21,6 +21,10 @@ Debug log.txt
 .env.remote
 certs/
 
+# Association profiles are member data (real ones live in the data folders). Keep a
+# stray export anywhere in the code tree from being published to the web root.
+Profile_*.json
+
 # Local dev/build dependencies (install on VPS as needed)
 node_modules/
 vendor/

@@ -113,4 +113,6 @@ if ! remote_compose exec -T web php migrate.php apply; then
 fi
 
 check_site
+offsite=$(remote "cat $(printf '%q' "$HOAKIT_OFFSITE_STATE/last-result") 2>/dev/null" || true)
+echo "Last off-site backup: ${offsite:-not set up (see ./offsite-backup.sh)}"
 echo "Deploy complete."

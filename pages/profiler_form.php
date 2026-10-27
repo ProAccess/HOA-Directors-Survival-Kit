@@ -12755,22 +12755,56 @@ $templateExpressionHandler = new TemplateExpressionHandler();
          */
         //=============== Code to calculate unique association identifier
         // 1st 14-digits of string composed of (5-digit zip + 3-digit address + first 20 chars of (formal name + state) with no spaces or punctuation. From that, the first 4 digits of a calculated checksum is added (to prevent 'guessing' another association's id) and inserted after the 5-digit zip.
-        function create_assn_ID() {
+        // Returns '' until the required fields are filled. Has no side effects.
+        function computeAssnIdFromFields() {
             try {
                 if (fields.zip.value.length >= 5 && fields.address1.value.length >= 3 && fields.formal_name.value.length >= 6 && fields.state.value.length >= 3) { // Ensure fields are filled
-                    //
                     let id = fields.zip.value.substr(0, 5) + fields.address1.value.substr(0, 3) + fields.formal_name.value.substr(0, 20) + fields.state.value;
                     id = id.match(/\w/g).join("").substr(0, 14).toUpperCase(); // Remove whitespace and Limit to 14 characters
                     let chksm = (generateChecksum(id) * 9).toString().substr(0, 4); // Get checksum digits
-                    id = id.substr(0, 5) + chksm + id.substr(5, 99); // Insert 3-digit checksum after 5-digit zip
-                    formsdata.setup.assn_ID.value = id; // Update association ID in form fields
-                    saveCookie(); // Save association ID in cookie
-                    return id;
+                    return id.substr(0, 5) + chksm + id.substr(5, 99); // Insert checksum after 5-digit zip
                 }
             } catch (e) {
                 console.warn("Error getting fields to calculate unique assn id: " + e);
+            }
+            return "";
+        }
+
+        // Normal mode: compute the association ID, show it, and remember it (cookie) for the next visit.
+        function create_assn_ID() {
+            const id = computeAssnIdFromFields();
+            if (!id) {
                 return "";
             }
+            formsdata.setup.assn_ID.value = id; // Update association ID in form fields
+            saveCookie(); // Save association ID in cookie
+            return id;
+        }
+
+        //=============== Test profile association ID
+        // A test profile is identified by its file name, Profile_<assn_ID>.json, which Test Publish
+        // already uses as the association ID. A profile created by editing another one can still
+        // carry the original's assn_ID, so loading and saving take the ID from the file name. Test
+        // profiles never call create_assn_ID(): that would overwrite the normal-mode cookie.
+        function testProfileAssnIdFromFilename(filename) {
+            const match = String(filename || '').match(/^Profile_([A-Za-z0-9]+)\.json$/);
+            return match ? match[1] : '';
+        }
+
+        // fallbackToFields: when the file name holds no ID, use the ID computed from the profile's
+        // own address and name (used when saving).
+        function applyTestProfileAssnId(filename, fallbackToFields = false) {
+            if (typeof fields === 'undefined' || !fields || !fields.assn_ID) {
+                return;
+            }
+            const id = testProfileAssnIdFromFilename(filename) || (fallbackToFields ? computeAssnIdFromFields() : '');
+            if (!id || fields.assn_ID.value === id) {
+                return;
+            }
+            if (fields.assn_ID.value) {
+                console.warn(`Test profile ${filename} has association ID "${fields.assn_ID.value}"; using "${id}". Saving the profile records the correction.`);
+            }
+            fields.assn_ID.value = id;
         }
 
         //=============== Code to calculate unique author identifier
@@ -13121,6 +13155,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             }
 
             try {
+                applyTestProfileAssnId(filename, true);
+
                 // Add app version to fields
                 Object.defineProperty(fields, "app_version", {
                     value: "<?php echo $app_version; ?>"
@@ -13503,6 +13539,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
                     // Assign the loaded profile data to form fields
                     assignFields(result.profileData);
+                    applyTestProfileAssnId(filename);
                     // Loaded values (e.g. assn_type) may control other fields' disabled
                     // state; a bulk value assignment never fires the change event that
                     // normally triggers this, so refresh it explicitly.

@@ -375,9 +375,60 @@ rsync -a --delete "$snapshot/data/publications/" /srv/hoakit-data/publications/ 
 gunzip -c "$snapshot/database.sql.gz" | mysql -u hoa_kit_user -p hoa_kit
 ```
 
-**Still needed: scheduled, off-server backups.** Pre-deploy snapshots live on the same
-disk as the data. Schedule a nightly `mysqldump` and a copy of `/srv/hoakit-data/` to
-storage separate from the app server, and test the restore path periodically.
+**Nightly, off-server.** Pre-deploy snapshots share a disk with the data, so a nightly job
+also sends encrypted snapshots to Backblaze B2 using restic (Ubuntu package, 0.16).
+
+- **Schedule:** `/etc/cron.d/hoakit-offsite-backup` runs `scripts/vps_offsite_backup.sh` at
+  2:30 a.m. server time. It dumps the database to plain SQL
+  (`/var/lib/hoakit-offsite/database.sql`; restic compresses and deduplicates it), then
+  backs up `/srv/hoakit-data/` and that dump.
+- **Retention:** 14 daily, 8 weekly, and 12 monthly snapshots (`restic forget --prune`
+  after each backup). Every Sunday it also re-reads a 10% sample of the stored data
+  (`restic check --read-data-subset=10%`).
+- **Encryption:** restic encrypts everything before upload. The password is in
+  `/root/.hoakit-restic-password`; **a copy must also be kept in a password manager**,
+  because without it the backups can't be restored by anyone, including Backblaze.
+- **Storage settings:** `/root/.hoakit-offsite.env` (mode 600, entered on the server, never
+  in git) holds `RESTIC_REPOSITORY=s3:https://<endpoint>/<bucket>`, `AWS_ACCESS_KEY_ID`,
+  `AWS_SECRET_ACCESS_KEY`, and optionally `ALERT_EMAIL`. restic uses B2's S3-compatible
+  interface, which its documentation recommends over the native B2 one. The bucket is
+  private, with "keep only the last version" lifecycle and Object Lock off (restic
+  manages versions itself), and the application key is limited to that bucket.
+- **Alerts:** a failed run writes `FAILED while <step>` to
+  `/var/lib/hoakit-offsite/last-result` and emails `ALERT_EMAIL` (default: `$admin_email` in
+  `config.php`) through the app container's mail relay, with the last 40 lines of output.
+  `./deploy.sh --live` also prints the last result. The log is
+  `/var/log/hoakit-offsite-backup.log`, rotated weekly.
+- **Not included:** the server's `.env`. It holds secrets and is needed to rebuild the
+  server, so keep a copy in the password manager too.
+
+Manage it from the developer's machine:
+
+```bash
+./offsite-backup.sh setup       # install restic, create repository + password, schedule job (re-runnable)
+./offsite-backup.sh run         # back up now
+./offsite-backup.sh status      # last result and snapshots
+./offsite-backup.sh verify      # restore the newest snapshot to a scratch folder and check it
+./offsite-backup.sh test-alert  # send a test failure email
+```
+
+`verify` restores into `/var/lib/hoakit-offsite/restore-test/`, compares the files with the
+live data (files changed since the backup are listed, not failed), checks the database
+dump is complete, then deletes the scratch folder. Run it after any change to the backup
+setup, and periodically.
+
+To restore for real, on the server (or any machine with restic, the settings file, and
+the password):
+
+```bash
+set -a; . /root/.hoakit-offsite.env; set +a
+export RESTIC_PASSWORD_FILE=/root/.hoakit-restic-password
+restic snapshots                                    # choose a snapshot ID
+restic restore <ID> --target /root/restore          # files appear under /root/restore/srv/hoakit-data/...
+mysql -u hoa_kit_user -p hoa_kit < /root/restore/var/lib/hoakit-offsite/database.sql
+```
+
+Stop the app before copying restored folders back into `/srv/hoakit-data/`.
 
 ## Post-Deploy Verification
 
@@ -434,6 +485,6 @@ storage separate from the app server, and test the restore path periodically.
   require first centralizing that storage (S3-compatible object storage or a shared
   network filesystem); this has not been done and is a real code-level project, not a
   config change.
-- **Off-server backups are not yet automated.** Deploys snapshot data and the database on
-  the server itself; a nightly copy to separate storage is still a recommendation, not an
-  implemented cron job.
+- **Off-site backups can be deleted with the server's key.** The B2 key on the server can
+  delete snapshots, so an attacker with root on the server could remove the off-site copies
+  too. B2 Object Lock or a second, write-only copy would close this; neither is set up.

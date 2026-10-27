@@ -173,16 +173,24 @@ docker compose -f docker-compose.prod.yml restart
 the server, in the `/srv/hoakit-backups/` folder. The 10 most recent are kept. Restoring
 one is a job for your technical contact.
 
-**Still needed: a nightly copy kept somewhere else.** Those automatic backups are on the
-same server, so they won't survive the server itself failing. Ask your technical contact
-to schedule a nightly copy of these, saved somewhere other than the server:
+**Automatic, every night, kept off the server.** At 2:30 a.m. the server also sends an
+encrypted copy of the database and all member files to a separate storage service
+(Backblaze), so they survive even if the server itself fails. Two weeks of daily copies,
+two months of weekly copies, and a year of monthly copies are kept. If a nightly backup
+fails, the administrator receives an email.
 
-1. **The database** — every association's saved records.
-2. **Member files** — uploaded documents, generated PDF and Word files, and the template
-   menu, all in the `/srv/hoakit-data/` folder on the server.
+To check on it, run this from a developer's computer:
 
-As of this writing, the nightly off-server copy is a recommendation, not yet an automatic,
-scheduled task — confirm with your technical contact whether it has been set up.
+```bash
+./offsite-backup.sh status
+```
+
+The first line should say `OK` with last night's date. If it says `FAILED`, send the output
+to your technical contact.
+
+**Keep the backup password safe.** The off-site copies are locked with a password stored
+on the server. A copy must also be kept in your organization's password manager: if the
+server is lost, the backups can't be opened without it.
 
 ## If Something Goes Wrong
 
