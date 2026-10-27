@@ -177,6 +177,10 @@ curl -fsS http://127.0.0.1/index.php >/dev/null && echo OK
 ./offsite-backup.sh run
 ./offsite-backup.sh verify
 # Copy /root/.hoakit-restic-password and the server's .env into the password manager.
+
+# 7. Dashboard job service (Backups & Server Health, Restore Files, Recent Errors).
+#    Restarts the app once to add its mount; see "Dashboard Operations".
+./server-ops.sh setup
 ```
 
 Then run the smoke tests in "Post-Deploy Verification" below.
@@ -450,6 +454,81 @@ mysql -u hoa_kit_user -p hoa_kit < /root/restore/var/lib/hoakit-offsite/database
 
 Stop the app before copying restored folders back into `/srv/hoakit-data/`.
 
+## Dashboard Operations (Job Service)
+
+Site Administration's **Backups & Server Health**, **Restore Files**, and **Recent Errors**
+panels give a non-developer administrator the everyday backup, restore, and diagnosis
+tasks without a shell. The administrator-facing walkthrough is "Backups and Server Health"
+in this guide. The rest of this section covers how it works.
+
+**Why a host service.** The operations need things the app container must never have:
+the restic password and B2 keys (root-only files on the host), the Docker socket (for
+logs), and root access to `/srv/hoakit-backups/`. Giving the container any of these would
+let a web-app bug become a server compromise. Instead the container can only *ask*:
+
+```text
+pages/admin.php ──POST──► docs_factory/utilities/admin_ops_actions.php (admin session only)
+                              │ server_ops.php validates and writes one JSON request
+                              ▼
+   /var/hoakit-ops/requests/<id>.json   (container path; host: /var/lib/hoakit-ops/requests)
+                              │ systemd hoakit-ops.path (DirectoryNotEmpty)
+                              ▼
+   hoakit-ops.service ── python3 scripts/vps_ops_agent.py process   (root, on the host)
+                              │ re-validates; runs only allowlisted actions
+                              ▼
+   /var/lib/hoakit-ops/status/{status.json, errors.json, jobs/<id>.json}  ◄── dashboard polls
+```
+
+- **Actions** (fixed allowlist in `vps_ops_agent.py`): `refresh_status`, `backup_now`
+  (`scripts/vps_offsite_backup.sh`), `verify` (`vps_offsite_admin.sh verify`),
+  `test_alert`, `list_files` (`restic ls` of one association's folder), and `restore`.
+  Nothing in a request is ever passed to a shell; parameters are re-checked against the
+  same patterns the web side uses (association ID, 8–64 hex snapshot ID that must exist,
+  relative path with no empty, `.` or `..` segments, mode `alongside` or `replace`).
+- **Queue rules** (`docs_factory/utilities/server_ops.php`): one queued or running job per
+  action (browsing may repeat), at most 20 waiting, requests written to a hidden temp
+  file and renamed so the agent never reads half a file. The agent reads requests with
+  `O_NOFOLLOW`, ignores hidden files, discards names that don't match the job-ID
+  pattern, keeps the 50 newest job records, and marks a job left "running" by a crash as
+  failed.
+- **Restores** download only the chosen path (`restic restore --include`) into
+  `/var/lib/hoakit-ops/work/restore-<id>/`, hand that copy to `www-data`, and copy it into
+  place with `rsync` *as `www-data`* (supplementary groups cleared). Because the
+  destinations are member-writable folders, copying as root could follow a planted
+  symbolic link out of them; as `www-data` it can only write what the app already can.
+  `alongside` writes to `userfiles/<assn>/documents/Restored YYYY-MM-DD HHMM/`.
+  `replace` first runs `vps_backup.sh … pre-restore` (stopping if it fails), then copies
+  with `--delete` for folders, so the folder matches the backup exactly. The endpoint
+  refuses `replace` without `confirm_replace=1`. The database is never restored here.
+- **Status** (`hoakit-ops-status.timer`, hourly, and after every job): site response,
+  `last-result` and `restic snapshots`/`stats` for the off-site repository, free disk,
+  `/srv/hoakit-data/` size, local snapshot list, and `docker compose logs --since 72h`
+  filtered to error lines (`errors.json`). Docker discards a container's logs when it is
+  recreated, so the list starts empty after `up -d` recreates the app.
+- **Files and permissions:** `/var/lib/hoakit-ops/` root `755`; `requests/` `www-data`
+  `700`; `status/` root `755` (the container reads, never writes); `work/` root `711`.
+  `docker-compose.prod.yml` mounts it at `/var/hoakit-ops`, outside the web root. The panels
+  show "not set up" wherever that folder is missing, including every development machine.
+- **Job limits:** `TimeoutStartSec=6h` for the service; individual steps have their own
+  timeouts (restic restore and copies 2 hours). Jobs run one after another.
+
+Manage it from the developer's machine:
+
+```bash
+./server-ops.sh setup     # install or update units, folders, and the app mount (re-runnable; restarts the app once)
+./server-ops.sh status    # refresh and print status.json
+```
+
+On the server, `systemctl status hoakit-ops.path hoakit-ops-status.timer` and
+`journalctl -u hoakit-ops.service` show the service itself. The agent runs from the
+deployed code each time, so `./deploy.sh --live` updates it; re-run `./server-ops.sh
+setup` only when `scripts/vps_ops_setup.sh` or the compose mount changes.
+
+**Still command-line only, on purpose:** database restores (all-or-nothing for every
+association), restoring from `/srv/hoakit-backups/` (including undoing a `replace`),
+server rebuilds, off-site setup, and migrations. Each is rare and high-stakes, and
+belongs with someone who can read the output.
+
 ## Post-Deploy Verification
 
 1. Login works and the session-timer endpoint responds without console errors.
@@ -463,6 +542,8 @@ Stop the app before copying restored folders back into `/srv/hoakit-data/`.
    `legal_maint.php` actions `getAIPhase0Status` / `testAIPhase0Connection`). Confirms
    `.env`'s `AI_API_KEY`/`AI_PROVIDER`/`AI_MODEL` are valid and the app can reach the
    provider — this is separate from, and not exercised by, the publish-flow check above.
+7. Site Administration: Backups & Server Health shows current status, and **Refresh
+   status** completes within a minute or so.
 
 ## Troubleshooting
 
@@ -498,6 +579,14 @@ Stop the app before copying restored folders back into `/srv/hoakit-data/`.
   `docker compose -f docker-compose.prod.yml up -d --force-recreate` to take effect (a
   plain restart does not re-read `env_file`).
 
+- **Dashboard panels say "not set up" on production:** run `./server-ops.sh setup`. If
+  setup reports the app can't write to `/var/hoakit-ops/requests`, check that the server's
+  `docker-compose.prod.yml` has the `/var/lib/hoakit-ops` mount and that `requests/` is
+  owned by uid 33.
+- **Dashboard jobs stay "Waiting":** `systemctl status hoakit-ops.path` (must be active),
+  then `journalctl -u hoakit-ops.service -n 50`. A job interrupted mid-run is marked
+  failed the next time the service runs.
+
 ## Known Limitations / Not Yet Done
 
 - **No horizontal scaling.** The app writes generated documents and per-association files
@@ -508,3 +597,10 @@ Stop the app before copying restored folders back into `/srv/hoakit-data/`.
 - **Off-site backups can be deleted with the server's key.** The B2 key on the server can
   delete snapshots, so an attacker with root on the server could remove the off-site copies
   too. B2 Object Lock or a second, write-only copy would close this; neither is set up.
+- **Restoring names containing `*`, `?`, or `[`.** restic treats `--include` as a pattern,
+  so a file or folder whose name contains these characters may not be found by Restore
+  Files. Restore its parent folder alongside instead.
+- **Admin endpoints rely on the session alone.** The Site Administration actions (users,
+  catalog, dashboard jobs) check for an administrator session but use no CSRF token, so
+  a malicious page visited by a signed-in administrator could submit them. Adding a
+  per-session token to all three is a small, worthwhile hardening step.

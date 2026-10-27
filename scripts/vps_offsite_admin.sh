@@ -7,6 +7,7 @@
 #               backup, and the database dump is complete. The scratch folder is
 #               removed afterwards.
 #   test-alert  Sends a test alert email.
+#   restic ...  Runs restic with the repository settings loaded (used by vps_ops_agent.py).
 set -euo pipefail
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -57,8 +58,15 @@ case "${1:-}" in
             "This is a test of the off-site backup failure alert. No action is needed."
         echo "Test alert sent to ${ALERT_EMAIL:-the administrator address in config.php}."
         ;;
+    restic)
+        # For the dashboard job service (vps_ops_agent.py): runs restic with the repository
+        # settings loaded. Arguments are passed through as-is, never through a shell.
+        shift
+        load_offsite_env
+        exec restic "$@"
+        ;;
     *)
-        echo "Usage: $0 status | verify | test-alert" >&2
+        echo "Usage: $0 status | verify | test-alert | restic <arguments>" >&2
         exit 1
         ;;
 esac

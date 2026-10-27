@@ -64,6 +64,11 @@ services:
         target: /var/www/html/docs_factory/authorfiles
         bind:
           create_host_path: false
+      # Dashboard job queue and results (./server-ops.sh setup), outside the web root.
+      # The app may only add requests; a root service on the host runs allowed jobs.
+      - type: bind
+        source: /var/lib/hoakit-ops
+        target: /var/hoakit-ops
     healthcheck:
       test: [ "CMD", "curl", "-fsS", "http://127.0.0.1/index.php" ]
       interval: 30s

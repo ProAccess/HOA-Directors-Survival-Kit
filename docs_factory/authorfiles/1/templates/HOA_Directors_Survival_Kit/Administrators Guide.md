@@ -13,5 +13,6 @@
 {requireOnce("reference-rollout/CA_Official_Source_Paths.md")}
 {requireOnce("reference-rollout/CA_Row_Reverification_2026-05-28.md")}
 {requireOnce("sections/admin/Template_Catalog_Administration.md")}
+{requireOnce("sections/admin/Backups_and_Server_Health.md")}
 {requireOnce("sections/admin/Server_Deployment_Guide.md")}
 {requireOnce("sections/admin/Server_Deployment_Technical_Reference.md")}

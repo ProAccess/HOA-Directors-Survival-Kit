@@ -44,8 +44,9 @@ other guide — without renaming anything.
   + `Topic_Subtopic_Taxonomy_Guide.md`,  `Verify_Source_Process_Guide.md`,  `Composition_Tier_Implementation_Guide.md` — Deep-dive companions to the Technical Guide and Adaptive Topics User Guide.
   + `Architecture_Diagrams.md` — Rendered illustrations for the Technical Guide and Composition Tier Implementation Guide.
   + `Template_Catalog_Administration.md` — Showing, hiding, and featuring templates in Create Documents from Site Administration.
+  + `Backups_and_Server_Health.md` — Site Administration's backup, restore, and error panels, written for administrators without a technical background.
   + `Server_Deployment_Guide.md` — Cookbook-style production deployment/ops guide for administrators without a technical background.
-  + `Server_Deployment_Technical_Reference.md` — Engineering companion to the above: architecture decisions, TLS setup, database migrations, troubleshooting. Update both together when the deployment process changes.
+  + `Server_Deployment_Technical_Reference.md` — Engineering companion to the above: architecture decisions, TLS setup, database migrations, backups, the dashboard job service, troubleshooting. Update both together when the deployment process changes.
 * **sections/author/** — Authors Guide chapters:
   + `App_User_Guide.md` — The main manual for operating the app.
   + `AI_Phase0_Operator_Runbook.md` — Checklist for verifying AI Phase 0 configuration and connectivity.

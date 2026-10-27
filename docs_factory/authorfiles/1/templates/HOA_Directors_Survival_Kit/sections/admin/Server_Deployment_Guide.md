@@ -179,7 +179,13 @@ encrypted copy of the database and all member files to a separate storage servic
 two months of weekly copies, and a year of monthly copies are kept. If a nightly backup
 fails, the administrator receives an email.
 
-To check on it, run this from a developer's computer:
+To check on it, open **Site Administration** and look at **Backups & Server Health**: the
+**Last off-site backup** card should say `OK` with last night's date. The same panel can
+start a backup, test that the backups can be restored, and send a test alert email, and
+the **Restore Files** panel brings back an association's lost or damaged files. See
+"Backups and Server Health" in this guide for a walkthrough.
+
+A developer can get the same information from the command line:
 
 ```bash
 ./offsite-backup.sh status
@@ -195,7 +201,11 @@ server is lost, the backups can't be opened without it.
 ## If Something Goes Wrong
 
 **The website shows an error or won't load at all.**
-Connect to the server and run:
+If **Site Administration** still opens, the **Recent Errors** panel lists the site's error
+messages from the last three days. Select **Refresh status** in Backups & Server Health
+for the latest, then **Copy to clipboard** and send it to your technical contact.
+
+If the site won't load at all, connect to the server and run:
 
 ```bash
 cd /var/www/html
@@ -210,6 +220,10 @@ without needing to connect to the server themselves.
 This usually means one of the specialized document-creation programs isn't responding.
 Restart the app (see "Restarting the app" above) and have the member try again. If it
 still fails, send the log output above to your technical contact.
+
+**A member deleted or damaged a document.**
+Use **Restore Files** in Site Administration to bring back the file from a nightly backup,
+beside the current files. See "Backups and Server Health" in this guide.
 
 **Login works, but saving a profile or uploading a file fails.**
 This is usually a permissions problem with the member-file folders mentioned in

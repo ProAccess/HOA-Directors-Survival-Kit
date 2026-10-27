@@ -33,6 +33,7 @@ use HOAKit\Db;
 include_once("../docs_factory/config.php");
 include_once("../hoa_kit_db.php");
 require_once(__DIR__ . '/../docs_factory/utilities/publication_catalog.php');
+require_once(__DIR__ . '/../docs_factory/utilities/server_ops.php');
 
 // ============================================================================
 // SECURITY: Admin-only access control
@@ -471,6 +472,10 @@ foreach ($catalog_entries as &$catalog_entry) {
 }
 unset($catalog_entry);
 
+// Server operations (backups, restores, errors) run by the host job service; see server_ops.php
+$ops_available = opsAvailable();
+$ops_associations = $ops_available ? opsAssociations($path_userfiles) : [];
+
 // Initialize dashboard
 $dashboard = new AdminDashboard($conn);
 $stats = $dashboard->getStatistics();
@@ -762,6 +767,173 @@ $stats = $dashboard->getStatistics();
                         </ul>
                     <?php else: ?>
                         <p class="text-muted">No download data available yet.</p>
+                    <?php endif; ?>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================================================================
+             BACKUPS & SERVER HEALTH, RESTORE FILES, RECENT ERRORS
+             Run by the server job service (scripts/vps_ops_agent.py) through
+             docs_factory/utilities/admin_ops_actions.php.
+             ================================================================ -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="chart-section" id="opsHealth">
+                    <h2><i class="fas fa-shield-alt"></i> Backups &amp; Server Health</h2>
+                    <?php if (!$ops_available): ?>
+                        <div class="alert alert-info" style="margin-bottom:0;">
+                            These tools run on the production server and aren't set up on this one.
+                            See the Administrators Guide, "Backups and Server Health".
+                        </div>
+                    <?php else: ?>
+                        <div id="opsAlerts"></div>
+                        <div class="row" id="opsCards">
+                            <?php foreach ([
+                                'site' => 'Website',
+                                'backup' => 'Last off-site backup',
+                                'storage' => 'Off-site storage',
+                                'disk' => 'Free disk space',
+                                'data' => 'Member data',
+                            ] as $cardKey => $cardLabel): ?>
+                                <div class="col mb-3">
+                                    <div class="stat-card" style="padding:12px;">
+                                        <div class="text-muted" style="font-size:0.8em;"><?php echo $cardLabel; ?></div>
+                                        <div data-ops-card="<?php echo $cardKey; ?>" style="font-size:1.15em; font-weight:600;">&hellip;</div>
+                                        <div data-ops-card-note="<?php echo $cardKey; ?>" class="text-muted" style="font-size:0.8em;"></div>
+                                    </div>
+                                </div>
+                            <?php endforeach; ?>
+                        </div>
+                        <p class="text-muted" style="font-size:0.85em;">
+                            Status as of <span id="opsGeneratedAt">&hellip;</span>.
+                            Backups run automatically every night at 2:30 a.m., and before every update.
+                        </p>
+                        <div class="mb-3">
+                            <button type="button" class="btn btn-sm btn-outline-primary ops-job" data-job="backup_now">Back up now</button>
+                            <button type="button" class="btn btn-sm btn-outline-primary ops-job" data-job="verify">Test a restore</button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary ops-job" data-job="test_alert">Send test alert</button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary ops-job" data-job="refresh_status">Refresh status</button>
+                        </div>
+                        <div id="opsJobPanel" class="alert" style="display:none;">
+                            <strong data-job-title></strong>
+                            <div data-job-summary></div>
+                            <details data-job-details style="display:none;">
+                                <summary style="font-size:0.85em;">Details</summary>
+                                <pre data-job-output style="max-height:250px; overflow:auto; font-size:0.8em; white-space:pre-wrap;"></pre>
+                            </details>
+                        </div>
+                        <h5 style="font-size:1em; margin-top:1em;">Recent activity</h5>
+                        <div class="table-responsive">
+                            <table class="table table-sm" style="font-size:0.85em;">
+                                <thead class="thead-light">
+                                    <tr><th>When</th><th>Operation</th><th>Requested by</th><th>Result</th></tr>
+                                </thead>
+                                <tbody id="opsJobsTable"></tbody>
+                            </table>
+                        </div>
+                        <details>
+                            <summary style="font-size:0.9em;">Backups available</summary>
+                            <div class="row mt-2" style="font-size:0.85em;">
+                                <div class="col-md-6">
+                                    <strong>Off-site (Backblaze)</strong> &mdash; can be restored below
+                                    <ul id="opsOffsiteList"></ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <strong>On this server</strong> &mdash; taken before updates and restores
+                                    <ul id="opsLocalList"></ul>
+                                </div>
+                            </div>
+                        </details>
+                    <?php endif; ?>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="chart-section" id="opsRestore">
+                    <h2><i class="fas fa-history"></i> Restore Files</h2>
+                    <p class="text-muted" style="font-size:0.88em">
+                        Recover an association's files, or a single document, from an off-site backup. Restoring
+                        <strong>beside</strong> the current files puts the copy in a dated &ldquo;Restored&rdquo; folder in
+                        that association's documents and changes nothing else. <strong>Replacing</strong> the current files
+                        saves them in a backup on this server first. The database is never changed here.
+                    </p>
+                    <?php if (!$ops_available): ?>
+                        <div class="alert alert-info" style="margin-bottom:0;">Available on the production server.</div>
+                    <?php else: ?>
+                        <div class="form-row">
+                            <div class="form-group col-md-5">
+                                <label for="restoreAssn" style="font-size:0.85em; font-weight:600;">1. Association</label>
+                                <select id="restoreAssn" class="form-control form-control-sm">
+                                    <option value="">Choose&hellip;</option>
+                                    <?php foreach ($ops_associations as $association): ?>
+                                        <option value="<?php echo htmlspecialchars($association['id']); ?>">
+                                            <?php echo htmlspecialchars(($association['name'] ?: 'Unnamed') . ' (' . $association['id'] . ')'); ?>
+                                        </option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label for="restoreSnapshot" style="font-size:0.85em; font-weight:600;">2. Backup date</label>
+                                <select id="restoreSnapshot" class="form-control form-control-sm"><option value="">Loading&hellip;</option></select>
+                            </div>
+                            <div class="form-group col-md-3 d-flex align-items-end">
+                                <button type="button" id="restoreBrowse" class="btn btn-sm btn-outline-primary">Show files in this backup</button>
+                            </div>
+                        </div>
+                        <div id="restorePicker" style="display:none;">
+                            <label style="font-size:0.85em; font-weight:600;">3. What to restore</label>
+                            <input type="text" id="restoreFilter" class="form-control form-control-sm mb-2" placeholder="Filter by name">
+                            <div style="max-height:320px; overflow:auto; border:1px solid #dee2e6; border-radius:4px;">
+                                <table class="table table-sm mb-0" style="font-size:0.85em;">
+                                    <tbody id="restoreFiles"></tbody>
+                                </table>
+                            </div>
+                            <div id="restoreTruncated" class="text-muted" style="font-size:0.8em; display:none;">
+                                Showing the first matches; type in the filter to narrow the list.
+                            </div>
+                            <div class="mt-3" style="font-size:0.9em;">
+                                <label style="font-size:0.85em; font-weight:600; display:block;">4. How to restore</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="restoreMode" id="restoreModeAlongside" value="alongside" checked>
+                                    <label class="form-check-label" for="restoreModeAlongside">Beside the current files, in a dated &ldquo;Restored&rdquo; folder (recommended)</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="restoreMode" id="restoreModeReplace" value="replace">
+                                    <label class="form-check-label" for="restoreModeReplace">Replace the current files (they are saved in a backup on this server first)</label>
+                                </div>
+                            </div>
+                            <button type="button" id="restoreRun" class="btn btn-sm btn-primary mt-3">Restore</button>
+                        </div>
+                        <div id="restoreJobPanel" class="alert mt-3" style="display:none;">
+                            <strong data-job-title></strong>
+                            <div data-job-summary></div>
+                            <details data-job-details style="display:none;">
+                                <summary style="font-size:0.85em;">Details</summary>
+                                <pre data-job-output style="max-height:250px; overflow:auto; font-size:0.8em; white-space:pre-wrap;"></pre>
+                            </details>
+                        </div>
+                    <?php endif; ?>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="chart-section" id="opsErrorsSection">
+                    <h2><i class="fas fa-exclamation-triangle"></i> Recent Errors</h2>
+                    <p class="text-muted" style="font-size:0.88em">
+                        Errors and warnings the app recorded in the last three days (or since it was last restarted),
+                        oldest first. If something isn't working, copy these and send them to technical support.
+                    </p>
+                    <?php if (!$ops_available): ?>
+                        <div class="alert alert-info" style="margin-bottom:0;">Available on the production server.</div>
+                    <?php else: ?>
+                        <pre id="opsErrors" style="max-height:300px; overflow:auto; font-size:0.78em; white-space:pre-wrap; background:#f8f9fa; padding:8px; border-radius:4px;">&hellip;</pre>
+                        <button type="button" id="opsCopyErrors" class="btn btn-sm btn-outline-secondary">Copy to clipboard</button>
+                        <span class="text-muted" style="font-size:0.8em;">Updated hourly; use Refresh status above for the latest.</span>
                     <?php endif; ?>
                 </div>
             </div>
@@ -1171,6 +1343,317 @@ $stats = $dashboard->getStatistics();
             });
         })();
     </script>
+
+    <!-- Backups & Server Health, Restore Files, Recent Errors -->
+    <?php if ($ops_available): ?>
+    <script>
+        (function() {
+            const ENDPOINT = '/docs_factory/utilities/admin_ops_actions.php';
+            const JOB_LABELS = {
+                refresh_status: 'Refresh status',
+                backup_now: 'Back up now',
+                verify: 'Test a restore',
+                test_alert: 'Send test alert',
+                list_files: 'Show files in a backup',
+                restore: 'Restore files'
+            };
+            const $ = (id) => document.getElementById(id);
+            let snapshots = [];
+            let restoreEntries = [];
+            let restoreChoice = null; // Path chosen in the restore list; '' means everything
+            let busy = false;
+
+            function post(payload) {
+                return fetch(ENDPOINT, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded'
+                    },
+                    body: new URLSearchParams(payload).toString()
+                }).then((r) => r.json());
+            }
+
+            function when(iso) {
+                if (!iso) return '';
+                const date = new Date(iso);
+                return isNaN(date) ? iso : date.toLocaleString([], {
+                    dateStyle: 'medium',
+                    timeStyle: 'short'
+                });
+            }
+
+            function bytes(value) {
+                if (value === null || value === undefined) return '\u2014';
+                const units = ['bytes', 'KB', 'MB', 'GB', 'TB'];
+                let size = Number(value);
+                let unit = 0;
+                while (size >= 1024 && unit < units.length - 1) {
+                    size /= 1024;
+                    unit++;
+                }
+                return (unit === 0 ? size : size.toFixed(1)) + ' ' + units[unit];
+            }
+
+            function setCard(key, value, note, good) {
+                const card = document.querySelector('[data-ops-card="' + key + '"]');
+                card.textContent = value;
+                card.style.color = good === false ? '#c0392b' : (good === true ? '#28a745' : '');
+                document.querySelector('[data-ops-card-note="' + key + '"]').textContent = note || '';
+            }
+
+            function cell(row, text) {
+                const td = document.createElement('td');
+                td.textContent = text;
+                row.appendChild(td);
+                return td;
+            }
+
+            function render(data) {
+                const status = data.status || {};
+                const offsite = status.offsite || {};
+                $('opsGeneratedAt').textContent = status.generated_at ? when(status.generated_at) : 'not yet available';
+                setCard('site', status.site_ok === undefined ? '\u2014' : (status.site_ok ? 'Responding' : 'Not responding'), '', status.site_ok);
+
+                const last = offsite.last_result || '';
+                const lastOk = / OK /.test(last);
+                const lastWhen = last.match(/^(\S+ \S+)/);
+                setCard('backup', !offsite.configured ? 'Not set up' : (last ? (lastOk ? 'OK' : 'FAILED') : 'None yet'),
+                    lastWhen ? when(lastWhen[1].replace(' ', 'T')) : (offsite.error || ''), offsite.configured && last ? lastOk : undefined);
+                snapshots = offsite.snapshots || [];
+                setCard('storage', bytes(offsite.stored_bytes), snapshots.length + ' backup' + (snapshots.length === 1 ? '' : 's') + ' kept');
+                const disk = status.disk || {};
+                const freeShare = disk.total_bytes ? disk.free_bytes / disk.total_bytes : null;
+                setCard('disk', bytes(disk.free_bytes), disk.total_bytes ? 'of ' + bytes(disk.total_bytes) : '', freeShare === null ? undefined : freeShare > 0.1);
+                setCard('data', bytes(status.data_bytes), 'documents, templates, and files');
+
+                const select = $('restoreSnapshot');
+                const chosen = select.value;
+                select.innerHTML = '';
+                select.appendChild(new Option(snapshots.length ? 'Choose\u2026' : 'No off-site backups yet', ''));
+                snapshots.forEach((snapshot) => select.appendChild(new Option(when(snapshot.time), snapshot.id)));
+                select.value = chosen;
+
+                const offsiteList = $('opsOffsiteList');
+                offsiteList.innerHTML = '';
+                snapshots.forEach((snapshot) => {
+                    const li = document.createElement('li');
+                    li.textContent = when(snapshot.time) + ' (' + snapshot.short_id + ')';
+                    offsiteList.appendChild(li);
+                });
+                const localList = $('opsLocalList');
+                localList.innerHTML = '';
+                (status.local_backups || []).forEach((backup) => {
+                    const li = document.createElement('li');
+                    li.textContent = when(backup.time) + ' \u2014 ' + backup.reason.replace(/-/g, ' ');
+                    localList.appendChild(li);
+                });
+
+                const table = $('opsJobsTable');
+                table.innerHTML = '';
+                (data.jobs || []).forEach((job) => {
+                    const row = document.createElement('tr');
+                    cell(row, when(job.finished_at || job.started_at));
+                    cell(row, JOB_LABELS[job.action] || job.action);
+                    cell(row, job.requested_by || '');
+                    const result = cell(row, job.state === 'running' ? 'Running\u2026' : (job.summary || job.state));
+                    result.style.color = job.state === 'failed' ? '#c0392b' : '';
+                    table.appendChild(row);
+                });
+                if (!table.children.length) {
+                    const row = document.createElement('tr');
+                    cell(row, 'No activity yet.').colSpan = 4;
+                    table.appendChild(row);
+                }
+
+                const errors = data.errors || {};
+                $('opsErrors').textContent = !errors.generated_at ? 'Not yet available.' :
+                    (errors.lines && errors.lines.length ? errors.lines.join('\n') : 'No errors recorded in the last three days.');
+            }
+
+            function loadStatus() {
+                return post({
+                    action: 'status'
+                }).then((data) => {
+                    if (data.success) render(data);
+                });
+            }
+
+            function showJob(panel, job) {
+                const done = job.state === 'succeeded' || job.state === 'failed';
+                panel.style.display = '';
+                panel.className = 'alert ' + (job.state === 'failed' ? 'alert-danger' : (done ? 'alert-success' : 'alert-info'));
+                panel.querySelector('[data-job-title]').textContent = (JOB_LABELS[job.action] || 'Operation') + ': ' +
+                    (done ? (job.state === 'failed' ? 'failed' : 'done') : (job.state === 'running' ? 'running\u2026' : 'waiting to start\u2026'));
+                panel.querySelector('[data-job-summary]').textContent = job.summary || '';
+                const output = job.output || '';
+                panel.querySelector('[data-job-details]').style.display = output ? '' : 'none';
+                panel.querySelector('[data-job-output]').textContent = output;
+            }
+
+            function setBusy(state) {
+                busy = state;
+                document.querySelectorAll('.ops-job, #restoreBrowse, #restoreRun').forEach((button) => button.disabled = state);
+            }
+
+            // Queue a job, then follow it until it finishes.
+            function runJob(job, params, panel) {
+                if (busy) return Promise.resolve(null);
+                setBusy(true);
+                showJob(panel, {
+                    action: job,
+                    state: 'queued'
+                });
+                return post(Object.assign({
+                    action: 'submit',
+                    job: job
+                }, params)).then((res) => {
+                    if (!res.success) {
+                        showJob(panel, {
+                            action: job,
+                            state: 'failed',
+                            summary: res.message
+                        });
+                        setBusy(false);
+                        return null;
+                    }
+                    return new Promise((resolve) => {
+                        const poll = () => post({
+                            action: 'job',
+                            id: res.id
+                        }).then((reply) => {
+                            const current = Object.assign({
+                                action: job
+                            }, reply.job || {});
+                            showJob(panel, current);
+                            if (current.state === 'succeeded' || current.state === 'failed') {
+                                setBusy(false);
+                                loadStatus();
+                                resolve(current);
+                            } else {
+                                setTimeout(poll, 2000);
+                            }
+                        }).catch(() => setTimeout(poll, 5000));
+                        poll();
+                    });
+                }).catch(() => {
+                    showJob(panel, {
+                        action: job,
+                        state: 'failed',
+                        summary: 'Network error. Please try again.'
+                    });
+                    setBusy(false);
+                    return null;
+                });
+            }
+
+            document.querySelectorAll('.ops-job').forEach((button) => {
+                button.addEventListener('click', () => runJob(button.dataset.job, {}, $('opsJobPanel')));
+            });
+
+            // --- Restore ---------------------------------------------------------------
+            function renderFiles() {
+                const filter = $('restoreFilter').value.trim().toLowerCase();
+                const body = $('restoreFiles');
+                body.innerHTML = '';
+                const addRow = (path, label, detail, isFolder) => {
+                    const row = document.createElement('tr');
+                    const choose = document.createElement('td');
+                    const radio = document.createElement('input');
+                    radio.type = 'radio';
+                    radio.name = 'restorePath';
+                    radio.value = path;
+                    radio.id = 'restorePath' + body.children.length;
+                    radio.checked = path === restoreChoice;
+                    radio.addEventListener('change', () => { restoreChoice = path; });
+                    choose.appendChild(radio);
+                    row.appendChild(choose);
+                    const name = document.createElement('td');
+                    const text = document.createElement('label');
+                    text.htmlFor = radio.id;
+                    text.style.marginBottom = '0';
+                    text.textContent = (isFolder ? '\uD83D\uDCC1 ' : '\uD83D\uDCC4 ') + label;
+                    name.appendChild(text);
+                    row.appendChild(name);
+                    cell(row, detail).className = 'text-muted';
+                    body.appendChild(row);
+                };
+                addRow('', 'Everything for this association', 'all files and folders', true);
+                const matches = restoreEntries.filter((entry) => !filter || entry.path.toLowerCase().includes(filter));
+                matches.slice(0, 500).forEach((entry) => {
+                    const folder = entry.type === 'dir';
+                    addRow(entry.path, entry.path, folder ? 'folder' : bytes(entry.size) + ' \u00B7 ' + when(entry.mtime), folder);
+                });
+                $('restoreTruncated').style.display = matches.length > 500 ? '' : 'none';
+            }
+
+            $('restoreBrowse').addEventListener('click', () => {
+                const assn = $('restoreAssn').value;
+                const snapshot = $('restoreSnapshot').value;
+                if (!assn || !snapshot) {
+                    showJob($('restoreJobPanel'), {
+                        action: 'list_files',
+                        state: 'failed',
+                        summary: 'Choose an association and a backup date first.'
+                    });
+                    return;
+                }
+                $('restorePicker').style.display = 'none';
+                runJob('list_files', {
+                    assn_id: assn,
+                    snapshot: snapshot
+                }, $('restoreJobPanel')).then((job) => {
+                    if (!job || job.state !== 'succeeded') return;
+                    restoreEntries = (job.result && job.result.entries) || [];
+                    restoreChoice = null;
+                    $('restoreFilter').value = '';
+                    renderFiles();
+                    $('restorePicker').style.display = '';
+                });
+            });
+            $('restoreFilter').addEventListener('input', renderFiles);
+            ['restoreAssn', 'restoreSnapshot'].forEach((id) => $(id).addEventListener('change', () => {
+                $('restorePicker').style.display = 'none';
+            }));
+
+            $('restoreRun').addEventListener('click', () => {
+                // Nothing is pre-selected: "Everything" must be a deliberate choice.
+                if (restoreChoice === null) {
+                    showJob($('restoreJobPanel'), {
+                        action: 'restore',
+                        state: 'failed',
+                        summary: 'Choose a file or folder to restore first.'
+                    });
+                    return;
+                }
+                const mode = document.querySelector('input[name="restoreMode"]:checked').value;
+                const what = restoreChoice || 'everything for this association';
+                const backup = $('restoreSnapshot').selectedOptions[0].textContent;
+                const params = {
+                    assn_id: $('restoreAssn').value,
+                    snapshot: $('restoreSnapshot').value,
+                    path: restoreChoice,
+                    mode: mode
+                };
+                if (mode === 'replace') {
+                    if (!confirm('Replace ' + what + ' with the backup from ' + backup + '?\n\n' +
+                            'Anything added or changed since then will be replaced. The current files are saved ' +
+                            'in a backup on this server first, so this can be undone by technical support.')) return;
+                    params.confirm_replace = '1';
+                }
+                runJob('restore', params, $('restoreJobPanel'));
+            });
+
+            $('opsCopyErrors').addEventListener('click', () => {
+                navigator.clipboard.writeText($('opsErrors').textContent).then(
+                    () => $('opsCopyErrors').textContent = 'Copied',
+                    () => $('opsCopyErrors').textContent = 'Copy failed; select the text instead'
+                );
+            });
+
+            loadStatus();
+        })();
+    </script>
+    <?php endif; ?>
 
     <!-- Chart.js Configuration -->
     <script>
