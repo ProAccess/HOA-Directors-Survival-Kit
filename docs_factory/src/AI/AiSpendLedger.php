@@ -36,7 +36,7 @@ final class AiSpendLedger
 
     public static function dir(): string
     {
-        return dirname(__DIR__) . '/../gendocs/legal_packages/cache/spend_ledgers';
+        return AiStateDir::path('spend_ledgers');
     }
 
     public static function validScope(string $scope): bool

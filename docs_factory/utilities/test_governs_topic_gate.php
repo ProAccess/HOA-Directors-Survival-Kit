@@ -83,7 +83,7 @@ $snapshot = file_get_contents($rulesPath);
 // Each stubbed call still records a calibration sample. Bucketing by model keeps those
 // zero-valued samples out of real budgets, but they would dirty a tracked cache file on
 // every run, so the file is restored alongside rules.json.
-$calibrationPath = systemBase() . '/cache/extraction_calibration.json';
+$calibrationPath = \HOAKit\AI\AiStateDir::path('extraction_calibration.json');
 $calibrationSnapshot = is_file($calibrationPath) ? file_get_contents($calibrationPath) : null;
 
 $failures = 0;

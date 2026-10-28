@@ -14,7 +14,7 @@ final class AiAccountStatus
 
     public static function path(): string
     {
-        return dirname(__DIR__) . '/../gendocs/legal_packages/cache/' . self::FILE;
+        return AiStateDir::path(self::FILE);
     }
 
     /** Account-level problem code for a failed provider response, or '' if not account-level. */

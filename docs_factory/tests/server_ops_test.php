@@ -66,6 +66,10 @@ try {
     $check($refused(fn() => opsSubmit('backup_now', [], 'a'), 'already waiting'), 'duplicate operation refused while running');
     unlink("$sandbox/ops/status/jobs/20261026-010101-aaaaaa.json");
     $check($refused(fn() => opsSubmit('shell', [], 'a'), 'Unknown operation'), 'unknown operation refused');
+    $clearId = opsSubmit('clear_errors', ['lines' => 'ignored'], 'admin@example.test');
+    $check(json_decode(file_get_contents("$sandbox/ops/requests/$clearId.json"), true)['params'] === [], 'clearing Recent Errors queued without parameters');
+    $check($refused(fn() => opsSubmit('clear_errors', [], 'a'), 'already waiting'), 'second clear refused while the first waits');
+    unlink("$sandbox/ops/requests/$clearId.json");
     $good = ['assn_id' => '940437614505CPLAKE', 'snapshot' => '85fde072', 'path' => 'documents/x.md', 'mode' => 'alongside'];
     foreach ([
         [['assn_id' => '../etc'] + $good, 'Choose an association', 'bad association'],

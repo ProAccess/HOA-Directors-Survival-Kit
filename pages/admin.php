@@ -925,15 +925,26 @@ $stats = $dashboard->getStatistics();
                 <div class="chart-section" id="opsErrorsSection">
                     <h2><i class="fas fa-exclamation-triangle"></i> Recent Errors</h2>
                     <p class="text-muted" style="font-size:0.88em">
-                        Errors and warnings the app recorded in the last three days (or since it was last restarted),
-                        oldest first. If something isn't working, copy these and send them to technical support.
+                        Errors and warnings the app recorded in the last three days (or since it was last restarted or
+                        cleared), oldest first. If something isn't working, copy these and send them to technical support.
                     </p>
                     <?php if (!$ops_available): ?>
                         <div class="alert alert-info" style="margin-bottom:0;">Available on the production server.</div>
                     <?php else: ?>
+                        <div id="opsErrorsNote" class="text-muted" style="font-size:0.8em; display:none;"></div>
                         <pre id="opsErrors" style="max-height:300px; overflow:auto; font-size:0.78em; white-space:pre-wrap; background:#f8f9fa; padding:8px; border-radius:4px;">&hellip;</pre>
                         <button type="button" id="opsCopyErrors" class="btn btn-sm btn-outline-secondary">Copy to clipboard</button>
+                        <button type="button" id="opsClearErrors" class="btn btn-sm btn-outline-secondary"
+                            title="Hide the errors listed now; only new errors will appear">Clear</button>
                         <span class="text-muted" style="font-size:0.8em;">Updated hourly; use Refresh status above for the latest.</span>
+                        <div id="opsErrorsJobPanel" class="alert mt-2" style="display:none;">
+                            <strong data-job-title></strong>
+                            <div data-job-summary></div>
+                            <details data-job-details style="display:none;">
+                                <summary style="font-size:0.85em;">Details</summary>
+                                <pre data-job-output style="max-height:150px; overflow:auto; font-size:0.8em; white-space:pre-wrap;"></pre>
+                            </details>
+                        </div>
                     <?php endif; ?>
                 </div>
             </div>
@@ -1355,7 +1366,9 @@ $stats = $dashboard->getStatistics();
                 verify: 'Test a restore',
                 test_alert: 'Send test alert',
                 list_files: 'Show files in a backup',
-                restore: 'Restore files'
+                restore: 'Restore files',
+                housekeeping: 'Daily cleanup',
+                clear_errors: 'Clear errors'
             };
             const $ = (id) => document.getElementById(id);
             let snapshots = [];
@@ -1466,8 +1479,13 @@ $stats = $dashboard->getStatistics();
                 }
 
                 const errors = data.errors || {};
+                const clearedNote = errors.cleared_at ?
+                    'Cleared ' + when(errors.cleared_at) + (errors.cleared_by ? ' by ' + errors.cleared_by : '') + '; showing errors since then.' : '';
+                $('opsErrorsNote').textContent = clearedNote;
+                $('opsErrorsNote').style.display = clearedNote ? '' : 'none';
                 $('opsErrors').textContent = !errors.generated_at ? 'Not yet available.' :
-                    (errors.lines && errors.lines.length ? errors.lines.join('\n') : 'No errors recorded in the last three days.');
+                    (errors.lines && errors.lines.length ? errors.lines.join('\n') :
+                        (errors.cleared_at ? 'No errors since the list was cleared.' : 'No errors recorded in the last three days.'));
             }
 
             function loadStatus() {
@@ -1492,7 +1510,7 @@ $stats = $dashboard->getStatistics();
 
             function setBusy(state) {
                 busy = state;
-                document.querySelectorAll('.ops-job, #restoreBrowse, #restoreRun').forEach((button) => button.disabled = state);
+                document.querySelectorAll('.ops-job, #restoreBrowse, #restoreRun, #opsClearErrors').forEach((button) => button.disabled = state);
             }
 
             // Queue a job, then follow it until it finishes.
@@ -1641,6 +1659,12 @@ $stats = $dashboard->getStatistics();
                     params.confirm_replace = '1';
                 }
                 runJob('restore', params, $('restoreJobPanel'));
+            });
+
+            $('opsClearErrors').addEventListener('click', () => {
+                if (!confirm('Clear Recent Errors?\n\nThe errors listed now will be hidden here, and only errors from now on ' +
+                        'will appear. The server keeps its full log for technical support.')) return;
+                runJob('clear_errors', {}, $('opsErrorsJobPanel'));
             });
 
             $('opsCopyErrors').addEventListener('click', () => {

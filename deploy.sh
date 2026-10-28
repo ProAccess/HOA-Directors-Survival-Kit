@@ -76,6 +76,7 @@ if [[ "$MODE" == "--relocate-data" ]]; then
     echo "The app is stopped for a moment while folders move, then restarted."
     confirm "Move runtime data now?" || { echo "Cancelled."; exit 1; }
     remote_backup "pre-relocation"
+    remote_script "$SCRIPT_DIR/scripts/vps_ai_state.sh" "$DEPLOY_PATH" "$HOAKIT_DATA_ROOT" "$HOAKIT_WEB_OWNER"
     remote_script "$SCRIPT_DIR/scripts/vps_relocate_data.sh" "$DEPLOY_PATH" "$HOAKIT_DATA_ROOT" "$HOAKIT_WEB_OWNER"
     check_site
     exit 0
@@ -99,6 +100,9 @@ echo "Syncing code..."
 # perms on every deploy or Apache gets AH00529 "ensure it is executable".
 echo "Fixing permissions..."
 remote "find $(printf '%q' "$DEPLOY_PATH") -name '.env*' -type f -exec chmod 600 {} + && find $(printf '%q' "$DEPLOY_PATH") ! -name '.env*' -exec chmod a+rX {} +"
+
+# The server's own AI state folder must exist before the app is next (re)started
+remote_script "$SCRIPT_DIR/scripts/vps_ai_state.sh" "$DEPLOY_PATH" "$HOAKIT_DATA_ROOT" "$HOAKIT_WEB_OWNER"
 
 echo "Applying database migrations..."
 if ! remote_compose ps --status running --services | grep -qx web; then

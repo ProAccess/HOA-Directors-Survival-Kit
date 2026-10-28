@@ -17,6 +17,7 @@ import fcntl
 import json
 import os
 import re
+import secrets
 import shutil
 import stat
 import subprocess
@@ -38,17 +39,25 @@ COMPOSE = ["docker", "compose", "-f", "docker-compose.prod.yml"]
 REQUESTS = OPS / "requests"
 STATUS = OPS / "status"
 JOBS = STATUS / "jobs"
+ERRORS_CLEARED = OPS / "errors_cleared.json"  # When an administrator last cleared Recent Errors
 WORK = OPS / "work"
 USERFILES = DATA / "userfiles"
 
-ACTIONS = {"refresh_status", "backup_now", "verify", "test_alert", "list_files", "restore"}
+ACTIONS = {"refresh_status", "backup_now", "verify", "test_alert", "list_files", "restore", "housekeeping",
+           "clear_errors"}
+# Actions the server queues for itself on a timer (see the "schedule" command)
+SCHEDULED_ACTIONS = {"housekeeping"}
 JOB_ID = re.compile(r"^\d{8}-\d{6}-[0-9a-f]{6}$")
 ASSN_ID = re.compile(r"^\d{9}[A-Z0-9]{3,30}$")
 SNAPSHOT_ID = re.compile(r"^[0-9a-f]{8,64}$")
 MAX_REQUEST_BYTES = 16384
 MAX_LISTED_FILES = 5000
 JOB_HISTORY = 50
-ERROR_PATTERN = re.compile(r"PHP (Fatal error|Parse error|Warning|Notice|Deprecated)|Uncaught|\[error\]|:error\]", re.I)
+# "HOAKIT ERROR:" marks failures the app logs for administrators (for example, a document
+# that could not be converted); PHP's error_log() records those at notice level.
+ERROR_PATTERN = re.compile(r"PHP (Fatal error|Parse error|Warning|Notice|Deprecated)|Uncaught|\[error\]|:error\]|HOAKIT ERROR:", re.I)
+# Requests the server already refused: bots probing for files such as phpinfo.php or .env.
+NOISE_PATTERN = re.compile(r"not found or unable to stat|AH01630: client denied by server configuration")
 
 
 class JobError(Exception):
@@ -142,10 +151,22 @@ def refresh_status():
     status["data_bytes"] = int(output.split()[0]) * 1024 if code == 0 and output.split() else None
     write_json(STATUS / "status.json", status)
 
-    code, output = run([*COMPOSE, "logs", "--since", "72h", "--no-color", "web"], 120, cwd=CODE)
-    lines = [re.sub(r"^\S+\s+\|\s?", "", line) for line in output.splitlines() if ERROR_PATTERN.search(line)]
+    # Recent Errors covers 72 hours, or less when an administrator cleared it since then
+    since, cleared = "72h", {}
+    try:
+        cleared = json.loads(ERRORS_CLEARED.read_text())
+        if datetime.fromisoformat(cleared["cleared_at"]).timestamp() > time.time() - 72 * 3600:
+            since = cleared["cleared_at"]
+        else:
+            cleared = {}
+    except (OSError, ValueError, KeyError, TypeError):
+        cleared = {}
+    code, output = run([*COMPOSE, "logs", "--since", since, "--no-color", "web"], 120, cwd=CODE)
+    lines = [re.sub(r"^\S+\s+\|\s?", "", line) for line in output.splitlines()
+             if ERROR_PATTERN.search(line) and not NOISE_PATTERN.search(line)]
     write_json(STATUS / "errors.json", {"generated_at": now_iso(), "lines": lines[-200:],
-                                        "available": code == 0})
+                                        "available": code == 0, "cleared_at": cleared.get("cleared_at", ""),
+                                        "cleared_by": cleared.get("cleared_by", "")})
     return "Status refreshed."
 
 
@@ -322,6 +343,17 @@ def handle(path):
                        "test_alert": ("Test alert sent.", "The test alert could not be sent.")}[action][code != 0]
             if code != 0:
                 raise JobError(summary)
+        elif action == "clear_errors":
+            write_json(ERRORS_CLEARED, {"cleared_at": now_iso(), "cleared_by": job["requested_by"]})
+            summary = "Recent Errors cleared. Only errors from now on will be listed."
+        elif action == "housekeeping":
+            # Runs as the web user inside the app container, which reads config.php for the limits
+            code, output = run([*COMPOSE, "exec", "-T", "-u", "www-data", "web",
+                                "php", "docs_factory/utilities/housekeeping.php"], 3600, cwd=CODE)
+            if code != 0:
+                raise JobError("The daily cleanup failed.")
+            done = [line for line in output.splitlines() if line.startswith("Cleanup complete")]
+            summary = done[-1] if done else "Cleanup finished."
         elif action == "list_files":
             summary, result = list_files(params)
         else:
@@ -380,6 +412,13 @@ if __name__ == "__main__":
         process()
     elif command == "status":
         refresh_status()
+    elif command == "schedule" and len(sys.argv) > 2 and sys.argv[2] in SCHEDULED_ACTIONS:
+        # Queue it like a dashboard request so it runs in turn and appears in Recent activity
+        job_id = datetime.now().strftime("%Y%m%d-%H%M%S-") + secrets.token_hex(3)
+        temp = REQUESTS / f".{job_id}.tmp"
+        temp.write_text(json.dumps({"action": sys.argv[2], "params": {}, "requested_by": "Daily schedule",
+                                    "requested_at": now_iso()}))
+        temp.rename(REQUESTS / f"{job_id}.json")
     else:
-        print("Usage: vps_ops_agent.py process | status", file=sys.stderr)
+        print("Usage: vps_ops_agent.py process | status | schedule housekeeping", file=sys.stderr)
         sys.exit(1)

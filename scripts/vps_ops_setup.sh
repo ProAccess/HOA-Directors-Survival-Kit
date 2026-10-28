@@ -8,6 +8,7 @@
 #   /var/lib/hoakit-ops/work/       scratch space for restores (root-owned)
 #   hoakit-ops.path/.service        runs queued requests as soon as they arrive
 #   hoakit-ops-status.timer         refreshes status and recent errors hourly
+#   hoakit-housekeeping.timer       queues the daily cleanup (docs_factory/utilities/housekeeping.php)
 # docker-compose.prod.yml mounts /var/lib/hoakit-ops into the app container at
 # /var/hoakit-ops (outside the web root); the app is restarted once to pick it up.
 set -euo pipefail
@@ -82,8 +83,27 @@ Persistent=true
 [Install]
 WantedBy=timers.target
 UNIT
+cat > /etc/systemd/system/hoakit-housekeeping.service <<UNIT
+[Unit]
+Description=Queue the HOA Kit daily cleanup
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 $agent schedule housekeeping
+UNIT
+cat > /etc/systemd/system/hoakit-housekeeping.timer <<UNIT
+[Unit]
+Description=Daily HOA Kit cleanup of expired generated files
+
+[Timer]
+OnCalendar=*-*-* 03:15:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+UNIT
 systemctl daemon-reload
-systemctl enable --now hoakit-ops.path hoakit-ops-status.timer >/dev/null
+systemctl enable --now hoakit-ops.path hoakit-ops-status.timer hoakit-housekeeping.timer >/dev/null
 echo "Job service installed and running."
 
 echo "Restarting the app to connect the dashboard to the job service..."

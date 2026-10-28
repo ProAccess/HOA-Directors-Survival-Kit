@@ -7800,11 +7800,6 @@
                 }
             }, 500); // Small delay to ensure DOM is ready
 
-            // Schedule file cleanup after 5 minutes (Author mode only)
-            setTimeout(() => {
-                scheduleFileCleanup(filePath, fileName);
-            }, 300000); // 5 minutes = 300,000 milliseconds
-
         } catch (error) {
             console.error("Error adding document preview:", error);
             // Don't fail the entire process - just log the error
@@ -8190,11 +8185,6 @@
 
             console.log('🔍 Loaded iframe src (not srcdoc) with cache buster:', iframe.src);
 
-            // Schedule cleanup of the preview content after 5 minutes
-            setTimeout(() => {
-                schedulePreviewCleanup(filePath, fileName);
-            }, 5 * 60 * 1000); // 5 minutes
-
         } catch (error) {
             console.error('Error opening embedded HTML preview:', error);
             throw error; // Re-throw so caller can handle with showFileNotFoundInRow
@@ -8258,45 +8248,6 @@
         }
     }
 
-    /**
-     * Schedule cleanup of preview files (similar to other temporary file cleanup)
-     */
-    async function schedulePreviewCleanup(filePath, fileName) {
-        try {
-            const currentMode = getCurrentModeForStorage();
-            const authorId = getAuthorID();
-
-            if (currentMode === 'author' && authorId) {
-                const outputFile = filePath.replace(`/docs_factory/authorfiles/${authorId}/templates/`, '');
-
-                // Use the existing scheduleCleanup action if available
-                const formData = new FormData();
-                formData.append('action', 'scheduleCleanup');
-                formData.append('assn_ID', authorId);
-                // Send both parameters for compatibility. Backend normalizes to filesystem path.
-                formData.append('pathFile', outputFile);
-                formData.append('file_path', filePath);
-                formData.append('max_age', '300'); // 5 minutes
-
-                const response = await fetch('/docs_factory/utilities/file_functions.php', {
-                    method: 'POST',
-                    body: formData
-                });
-                const result = await response.json();
-
-                if (result && result.success) {
-                    console.log(`🧹 Scheduled cleanup for preview file: ${fileName}`);
-                } else {
-                    console.warn(`Warning: Could not schedule cleanup for ${fileName}`);
-                    if (result && result.error) {
-                        console.warn('Cleanup scheduling error details:', result.error);
-                    }
-                }
-            }
-        } catch (error) {
-            console.error('Error scheduling preview cleanup:', error);
-        }
-    }
 
     /**
      * Preview PDF embedded on the page using iframe
@@ -8419,13 +8370,6 @@
                 console.error('❌ Error loading PDF preview');
                 iframe.src = 'data:text/html,<div style="padding: 20px; text-align: center; font-family: Arial, sans-serif; color: #dc3545;"><h3>❌ Error Loading PDF Preview</h3><p>Unable to display PDF content</p></div>';
             };
-
-            // Schedule cleanup of the preview content after 5 minutes
-            setTimeout(() => {
-                if (document.getElementById('pdf-preview-iframe')) {
-                    schedulePreviewCleanup(filePath, fileName);
-                }
-            }, 5 * 60 * 1000); // 5 minutes
 
         } catch (error) {
             console.error('Error opening embedded PDF preview:', error);
@@ -8599,31 +8543,6 @@
         document.body.removeChild(link);
     }
 
-    /**
-     * AUTHOR MODE ONLY: Schedule file cleanup after specified delay
-     */
-    function scheduleFileCleanup(filePath, fileName) {
-        try {
-            const formData = new FormData();
-            formData.append('action', 'scheduleCleanup');
-            formData.append('file_path', filePath);
-            formData.append('max_age', '<?php echo $publish_config["cleanup_config"]["temp_file_max_age"]; ?>'); // 5 minutes
-
-            fetch('/docs_factory/utilities/file_functions.php', {
-                    method: 'POST',
-                    body: formData
-                }).then(response => response.json())
-                .then(result => {
-                    if (result.success) {
-                        console.log(`🗑️ File cleanup scheduled for: ${fileName} (5 minutes)`);
-                    } else {
-                        console.warn(`Warning: Could not schedule cleanup for ${fileName}`);
-                    }
-                });
-        } catch (error) {
-            console.warn('Warning: Could not schedule file cleanup:', error);
-        }
-    }
 
     /**
      * AUTHOR MODE ONLY: Move to Package & Publish tab after successful Test Publish

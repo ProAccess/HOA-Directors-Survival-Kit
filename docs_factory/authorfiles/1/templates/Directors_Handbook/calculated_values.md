@@ -89,4 +89,4 @@
 {let("bs_reserve_fund_balance_example", bs_reserve_cash_example)}
 {let("bs_total_equity_example", bs_operating_fund_balance_example + bs_reserve_fund_balance_example)}
 {let("acting_secretary", ifThen(!hasText(mg_type, "self"), mg_reference, "Secretary"))}
-{let("edu_org_logo", ifThen(valueExists(edu_org_abbrev), "images-md/logo-" + edu_org_abbrev + ".png", ""))}
+{let("edu_org_logo", ifThen(valueExists(edu_org_abbrev), "images-md/logo-" + lowerCase(edu_org_abbrev) + ".png", ""))}

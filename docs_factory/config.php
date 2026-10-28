@@ -795,6 +795,17 @@ $composition_tuning['thresholds_version'] = 'thr-' . substr(hash('sha256', json_
     $composition_tuning['same_heading_gap_chars'],
 ])), 0, 10);
 
+// How long each publish's composition files are kept (in days; 0 keeps them forever).
+// Every publish deletes expired files in its own document folder:
+//   working_files_days  the .composition/ working files (prescan, screening, settled
+//                       markdown, ...); only the run that wrote them reads them.
+//   reports_days        the Report_Composition*.md diagnostics in the folder's reports/,
+//                       which members can see. Older copies remain in off-site backups.
+$composition_retention = [
+    'working_files_days' => getenv('COMPOSITION_WORKING_FILES_DAYS') !== false ? (int)getenv('COMPOSITION_WORKING_FILES_DAYS') : 30,
+    'reports_days'       => getenv('COMPOSITION_REPORTS_DAYS') !== false ? (int)getenv('COMPOSITION_REPORTS_DAYS') : 90,
+];
+
 // Secrets must come from environment variables, not source-controlled files.
 $ai_api_key = (string)getenv('AI_API_KEY');  // Required for AI features; set via .env or platform secrets
 $ai_api_base = getenv('AI_API_BASE') ?: "https://api.anthropic.com/v1";
@@ -1267,18 +1278,15 @@ $publish_config = [
         ]
     ],
     'cleanup_config' => [
-        'temp_file_max_age' => 60 * 2,        // 2 minutes for temp files
-        'test_debug_file_max_age' => 60 * 30, // 30 minutes for test/debug files
-        'auto_cleanup_enabled' => true,     // Enable automatic cleanup
-        'cleanup_on_session_end' => true,   // Clean up when user session ends
-        'preserve_debug_files' => false,     // Keep temp files when $debug = true
-        'exclude_folders' => [              // Folders to NEVER clean (preserve final state)
-            'package',                      // Package folders contain final deliverables
-            'examples',                     // Examples folders contain sample outputs
-            'cover',                         // Cover folder contains final cover templates
-            'images-md',                    // Image folders should be preserved
-            'css-md'                        // CSS folders should be preserved
-        ]
+        // Daily housekeeping on the production server (docs_factory/utilities/housekeeping.php,
+        // scheduled by ./server-ops.sh setup). Developer machines (APP_ENV other than
+        // 'production' in .env) keep test-publish output indefinitely.
+        'test_output_days' => APP_ENV === 'production' ? 60 : 0, // Days to keep test-publish output (0 = forever)
+        'test_output_extensions' => ['html', 'pdf', 'docx', 'tex'], // Output files at the top of a template folder, plus its *_files/ assets
+        'temp_file_max_age' => 60 * 60 * 24,  // Seconds to keep HTML download packages (documents/temp/html_pkg_*)
+        'test_debug_file_max_age' => 60 * 30, // Seconds to keep *_pre-optimized.md debug snapshots
+        'auto_cleanup_enabled' => true,     // Remove conversion intermediates (temporary input, .tex) after each conversion
+        'preserve_debug_files' => false,     // Keep conversion intermediates when $debug = true
     ],
     'timeout_config' => [
         // Document conversion timeouts (in seconds)

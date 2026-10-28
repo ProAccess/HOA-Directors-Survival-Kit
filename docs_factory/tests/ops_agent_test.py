@@ -82,6 +82,12 @@ try:
                   "  echo 'hoa_web  | [php:error] PHP Fatal error:  Uncaught Error in /var/www/html/pages/x.php'\n"
                   "  echo 'hoa_web  | 127.0.0.1 - - \"GET / HTTP/1.1\" 200'\n"
                   "  echo 'hoa_web  | PHP Warning:  Undefined variable $y'\n"
+                  "  echo \"hoa_web  | [php:error] [client 1.2.3.4:5] script '/var/www/html/phpinfo.php' not found or unable to stat\"\n"
+                  "  echo 'hoa_web  | [authz_core:error] [client 1.2.3.4:5] AH01630: client denied by server configuration: /var/www/html/.env.bak'\n"
+                  "  echo 'hoa_web  | [php:notice] HOAKIT ERROR: Directors Handbook.md could not be converted to html'\n"
+                  "elif [[ \"$*\" == *housekeeping.php* ]]; then\n"
+                  "  echo 'Test-publish output older than 60 days: removed 3 item(s), 24.1 MB.'\n"
+                  "  echo 'Cleanup complete: 3 item(s) removed, 24.1 MB freed.'\n"
                   "else cat > /dev/null; fi\n",
         "curl": "#!/bin/bash\nexit 0\n",
         "flock": "#!/bin/bash\nexit 0\n",
@@ -132,8 +138,9 @@ try:
     check(len(snapshots) == 1 and " OK " in status["offsite"]["last_result"] and status["site_ok"], "status shows the new snapshot and last result")
     check(status["data_bytes"] > 0 and status["disk"]["free_bytes"] > 0 and status["offsite"]["stored_bytes"] > 0, "status shows data, disk, and storage sizes")
     errors = json.loads((ops / "status" / "errors.json").read_text())
-    check(errors["lines"] == ["[php:error] PHP Fatal error:  Uncaught Error in /var/www/html/pages/x.php", "PHP Warning:  Undefined variable $y"],
-          "recent errors keep only error lines, without the container prefix")
+    check(errors["lines"] == ["[php:error] PHP Fatal error:  Uncaught Error in /var/www/html/pages/x.php", "PHP Warning:  Undefined variable $y",
+                              "[php:notice] HOAKIT ERROR: Directors Handbook.md could not be converted to html"],
+          "recent errors keep error lines and app-reported failures, without the container prefix or refused bot probes")
     job = submit("verify")
     check(job["state"] == "succeeded" and "Restore test passed" in job["output"], "Test a restore passes")
     job = submit("test_alert")
@@ -215,6 +222,31 @@ try:
         (ops / "status" / "jobs" / f"20261026-22{number:04d}-cccccc.json").write_text("{}")
     submit("refresh_status")
     check(len(list((ops / "status" / "jobs").glob("*.json"))) == 50, "job history keeps the newest 50")
+
+    print("\nH: daily cleanup")
+    result = sh(*agent, "schedule", "housekeeping")
+    queued = [item for item in (ops / "requests").iterdir() if not item.name.startswith(".")]
+    check(result.returncode == 0 and len(queued) == 1, "schedule queues one cleanup request")
+    subprocess.run(agent + ["process"], env=env, check=True)
+    job = json.loads((ops / "status" / "jobs" / f"{queued[0].stem}.json").read_text())
+    check(job["state"] == "succeeded" and job["summary"] == "Cleanup complete: 3 item(s) removed, 24.1 MB freed."
+          and job["requested_by"] == "Daily schedule", "cleanup runs, reports what it removed, and shows who queued it")
+    check("exec -T -u www-data web php docs_factory/utilities/housekeeping.php" in (sandbox / "calls.log").read_text(),
+          "cleanup runs as the web user inside the app container")
+    check(sh(*agent, "schedule", "restore").returncode != 0, "only scheduled actions can be queued by the timer command")
+
+    print("\nI: clear Recent Errors")
+    job = submit("clear_errors")
+    errors = json.loads((ops / "status" / "errors.json").read_text())
+    check(job["state"] == "succeeded" and errors["cleared_by"] == "admin@example.test" and errors["cleared_at"],
+          "clearing records who cleared the list and when")
+    logs_calls = [line for line in (sandbox / "calls.log").read_text().splitlines() if " logs " in line]
+    check(f"--since {errors['cleared_at']} " in logs_calls[-1], "errors are read only from the moment of clearing")
+    (ops / "errors_cleared.json").write_text(json.dumps({"cleared_at": "2026-01-01T00:00:00-08:00", "cleared_by": "someone"}))
+    sh(*agent, "status")
+    errors = json.loads((ops / "status" / "errors.json").read_text())
+    logs_calls = [line for line in (sandbox / "calls.log").read_text().splitlines() if " logs " in line]
+    check("--since 72h " in logs_calls[-1] and errors["cleared_at"] == "", "a clear older than three days no longer limits the list")
 
     print(f"\n{passed} passed")
 finally:

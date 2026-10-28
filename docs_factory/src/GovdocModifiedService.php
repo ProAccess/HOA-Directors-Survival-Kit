@@ -938,7 +938,7 @@ class GovdocModifiedService
     /** Shared across associations: every association calls the same provider for the same base entries. */
     private function calibrationPath(): string
     {
-        return dirname(__DIR__) . '/gendocs/legal_packages/cache/' . self::CALIBRATION_FILE;
+        return \HOAKit\AI\AiStateDir::path(self::CALIBRATION_FILE);
     }
 
     /** Legacy bucket key (provider|model, no flow suffix) preserves samples collected before the shared calibrator. */

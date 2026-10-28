@@ -294,6 +294,19 @@ start the app with the previous `docker-compose.prod.yml` (from git history).
   `audit/`, `source_evidence/`, `discovery_runs/` and `grounding_overrides/` (which records
   who approved what, and when) are all work product.
 
+**AI state belongs to the server.** What the app learns and tracks about AI calls (call
+calibration in `extraction_calibration.json`, batch spend ledgers, account status) lives in
+`/srv/hoakit-data/ai_state`, owned by `www-data` and mounted at `/var/hoakit-ai-state`
+(outside the web root), which `docker-compose.prod.yml` passes to the app as
+`AI_STATE_DIR` (`docs_factory/src/AI/AiStateDir.php`). Deploys never reach it, so the
+server's calibration keeps learning from its own calls; pre-deploy snapshots and the
+nightly off-site backup include it. `deploy.sh` (`scripts/vps_ai_state.sh`) creates the
+folder if it is missing, starting from the calibration deployed with the code, and
+otherwise leaves its contents alone. On developer machines `AI_STATE_DIR` is unset and the
+same files stay in `gendocs/legal_packages/cache/`, tracked in git; the copy there is only
+a starting point for a new server. To inspect or reset the server's calibration, read or
+remove `/srv/hoakit-data/ai_state/extraction_calibration.json` on the host.
+
 Also note: `deploy.sh` runs `rsync` with `--delete` but not `--delete-excluded`. Anything
 deleted from the local repo (and not covered by an exclude rule) gets deleted on the
 server too on the next deploy — including anything hand-created directly on the server
@@ -481,7 +494,9 @@ pages/admin.php ──POST──► docs_factory/utilities/admin_ops_actions.php
 
 - **Actions** (fixed allowlist in `vps_ops_agent.py`): `refresh_status`, `backup_now`
   (`scripts/vps_offsite_backup.sh`), `verify` (`vps_offsite_admin.sh verify`),
-  `test_alert`, `list_files` (`restic ls` of one association's folder), and `restore`.
+  `test_alert`, `list_files` (`restic ls` of one association's folder), `restore`,
+  `clear_errors` (the Recent Errors **Clear** button), and `housekeeping` (queued daily by
+  `vps_ops_agent.py schedule housekeeping`).
   Nothing in a request is ever passed to a shell; parameters are re-checked against the
   same patterns the web side uses (association ID, 8–64 hex snapshot ID that must exist,
   relative path with no empty, `.` or `..` segments, mode `alongside` or `replace`).
@@ -503,8 +518,19 @@ pages/admin.php ──POST──► docs_factory/utilities/admin_ops_actions.php
 - **Status** (`hoakit-ops-status.timer`, hourly, and after every job): site response,
   `last-result` and `restic snapshots`/`stats` for the off-site repository, free disk,
   `/srv/hoakit-data/` size, local snapshot list, and `docker compose logs --since 72h`
-  filtered to error lines (`errors.json`). Docker discards a container's logs when it is
-  recreated, so the list starts empty after `up -d` recreates the app.
+  filtered to error lines (`errors.json`). The filter keeps PHP errors and warnings,
+  Apache `:error]` lines, and lines marked `HOAKIT ERROR:`, which the app writes for
+  failures an administrator should see (for example, `convert_md.php` logs the last lines
+  of R/Pandoc output when a document can't be converted). It drops requests Apache already
+  refused (bots probing for `phpinfo.php`, `.env` and the like). **Clear** records the time
+  and administrator in `/var/lib/hoakit-ops/errors_cleared.json`; later reads use
+  `logs --since` that time instead of `72h` until it is more than three days old. The
+  container log itself is never modified. Docker discards a
+  container's logs when it is recreated, so the list starts empty after `up -d` recreates
+  the app.
+- **Time zone:** `docker-compose.prod.yml` sets the container's `TZ` from `APP_TIMEZONE`
+  (default `America/Los_Angeles`), the same setting `config.php` reads, so log timestamps
+  match local time. Changing it takes `docker compose -f docker-compose.prod.yml up -d`.
 - **Files and permissions:** `/var/lib/hoakit-ops/` root `755`; `requests/` `www-data`
   `700`; `status/` root `755` (the container reads, never writes); `work/` root `711`.
   `docker-compose.prod.yml` mounts it at `/var/hoakit-ops`, outside the web root. The panels
@@ -522,12 +548,49 @@ Manage it from the developer's machine:
 On the server, `systemctl status hoakit-ops.path hoakit-ops-status.timer` and
 `journalctl -u hoakit-ops.service` show the service itself. The agent runs from the
 deployed code each time, so `./deploy.sh --live` updates it; re-run `./server-ops.sh
-setup` only when `scripts/vps_ops_setup.sh` or the compose mount changes.
+setup` only when `scripts/vps_ops_setup.sh` or the compose mount changes (it installs
+`hoakit-ops.path`, `hoakit-ops-status.timer`, and `hoakit-housekeeping.timer`).
 
 **Still command-line only, on purpose:** database restores (all-or-nothing for every
 association), restoring from `/srv/hoakit-backups/` (including undoing a `replace`),
 server rebuilds, off-site setup, and migrations. Each is rare and high-stakes, and
 belongs with someone who can read the output.
+
+## Data Retention (what cleans itself up)
+
+Each kind of accumulating file is limited by the code that writes it, so limits hold on
+every machine without a separate cleanup job. Settings are in `docs_factory/config.php`
+unless noted.
+
+| What | Limit | Setting |
+|---|---|---|
+| Composition working files (`documents/<folder>/.composition/`) | 30 days | `$composition_retention['working_files_days']` (env `COMPOSITION_WORKING_FILES_DAYS`) |
+| Composition reports (`documents/<folder>/reports/Report_Composition*.md`) | 90 days | `$composition_retention['reports_days']` (env `COMPOSITION_REPORTS_DAYS`) |
+| Test-publish output at the top of each template folder (HTML/PDF/Word/LaTeX, `*_files/`) | 60 days on the server; kept on developer machines | `$publish_config['cleanup_config']['test_output_days']` (0 when `.env` `APP_ENV` isn't `production`) |
+| HTML download packages (`documents/temp/html_pkg_*`) | 1 day | `cleanup_config['temp_file_max_age']` |
+| `*_pre-optimized.md` debug snapshots | 30 minutes | `cleanup_config['test_debug_file_max_age']` |
+| Uploaded governing documents | 12 months | `$governing_suggestions_config['retention_months']` |
+| Governing-document run history | newest 100 | `$govdoc_run_history_limit` |
+| AI spend ledgers (`spend_ledgers/` in the AI state folder) | 30 days | `AiSpendLedger` |
+| AI call calibration (`extraction_calibration.json` in the AI state folder) | newest 60 samples per flow | `AiCallCalibrator::SAMPLE_LIMIT` |
+| App log (Apache/PHP, read by Recent Errors) | 5 files of 10 MB | `logging` in `docker-compose.prod.yml` |
+| Dashboard job records | newest 50 | `JOB_HISTORY` in `scripts/vps_ops_agent.py` |
+| Pre-deploy snapshots (`/srv/hoakit-backups/`) | newest 10 | `HOAKIT_BACKUP_KEEP` in `scripts/deploy_common.sh` |
+| Off-site snapshots (Backblaze) | 14 daily, 8 weekly, 12 monthly | `scripts/vps_offsite_backup.sh` |
+| Off-site backup log | rotated weekly | `/etc/logrotate.d/hoakit-offsite-backup` |
+| systemd journal | Ubuntu default (10% of disk, at most 4 GB) | `/etc/systemd/journald.conf` |
+
+Composition files are pruned at the end of each publish, in that document folder only,
+and only files named like a run's own output; a value of 0 keeps them forever. The
+test-publish, download-package, and debug-snapshot limits are enforced by
+`docs_factory/utilities/housekeeping.php`, which `hoakit-housekeeping.timer` queues at
+3:15 a.m. as a dashboard job (shown as "Daily cleanup" in Recent activity); it runs as the
+web user inside the app container. Template source, `examples/`, package ZIPs, and links
+are never touched. Templates promoted with `deploy-template.sh` keep their local
+timestamps, so output older than the limit is removed the next night. Files
+deleted by a limit remain in the off-site backups for up to a year. Kept on purpose, with
+no limit: the legal-maintenance work product in `gendocs/legal_packages/cache/`
+(`ai_checks`, `audit`, `source_evidence`, and the like), which records review decisions.
 
 ## Post-Deploy Verification
 

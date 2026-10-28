@@ -199,4 +199,19 @@ if "$LOCAL/deploy-template.sh" Missing --yes >/dev/null 2>&1; then fail 'missing
 ok 'missing template rejected'
 
 echo
+echo "F: server-owned AI state"
+check '[[ -d "$DATA/ai_state" ]]' 'deploy prepares the server AI state folder'
+AI="$SANDBOX/ai"
+mkdir -p "$AI/code/docs_factory/gendocs/legal_packages/cache" "$AI/data"
+echo '{"seed":1}' > "$AI/code/docs_factory/gendocs/legal_packages/cache/extraction_calibration.json"
+bash "$LOCAL/scripts/vps_ai_state.sh" "$AI/code" "$AI/data" "$(id -u):$(id -g)" > /dev/null
+check 'grep -q seed "$AI/data/ai_state/extraction_calibration.json"' 'first run starts from the deployed calibration'
+echo '{"learned":1}' > "$AI/data/ai_state/extraction_calibration.json"
+bash "$LOCAL/scripts/vps_ai_state.sh" "$AI/code" "$AI/data" "$(id -u):$(id -g)" > /dev/null
+check 'grep -q learned "$AI/data/ai_state/extraction_calibration.json"' 'later runs never overwrite what the server learned'
+echo '{"learned":2}' > "$DATA/ai_state/extraction_calibration.json"
+"$LOCAL/deploy.sh" --live --yes > /dev/null 2>&1
+check 'grep -q learned "$DATA/ai_state/extraction_calibration.json" && grep -q learned "$(newest_snapshot)/data/ai_state/extraction_calibration.json"' 'deploys keep the server AI state, and backups include it'
+
+echo
 echo "$pass passed"

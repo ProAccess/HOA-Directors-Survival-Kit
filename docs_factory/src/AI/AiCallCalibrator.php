@@ -43,7 +43,7 @@ final class AiCallCalibrator
             . '|' . ($model !== '' ? $model : 'default')
             . '|' . ($flow !== '' ? $flow : 'default');
 
-        $path = dirname(__DIR__) . '/../gendocs/legal_packages/cache/' . self::CALIBRATION_FILE;
+        $path = AiStateDir::path(self::CALIBRATION_FILE);
 
         return new self($flow, $signature, $path);
     }

@@ -23,12 +23,22 @@ services:
     container_name: hoa_web
     restart: unless-stopped
     network_mode: host
+    # Bounded app log (Apache + PHP); Recent Errors reads the last 72 hours of it
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
     env_file:
       # SMTP_HOST/PORT/USER/PASSWORD/FROM are consumed only at container startup.
       # Keep this host file root-owned mode 600; never bake it into the image.
       - .env
     environment:
       APP_ENV: ${APP_ENV:-production}
+      # Local time for the web server's logs (Recent Errors) and R; config.php reads the same setting
+      TZ: ${APP_TIMEZONE:-America/Los_Angeles}
+      # What the app learns about AI calls (calibration, spend ledgers); see the ai_state mount
+      AI_STATE_DIR: /var/hoakit-ai-state
       DB_HOST: ${DB_HOST:-127.0.0.1}
       DB_PORT: ${DB_PORT:-3306}
       DB_NAME: ${DB_NAME}
@@ -62,6 +72,13 @@ services:
       - type: bind
         source: ${HOAKIT_DATA_ROOT:-/srv/hoakit-data}/authorfiles
         target: /var/www/html/docs_factory/authorfiles
+        bind:
+          create_host_path: false
+      # AI state the server learns and owns (docs_factory/src/AI/AiStateDir.php). Kept with the
+      # runtime data so deploys never overwrite it and backups include it; outside the web root.
+      - type: bind
+        source: ${HOAKIT_DATA_ROOT:-/srv/hoakit-data}/ai_state
+        target: /var/hoakit-ai-state
         bind:
           create_host_path: false
       # Dashboard job queue and results (./server-ops.sh setup), outside the web root.

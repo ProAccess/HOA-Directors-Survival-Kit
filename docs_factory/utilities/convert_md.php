@@ -3158,6 +3158,12 @@ $(document).ready(function() {
         } else {
             $response['message'] = 'Error during Pandoc conversion. Return code: ' . $return_var;
         }
+        // Also record the tool's own explanation where administrators look (Site Administration,
+        // Recent Errors); otherwise it reaches only the author's browser.
+        $failureLines = array_values(array_filter(array_map('trim', $exec_output ?? []),
+            static fn(string $line): bool => $line !== '' && !str_starts_with($line, 'Fontconfig error')));
+        error_log('HOAKIT ERROR: ' . basename((string)$markdown_path_file) . " could not be converted to {$outputFormatKey} "
+            . "({$engine} exit {$return_var}): " . implode(' | ', array_slice($failureLines, -8)));
     }
 
     // Clean up temporary file if one was created (honor auto_cleanup_enabled flag)

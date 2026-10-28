@@ -1851,8 +1851,8 @@ ___
 
 | **Issues** | | |
 | :------------------- | --- | --- |
-| [Issue 1 description ] | ![](images-md/Checkbox-24.png){width=12px class="inline-icon"} Yes | ![](images-md/Checkbox-24.png){width=12px class="inline-icon"} No |
-| [Issue 2 description ] | ![](images-md/Checkbox-24.png){width=12px class="inline-icon"} Yes | ![](images-md/Checkbox-24.png){width=12px class="inline-icon"} No |
+| [Issue 1 description ] | ![](images-md/checkbox-24.png){width=12px class="inline-icon"} Yes | ![](images-md/checkbox-24.png){width=12px class="inline-icon"} No |
+| [Issue 2 description ] | ![](images-md/checkbox-24.png){width=12px class="inline-icon"} Yes | ![](images-md/checkbox-24.png){width=12px class="inline-icon"} No |
 
 <hr>
 

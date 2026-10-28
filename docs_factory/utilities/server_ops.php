@@ -12,7 +12,7 @@
 
 declare(strict_types=1);
 
-const OPS_JOB_ACTIONS = ['refresh_status', 'backup_now', 'verify', 'test_alert', 'list_files', 'restore'];
+const OPS_JOB_ACTIONS = ['refresh_status', 'backup_now', 'verify', 'test_alert', 'list_files', 'restore', 'clear_errors'];
 const OPS_ASSN_ID_PATTERN = '/^\d{9}[A-Z0-9]{3,30}$/';
 const OPS_MAX_QUEUED = 20;
 

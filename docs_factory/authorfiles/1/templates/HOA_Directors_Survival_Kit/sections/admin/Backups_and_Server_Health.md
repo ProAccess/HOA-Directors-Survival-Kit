@@ -100,15 +100,38 @@ beside the current files, they can delete the "Restored" folder once they've fin
 
 ## Spotting trouble early: Recent Errors
 
-This panel shows the website's error messages from the last three days, newest last. The
-list starts over whenever the app is restarted, so an empty panel right after a restart
-is normal. A few errors are normal too: a member's browser dropped a connection, or a
-search engine requested a page that doesn't exist. What deserves attention is a sudden
-burst of errors, or the same error repeating after a member reports a problem.
+This panel shows the website's error messages from the last three days, newest last, in
+local time. The list starts over whenever the app is restarted, so an empty panel right
+after a restart is normal. When a document can't be converted to PDF, Word, or a web
+page, the reason appears here on a line beginning "HOAKIT ERROR", naming the document.
+
+A few errors are normal: a member's browser dropped a connection, or a template used a
+value the profile doesn't have yet. Automated programs constantly try addresses like
+"phpinfo.php" or ".env" looking for weaknesses. The site refuses them, and this panel
+leaves them out. What deserves attention is a sudden burst of errors, or the same error
+repeating after a member reports a problem.
 
 You don't need to understand the messages. When something is wrong, select **Copy to
 clipboard** and paste the text into an email to your technical contact, along with what
 the member was doing and when. That one step usually saves a day of back-and-forth.
+
+Once you've dealt with the errors listed, or sent them on, select **Clear**. The list
+empties and from then on shows only new errors, so a fresh problem stands out instead of
+hiding among old ones. A note above the list says when it was cleared and by whom. Clearing
+only tidies this panel: the server keeps its full log, so your technical contact can still
+see everything. After three days, the panel goes back to showing the usual three days.
+
+## What cleans itself up
+
+You don't need to delete old files to keep the server tidy. The site limits its own
+working files and logs. For example, each time a document is published, the site
+removes its old behind-the-scenes working files after 30 days and its composition
+reports after 90 days. Those reports are diagnostic notes in a document's "reports"
+folder, so an association may notice older ones disappearing. That's expected, and the
+off-site backups still hold them for a year. Test copies that authors generate while
+developing templates are removed after 60 days. Each night's cleanup appears in **Recent
+activity** as "Daily cleanup", with how much it removed. The Technical Reference lists
+every limit and where to change it.
 
 ## What still needs a technical contact
 

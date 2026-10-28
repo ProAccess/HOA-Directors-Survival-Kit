@@ -50,7 +50,12 @@ function compositionWriteArtifacts(
     string $docFolder,
     string $runId
 ): array {
-    global $path_userfiles;
+    global $path_userfiles, $composition_retention;
+
+    $ledger->pruneExpired(
+        (int)($composition_retention['working_files_days'] ?? 30),
+        (int)($composition_retention['reports_days'] ?? 90)
+    );
 
     @file_put_contents(
         $ledger->screeningPath(),

@@ -275,6 +275,41 @@ class CompositionLedger
             . '/documents/' . $this->docFolder . '/.composition/';
     }
 
+    private function reportsDir(): string
+    {
+        return dirname($this->baseDir()) . '/reports/';
+    }
+
+    /**
+     * Deletes this document folder's composition files older than the given ages (in
+     * days; 0 or less keeps them). Only files named like a run's own output are touched,
+     * and the current run's files are always kept. Returns the number deleted.
+     */
+    public function pruneExpired(int $workingFilesDays, int $reportsDays): int
+    {
+        $deleted = 0;
+        $sweeps = [
+            [$this->baseDir(), '/^(entries|prescan|screening|settled|optimized|composition_diff|progress)_.+\.(json|md|diff)$/', $workingFilesDays],
+            [$this->reportsDir(), '/^Report_Composition(_Rewrite_Effects)?-.+\.md$/', $reportsDays],
+        ];
+        foreach ($sweeps as [$dir, $pattern, $days]) {
+            if ($days <= 0 || !is_dir($dir)) {
+                continue;
+            }
+            $cutoff = time() - $days * 86400;
+            foreach (scandir($dir) ?: [] as $name) {
+                $path = $dir . $name;
+                if (!preg_match($pattern, $name) || str_contains($name, $this->runId) || is_link($path) || !is_file($path)) {
+                    continue;
+                }
+                if ((@filemtime($path) ?: PHP_INT_MAX) < $cutoff && @unlink($path)) {
+                    $deleted++;
+                }
+            }
+        }
+        return $deleted;
+    }
+
     /** Read-modify-write under an exclusive lock; entries arrive across separate requests. */
     private function mutateStore(callable $mutator): void
     {
