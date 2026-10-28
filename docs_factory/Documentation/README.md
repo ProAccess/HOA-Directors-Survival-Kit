@@ -2,7 +2,49 @@
 
 This folder orginally was intended to contain all architectural, operational, and user-facing documentation for the Directors' Survival Kit application. Documentation was moved into docs_factory/author_files/1/templates/HOA_Directors_Survival_Kit/ directory, enabling convenient publishing using the app's own, powerful publishing capability.
 
-## Structure
+## Educational organization referral links
+
+Use `?edu_id=cai` or `?edu_id=echo` on the profile page to select an educational
+organization, for example `/pages/profiler_form.php?edu_id=echo`.
+The development landing page `home.php` also captures and remembers this
+parameter. The preserved original `index.php` does not capture it, and the
+navigation Home link still points to `index.php` during development.
+On `home.php`, a recognized URL or remembered identifier displays a member
+welcome banner and the organization's logo at 250px wide above the introduction.
+Without an identifier, the banner stays hidden; the default organization alone
+does not enable it.
+The registry is `$educational_organizations` in `../config.php`; `$default_edu_id`
+selects CAI when initializing a new profile without a remembered identifier.
+Registry entries currently contain `edu_org`, `edu_org_abbrev`, and
+`edu_org_logo`. These values and `edu_id` are exposed as normal
+`fields[name].value` entries for template evaluation and profile saving.
+Additional string-valued fields added to registry entries are exposed in the
+same way; use unique organization-related field names to avoid profile-field conflicts.
+
+A recognized URL identifier replaces the profile's organization as a complete
+set and is remembered in this browser. Without a recognized URL identifier,
+saved profile values are restored exactly, including deliberately saved blanks.
+Neither a saved identifier nor a remembered referral refills blank fields on
+profile reload. Only new profiles are initialized from the remembered identifier,
+then the configured default. A valid identifier explicitly supplied on the
+profile-page URL still replaces the complete organization set.
+Unknown identifiers are reported in the browser console and ignored. Storage
+failures are also reported; an explicit URL identifier still works for that page.
+Only `edu_id` selects an organization from the URL; names and abbreviations are
+not accepted as URL configuration.
+
+Logo values are filenames, such as `logo-cai.png`, with website assets stored in
+the repository's root `images/` folder. Website code can use `/images/` followed
+by the configured filename. Document templates must supply a document-appropriate
+path and include the logo asset in their package; a filename alone is not a
+portable document image path. Existing Directors Handbook calculated expressions
+still assign their own `images-md/` logo paths.
+
+Run the focused tests with `node docs_factory/tests/ed_org_capture_test.js`
+from the repository root. Set `PHP_BIN` to your PHP executable if not using the
+configured MAMP installation.
+
+## Documentation structure
 
 This folder holds internal engineering documentation only — deployment specs, schemas,
 diagrams, implementation notes, and the jurisdiction rollout research workbench. It is never

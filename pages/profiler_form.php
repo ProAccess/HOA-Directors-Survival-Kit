@@ -76,7 +76,6 @@ $templateExpressionHandler = new TemplateExpressionHandler();
     </script>
 
     <script src="../js/jquery-3.5.1.min.js"></script> <!-- Still required -->
-    <script src="/js/ed-org-capture.js"></script> <!-- Capture educational org params -->
     <script src="/js/session-monitor.js"></script> <!-- Session timeout monitoring -->
     <script src="../js/popper.min.js"></script> <!-- Must be loaded before bootstrap.min.js -->
     <script src="../js/bootstrap-4.4.1.js"></script> <!-- Bootstrap-Vue requires bootstrap -->
@@ -153,10 +152,6 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             // Template evaluation configuration
             maxDocEvalTimeSecs: <?php echo $max_doc_eval_time_secs; ?>, // Maximum time for document expression evaluation
             governingSuggestions: <?php echo json_encode($governing_suggestions_config ?? []); ?>,
-            defaults: {
-                edu_org: <?php echo json_encode($default_edu_org ?? ''); ?>,
-                edu_org_abbrev: <?php echo json_encode(($default_edu_org_abbrev ?? $default_edut_org_abbrev ?? '')); ?>
-            },
             // Session variables exposed to JavaScript
             session: {
                 isLoggedIn: <?php echo json_encode(isset($_SESSION['login']) && $_SESSION['login'] == true); ?>,
@@ -1713,6 +1708,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         var isDocGenerated = false;
         var formVerifiedAtLeastOnce = false; // Flag to indicate form has been verified at least once
     </script>
+    <?php require __DIR__ . '/../docs_factory/educational_org_config.php'; ?>
 
     <!-- ================================================================
          SECTION 2: HTML STRUCTURE & NAVIGATION
@@ -3556,6 +3552,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     }
                     formsdata[section]["_rows"] = section_rows; // Add section rows to layout
                 }
+                window.hoaEdOrgCapture.applyToFields(fields);
                 numFieldEntries = Object.keys(fields).length; // Get number of field entries
                 formsdata["setup"]["_section_errors"] = 0; // Mark as validated (no errors) so ignored on form validation
 
@@ -3976,6 +3973,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                                     // For text and other input types, no specific reformatting
                                     break;
                             }
+                            window.hoaEdOrgCapture?.handleFieldEdit(fields, this.fldname);
                             this.validate(false); // Validate field and display any error status and message
                         },
 
@@ -13337,14 +13335,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             }
             console.log('assignFields: Completed field assignment');
 
-            // Auto-apply captured educational org params if fields are empty
-            if (window.hoaEdOrgCapture && typeof window.hoaEdOrgCapture.applyToFields === 'function') {
-                try {
-                    window.hoaEdOrgCapture.applyToFields(fields);
-                } catch (err) {
-                    console.warn('assignFields: ed-org apply failed', err);
-                }
-            }
+            window.hoaEdOrgCapture.applyToFields(fields, data);
         }
 
         //=============== Test Profile Management for Author Mode ===============
@@ -13614,6 +13605,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     }
                 }
             }
+
+            window.hoaEdOrgCapture.applyToFields(fields);
 
             // Force Vue to update
             this.$forceUpdate && this.$forceUpdate();

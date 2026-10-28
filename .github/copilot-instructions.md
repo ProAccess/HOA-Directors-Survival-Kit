@@ -481,7 +481,7 @@ If agent demonstrates missing architecture understanding:
     - Wrong (space): `![alt](img.png) {width=50%}`
     - Wrong (newline): `![alt](img.png)\n{width=50%}`
     - Wrong (blank line): `![alt](img.png)\n\n{width=50%}`
-    - **This recurs because Markdown auto-formatters/Prettier insert blank lines after image elements.**
+    - **This recurs because Markdown auto-formatters insert blank lines around image elements.** The confirmed culprit (commit 5934852f) was the VS Code "Markdown Formatter" extension (`mervin.markdown-formatter`), which also splits table rows before images; it is disabled for this workspace via `.vscode/settings.json` (`markdownFormatter.enable: false`). Run `node docs_factory/tests/template_image_options_test.js` to check every template. Do not run whole-document Markdown formatters (including Prettier) on templates; use markdownlint (configured in `.markdownlint.jsonc` for Pandoc attributes and template expressions) to find real defects instead.
     - **After ANY edit to a template `.md` file, run this check before finishing:**
       ```bash
       grep -n $')\n\s*{' "path/to/file.md"

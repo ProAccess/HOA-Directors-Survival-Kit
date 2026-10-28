@@ -1,113 +1,124 @@
-// Shared helper to capture educational organization params from URL and store/apply them.
+// Resolve educational organizations from the server-configured registry.
 (function (window) {
-    const KEY_NAME = 'HOA_EDU_ORG_NAME';
-    const KEY_ABBREV = 'HOA_EDU_ORG_ABBREV';
+    const KEY_ID = 'HOA_EDU_ID';
+    const registry = window.HOA_CONFIG && window.HOA_CONFIG.educationalOrganizations;
+    // Pages that load this script without the registry partial (e.g., the preserved index.php) skip capture.
+    if (!registry) return;
+    const fieldNames = [...new Set(['edu_id', ...Object.values(registry).flatMap(Object.keys)])];
+    let urlId = '';
+    let rememberedId = '';
 
-    function sanitize(val, opts = {}) {
-        if (!val) return '';
-        let v = String(val).trim();
-        // Strip wrapping quotes if present
-        if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) {
-            v = v.substring(1, v.length - 1).trim();
+    function normalize(value) {
+        return String(value ?? '').trim().toLowerCase();
+    }
+
+    function isKnown(id) {
+        return Object.prototype.hasOwnProperty.call(registry, id);
+    }
+
+    function readStoredId() {
+        try {
+            const id = normalize(window.localStorage.getItem(KEY_ID));
+            if (id && !isKnown(id)) {
+                console.warn('ed-org: ignoring unknown stored edu_id:', id);
+                return '';
+            }
+            return id;
+        } catch (error) {
+            console.warn('ed-org: cannot read browser storage; using this page only', error);
+            return rememberedId;
         }
-        const { min = 2, max = 100 } = opts;
-        if (v.length < min || v.length > max) return '';
-        return v;
     }
 
     function captureFromUrl() {
-        try {
-            const params = new URLSearchParams(window.location.search);
-            let stored = false;
-
-            if (params.has('edu_org')) {
-                const name = sanitize(params.get('edu_org'), { min: 2, max: 120 });
-                if (name) {
-                    localStorage.setItem(KEY_NAME, name);
-                    stored = true;
-                }
-            }
-
-            if (params.has('edu_org_abbrev')) {
-                const abbrev = sanitize(params.get('edu_org_abbrev'), { min: 2, max: 20 });
-                if (abbrev) {
-                    localStorage.setItem(KEY_ABBREV, abbrev);
-                    stored = true;
-                }
-            }
-
-            return stored;
-        } catch (err) {
-            console.error('ed-org capture: failed to parse URL params', err);
+        const params = new URLSearchParams(window.location.search);
+        urlId = '';
+        if (!params.has('edu_id')) return false;
+        const id = normalize(params.get('edu_id'));
+        if (!isKnown(id)) {
+            console.warn('ed-org: ignoring unknown edu_id in URL:', id);
             return false;
         }
+        urlId = id;
+        rememberedId = id;
+        try {
+            window.localStorage.setItem(KEY_ID, id);
+        } catch (error) {
+            console.warn('ed-org: cannot remember edu_id; using this page only', error);
+        }
+        return true;
     }
 
     function getStored() {
-        return {
-            name: localStorage.getItem(KEY_NAME) || '',
-            abbrev: localStorage.getItem(KEY_ABBREV) || ''
-        };
+        const id = readStoredId();
+        return { id, ...(id ? registry[id] : {}) };
     }
 
-    function applyToFields(fieldsObj) {
-        if (!fieldsObj) return;
-        const { name, abbrev } = getStored();
-
-        if (name && fieldsObj.edu_org && !fieldsObj.edu_org.value) {
-            fieldsObj.edu_org.value = name;
-        }
-        if (abbrev && fieldsObj.edu_org_abbrev && !fieldsObj.edu_org_abbrev.value) {
-            fieldsObj.edu_org_abbrev.value = abbrev;
-        }
-
-        // Fallback defaults: if both fields are still empty after URL/localStorage apply,
-        // use configured defaults from server-side config.
-        const orgIsEmpty = !(fieldsObj.edu_org && fieldsObj.edu_org.value && String(fieldsObj.edu_org.value).trim());
-        const abbrevIsEmpty = !(fieldsObj.edu_org_abbrev && fieldsObj.edu_org_abbrev.value && String(fieldsObj.edu_org_abbrev.value).trim());
-        if (orgIsEmpty && abbrevIsEmpty) {
-            const defaultOrg = sanitize(window?.HOA_CONFIG?.defaults?.edu_org, { min: 2, max: 120 });
-            const defaultAbbrev = sanitize(window?.HOA_CONFIG?.defaults?.edu_org_abbrev, { min: 2, max: 20 });
-
-            if (defaultOrg && fieldsObj.edu_org) {
-                fieldsObj.edu_org.value = defaultOrg;
+    function applyToFields(fieldsObj, profileData) {
+        for (const key of fieldNames) {
+            if (!Object.prototype.hasOwnProperty.call(fieldsObj, key)) {
+                fieldsObj[key] = { value: '', type: 'text' };
             }
-            if (defaultAbbrev && fieldsObj.edu_org_abbrev) {
-                fieldsObj.edu_org_abbrev.value = defaultAbbrev;
-            }
-
-            if ((defaultOrg || defaultAbbrev) && typeof Logger !== 'undefined' && Logger.debug) {
-                Logger.debug('ed-org defaults applied from config', {
-                    appliedEduOrg: !!defaultOrg,
-                    appliedEduOrgAbbrev: !!defaultAbbrev,
-                    eduOrg: defaultOrg || '',
-                    eduOrgAbbrev: defaultAbbrev || ''
-                });
+            // Profile loads must not inherit organization values from the previous profile.
+            if (profileData !== undefined) {
+                const saved = profileData[key];
+                fieldsObj[key].value = saved && typeof saved === 'object'
+                    ? (saved.value ?? '') : (saved ?? '');
             }
         }
+
+        let id;
+        if (profileData === undefined) {
+            id = urlId || readStoredId() || window.HOA_CONFIG.defaults.edu_id;
+            if (!isKnown(id)) {
+                throw new Error('ed-org: default edu_id is not in the organization registry: ' + id);
+            }
+        } else {
+            // A saved profile without a known edu_id is unlinked; keep its saved values exactly.
+            id = urlId || normalize(fieldsObj.edu_id.value);
+            if (!isKnown(id)) return;
+        }
+        fieldsObj.edu_id.value = id;
+        for (const key of fieldNames) {
+            if (key !== 'edu_id') fieldsObj[key].value = '';
+        }
+        for (const [key, value] of Object.entries(registry[id])) {
+            fieldsObj[key].value = value;
+        }
+    }
+
+    // A user edit that departs from the linked registry entry unlinks the profile from edu_id,
+    // so the edit is not overwritten by the registry on the next load.
+    function handleFieldEdit(fieldsObj, name) {
+        if (name === 'edu_id' || !fieldNames.includes(name) || !fieldsObj.edu_id) return false;
+        const id = normalize(fieldsObj.edu_id.value);
+        if (!isKnown(id)) return false;
+        const edited = String(fieldsObj[name]?.value ?? '');
+        if (edited === String(registry[id][name] ?? '')) return false;
+        fieldsObj.edu_id.value = '';
+        for (const key of fieldNames) {
+            if (key !== 'edu_id' && fieldsObj[key] && !isUserEditable(fieldsObj[key])) {
+                fieldsObj[key].value = '';
+            }
+        }
+        return true;
+    }
+
+    // Registry-only fields (e.g., edu_org_logo) have no form label/placeholder.
+    function isUserEditable(field) {
+        return Object.prototype.hasOwnProperty.call(field, 'placeholder');
     }
 
     function clearStored() {
-        localStorage.removeItem(KEY_NAME);
-        localStorage.removeItem(KEY_ABBREV);
+        urlId = '';
+        rememberedId = '';
+        try {
+            window.localStorage.removeItem(KEY_ID);
+        } catch (error) {
+            console.warn('ed-org: cannot clear browser storage', error);
+        }
     }
 
-    // Auto-capture on script load
-    const storedFromUrl = captureFromUrl();
-    const { name: _storedName, abbrev: _storedAbbrev } = getStored();
-    if (typeof Logger !== 'undefined' && Logger.debug) {
-        Logger.debug('ed-org capture init', {
-            capturedFromUrl: storedFromUrl,
-            storedNamePresent: !!_storedName,
-            storedAbbrevPresent: !!_storedAbbrev
-        });
-    }
-
-    // Expose a small API
-    window.hoaEdOrgCapture = {
-        captureFromUrl,
-        applyToFields,
-        clearStored,
-        getStored
-    };
+    captureFromUrl();
+    window.hoaEdOrgCapture = { captureFromUrl, applyToFields, handleFieldEdit, clearStored, getStored };
 })(window);

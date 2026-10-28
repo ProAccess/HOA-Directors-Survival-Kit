@@ -1,0 +1,23 @@
+// markdownlint configuration for HOA Directors' Survival Kit templates.
+// Templates are Pandoc Markdown with {template expressions} and {attribute} blocks.
+// Rules that conflict with those conventions, or only enforce cosmetic style, are disabled;
+// rules that catch rendering defects (broken emphasis, tables, links) stay on.
+{
+  "default": true,
+  "MD004": false, // Bullet markers: nested "+" bullets under "*" lists are deliberate.
+  "MD009": false, // Stray single trailing spaces are harmless in rendered output.
+  "MD013": false, // Line length: prose paragraphs are single long lines.
+  "MD018": false, // "#{requireOnce(...)}" and similar expressions look like headings without a space.
+  "MD029": false, // Ordered list numbering: Pandoc renumbers; "01." and continued lists are deliberate.
+  "MD030": false, // List marker spacing: aligned "01.  Item" lists are intentional.
+  "MD033": false, // Inline HTML: templates use HTML entities and tags deliberately.
+  "MD037": false, // "*" is multiplication inside {expressions}; flags hundreds of formulas.
+  "MD036": false, // Bold lead-in lines (e.g., "**First 30 days**") are a deliberate style.
+  "MD035": false, // Horizontal rule style: "---" and "___" both render as rules.
+  "MD041": false, // First line heading: template parts are included into larger documents.
+  "MD045": false, // Alt text: decorative images and logos intentionally have none.
+  "MD051": false, // Anchors come from Pandoc {#id ...} attributes and included files it cannot see.
+  "MD060": false, // Table column alignment style is cosmetic.
+  "MD024": { "siblings_only": true }, // "General"/"Monthly" repeat under different parents.
+  "MD026": { "punctuation": ".,;:" } // Headings like "Attend!" are deliberate.
+}

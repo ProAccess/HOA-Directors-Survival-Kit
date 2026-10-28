@@ -989,10 +989,24 @@ function makeConfiguredAiClient(?string $modelOverride = null, ?int $timeoutOver
     );
 }
 
-$default_edu_org = "Community Associations Institute"; // Default educational organization
-$default_edu_org_abbrev = "CAI"; // Default educational organization abbreviation
-// Backward-compatible alias for legacy typo in variable name
-// $default_edut_org_abbrev = $default_edu_org_abbrev;
+$educational_organizations = [
+    'cai' => [
+        'edu_org' => 'Community Associations Institute',
+        'edu_org_abbrev' => 'CAI',
+        'edu_org_logo' => 'logo-cai.png',
+    ],
+    'cai_bay' => [
+        'edu_org' => 'Community Associations Institute',
+        'edu_org_abbrev' => 'CAI',
+        'edu_org_logo' => 'logo-cai-bay.png',
+    ],
+    'echo' => [
+        'edu_org' => 'Educational Community of Home Owners',
+        'edu_org_abbrev' => 'ECHO',
+        'edu_org_logo' => 'logo-echo.png',
+    ],
+];
+$default_edu_id = 'cai';
 
 $session_timeout = 2 * 60 * 60; // Logout timeout duration in seconds (2 hours)
 $timeout_duration = $session_timeout; // Legacy alias

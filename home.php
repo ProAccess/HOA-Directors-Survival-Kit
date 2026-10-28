@@ -21,7 +21,7 @@ include_once("./docs_factory/config.php"); // Inlude globals;
     <title>Directors' Survival Kit</title>
     <link href="css/bootstrap-4.4.1.css" rel="stylesheet" type="text/css">
     <link href="css/style_sheet.css" rel="stylesheet" type="text/css">
-    <script src="/js/ed-org-capture.js"></script>
+    <?php require __DIR__ . '/docs_factory/educational_org_config.php'; ?>
     <meta NAME="description" CONTENT="Word files and materials for producing customized Homeowners Association handbooks and management tools -- a 'Must-Have' for associations.">
     <meta NAME="keywords" CONTENT="homeowners association, home owner association, homeowners association software, hoa, cc&r, guide, rules, policy, manage, ProAccess">
     <style>
@@ -67,6 +67,22 @@ include_once("./docs_factory/config.php"); // Inlude globals;
     <?php include_once("pages/nav_header.php"); // Inlude navigation header
     ?>
     <div class="container">
+        <div id="edu-org-welcome" hidden>
+            <div class="d-flex align-items-center flex-wrap my-3">
+                <span class="mr-3">Welcome, members of </span>
+                <img id="edu-org-welcome-logo" width="250" style="max-width: 100%; height: auto;" alt="">
+            </div>
+        </div>
+        <script id="edu-org-welcome-script">
+            (() => {
+                const organization = window.hoaEdOrgCapture.getStored();
+                if (!organization.id) return;
+                const logo = document.getElementById('edu-org-welcome-logo');
+                logo.src = '/images/' + organization.edu_org_logo;
+                logo.alt = organization.edu_org;
+                document.getElementById('edu-org-welcome').hidden = false;
+            })();
+        </script>
         <section>
             <div class="row">
                 <div id="topOfPage" class="col-md-7 col-lg-8" style="margin-top: 15px">

@@ -5,7 +5,7 @@ author: George Markle
 author_id: '1'
 date: Rev. November 1, 2026
 titlepage: false
-# titlepage-background disabled when cover_enabled is true
+titlepage-background: ../../../../publications/images-common/title-page.pdf
 titlepage-rule-color: 1b75bb
 titlepage-rule-height: '3'
 toc: true
@@ -102,7 +102,7 @@ author_complete: George Markle, Author, HOA Directors Survival Kit
 toc_separate: false
 toc_float: true
 number_sections: false
-preferred_format: docx
+preferred_format: html
 accent_color: '#5cac34'
 accent_palette:
   accent-darkest: '#294d17'
@@ -246,7 +246,7 @@ Community events — summer picnics, holiday gatherings, the small celebration a
 
 External issues affect property values too, and part of your job as a director is to keep one eye on them. If you spot something — a proposed zoning change, a road project, a development next door — bring it to the Board so we can respond in time to matter. When the issue is bigger than one association, we can join forces with neighbors to make a stronger case to the city or other authorities. The city council agenda is usually a good place to look.
 
-We can also help shape the legal environment we operate in. Supporting HOA educational organizations such as CAI (Community Associations Institute) amplifies the homeowner voice in legislation that affects every association in the state. Directors and members who want to do more can contact their elected representatives directly when relevant bills are pending.
+We can also help shape the legal environment we operate in. Supporting HOA educational organizations in our area amplifies the homeowner voice in legislation that affects every association in the state. Directors and members who want to do more can contact their elected representatives directly when relevant bills are pending.
 
 # The environment
 
@@ -257,7 +257,7 @@ As a director you operate in a layered environment — business, legal, politica
 ![Stepping into the role of 'Director' means a whole new way of decision-making.](images-md/crossing-fiduciary-bridge.jpg){width=50% position=float-left adjust_frame_ht=-2}
 Few new HOA directors arrive with formal business-management experience, and that's fine — but it does create a common trap. The natural instinct is to manage Association business the way one manages personal affairs: informally, by instinct, and in whatever order things come up. However, the complexity of the issues and the fiduciary duties attached to them call for a more disciplined approach.
 
-We have obligations imposed upon us by California law and our governing documents and must follow generally accepted standards and practices in our industry. Professionals in every field — doctors, accountants, engineers, public officials — stay current on such standards in their respective fields through journals, newsletters, and conferences. As HOA directors we do so primarily through Community Associations Institute publications and events.
+We have obligations imposed upon us by California law and our governing documents and must follow generally accepted standards and practices in our industry. Professionals in every field — doctors, accountants, engineers, public officials — stay current on such standards in their respective fields through journals, newsletters, and conferences. As HOA directors we do so primarily through HOA industry publications and events.
 
 ## The legal environment
 
@@ -439,8 +439,8 @@ Board membership rotates; the Association's business does not. Projects start un
 * *Read this Director's Orientation* and skim the *Topics* section
 * *Become familiar with our Bylaws and CC&Rs.* Read them through, mark what you don't understand, and learn to find your way around them. Plan to know them well by the end of your first year — as a director, you are responsible for seeing that they are followed.
 
-![](images-md/logo-cai.png){position=float-right width=30%}
-Review CAI periodicals for articles on HOA management best practices and new laws. (If you're not receiving them soon after joining, ask our Community Manager.) And plan to attend at least one educational seminar or webinar in your first year. The good ones do two things at once: they show you the real complexity of HOA management, and they hand you knowledge you can put to work immediately.
+![](){position=float-right width=30%}
+Review directors' educational publications. And plan to attend at least one educational seminar or webinar in your first year. The good ones do two things at once: they show you the real complexity of HOA management, and they hand you knowledge you can put to work immediately.
 
 ### Your first 90 days
 
@@ -459,7 +459,7 @@ Use this checklist to get your footing without feeling overwhelmed. None of it r
 * Read our Bylaws and CC&Rs once through. Mark anything you don't fully follow and ask a returning director.
 * Sit in on at least one committee meeting that interests you.
 * Read the most recent monthly Treasurer's report and ask your questions while it's still fresh.
-* Attend an CAI webinar or read a recent CAI article on a topic relevant to our community.
+* Read at least one article from a director's-education source on a topic relevant to our community.
 
 **Days 60–90**
 
@@ -639,7 +639,6 @@ Discard or ignore them and we pay the cost twice: once when we lose what they ca
 * **Website** — Also a face of the Association. It duplicates some of the newsletter's functions and provides convenient access to forms, policies, architectural standards, governing documents, and other resources. (See the charter for the Newsletter & Website Committee.)
 * **Written policies** — Written policies let us establish and uniformly apply the standards by which we regulate our affairs. Having policies *written and published* improves consistency, fairness, and legal defensibility.
 * **Committee Handbook and Charters** — Located in this Directors' Binder, committee charters define the purpose of each committee. *Every* significant committee should have one. A charter may also list typical activities, which is especially useful when a new committee is formed or new members join.
-- **CAI periodicals and directors' guides** — The CAI periodicals contain interesting, valuable articles on managing a homeowners association. As a director, you should receive this. If you do not soon after joining the Board, let our Community Manager know.
 
 * **Reserves Funding Analysis** — Tracks the remaining useful life of each major physical component, giving us visibility into future funding needs and supporting our annual reserve allocation.
 * **Preventive Maintenance Plan** — A plan, prepared and overseen by our Grounds and Maintenance Committee, for maintaining our common physical assets. It typically includes an inventory of major components and checklists describing maintenance tasks and frequencies for our contractors. We periodically engage outside professionals to study our physical assets and contribute to this plan.
@@ -705,8 +704,8 @@ When you retire from the Board, return your binder in good order to the Presiden
 
 ## Keeping up with industry developments
 
-![Keeping apprised of developments in the industry via membership in a CID educational organization like this is essential for director fiduciaries.](images-md/logo-cai.png){position=float-right width=45% cap_text_style=italic}
-Educational organizations serving the common-interest-development industry are an essential support for directors. Membership typically includes articles, seminars, events, and publications focused on community association management. Examples include the highly respected CAI (Community Associations Institute). Your area may have similar organizations.
+![Keeping apprised of developments in the industry via membership in a CID educational organization like this is essential for director fiduciaries.](){position=float-right width=45% cap_text_style=italic}
+Educational organizations serving the common-interest-development industry are an essential support for directors. Membership typically includes articles, seminars, events, and publications focused on community association management. 
 
 As a fiduciary, you're obligated to exercise informed oversight, and these organizations' periodicals are the easiest way to stay current on accepted practices and new laws. (If you don't begin receiving the periodicals soon after joining the Board, ask our Community Manager to confirm that we remain members and that the organization has current contact information for our directors.)
 
@@ -1032,7 +1031,7 @@ ___
 | 1 | 3 | 5/13/2026 | 6/15/2026 | Sarah | Have exterior light fixtures and electrical boxes painted |
 | 2 | 3 | 5/13/2026 | 6/15/2026 | Jim & Kevin | Locate source of replacement mailboxes to fit current mailbox standards. |
 | 4 | 4 | 5/13/2026 | 5/22/2026 | Sarah | Send "Final notice to correct condition" to 417 |
-| 6 | 4 | 5/13/2026 | 7/8/2026 | Sarah | Establish budget expense account for CAI membership dues plus nominal amounts for educational events and publications. |
+| 6 | 4 | 5/13/2026 | 7/8/2026 | Sarah | Establish budget expense account for directors' educational publications and events attendance. |
 | | | | | | |
 | | | | | | ***Standing*** |
 | 19 | 3 | | 1 wk prior to ea. mtg. | Sarah | Need to deliver board packets by weekend prior to meetings. |
@@ -1141,20 +1140,11 @@ library(ggplot2)
 budget_data <- data.frame(
   category = c(
 
-    "Corporate (insurance,
-admin, legal)",
-    "Utilities
-(electric, water,
-gas, sewer, garbage)",
-    "Fixed Maintenance
-(landscape, pest,
-pool, security)",
-    "Repairs/Supplies
-(roof, plumbing,
-electrical, paving)",
-    "Reserves
-(replacement
-fund transfer)"
+    "Corporate (insurance,\nadmin, legal)",
+    "Utilities\n(electric, water,\ngas, sewer, garbage)",
+    "Fixed Maintenance\n(landscape, pest,\npool, security)",
+    "Repairs/Supplies\n(roof, plumbing,\nelectrical, paving)",
+    "Reserves\n(replacement\nfund transfer)"
 
   ), 
   pct = c(12, 34, 15, 6, 33)
@@ -1208,8 +1198,7 @@ utils_data <- data.frame(
     "Sewer",
     "Garbage",
     "Gas",
-    "Telephone/
-Internet"
+    "Telephone/\nInternet"
   ),
   pct = c(18, 29, 24, 18, 9, 3)
 )

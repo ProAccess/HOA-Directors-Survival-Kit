@@ -138,11 +138,11 @@ Some homeowners expect the Board to operate the way neighbors might over the bac
 
 Stay alert to fairness in three senses at once — legal, political, and social.
 
-*Legally, * our actions must be defensible: consistent with the law, reasonable in scope, and applied uniformly. Written and published rules, standards, and procedures strengthen our position significantly. Have our attorney review the rules and the enforcement procedure periodically to confirm they still comply with {state} law.
+*Legally,* our actions must be defensible: consistent with the law, reasonable in scope, and applied uniformly. Written and published rules, standards, and procedures strengthen our position significantly. Have our attorney review the rules and the enforcement procedure periodically to confirm they still comply with {state} law.
 
-*Politically, * protect the Board/homeowner relationship. We will need member support down the road — for an amendment, a special assessment, a lawsuit, or simply to fill the next round of board or committee seats. A gentle, informative first contact almost always works; most people cooperate once they understand the *why*.
+*Politically,* protect the Board/homeowner relationship. We will need member support down the road — for an amendment, a special assessment, a lawsuit, or simply to fill the next round of board or committee seats. A gentle, informative first contact almost always works; most people cooperate once they understand the *why*.
 
-*Socially, * craft rules that you yourself would want to live under — the kind of community you would want to come home to — while honoring the collective obligations we all signed up for.
+*Socially,* craft rules that you yourself would want to live under — the kind of community you would want to come home to — while honoring the collective obligations we all signed up for.
 
 ### Member education
 
@@ -180,7 +180,7 @@ Board membership rotates; the Association's business does not. Projects start un
 * *Read this Director's Orientation* and skim the *Topics* section
 * *Become familiar with our Bylaws and {docs_abbrev}.* Read them through, mark what you don't understand, and learn to find your way around them. Plan to know them well by the end of your first year — as a director, you are responsible for seeing that they are followed.
 
-![]({edu_org_logo}){position=float-right width=30%}
+![]({edu_org_logo_path}){position=float-right width=30%}
 
 Review {ifThen(valueExists(edu_org_abbrev), edu_org_abbrev + " periodicals for articles on HOA management best practices and new laws. (If you're not receiving them soon after joining, ask our " + acting_secretary + ".) ", "directors' educational publications. ")}And plan to attend at least one educational seminar or webinar in your first year. The good ones do two things at once: they show you the real complexity of HOA management, and they hand you knowledge you can put to work immediately.
 
@@ -371,7 +371,7 @@ When you retire from the Board, return your binder in good order to the Presiden
 
 ## Keeping up with industry developments
 
-![Keeping apprised of developments in the industry via membership in a CID educational organization like this is essential for director fiduciaries.]({edu_org_logo}){position=float-right width=45% cap_text_style=italic}
+![Keeping apprised of developments in the industry via membership in a CID educational organization like this is essential for director fiduciaries.]({edu_org_logo_path}){position=float-right width=45% cap_text_style=italic}
 Educational organizations serving the common-interest-development industry are an essential support for directors. Membership typically includes articles, seminars, events, and publications focused on community association management. {ifThen(valueExists(edu_org_abbrev), "Examples include the highly respected " + edu_org_abbrev + " (" + edu_org + "). Your area may have similar organizations.")}
 
 As a fiduciary, you're obligated to exercise informed oversight, and these organizations' periodicals are the easiest way to stay current on accepted practices and new laws. (If you don't begin receiving the periodicals soon after joining the Board, ask our {ifThen(!hasText(mg_type, "self"), mg_reference, "Secretary")} to confirm that we remain members and that the organization has current contact information for our directors.)
@@ -912,6 +912,7 @@ The example below is just that — an example not suitable for actual use but us
 Reserves are set aside for components with a finite useful life and a replacement or restoration cost high enough to justify dedicated long-term saving: paving, concrete, and walkways; perimeter and common area fencing; exterior painting of common structures; irrigation systems and hardscape; exterior and pathway lighting; mailbox structures; {ifThen(valueExists(tennis_courts), "tennis courts and surfaces; ")}{ifThen(valueExists(laundry_rooms), "laundry rooms; ")}{ifThen(valueExists(pools), "pool/spa equipment, surfaces, and mechanical systems, ")}and any other major component our Association is responsible for maintaining.
 
 ![What Reserves Cover — The Reserves study is extremely important and will profoundly affect the future of your community.](images-md/foresee-reserves.jpg){width=100% position=center cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=italic cap_label_style=plain}
+
 ### The reserves study
 
 A reserves study is not something that should be attempted by lay directors as it involves extensive knowledge of engineering, construction, costing, accounting and law. A professional reserve report company is set up to efficiently conduct the study and produce the required report. It should engage qualified professionals to assess each major component's current condition, estimated remaining useful life, and projected replacement cost. From these inputs, the study calculates how much the Association should currently have in reserves — expressed as a *percent funded* — and how much should be contributed each year to remain on a fully funded trajectory.
@@ -940,8 +941,7 @@ ___
 | ----------- | -: | --: | ---: | --: | --: | --: |
 | **Roofs** - {reserve_roofs_basis_example} | {reserve_roofs_estimated_life_example} | {reserve_roofs_remaining_life_example} | {commafy(round(reserve_roofs_replacement_cost_example, 0))} | {round(reserve_roofs_percent_funded_example, 1)}% | {commafy(reserve_roofs_annual_example)} | {round(reserve_roofs_pct_example, 1)}% |
 | **Siding** - {reserve_siding_basis_example} | {reserve_siding_estimated_life_example} | {reserve_siding_remaining_life_example} | {commafy(round(reserve_siding_replacement_cost_example, 0))} | {round(reserve_siding_percent_funded_example, 1)}% | {commafy(reserve_siding_annual_example)} | {round(reserve_siding_pct_example, 1)}% |
-| **Balconies** - {reserve_balconies_basis_example} | {reserve_balconies_estimated_life_example} | {reserve_balconies_remaining_life_example} | 
-{commafy(round(reserve_balconies_replacement_cost_example, 0))} | {round(reserve_balconies_percent_funded_example, 1)}% | {commafy(reserve_balconies_annual_example)} | {round(reserve_balconies_pct_example, 1)}% |
+| **Balconies** - {reserve_balconies_basis_example} | {reserve_balconies_estimated_life_example} | {reserve_balconies_remaining_life_example} | {commafy(round(reserve_balconies_replacement_cost_example, 0))} | {round(reserve_balconies_percent_funded_example, 1)}% | {commafy(reserve_balconies_annual_example)} | {round(reserve_balconies_pct_example, 1)}% |
 | **Asphalt** - {reserve_asphalt_basis_example} | {reserve_asphalt_estimated_life_example} | {reserve_asphalt_remaining_life_example} | {commafy(round(reserve_asphalt_replacement_cost_example, 0))} | {round(reserve_asphalt_percent_funded_example, 1)}% | {commafy(reserve_asphalt_annual_example)} | {round(reserve_asphalt_pct_example, 1)}% |
 | **Sidewalks** - {reserve_sidewalks_basis_example} | {reserve_sidewalks_estimated_life_example} | {reserve_sidewalks_remaining_life_example} | {commafy(round(reserve_sidewalks_replacement_cost_example, 0))} | {round(reserve_sidewalks_percent_funded_example, 1)}% | {commafy(reserve_sidewalks_annual_example)} | {round(reserve_sidewalks_pct_example, 1)}% |
 | **Underground Pipes** - {reserve_underground_pipes_basis_example} | {reserve_underground_pipes_estimated_life_example} | {reserve_underground_pipes_remaining_life_example} | {commafy(round(reserve_underground_pipes_replacement_cost_example, 0))} | {round(reserve_underground_pipes_percent_funded_example, 1)}% | {commafy(reserve_underground_pipes_annual_example)} | {round(reserve_underground_pipes_pct_example, 1)}% |
@@ -1638,6 +1638,7 @@ A common Annual Meeting pitfall: members who skip regular meetings may arrive wi
 Few investments in community goodwill yield a better return than this one. Recognition repays itself many times over in future volunteer commitment. As a volunteer-driven organization, our awards program is not optional — it's essential.
 
 Traditionally, toward the end of our Annual Meeting we have presented awards to
+
 * retiring Board and committee volunteers who have contributed at least a full {numberToWords(yrs_dir_term)} year term of service with good effort.
 * volunteers who have made especially notable contributions.
 
@@ -2031,7 +2032,7 @@ In May, we drafted and approved a set of guidelines for Rules Creation and Modif
 
 ### Amendments to {docs_abbrev}
 
-In January we passed much-needed amendments to our Bylaws and {docs_abbrev}. As a result, we have *plugged some loopholes, * eliminated a couple of unfair provisions and brought it more up to date with {state} state law as well as contemporary lifestyles:
+In January we passed much-needed amendments to our Bylaws and {docs_abbrev}. As a result, we have *plugged some loopholes,* eliminated a couple of unfair provisions and brought it more up to date with {state} state law as well as contemporary lifestyles:
 
 01. An application for approval by the {arc_name} now needn't be mailed to the official address of the Association — one may simply give it directly to the {arc_abbrev} chair person or Board President.
 
