@@ -2780,7 +2780,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 <img class="img-fluid progress-img disabled" src="/docs_factory/images/progress_create_documents.svg" alt="Create Documents" data-normal-src="/docs_factory/images/progress_create_documents.svg" data-author-src="/docs_factory/images/progress_templates_create.svg" data-normal-alt="Create Documents" data-author-alt="Create Templates" />
             </div>
             <div id="progress_edit_img" class="progress-button">
-                <img class="img-fluid progress-img disabled" src="/docs_factory/images/progress_edit_documents.svg" alt="Edit Documents" data-normal-src="/docs_factory/images/progress_edit_documents.svg" data-author-src="/docs_factory/images/progress_publish.svg" data-normal-alt="Edit Documents" data-author-alt="Publish" />
+                <img class="img-fluid progress-img disabled" src="/docs_factory/images/progress_edit_documents.svg" alt="Edit Documents" data-normal-src="/docs_factory/images/progress_edit_documents.svg" data-author-src="/docs_factory/images/progress_test_publish.svg" data-normal-alt="Edit Documents" data-author-alt="Publish" />
             </div>
             <div id="progress_publish_img" class="progress-button">
                 <img class="img-fluid progress-img outline" src="/docs_factory/images/progress_publish_documents.svg" alt="Publish" data-normal-src="/docs_factory/images/progress_publish_documents.svg" data-author-src="/docs_factory/images/progress_template_publish.svg" data-normal-alt="Publish Documents" data-author-alt="Publish Template" />
