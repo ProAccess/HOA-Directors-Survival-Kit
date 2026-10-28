@@ -1,7 +1,5 @@
 #{requireOnce("calculated_values.md")}
 
-\newpage
-
 # Welcome to our Board of Directors
 
 Welcome — and thank you for stepping forward to serve. You've taken on a role that affects the daily lives of everyone who lives at {assn_name} and helps to protect what for many members is the single largest investment they will ever make. The decisions you'll help make over the next {ifThen(yrs_dir_term<3, "year or two", "few years")} will affect what your neighbors see when they walk out their front door, how secure they feel about their largest financial asset, and how confident they are that the people running this place know what they're doing. That's not a small thing.

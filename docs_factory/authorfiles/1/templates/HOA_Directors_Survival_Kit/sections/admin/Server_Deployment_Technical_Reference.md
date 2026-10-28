@@ -202,16 +202,24 @@ cd /path/to/HOA-Directors-Survival-Kit
 2. Shows how many files will change and lists every file that would be **deleted** on
    the server, then asks you to type `yes` (`--live --yes` skips the prompt).
 3. Backs up the data folders and the database on the server; stops if that fails.
-4. Syncs the code, then fixes file permissions.
+4. Syncs the code, fixes file permissions, and prepares the server's AI state folder.
 5. Applies pending database migrations (`migrate.php apply` in the container).
 6. Checks that the site responds.
+7. Runs the **conversion check** (`docs_factory/utilities/render_check.php`): builds the
+   sample in `docs_factory/gendocs/render_check/` as a PDF, a web page, and a Word document,
+   as the web user and without `HOME`, the way a member's publish runs. It prints the TeX
+   version and one line per format, explaining any failure in plain language; a failure
+   ends the deploy with an error. The code is already deployed by then, so fix the cause (or
+   redeploy the previous code) before members publish. Add a case to the sample whenever a
+   new kind of content breaks a conversion. Developers can run it locally with
+   `php docs_factory/utilities/render_check.php`.
 
 If migrations fail, the code is already deployed; the script stops with the command to
 re-run once the migration is fixed. Restore from the backup only if the new code itself
 is the problem.
 
-Only rebuild the image when `Dockerfile.web` changes (a new system package, PHP
-extension, or R package):
+Only rebuild the image when `Dockerfile.web` or `docs_factory/gendocs/templates/latex-packages.txt`
+changes (a new system package, PHP extension, R package, or LaTeX package):
 
 ```bash
 ssh root@<host> "cd /var/www/html && docker compose -f docker-compose.prod.yml up -d --build"
@@ -592,6 +600,44 @@ deleted by a limit remain in the off-site backups for up to a year. Kept on purp
 no limit: the legal-maintenance work product in `gendocs/legal_packages/cache/`
 (`ai_checks`, `audit`, `source_evidence`, and the like), which records review decisions.
 
+## PDF Toolchain (TeX)
+
+PDFs are typeset by TinyTeX, a compact TeX Live distribution. Its release is pinned
+(`TINYTEX_VERSION` in `Dockerfile.web`, currently `2026.10`, which is TeX Live 2026), so a
+rebuild never changes how PDFs are typeset without notice. **Use the same release on
+developer machines**: a PDF template that works with an older TeX Live can fail on the
+server (on Oct 27, 2026, a heading-color snippet that TeX Live 2020 accepted broke every PDF
+under TeX Live 2026). `render_check.php` prints the TeX version it finds, so a mismatch is
+easy to spot.
+
+LaTeX packages the templates need beyond TinyTeX's base set are listed in
+`docs_factory/gendocs/templates/latex-packages.txt`; the image build installs them. Add a
+package there when a template starts using it. Until the next TeX Live year is released
+(around April), a missing package is also downloaded on first use; after that, an older
+TeX Live can only download from its year's frozen archive, so set `TEXLIVE_REPO` (a build
+argument) to, for example,
+`https://ftp.math.utah.edu/pub/tex/historic/systems/texlive/2026/tlnet-final` before
+rebuilding, or move both the server and developer machines to the new release together.
+
+The app picks its TeX through `TEX_BIN_DIR` in `docs_factory/config.php`: a TinyTeX
+installation first (`/opt/TinyTeX`, `~/Library/TinyTeX`, or `~/.TinyTeX`), then `pdflatex`
+on the search path, then MacTeX's `/Library/TeX/texbin`. Set `TEX_BIN_DIR` in `.env` to
+choose another TeX's `bin` folder. Publishing and the conversion check both put that folder
+first on the search path, so the check's TeX line shows what publishing uses.
+
+To install the pinned release on a Mac (`force = TRUE` is needed when an older MacTeX is
+present, which can stay installed; the `tlmgr` commands use TinyTeX's own copy so the old
+MacTeX one isn't picked up):
+
+```bash
+Rscript -e 'install.packages("tinytex", repos = "https://cloud.r-project.org")'   # 0.61+ knows current release file names
+Rscript -e 'tinytex::install_tinytex(version = "2026.10", force = TRUE)'
+TT=$(ls -d ~/Library/TinyTeX/bin/*/ | head -1)
+"$TT/tlmgr" update --self
+"$TT/tlmgr" install $(grep -v '^#' docs_factory/gendocs/templates/latex-packages.txt)
+php docs_factory/utilities/render_check.php    # TeX line should say TeX Live 2026
+```
+
 ## Post-Deploy Verification
 
 1. Login works and the session-timer endpoint responds without console errors.
@@ -642,6 +688,26 @@ no limit: the legal-maintenance work product in `gendocs/legal_packages/cache/`
   `docker compose -f docker-compose.prod.yml up -d --force-recreate` to take effect (a
   plain restart does not re-read `env_file`).
 
+- **Publishing fails with "The 'HOME' environment variable must be set before running
+  Pandoc":** Debian's Apache start-up script (`/etc/apache2/envvars`) unsets `HOME`, so a
+  container-level `HOME` never reaches PHP. `docs_factory/config.php` sets `HOME` to the
+  temporary folder whenever it is missing, and R, Pandoc, and the font tools inherit it.
+  `docker compose exec` supplies a `HOME` of its own, so a conversion that works from a
+  shell proves nothing about the web server; to reproduce its conditions, run the command
+  under `env -u HOME`.
+- **The deploy ends with "the conversion check above failed":** the line for each format
+  says what went wrong in plain language, with the tool's own message as a detail. A PDF
+  failure that names a line "of the intermediate .tex file" points at a template or a
+  LaTeX package rather than at members' content; reproduce it with
+  `php docs_factory/utilities/render_check.php` on a developer machine running the same
+  TinyTeX release.
+- **Image file names and letter case:** the server's file system is case-sensitive, while
+  Macs and PCs are not. `place-image.lua` forgives a reference that differs from the file
+  name only in case (for example `images-md/logo-CAI.png` for `logo-cai.png`) by using the
+  file as it exists, and leaves a note in the conversion's debug output. When two files
+  differ only in case, it doesn't guess, and the image is reported missing. Paths in a
+  template's YAML (such as a cover background) don't pass through the filter and must
+  match exactly. `docs_factory/tests/image_case_test.sh` checks this inside the container.
 - **Dashboard panels say "not set up" on production:** run `./server-ops.sh setup`. If
   setup reports the app can't write to `/var/hoakit-ops/requests`, check that the server's
   `docker-compose.prod.yml` has the `/var/lib/hoakit-ops` mount and that `requests/` is

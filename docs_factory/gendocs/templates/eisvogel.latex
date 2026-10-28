@@ -906,13 +906,10 @@ $if(accent_color)$
 \def\headingcolorhex{$accent_color$}
 $endif$
 $endif$
-% Normalize possible forms: "\#5cac34" or "#5cac34" -> "5cac34"
-\IfFileExists{xstring.sty}{%
-  \StrSubstitute{\headingcolorhex}{\#}{}[\headingcolorhex]%
-}{%
-  % Fallback: strip plain leading '#'
-  \edef\headingcolorhex{\if\headingcolorhex#\expandafter\@gobble\headingcolorhex\else\headingcolorhex\fi}%
-}
+% Normalize "\#5cac34" (how Pandoc writes "#5cac34") to "5cac34". Plain TeX on purpose:
+% needs no package, and keeps a bare # out of macro arguments, which newer LaTeX rejects.
+\def\hk@striphash#1#2\@nil{\ifx#1\#\def\headingcolorhex{#2}\fi}
+\expandafter\hk@striphash\headingcolorhex\@nil
 \definecolor{headingcolor}{HTML}{\headingcolorhex}
 \colorlet{headingcolor}{headingcolor}
 \makeatother

@@ -726,6 +726,49 @@ local function file_exists(p)
     return false
 end
 
+-- Finds an image whose name differs from the reference only in letter case, such as
+-- "images-md/Logo.PNG" for "images-md/logo.png". Macs and PCs ignore case, so such a
+-- reference works on an author's machine but fails on a Linux server. Returns the path
+-- as it exists on disk when exactly one file matches, otherwise nil.
+local function resolve_image_case(path)
+    if not path or path == "" or path:match("^%a[%w+.-]*:") or file_exists(path) then
+        return nil
+    end
+    if not (pandoc.system and pandoc.system.list_directory) then
+        return nil
+    end
+    local dir = path:sub(1, 1) == "/" and "/" or ""
+    local resolved = dir
+    for segment in path:gmatch("[^/]+") do
+        local actual = segment
+        if segment ~= "." and segment ~= ".." then
+            local ok, names = pcall(pandoc.system.list_directory, resolved == "" and "." or resolved)
+            if not ok then
+                return nil
+            end
+            local exact, matches = false, {}
+            for _, name in ipairs(names) do
+                if name == segment then
+                    exact = true
+                elseif name:lower() == segment:lower() then
+                    matches[#matches + 1] = name
+                end
+            end
+            if not exact then
+                if #matches ~= 1 then
+                    return nil
+                end
+                actual = matches[1]
+            end
+        end
+        resolved = (resolved == "" or resolved == "/") and (resolved .. actual) or (resolved .. "/" .. actual)
+    end
+    if resolved ~= path and file_exists(resolved) then
+        return resolved
+    end
+    return nil
+end
+
 local function inject_fill_style(
     svg_text, fill_color,
     stroke_color, stroke_width)
@@ -1150,6 +1193,16 @@ build_accent_palette =
 -- Image function;
 function Image(img)
     reset_img_params()
+    -- References may escape spaces as %20; the file name on disk has real spaces
+    local fixed_src = resolve_image_case(((img.src or ""):gsub("%%20", " ")))
+    if fixed_src then
+        if img.src:find("%%20") then
+            fixed_src = fixed_src:gsub(" ", "%%20")
+        end
+        -- A note in the conversion's debug output only; the image is used either way
+        io.stderr:write("Note: image '" .. img.src .. "' was found as '" .. fixed_src .. "' (letter case differs)\n")
+        img.src = fixed_src
+    end
     src = img.src
     local err = ""
     local pos_center -- Horizontal center of image

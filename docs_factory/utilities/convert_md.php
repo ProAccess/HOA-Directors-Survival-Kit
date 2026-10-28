@@ -3,6 +3,7 @@ session_start(); // Start session to access Author mode information
 error_reporting(E_ERROR | E_PARSE); // Suppress notices/warnings that could corrupt JSON
 ini_set('display_errors', 0);
 include_once("../config.php"); // Include globals
+require_once __DIR__ . "/conversion_errors.php"; // Plain-language explanations for failed conversions
 require_once __DIR__ . '/../../vendor/autoload.php';
 require_once __DIR__ . '/../src/LegalPackageResolver.php';
 require_once __DIR__ . '/../src/LegalZoneProcessor.php';
@@ -214,7 +215,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $pandocDirectory = PANDOC_DIR;
 
     // Cleanup any orphaned R processes from previous failed attempts
-    $cleanupCmd = "pkill -f 'R.*rmarkdown::render.*" . basename($inputFile) . "' 2>/dev/null || true";
+    $cleanupCmd = "pkill -f " . escapeshellarg('R.*rmarkdown::render.*' . preg_quote(basename((string)$markdown_path_file))) . " 2>/dev/null || true";
     shell_exec($cleanupCmd);
 
     // Ensure clean environment variable state
@@ -1178,7 +1179,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 yaml_content <- tryCatch({
                     rmarkdown:::yaml_front_matter('%s')
                 }, error = function(e) {
-                    log_debug(paste0('YAML ERROR: ', e$message))
+                    log_debug(paste0('YAML ERROR: ', e\$message))
                     NULL
                 })
                 
@@ -1196,7 +1197,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             }, error = function(e) {
                 # Specialized error handling for PDF
-                err_msg <- if(is.character(e$message)) e$message else paste('Error:', as.character(e))
+                err_msg <- if(is.character(e\$message)) e\$message else paste('Error:', as.character(e))
                 
                 # Check for common LaTeX errors
                 if (grepl('LaTeX Error', err_msg) || grepl('Fatal error', err_msg)) {
@@ -1896,7 +1897,7 @@ LUA;
                     log_verbose_msg("Using DOCX reference_docx: " . $selectedRef);
                     add_debug_output($response, "DOCX using reference_docx=" . $selectedRef);
                     $rExpression = sprintf(
-                        "tryCatch({\n                rmarkdown::render('%s', output_format = rmarkdown::word_document(reference_docx = '%s', pandoc_args = %s))\n            }, error = function(e) {\n                tryCatch({\n                    err_msg <- if(is.character(e$message)) e$message else paste('Error:', as.character(e))\n                    cat('CONVERSION ERROR:', err_msg, '\\n')\n                }, error = function(nested_error) {\n                    cat('CONVERSION ERROR: Failed to process document. Check YAML structure.\\n')\n                })\n                quit(status = 1)\n            })",
+                        "tryCatch({\n                rmarkdown::render('%s', output_format = rmarkdown::word_document(reference_docx = '%s', pandoc_args = %s))\n            }, error = function(e) {\n                tryCatch({\n                    err_msg <- if(is.character(e\$message)) e\$message else paste('Error:', as.character(e))\n                    cat('CONVERSION ERROR:', err_msg, '\\n')\n                }, error = function(nested_error) {\n                    cat('CONVERSION ERROR: Failed to process document. Check YAML structure.\\n')\n                })\n                quit(status = 1)\n            })",
                         $rInputPath,
                         $selectedRef,
                         $pandocArgsList
@@ -1905,7 +1906,7 @@ LUA;
                     log_verbose_msg("No DOCX reference template found; rendering without reference_docx");
                     $response['debug_output'][] = "DOCX rendering without reference_docx";
                     $rExpression = sprintf(
-                        "tryCatch({\n                rmarkdown::render('%s', output_format = rmarkdown::word_document(pandoc_args = %s))\n            }, error = function(e) {\n                tryCatch({\n                    err_msg <- if(is.character(e$message)) e$message else paste('Error:', as.character(e))\n                    cat('CONVERSION ERROR:', err_msg, '\\n')\n                }, error = function(nested_error) {\n                    cat('CONVERSION ERROR: Failed to process document. Check YAML structure.\\n')\n                })\n                quit(status = 1)\n            })",
+                        "tryCatch({\n                rmarkdown::render('%s', output_format = rmarkdown::word_document(pandoc_args = %s))\n            }, error = function(e) {\n                tryCatch({\n                    err_msg <- if(is.character(e\$message)) e\$message else paste('Error:', as.character(e))\n                    cat('CONVERSION ERROR:', err_msg, '\\n')\n                }, error = function(nested_error) {\n                    cat('CONVERSION ERROR: Failed to process document. Check YAML structure.\\n')\n                })\n                quit(status = 1)\n            })",
                         $rInputPath,
                         $pandocArgsList
                     );
@@ -1924,7 +1925,7 @@ LUA;
                 }, error = function(e) {
                     # More robust error handling with better pattern matching
                     tryCatch({
-                        err_msg <- if(is.character(e$message)) e$message else paste('Error:', as.character(e))
+                        err_msg <- if(is.character(e\$message)) e\$message else paste('Error:', as.character(e))
                         cat('CONVERSION ERROR:', err_msg, '\\n')
                     }, error = function(nested_error) {
                         # If we can't extract the message properly, give a generic error
@@ -1941,7 +1942,7 @@ LUA;
                 }, error = function(e) {
                     # More robust error handling with better pattern matching
                     tryCatch({
-                        err_msg <- if(is.character(e$message)) e$message else paste('Error:', as.character(e))
+                        err_msg <- if(is.character(e\$message)) e\$message else paste('Error:', as.character(e))
                         cat('CONVERSION ERROR:', err_msg, '\\n')
                     }, error = function(nested_error) {
                         # If we can't extract the message properly, give a generic error
@@ -1960,7 +1961,7 @@ LUA;
             }, error = function(e) {
                 # More robust error handling with better pattern matching
                 tryCatch({
-                    err_msg <- if(is.character(e$message)) e$message else paste('Error:', as.character(e))
+                    err_msg <- if(is.character(e\$message)) e\$message else paste('Error:', as.character(e))
                     cat('CONVERSION ERROR:', err_msg, '\\n')
                 }, error = function(nested_error) {
                     # If we can't extract the message properly, give a generic error
@@ -2011,18 +2012,9 @@ LUA;
     $exec_output = [];
     $return_var = -1;
 
-    // Ensure TeX Live binaries (including tlmgr) are on PATH for LaTeX engines
-    $texbin = '/Library/TeX/texbin';
-    if (is_dir($texbin)) {
-        $currentPath = getenv('PATH') ?: '';
-        if (strpos($currentPath, $texbin) === false) {
-            $newPath = $texbin . ':' . $currentPath;
-            putenv("PATH={$newPath}");
-            log_debug_msg("[ENV] Prepending TeX bin to PATH: {$texbin}");
-        }
-    } else {
-        log_verbose_msg("[ENV-WARN] TeX bin path not found: {$texbin}");
-    }
+    // Put the configured TeX (TEX_BIN_DIR in config.php; TinyTeX preferred) first on PATH
+    useConfiguredTex();
+    log_debug_msg("[ENV] TeX bin folder: " . (TEX_BIN_DIR ?: 'none found'));
 
     // File lock management - prevent concurrent conversions of same file
     $lockFile = dirname($markdown_path_file) . '/.conversion_' . basename($markdown_path_file) . '.lock';
@@ -2242,7 +2234,7 @@ LUA;
                                      pandoc_args = c(%s, '--pdf-engine-opt=-shell-escape', '--lua-filter=../../../../gendocs/place-image.lua', '--lua-filter=../../../../gendocs/facelift.lua', '--lua-filter=../../../../gendocs/sectionator.lua', '--lua-filter=../../../../gendocs/index.lua')
                                  ))
             }, error = function(e) {
-                cat('RECOVERY ERROR:', e$message, '\\n')
+                cat('RECOVERY ERROR:', e\$message, '\\n')
                 quit(status = 1)
             })",
                 $workingDirectory,  // Use same working directory as main conversion
@@ -3153,17 +3145,16 @@ $(document).ready(function() {
 
         $response['output_file'] = dirname($markdownFileRelativePath) . '/' . $actualOutputFileName;
     } else {
-        if ($engine === 'rmarkdown') {
-            $response['message'] = 'Error during RMarkdown conversion. Return code: ' . $return_var;
-        } else {
-            $response['message'] = 'Error during Pandoc conversion. Return code: ' . $return_var;
-        }
-        // Also record the tool's own explanation where administrators look (Site Administration,
-        // Recent Errors); otherwise it reaches only the author's browser.
+        // Explain the failure in plain language, keeping the tool's own line as a detail
+        $explanation = explainConversionFailure($exec_output ?? [], (string)$outputFormatKey, (int)$return_var);
+        $response['message'] = $explanation['message']
+            . ($explanation['detail'] !== '' ? ' Details: ' . $explanation['detail'] : '');
+        $response['error_detail'] = $explanation['detail'];
+        // Also recorded where administrators look (Site Administration, Recent Errors)
         $failureLines = array_values(array_filter(array_map('trim', $exec_output ?? []),
             static fn(string $line): bool => $line !== '' && !str_starts_with($line, 'Fontconfig error')));
         error_log('HOAKIT ERROR: ' . basename((string)$markdown_path_file) . " could not be converted to {$outputFormatKey} "
-            . "({$engine} exit {$return_var}): " . implode(' | ', array_slice($failureLines, -8)));
+            . "({$engine} exit {$return_var}). {$response['message']} Output: " . implode(' | ', array_slice($failureLines, -4)));
     }
 
     // Clean up temporary file if one was created (honor auto_cleanup_enabled flag)

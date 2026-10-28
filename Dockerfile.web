@@ -49,10 +49,24 @@ RUN for f in /etc/ImageMagick-6/policy.xml /etc/ImageMagick-7/policy.xml; do \
 # so it isn't buried behind /root's default 700 permissions); binaries are symlinked onto
 # PATH for all users, and the tree is owned by www-data so tlmgr can still auto-install any
 # template-specific package at runtime that isn't in TinyTeX's default base set.
+#
+# TINYTEX_VERSION pins the TeX Live release so a rebuild never silently changes how PDFs are
+# typeset; developer machines should use the same release (Server Deployment Technical
+# Reference, "PDF toolchain"). The template packages are installed up front because an
+# older TeX Live can't download packages once the next year's release is out; from then
+# on, rebuilding needs TEXLIVE_REPO set to that year's frozen archive, e.g.
+# https://ftp.math.utah.edu/pub/tex/historic/systems/texlive/2026/tlnet-final
+ARG TINYTEX_VERSION=2026.10
+ARG TEXLIVE_REPO=
+COPY docs_factory/gendocs/templates/latex-packages.txt /tmp/latex-packages.txt
 RUN Rscript -e "install.packages(c('rmarkdown','knitr','tinytex','ggplot2'), repos='https://cloud.r-project.org')" \
-    && Rscript -e "tinytex::install_tinytex(dir = '/opt/TinyTeX')" \
+    && Rscript -e "tinytex::install_tinytex(dir = '/opt/TinyTeX', version = '${TINYTEX_VERSION}')" \
     && TINYTEX_BIN_DIR=$(find /opt/TinyTeX/bin -mindepth 1 -maxdepth 1 -type d) \
     && ln -sf "$TINYTEX_BIN_DIR"/* /usr/local/bin/ \
+    && if [ -n "$TEXLIVE_REPO" ]; then tlmgr option repository "$TEXLIVE_REPO"; fi \
+    && tlmgr update --self \
+    && tlmgr install $(grep -v '^#' /tmp/latex-packages.txt) \
+    && rm /tmp/latex-packages.txt \
     && chown -R www-data:www-data /opt/TinyTeX
 
 # Apache modules commonly required by PHP apps.

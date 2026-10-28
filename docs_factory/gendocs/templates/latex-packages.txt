@@ -1,0 +1,25 @@
+# LaTeX packages the PDF templates need beyond TinyTeX's base set.
+# Dockerfile.web installs these when the server image is built, so PDF publishing keeps
+# working even after the pinned TeX Live year can no longer download packages on demand.
+# Developer machines: tlmgr install $(grep -v '^#' docs_factory/gendocs/templates/latex-packages.txt)
+# When a template starts using another package, add it here.
+adjustbox
+caption
+collectbox
+colortbl
+csquotes
+fontawesome5
+footnotebackref
+koma-script
+listings
+ly1
+mdframed
+needspace
+setspace
+sourcecodepro
+sourcesans
+titling
+tocloft
+wrapfig
+xpatch
+zref

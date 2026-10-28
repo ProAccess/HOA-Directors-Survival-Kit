@@ -81,6 +81,10 @@ case "$args" in
         [[ -z "${FAKE_MIGRATE_FAIL:-}" ]] || exit 1
         echo "All pending migrations applied." ;;
     *submit_template_cli.php*) echo "Template submitted (fake)." ;;
+    *render_check.php*)
+        [[ "$args" == *"-u www-data web env -u HOME php"* ]] || exit 1
+        if [[ -n "${FAKE_RENDER_FAIL:-}" ]]; then echo "  PDF:      FAILED. The PDF couldn't be typeset."; exit 1; fi
+        echo "  PDF:      OK (118 KB, 2.1 s)" ;;
 esac
 SH
 cat > "$FAKE/mysqldump" <<'SH'
@@ -102,7 +106,7 @@ export PATH="$FAKE:$PATH" DEPLOY_SSH="$FAKE/ssh" DEPLOY_HOST="fakehost" DEPLOY_P
 tree_state() { (cd "$SERVER" && find . -type f -print0 | sort -z | xargs -0 cksum); }
 inode() { ls -i "$1" | awk '{print $1}'; }
 snapshots() { ls -1d "$BACKUPS"/*/ 2>/dev/null | wc -l | tr -d ' '; }
-newest_snapshot() { ls -1d "$BACKUPS"/*/ | sort | tail -n 1; }
+newest_snapshot() { ls -1td "$BACKUPS"/*/ | head -n 1; }  # By time: test snapshots can share a second
 
 echo "A: preview and guardrails"
 before=$(tree_state)
@@ -212,6 +216,13 @@ check 'grep -q learned "$AI/data/ai_state/extraction_calibration.json"' 'later r
 echo '{"learned":2}' > "$DATA/ai_state/extraction_calibration.json"
 "$LOCAL/deploy.sh" --live --yes > /dev/null 2>&1
 check 'grep -q learned "$DATA/ai_state/extraction_calibration.json" && grep -q learned "$(newest_snapshot)/data/ai_state/extraction_calibration.json"' 'deploys keep the server AI state, and backups include it'
+
+echo
+echo "G: conversion check after deploy"
+out=$("$LOCAL/deploy.sh" --live --yes 2>&1)
+check 'grep -q "PDF:      OK" <<<"$out" && grep -q "Deploy complete" <<<"$out"' 'deploy builds the sample document as the web user, without HOME'
+if out=$(FAKE_RENDER_FAIL=1 "$LOCAL/deploy.sh" --live --yes 2>&1); then fail 'a failed conversion check fails the deploy'; fi
+check 'grep -q "couldn.t be typeset" <<<"$out" && grep -q "conversion check above failed" <<<"$out" && ! grep -q "Deploy complete" <<<"$out"' 'a failed conversion check fails the deploy, with the explanation'
 
 echo
 echo "$pass passed"

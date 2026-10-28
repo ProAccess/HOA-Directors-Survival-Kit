@@ -41,6 +41,12 @@ if ($default_timezone !== '') {
     date_default_timezone_set($default_timezone);
 }
 
+// R refuses to run Pandoc without HOME, and Debian's Apache start-up script (envvars)
+// unsets it, so web requests on the server have none. Programs PHP runs inherit this.
+if ((string)getenv('HOME') === '') {
+    putenv('HOME=' . sys_get_temp_dir());
+}
+
 // --- External binary paths (env-overridable for production/Docker; MAMP/Homebrew paths as fallback) ---
 // Resolution order: explicit env var -> `command -v` on PATH -> known install locations.
 // Set R_BIN/PANDOC_BIN/RSVG_BIN/GS_BIN/PHP_CLI_BIN in .env to override on hosts where none of this applies.
@@ -80,6 +86,42 @@ if (!defined('GS_BIN')) {
 // poppler's pdftotext reads statute PDFs in reading order; Ghostscript's txtwrite emits positioned word fragments.
 if (!defined('PDFTOTEXT_BIN')) {
     define('PDFTOTEXT_BIN', resolveExternalBinary('PDFTOTEXT_BIN', 'pdftotext', ['/opt/homebrew/bin/pdftotext', '/usr/local/bin/pdftotext', '/usr/bin/pdftotext']));
+}
+// TeX for PDFs. TinyTeX comes first because it is what the server runs, pinned in
+// Dockerfile.web, and developer machines should match it (an older MacTeX may also be
+// installed). Set TEX_BIN_DIR in .env to choose another TeX's bin folder.
+if (!defined('TEX_BIN_DIR')) {
+    $texCandidates = [];
+    if (($texEnv = trim((string)(getenv('TEX_BIN_DIR') ?: ''))) !== '') {
+        $texCandidates[] = "$texEnv/pdflatex";
+    }
+    $texUserHome = function_exists('posix_getpwuid') ? (string)(posix_getpwuid(posix_geteuid())['dir'] ?? '') : '';
+    foreach (['/opt/TinyTeX', $texUserHome . '/Library/TinyTeX', $texUserHome . '/.TinyTeX'] as $tinyTex) {
+        $texCandidates = array_merge($texCandidates, glob($tinyTex . '/bin/*/pdflatex') ?: []);
+    }
+    $texCandidates[] = trim((string)@shell_exec('command -v pdflatex 2>/dev/null'));
+    $texCandidates[] = '/Library/TeX/texbin/pdflatex';
+    $texBinDir = '';
+    foreach ($texCandidates as $candidate) {
+        if ($candidate !== '' && is_executable($candidate)) {
+            $texBinDir = dirname($candidate);
+            break;
+        }
+    }
+    define('TEX_BIN_DIR', $texBinDir);
+    unset($texCandidates, $texEnv, $texUserHome, $tinyTex, $candidate, $texBinDir);
+}
+
+/** Puts TEX_BIN_DIR first on PATH, so R, Pandoc, and tlmgr use the chosen TeX. */
+function useConfiguredTex(): void
+{
+    if (TEX_BIN_DIR === '') {
+        return;
+    }
+    $path = (string)(getenv('PATH') ?: '/usr/local/bin:/usr/bin:/bin');
+    if (!str_starts_with($path, TEX_BIN_DIR . ':')) {
+        putenv('PATH=' . TEX_BIN_DIR . ':' . $path);
+    }
 }
 // PHP_BINARY points at the web server under Apache/FPM, so a command-line PHP has to be found
 // the same way as any other external tool.

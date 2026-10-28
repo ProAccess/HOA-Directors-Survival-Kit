@@ -117,6 +117,17 @@ if ! remote_compose exec -T web php migrate.php apply; then
 fi
 
 check_site
+
+# Build a sample document in each format, as a member's publish would (as the web user,
+# without HOME), so a template or toolchain problem shows up now rather than for a member.
+echo "Checking document conversion (PDF, web page, Word)..."
+if ! remote_compose exec -T -u www-data web env -u HOME php docs_factory/utilities/render_check.php; then
+    echo "WARNING: the code is deployed, but the conversion check above failed: members can't create" >&2
+    echo "documents in that format until it's fixed. See Troubleshooting in the Server Deployment" >&2
+    echo "Technical Reference." >&2
+    exit 1
+fi
+
 offsite=$(remote "cat $(printf '%q' "$HOAKIT_OFFSITE_STATE/last-result") 2>/dev/null" || true)
 echo "Last off-site backup: ${offsite:-not set up (see ./offsite-backup.sh)}"
 echo "Deploy complete."
