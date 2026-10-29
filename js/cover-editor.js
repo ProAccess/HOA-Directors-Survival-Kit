@@ -1,0 +1,172 @@
+(function (global) {
+    'use strict';
+
+    class HOACoverEditor {
+        constructor() {
+            this.root = null;
+            this.listeners = [];
+            this.observer = null;
+            this.accentApplyTimer = null;
+            this.assetExistenceCache = new Map();
+            this.templateCache = new Map();
+            this.svgCache = new Map();
+            this.tintedSvgCache = new Map();
+            this.reset();
+        }
+
+        static createState() {
+            return {
+                outputRasterUrl: '',
+                outputRasterPngUrl: '',
+                outputRasterJpgUrl: '',
+                outputPath: '',
+                outputPdf: '',
+                outputPdfPath: '',
+                elements: [],
+                selectedIds: [],
+                aspectLocked: true,
+                seededFromSvg: false,
+                colorMode: 'fill',
+                photoHref: '',
+                photoLocalPath: '',
+                photoId: '',
+                photoSwapCache: null,
+                exportFormat: 'jpeg-high',
+                exportQuality: null,
+                previewZoom: 1,
+                lastPreviewUrl: '',
+                lastPreviewName: '',
+                authorOmitBylinePermission: false,
+                dirty: false
+            };
+        }
+
+        bind(root) {
+            if (!root || typeof root.querySelectorAll !== 'function') {
+                throw new TypeError('Cover editor requires a DOM root.');
+            }
+            this.unbind();
+            this.root = root;
+            if (root.parentNode && global.MutationObserver) {
+                this.observer = new global.MutationObserver(() => {
+                    if (this.root === root && !root.isConnected) this.unbind();
+                });
+                this.observer.observe(root.parentNode, { childList: true });
+            }
+        }
+
+        listen(target, type, listener, options) {
+            target.addEventListener(type, listener, options);
+            this.listeners.push(() => target.removeEventListener(type, listener, options));
+        }
+
+        unbind() {
+            this.cancelAccentUpdate();
+            this.listeners.forEach(remove => remove());
+            this.listeners = [];
+            if (this.observer) this.observer.disconnect();
+            this.observer = null;
+            this.root = null;
+        }
+
+        element(id) {
+            if (!this.root) return null;
+            if (this.root.id === id) return this.root;
+            // The root may be a detached editor; do not resolve another editor's IDs.
+            return Array.from(this.root.querySelectorAll('[id]')).find(element => element.id === id) || null;
+        }
+
+        reset() {
+            this.cancelAccentUpdate();
+            this.state = HOACoverEditor.createState();
+            this.currentTemplate = '';
+            this.savedTemplate = '';
+            this.previewCleared = false;
+            this.elementListCollapsed = false;
+            this.templateSource = null;
+            this.colorsAdjusted = false;
+            this.hueAdjusted = false;
+            this.originalSvgText = '';
+            this.drag = {
+                active: false, id: null, mode: 'move', startX: 0, startY: 0,
+                origX: 0, origY: 0, origW: 0, origH: 0, moved: false
+            };
+            this.listDrag = { id: null, targetId: null };
+            this.resetHistory();
+            this.assetExistenceCache.clear();
+            this.templateCache.clear();
+            this.svgCache.clear();
+            this.tintedSvgCache.clear();
+        }
+
+        cancelAccentUpdate() {
+            if (this.accentApplyTimer !== null) {
+                global.clearTimeout(this.accentApplyTimer);
+                this.accentApplyTimer = null;
+            }
+        }
+
+        scheduleAccentUpdate(callback, delay) {
+            this.cancelAccentUpdate();
+            this.accentApplyTimer = global.setTimeout(() => {
+                this.accentApplyTimer = null;
+                callback();
+            }, delay);
+        }
+
+        resetHistory() {
+            this.history = [];
+            this.historyIndex = -1;
+        }
+
+        captureState() {
+            return {
+                elements: JSON.parse(JSON.stringify(this.state.elements || [])),
+                selectedIds: Array.isArray(this.state.selectedIds) ? [...this.state.selectedIds] : [],
+                selectedId: this.state.selectedId || '',
+                background: this.state.background || null,
+                aspectLocked: this.state.aspectLocked,
+                currentCoverTemplate: this.currentTemplate,
+                lastSavedCoverTemplate: this.savedTemplate,
+                colorMode: this.state.colorMode || 'fill'
+            };
+        }
+
+        pushHistory() {
+            this.state.dirty = true;
+            const snapshot = this.captureState();
+            if (this.historyIndex < this.history.length - 1) {
+                this.history = this.history.slice(0, this.historyIndex + 1);
+            }
+            const last = this.history[this.history.length - 1];
+            if (!last || JSON.stringify(last) !== JSON.stringify(snapshot)) {
+                this.history.push(snapshot);
+                if (this.history.length > 50) this.history.shift();
+            }
+            this.historyIndex = this.history.length - 1;
+        }
+
+        restoreState(index, normalizeElements) {
+            if (index < 0 || index >= this.history.length) return false;
+            const snapshot = this.history[index];
+            this.historyIndex = index;
+            this.state.elements = normalizeElements(JSON.parse(JSON.stringify(snapshot.elements || [])));
+            this.state.selectedIds = [...(snapshot.selectedIds || [])];
+            this.state.selectedId = snapshot.selectedId || snapshot.selectedIds?.[0] || '';
+            this.state.background = snapshot.background || this.state.background || null;
+            this.state.colorMode = snapshot.colorMode || 'fill';
+            this.state.aspectLocked = !!snapshot.aspectLocked;
+            this.currentTemplate = snapshot.currentCoverTemplate || this.currentTemplate;
+            this.savedTemplate = snapshot.lastSavedCoverTemplate || this.savedTemplate;
+            this.state.dirty = index > 0;
+            return true;
+        }
+
+        dispose() {
+            this.unbind();
+            this.reset();
+        }
+    }
+
+    global.HOACoverEditor = HOACoverEditor;
+})(globalThis);

@@ -5,6 +5,7 @@
 <h1>Cover text layout regression tests</h1>
 <p>Run on the application host while signed in. No covers or profiles are saved.</p>
 <pre id="results">Running...</pre>
+<script src="../../js/cover-editor.js"></script>
 <script>
 async function runTests() {
     const output = document.getElementById('results');
@@ -23,14 +24,14 @@ async function runTests() {
         return source.slice(start, end + 6);
     }).join('\n');
     const api = new Function(`
-        const coverBuilderState = { elements: [], selectedIds: [], selectedId: null };
-        let coverTemplateSource = 'author';
+        const publicationCoverEditor = new HOACoverEditor();
+        publicationCoverEditor.templateSource = 'author';
         const renderCoverHandles = () => '';
         const renderCoverHandlesAtOrigin = () => '';
         ${functions}
         return {
-            ${names.join(',')}, state: coverBuilderState,
-            setSource: value => { coverTemplateSource = value; }
+            ${names.join(',')}, state: publicationCoverEditor.state,
+            setSource: value => { publicationCoverEditor.templateSource = value; }
         };
     `)();
     let checks = 0;

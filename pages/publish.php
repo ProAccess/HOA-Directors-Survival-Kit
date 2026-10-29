@@ -1,5 +1,8 @@
 <!-- Publish.php included -->
+<script src="<?php echo $url_base; ?>js/cover-editor.js"></script>
 <script>
+    const publicationCoverEditor = new HOACoverEditor();
+
     // Set up authorModeChanged event listener for autofill button and author fields - use a single setup approach
     function setupPublishAuthorModeListener() {
         document.addEventListener('authorModeChanged', function(event) {
@@ -36,7 +39,6 @@
     }
 
     // Track which cover assets actually exist before enabling downloads
-    const coverAssetExistenceCache = new Map();
 
     // Toggle verbose debugging in the console for cover downloads
     window.COVER_DOWNLOAD_DEBUG = (typeof window.COVER_DOWNLOAD_DEBUG === 'boolean') ? window.COVER_DOWNLOAD_DEBUG : false;
@@ -178,13 +180,13 @@
 
     function rememberCoverAssetExistence(url, exists) {
         if (!url) return;
-        coverAssetExistenceCache.set(canonicalCoverAssetKey(url), !!exists);
+        publicationCoverEditor.assetExistenceCache.set(canonicalCoverAssetKey(url), !!exists);
     }
 
     function cachedCoverAssetExists(url) {
         if (!url) return false;
         const key = canonicalCoverAssetKey(url);
-        return coverAssetExistenceCache.has(key) ? coverAssetExistenceCache.get(key) : false;
+        return publicationCoverEditor.assetExistenceCache.has(key) ? publicationCoverEditor.assetExistenceCache.get(key) : false;
     }
 
     function expectedMimeForUrl(url) {
@@ -210,7 +212,7 @@
     async function verifyCoverAsset(url) {
         if (!url) return false;
         const cacheKey = canonicalCoverAssetKey(url);
-        if (coverAssetExistenceCache.has(cacheKey)) return coverAssetExistenceCache.get(cacheKey);
+        if (publicationCoverEditor.assetExistenceCache.has(cacheKey)) return publicationCoverEditor.assetExistenceCache.get(cacheKey);
         const probeUrl = toCoverDownloadUrl(url);
         let ok = false;
         const expect = expectedMimeForUrl(probeUrl);
@@ -430,16 +432,14 @@
             const data = await resp.json();
             const files = Array.isArray(data.files) ? data.files : [];
             // Reset cached existence and known URLs before re-seeding from folder
-            if (window.coverAssetExistenceCache && typeof coverAssetExistenceCache.clear === 'function') {
-                coverAssetExistenceCache.clear();
-            }
-            coverBuilderState.savedSvgUrl = '';
-            coverBuilderState.savedSvgPath = '';
-            coverBuilderState.outputPdf = '';
-            coverBuilderState.outputPdfPath = '';
-            coverBuilderState.outputRasterUrl = '';
-            coverBuilderState.outputRasterPngUrl = '';
-            coverBuilderState.outputRasterJpgUrl = '';
+            publicationCoverEditor.assetExistenceCache.clear();
+            publicationCoverEditor.state.savedSvgUrl = '';
+            publicationCoverEditor.state.savedSvgPath = '';
+            publicationCoverEditor.state.outputPdf = '';
+            publicationCoverEditor.state.outputPdfPath = '';
+            publicationCoverEditor.state.outputRasterUrl = '';
+            publicationCoverEditor.state.outputRasterPngUrl = '';
+            publicationCoverEditor.state.outputRasterJpgUrl = '';
 
             const base = `${window.location.origin}/docs_factory/${ctx.isAuthorMode ? 'authorfiles' : 'userfiles'}/${assnId}/${relCoverPath}`;
             let pngUrlFound = '';
@@ -449,7 +449,7 @@
                 const lower = name.toLowerCase();
                 const url = base + name;
                 if (lower.endsWith('.svg')) {
-                    if (!coverBuilderState.savedSvgUrl) coverBuilderState.savedSvgUrl = url;
+                    if (!publicationCoverEditor.state.savedSvgUrl) publicationCoverEditor.state.savedSvgUrl = url;
                     rememberCoverAssetExistence(url, true);
                 }
                 if (lower.endsWith('.png')) {
@@ -457,7 +457,7 @@
                     rememberCoverAssetExistence(url, true);
                 }
                 if (lower.endsWith('.pdf')) {
-                    if (!coverBuilderState.outputPdf) coverBuilderState.outputPdf = url;
+                    if (!publicationCoverEditor.state.outputPdf) publicationCoverEditor.state.outputPdf = url;
                     rememberCoverAssetExistence(url, true);
                 }
                 if (lower.endsWith('.jpg') || lower.endsWith('.jpeg')) {
@@ -466,12 +466,12 @@
                 }
             });
             if (pngUrlFound) {
-                coverBuilderState.outputRasterPngUrl = pngUrlFound;
-                if (!coverBuilderState.outputRasterUrl) coverBuilderState.outputRasterUrl = pngUrlFound;
+                publicationCoverEditor.state.outputRasterPngUrl = pngUrlFound;
+                if (!publicationCoverEditor.state.outputRasterUrl) publicationCoverEditor.state.outputRasterUrl = pngUrlFound;
             }
             if (jpgUrlFound) {
-                coverBuilderState.outputRasterJpgUrl = jpgUrlFound;
-                if (!coverBuilderState.outputRasterUrl) coverBuilderState.outputRasterUrl = jpgUrlFound;
+                publicationCoverEditor.state.outputRasterJpgUrl = jpgUrlFound;
+                if (!publicationCoverEditor.state.outputRasterUrl) publicationCoverEditor.state.outputRasterUrl = jpgUrlFound;
             }
             // If folder truly empty, ensure download buttons disable by leaving URLs empty
             updateCoverDownloadButtons();
@@ -480,14 +480,14 @@
 
     function getCoverDownloadSources() {
         // Prefer served URLs; fall back to file system paths only if no URL exists
-        const rawSvg = coverBuilderState.savedSvgUrl || coverBuilderState.savedSvgPath || '';
-        const rawPdf = coverBuilderState.outputPdf || coverBuilderState.outputPdfPath || '';
+        const rawSvg = publicationCoverEditor.state.savedSvgUrl || publicationCoverEditor.state.savedSvgPath || '';
+        const rawPdf = publicationCoverEditor.state.outputPdf || publicationCoverEditor.state.outputPdfPath || '';
 
         // Collect raster candidates so PNG and JPG can coexist
         const rasterCandidates = [];
-        if (coverBuilderState.outputRasterUrl) rasterCandidates.push(coverBuilderState.outputRasterUrl);
-        if (coverBuilderState.outputRasterPngUrl) rasterCandidates.push(coverBuilderState.outputRasterPngUrl);
-        if (coverBuilderState.outputRasterJpgUrl) rasterCandidates.push(coverBuilderState.outputRasterJpgUrl);
+        if (publicationCoverEditor.state.outputRasterUrl) rasterCandidates.push(publicationCoverEditor.state.outputRasterUrl);
+        if (publicationCoverEditor.state.outputRasterPngUrl) rasterCandidates.push(publicationCoverEditor.state.outputRasterPngUrl);
+        if (publicationCoverEditor.state.outputRasterJpgUrl) rasterCandidates.push(publicationCoverEditor.state.outputRasterJpgUrl);
         if (fullYamlObjectForModal?.cover?.output_png) rasterCandidates.push(fullYamlObjectForModal.cover.output_png);
         if (fullYamlObjectForModal?.cover?.output_jpg) rasterCandidates.push(fullYamlObjectForModal.cover.output_jpg);
         if (fullYamlObjectForModal?.cover?.output_jpeg) rasterCandidates.push(fullYamlObjectForModal.cover.output_jpeg);
@@ -576,7 +576,7 @@
             const inScope = isDocCoverUrl(url) || /\/(authorfiles|userfiles)\/[^/]+\/(cover|images-md)\//i.test(url);
             if (!inScope) return false;
             const key = canonicalCoverAssetKey(url);
-            return coverAssetExistenceCache.has(key) ? !!coverAssetExistenceCache.get(key) : false;
+            return publicationCoverEditor.assetExistenceCache.has(key) ? !!publicationCoverEditor.assetExistenceCache.get(key) : false;
         };
 
         const pdfExists = hasLocal(pdf);
@@ -584,10 +584,10 @@
         const jpgExists = hasLocal(jpg);
         const pngExists = hasLocal(png);
 
-        setCoverDownloadButtonState(document.getElementById('coverDownloadPdfBtn'), pdfExists);
-        setCoverDownloadButtonState(document.getElementById('coverDownloadSvgBtn'), svgExists);
-        setCoverDownloadButtonState(document.getElementById('coverDownloadJpgBtn'), jpgExists);
-        setCoverDownloadButtonState(document.getElementById('coverDownloadPngBtn'), pngExists);
+        setCoverDownloadButtonState(publicationCoverEditor.element('coverDownloadPdfBtn'), pdfExists);
+        setCoverDownloadButtonState(publicationCoverEditor.element('coverDownloadSvgBtn'), svgExists);
+        setCoverDownloadButtonState(publicationCoverEditor.element('coverDownloadJpgBtn'), jpgExists);
+        setCoverDownloadButtonState(publicationCoverEditor.element('coverDownloadPngBtn'), pngExists);
 
         // If any expected formats are missing, trigger a single folder refresh to pick up files present on disk.
         // After one refresh attempt, stop retrying so missing assets (e.g., deleted test files) don't create an infinite loop.
@@ -635,7 +635,7 @@
             jpg: 'cover.jpg',
             png: 'cover.png'
         } [kind];
-        const name = (coverBuilderState.lastPreviewName || '').replace(/\.(png|jpg|jpeg|svg|pdf)$/i, '') || 'cover';
+        const name = (publicationCoverEditor.state.lastPreviewName || '').replace(/\.(png|jpg|jpeg|svg|pdf)$/i, '') || 'cover';
         const filename = name + '.' + kind;
 
         // Download a display-safe SVG copy with relative image hrefs resolved to absolute URLs.
@@ -9771,9 +9771,9 @@
                 const obj = yamlObj || {};
                 // Track last saved cover (preferring output_svg, then cover_template)
                 if (obj.cover && obj.cover.output_svg) {
-                    lastSavedCoverTemplate = obj.cover.output_svg;
+                    publicationCoverEditor.savedTemplate = obj.cover.output_svg;
                 } else if (obj.cover_template) {
-                    lastSavedCoverTemplate = obj.cover_template;
+                    publicationCoverEditor.savedTemplate = obj.cover_template;
                 }
                 return obj;
             }
@@ -9812,6 +9812,8 @@
         const assn_ID = fields.assn_ID.value;
 
         try {
+            publicationCoverEditor.reset();
+
             // Load existing YAML data for this template
             let yamlData = await loadYamlData(assn_ID, templateName, selectedMdFile);
             yamlData = await ensurePublicationPropertiesAuthorDefaults(yamlData);
@@ -9822,7 +9824,7 @@
             // Also load and store the complete YAML object for saving
             fullYamlObjectForModal = await loadFullYamlObject(assn_ID, templateName, selectedMdFile);
             if (fullYamlObjectForModal && fullYamlObjectForModal.cover_template) {
-                lastSavedCoverTemplate = fullYamlObjectForModal.cover_template;
+                publicationCoverEditor.savedTemplate = fullYamlObjectForModal.cover_template;
             }
 
             if (getCurrentModeForStorage() === 'author') {
@@ -9874,7 +9876,8 @@
                 // Prevent Enter/Return from closing the modal; users must click Save explicitly
                 const dlgEl = document.getElementById('modal_dialog');
                 if (dlgEl) {
-                    dlgEl.addEventListener('keydown', (evt) => {
+                    publicationCoverEditor.bind(dlgEl);
+                    publicationCoverEditor.listen(dlgEl, 'keydown', (evt) => {
                         if (evt.key === 'Enter' && evt.target.id !== 'modal_specialDescription') {
                             evt.preventDefault();
                             evt.stopPropagation();
@@ -9889,7 +9892,7 @@
                     if (el) {
                         el.addEventListener('input', async () => {
                             await applyCoverTextFromDialog();
-                            renderCoverOverlay(coverBuilderState.background);
+                            renderCoverOverlay(publicationCoverEditor.state.background);
                             refreshCatalogSyncBadgeFromForm();
                         });
                     }
@@ -9907,6 +9910,7 @@
 
                 // Initialize form elements after modal is shown
                 setTimeout(() => {
+                    if (publicationCoverEditor.root !== dlgEl || !dlgEl.isConnected) return;
                     initializePublicationPropertiesForm(yamlData);
                     attachCoverUndoListeners();
                     refreshCatalogSyncBadgeFromForm();
@@ -10010,7 +10014,7 @@
                 heading_style: (yamlData.index && yamlData.index.heading_style) || ''
             };
             yamlData.number_sections = getCheckboxValue('modal_yamlSectionNumbering');
-            yamlData.cover_template = currentCoverTemplate || '';
+            yamlData.cover_template = publicationCoverEditor.currentTemplate || '';
 
             // Capture sectionator values NOW (before any cover dialog replaces this form)
             const _sectionHdgLabel = getElementValue('modal_sectionHdgLabel', 'Section');
@@ -10026,29 +10030,29 @@
             let svgPersistResult = null;
 
             // If the user cleared the cover, remove all cover data so it cannot come back on reopen
-            if (coverPreviewCleared && !currentCoverTemplate) {
+            if (publicationCoverEditor.previewCleared && !publicationCoverEditor.currentTemplate) {
                 yamlData.cover_enabled = false;
                 delete yamlData.cover;
                 delete yamlData.cover_template;
-                lastSavedCoverTemplate = '';
-                coverBuilderState.savedSvgUrl = '';
-                coverBuilderState.savedSvgPath = '';
-                coverBuilderState.outputRasterUrl = '';
-                coverBuilderState.outputRasterPngUrl = '';
-                coverBuilderState.outputRasterJpgUrl = '';
-                coverBuilderState.outputPath = '';
-                coverBuilderState.outputPdf = '';
-                coverBuilderState.outputPdfPath = '';
+                publicationCoverEditor.savedTemplate = '';
+                publicationCoverEditor.state.savedSvgUrl = '';
+                publicationCoverEditor.state.savedSvgPath = '';
+                publicationCoverEditor.state.outputRasterUrl = '';
+                publicationCoverEditor.state.outputRasterPngUrl = '';
+                publicationCoverEditor.state.outputRasterJpgUrl = '';
+                publicationCoverEditor.state.outputPath = '';
+                publicationCoverEditor.state.outputPdf = '';
+                publicationCoverEditor.state.outputPdfPath = '';
             }
-            if (coverBuilderState.savedSvgUrl && coverBuilderState.savedSvgPath) {
+            if (publicationCoverEditor.state.savedSvgUrl && publicationCoverEditor.state.savedSvgPath) {
                 // Already persisted this session — reuse
                 svgPersistResult = {
-                    url: coverBuilderState.savedSvgUrl,
-                    path: coverBuilderState.savedSvgPath
+                    url: publicationCoverEditor.state.savedSvgUrl,
+                    path: publicationCoverEditor.state.savedSvgPath
                 };
-            } else if (coverBuilderState.dirty) {
+            } else if (publicationCoverEditor.state.dirty) {
                 // Cover was modified — ask user: overwrite existing or save as new copy?
-                const existingUrl = currentCoverTemplate || lastSavedCoverTemplate || '';
+                const existingUrl = publicationCoverEditor.currentTemplate || publicationCoverEditor.savedTemplate || '';
                 const existingBase = existingUrl.split('?')[0].split('/').pop().replace(/_/g, ' ') || 'cover.svg';
                 const choice = await new Promise((resolve) => {
                     showDialog({
@@ -10114,15 +10118,15 @@
             // If not dirty and no prior persist, svgPersistResult stays null and
             // currentCoverTemplate keeps pointing to the original local SVG as-is.
             if (svgPersistResult && svgPersistResult.url) {
-                currentCoverTemplate = svgPersistResult.url;
+                publicationCoverEditor.currentTemplate = svgPersistResult.url;
                 // Ensure the YAML and status bar reflect the newly saved cover (not the prior template)
-                yamlData.cover_template = currentCoverTemplate;
+                yamlData.cover_template = publicationCoverEditor.currentTemplate;
                 fullYamlObjectForModal.cover_template = svgPersistResult.url;
-                lastSavedCoverTemplate = svgPersistResult.url;
+                publicationCoverEditor.savedTemplate = svgPersistResult.url;
                 updateCoverTemplateStatusLabel();
             }
 
-            const hasElements = Array.isArray(coverBuilderState.elements) && coverBuilderState.elements.length > 0;
+            const hasElements = Array.isArray(publicationCoverEditor.state.elements) && publicationCoverEditor.state.elements.length > 0;
             const relativizePhotoPath = (href) => {
                 if (!href) return '';
                 try {
@@ -10173,7 +10177,7 @@
             // Always update cover.template / cover.template_source when any template is selected,
             // even if the cover hasn't been edited (dirty=false). Without this, re-opening the
             // dialog finds the stale cover.output_svg and displays the old cover.
-            const activeTpl = currentCoverTemplate || svgPersistResult?.url || '';
+            const activeTpl = publicationCoverEditor.currentTemplate || svgPersistResult?.url || '';
             if (activeTpl) {
                 if (!yamlData.cover) yamlData.cover = {};
                 const oldTpl = (yamlData.cover.output_svg || yamlData.cover_template || '').split('?')[0];
@@ -10184,13 +10188,13 @@
 
                 // Persist the actual template URL/path so re-open always loads this exact file
                 yamlData.cover.output_svg = activeTpl;
-                lastSavedCoverTemplate = activeTpl;
+                publicationCoverEditor.savedTemplate = activeTpl;
 
                 // Template changed without composing a new cover: scrub stale prior asset paths
                 // and derive sibling assets from the selected template base.
                 const activeTplBase = activeTpl.split('?')[0];
                 const templateChanged = !!activeTplBase && oldTpl !== activeTplBase;
-                if (templateChanged && !svgPersistResult && !coverBuilderState.outputRasterUrl && !coverBuilderState.outputPath) {
+                if (templateChanged && !svgPersistResult && !publicationCoverEditor.state.outputRasterUrl && !publicationCoverEditor.state.outputPath) {
                     delete yamlData.cover.output_path;
                     delete yamlData.cover.output_jpeg;
                     delete yamlData.cover.output_jpg;
@@ -10203,12 +10207,12 @@
                 }
             }
 
-            if (coverBuilderState.outputRasterUrl || svgPersistResult || hasElements || coverBuilderState.photoHref || coverBuilderState.photoLocalPath) {
+            if (publicationCoverEditor.state.outputRasterUrl || svgPersistResult || hasElements || publicationCoverEditor.state.photoHref || publicationCoverEditor.state.photoLocalPath) {
                 // Persist composed assets for this document
-                if (coverBuilderState.outputPath) {
-                    yamlData.cover.output_path = coverBuilderState.outputPath || yamlData.cover.output_path || '';
+                if (publicationCoverEditor.state.outputPath) {
+                    yamlData.cover.output_path = publicationCoverEditor.state.outputPath || yamlData.cover.output_path || '';
                 }
-                const cleanRasterUrl = stripDataImageUrl(coverBuilderState.outputRasterUrl);
+                const cleanRasterUrl = stripDataImageUrl(publicationCoverEditor.state.outputRasterUrl);
                 if (cleanRasterUrl) {
                     yamlData.cover.output_png = cleanRasterUrl;
                 }
@@ -10225,21 +10229,21 @@
                     const rel = isAuthor ? `templates/${pub}/images-md/${base}` : `${pub}/images-md/${base}`;
                     return rel;
                 };
-                const photoPathRaw = normalizePossiblyEncodedPath(coverBuilderState.photoLocalPath || coverBuilderState.photoHref || '');
+                const photoPathRaw = normalizePossiblyEncodedPath(publicationCoverEditor.state.photoLocalPath || publicationCoverEditor.state.photoHref || '');
                 const photoPathRel = stripDataImageUrl(normalizePossiblyEncodedPath(relativizePhotoPath(ensureDocLocalPhotoPath(photoPathRaw))));
                 if (photoPathRel) {
                     yamlData.cover.photo_path = photoPathRel;
                 }
-                const cleanPhotoHref = stripDataImageUrl(normalizePossiblyEncodedPath(coverBuilderState.photoHref));
+                const cleanPhotoHref = stripDataImageUrl(normalizePossiblyEncodedPath(publicationCoverEditor.state.photoHref));
                 if (cleanPhotoHref) {
                     yamlData.cover.photo_href = cleanPhotoHref; // backward compat
                 }
-                const cleanPhotoLocalPath = stripDataImageUrl(normalizePossiblyEncodedPath(coverBuilderState.photoLocalPath));
+                const cleanPhotoLocalPath = stripDataImageUrl(normalizePossiblyEncodedPath(publicationCoverEditor.state.photoLocalPath));
                 if (cleanPhotoLocalPath) {
                     yamlData.cover.photo_local_path = cleanPhotoLocalPath; // backward compat
                 }
-                if (coverBuilderState.photoId) {
-                    yamlData.cover.photo_id = coverBuilderState.photoId;
+                if (publicationCoverEditor.state.photoId) {
+                    yamlData.cover.photo_id = publicationCoverEditor.state.photoId;
                 }
             }
 
@@ -10325,15 +10329,15 @@
             // Keep in-memory YAML in sync so reopening the modal shows the saved cover/template
             fullYamlObjectForModal = yamlData;
             const savedTpl = (yamlData.cover && (yamlData.cover.output_svg || yamlData.cover.template || yamlData.cover.template_source)) ||
-                yamlData.cover_template || currentCoverTemplate || '';
+                yamlData.cover_template || publicationCoverEditor.currentTemplate || '';
             if (savedTpl) {
-                currentCoverTemplate = savedTpl;
-                lastSavedCoverTemplate = savedTpl;
+                publicationCoverEditor.currentTemplate = savedTpl;
+                publicationCoverEditor.savedTemplate = savedTpl;
             }
             if (yamlData.cover) {
                 // Do not reload embedded bitmap data; rely on saved path if present
-                coverBuilderState.outputRasterUrl = '';
-                coverBuilderState.outputPath = yamlData.cover.output_path || coverBuilderState.outputPath;
+                publicationCoverEditor.state.outputRasterUrl = '';
+                publicationCoverEditor.state.outputPath = yamlData.cover.output_path || publicationCoverEditor.state.outputPath;
             }
 
             // Keep global publication metadata fields in sync for expression evaluation contexts
@@ -10363,93 +10367,49 @@
         }
     }
 
-    // Track selected cover template and builder state for the modal session
-    let currentCoverTemplate = '';
-    let lastSavedCoverTemplate = '';
-    let coverPreviewCleared = false;
-    let coverElementListCollapsed = false; // start expanded so elements are visible
-    let coverAspectLocked = true;
-    let coverHistory = [];
-    let coverHistoryIndex = -1;
-    let coverTemplateSource = null; // shared | author | user
-    let coverColorsAdjusted = false;
-    let coverHueAdjusted = false;
-    let coverSeededFromSvg = false;
-    let coverBuilderState = {
-        outputRasterUrl: '',
-        outputRasterPngUrl: '',
-        outputRasterJpgUrl: '',
-        outputPath: '',
-        outputPdf: '',
-        outputPdfPath: '',
-        elements: [],
-        selectedIds: [],
-        aspectLocked: true,
-        seededFromSvg: false,
-        colorMode: 'fill',
-        photoHref: '',
-        photoLocalPath: '',
-        photoId: '',
-        photoSwapCache: null,
-        exportFormat: 'jpeg-high',
-        exportQuality: null,
-        previewZoom: 1,
-        lastPreviewUrl: '',
-        lastPreviewName: '',
-        authorOmitBylinePermission: false,
-        dirty: false // true only when the cover has been modified in this session
-    };
-    let coverAccentApplyTimer = null;
+    function handleCoverEditorKeydown(evt) {
+        if (!publicationCoverEditor.root?.contains(evt.target)) return;
+        const tag = (evt.target && evt.target.tagName || '').toLowerCase();
+        if (tag === 'input' || tag === 'textarea' || tag === 'select' || evt.target?.isContentEditable) return;
+        const keyRaw = (evt.key || evt.code || evt.keyCode || '').toString();
+        const key = keyRaw.toLowerCase();
+        const keyCode = evt.keyCode;
 
-    // Global key handler (capture) to keep undo/redo/save from falling through when cover modal is open
-    if (!window._coverGlobalKeyHandler) {
-        window._coverGlobalKeyHandler = function(evt) {
-            const modalOpen = !!document.getElementById('modal_dialog');
-            if (!modalOpen) return;
-            const tag = (evt.target && evt.target.tagName || '').toLowerCase();
-            if (tag === 'input' || tag === 'textarea' || tag === 'select' || evt.target?.isContentEditable) return;
-            const keyRaw = (evt.key || evt.code || evt.keyCode || '').toString();
-            const key = keyRaw.toLowerCase();
-            const keyCode = evt.keyCode;
-
-            // Delete/backspace should always delete the selected element when modal is open (keep Backspace for Windows users)
-            if (key === 'delete' || key === 'backspace' || keyCode === 46 || keyCode === 8) {
-                const primaryId = Array.isArray(coverBuilderState.selectedIds) && coverBuilderState.selectedIds.length ? coverBuilderState.selectedIds[0] : coverBuilderState.selectedId;
-                if (primaryId) {
-                    evt.preventDefault();
-                    evt.stopPropagation();
-                    evt.stopImmediatePropagation();
-                    handleCoverDeleteClick(evt, primaryId);
-                }
-                return;
-            }
-
-            const isMac = navigator.platform && navigator.platform.toLowerCase().includes('mac');
-            const mod = isMac ? evt.metaKey : evt.ctrlKey;
-            if (!mod) return;
-            const isRedo = (key === 'z' && evt.shiftKey) || key === 'y';
-
-            if (key === 's') {
+        // Delete/backspace should work without a modifier key.
+        if (key === 'delete' || key === 'backspace' || keyCode === 46 || keyCode === 8) {
+            const primaryId = Array.isArray(publicationCoverEditor.state.selectedIds) && publicationCoverEditor.state.selectedIds.length ? publicationCoverEditor.state.selectedIds[0] : publicationCoverEditor.state.selectedId;
+            if (primaryId) {
                 evt.preventDefault();
                 evt.stopPropagation();
                 evt.stopImmediatePropagation();
-                return;
+                handleCoverDeleteClick(evt, primaryId);
             }
+            return;
+        }
 
-            if (key === 'z' || isRedo) {
-                evt.preventDefault();
-                evt.stopPropagation();
-                evt.stopImmediatePropagation();
-                ensureCoverHistoryInitialized();
-                if (isRedo) {
-                    redoCoverChange();
-                } else {
-                    undoCoverChange();
-                }
+        const isMac = navigator.platform && navigator.platform.toLowerCase().includes('mac');
+        const mod = isMac ? evt.metaKey : evt.ctrlKey;
+        if (!mod) return;
+        const isRedo = (key === 'z' && evt.shiftKey) || key === 'y';
+
+        if (key === 's') {
+            evt.preventDefault();
+            evt.stopPropagation();
+            evt.stopImmediatePropagation();
+            return;
+        }
+
+        if (key === 'z' || isRedo) {
+            evt.preventDefault();
+            evt.stopPropagation();
+            evt.stopImmediatePropagation();
+            ensureCoverHistoryInitialized();
+            if (isRedo) {
+                redoCoverChange();
+            } else {
+                undoCoverChange();
             }
-        };
-        window.addEventListener('keydown', window._coverGlobalKeyHandler, true);
-        document.addEventListener('keydown', window._coverGlobalKeyHandler, true);
+        }
     }
 
     function normalizeCoverElements(elements) {
@@ -10578,73 +10538,28 @@
     }
 
     function resetCoverHistory() {
-        coverHistory = [];
-        coverHistoryIndex = -1;
+        publicationCoverEditor.resetHistory();
     }
 
     function ensureCoverHistoryInitialized() {
-        if (coverHistory.length === 0) {
+        if (publicationCoverEditor.history.length === 0) {
             pushCoverHistory();
         }
     }
 
     function captureCoverState() {
-        return {
-            elements: JSON.parse(JSON.stringify(coverBuilderState.elements || [])),
-            selectedIds: Array.isArray(coverBuilderState.selectedIds) ? [...coverBuilderState.selectedIds] : [],
-            selectedId: coverBuilderState.selectedId || '',
-            background: coverBuilderState.background || null,
-            aspectLocked: coverAspectLocked,
-            currentCoverTemplate,
-            lastSavedCoverTemplate,
-            colorMode: coverBuilderState.colorMode || 'fill'
-        };
-    }
-
-    function coverStatesEqual(a, b) {
-        if (!a || !b) return false;
-        return JSON.stringify(a) === JSON.stringify(b);
+        return publicationCoverEditor.captureState();
     }
 
     function pushCoverHistory() {
-        coverBuilderState.dirty = true; // any history push means the user made a change
-        const snap = captureCoverState();
-        // Drop redo stack beyond current index
-        if (coverHistoryIndex < coverHistory.length - 1) {
-            coverHistory = coverHistory.slice(0, coverHistoryIndex + 1);
-        }
-        const last = coverHistory[coverHistory.length - 1];
-        if (last && coverStatesEqual(last, snap)) {
-            // Skip duplicate consecutive snapshots
-            coverHistoryIndex = coverHistory.length - 1;
-            return;
-        }
-        coverHistory.push(snap);
-        // Limit history to 50 entries
-        if (coverHistory.length > 50) {
-            coverHistory.shift();
-        }
-        coverHistoryIndex = coverHistory.length - 1;
+        publicationCoverEditor.pushHistory();
     }
 
     function restoreCoverState(targetIndex) {
-        if (targetIndex < 0 || targetIndex >= coverHistory.length) return;
-        coverHistoryIndex = targetIndex;
-        const snap = coverHistory[coverHistoryIndex];
-        coverBuilderState.elements = normalizeCoverElements(JSON.parse(JSON.stringify(snap.elements || [])));
-        coverBuilderState.selectedIds = snap.selectedIds || [];
-        coverBuilderState.selectedId = snap.selectedId || (snap.selectedIds ? snap.selectedIds[0] : '');
-        coverBuilderState.background = snap.background || coverBuilderState.background || null;
-        coverBuilderState.colorMode = snap.colorMode || 'fill';
-        coverAspectLocked = !!snap.aspectLocked;
-        coverBuilderState.aspectLocked = coverAspectLocked;
-        currentCoverTemplate = snap.currentCoverTemplate || currentCoverTemplate;
-        lastSavedCoverTemplate = snap.lastSavedCoverTemplate || lastSavedCoverTemplate;
-        // dirty = true if not at the initial snapshot (index 0 = loaded state, no user edits)
-        coverBuilderState.dirty = (coverHistoryIndex > 0);
+        if (!publicationCoverEditor.restoreState(targetIndex, normalizeCoverElements)) return;
         renderCoverElementList();
-        if (coverBuilderState.background) {
-            renderCoverOverlay(coverBuilderState.background);
+        if (publicationCoverEditor.state.background) {
+            renderCoverOverlay(publicationCoverEditor.state.background);
         }
         updateCoverColorModeUI();
         updateAspectLockUI();
@@ -10652,86 +10567,22 @@
 
     function undoCoverChange() {
         ensureCoverHistoryInitialized();
-        if (coverHistoryIndex > 0) {
-            restoreCoverState(coverHistoryIndex - 1);
+        if (publicationCoverEditor.historyIndex > 0) {
+            restoreCoverState(publicationCoverEditor.historyIndex - 1);
         }
     }
 
     function redoCoverChange() {
         ensureCoverHistoryInitialized();
-        if (coverHistoryIndex < coverHistory.length - 1) {
-            restoreCoverState(coverHistoryIndex + 1);
+        if (publicationCoverEditor.historyIndex < publicationCoverEditor.history.length - 1) {
+            restoreCoverState(publicationCoverEditor.historyIndex + 1);
         }
     }
 
     function attachCoverUndoListeners() {
-        const dlg = document.getElementById('modal_dialog');
+        const dlg = publicationCoverEditor.root;
         if (!dlg) return;
-        const coverKeyHandler = (evt) => {
-            if (!document.getElementById('modal_dialog')) return; // only when modal open
-            const tag = (evt.target && evt.target.tagName || '').toLowerCase();
-            if (tag === 'input' || tag === 'textarea' || tag === 'select' || evt.target?.isContentEditable) return;
-            const isMac = navigator.platform && navigator.platform.toLowerCase().includes('mac');
-            const mod = isMac ? evt.metaKey : evt.ctrlKey;
-            const keyRaw = (evt.key || evt.code || evt.keyCode || '').toString();
-            const key = keyRaw.toLowerCase();
-            const isRedo = (key === 'z' && evt.shiftKey) || key === 'y';
-            // Delete/backspace should work without modifier
-            if (key === 'delete' || key === 'backspace') {
-                const primaryId = Array.isArray(coverBuilderState.selectedIds) && coverBuilderState.selectedIds.length ? coverBuilderState.selectedIds[0] : coverBuilderState.selectedId;
-                if (primaryId) {
-                    if (window?.HOA_CONFIG?.debug) console.debug('cover delete key pressed', {
-                        primaryId
-                    });
-                    evt.preventDefault();
-                    evt.stopPropagation();
-                    evt.stopImmediatePropagation();
-                    handleCoverDeleteClick(evt, primaryId);
-                }
-                return;
-            }
-
-            if (!mod) return;
-            if (key === 'z' || isRedo) {
-                evt.preventDefault();
-                evt.stopPropagation();
-                evt.stopImmediatePropagation();
-                ensureCoverHistoryInitialized();
-                if (isRedo) {
-                    redoCoverChange();
-                } else {
-                    undoCoverChange();
-                }
-            }
-            if (key === 's') {
-                // Prevent browser save dialog when focused in cover builder
-                evt.preventDefault();
-                evt.stopPropagation();
-                evt.stopImmediatePropagation();
-            }
-        };
-
-        dlg.addEventListener('keydown', coverKeyHandler, true);
-        if (!window._coverKeyListener) {
-            window._coverKeyListener = (evt) => coverKeyHandler(evt);
-            window.addEventListener('keydown', window._coverKeyListener, true);
-        }
-        if (!window._coverKeyDocListener) {
-            window._coverKeyDocListener = (evt) => coverKeyHandler(evt);
-            document.addEventListener('keydown', window._coverKeyDocListener, true);
-        }
-
-        // Delete selected element with Delete key (avoid interfering with text inputs)
-        dlg.addEventListener('keydown', (evt) => {
-            const tag = (evt.target && evt.target.tagName || '').toLowerCase();
-            if (tag === 'input' || tag === 'textarea' || tag === 'select' || evt.target?.isContentEditable) return;
-            if (evt.key === 'Delete' || evt.key === 'Backspace') {
-                const primaryId = Array.isArray(coverBuilderState.selectedIds) && coverBuilderState.selectedIds.length ? coverBuilderState.selectedIds[0] : coverBuilderState.selectedId;
-                if (primaryId) {
-                    handleCoverDeleteClick(evt, primaryId);
-                }
-            }
-        }, true);
+        publicationCoverEditor.listen(window, 'keydown', handleCoverEditorKeydown, true);
     }
 
     /**
@@ -11508,20 +11359,20 @@
         // Cover template (stored separately, not a simple text field). Use last saved as fallback.
         // Prefer edited SVG if present, then template path. Never prefer output PNG (proof only).
         const reconstructedTpl = coverUrlFromMeta(yamlData.cover || {});
-        currentCoverTemplate = (
+        publicationCoverEditor.currentTemplate = (
             (yamlData.cover && yamlData.cover.output_svg) ||
             yamlData.cover_output_svg ||
             yamlData.cover_template ||
             reconstructedTpl ||
             (fullYamlObjectForModal && fullYamlObjectForModal.cover && fullYamlObjectForModal.cover.output_svg) ||
             (fullYamlObjectForModal && fullYamlObjectForModal.cover_template) ||
-            lastSavedCoverTemplate ||
-            (coverBuilderState.savedSvgUrl || '')
+            publicationCoverEditor.savedTemplate ||
+            (publicationCoverEditor.state.savedSvgUrl || '')
         ).trim();
-        if (!lastSavedCoverTemplate && currentCoverTemplate) {
-            lastSavedCoverTemplate = currentCoverTemplate;
+        if (!publicationCoverEditor.savedTemplate && publicationCoverEditor.currentTemplate) {
+            publicationCoverEditor.savedTemplate = publicationCoverEditor.currentTemplate;
         }
-        coverPreviewCleared = false;
+        publicationCoverEditor.previewCleared = false;
 
         // Cover builder state (if present in YAML)
         const fileUtilsUrl = window.fileUtilsUrl || "<?php echo $url_path_file_utils; ?>";
@@ -11564,43 +11415,43 @@
             return val;
         };
 
-        coverAssetExistenceCache.clear();
+        publicationCoverEditor.assetExistenceCache.clear();
 
         if (fullYamlObjectForModal && fullYamlObjectForModal.cover) {
-            coverBuilderState.outputRasterUrl = fullYamlObjectForModal.cover.output_png || fullYamlObjectForModal.cover.output_jpg || '';
-            coverBuilderState.outputRasterPngUrl = fullYamlObjectForModal.cover.output_png || '';
-            coverBuilderState.outputRasterJpgUrl = fullYamlObjectForModal.cover.output_jpg || fullYamlObjectForModal.cover.output_jpeg || '';
-            coverBuilderState.outputPath = fullYamlObjectForModal.cover.output_path || '';
-            coverBuilderState.outputPdf = fullYamlObjectForModal.cover.output_pdf || '';
-            coverBuilderState.outputPdfPath = fullYamlObjectForModal.cover.output_pdf_path || '';
+            publicationCoverEditor.state.outputRasterUrl = fullYamlObjectForModal.cover.output_png || fullYamlObjectForModal.cover.output_jpg || '';
+            publicationCoverEditor.state.outputRasterPngUrl = fullYamlObjectForModal.cover.output_png || '';
+            publicationCoverEditor.state.outputRasterJpgUrl = fullYamlObjectForModal.cover.output_jpg || fullYamlObjectForModal.cover.output_jpeg || '';
+            publicationCoverEditor.state.outputPath = fullYamlObjectForModal.cover.output_path || '';
+            publicationCoverEditor.state.outputPdf = fullYamlObjectForModal.cover.output_pdf || '';
+            publicationCoverEditor.state.outputPdfPath = fullYamlObjectForModal.cover.output_pdf_path || '';
             const storedPath = normalizePossiblyEncodedPath(fullYamlObjectForModal.cover.photo_path || fullYamlObjectForModal.cover.photo_local_path || '');
             const storedHref = normalizePossiblyEncodedPath(fullYamlObjectForModal.cover.photo_href || '');
-            coverBuilderState.photoLocalPath = storedPath || '';
+            publicationCoverEditor.state.photoLocalPath = storedPath || '';
             // Prefer doc-local served URL when a path exists; otherwise fall back to stored href
             const docLocalHref = storedPath ? buildServedPhotoUrl(storedPath) : '';
-            coverBuilderState.photoHref = docLocalHref || storedHref;
-            coverBuilderState.photoId = fullYamlObjectForModal.cover.photo_id || '';
-            coverBuilderState.exportFormat = fullYamlObjectForModal.cover.export_format || coverBuilderState.exportFormat || 'jpeg-high';
-            coverBuilderState.exportQuality = fullYamlObjectForModal.cover.export_quality || getExportQualityForFormat(coverBuilderState.exportFormat);
-            coverBuilderState.authorOmitBylinePermission = !!(fullYamlObjectForModal.cover.author_omit_byline_permission || fullYamlObjectForModal.author_omit_byline_permission);
-            coverBuilderState.savedSvgUrl = fullYamlObjectForModal.cover.output_svg || coverBuilderState.savedSvgUrl;
-            coverBuilderState.savedSvgPath = fullYamlObjectForModal.cover.output_svg_path || coverBuilderState.savedSvgPath;
+            publicationCoverEditor.state.photoHref = docLocalHref || storedHref;
+            publicationCoverEditor.state.photoId = fullYamlObjectForModal.cover.photo_id || '';
+            publicationCoverEditor.state.exportFormat = fullYamlObjectForModal.cover.export_format || publicationCoverEditor.state.exportFormat || 'jpeg-high';
+            publicationCoverEditor.state.exportQuality = fullYamlObjectForModal.cover.export_quality || getExportQualityForFormat(publicationCoverEditor.state.exportFormat);
+            publicationCoverEditor.state.authorOmitBylinePermission = !!(fullYamlObjectForModal.cover.author_omit_byline_permission || fullYamlObjectForModal.author_omit_byline_permission);
+            publicationCoverEditor.state.savedSvgUrl = fullYamlObjectForModal.cover.output_svg || publicationCoverEditor.state.savedSvgUrl;
+            publicationCoverEditor.state.savedSvgPath = fullYamlObjectForModal.cover.output_svg_path || publicationCoverEditor.state.savedSvgPath;
 
             // If a raster/PDF output family doesn't match the currently saved SVG family,
             // treat it as stale and ignore it. This prevents old cover-example-1.png
             // values from resurfacing when the selected template is cover-example-2.svg.
-            const currentSvgStem = coverAssetStem(coverBuilderState.savedSvgUrl || coverBuilderState.savedSvgPath);
+            const currentSvgStem = coverAssetStem(publicationCoverEditor.state.savedSvgUrl || publicationCoverEditor.state.savedSvgPath);
             if (currentSvgStem) {
-                if (coverBuilderState.outputRasterUrl && coverAssetStem(coverBuilderState.outputRasterUrl) !== currentSvgStem) {
-                    coverBuilderState.outputRasterUrl = '';
-                    coverBuilderState.outputRasterPngUrl = '';
-                    coverBuilderState.outputRasterJpgUrl = '';
+                if (publicationCoverEditor.state.outputRasterUrl && coverAssetStem(publicationCoverEditor.state.outputRasterUrl) !== currentSvgStem) {
+                    publicationCoverEditor.state.outputRasterUrl = '';
+                    publicationCoverEditor.state.outputRasterPngUrl = '';
+                    publicationCoverEditor.state.outputRasterJpgUrl = '';
                 }
-                if (coverBuilderState.outputPath && coverAssetStem(coverBuilderState.outputPath) !== currentSvgStem) {
-                    coverBuilderState.outputPath = '';
+                if (publicationCoverEditor.state.outputPath && coverAssetStem(publicationCoverEditor.state.outputPath) !== currentSvgStem) {
+                    publicationCoverEditor.state.outputPath = '';
                 }
-                if (coverBuilderState.outputPdf && coverAssetStem(coverBuilderState.outputPdf) !== currentSvgStem) {
-                    coverBuilderState.outputPdf = '';
+                if (publicationCoverEditor.state.outputPdf && coverAssetStem(publicationCoverEditor.state.outputPdf) !== currentSvgStem) {
+                    publicationCoverEditor.state.outputPdf = '';
                 }
             }
             // If sibling PDF/JPG exist but weren't stored in YAML, derive them from the SVG URL/path
@@ -11641,39 +11492,39 @@
                     return served;
                 }
             };
-            if (!coverBuilderState.outputPdf && (coverBuilderState.savedSvgUrl || coverBuilderState.savedSvgPath)) {
-                coverBuilderState.outputPdf = deriveSiblingAsset(coverBuilderState.savedSvgUrl || coverBuilderState.savedSvgPath, 'pdf');
+            if (!publicationCoverEditor.state.outputPdf && (publicationCoverEditor.state.savedSvgUrl || publicationCoverEditor.state.savedSvgPath)) {
+                publicationCoverEditor.state.outputPdf = deriveSiblingAsset(publicationCoverEditor.state.savedSvgUrl || publicationCoverEditor.state.savedSvgPath, 'pdf');
             }
-            if (!coverBuilderState.outputRasterUrl && (coverBuilderState.savedSvgUrl || coverBuilderState.savedSvgPath)) {
-                const derivedJpg = deriveSiblingAsset(coverBuilderState.savedSvgUrl || coverBuilderState.savedSvgPath, 'jpg');
-                coverBuilderState.outputRasterUrl = derivedJpg;
-                coverBuilderState.outputRasterJpgUrl = derivedJpg;
+            if (!publicationCoverEditor.state.outputRasterUrl && (publicationCoverEditor.state.savedSvgUrl || publicationCoverEditor.state.savedSvgPath)) {
+                const derivedJpg = deriveSiblingAsset(publicationCoverEditor.state.savedSvgUrl || publicationCoverEditor.state.savedSvgPath, 'jpg');
+                publicationCoverEditor.state.outputRasterUrl = derivedJpg;
+                publicationCoverEditor.state.outputRasterJpgUrl = derivedJpg;
             }
         } else {
-            coverBuilderState.outputRasterUrl = '';
-            coverBuilderState.outputRasterPngUrl = '';
-            coverBuilderState.outputRasterJpgUrl = '';
-            coverBuilderState.outputPath = '';
-            coverBuilderState.outputPdf = '';
-            coverBuilderState.outputPdfPath = '';
-            coverBuilderState.photoHref = '';
-            coverBuilderState.photoLocalPath = '';
-            coverBuilderState.photoId = '';
-            coverBuilderState.exportFormat = coverBuilderState.exportFormat || 'jpeg-high';
-            coverBuilderState.exportQuality = getExportQualityForFormat(coverBuilderState.exportFormat);
-            coverBuilderState.authorOmitBylinePermission = false;
-            coverBuilderState.savedSvgUrl = '';
-            coverBuilderState.savedSvgPath = '';
+            publicationCoverEditor.state.outputRasterUrl = '';
+            publicationCoverEditor.state.outputRasterPngUrl = '';
+            publicationCoverEditor.state.outputRasterJpgUrl = '';
+            publicationCoverEditor.state.outputPath = '';
+            publicationCoverEditor.state.outputPdf = '';
+            publicationCoverEditor.state.outputPdfPath = '';
+            publicationCoverEditor.state.photoHref = '';
+            publicationCoverEditor.state.photoLocalPath = '';
+            publicationCoverEditor.state.photoId = '';
+            publicationCoverEditor.state.exportFormat = publicationCoverEditor.state.exportFormat || 'jpeg-high';
+            publicationCoverEditor.state.exportQuality = getExportQualityForFormat(publicationCoverEditor.state.exportFormat);
+            publicationCoverEditor.state.authorOmitBylinePermission = false;
+            publicationCoverEditor.state.savedSvgUrl = '';
+            publicationCoverEditor.state.savedSvgPath = '';
         }
 
         // Pre-cache normalized cover asset URLs so buttons enable immediately on open
-        [coverBuilderState.savedSvgUrl, coverBuilderState.outputRasterUrl, coverBuilderState.outputRasterPngUrl, coverBuilderState.outputRasterJpgUrl, coverBuilderState.outputPdf]
+        [publicationCoverEditor.state.savedSvgUrl, publicationCoverEditor.state.outputRasterUrl, publicationCoverEditor.state.outputRasterPngUrl, publicationCoverEditor.state.outputRasterJpgUrl, publicationCoverEditor.state.outputPdf]
         .map(normalizeCoverAssetUrl)
             .forEach((u) => rememberCoverAssetExistence(u, !!u));
 
         // If we have a doc-local photo, rebind background to it to avoid fallback to cover_templates
-        const docLocalPhotoHref = coverBuilderState.photoHref || (coverBuilderState.photoLocalPath ? buildServedPhotoUrl(coverBuilderState.photoLocalPath) : '');
-        if (docLocalPhotoHref && coverBuilderState.background && coverBuilderState.background.dataUrl) {
+        const docLocalPhotoHref = publicationCoverEditor.state.photoHref || (publicationCoverEditor.state.photoLocalPath ? buildServedPhotoUrl(publicationCoverEditor.state.photoLocalPath) : '');
+        if (docLocalPhotoHref && publicationCoverEditor.state.background && publicationCoverEditor.state.background.dataUrl) {
             coverRebuildBackgroundSvg(docLocalPhotoHref, null, 'reload-doc-local-photo');
         }
 
@@ -11681,16 +11532,16 @@
         validateCoverDownloadSources();
 
         // Sync export format dropdown with state
-        const exportSel = document.getElementById('coverExportFormatSelect');
+        const exportSel = publicationCoverEditor.element('coverExportFormatSelect');
         if (exportSel) {
-            exportSel.value = coverBuilderState.exportFormat || 'jpeg-high';
+            exportSel.value = publicationCoverEditor.state.exportFormat || 'jpeg-high';
         }
         const omitChk = document.getElementById('modal_authorOmitBylinePermission');
-        if (omitChk) omitChk.checked = !!coverBuilderState.authorOmitBylinePermission;
+        if (omitChk) omitChk.checked = !!publicationCoverEditor.state.authorOmitBylinePermission;
         updateBylinePermissionVisibility();
         // If permission is granted, default-hide the byline element in the list view
-        if (coverBuilderState.authorOmitBylinePermission && Array.isArray(coverBuilderState.elements)) {
-            const bylineEl = coverBuilderState.elements.find(e => (e.id || '').toLowerCase() === 'byline');
+        if (publicationCoverEditor.state.authorOmitBylinePermission && Array.isArray(publicationCoverEditor.state.elements)) {
+            const bylineEl = publicationCoverEditor.state.elements.find(e => (e.id || '').toLowerCase() === 'byline');
             if (bylineEl) {
                 bylineEl.visible = false;
             }
@@ -11701,7 +11552,7 @@
 
         // Seed undo/redo history for cover builder after template load
         ensureCoverHistoryInitialized();
-        coverBuilderState.dirty = false; // initial history seed is not a user edit
+        publicationCoverEditor.state.dirty = false; // initial history seed is not a user edit
 
         // Refresh accent swatches after fields are set (accent input is already
         // assigned above, so this will render the correct palette immediately)
@@ -11716,7 +11567,7 @@
         // Reapply saved cover text (including Byline) to overlays after fields are populated
         try {
             applyCoverTextFromDialog().then(() => {
-                renderCoverOverlay(coverBuilderState.background);
+                renderCoverOverlay(publicationCoverEditor.state.background);
             });
         } catch (e) {
             console.warn('cover text reapply failed', e);
@@ -11787,7 +11638,7 @@
         // Final refresh after all state is seeded: preview and download buttons
         (async () => {
             try {
-                coverAssetExistenceCache.clear();
+                publicationCoverEditor.assetExistenceCache.clear();
                 await refreshCoverAssetsFromFolder();
                 await updateCoverTemplatePreview();
                 updateCoverTemplateStatusLabel();
@@ -12042,7 +11893,7 @@
     // Re-hue only style-driven colors on non-text elements to the accent hue, preserving shade relationships
     function applyAccentHueRemapToStyledElements(accentHex, opts = {}) {
         const baseNorm = normalizeHexColor(accentHex) || cssColorToHex(accentHex) || ACCENT_DEFAULT;
-        if (!baseNorm || !Array.isArray(coverBuilderState?.elements)) return false;
+        if (!baseNorm || !Array.isArray(publicationCoverEditor.state?.elements)) return false;
         let changed = false;
         const remapColor = (val) => {
             const norm = normalizeHexColor(val) || cssColorToHex(val);
@@ -12050,7 +11901,7 @@
             if (isNeutralHex(norm)) return val;
             return remapToAccentHue(norm, baseNorm, opts);
         };
-        coverBuilderState.elements.forEach(el => {
+        publicationCoverEditor.state.elements.forEach(el => {
             if (!el) return;
             const isShape = el.type === 'shape' || el.type === 'clip';
             if (!isShape) return; // leave text unchanged
@@ -12153,9 +12004,8 @@
     }
 
     function scheduleAccentCoverReapply() {
-        if (!currentCoverTemplate && !coverBuilderState.background) return;
-        if (coverAccentApplyTimer) clearTimeout(coverAccentApplyTimer);
-        coverAccentApplyTimer = setTimeout(() => {
+        if (!publicationCoverEditor.currentTemplate && !publicationCoverEditor.state.background) return;
+        publicationCoverEditor.scheduleAccentUpdate(() => {
             applyAccentToActiveCover(true);
         }, 120);
     }
@@ -12163,20 +12013,20 @@
     async function applyAccentToActiveCover(forceBgReload = true) {
         const accentHex = getElementValue('modal_accentColor') || ACCENT_DEFAULT;
         if (!accentHex) return;
-        if (!currentCoverTemplate && !coverBuilderState.background) return;
+        if (!publicationCoverEditor.currentTemplate && !publicationCoverEditor.state.background) return;
 
         // Determine template source; default to shared when unknown so shared/global recoloring applies
-        const tplInfo = parseCoverTemplateLocation(currentCoverTemplate || '');
-        if (!coverTemplateSource && tplInfo?.source) coverTemplateSource = tplInfo.source;
-        const isUserTemplate = coverTemplateSource === 'user';
+        const tplInfo = parseCoverTemplateLocation(publicationCoverEditor.currentTemplate || '');
+        if (!publicationCoverEditor.templateSource && tplInfo?.source) publicationCoverEditor.templateSource = tplInfo.source;
+        const isUserTemplate = publicationCoverEditor.templateSource === 'user';
 
-        coverColorsAdjusted = false;
-        coverHueAdjusted = false;
+        publicationCoverEditor.colorsAdjusted = false;
+        publicationCoverEditor.hueAdjusted = false;
 
-        if (forceBgReload && currentCoverTemplate) {
+        if (forceBgReload && publicationCoverEditor.currentTemplate) {
             try {
-                const bg = await loadCoverTemplateBackground(currentCoverTemplate, accentHex);
-                if (bg) coverBuilderState.background = bg;
+                const bg = await loadCoverTemplateBackground(publicationCoverEditor.currentTemplate, accentHex);
+                if (bg) publicationCoverEditor.state.background = bg;
             } catch (err) {
                 console.warn('cover accent background reload failed', err);
             }
@@ -12189,10 +12039,10 @@
                 console.warn('cover accent palette apply failed', err);
             }
             const hueChanged = applyAccentHueRemapToStyledElements(accentHex);
-            if (hueChanged) coverHueAdjusted = true;
+            if (hueChanged) publicationCoverEditor.hueAdjusted = true;
         }
 
-        renderCoverOverlay(coverBuilderState.background);
+        renderCoverOverlay(publicationCoverEditor.state.background);
         renderCoverElementList();
     }
 
@@ -12502,7 +12352,7 @@
                 return;
             }
         });
-        const isSharedTemplate = (typeof coverTemplateSource === 'string' && coverTemplateSource.toLowerCase() === 'shared');
+        const isSharedTemplate = (typeof publicationCoverEditor.templateSource === 'string' && publicationCoverEditor.templateSource.toLowerCase() === 'shared');
         // Only resort z-order for non-shared templates; for shared (global) templates keep traversal order
         if (!isSharedTemplate) {
             elems.sort((a, b) => (b.z || 0) - (a.z || 0));
@@ -12512,20 +12362,20 @@
 
     // Cover template helpers
     async function updateCoverTemplatePreview() {
-        if (!currentCoverTemplate && !coverPreviewCleared && lastSavedCoverTemplate) {
-            currentCoverTemplate = lastSavedCoverTemplate;
+        if (!publicationCoverEditor.currentTemplate && !publicationCoverEditor.previewCleared && publicationCoverEditor.savedTemplate) {
+            publicationCoverEditor.currentTemplate = publicationCoverEditor.savedTemplate;
         }
 
-        if (coverPreviewCleared && !currentCoverTemplate) {
-            coverBuilderState.background = null;
+        if (publicationCoverEditor.previewCleared && !publicationCoverEditor.currentTemplate) {
+            publicationCoverEditor.state.background = null;
             renderCoverOverlay(null);
             renderCoverElementList();
             updateAddElementAvailability();
             return;
         }
 
-        if (!currentCoverTemplate) {
-            coverBuilderState.background = null;
+        if (!publicationCoverEditor.currentTemplate) {
+            publicationCoverEditor.state.background = null;
             renderCoverOverlay(null);
             updateAddElementAvailability();
             return;
@@ -12534,19 +12384,19 @@
         // Proof should prefer the SVG template; only fall back to composed PNG when template is non-SVG
         // Load background raster for live overlay preview from the template (not the proof PNG)
         const accentHex = getElementValue('modal_accentColor') || ACCENT_DEFAULT;
-        const bg = await loadCoverTemplateBackground(currentCoverTemplate, accentHex);
-        coverBuilderState.background = bg;
-        const tplInfo = parseCoverTemplateLocation(currentCoverTemplate || bg?.sourceUrl || '');
-        coverTemplateSource = tplInfo.source;
-        const skipTransformsForLocal = coverTemplateSource === 'author' || coverTemplateSource === 'user';
-        coverColorsAdjusted = false;
-        coverHueAdjusted = false;
-        coverBuilderState.photoSwapCache = null;
+        const bg = await loadCoverTemplateBackground(publicationCoverEditor.currentTemplate, accentHex);
+        publicationCoverEditor.state.background = bg;
+        const tplInfo = parseCoverTemplateLocation(publicationCoverEditor.currentTemplate || bg?.sourceUrl || '');
+        publicationCoverEditor.templateSource = tplInfo.source;
+        const skipTransformsForLocal = publicationCoverEditor.templateSource === 'author' || publicationCoverEditor.templateSource === 'user';
+        publicationCoverEditor.colorsAdjusted = false;
+        publicationCoverEditor.hueAdjusted = false;
+        publicationCoverEditor.state.photoSwapCache = null;
         if (bg && Array.isArray(bg.fontFamilies)) {
-            coverBuilderState.fontFamilies = bg.fontFamilies;
+            publicationCoverEditor.state.fontFamilies = bg.fontFamilies;
             populateFontFamilyOptions(bg.fontFamilies);
         }
-        const hasSavedElements = Array.isArray(coverBuilderState.elements) && coverBuilderState.elements.length > 0;
+        const hasSavedElements = Array.isArray(publicationCoverEditor.state.elements) && publicationCoverEditor.state.elements.length > 0;
 
         if (skipTransformsForLocal) {
             // Local templates: rely solely on SVG overlays; no YAML rehydration, no heuristics
@@ -12594,13 +12444,13 @@
                     return true;
                 });
                 if (filteredOverlay.length) {
-                    coverBuilderState.elements = normalizeCoverElements(filteredOverlay);
+                    publicationCoverEditor.state.elements = normalizeCoverElements(filteredOverlay);
                     loaded = true;
                 } else {
-                    coverBuilderState.elements = [];
+                    publicationCoverEditor.state.elements = [];
                 }
                 // Detect photo frame from saved SVG (mirrors what seedElementsFromSvg does for shared templates)
-                if (!coverBuilderState.photoFrame) {
+                if (!publicationCoverEditor.state.photoFrame) {
                     const photoNode = bg.svgDoc.querySelector('#photo_1, #photo_x5F_1, #photo-1') ||
                         bg.svgDoc.getElementById('photo_1') ||
                         bg.svgDoc.getElementById('photo_x5F_1') ||
@@ -12608,7 +12458,7 @@
                     if (photoNode) {
                         try {
                             const pbb = photoNode.getBBox();
-                            coverBuilderState.photoFrame = {
+                            publicationCoverEditor.state.photoFrame = {
                                 x: pbb.x,
                                 y: pbb.y,
                                 width: pbb.width,
@@ -12618,12 +12468,12 @@
                                 originalTransform: photoNode.getAttribute('transform') || ''
                             };
                             // Record the actual node id so swaps target the right element.
-                            if (photoNode.id && !coverBuilderState.photoId) {
-                                coverBuilderState.photoId = photoNode.id;
+                            if (photoNode.id && !publicationCoverEditor.state.photoId) {
+                                publicationCoverEditor.state.photoId = photoNode.id;
                             }
-                            if (!coverBuilderState.photoHref) {
+                            if (!publicationCoverEditor.state.photoHref) {
                                 const href = photoNode.getAttribute('href') || photoNode.getAttribute('xlink:href') || '';
-                                if (href) coverBuilderState.photoHref = href;
+                                if (href) publicationCoverEditor.state.photoHref = href;
                             }
                         } catch (_pbe) {}
                     }
@@ -12631,18 +12481,18 @@
             }
             if (!loaded) {
                 console.warn('Local template missing hoakit-overlays; no elements loaded');
-                coverBuilderState.elements = [];
+                publicationCoverEditor.state.elements = [];
                 renderCoverElementList();
                 updateAddElementAvailability();
                 return;
             }
             // Seed a background proxy element if a photo frame was detected and no proxy exists yet,
             // so the eye icon is available to show/hide the background photo without clicking "Change Photo"
-            const hasProxy = coverBuilderState.elements.some(e => e.isBackgroundProxy || e.id === 'photo_user');
-            if (!hasProxy && coverBuilderState.photoFrame) {
-                const f = coverBuilderState.photoFrame;
-                const zMin = coverBuilderState.elements.length ?
-                    Math.min(...coverBuilderState.elements.map(e => e.z || 0)) - 1 :
+            const hasProxy = publicationCoverEditor.state.elements.some(e => e.isBackgroundProxy || e.id === 'photo_user');
+            if (!hasProxy && publicationCoverEditor.state.photoFrame) {
+                const f = publicationCoverEditor.state.photoFrame;
+                const zMin = publicationCoverEditor.state.elements.length ?
+                    Math.min(...publicationCoverEditor.state.elements.map(e => e.z || 0)) - 1 :
                     -9999;
                 const proxy = {
                     id: 'photo_user',
@@ -12656,16 +12506,16 @@
                     baseHeight: f.height || f.intrinsicHeight || bg?.height || 1100,
                     opacity: 1,
                     z: zMin,
-                    imagePath: coverBuilderState.photoHref || coverBuilderState.photoLocalPath || '',
+                    imagePath: publicationCoverEditor.state.photoHref || publicationCoverEditor.state.photoLocalPath || '',
                     scale: 1,
                     visible: true,
                     isBackgroundProxy: true,
                     locked: false,
                     // Use the detected photo element id so swaps hit the right node.
-                    targetPhotoId: coverBuilderState.photoId || 'photo_x5F_1'
+                    targetPhotoId: publicationCoverEditor.state.photoId || 'photo_x5F_1'
                 };
-                coverBuilderState.elements.push(proxy);
-                coverBuilderState.elements = normalizeCoverElements(coverBuilderState.elements);
+                publicationCoverEditor.state.elements.push(proxy);
+                publicationCoverEditor.state.elements = normalizeCoverElements(publicationCoverEditor.state.elements);
             }
         } else {
             if (bg && bg.svgDoc && !hasSavedElements) {
@@ -12676,11 +12526,11 @@
         }
 
         // Ensure photo frame is hydrated immediately after load so later clicks don't trigger a rebuild that can nudge the background
-        if (!coverBuilderState.photoFrame && bg && bg.svgDoc) {
+        if (!publicationCoverEditor.state.photoFrame && bg && bg.svgDoc) {
             const hydratedFrame = hydratePhotoFrameFromSvg();
             if (hydratedFrame) {
-                coverBuilderState.photoFrame = hydratedFrame;
-                const proxyInit = coverBuilderState.elements.find(e => e.isBackgroundProxy);
+                publicationCoverEditor.state.photoFrame = hydratedFrame;
+                const proxyInit = publicationCoverEditor.state.elements.find(e => e.isBackgroundProxy);
                 if (proxyInit) {
                     proxyInit.x = hydratedFrame.x;
                     proxyInit.y = hydratedFrame.y;
@@ -12689,15 +12539,15 @@
                     proxyInit.baseWidth = hydratedFrame.intrinsicWidth || hydratedFrame.width;
                     proxyInit.baseHeight = hydratedFrame.intrinsicHeight || hydratedFrame.height;
                     // If the template image has an href and we haven't captured it yet, keep it
-                    if (!coverBuilderState.photoHref) {
-                        coverBuilderState.photoHref = proxyInit.imagePath || coverBuilderState.photoLocalPath || '';
+                    if (!publicationCoverEditor.state.photoHref) {
+                        publicationCoverEditor.state.photoHref = proxyInit.imagePath || publicationCoverEditor.state.photoLocalPath || '';
                     }
                 }
             }
         }
         // Reapply persisted photo swap if available and file exists
-        if ((coverBuilderState.photoHref || coverBuilderState.photoLocalPath) && coverBuilderState.background) {
-            const persistedHref = coverBuilderState.photoHref || coverBuilderState.photoLocalPath;
+        if ((publicationCoverEditor.state.photoHref || publicationCoverEditor.state.photoLocalPath) && publicationCoverEditor.state.background) {
+            const persistedHref = publicationCoverEditor.state.photoHref || publicationCoverEditor.state.photoLocalPath;
             try {
                 const resp = await fetch(persistedHref, {
                     method: 'HEAD',
@@ -12721,11 +12571,11 @@
         }
         // Ensure a selectable background photo proxy exists when a photo frame is present
         (function ensurePhotoProxy() {
-            const hasProxy = coverBuilderState.elements.some(e => e.isBackgroundProxy || e.id === 'photo_user');
-            if (!hasProxy && coverBuilderState.photoFrame) {
-                const f = coverBuilderState.photoFrame;
-                const zMin = coverBuilderState.elements.length ?
-                    Math.min(...coverBuilderState.elements.map(e => e.z || 0)) - 1 :
+            const hasProxy = publicationCoverEditor.state.elements.some(e => e.isBackgroundProxy || e.id === 'photo_user');
+            if (!hasProxy && publicationCoverEditor.state.photoFrame) {
+                const f = publicationCoverEditor.state.photoFrame;
+                const zMin = publicationCoverEditor.state.elements.length ?
+                    Math.min(...publicationCoverEditor.state.elements.map(e => e.z || 0)) - 1 :
                     -9999;
                 const proxy = {
                     id: 'photo_user',
@@ -12739,44 +12589,44 @@
                     baseHeight: f.height || f.intrinsicHeight || bg?.height || 1100,
                     opacity: 1,
                     z: zMin,
-                    imagePath: coverBuilderState.photoHref || coverBuilderState.photoLocalPath || '',
+                    imagePath: publicationCoverEditor.state.photoHref || publicationCoverEditor.state.photoLocalPath || '',
                     scale: 1,
                     visible: true,
                     isBackgroundProxy: true,
                     locked: false,
                     targetPhotoId: 'photo_x5F_1'
                 };
-                coverBuilderState.elements.push(proxy);
-                coverBuilderState.elements = normalizeCoverElements(coverBuilderState.elements);
+                publicationCoverEditor.state.elements.push(proxy);
+                publicationCoverEditor.state.elements = normalizeCoverElements(publicationCoverEditor.state.elements);
             }
         })();
 
         // Final filter: drop overlay items that match background clipped photo/clip IDs
-        coverBuilderState.elements = normalizeCoverElements(
-            filterElementsAgainstBackground(coverBuilderState.elements, coverBuilderState.background?.svgDoc)
+        publicationCoverEditor.state.elements = normalizeCoverElements(
+            filterElementsAgainstBackground(publicationCoverEditor.state.elements, publicationCoverEditor.state.background?.svgDoc)
         );
 
         // Apply accent palette to all elements for shared/global templates before rendering
-        if (coverTemplateSource !== 'user' && !coverColorsAdjusted) {
+        if (publicationCoverEditor.templateSource !== 'user' && !publicationCoverEditor.colorsAdjusted) {
             await maybeApplyAccentPaletteToElements();
         }
 
         // Re-hue only style-sourced fills/strokes to the accent hue after palette mapping (shared/global only)
-        if (coverTemplateSource !== 'user' && !coverHueAdjusted) {
+        if (publicationCoverEditor.templateSource !== 'user' && !publicationCoverEditor.hueAdjusted) {
             const accentHex = getElementValue('modal_accentColor') || ACCENT_DEFAULT;
             const hueChanged = applyAccentHueRemapToStyledElements(accentHex);
-            if (hueChanged) coverHueAdjusted = true;
+            if (hueChanged) publicationCoverEditor.hueAdjusted = true;
         }
 
         renderCoverOverlay(bg);
         renderCoverElementList();
         ensureCoverHistoryInitialized();
-        coverBuilderState.dirty = false; // loading a template is not a user edit
+        publicationCoverEditor.state.dirty = false; // loading a template is not a user edit
         updateAddElementAvailability();
     }
 
     async function openCoverTemplateBrowser() {
-        const container = document.getElementById('modal_coverPickerContainer');
+        const container = publicationCoverEditor.element('modal_coverPickerContainer');
         if (!container) return;
         container.style.display = 'block';
         const profileFilename = typeof getCurrentTestProfileFilename === 'function' ? getCurrentTestProfileFilename() : null;
@@ -12843,7 +12693,7 @@
             // Also enumerate the cover folder (author/user) to include any saved assets for this doc
             const deriveCoverFolderPath = () => {
                 // Prefer explicit saved path unless it points to cover_templates (keep doc covers separate)
-                const pathFromSaved = (coverBuilderState?.savedSvgPath || '').toString();
+                const pathFromSaved = (publicationCoverEditor.state?.savedSvgPath || '').toString();
                 if (pathFromSaved.includes('/') && !/cover_templates\//i.test(pathFromSaved)) {
                     return normalizeDocCoverFolderPath(pathFromSaved.replace(/[^/]+$/, ''));
                 }
@@ -12856,7 +12706,7 @@
                 }
 
                 // Fallback: infer from URL only if it is a doc cover (not cover_templates)
-                const url = coverBuilderState?.savedSvgUrl || fullYamlObjectForModal?.cover?.template || '';
+                const url = publicationCoverEditor.state?.savedSvgUrl || fullYamlObjectForModal?.cover?.template || '';
                 if (!url) return null;
                 try {
                     const u = new URL(url, window.location.origin);
@@ -13122,12 +12972,12 @@
             window.selectCoverTemplateFromCard = function(card) {
                 if (card.getAttribute('aria-disabled') === 'true') return;
                 const url = card.getAttribute('data-url') || card.getAttribute('data-preview');
-                currentCoverTemplate = url || '';
-                lastSavedCoverTemplate = currentCoverTemplate;
+                publicationCoverEditor.currentTemplate = url || '';
+                publicationCoverEditor.savedTemplate = publicationCoverEditor.currentTemplate;
                 // Keep in-memory YAML mirror in sync so the status bar shows the new selection immediately
                 if (!fullYamlObjectForModal) fullYamlObjectForModal = {};
                 if (!fullYamlObjectForModal.cover) fullYamlObjectForModal.cover = {};
-                fullYamlObjectForModal.cover.output_svg = currentCoverTemplate;
+                fullYamlObjectForModal.cover.output_svg = publicationCoverEditor.currentTemplate;
                 fullYamlObjectForModal.cover.template = (url || '').split('?')[0].split('/').pop();
                 fullYamlObjectForModal.cover.template_source = (card.getAttribute('data-source') || '').trim();
                 // Clear stale prior cover output fields so converter cannot keep using old assets.
@@ -13136,25 +12986,25 @@
                 delete fullYamlObjectForModal.cover.output_jpeg;
                 delete fullYamlObjectForModal.cover.output_png;
                 delete fullYamlObjectForModal.cover.output_pdf;
-                fullYamlObjectForModal.cover_template = currentCoverTemplate;
-                coverPreviewCleared = false;
+                fullYamlObjectForModal.cover_template = publicationCoverEditor.currentTemplate;
+                publicationCoverEditor.previewCleared = false;
 
                 // Reset cover builder state so previous template’s overlays/positions don’t leak into the new template
-                coverBuilderState.elements = [];
+                publicationCoverEditor.state.elements = [];
                 // Preserve photo metadata across template switches; users expect subtitle/line edits
                 // to keep the chosen background photo unless they explicitly change/remove it.
                 const existingPhotoPath = fullYamlObjectForModal?.cover?.photo_path || fullYamlObjectForModal?.cover?.photo_local_path || '';
                 const existingPhotoHref = fullYamlObjectForModal?.cover?.photo_href || '';
-                coverBuilderState.photoHref = existingPhotoHref || coverBuilderState.photoHref || '';
-                coverBuilderState.photoLocalPath = existingPhotoPath || coverBuilderState.photoLocalPath || '';
-                coverBuilderState.photoId = fullYamlObjectForModal?.cover?.photo_id || coverBuilderState.photoId || '';
-                coverBuilderState.outputRasterUrl = '';
-                coverBuilderState.outputPath = '';
-                coverBuilderState.savedSvgUrl = '';
-                coverBuilderState.savedSvgPath = '';
-                coverBuilderState.background = null;
-                coverBuilderState.photoSwapCache = null;
-                coverBuilderState.dirty = false; // fresh template selection — not dirty until user edits
+                publicationCoverEditor.state.photoHref = existingPhotoHref || publicationCoverEditor.state.photoHref || '';
+                publicationCoverEditor.state.photoLocalPath = existingPhotoPath || publicationCoverEditor.state.photoLocalPath || '';
+                publicationCoverEditor.state.photoId = fullYamlObjectForModal?.cover?.photo_id || publicationCoverEditor.state.photoId || '';
+                publicationCoverEditor.state.outputRasterUrl = '';
+                publicationCoverEditor.state.outputPath = '';
+                publicationCoverEditor.state.savedSvgUrl = '';
+                publicationCoverEditor.state.savedSvgPath = '';
+                publicationCoverEditor.state.background = null;
+                publicationCoverEditor.state.photoSwapCache = null;
+                publicationCoverEditor.state.dirty = false; // fresh template selection — not dirty until user edits
 
                 updateCoverTemplatePreview();
                 updateCoverTemplateStatusLabel();
@@ -13219,14 +13069,14 @@
     }
 
     function hideCoverTemplateBrowser() {
-        const container = document.getElementById('modal_coverPickerContainer');
+        const container = publicationCoverEditor.element('modal_coverPickerContainer');
         if (container) {
             container.style.display = 'none';
         }
     }
 
     function setCoverCollapse(open) {
-        const wrap = document.getElementById('modal_coverCollapse');
+        const wrap = publicationCoverEditor.element('modal_coverCollapse');
         if (!wrap) return;
         if (wrap._coverCollapseTimer) {
             clearTimeout(wrap._coverCollapseTimer);
@@ -13312,16 +13162,16 @@
     }
 
     function updateCoverTemplateStatusLabel() {
-        const bar = document.getElementById('modal_coverStatusBar');
-        const nameEl = document.getElementById('modal_coverStatusName');
+        const bar = publicationCoverEditor.element('modal_coverStatusBar');
+        const nameEl = publicationCoverEditor.element('modal_coverStatusName');
         if (!bar || !nameEl) return;
 
         // If the user explicitly cleared the cover, show empty state immediately
-        if (coverPreviewCleared && !currentCoverTemplate) {
+        if (publicationCoverEditor.previewCleared && !publicationCoverEditor.currentTemplate) {
             bar.style.display = 'none';
             nameEl.textContent = '';
-            coverBuilderState.lastPreviewUrl = '';
-            coverBuilderState.lastPreviewName = '';
+            publicationCoverEditor.state.lastPreviewUrl = '';
+            publicationCoverEditor.state.lastPreviewName = '';
             setCoverCollapse(getCheckboxValue('modal_coverEnabled'));
             updateCoverDownloadButtons();
             return;
@@ -13351,10 +13201,10 @@
             if (isDocCover(url)) docCandidates.push(url);
             else templateCandidates.push(url);
         };
-        [coverBuilderState.outputRasterUrl, coverBuilderState.savedSvgUrl, yamlCover?.output_png, yamlCover?.output_svg].forEach(pushCandidate);
+        [publicationCoverEditor.state.outputRasterUrl, publicationCoverEditor.state.savedSvgUrl, yamlCover?.output_png, yamlCover?.output_svg].forEach(pushCandidate);
 
         // Fall back to the selected template if no document-specific cover exists yet
-        const templateUrl = coverUrlFromMeta(yamlCover) || currentCoverTemplate || lastSavedCoverTemplate || (fullYamlObjectForModal?.cover_template || '');
+        const templateUrl = coverUrlFromMeta(yamlCover) || publicationCoverEditor.currentTemplate || publicationCoverEditor.savedTemplate || (fullYamlObjectForModal?.cover_template || '');
         if (templateUrl) templateCandidates.push(templateUrl);
 
         const previewSrc = docCandidates.find(Boolean) || templateCandidates.find(Boolean) || '';
@@ -13364,9 +13214,9 @@
             console.debug('cover status preview', {
                 previewSrc,
                 previewUrl,
-                coverPreviewCleared,
-                currentCoverTemplate,
-                lastSavedCoverTemplate
+                coverPreviewCleared: publicationCoverEditor.previewCleared,
+                currentCoverTemplate: publicationCoverEditor.currentTemplate,
+                lastSavedCoverTemplate: publicationCoverEditor.savedTemplate
             });
         }
 
@@ -13382,10 +13232,10 @@
             } catch (_e) {}
             const decoded = decodeURIComponent(filename || '');
             const clean = decoded.replace(/_/g, ' ');
-            coverBuilderState.lastPreviewUrl = previewUrl;
-            coverBuilderState.lastPreviewName = clean || filename || 'cover';
+            publicationCoverEditor.state.lastPreviewUrl = previewUrl;
+            publicationCoverEditor.state.lastPreviewName = clean || filename || 'cover';
             bar.style.display = 'block';
-            nameEl.textContent = coverBuilderState.lastPreviewName;
+            nameEl.textContent = publicationCoverEditor.state.lastPreviewName;
         } else {
             bar.style.display = 'none';
             nameEl.textContent = '';
@@ -13395,38 +13245,13 @@
     }
 
     function clearCoverTemplateSelection() {
-        currentCoverTemplate = '';
-        coverPreviewCleared = true;
-        coverAspectLocked = true;
-        lastSavedCoverTemplate = '';
-        coverAssetExistenceCache.clear();
-        if (coverBuilderState) {
-            coverBuilderState.savedSvgUrl = '';
-            coverBuilderState.savedSvgPath = '';
-        }
+        publicationCoverEditor.reset();
+        publicationCoverEditor.previewCleared = true;
         if (fullYamlObjectForModal) {
             // Remove any previously loaded cover so a save cannot repopulate it
             delete fullYamlObjectForModal.cover;
             delete fullYamlObjectForModal.cover_template;
         }
-        coverBuilderState = {
-            outputRasterUrl: '',
-            outputPath: '',
-            outputPdf: '',
-            outputPdfPath: '',
-            elements: [],
-            background: null,
-            selectedIds: [],
-            aspectLocked: true,
-            seededFromSvg: false,
-            exportFormat: 'jpeg-high',
-            exportQuality: null,
-            previewZoom: 1,
-            lastPreviewUrl: '',
-            lastPreviewName: '',
-            authorOmitBylinePermission: false,
-            dirty: false
-        };
         resetCoverHistory();
         renderCoverElementList();
         renderCoverOverlay(null);
@@ -13437,24 +13262,6 @@
     }
 
     // Cached backgrounds for templates (data URL + dimensions)
-    const coverTemplateCache = new Map();
-    const coverSvgCache = new Map();
-    const coverDragState = {
-        active: false,
-        id: null,
-        mode: 'move',
-        startX: 0,
-        startY: 0,
-        origX: 0,
-        origY: 0,
-        origW: 0,
-        origH: 0,
-        moved: false
-    };
-    const coverListDragState = {
-        id: null,
-        targetId: null
-    };
     let injectedFontFaces = new Set();
     const injectedWebFontLinks = new Set();
 
@@ -13726,8 +13533,8 @@
     }
 
     function ensureCoverDragListeners() {
-        if (coverDragState.bound) return;
-        coverDragState.bound = true;
+        if (publicationCoverEditor.drag.bound) return;
+        publicationCoverEditor.drag.bound = true;
         window.addEventListener('pointermove', handleCoverPointerMove);
         window.addEventListener('pointerup', endCoverDrag);
         window.addEventListener('pointercancel', endCoverDrag);
@@ -13803,8 +13610,8 @@
     }
 
     async function maybeApplyAccentPaletteToElements() {
-        if (coverColorsAdjusted) return;
-        if (coverTemplateSource === 'user') return;
+        if (publicationCoverEditor.colorsAdjusted) return;
+        if (publicationCoverEditor.templateSource === 'user') return;
         const base = getElementValue('modal_accentColor') || ACCENT_DEFAULT;
         const palette = buildAccentPalette(base);
         if (!palette || !palette.accent) return;
@@ -13837,11 +13644,11 @@
             }
         };
 
-        coverBuilderState.elements = (coverBuilderState.elements || []).map(el => {
+        publicationCoverEditor.state.elements = (publicationCoverEditor.state.elements || []).map(el => {
             applyPalette(el);
             return el;
         });
-        coverColorsAdjusted = true;
+        publicationCoverEditor.colorsAdjusted = true;
     }
 
     async function evaluateCoverExpression(rawText) {
@@ -13889,7 +13696,7 @@
             return t === key || t === `${key}:` || t === `{${key}}` || t === `{${key}_complete}`;
         };
 
-        coverBuilderState.elements.forEach(el => {
+        publicationCoverEditor.state.elements.forEach(el => {
             if (el?.type !== 'text') return;
             const key = (el.id || el.displayId || '').toLowerCase();
             const mapped = map[key];
@@ -13904,12 +13711,12 @@
     }
 
     function renderCoverColorSwatches() {
-        const wrap = document.getElementById('coverColorSwatches');
+        const wrap = publicationCoverEditor.element('coverColorSwatches');
         if (!wrap) return;
         const palette = buildAccentPalette(getElementValue('modal_accentColor') || ACCENT_DEFAULT);
-        const primaryId = Array.isArray(coverBuilderState.selectedIds) ? coverBuilderState.selectedIds[0] : coverBuilderState.selectedId;
-        const selEl = coverBuilderState.elements?.find(e => e.id === primaryId);
-        const mode = (coverBuilderState.colorMode === 'stroke') ? 'stroke' : 'fill';
+        const primaryId = Array.isArray(publicationCoverEditor.state.selectedIds) ? publicationCoverEditor.state.selectedIds[0] : publicationCoverEditor.state.selectedId;
+        const selEl = publicationCoverEditor.state.elements?.find(e => e.id === primaryId);
+        const mode = (publicationCoverEditor.state.colorMode === 'stroke') ? 'stroke' : 'fill';
         const currentRaw = mode === 'stroke' ? (selEl?.stroke ?? '') : (selEl?.color ?? '');
         const currentColor = normalizeHexColor(currentRaw) || cssColorToHex(currentRaw);
         const currentIsNone = !currentRaw || ['transparent', 'none'].includes((currentRaw || '').toLowerCase());
@@ -13937,9 +13744,9 @@
     }
 
     function selectCoverColorSwatch(val, isNone = false) {
-        const mode = (coverBuilderState.colorMode === 'stroke') ? 'stroke' : 'fill';
+        const mode = (publicationCoverEditor.state.colorMode === 'stroke') ? 'stroke' : 'fill';
         const targetVal = isNone ? 'transparent' : val;
-        const inp = document.getElementById('coverInputColor');
+        const inp = publicationCoverEditor.element('coverInputColor');
         if (inp) {
             if (isNone) {
                 inp.value = '#ffffff';
@@ -13952,22 +13759,22 @@
     }
 
     function handleCoverColorInputChange(val) {
-        const mode = (coverBuilderState.colorMode === 'stroke') ? 'stroke' : 'fill';
+        const mode = (publicationCoverEditor.state.colorMode === 'stroke') ? 'stroke' : 'fill';
         updateCoverElementField(mode === 'stroke' ? 'stroke' : 'color', val);
         renderCoverColorSwatches();
     }
 
     function setCoverColorMode(mode) {
         const next = mode === 'stroke' ? 'stroke' : 'fill';
-        coverBuilderState.colorMode = next;
+        publicationCoverEditor.state.colorMode = next;
         updateCoverColorModeUI();
         syncCoverElementControls();
     }
 
     function updateCoverColorModeUI() {
-        const mode = (coverBuilderState.colorMode === 'stroke') ? 'stroke' : 'fill';
-        const fillBtn = document.getElementById('coverColorModeFill');
-        const strokeBtn = document.getElementById('coverColorModeStroke');
+        const mode = (publicationCoverEditor.state.colorMode === 'stroke') ? 'stroke' : 'fill';
+        const fillBtn = publicationCoverEditor.element('coverColorModeFill');
+        const strokeBtn = publicationCoverEditor.element('coverColorModeStroke');
         if (fillBtn) {
             fillBtn.classList.toggle('btn-primary', mode === 'fill');
             fillBtn.classList.toggle('btn-light', mode !== 'fill');
@@ -13979,16 +13786,16 @@
     }
 
     function clearCoverSelection() {
-        coverBuilderState.selectedIds = [];
-        coverBuilderState.selectedId = '';
+        publicationCoverEditor.state.selectedIds = [];
+        publicationCoverEditor.state.selectedId = '';
         syncCoverElementControls();
-        renderCoverOverlay(coverBuilderState.background);
+        renderCoverOverlay(publicationCoverEditor.state.background);
     }
 
     function handleCoverBackgroundClick(evt) {
         // If we have a background photo proxy, select it when clicking the open background
         if (!evt || evt.target?.id === 'coverBuilderOverlaySvg') {
-            const proxy = (coverBuilderState.elements || []).find(e => e.isBackgroundProxy);
+            const proxy = (publicationCoverEditor.state.elements || []).find(e => e.isBackgroundProxy);
             if (proxy) {
                 if (window?.HOA_CONFIG?.debug) {
                     console.debug('cover background click -> select proxy', {
@@ -13997,13 +13804,13 @@
                         y: proxy.y,
                         w: proxy.width,
                         h: proxy.height,
-                        photoHref: coverBuilderState.photoHref || proxy.imagePath || ''
+                        photoHref: publicationCoverEditor.state.photoHref || proxy.imagePath || ''
                     });
                 }
-                coverBuilderState.selectedIds = [proxy.id];
-                coverBuilderState.selectedId = proxy.id;
+                publicationCoverEditor.state.selectedIds = [proxy.id];
+                publicationCoverEditor.state.selectedId = proxy.id;
                 renderCoverElementList();
-                if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
+                if (publicationCoverEditor.state.background) renderCoverOverlay(publicationCoverEditor.state.background);
                 return;
             }
             clearCoverSelection();
@@ -14013,7 +13820,7 @@
     async function loadCoverTemplateBackground(url, accentHex = null) {
         if (!url) return null;
         const isSvg = url.toLowerCase().endsWith('.svg');
-        if (!isSvg && coverTemplateCache.has(url)) return coverTemplateCache.get(url);
+        if (!isSvg && publicationCoverEditor.templateCache.has(url)) return publicationCoverEditor.templateCache.get(url);
         // For SVG, skip cache to avoid stale rendering issues
 
         if (isSvg) {
@@ -14186,11 +13993,11 @@
 
                 const serializer = new XMLSerializer();
                 const normalizedSvg = serializer.serializeToString(renderDoc);
-                window._coverOriginalSvgText = normalizedSvg; // cache raw template SVG for photo swapping
+                publicationCoverEditor.originalSvgText = normalizedSvg;
                 if (window?.HOA_CONFIG?.debug) {
                     console.debug('cover template cached svg', {
-                        hasText: !!window._coverOriginalSvgText,
-                        length: window._coverOriginalSvgText?.length || 0,
+                        hasText: !!publicationCoverEditor.originalSvgText,
+                        length: publicationCoverEditor.originalSvgText?.length || 0,
                         sourceUrl: url
                     });
                 }
@@ -14241,7 +14048,7 @@
                 width: viewport.width,
                 height: viewport.height
             };
-            coverTemplateCache.set(url, bg);
+            publicationCoverEditor.templateCache.set(url, bg);
             return bg;
         } catch (err) {
             console.error('Failed to rasterize cover template', err);
@@ -14314,7 +14121,7 @@
         const h = Number(el.height) || 0;
         // Background proxy: don't render the actual image to avoid double-visuals; show selection/handles only
         if (el.isBackgroundProxy) {
-            const isSelected = Array.isArray(coverBuilderState.selectedIds) ? coverBuilderState.selectedIds.includes(el.id) : coverBuilderState.selectedId === el.id;
+            const isSelected = Array.isArray(publicationCoverEditor.state.selectedIds) ? publicationCoverEditor.state.selectedIds.includes(el.id) : publicationCoverEditor.state.selectedId === el.id;
             const outline = `<rect x="${x}" y="${y}" width="${Math.max(w,1)}" height="${Math.max(h,1)}" fill="none" stroke="#007bff" stroke-width="2" stroke-dasharray="4 3" pointer-events="none"></rect>`;
             const handles = isSelected ? renderCoverHandles(el) : '';
             const hitbox = `<rect x="${x}" y="${y}" width="${Math.max(w,1)}" height="${Math.max(h,1)}" fill="transparent" opacity="0" onpointerdown="startCoverDrag(event,'${el.id}','move')" onclick="handleCoverElementClick(event,'${el.id}')" style="pointer-events:auto;"></rect>`;
@@ -14332,7 +14139,7 @@
         }
         const rotation = Number(el.rotation) || 0;
         const opacity = el.opacity !== undefined ? el.opacity : 1;
-        const isSelected = Array.isArray(coverBuilderState.selectedIds) ? coverBuilderState.selectedIds.includes(el.id) : coverBuilderState.selectedId === el.id;
+        const isSelected = Array.isArray(publicationCoverEditor.state.selectedIds) ? publicationCoverEditor.state.selectedIds.includes(el.id) : publicationCoverEditor.state.selectedId === el.id;
         const selStroke = isSelected ? 'stroke="#007bff" stroke-width="2"' : '';
         const click = el.id ? `onclick="handleCoverElementClick(event,'${el.id}')"` : '';
         const drag = el.id ? `onpointerdown="startCoverDrag(event,'${el.id}','move')"` : '';
@@ -14454,25 +14261,25 @@
                 reader.readAsDataURL(blob);
             });
         }
-        const selTarget = coverBuilderState.elements.find(e => e.id === id);
+        const selTarget = publicationCoverEditor.state.elements.find(e => e.id === id);
         if (selTarget && selTarget.locked) return; // locked elements are not selectable
 
-        const ids = Array.isArray(coverBuilderState.selectedIds) ? [...coverBuilderState.selectedIds] : [];
+        const ids = Array.isArray(publicationCoverEditor.state.selectedIds) ? [...publicationCoverEditor.state.selectedIds] : [];
         if (multi) {
             if (ids.includes(id)) {
                 // toggle off
                 const next = ids.filter(x => x !== id);
-                coverBuilderState.selectedIds = next.length ? next : [id];
+                publicationCoverEditor.state.selectedIds = next.length ? next : [id];
             } else {
                 ids.push(id);
-                coverBuilderState.selectedIds = ids;
+                publicationCoverEditor.state.selectedIds = ids;
             }
         } else {
-            coverBuilderState.selectedIds = [id];
+            publicationCoverEditor.state.selectedIds = [id];
         }
-        coverBuilderState.selectedId = coverBuilderState.selectedIds[0];
+        publicationCoverEditor.state.selectedId = publicationCoverEditor.state.selectedIds[0];
         // Keep photoFrame synced to background proxy when it is selected so its coords are preserved
-        const selEl = coverBuilderState.elements.find(e => e.id === coverBuilderState.selectedId);
+        const selEl = publicationCoverEditor.state.elements.find(e => e.id === publicationCoverEditor.state.selectedId);
         if (selEl && selEl.isBackgroundProxy) {
             const beforeProxy = {
                 x: selEl.x,
@@ -14480,14 +14287,14 @@
                 w: selEl.width,
                 h: selEl.height
             };
-            const beforeFrame = coverBuilderState.photoFrame ? {
-                x: coverBuilderState.photoFrame.x,
-                y: coverBuilderState.photoFrame.y,
-                w: coverBuilderState.photoFrame.width,
-                h: coverBuilderState.photoFrame.height
+            const beforeFrame = publicationCoverEditor.state.photoFrame ? {
+                x: publicationCoverEditor.state.photoFrame.x,
+                y: publicationCoverEditor.state.photoFrame.y,
+                w: publicationCoverEditor.state.photoFrame.width,
+                h: publicationCoverEditor.state.photoFrame.height
             } : null;
             // If the frame is missing or zeroed, re-hydrate from the SVG before syncing
-            const frame = coverBuilderState.photoFrame;
+            const frame = publicationCoverEditor.state.photoFrame;
             const needsHydrate = !frame || !Number.isFinite(frame.x) || !Number.isFinite(frame.y) || !Number.isFinite(frame.width) || frame.width === 0 || !Number.isFinite(frame.height) || frame.height === 0;
             let updatedFrame = false;
             if (needsHydrate) {
@@ -14510,11 +14317,11 @@
                 w: selEl.width,
                 h: selEl.height
             };
-            const afterFrame = coverBuilderState.photoFrame ? {
-                x: coverBuilderState.photoFrame.x,
-                y: coverBuilderState.photoFrame.y,
-                w: coverBuilderState.photoFrame.width,
-                h: coverBuilderState.photoFrame.height
+            const afterFrame = publicationCoverEditor.state.photoFrame ? {
+                x: publicationCoverEditor.state.photoFrame.x,
+                y: publicationCoverEditor.state.photoFrame.y,
+                w: publicationCoverEditor.state.photoFrame.width,
+                h: publicationCoverEditor.state.photoFrame.height
             } : null;
             if (window?.HOA_CONFIG?.debug) {
                 console.debug('cover background click position', {
@@ -14523,17 +14330,17 @@
                     afterProxy,
                     beforeFrame,
                     afterFrame,
-                    photoHref: coverBuilderState.photoHref || '',
-                    bgVersion: coverBuilderState.background?.version || 0
+                    photoHref: publicationCoverEditor.state.photoHref || '',
+                    bgVersion: publicationCoverEditor.state.background?.version || 0
                 });
             }
         }
         renderCoverElementList();
-        if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
+        if (publicationCoverEditor.state.background) renderCoverOverlay(publicationCoverEditor.state.background);
     }
 
     function getCoverPointerCoords(evt) {
-        const svg = document.getElementById('coverBuilderOverlaySvg');
+        const svg = publicationCoverEditor.element('coverBuilderOverlaySvg');
         if (!svg || !svg.viewBox) return null;
         const rect = svg.getBoundingClientRect();
         const vb = svg.viewBox.baseVal;
@@ -14546,7 +14353,7 @@
     }
 
     function startCoverDrag(evt, id, mode = 'move') {
-        const el = coverBuilderState.elements.find(e => e.id === id);
+        const el = publicationCoverEditor.state.elements.find(e => e.id === id);
         if (!el) return;
         if (el.locked) {
             return;
@@ -14554,8 +14361,8 @@
         // If background proxy lacks size, hydrate from frame/SVG or fallback to bg dimensions to enable drag
         if (el.isBackgroundProxy && (!Number.isFinite(el.width) || el.width === 0 || !Number.isFinite(el.height) || el.height === 0)) {
             const hydrated = hydratePhotoFrameFromSvg();
-            const frame = hydrated || coverBuilderState.photoFrame;
-            const bg = coverBuilderState.background;
+            const frame = hydrated || publicationCoverEditor.state.photoFrame;
+            const bg = publicationCoverEditor.state.background;
             const w = frame && Number.isFinite(frame.width) && frame.width > 0 ? frame.width : (bg?.width || 800);
             const h = frame && Number.isFinite(frame.height) && frame.height > 0 ? frame.height : (bg?.height || 1100);
             el.x = frame && Number.isFinite(frame.x) ? frame.x : 0;
@@ -14570,70 +14377,70 @@
         if (!pos) return;
         // Capture pre-drag state to allow multiple undo steps
         pushCoverHistory();
-        coverBuilderState.selectedIds = [id];
-        coverBuilderState.selectedId = id;
-        coverDragState.active = true;
-        coverDragState.id = id;
-        coverDragState.mode = mode;
-        coverDragState.startX = pos.x;
-        coverDragState.startY = pos.y;
-        coverDragState.origX = Number(el.x) || 0;
-        coverDragState.origY = Number(el.y) || 0;
-        coverDragState.origW = Number(el.width) || Number(el.baseWidth) || Number(el.pathViewW) || 0;
-        coverDragState.origH = Number(el.height) || Number(el.baseHeight) || Number(el.pathViewH) || 0;
-        coverDragState.origX1 = Number.isFinite(el.x1) ? el.x1 : null;
-        coverDragState.origY1 = Number.isFinite(el.y1) ? el.y1 : null;
-        coverDragState.origX2 = Number.isFinite(el.x2) ? el.x2 : null;
-        coverDragState.origY2 = Number.isFinite(el.y2) ? el.y2 : null;
-        coverDragState.origPoints = Array.isArray(el.points) ? el.points.map(p => ({
+        publicationCoverEditor.state.selectedIds = [id];
+        publicationCoverEditor.state.selectedId = id;
+        publicationCoverEditor.drag.active = true;
+        publicationCoverEditor.drag.id = id;
+        publicationCoverEditor.drag.mode = mode;
+        publicationCoverEditor.drag.startX = pos.x;
+        publicationCoverEditor.drag.startY = pos.y;
+        publicationCoverEditor.drag.origX = Number(el.x) || 0;
+        publicationCoverEditor.drag.origY = Number(el.y) || 0;
+        publicationCoverEditor.drag.origW = Number(el.width) || Number(el.baseWidth) || Number(el.pathViewW) || 0;
+        publicationCoverEditor.drag.origH = Number(el.height) || Number(el.baseHeight) || Number(el.pathViewH) || 0;
+        publicationCoverEditor.drag.origX1 = Number.isFinite(el.x1) ? el.x1 : null;
+        publicationCoverEditor.drag.origY1 = Number.isFinite(el.y1) ? el.y1 : null;
+        publicationCoverEditor.drag.origX2 = Number.isFinite(el.x2) ? el.x2 : null;
+        publicationCoverEditor.drag.origY2 = Number.isFinite(el.y2) ? el.y2 : null;
+        publicationCoverEditor.drag.origPoints = Array.isArray(el.points) ? el.points.map(p => ({
             x: Number(p.x) || 0,
             y: Number(p.y) || 0
         })) : null;
-        coverDragState.axisLock = null; // 'x' or 'y' when modifier-constrained
-        coverDragState.moved = false;
+        publicationCoverEditor.drag.axisLock = null; // 'x' or 'y' when modifier-constrained
+        publicationCoverEditor.drag.moved = false;
         evt.stopPropagation();
         evt.preventDefault();
     }
 
     function handleCoverPointerMove(evt) {
-        if (!coverDragState.active) return;
-        const el = coverBuilderState.elements.find(e => e.id === coverDragState.id);
+        if (!publicationCoverEditor.drag.active) return;
+        const el = publicationCoverEditor.state.elements.find(e => e.id === publicationCoverEditor.drag.id);
         if (!el || el.locked) return;
         ensureCoverElementBases(el);
         const pos = getCoverPointerCoords(evt);
         if (!pos) return;
-        let dx = pos.x - coverDragState.startX;
-        let dy = pos.y - coverDragState.startY;
+        let dx = pos.x - publicationCoverEditor.drag.startX;
+        let dy = pos.y - publicationCoverEditor.drag.startY;
         // If Cmd/Meta is held while moving, lock movement to the dominant axis (horizontal or vertical)
-        if (coverDragState.mode === 'move') {
+        if (publicationCoverEditor.drag.mode === 'move') {
             if (evt?.metaKey) {
-                if (!coverDragState.axisLock) {
-                    coverDragState.axisLock = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
+                if (!publicationCoverEditor.drag.axisLock) {
+                    publicationCoverEditor.drag.axisLock = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
                 }
-                if (coverDragState.axisLock === 'x') dy = 0;
-                if (coverDragState.axisLock === 'y') dx = 0;
+                if (publicationCoverEditor.drag.axisLock === 'x') dy = 0;
+                if (publicationCoverEditor.drag.axisLock === 'y') dx = 0;
             } else {
-                coverDragState.axisLock = null;
+                publicationCoverEditor.drag.axisLock = null;
             }
         }
         // For text elements, allow free resize regardless of aspect lock
-        const lockAspect = (el.type === 'text') ? false : (coverAspectLocked || (evt && evt.shiftKey));
-        const baseW = el.baseWidth || coverDragState.origW || 1;
-        const baseH = el.baseHeight || coverDragState.origH || 1;
+        const lockAspect = (el.type === 'text') ? false : (publicationCoverEditor.state.aspectLocked || (evt && evt.shiftKey));
+        const baseW = el.baseWidth || publicationCoverEditor.drag.origW || 1;
+        const baseH = el.baseHeight || publicationCoverEditor.drag.origH || 1;
         const markMoved = () => {
-            if (!coverDragState.moved) {
-                if (Math.abs(dx) > 0.25 || Math.abs(dy) > 0.25) coverDragState.moved = true;
+            if (!publicationCoverEditor.drag.moved) {
+                if (Math.abs(dx) > 0.25 || Math.abs(dy) > 0.25) publicationCoverEditor.drag.moved = true;
             }
         };
-        if (coverDragState.mode === 'move') {
-            el.x = coverDragState.origX + dx;
-            el.y = coverDragState.origY + dy;
+        if (publicationCoverEditor.drag.mode === 'move') {
+            el.x = publicationCoverEditor.drag.origX + dx;
+            el.y = publicationCoverEditor.drag.origY + dy;
             markMoved();
             if (el.shape === 'line') {
-                const ox1 = Number.isFinite(coverDragState.origX1) ? coverDragState.origX1 : el.x1;
-                const oy1 = Number.isFinite(coverDragState.origY1) ? coverDragState.origY1 : el.y1;
-                const ox2 = Number.isFinite(coverDragState.origX2) ? coverDragState.origX2 : el.x2;
-                const oy2 = Number.isFinite(coverDragState.origY2) ? coverDragState.origY2 : el.y2;
+                const ox1 = Number.isFinite(publicationCoverEditor.drag.origX1) ? publicationCoverEditor.drag.origX1 : el.x1;
+                const oy1 = Number.isFinite(publicationCoverEditor.drag.origY1) ? publicationCoverEditor.drag.origY1 : el.y1;
+                const ox2 = Number.isFinite(publicationCoverEditor.drag.origX2) ? publicationCoverEditor.drag.origX2 : el.x2;
+                const oy2 = Number.isFinite(publicationCoverEditor.drag.origY2) ? publicationCoverEditor.drag.origY2 : el.y2;
                 el.x1 = (Number.isFinite(ox1) ? ox1 : 0) + dx;
                 el.y1 = (Number.isFinite(oy1) ? oy1 : 0) + dy;
                 el.x2 = (Number.isFinite(ox2) ? ox2 : 0) + dx;
@@ -14648,8 +14455,8 @@
                 el.width = Math.max(1, maxX - minX);
                 el.height = Math.max(1, maxY - minY);
             }
-            if (el.shape === 'polygon' && Array.isArray(coverDragState.origPoints)) {
-                el.points = translatePolygon(coverDragState.origPoints, dx, dy);
+            if (el.shape === 'polygon' && Array.isArray(publicationCoverEditor.drag.origPoints)) {
+                el.points = translatePolygon(publicationCoverEditor.drag.origPoints, dx, dy);
                 const bb = getPolygonBBox(el.points);
                 if (bb) {
                     el.x = bb.x;
@@ -14660,15 +14467,15 @@
             }
         } else {
             // resize with optional aspect lock (shift enforces lock)
-            const mode = coverDragState.mode;
-            let newX = coverDragState.origX;
-            let newY = coverDragState.origY;
-            let newW = coverDragState.origW;
-            let newH = coverDragState.origH;
+            const mode = publicationCoverEditor.drag.mode;
+            let newX = publicationCoverEditor.drag.origX;
+            let newY = publicationCoverEditor.drag.origY;
+            let newW = publicationCoverEditor.drag.origW;
+            let newH = publicationCoverEditor.drag.origH;
 
             if (lockAspect) {
-                const sx = mode.includes('e') ? (coverDragState.origW + dx) / baseW : (mode.includes('w') ? (coverDragState.origW - dx) / baseW : null);
-                const sy = mode.includes('s') ? (coverDragState.origH + dy) / baseH : (mode.includes('n') ? (coverDragState.origH - dy) / baseH : null);
+                const sx = mode.includes('e') ? (publicationCoverEditor.drag.origW + dx) / baseW : (mode.includes('w') ? (publicationCoverEditor.drag.origW - dx) / baseW : null);
+                const sy = mode.includes('s') ? (publicationCoverEditor.drag.origH + dy) / baseH : (mode.includes('n') ? (publicationCoverEditor.drag.origH - dy) / baseH : null);
                 let targetScale = 1;
                 if (sx !== null && sy !== null) {
                     targetScale = Math.max(sx, sy);
@@ -14692,43 +14499,43 @@
                     newH = newW * ratio;
                 }
                 if (mode.includes('w')) {
-                    newX = coverDragState.origX + (coverDragState.origW - newW);
+                    newX = publicationCoverEditor.drag.origX + (publicationCoverEditor.drag.origW - newW);
                 }
                 if (mode.includes('n')) {
-                    newY = coverDragState.origY + (coverDragState.origH - newH);
+                    newY = publicationCoverEditor.drag.origY + (publicationCoverEditor.drag.origH - newH);
                 }
                 el.scale = targetScale;
             } else {
                 if (mode.includes('e')) {
-                    newW = Math.max(10, coverDragState.origW + dx);
+                    newW = Math.max(10, publicationCoverEditor.drag.origW + dx);
                 }
                 if (mode.includes('s')) {
-                    newH = Math.max(10, coverDragState.origH + dy);
+                    newH = Math.max(10, publicationCoverEditor.drag.origH + dy);
                 }
                 if (mode.includes('w')) {
-                    newW = Math.max(10, coverDragState.origW - dx);
-                    newX = coverDragState.origX + dx;
+                    newW = Math.max(10, publicationCoverEditor.drag.origW - dx);
+                    newX = publicationCoverEditor.drag.origX + dx;
                 }
                 if (mode.includes('n')) {
-                    newH = Math.max(10, coverDragState.origH - dy);
-                    newY = coverDragState.origY + dy;
+                    newH = Math.max(10, publicationCoverEditor.drag.origH - dy);
+                    newY = publicationCoverEditor.drag.origY + dy;
                 }
                 const scaleW = newW / (baseW || 1);
                 const scaleH = newH / (baseH || 1);
                 el.scale = Math.max(scaleW, scaleH);
             }
-            if (el.shape === 'polygon' && Array.isArray(coverDragState.origPoints)) {
-                const origBB = getPolygonBBox(coverDragState.origPoints) || {
-                    x: coverDragState.origX,
-                    y: coverDragState.origY,
-                    width: coverDragState.origW,
-                    height: coverDragState.origH
+            if (el.shape === 'polygon' && Array.isArray(publicationCoverEditor.drag.origPoints)) {
+                const origBB = getPolygonBBox(publicationCoverEditor.drag.origPoints) || {
+                    x: publicationCoverEditor.drag.origX,
+                    y: publicationCoverEditor.drag.origY,
+                    width: publicationCoverEditor.drag.origW,
+                    height: publicationCoverEditor.drag.origH
                 };
                 const originX = mode.includes('w') ? (origBB.x + origBB.width) : origBB.x;
                 const originY = mode.includes('n') ? (origBB.y + origBB.height) : origBB.y;
                 const sx = lockAspect ? (newW / (origBB.width || 1)) : (newW / (origBB.width || 1));
                 const sy = lockAspect ? (newH / (origBB.height || 1)) : (newH / (origBB.height || 1));
-                const pts = scalePolygon(coverDragState.origPoints, sx, sy, originX, originY);
+                const pts = scalePolygon(publicationCoverEditor.drag.origPoints, sx, sy, originX, originY);
                 el.points = pts;
                 const bb = getPolygonBBox(pts);
                 if (bb) {
@@ -14748,24 +14555,24 @@
                 el.width = newW;
                 el.height = newH;
             }
-            if (!coverDragState.moved) {
-                if (Math.abs(newW - coverDragState.origW) > 0.25 || Math.abs(newH - coverDragState.origH) > 0.25 || Math.abs(newX - coverDragState.origX) > 0.25 || Math.abs(newY - coverDragState.origY) > 0.25) {
-                    coverDragState.moved = true;
+            if (!publicationCoverEditor.drag.moved) {
+                if (Math.abs(newW - publicationCoverEditor.drag.origW) > 0.25 || Math.abs(newH - publicationCoverEditor.drag.origH) > 0.25 || Math.abs(newX - publicationCoverEditor.drag.origX) > 0.25 || Math.abs(newY - publicationCoverEditor.drag.origY) > 0.25) {
+                    publicationCoverEditor.drag.moved = true;
                 }
             }
         }
         syncCoverElementControls();
-        if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
+        if (publicationCoverEditor.state.background) renderCoverOverlay(publicationCoverEditor.state.background);
         evt.preventDefault();
     }
 
     function endCoverDrag() {
-        if (!coverDragState.active) return;
-        coverDragState.active = false;
-        const finishedId = coverDragState.id;
-        coverDragState.id = null;
+        if (!publicationCoverEditor.drag.active) return;
+        publicationCoverEditor.drag.active = false;
+        const finishedId = publicationCoverEditor.drag.id;
+        publicationCoverEditor.drag.id = null;
         // Only commit and rebuild if there was real movement
-        if (coverDragState.moved) {
+        if (publicationCoverEditor.drag.moved) {
             pushCoverHistory();
             if (finishedId) {
                 applyProxyToBackgroundById(finishedId);
@@ -14774,7 +14581,7 @@
     }
 
     function renderCoverOverlay(bg) {
-        const container = document.getElementById('coverBuilderPreview');
+        const container = publicationCoverEditor.element('coverBuilderPreview');
         if (!container) return;
         if (!bg || !bg.dataUrl) {
             container.innerHTML = '<span style="color:#888; font-size:0.9em;">Select a cover template first.</span>';
@@ -14793,16 +14600,16 @@
         const aspect = bg.width && bg.height ? `${bg.width}/${bg.height}` : '8.5/11';
         container.style.aspectRatio = aspect;
         const bgUrl = bg.dataUrl + (bg.version ? `#v=${bg.version}` : '');
-        const elements = Array.isArray(coverBuilderState.elements) ? coverBuilderState.elements : [];
+        const elements = Array.isArray(publicationCoverEditor.state.elements) ? publicationCoverEditor.state.elements : [];
         // Ensure background proxy has valid box; hydrate from frame/SVG if zero
-        const frame = coverBuilderState.photoFrame;
+        const frame = publicationCoverEditor.state.photoFrame;
         const bgProxyHyd = elements.find(e => e.isBackgroundProxy);
         const needsHydrateFrame = !frame || !Number.isFinite(frame.x) || !Number.isFinite(frame.y) || !Number.isFinite(frame.width) || frame.width === 0 || !Number.isFinite(frame.height) || frame.height === 0;
         const needsHydrateProxy = bgProxyHyd && (!Number.isFinite(bgProxyHyd.width) || bgProxyHyd.width === 0 || !Number.isFinite(bgProxyHyd.height) || bgProxyHyd.height === 0);
         if (needsHydrateFrame || needsHydrateProxy) {
             const hydrated = hydratePhotoFrameFromSvg();
             if (hydrated) {
-                coverBuilderState.photoFrame = hydrated;
+                publicationCoverEditor.state.photoFrame = hydrated;
                 if (bgProxyHyd) {
                     bgProxyHyd.x = hydrated.x;
                     bgProxyHyd.y = hydrated.y;
@@ -14831,8 +14638,8 @@
             bgProxyHyd.baseWidth = bgProxyHyd.baseWidth || w;
             bgProxyHyd.baseHeight = bgProxyHyd.baseHeight || h;
         }
-        const selectedSet = new Set(Array.isArray(coverBuilderState.selectedIds) ? coverBuilderState.selectedIds : []);
-        if (coverBuilderState.authorOmitBylinePermission) {
+        const selectedSet = new Set(Array.isArray(publicationCoverEditor.state.selectedIds) ? publicationCoverEditor.state.selectedIds : []);
+        if (publicationCoverEditor.state.authorOmitBylinePermission) {
             const bylineEl = elements.find(e => (e.id || '').toLowerCase() === 'byline');
             if (bylineEl && !bylineEl._omitPermissionApplied) {
                 if (bylineEl.visible !== false) bylineEl.visible = false;
@@ -14848,9 +14655,9 @@
         // If the background photo proxy is hidden, paint an opaque mask over its area so the
         // embedded photo in the background <object> is visually suppressed.
         const photoProxy = elements.find(e => e.isBackgroundProxy);
-        const photoMask = (photoProxy && photoProxy.visible === false && coverBuilderState.photoFrame) ?
+        const photoMask = (photoProxy && photoProxy.visible === false && publicationCoverEditor.state.photoFrame) ?
             (() => {
-                const f = coverBuilderState.photoFrame;
+                const f = publicationCoverEditor.state.photoFrame;
                 const fx = Number(f.x) || 0;
                 const fy = Number(f.y) || 0;
                 const fw = Number(f.width || f.intrinsicWidth) || (bg.width || 1000);
@@ -14947,7 +14754,7 @@
             }
         })();
 
-        const zoomVal = Number(coverBuilderState.previewZoom) || 1;
+        const zoomVal = Number(publicationCoverEditor.state.previewZoom) || 1;
         container.innerHTML = `
             <div data-cover-zoom-outer style="position:relative; width:100%; height:100%; display:flex; align-items:flex-start; justify-content:center; overflow:hidden;">
                 <div data-cover-zoom-wrap style="position:relative; width:100%; height:100%; transform:scale(${zoomVal}); transform-origin:center top;">
@@ -14968,31 +14775,31 @@
     }
 
     function applyCoverPreviewZoom() {
-        const wrap = document.querySelector('#coverBuilderPreview [data-cover-zoom-wrap]');
-        const z = Math.max(0.5, Math.min(3, Number(coverBuilderState.previewZoom) || 1));
-        coverBuilderState.previewZoom = z;
+        const wrap = publicationCoverEditor.element('coverBuilderPreview')?.querySelector('[data-cover-zoom-wrap]');
+        const z = Math.max(0.5, Math.min(3, Number(publicationCoverEditor.state.previewZoom) || 1));
+        publicationCoverEditor.state.previewZoom = z;
         if (wrap) {
             wrap.style.transform = `scale(${z})`;
             wrap.style.transformOrigin = 'center top';
         }
-        const label = document.getElementById('coverPreviewZoomLabel');
+        const label = publicationCoverEditor.element('coverPreviewZoomLabel');
         if (label) {
             label.textContent = Math.round(z * 100) + '%';
         }
     }
 
     function adjustCoverPreviewZoom(delta) {
-        const current = Number(coverBuilderState.previewZoom) || 1;
-        coverBuilderState.previewZoom = current + delta;
+        const current = Number(publicationCoverEditor.state.previewZoom) || 1;
+        publicationCoverEditor.state.previewZoom = current + delta;
         applyCoverPreviewZoom();
     }
 
     function renderCoverElementList() {
-        const treeContainer = document.getElementById('coverElementTree');
+        const treeContainer = publicationCoverEditor.element('coverElementTree');
         if (!treeContainer) return;
-        coverBuilderState.elements = normalizeCoverElements(coverBuilderState.elements || []);
-        const elements = Array.isArray(coverBuilderState.elements) ? coverBuilderState.elements : [];
-        const isSharedTemplate = (typeof coverTemplateSource === 'string' && coverTemplateSource.toLowerCase() === 'shared');
+        publicationCoverEditor.state.elements = normalizeCoverElements(publicationCoverEditor.state.elements || []);
+        const elements = Array.isArray(publicationCoverEditor.state.elements) ? publicationCoverEditor.state.elements : [];
+        const isSharedTemplate = (typeof publicationCoverEditor.templateSource === 'string' && publicationCoverEditor.templateSource.toLowerCase() === 'shared');
         const needsZ = elements.some(el => typeof el.z !== 'number');
         let orderedElements;
         if (isSharedTemplate) {
@@ -15030,8 +14837,8 @@
             }
             orderedElements = [...elements].sort((a, b) => (b.z || 0) - (a.z || 0));
         }
-        if (!Array.isArray(coverBuilderState.selectedIds)) {
-            coverBuilderState.selectedIds = [];
+        if (!Array.isArray(publicationCoverEditor.state.selectedIds)) {
+            publicationCoverEditor.state.selectedIds = [];
             if (window?.HOA_CONFIG?.debug) {
                 console.debug('cover path render', {
                     id: el.id,
@@ -15051,11 +14858,11 @@
                 });
             }
         }
-        if (!coverBuilderState.selectedIds.length && orderedElements.length) {
-            coverBuilderState.selectedIds = [orderedElements[0].id];
+        if (!publicationCoverEditor.state.selectedIds.length && orderedElements.length) {
+            publicationCoverEditor.state.selectedIds = [orderedElements[0].id];
         }
-        coverBuilderState.selectedId = coverBuilderState.selectedIds[0] || '';
-        const selectedSet = new Set(coverBuilderState.selectedIds);
+        publicationCoverEditor.state.selectedId = publicationCoverEditor.state.selectedIds[0] || '';
+        const selectedSet = new Set(publicationCoverEditor.state.selectedIds);
         const tree = buildCoverElementTree(orderedElements);
 
         const renderNode = (node, depth = 0) => {
@@ -15070,7 +14877,7 @@
             const rowBg = isSelected ? '#eef2ff' : 'transparent';
             const rowBorder = isSelected ? '1px solid #cdd7ff' : '1px solid transparent';
             const dragAttrs = `draggable="true" ondragstart="handleCoverListDragStart(event,'${node.id}')" ondragover="handleCoverListDragOver(event,'${node.id}')" ondragleave="handleCoverListDragLeave(event,'${node.id}')" ondrop="handleCoverListDrop(event,'${node.id}')"`;
-            const isDropTarget = coverListDragState.targetId === node.id;
+            const isDropTarget = publicationCoverEditor.listDrag.targetId === node.id;
             const dropStyle = isDropTarget ? 'box-shadow: inset 0 2px 0 0 #0d6efd;' : '';
             const label = node.displayId || node.id || node.type || 'element';
             const typeBadge = node.type ? `<span style="font-size:0.75em; color:#666;">${node.type}</span>` : '';
@@ -15109,24 +14916,24 @@
     }
 
     function updateAddElementAvailability() {
-        const btn = document.getElementById('coverAddElementBtn');
-        const sel = document.getElementById('coverAddElementSelect');
-        const enabled = !!(coverBuilderState && coverBuilderState.background && coverBuilderState.background.dataUrl);
+        const btn = publicationCoverEditor.element('coverAddElementBtn');
+        const sel = publicationCoverEditor.element('coverAddElementSelect');
+        const enabled = !!(publicationCoverEditor.state && publicationCoverEditor.state.background && publicationCoverEditor.state.background.dataUrl);
         if (btn) btn.disabled = !enabled;
         if (sel) sel.disabled = !enabled;
     }
 
     function handleCoverExportFormatChange(val) {
-        coverBuilderState.exportFormat = val || 'jpeg-high';
-        coverBuilderState.exportQuality = getExportQualityForFormat(coverBuilderState.exportFormat);
-        coverBuilderState.dirty = true;
+        publicationCoverEditor.state.exportFormat = val || 'jpeg-high';
+        publicationCoverEditor.state.exportQuality = getExportQualityForFormat(publicationCoverEditor.state.exportFormat);
+        publicationCoverEditor.state.dirty = true;
     }
 
     function handleAuthorOmitBylinePermissionChange(checked) {
-        coverBuilderState.authorOmitBylinePermission = !!checked;
-        coverBuilderState.dirty = true;
+        publicationCoverEditor.state.authorOmitBylinePermission = !!checked;
+        publicationCoverEditor.state.dirty = true;
         // If permission is granted, default-hide the byline element; user may re-show via eye icon
-        const bylineEl = (coverBuilderState.elements || []).find(e => (e.id || '').toLowerCase() === 'byline');
+        const bylineEl = (publicationCoverEditor.state.elements || []).find(e => (e.id || '').toLowerCase() === 'byline');
         if (bylineEl) {
             if (checked && bylineEl.visible !== false) {
                 bylineEl.visible = false;
@@ -15136,7 +14943,7 @@
                 // do not auto-show; user controls visibility; leave as-is
             }
             renderCoverElementList();
-            if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
+            if (publicationCoverEditor.state.background) renderCoverOverlay(publicationCoverEditor.state.background);
         }
     }
 
@@ -15149,33 +14956,33 @@
     }
 
     function toggleCoverElementList() {
-        const block = document.getElementById('coverElementListRow');
+        const block = publicationCoverEditor.element('coverElementListRow');
         if (!block) return;
-        coverElementListCollapsed = !coverElementListCollapsed;
+        publicationCoverEditor.elementListCollapsed = !publicationCoverEditor.elementListCollapsed;
         applyCoverElementListCollapseState();
     }
 
     function expandCoverElementList() {
-        if (coverElementListCollapsed) {
-            coverElementListCollapsed = false;
+        if (publicationCoverEditor.elementListCollapsed) {
+            publicationCoverEditor.elementListCollapsed = false;
             applyCoverElementListCollapseState();
         }
     }
 
     // Keep background photo proxies in sync when their overlay element moves or changes
     function applyProxyToBackgroundById(id) {
-        const proxy = coverBuilderState.elements.find(e => e.id === id && e.isBackgroundProxy);
+        const proxy = publicationCoverEditor.state.elements.find(e => e.id === id && e.isBackgroundProxy);
         if (!proxy) return;
         syncPhotoFrameFromProxy(proxy);
-        coverRebuildBackgroundSvg(coverBuilderState.photoHref || proxy.imagePath || '', proxy, 'applyProxyToBackgroundById');
-        if (coverBuilderState.background) {
-            renderCoverOverlay(coverBuilderState.background);
+        coverRebuildBackgroundSvg(publicationCoverEditor.state.photoHref || proxy.imagePath || '', proxy, 'applyProxyToBackgroundById');
+        if (publicationCoverEditor.state.background) {
+            renderCoverOverlay(publicationCoverEditor.state.background);
         }
     }
 
     function syncPhotoFrameFromProxy(proxy) {
         if (!proxy) return;
-        coverBuilderState.photoFrame = {
+        publicationCoverEditor.state.photoFrame = {
             x: proxy.x,
             y: proxy.y,
             width: proxy.width,
@@ -15187,9 +14994,9 @@
     }
 
     function hydratePhotoFrameFromSvg() {
-        const bg = coverBuilderState.background;
+        const bg = publicationCoverEditor.state.background;
         if (!bg || !bg.svgDoc) return null;
-        const photoId = coverBuilderState.photoId || 'photo_x5F_1';
+        const photoId = publicationCoverEditor.state.photoId || 'photo_x5F_1';
         let node = bg.svgDoc.querySelector(`#${CSS.escape(photoId)}`) || bg.svgDoc.getElementById(photoId);
         if (!node) {
             node = bg.svgDoc.querySelector('#photo_1, #photo_x5F_1, #photo-1') ||
@@ -15218,12 +15025,12 @@
     }
 
     function applyCoverElementListCollapseState() {
-        const block = document.getElementById('coverElementListRow');
-        const treeShell = document.getElementById('coverElementTreeShell');
-        const tree = document.getElementById('coverElementTree');
-        const inlineChevron = document.getElementById('coverElementInlineChevron');
+        const block = publicationCoverEditor.element('coverElementListRow');
+        const treeShell = publicationCoverEditor.element('coverElementTreeShell');
+        const tree = publicationCoverEditor.element('coverElementTree');
+        const inlineChevron = publicationCoverEditor.element('coverElementInlineChevron');
         if (!block || !treeShell || !tree) return;
-        if (coverElementListCollapsed) {
+        if (publicationCoverEditor.elementListCollapsed) {
             treeShell.style.maxHeight = '46px';
             tree.style.maxHeight = '44px';
             block.style.display = 'block';
@@ -15237,8 +15044,7 @@
     }
 
     function toggleCoverAspectLock() {
-        coverAspectLocked = !coverAspectLocked;
-        coverBuilderState.aspectLocked = coverAspectLocked;
+        publicationCoverEditor.state.aspectLocked = !publicationCoverEditor.state.aspectLocked;
         updateAspectLockUI();
     }
 
@@ -15249,13 +15055,13 @@
     }
 
     function handleCoverListDragStart(evt, id) {
-        const el = (coverBuilderState.elements || []).find(e => e.id === id);
+        const el = (publicationCoverEditor.state.elements || []).find(e => e.id === id);
         if (!el || el.locked) {
             if (evt && evt.preventDefault) evt.preventDefault();
             return;
         }
-        coverListDragState.id = id;
-        coverListDragState.targetId = null;
+        publicationCoverEditor.listDrag.id = id;
+        publicationCoverEditor.listDrag.targetId = null;
         if (evt?.dataTransfer) {
             evt.dataTransfer.effectAllowed = 'move';
             evt.dataTransfer.setData('text/plain', id);
@@ -15263,59 +15069,59 @@
     }
 
     function handleCoverListDragOver(evt, targetId) {
-        if (!coverListDragState.id || coverListDragState.id === targetId) return;
+        if (!publicationCoverEditor.listDrag.id || publicationCoverEditor.listDrag.id === targetId) return;
         if (evt && evt.preventDefault) evt.preventDefault();
         if (evt?.dataTransfer) evt.dataTransfer.dropEffect = 'move';
-        coverListDragState.targetId = targetId;
+        publicationCoverEditor.listDrag.targetId = targetId;
         applyCoverListDropHighlight(evt?.currentTarget, true);
     }
 
     function handleCoverListDrop(evt, targetId) {
         if (evt && evt.preventDefault) evt.preventDefault();
-        const srcId = coverListDragState.id;
+        const srcId = publicationCoverEditor.listDrag.id;
         applyCoverListDropHighlight(evt?.currentTarget, false);
-        coverListDragState.targetId = null;
-        coverListDragState.id = null;
+        publicationCoverEditor.listDrag.targetId = null;
+        publicationCoverEditor.listDrag.id = null;
         if (!srcId || !targetId || srcId === targetId) return;
-        const arr = coverBuilderState.elements ? [...coverBuilderState.elements] : [];
+        const arr = publicationCoverEditor.state.elements ? [...publicationCoverEditor.state.elements] : [];
         const fromIdx = arr.findIndex(e => e.id === srcId);
         const toIdx = arr.findIndex(e => e.id === targetId);
         if (fromIdx === -1 || toIdx === -1) return;
         const [moved] = arr.splice(fromIdx, 1);
         const insertIdx = fromIdx < toIdx ? Math.max(0, toIdx - 1) : toIdx;
         arr.splice(insertIdx, 0, moved);
-        coverBuilderState.elements = normalizeCoverElements(arr);
+        publicationCoverEditor.state.elements = normalizeCoverElements(arr);
         // Recompute z-order to match the new list ordering so visual stacking follows the drag result
-        updateCoverZFromOrder(coverBuilderState.elements);
-        coverBuilderState.selectedIds = [moved.id];
-        coverBuilderState.selectedId = moved.id;
+        updateCoverZFromOrder(publicationCoverEditor.state.elements);
+        publicationCoverEditor.state.selectedIds = [moved.id];
+        publicationCoverEditor.state.selectedId = moved.id;
         renderCoverElementList();
-        if (coverBuilderState.background) {
-            renderCoverOverlay(coverBuilderState.background);
+        if (publicationCoverEditor.state.background) {
+            renderCoverOverlay(publicationCoverEditor.state.background);
         }
         pushCoverHistory();
     }
 
     function handleCoverListDragLeave(evt, targetId) {
-        if (!coverListDragState.id) return;
+        if (!publicationCoverEditor.listDrag.id) return;
         // Only clear highlight if leaving the current target
-        if (coverListDragState.targetId === targetId) {
-            coverListDragState.targetId = null;
+        if (publicationCoverEditor.listDrag.targetId === targetId) {
+            publicationCoverEditor.listDrag.targetId = null;
             applyCoverListDropHighlight(evt?.currentTarget, false);
         }
     }
 
     function updateAspectLockUI() {
-        const icon = document.getElementById('coverAspectIcon');
-        const btn = document.getElementById('coverAspectToggle');
+        const icon = publicationCoverEditor.element('coverAspectIcon');
+        const btn = publicationCoverEditor.element('coverAspectToggle');
         if (icon) {
-            icon.textContent = coverAspectLocked ? '🔗' : '⇆';
+            icon.textContent = publicationCoverEditor.state.aspectLocked ? '🔗' : '⇆';
             icon.style.color = '';
         }
         if (btn) {
             btn.classList.remove('btn-primary');
             btn.classList.add('btn-light');
-            btn.title = coverAspectLocked ? 'Aspect ratio locked (click to unlock)' : 'Aspect ratio free (click to lock)';
+            btn.title = publicationCoverEditor.state.aspectLocked ? 'Aspect ratio locked (click to unlock)' : 'Aspect ratio free (click to lock)';
             btn.style.backgroundColor = '';
             btn.style.borderColor = '';
         }
@@ -15349,11 +15155,11 @@
         if (!id) return;
         if (evt) evt.stopPropagation();
         const ids = Array.isArray(multiIds) && multiIds.length ? multiIds : [id];
-        coverBuilderState.selectedIds = ids;
-        coverBuilderState.selectedId = ids[0] || '';
+        publicationCoverEditor.state.selectedIds = ids;
+        publicationCoverEditor.state.selectedId = ids[0] || '';
         syncCoverElementControls();
-        if (coverBuilderState.background) {
-            renderCoverOverlay(coverBuilderState.background);
+        if (publicationCoverEditor.state.background) {
+            renderCoverOverlay(publicationCoverEditor.state.background);
         }
         renderCoverElementList();
         renderCoverColorSwatches();
@@ -15365,27 +15171,27 @@
             evt.preventDefault();
         }
         if (!id) return;
-        const el = coverBuilderState.elements.find(e => e.id === id);
+        const el = publicationCoverEditor.state.elements.find(e => e.id === id);
         if (!el) return;
         const idLower = (id || '').toLowerCase();
         const currentVisible = !((el.visible === false) || (el.visible === 'false') || (el.visible === 0) || (el.visible === '0'));
         const nextVisible = !currentVisible;
 
         // Prevent hiding byline unless permission granted
-        if (idLower === 'byline' && nextVisible === false && !coverBuilderState.authorOmitBylinePermission) {
+        if (idLower === 'byline' && nextVisible === false && !publicationCoverEditor.state.authorOmitBylinePermission) {
             // Double-check modal checkbox state in case state desynced
             const chk = document.getElementById('modal_authorOmitBylinePermission');
             if (chk && chk.checked) {
-                coverBuilderState.authorOmitBylinePermission = true;
+                publicationCoverEditor.state.authorOmitBylinePermission = true;
             }
         }
-        if (idLower === 'byline' && nextVisible === false && !coverBuilderState.authorOmitBylinePermission) {
+        if (idLower === 'byline' && nextVisible === false && !publicationCoverEditor.state.authorOmitBylinePermission) {
             showInlineBylineWarning('Disabling a byline may be a copyright violation. Permission has not been granted to remove it.');
             return false;
         }
         pushCoverHistory();
         const childrenByParent = new Map();
-        (coverBuilderState.elements || []).forEach(e => {
+        (publicationCoverEditor.state.elements || []).forEach(e => {
             const p = (e.parentId || '').toLowerCase();
             if (!childrenByParent.has(p)) childrenByParent.set(p, []);
             childrenByParent.get(p).push(e);
@@ -15400,7 +15206,7 @@
             kids.forEach(k => stack.push((k.id || '').toLowerCase()));
         }
 
-        coverBuilderState.elements = coverBuilderState.elements.map(e => {
+        publicationCoverEditor.state.elements = publicationCoverEditor.state.elements.map(e => {
             const key = (e.id || '').toLowerCase();
             if (cascadeIds.has(key)) {
                 return Object.assign({}, e, {
@@ -15410,8 +15216,8 @@
             return e;
         });
         renderCoverElementList();
-        if (coverBuilderState.background) {
-            renderCoverOverlay(coverBuilderState.background);
+        if (publicationCoverEditor.state.background) {
+            renderCoverOverlay(publicationCoverEditor.state.background);
         }
         renderCoverColorSwatches();
         pushCoverHistory();
@@ -15494,16 +15300,16 @@
             evt.preventDefault();
         }
         if (!id) return false;
-        const el = coverBuilderState.elements.find(e => e.id === id);
+        const el = publicationCoverEditor.state.elements.find(e => e.id === id);
         if (!el) return false;
         pushCoverHistory();
         el.locked = !el.locked;
-        coverBuilderState.dirty = true;
+        publicationCoverEditor.state.dirty = true;
         // If locked, drop from selection so it cannot stay active
         if (el.locked) {
-            coverBuilderState.selectedIds = (coverBuilderState.selectedIds || []).filter(selId => selId !== el.id);
-            if (coverBuilderState.selectedId === el.id) {
-                coverBuilderState.selectedId = coverBuilderState.selectedIds[0] || '';
+            publicationCoverEditor.state.selectedIds = (publicationCoverEditor.state.selectedIds || []).filter(selId => selId !== el.id);
+            if (publicationCoverEditor.state.selectedId === el.id) {
+                publicationCoverEditor.state.selectedId = publicationCoverEditor.state.selectedIds[0] || '';
             }
         }
         if (window?.HOA_CONFIG?.debug) {
@@ -15513,8 +15319,8 @@
             });
         }
         renderCoverElementList();
-        if (coverBuilderState.background) {
-            renderCoverOverlay(coverBuilderState.background);
+        if (publicationCoverEditor.state.background) {
+            renderCoverOverlay(publicationCoverEditor.state.background);
         }
         return false;
     }
@@ -15524,27 +15330,27 @@
         const toRemove = new Set();
         const walk = (targetId) => {
             toRemove.add(targetId.toLowerCase());
-            (coverBuilderState.elements || []).forEach(el => {
+            (publicationCoverEditor.state.elements || []).forEach(el => {
                 if ((el.parentId || '').toLowerCase() === targetId.toLowerCase()) {
                     walk(el.id);
                 }
             });
         };
         walk(id);
-        coverBuilderState.elements = (coverBuilderState.elements || []).filter(el => !toRemove.has((el.id || '').toLowerCase()));
+        publicationCoverEditor.state.elements = (publicationCoverEditor.state.elements || []).filter(el => !toRemove.has((el.id || '').toLowerCase()));
         // Clean selection
-        coverBuilderState.selectedIds = (coverBuilderState.selectedIds || []).filter(sel => !toRemove.has((sel || '').toLowerCase()));
-        if (coverBuilderState.selectedIds.length === 0 && coverBuilderState.elements.length) {
-            coverBuilderState.selectedIds = [coverBuilderState.elements[0].id];
+        publicationCoverEditor.state.selectedIds = (publicationCoverEditor.state.selectedIds || []).filter(sel => !toRemove.has((sel || '').toLowerCase()));
+        if (publicationCoverEditor.state.selectedIds.length === 0 && publicationCoverEditor.state.elements.length) {
+            publicationCoverEditor.state.selectedIds = [publicationCoverEditor.state.elements[0].id];
         }
-        coverBuilderState.selectedId = coverBuilderState.selectedIds[0] || '';
+        publicationCoverEditor.state.selectedId = publicationCoverEditor.state.selectedIds[0] || '';
     }
 
     function flipCoverElement(axis) {
-        const ids = Array.isArray(coverBuilderState.selectedIds) && coverBuilderState.selectedIds.length ? coverBuilderState.selectedIds : (coverBuilderState.selectedId ? [coverBuilderState.selectedId] : []);
+        const ids = Array.isArray(publicationCoverEditor.state.selectedIds) && publicationCoverEditor.state.selectedIds.length ? publicationCoverEditor.state.selectedIds : (publicationCoverEditor.state.selectedId ? [publicationCoverEditor.state.selectedId] : []);
         if (!ids.length) return;
         pushCoverHistory();
-        coverBuilderState.elements = coverBuilderState.elements.map(el => {
+        publicationCoverEditor.state.elements = publicationCoverEditor.state.elements.map(el => {
             if (ids.includes(el.id)) {
                 const next = Object.assign({}, el);
                 if (axis === 'x') next.flipX = !next.flipX;
@@ -15554,17 +15360,17 @@
             return el;
         });
         renderCoverElementList();
-        if (coverBuilderState.background) {
-            renderCoverOverlay(coverBuilderState.background);
+        if (publicationCoverEditor.state.background) {
+            renderCoverOverlay(publicationCoverEditor.state.background);
         }
         pushCoverHistory();
     }
 
     function rotateCoverElement() {
-        const ids = Array.isArray(coverBuilderState.selectedIds) && coverBuilderState.selectedIds.length ? coverBuilderState.selectedIds : (coverBuilderState.selectedId ? [coverBuilderState.selectedId] : []);
+        const ids = Array.isArray(publicationCoverEditor.state.selectedIds) && publicationCoverEditor.state.selectedIds.length ? publicationCoverEditor.state.selectedIds : (publicationCoverEditor.state.selectedId ? [publicationCoverEditor.state.selectedId] : []);
         if (!ids.length) return;
         pushCoverHistory();
-        coverBuilderState.elements = coverBuilderState.elements.map(el => {
+        publicationCoverEditor.state.elements = publicationCoverEditor.state.elements.map(el => {
             if (ids.includes(el.id)) {
                 const next = Object.assign({}, el);
                 const rot = Number(next.rotation) || 0;
@@ -15574,8 +15380,8 @@
             return el;
         });
         renderCoverElementList();
-        if (coverBuilderState.background) {
-            renderCoverOverlay(coverBuilderState.background);
+        if (publicationCoverEditor.state.background) {
+            renderCoverOverlay(publicationCoverEditor.state.background);
         }
         pushCoverHistory();
     }
@@ -15586,7 +15392,7 @@
             evt.preventDefault();
         }
         if (!id) return false;
-        const el = coverBuilderState.elements.find(e => e.id === id);
+        const el = publicationCoverEditor.state.elements.find(e => e.id === id);
         if (el && el.isBackgroundProxy) {
             alert('The background photo control cannot be deleted.');
             return false;
@@ -15598,8 +15404,8 @@
         pushCoverHistory();
         deleteCoverElementById(id);
         renderCoverElementList();
-        if (coverBuilderState.background) {
-            renderCoverOverlay(coverBuilderState.background);
+        if (publicationCoverEditor.state.background) {
+            renderCoverOverlay(publicationCoverEditor.state.background);
         }
         renderCoverColorSwatches();
         pushCoverHistory();
@@ -15607,11 +15413,11 @@
     }
 
     function syncCoverElementControls() {
-        const primaryId = Array.isArray(coverBuilderState.selectedIds) ? coverBuilderState.selectedIds[0] : coverBuilderState.selectedId;
-        coverBuilderState.selectedId = primaryId || coverBuilderState.selectedId;
-        const el = coverBuilderState.elements.find(e => e.id === primaryId);
+        const primaryId = Array.isArray(publicationCoverEditor.state.selectedIds) ? publicationCoverEditor.state.selectedIds[0] : publicationCoverEditor.state.selectedId;
+        publicationCoverEditor.state.selectedId = primaryId || publicationCoverEditor.state.selectedId;
+        const el = publicationCoverEditor.state.elements.find(e => e.id === primaryId);
         const setVal = (id, val) => {
-            const node = document.getElementById(id);
+            const node = publicationCoverEditor.element(id);
             if (node) node.value = val !== undefined && val !== null ? val : '';
         };
         if (!el) {
@@ -15642,7 +15448,7 @@
         setVal('coverInputH', el.height || 0);
         setVal('coverInputScale', (el.scale || 1).toFixed(2));
         setVal('coverInputFontSize', el.font?.size || 16);
-        const mode = (coverBuilderState.colorMode === 'stroke') ? 'stroke' : 'fill';
+        const mode = (publicationCoverEditor.state.colorMode === 'stroke') ? 'stroke' : 'fill';
         const currentColorVal = mode === 'stroke' ? (el.stroke || '#333333') : (el.color || '#000000');
         setVal('coverInputColor', currentColorVal);
         const inferredStrokeWidth = (() => {
@@ -15661,8 +15467,8 @@
         setVal('coverInputFontWeight', el.font?.weight || 'normal');
         setVal('coverInputFontStyle', el.font?.style || 'normal');
         updateAspectLockUI();
-        if (Array.isArray(coverBuilderState.fontFamilies) && coverBuilderState.fontFamilies.length) {
-            populateFontFamilyOptions(coverBuilderState.fontFamilies);
+        if (Array.isArray(publicationCoverEditor.state.fontFamilies) && publicationCoverEditor.state.fontFamilies.length) {
+            populateFontFamilyOptions(publicationCoverEditor.state.fontFamilies);
         } else {
             populateFontFamilyOptions([]); // default common list
         }
@@ -15822,10 +15628,10 @@
     }
 
     function updateCoverElementField(field, value) {
-        const ids = Array.isArray(coverBuilderState.selectedIds) && coverBuilderState.selectedIds.length ? coverBuilderState.selectedIds : (coverBuilderState.selectedId ? [coverBuilderState.selectedId] : []);
+        const ids = Array.isArray(publicationCoverEditor.state.selectedIds) && publicationCoverEditor.state.selectedIds.length ? publicationCoverEditor.state.selectedIds : (publicationCoverEditor.state.selectedId ? [publicationCoverEditor.state.selectedId] : []);
         if (!ids.length) return;
         pushCoverHistory();
-        const applyTo = coverBuilderState.elements.filter(e => ids.includes(e.id) && !e.locked);
+        const applyTo = publicationCoverEditor.state.elements.filter(e => ids.includes(e.id) && !e.locked);
         if (!applyTo.length) {
             alert('This element is locked. Unlock it to make changes.');
             return;
@@ -15837,8 +15643,8 @@
                 const op = Math.max(0, Math.min(100, isNaN(raw) ? 0 : raw));
                 const frac = op / 100;
                 el.opacity = frac;
-                const num = document.getElementById('coverInputOpacityNumber');
-                const rng = document.getElementById('coverInputOpacity');
+                const num = publicationCoverEditor.element('coverInputOpacityNumber');
+                const rng = publicationCoverEditor.element('coverInputOpacity');
                 if (num) num.value = op;
                 if (rng && rng.value != op) rng.value = op;
             } else if (field === 'text') {
@@ -15863,18 +15669,18 @@
                 // If any background proxy was edited, push changes to background photo
                 const proxy = applyTo.find(e => e.isBackgroundProxy);
                 if (proxy) {
-                    coverRebuildBackgroundSvg(coverBuilderState.photoHref || proxy.imagePath || '', proxy, 'updateField:stroke');
+                    coverRebuildBackgroundSvg(publicationCoverEditor.state.photoHref || proxy.imagePath || '', proxy, 'updateField:stroke');
                 }
             } else if (field === 'strokeWidth') {
                 const w = parseFloat(value);
                 el.strokeWidth = Number.isFinite(w) ? Math.max(0, w) : el.strokeWidth;
             } else if (field === 'width') {
                 if (el.isBackgroundProxy) {
-                    coverRebuildBackgroundSvg(coverBuilderState.photoHref || el.imagePath || '', el, 'updateField:width-pre');
+                    coverRebuildBackgroundSvg(publicationCoverEditor.state.photoHref || el.imagePath || '', el, 'updateField:width-pre');
                 }
                 const newW = Math.max(1, parseFloat(value) || 0);
                 const forceFree = el.type === 'text';
-                if (coverAspectLocked && !forceFree) {
+                if (publicationCoverEditor.state.aspectLocked && !forceFree) {
                     const scale = newW / (el.baseWidth || newW || 1);
                     applyScaleToElement(el, scale);
                 } else {
@@ -15882,12 +15688,12 @@
                     el.scale = newW / (el.baseWidth || newW || 1);
                 }
                 if (el.isBackgroundProxy) {
-                    coverRebuildBackgroundSvg(coverBuilderState.photoHref || el.imagePath || '', el, 'updateField:width-post');
+                    coverRebuildBackgroundSvg(publicationCoverEditor.state.photoHref || el.imagePath || '', el, 'updateField:width-post');
                 }
             } else if (field === 'height') {
                 const newH = Math.max(1, parseFloat(value) || 0);
                 const forceFree = el.type === 'text';
-                if (coverAspectLocked && !forceFree) {
+                if (publicationCoverEditor.state.aspectLocked && !forceFree) {
                     const scale = newH / (el.baseHeight || newH || 1);
                     applyScaleToElement(el, scale);
                 } else {
@@ -15904,27 +15710,27 @@
         // If any background proxy was edited, push changes to background photo and ensure base dims are sane
         const proxy = applyTo.find(e => e.isBackgroundProxy);
         if (proxy) {
-            if (!Number.isFinite(proxy.baseWidth) || proxy.baseWidth <= 0) proxy.baseWidth = proxy.width || coverBuilderState.photoFrame?.width || 400;
-            if (!Number.isFinite(proxy.baseHeight) || proxy.baseHeight <= 0) proxy.baseHeight = proxy.height || coverBuilderState.photoFrame?.height || 300;
-            coverRebuildBackgroundSvg(coverBuilderState.photoHref || proxy.imagePath || '', proxy, 'updateField:proxy-edit');
+            if (!Number.isFinite(proxy.baseWidth) || proxy.baseWidth <= 0) proxy.baseWidth = proxy.width || publicationCoverEditor.state.photoFrame?.width || 400;
+            if (!Number.isFinite(proxy.baseHeight) || proxy.baseHeight <= 0) proxy.baseHeight = proxy.height || publicationCoverEditor.state.photoFrame?.height || 300;
+            coverRebuildBackgroundSvg(publicationCoverEditor.state.photoHref || proxy.imagePath || '', proxy, 'updateField:proxy-edit');
         }
-        if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
+        if (publicationCoverEditor.state.background) renderCoverOverlay(publicationCoverEditor.state.background);
         pushCoverHistory();
     }
 
     function updateCoverElementFont(subField, value) {
-        const ids = Array.isArray(coverBuilderState.selectedIds) && coverBuilderState.selectedIds.length ? coverBuilderState.selectedIds : (coverBuilderState.selectedId ? [coverBuilderState.selectedId] : []);
+        const ids = Array.isArray(publicationCoverEditor.state.selectedIds) && publicationCoverEditor.state.selectedIds.length ? publicationCoverEditor.state.selectedIds : (publicationCoverEditor.state.selectedId ? [publicationCoverEditor.state.selectedId] : []);
         if (!ids.length) return;
         let normalizedVal = value;
         if (subField === 'family' && value) {
             ensureFallbackFontsFromFamilies([value]);
-            updateFontWeightOptionsForFamily(value, document.getElementById('coverInputFontWeight')?.value || '400');
+            updateFontWeightOptionsForFamily(value, publicationCoverEditor.element('coverInputFontWeight')?.value || '400');
         }
         if (subField === 'weight') {
             normalizedVal = normalizeFontWeightValue(value);
         }
         pushCoverHistory();
-        const applyTo = coverBuilderState.elements.filter(e => ids.includes(e.id) && !e.locked);
+        const applyTo = publicationCoverEditor.state.elements.filter(e => ids.includes(e.id) && !e.locked);
         if (!applyTo.length) {
             alert('This element is locked. Unlock it to make changes.');
             return;
@@ -15937,12 +15743,12 @@
                 el.font[subField] = normalizedVal || '';
             }
         });
-        if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
+        if (publicationCoverEditor.state.background) renderCoverOverlay(publicationCoverEditor.state.background);
         pushCoverHistory();
     }
 
     function updateFontWeightOptionsForFamily(family, currentWeight) {
-        const weightSel = document.getElementById('coverInputFontWeight');
+        const weightSel = publicationCoverEditor.element('coverInputFontWeight');
         if (!weightSel) return;
         const fam = normalizeFontFamilyName(family || '').toLowerCase();
         const normalizedCurrent = normalizeFontWeightValue(currentWeight || '400');
@@ -15968,16 +15774,15 @@
         weightSel.value = desired;
     }
 
-    const tintedSvgCache = new Map();
 
     function maybeTintSvgImage(el, color, opacity) {
         if (!el || !el.imagePath || !el.imagePath.toLowerCase().endsWith('.svg')) return;
         const key = `${el.imagePath}__${color}__${opacity}`;
-        if (tintedSvgCache.has(key)) {
-            const cached = tintedSvgCache.get(key);
+        if (publicationCoverEditor.tintedSvgCache.has(key)) {
+            const cached = publicationCoverEditor.tintedSvgCache.get(key);
             if (cached && cached !== el.tintedImagePath) {
                 el.tintedImagePath = cached;
-                if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
+                if (publicationCoverEditor.state.background) renderCoverOverlay(publicationCoverEditor.state.background);
             }
             return;
         }
@@ -16016,11 +15821,11 @@
                 type: 'image/svg+xml'
             });
             const url = URL.createObjectURL(blob);
-            tintedSvgCache.set(key, url);
+            publicationCoverEditor.tintedSvgCache.set(key, url);
             el.tintedImagePath = url;
-            if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
+            if (publicationCoverEditor.state.background) renderCoverOverlay(publicationCoverEditor.state.background);
         }).catch(() => {
-            tintedSvgCache.set(key, el.imagePath);
+            publicationCoverEditor.tintedSvgCache.set(key, el.imagePath);
         });
     }
 
@@ -16030,7 +15835,7 @@
             viewW,
             viewH,
             lineCount: svgDoc.querySelectorAll('line').length,
-            path: coverTemplateSource || 'unknown'
+            path: publicationCoverEditor.templateSource || 'unknown'
         });
         const existingIds = new Set();
         const autoCounters = {
@@ -16412,7 +16217,7 @@
                 backgroundPhotoFrame.intrinsicHeight = parseFloat(photoNode.getAttribute('height')) || bb.height || null;
                 const hrefRaw = photoNode.getAttribute('href') || photoNode.getAttribute('xlink:href') || '';
                 if (hrefRaw) {
-                    coverBuilderState.photoHref = hrefRaw;
+                    publicationCoverEditor.state.photoHref = hrefRaw;
                 }
             } catch (_e) {}
         }
@@ -16946,8 +16751,8 @@
         const svgRoot = svgDoc.documentElement;
         Array.from(svgRoot.children || []).forEach(child => addGenericNode(child, null));
 
-        coverBuilderState.photoFrame = backgroundPhotoFrame;
-        coverBuilderState.photoId = backgroundPhotoId;
+        publicationCoverEditor.state.photoFrame = backgroundPhotoFrame;
+        publicationCoverEditor.state.photoId = backgroundPhotoId;
 
         // Drop empty groups that have no children to avoid listing inert containers
         const childrenByParent = new Map();
@@ -17018,11 +16823,11 @@
                     })));
                 } catch (_e) {}
             }
-            coverBuilderState.elements = normalizeCoverElements(elems);
-            coverBuilderState.selectedIds = [elems[0].id];
-            coverBuilderState.selectedId = elems[0].id;
+            publicationCoverEditor.state.elements = normalizeCoverElements(elems);
+            publicationCoverEditor.state.selectedIds = [elems[0].id];
+            publicationCoverEditor.state.selectedId = elems[0].id;
             if (fontCandidates.size) {
-                coverBuilderState.fontFamilies = Array.from(fontCandidates);
+                publicationCoverEditor.state.fontFamilies = Array.from(fontCandidates);
             }
             await applyCoverTextFromDialog();
             await maybeApplyAccentPaletteToElements();
@@ -17040,10 +16845,10 @@
     }
 
     function nudgeCoverZ(delta) {
-        const ids = Array.isArray(coverBuilderState.selectedIds) && coverBuilderState.selectedIds.length ? coverBuilderState.selectedIds : (coverBuilderState.selectedId ? [coverBuilderState.selectedId] : []);
+        const ids = Array.isArray(publicationCoverEditor.state.selectedIds) && publicationCoverEditor.state.selectedIds.length ? publicationCoverEditor.state.selectedIds : (publicationCoverEditor.state.selectedId ? [publicationCoverEditor.state.selectedId] : []);
         if (!ids.length) return;
         pushCoverHistory();
-        const targets = coverBuilderState.elements.filter(e => ids.includes(e.id) && !e.locked);
+        const targets = publicationCoverEditor.state.elements.filter(e => ids.includes(e.id) && !e.locked);
         if (!targets.length) {
             alert('This element is locked. Unlock it to make changes.');
             return;
@@ -17052,12 +16857,12 @@
             el.z = (el.z || 0) + delta;
         });
         renderCoverElementList();
-        if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
+        if (publicationCoverEditor.state.background) renderCoverOverlay(publicationCoverEditor.state.background);
         pushCoverHistory();
     }
 
     function nextElementId(prefix) {
-        const existing = (coverBuilderState.elements || []).map(e => e.id || '');
+        const existing = (publicationCoverEditor.state.elements || []).map(e => e.id || '');
         let maxN = 0;
         existing.forEach(id => {
             const m = id.match(new RegExp('^' + prefix + '_(\\d+)$'));
@@ -17071,11 +16876,11 @@
 
     // Insert a new element at the front of the array so it receives the highest z after normalization
     function insertCoverElementAtTop(newEl, selectId) {
-        coverBuilderState.elements = [newEl, ...(coverBuilderState.elements || [])];
-        coverBuilderState.selectedIds = [selectId || newEl.id];
-        coverBuilderState.selectedId = selectId || newEl.id;
+        publicationCoverEditor.state.elements = [newEl, ...(publicationCoverEditor.state.elements || [])];
+        publicationCoverEditor.state.selectedIds = [selectId || newEl.id];
+        publicationCoverEditor.state.selectedId = selectId || newEl.id;
         renderCoverElementList();
-        if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
+        if (publicationCoverEditor.state.background) renderCoverOverlay(publicationCoverEditor.state.background);
     }
 
     function addCoverImageElement() {
@@ -17089,7 +16894,7 @@
             width: 400,
             height: 300,
             opacity: 1,
-            z: (coverBuilderState.elements.length ? Math.max(...coverBuilderState.elements.map(e => e.z || 0)) + 1 : 0),
+            z: (publicationCoverEditor.state.elements.length ? Math.max(...publicationCoverEditor.state.elements.map(e => e.z || 0)) + 1 : 0),
             imagePath: '',
             baseWidth: 400,
             baseHeight: 300,
@@ -17102,13 +16907,13 @@
     }
 
     function ensureUserPhotoElement() {
-        const existing = coverBuilderState.elements.find(e => e.id === 'photo_user');
+        const existing = publicationCoverEditor.state.elements.find(e => e.id === 'photo_user');
         if (existing) return existing.id;
-        let frame = coverBuilderState.photoFrame;
+        let frame = publicationCoverEditor.state.photoFrame;
         // Fallback: synthesize a frame from saved photoHref dimensions so local templates remain editable
         if (!frame || !Number.isFinite(frame.width) || !Number.isFinite(frame.height)) {
-            if (coverBuilderState.photoHref || coverBuilderState.photoLocalPath) {
-                const bg = coverBuilderState.background;
+            if (publicationCoverEditor.state.photoHref || publicationCoverEditor.state.photoLocalPath) {
+                const bg = publicationCoverEditor.state.background;
                 frame = {
                     x: 0,
                     y: 0,
@@ -17118,14 +16923,14 @@
                     intrinsicHeight: bg?.height || 1100,
                     originalTransform: ''
                 };
-                coverBuilderState.photoFrame = frame;
+                publicationCoverEditor.state.photoFrame = frame;
             }
         }
         if (!frame || !Number.isFinite(frame.width) || !Number.isFinite(frame.height)) {
             alert('This cover template does not define a replaceable photo frame.');
             return null;
         }
-        const zTop = coverBuilderState.elements.length ? Math.max(...coverBuilderState.elements.map(e => e.z || 0)) + 1 : 0;
+        const zTop = publicationCoverEditor.state.elements.length ? Math.max(...publicationCoverEditor.state.elements.map(e => e.z || 0)) + 1 : 0;
         const imgEl = {
             id: 'photo_user',
             displayId: 'photo_1 (background)',
@@ -17138,12 +16943,12 @@
             baseHeight: frame.height || frame.intrinsicHeight || 300,
             opacity: 1,
             z: zTop,
-            imagePath: coverBuilderState.photoHref || '',
+            imagePath: publicationCoverEditor.state.photoHref || '',
             scale: 1,
             parentId: frame.parentId || null,
             visible: true,
             isBackgroundProxy: true,
-            targetPhotoId: coverBuilderState.photoId || 'photo_x5F_1'
+            targetPhotoId: publicationCoverEditor.state.photoId || 'photo_x5F_1'
         };
         insertCoverElementAtTop(imgEl, 'photo_user');
         ensureCoverElementBases(imgEl);
@@ -17153,19 +16958,19 @@
     function changeCoverPhoto() {
         const targetId = ensureUserPhotoElement();
         if (!targetId) return;
-        coverBuilderState.photoTargetId = targetId;
+        publicationCoverEditor.state.photoTargetId = targetId;
         toggleInlineCoverPhotoChooser(true);
         refreshInlineCoverPhotoChooser();
     }
 
     function toggleInlineCoverPhotoChooser(show) {
-        const panel = document.getElementById('coverInlinePhotoChooser');
+        const panel = publicationCoverEditor.element('coverInlinePhotoChooser');
         if (!panel) return;
         panel.style.display = show ? 'block' : 'none';
     }
 
     function renderInlineCoverPhotoChooserItems(items = []) {
-        const grid = document.getElementById('coverInlinePhotoChooserGrid');
+        const grid = publicationCoverEditor.element('coverInlinePhotoChooserGrid');
         if (!grid) return;
         if (!Array.isArray(items) || items.length === 0) {
             grid.innerHTML = '<div style="padding:12px; color:#666; font-size:0.85em;">No images found in images-md.</div>';
@@ -17192,7 +16997,7 @@
     }
 
     async function refreshInlineCoverPhotoChooser() {
-        const grid = document.getElementById('coverInlinePhotoChooserGrid');
+        const grid = publicationCoverEditor.element('coverInlinePhotoChooserGrid');
         if (!grid) return;
         grid.innerHTML = '<div style="padding:10px; color:#666; font-size:0.85em;">Loading images...</div>';
 
@@ -17230,8 +17035,8 @@
     }
 
     async function selectInlineCoverPhoto(absPath, fileName, href) {
-        const targetId = coverBuilderState.photoTargetId || ensureUserPhotoElement();
-        const el = coverBuilderState.elements.find(e => e.id === targetId);
+        const targetId = publicationCoverEditor.state.photoTargetId || ensureUserPhotoElement();
+        const el = publicationCoverEditor.state.elements.find(e => e.id === targetId);
         if (!el) return;
 
         const lower = String(href || '').toLowerCase();
@@ -17244,10 +17049,10 @@
             el.imagePath = href;
         }
 
-        coverBuilderState.photoHref = href;
-        coverBuilderState.photoLocalPath = absPath;
+        publicationCoverEditor.state.photoHref = href;
+        publicationCoverEditor.state.photoLocalPath = absPath;
         coverRebuildBackgroundSvg(href, el, 'change-photo-inline');
-        renderCoverOverlay(coverBuilderState.background);
+        renderCoverOverlay(publicationCoverEditor.state.background);
         renderCoverElementList();
         pushCoverHistory();
         toggleInlineCoverPhotoChooser(false);
@@ -17255,9 +17060,9 @@
 
     function addCoverTextElement(inheritCurrentFont = false) {
         const id = nextElementId('text');
-        const fontFam = inheritCurrentFont ? (document.getElementById('coverInputFontFamily')?.value || '') : '';
-        const fontWeightVal = inheritCurrentFont ? (document.getElementById('coverInputFontWeight')?.value || '400') : '400';
-        const fontStyleVal = inheritCurrentFont ? (document.getElementById('coverInputFontStyle')?.value || 'normal') : 'normal';
+        const fontFam = inheritCurrentFont ? (publicationCoverEditor.element('coverInputFontFamily')?.value || '') : '';
+        const fontWeightVal = inheritCurrentFont ? (publicationCoverEditor.element('coverInputFontWeight')?.value || '400') : '400';
+        const fontStyleVal = inheritCurrentFont ? (publicationCoverEditor.element('coverInputFontStyle')?.value || 'normal') : 'normal';
         const newEl = {
             id,
             displayId: id,
@@ -17271,7 +17076,7 @@
             baseHeight: 40,
             color: getElementValue('modal_accentColor') || ACCENT_DEFAULT,
             opacity: 1,
-            z: (coverBuilderState.elements.length ? Math.max(...coverBuilderState.elements.map(e => e.z || 0)) + 1 : 1),
+            z: (publicationCoverEditor.state.elements.length ? Math.max(...publicationCoverEditor.state.elements.map(e => e.z || 0)) + 1 : 1),
             font: {
                 family: fontFam,
                 weight: normalizeFontWeightValue(fontWeightVal),
@@ -17307,7 +17112,7 @@
             opacity: 1,
             visible: true,
             rotation: 0,
-            z: (coverBuilderState.elements.length ? Math.max(...coverBuilderState.elements.map(e => e.z || 0)) + 1 : 1)
+            z: (publicationCoverEditor.state.elements.length ? Math.max(...publicationCoverEditor.state.elements.map(e => e.z || 0)) + 1 : 1)
         };
         insertCoverElementAtTop(newEl, id);
         pushCoverHistory();
@@ -17333,7 +17138,7 @@
             opacity: 1,
             visible: true,
             rotation: 0,
-            z: (coverBuilderState.elements.length ? Math.max(...coverBuilderState.elements.map(e => e.z || 0)) + 1 : 1)
+            z: (publicationCoverEditor.state.elements.length ? Math.max(...publicationCoverEditor.state.elements.map(e => e.z || 0)) + 1 : 1)
         };
         insertCoverElementAtTop(newEl, id);
         pushCoverHistory();
@@ -17377,7 +17182,7 @@
             opacity: 1,
             visible: true,
             rotation: 0,
-            z: (coverBuilderState.elements.length ? Math.max(...coverBuilderState.elements.map(e => e.z || 0)) + 1 : 1)
+            z: (publicationCoverEditor.state.elements.length ? Math.max(...publicationCoverEditor.state.elements.map(e => e.z || 0)) + 1 : 1)
         };
         insertCoverElementAtTop(newEl, id);
         pushCoverHistory();
@@ -17406,7 +17211,7 @@
             opacity: 1,
             visible: true,
             rotation: 0,
-            z: (coverBuilderState.elements.length ? Math.max(...coverBuilderState.elements.map(e => e.z || 0)) + 1 : 1)
+            z: (publicationCoverEditor.state.elements.length ? Math.max(...publicationCoverEditor.state.elements.map(e => e.z || 0)) + 1 : 1)
         };
         insertCoverElementAtTop(newEl, id);
         pushCoverHistory();
@@ -17436,14 +17241,14 @@
             opacity: 1,
             visible: true,
             rotation: 0,
-            z: (coverBuilderState.elements.length ? Math.max(...coverBuilderState.elements.map(e => e.z || 0)) + 1 : 1)
+            z: (publicationCoverEditor.state.elements.length ? Math.max(...publicationCoverEditor.state.elements.map(e => e.z || 0)) + 1 : 1)
         };
         insertCoverElementAtTop(newEl, id);
         pushCoverHistory();
     }
 
     function addSelectedCoverElement() {
-        const select = document.getElementById('coverAddElementSelect');
+        const select = publicationCoverEditor.element('coverAddElementSelect');
         const val = (select && select.value) || 'image';
         if (val === 'text') {
             return addCoverTextElement(true);
@@ -17513,18 +17318,18 @@
     }
 
     function coverRebuildBackgroundSvg(newPhotoHref, proxyEl = null, reason = 'unknown') {
-        if (!window._coverOriginalSvgText) {
+        if (!publicationCoverEditor.originalSvgText) {
             console.log('cover photo swap aborted: no cached svg');
             return;
         }
-        const fallbackHref = proxyEl?.imagePath || coverBuilderState.photoHref || coverBuilderState.background?.imageAbsHref || coverBuilderState.background?.dataUrl || '';
-        const activeHref = newPhotoHref || coverBuilderState.photoHref || fallbackHref;
+        const fallbackHref = proxyEl?.imagePath || publicationCoverEditor.state.photoHref || publicationCoverEditor.state.background?.imageAbsHref || publicationCoverEditor.state.background?.dataUrl || '';
+        const activeHref = newPhotoHref || publicationCoverEditor.state.photoHref || fallbackHref;
         if (!activeHref) {
             console.warn('cover photo swap aborted: no photo href available');
             return;
         }
         // Skip redundant rebuilds if href and frame match last applied
-        const cache = coverBuilderState.photoSwapCache;
+        const cache = publicationCoverEditor.state.photoSwapCache;
         if (cache && cache.href === activeHref && proxyEl) {
             const sameBox = cache.x === proxyEl.x && cache.y === proxyEl.y && cache.w === proxyEl.width && cache.h === proxyEl.height;
             if (sameBox) {
@@ -17543,7 +17348,7 @@
                 return;
             }
         }
-        coverBuilderState.photoHref = activeHref;
+        publicationCoverEditor.state.photoHref = activeHref;
         // Debug logging can be noisy; keep it concise
         if (window?.HOA_CONFIG?.debug) {
             console.debug('cover photo swap start', {
@@ -17557,7 +17362,7 @@
                 } : null
             });
         }
-        const doc = new DOMParser().parseFromString(window._coverOriginalSvgText, 'image/svg+xml');
+        const doc = new DOMParser().parseFromString(publicationCoverEditor.originalSvgText, 'image/svg+xml');
 
         // Remove template placeholder text so only evaluated overlays show
         ['Title', 'Subtitle', 'Date'].forEach(id => {
@@ -17572,7 +17377,7 @@
         });
 
         // Swap photo href on known ids (case/format resilient)
-        const targetId = coverBuilderState.photoId || 'photo_x5F_1';
+        const targetId = publicationCoverEditor.state.photoId || 'photo_x5F_1';
         const idCandidates = [
             targetId,
             'photo_x5F_1',
@@ -17597,8 +17402,8 @@
             const firstImage = doc.querySelector('image');
             if (firstImage) {
                 photoNodes.push(firstImage);
-                if (!coverBuilderState.photoId) {
-                    coverBuilderState.photoId = firstImage.getAttribute('id') || 'photo_1';
+                if (!publicationCoverEditor.state.photoId) {
+                    publicationCoverEditor.state.photoId = firstImage.getAttribute('id') || 'photo_1';
                 }
             }
         }
@@ -17622,8 +17427,8 @@
             if (proxyEl) {
                 const px = Number(proxyEl.x) || 0;
                 const py = Number(proxyEl.y) || 0;
-                let pw = Number(proxyEl.width) || (coverBuilderState.photoFrame?.width) || (coverBuilderState.photoFrame?.intrinsicWidth) || 400;
-                let ph = Number(proxyEl.height) || (coverBuilderState.photoFrame?.height) || (coverBuilderState.photoFrame?.intrinsicHeight) || 300;
+                let pw = Number(proxyEl.width) || (publicationCoverEditor.state.photoFrame?.width) || (publicationCoverEditor.state.photoFrame?.intrinsicWidth) || 400;
+                let ph = Number(proxyEl.height) || (publicationCoverEditor.state.photoFrame?.height) || (publicationCoverEditor.state.photoFrame?.intrinsicHeight) || 300;
                 if (!Number.isFinite(proxyEl.baseWidth) || proxyEl.baseWidth <= 0) proxyEl.baseWidth = pw;
                 if (!Number.isFinite(proxyEl.baseHeight) || proxyEl.baseHeight <= 0) proxyEl.baseHeight = ph;
                 if (pw > 0 && ph > 0) {
@@ -17646,15 +17451,15 @@
         const dataUrl = 'data:image/svg+xml;utf8,' + encodeURIComponent(svgString);
 
         // Keep cached original in sync so subsequent rebuilds start from latest positions
-        window._coverOriginalSvgText = svgString;
+        publicationCoverEditor.originalSvgText = svgString;
 
         // Keep background state in sync so overlay uses the updated photo
-        if (coverBuilderState.background) {
-            const nextVersion = (coverBuilderState.background.version || 0) + 1;
-            coverBuilderState.background = Object.assign({}, coverBuilderState.background, {
+        if (publicationCoverEditor.state.background) {
+            const nextVersion = (publicationCoverEditor.state.background.version || 0) + 1;
+            publicationCoverEditor.state.background = Object.assign({}, publicationCoverEditor.state.background, {
                 dataUrl,
                 svgDoc: doc,
-                imageAbsHref: activeHref || coverBuilderState.background.imageAbsHref || null,
+                imageAbsHref: activeHref || publicationCoverEditor.state.background.imageAbsHref || null,
                 imageDataUrl: null, // will be (re)inlined during merge
                 version: nextVersion
             });
@@ -17662,29 +17467,29 @@
 
         // Cache last applied photo swap to prevent redundant rebuilds on click
         if (proxyEl) {
-            coverBuilderState.photoSwapCache = {
+            publicationCoverEditor.state.photoSwapCache = {
                 href: activeHref,
                 x: proxyEl.x,
                 y: proxyEl.y,
                 w: proxyEl.width,
                 h: proxyEl.height,
-                version: coverBuilderState.background?.version || 0,
+                version: publicationCoverEditor.state.background?.version || 0,
                 reason
             };
         }
 
         // Force the live <object> to reload the updated SVG immediately so the photo tracks the proxy on first drag
         try {
-            const obj = document.querySelector('#coverBuilderPreview object');
-            if (obj && coverBuilderState.background) {
-                const ver = coverBuilderState.background.version || 0;
-                obj.data = `${coverBuilderState.background.dataUrl}#v=${ver}`;
+            const obj = publicationCoverEditor.element('coverBuilderPreview')?.querySelector('object');
+            if (obj && publicationCoverEditor.state.background) {
+                const ver = publicationCoverEditor.state.background.version || 0;
+                obj.data = `${publicationCoverEditor.state.background.dataUrl}#v=${ver}`;
             }
         } catch (_e) {}
 
         // Keep photoFrame aligned with latest proxy/image box
         if (proxyEl) {
-            coverBuilderState.photoFrame = {
+            publicationCoverEditor.state.photoFrame = {
                 x: proxyEl.x,
                 y: proxyEl.y,
                 width: proxyEl.width,
@@ -17751,7 +17556,7 @@
             fileName,
             absolutePath
         }) => {
-            const el = coverBuilderState.elements.find(e => e.id === targetId);
+            const el = publicationCoverEditor.state.elements.find(e => e.id === targetId);
             if (!el) {
                 if (desiredPath) {
                     if (prevPath !== null) localStorage.setItem('currentPath', prevPath);
@@ -17775,8 +17580,8 @@
                 el.imagePath = href;
             }
             // Remember local path for compose_cover to resolve without file_utils
-            coverBuilderState.photoHref = href;
-            coverBuilderState.photoLocalPath = absPath;
+            publicationCoverEditor.state.photoHref = href;
+            publicationCoverEditor.state.photoLocalPath = absPath;
             if (window?.HOA_CONFIG?.debug) {
                 console.debug('cover photo picker selected', {
                     href,
@@ -17786,7 +17591,7 @@
             }
             // If this is the photo swap path, rebuild background directly (serve URL used here)
             coverRebuildBackgroundSvg(href, el, 'change-photo');
-            renderCoverOverlay(coverBuilderState.background);
+            renderCoverOverlay(publicationCoverEditor.state.background);
             renderCoverElementList();
             pushCoverHistory();
             if (desiredPath) {
@@ -17825,7 +17630,7 @@
     }
 
     function populateFontFamilyOptions(families) {
-        const sel = document.getElementById('coverInputFontFamily');
+        const sel = publicationCoverEditor.element('coverInputFontFamily');
         if (!sel) return;
         const allowedFamilies = ['Open Sans', 'Arial', 'Helvetica', 'Times New Roman', 'Georgia', 'Garamond', 'Courier New', 'Verdana'];
         const allowedSet = new Set(allowedFamilies.map(f => normalizeFontFamilyName(f).toLowerCase()));
@@ -17911,13 +17716,13 @@
             });
         }
         try {
-            const bg = coverBuilderState.background;
+            const bg = publicationCoverEditor.state.background;
             if (!bg || !bg.svgDoc) return null; // only SVG templates can be persisted
-            const elements = Array.isArray(coverBuilderState.elements) ? coverBuilderState.elements : [];
+            const elements = Array.isArray(publicationCoverEditor.state.elements) ? publicationCoverEditor.state.elements : [];
             // If an explicit merged SVG was provided, allow save even if elements are empty (e.g., base-only edits)
             if (!elements.length && !mergedSvgOverride) return null;
 
-            const sourceUrl = sourceUrlOverride || (coverBuilderState.background && coverBuilderState.background.sourceUrl) || currentCoverTemplate;
+            const sourceUrl = sourceUrlOverride || (publicationCoverEditor.state.background && publicationCoverEditor.state.background.sourceUrl) || publicationCoverEditor.currentTemplate;
             let mergedSvg = mergedSvgOverride || await buildMergedSvg(bg, elements, true);
             // If we received a merged SVG (e.g., from compose response), still strip template text/shapes
             // to avoid preserving the original Title/Subtitle in the saved file.
@@ -17966,7 +17771,7 @@
             const stamp = `<!-- HOA-Kit cover edited ${new Date().toISOString()} elements=${elements.length} -->\n`;
             const mergedToSave = stamp + mergedSvg.replace(/^<\?xml[^>]*>\s*/i, '');
 
-            const baseName = (sourceUrl || currentCoverTemplate || '').split('/').pop() || 'cover.svg';
+            const baseName = (sourceUrl || publicationCoverEditor.currentTemplate || '').split('/').pop() || 'cover.svg';
             const outputName = outputNameOverride || nextCoverCopyName(baseName);
             const saveMode = options.saveMode || 'document';
             const publicationName = getLastPublicationSelection()?.publicationName || '';
@@ -17976,7 +17781,7 @@
             if (!forceOverwrite) {
                 const targetScope = options.targetScope || (getCoverRuntimeContext().isAuthorMode ? 'author' : 'user');
                 const exists = await coverTemplateNameExists(outputName, targetScope);
-                const currentBase = (currentCoverTemplate || lastSavedCoverTemplate || '').split('?')[0].split('/').pop() || '';
+                const currentBase = (publicationCoverEditor.currentTemplate || publicationCoverEditor.savedTemplate || '').split('?')[0].split('/').pop() || '';
                 const nameClashWithCurrent = currentBase && currentBase.toLowerCase() === outputName.toLowerCase();
                 const shouldPrompt = exists.found || nameClashWithCurrent;
                 if (window?.HOA_CONFIG?.debug) {
@@ -18030,8 +17835,8 @@
                 throw new Error((data && data.error) || `HTTP ${resp.status}`);
             }
             // Update state so subsequent operations reference the saved SVG
-            coverBuilderState.savedSvgUrl = data.url;
-            coverBuilderState.savedSvgPath = data.path;
+            publicationCoverEditor.state.savedSvgUrl = data.url;
+            publicationCoverEditor.state.savedSvgPath = data.path;
             return {
                 url: data.url,
                 path: data.path
@@ -18273,8 +18078,8 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             };
 
             const candidateHref = (() => {
-                if (coverBuilderState?.photoHref) return coverBuilderState.photoHref;
-                if (coverBuilderState?.photoLocalPath) return coverBuilderState.photoLocalPath;
+                if (publicationCoverEditor.state?.photoHref) return publicationCoverEditor.state.photoHref;
+                if (publicationCoverEditor.state?.photoLocalPath) return publicationCoverEditor.state.photoLocalPath;
                 if (bg?.imageAbsHref) return bg.imageAbsHref;
                 return null;
             })();
@@ -18291,7 +18096,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             }
 
             const bgHref = normalizeImgHref(candidateHref || inlineHref || bg?.imageAbsHref || null);
-            const targetId = coverBuilderState?.photoId || 'photo_x5F_1';
+            const targetId = publicationCoverEditor.state?.photoId || 'photo_x5F_1';
             const images = Array.from(root.querySelectorAll('image'));
             const basePhotoEl = root.querySelector('#photo_1, #photo-1');
             const hasBaseImages = images.length > 0 || !!basePhotoEl;
@@ -18485,7 +18290,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                     // Skip background proxy elements: they are UI-only helpers and the real
                     // photo image (with its clip-path) already lives in the base SVG.
                     if (el.isBackgroundProxy) {
-                        coverRebuildBackgroundSvg(coverBuilderState.photoHref || el.imagePath || '', el, 'export-overlay:image-proxy');
+                        coverRebuildBackgroundSvg(publicationCoverEditor.state.photoHref || el.imagePath || '', el, 'export-overlay:image-proxy');
                         return; // do not add proxy as overlay image
                     }
                     // If the base SVG already has at least one image (e.g., the clipped photo), do not add overlay images
@@ -18534,7 +18339,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                     const fill = el.fill || color;
                     const stroke = el.stroke || 'none';
                     if (el.isBackgroundProxy) {
-                        coverRebuildBackgroundSvg(coverBuilderState.photoHref || el.imagePath || '', el, 'export-overlay:shape-proxy');
+                        coverRebuildBackgroundSvg(publicationCoverEditor.state.photoHref || el.imagePath || '', el, 'export-overlay:shape-proxy');
                     }
                     const makeTransform = (extra = '') => {
                         const cx = x + w / 2;
@@ -18863,7 +18668,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
 
 
     function setCoverComposeSpinner(visible) {
-        const sp = document.getElementById('coverComposeSpinner');
+        const sp = publicationCoverEditor.element('coverComposeSpinner');
         if (!sp) return;
         sp.style.display = visible ? 'inline-block' : 'none';
     }
@@ -18897,7 +18702,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
     }
 
     async function saveCoverAsTemplate() {
-        if (!currentCoverTemplate || !coverBuilderState.background || !coverBuilderState.background.dataUrl) {
+        if (!publicationCoverEditor.currentTemplate || !publicationCoverEditor.state.background || !publicationCoverEditor.state.background.dataUrl) {
             showAlert && showAlert({
                 title: 'Cover Builder',
                 message: 'Select and load a cover template before saving.',
@@ -18909,17 +18714,17 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
         updateBylinePermissionVisibility();
         setCoverComposeSpinner(true);
 
-        const tplSourceUrl = (coverBuilderState.background && coverBuilderState.background.sourceUrl) || currentCoverTemplate;
+        const tplSourceUrl = (publicationCoverEditor.state.background && publicationCoverEditor.state.background.sourceUrl) || publicationCoverEditor.currentTemplate;
         const tpl = parseCoverTemplateLocation(tplSourceUrl);
-        const elements = coverBuilderState.elements && coverBuilderState.elements.length ? coverBuilderState.elements : buildCoverElementsFromDialog();
+        const elements = publicationCoverEditor.state.elements && publicationCoverEditor.state.elements.length ? publicationCoverEditor.state.elements : buildCoverElementsFromDialog();
         const elementsSnapshot = JSON.parse(JSON.stringify(elements || []));
-        coverBuilderState.elements = normalizeCoverElements(elements);
+        publicationCoverEditor.state.elements = normalizeCoverElements(elements);
 
         // Ensure text expressions and accent palette are applied before persisting
         await applyCoverTextFromDialog();
         await maybeApplyAccentPaletteToElements();
 
-        const mergedSvg = await buildMergedSvg(coverBuilderState.background, coverBuilderState.elements, true);
+        const mergedSvg = await buildMergedSvg(publicationCoverEditor.state.background, publicationCoverEditor.state.elements, true);
         if (window?.HOA_CONFIG?.debug) {
             console.debug('composeCoverNow mergedSvg head', mergedSvg ? mergedSvg.slice(0, 200) : null);
         }
@@ -18933,7 +18738,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             return;
         }
 
-        const baseName = coverFileNameFromUrl(currentCoverTemplate || tplSourceUrl || tpl.name || 'cover.svg');
+        const baseName = coverFileNameFromUrl(publicationCoverEditor.currentTemplate || tplSourceUrl || tpl.name || 'cover.svg');
         const defaultSaveName = ensureSvgExtension(decodeURIComponent(baseName));
         const nameResult = await promptCoverSaveName(defaultSaveName, tpl.source, {
             mode: 'template'
@@ -18953,20 +18758,20 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                 saveMode: 'template'
             });
             if (svgPersistResult && svgPersistResult.url) {
-                currentCoverTemplate = svgPersistResult.url;
-                lastSavedCoverTemplate = svgPersistResult.url;
-                coverBuilderState.savedSvgUrl = svgPersistResult.url;
-                coverBuilderState.savedSvgPath = svgPersistResult.path;
-                coverBuilderState.dirty = false;
-                if (coverBuilderState.background) {
-                    coverBuilderState.background.sourceUrl = svgPersistResult.url;
+                publicationCoverEditor.currentTemplate = svgPersistResult.url;
+                publicationCoverEditor.savedTemplate = svgPersistResult.url;
+                publicationCoverEditor.state.savedSvgUrl = svgPersistResult.url;
+                publicationCoverEditor.state.savedSvgPath = svgPersistResult.path;
+                publicationCoverEditor.state.dirty = false;
+                if (publicationCoverEditor.state.background) {
+                    publicationCoverEditor.state.background.sourceUrl = svgPersistResult.url;
                 }
                 // Persist selection in the in-memory YAML so reopening the dialog keeps the thumbnail
                 if (!fullYamlObjectForModal) fullYamlObjectForModal = {};
                 if (!fullYamlObjectForModal.cover) fullYamlObjectForModal.cover = {};
                 fullYamlObjectForModal.cover_template = svgPersistResult.url;
                 // Do NOT overwrite existing doc cover output_svg; keep doc cover visible in doc section
-                coverPreviewCleared = false;
+                publicationCoverEditor.previewCleared = false;
                 updateCoverTemplateStatusLabel();
                 showAlert && showAlert({
                     title: 'Cover Builder',
@@ -19001,13 +18806,13 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             console.debug('composeCoverNow context', {
                 coverContext: coverCtx,
                 staticCoverModeAtPageLoad: COVER_IS_AUTHOR_MODE,
-                currentCoverTemplate,
-                savedSvgUrl: coverBuilderState?.savedSvgUrl || '',
-                photoHref: coverBuilderState?.photoHref || '',
-                photoLocalPath: coverBuilderState?.photoLocalPath || ''
+                currentCoverTemplate: publicationCoverEditor.currentTemplate,
+                savedSvgUrl: publicationCoverEditor.state?.savedSvgUrl || '',
+                photoHref: publicationCoverEditor.state?.photoHref || '',
+                photoLocalPath: publicationCoverEditor.state?.photoLocalPath || ''
             });
         }
-        if (!currentCoverTemplate || !coverBuilderState.background || !coverBuilderState.background.dataUrl) {
+        if (!publicationCoverEditor.currentTemplate || !publicationCoverEditor.state.background || !publicationCoverEditor.state.background.dataUrl) {
             showAlert && showAlert({
                 title: 'Cover Builder',
                 message: 'Select and load a cover template before composing.',
@@ -19017,11 +18822,11 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
         }
         updateBylinePermissionVisibility();
         setCoverComposeSpinner(true);
-        const tplSourceUrl = (coverBuilderState.background && coverBuilderState.background.sourceUrl) || currentCoverTemplate;
+        const tplSourceUrl = (publicationCoverEditor.state.background && publicationCoverEditor.state.background.sourceUrl) || publicationCoverEditor.currentTemplate;
         const tpl = parseCoverTemplateLocation(tplSourceUrl);
-        const elements = coverBuilderState.elements && coverBuilderState.elements.length ? coverBuilderState.elements : buildCoverElementsFromDialog();
-        coverBuilderState.elements = normalizeCoverElements(elements);
-        const elementsSnapshot = JSON.parse(JSON.stringify(coverBuilderState.elements || []));
+        const elements = publicationCoverEditor.state.elements && publicationCoverEditor.state.elements.length ? publicationCoverEditor.state.elements : buildCoverElementsFromDialog();
+        publicationCoverEditor.state.elements = normalizeCoverElements(elements);
+        const elementsSnapshot = JSON.parse(JSON.stringify(publicationCoverEditor.state.elements || []));
         // Work on a local copy of YAML data for persistence
         const yamlData = JSON.parse(JSON.stringify(fullYamlObjectForModal || {}));
         const lastSelection = getLastPublicationSelection();
@@ -19032,7 +18837,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
         await maybeApplyAccentPaletteToElements();
 
         if (window?.HOA_CONFIG?.debug) {
-            console.debug('cover compose elements snapshot', (coverBuilderState.elements || []).map(el => ({
+            console.debug('cover compose elements snapshot', (publicationCoverEditor.state.elements || []).map(el => ({
                 id: el.id,
                 type: el.type,
                 x: el.x,
@@ -19048,7 +18853,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
 
         // Prompt for edited SVG name (avoid silent overwrite, keep local copy)
         // Preserve spaces; do not URL-encode for the save prompt
-        const baseNameCompose = coverFileNameFromUrl(currentCoverTemplate || tplSourceUrl || tpl.name || 'cover.svg');
+        const baseNameCompose = coverFileNameFromUrl(publicationCoverEditor.currentTemplate || tplSourceUrl || tpl.name || 'cover.svg');
         const defaultSaveName = ensureSvgExtension(decodeURIComponent(baseNameCompose));
         const nameResult = await promptCoverSaveName(defaultSaveName, tpl.source, {
             mode: 'doc',
@@ -19087,23 +18892,23 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
 
         // Normalize background photo to doc-local served URL and update proxies before compose
         const deriveDocLocalPhotoHref = () => {
-            const fromPath = coverBuilderState.photoLocalPath ? buildServedPhotoUrl(stripDocsFactoryPrefix(coverBuilderState.photoLocalPath)) : '';
-            const fromHref = coverBuilderState.photoHref || '';
+            const fromPath = publicationCoverEditor.state.photoLocalPath ? buildServedPhotoUrl(stripDocsFactoryPrefix(publicationCoverEditor.state.photoLocalPath)) : '';
+            const fromHref = publicationCoverEditor.state.photoHref || '';
             return fromPath || fromHref || '';
         };
         const docLocalPhotoHref = deriveDocLocalPhotoHref();
         if (window?.HOA_CONFIG?.debug) {
-            console.debug('composeCoverNow docLocalPhotoHref', docLocalPhotoHref, 'photoLocalPath', coverBuilderState.photoLocalPath);
+            console.debug('composeCoverNow docLocalPhotoHref', docLocalPhotoHref, 'photoLocalPath', publicationCoverEditor.state.photoLocalPath);
         }
         if (docLocalPhotoHref) {
-            coverBuilderState.photoHref = docLocalPhotoHref;
+            publicationCoverEditor.state.photoHref = docLocalPhotoHref;
             // If href contains a path param, store it back to photoLocalPath so server gets a doc-local path
             try {
                 const u = new URL(docLocalPhotoHref, window.location.origin);
                 const p = u.searchParams.get('path');
-                if (p) coverBuilderState.photoLocalPath = p;
+                if (p) publicationCoverEditor.state.photoLocalPath = p;
             } catch (_e) {}
-            coverBuilderState.elements = coverBuilderState.elements.map(el => {
+            publicationCoverEditor.state.elements = publicationCoverEditor.state.elements.map(el => {
                 if (el && el.isBackgroundProxy) {
                     return {
                         ...el,
@@ -19130,7 +18935,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                 ...el
             };
             if (clone.isBackgroundProxy) {
-                const localPath = coverBuilderState.photoLocalPath || normalizeImagePathForServer(stripDocsFactoryPrefix(clone.imagePath)) || coverBuilderState.photoHref;
+                const localPath = publicationCoverEditor.state.photoLocalPath || normalizeImagePathForServer(stripDocsFactoryPrefix(clone.imagePath)) || publicationCoverEditor.state.photoHref;
                 clone.imagePath = stripDocsFactoryPrefix(localPath);
             } else if (clone.type === 'image') {
                 clone.imagePath = normalizeImagePathForServer(stripDocsFactoryPrefix(clone.imagePath));
@@ -19142,32 +18947,32 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
 
         // Persist byline omit permission into YAML
         if (yamlData) {
-            yamlData.author_omit_byline_permission = !!coverBuilderState.authorOmitBylinePermission;
+            yamlData.author_omit_byline_permission = !!publicationCoverEditor.state.authorOmitBylinePermission;
             yamlData.cover = yamlData.cover || {};
-            yamlData.cover.author_omit_byline_permission = !!coverBuilderState.authorOmitBylinePermission;
+            yamlData.cover.author_omit_byline_permission = !!publicationCoverEditor.state.authorOmitBylinePermission;
         }
 
-        const exportFormat = coverBuilderState.exportFormat || 'jpeg-high';
-        const exportQuality = coverBuilderState.exportQuality != null ? coverBuilderState.exportQuality : getExportQualityForFormat(exportFormat);
+        const exportFormat = publicationCoverEditor.state.exportFormat || 'jpeg-high';
+        const exportQuality = publicationCoverEditor.state.exportQuality != null ? publicationCoverEditor.state.exportQuality : getExportQualityForFormat(exportFormat);
         const exportExt = exportFormat.startsWith('jpeg') ? 'jpg' : 'png';
         const chosenBase = (chosenName || '').replace(/\.(svg|pdf|png|jpg|jpeg)$/i, '') || 'cover_composed';
         const outputName = `${chosenBase}.${exportExt}`;
 
         // Ensure background href is current (doc-local photo) before merging
-        if (coverBuilderState.photoHref || coverBuilderState.photoLocalPath) {
-            const hrefForBg = coverBuilderState.photoHref || buildServedPhotoUrl(coverBuilderState.photoLocalPath) || coverBuilderState.photoLocalPath;
+        if (publicationCoverEditor.state.photoHref || publicationCoverEditor.state.photoLocalPath) {
+            const hrefForBg = publicationCoverEditor.state.photoHref || buildServedPhotoUrl(publicationCoverEditor.state.photoLocalPath) || publicationCoverEditor.state.photoLocalPath;
             coverRebuildBackgroundSvg(hrefForBg, null, 'pre-compose-refresh');
             // Keep background imageAbsHref in sync so merged SVG uses doc-local
-            if (coverBuilderState.background) {
-                coverBuilderState.background.imageAbsHref = hrefForBg;
+            if (publicationCoverEditor.state.background) {
+                publicationCoverEditor.state.background.imageAbsHref = hrefForBg;
             }
         }
 
         // Force next swap to rebuild even if href/box unchanged
-        coverBuilderState.photoSwapCache = null;
+        publicationCoverEditor.state.photoSwapCache = null;
 
         // Build a merged SVG so server rasterization matches the on-screen preview
-        const mergedSvgRaw = await buildMergedSvg(coverBuilderState.background, elementsNormalized, true);
+        const mergedSvgRaw = await buildMergedSvg(publicationCoverEditor.state.background, elementsNormalized, true);
         const mergedSvg = sanitizeMergedSvgString(mergedSvgRaw);
         if (!mergedSvg) {
             setCoverComposeSpinner(false);
@@ -19210,8 +19015,8 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                 publication: publicationName,
                 merged_svg: mergedSvg || null,
                 force_overwrite: composeOverwrite,
-                photo_path: normalizePossiblyEncodedPath(coverBuilderState.photoLocalPath || yamlPhotoPath || ''),
-                photo_href: normalizePossiblyEncodedPath(coverBuilderState.photoHref || yamlPhotoHref || '')
+                photo_path: normalizePossiblyEncodedPath(publicationCoverEditor.state.photoLocalPath || yamlPhotoPath || ''),
+                photo_href: normalizePossiblyEncodedPath(publicationCoverEditor.state.photoHref || yamlPhotoHref || '')
             };
             if (window?.HOA_CONFIG?.debug) {
                 console.debug('compose payload', {
@@ -19306,18 +19111,18 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             };
 
             // New compose → reset existence cache so buttons re-evaluate with fresh assets
-            coverAssetExistenceCache.clear();
+            publicationCoverEditor.assetExistenceCache.clear();
             const assignRaster = (url) => {
                 if (!url) return;
                 const low = url.toLowerCase();
-                if (low.endsWith('.png')) coverBuilderState.outputRasterPngUrl = url;
-                if (low.endsWith('.jpg') || low.endsWith('.jpeg')) coverBuilderState.outputRasterJpgUrl = url;
-                coverBuilderState.outputRasterUrl = url;
+                if (low.endsWith('.png')) publicationCoverEditor.state.outputRasterPngUrl = url;
+                if (low.endsWith('.jpg') || low.endsWith('.jpeg')) publicationCoverEditor.state.outputRasterJpgUrl = url;
+                publicationCoverEditor.state.outputRasterUrl = url;
             };
             assignRaster(servedPng);
-            coverBuilderState.outputPath = data.path;
-            coverBuilderState.outputPdf = servedPdf || coverBuilderState.outputPdf;
-            coverBuilderState.outputPdfPath = data.pdf_path || coverBuilderState.outputPdfPath;
+            publicationCoverEditor.state.outputPath = data.path;
+            publicationCoverEditor.state.outputPdf = servedPdf || publicationCoverEditor.state.outputPdf;
+            publicationCoverEditor.state.outputPdfPath = data.pdf_path || publicationCoverEditor.state.outputPdfPath;
             if (!fullYamlObjectForModal) fullYamlObjectForModal = {};
             fullYamlObjectForModal.cover = fullYamlObjectForModal.cover || {};
             clearCoverOutputFamily(fullYamlObjectForModal.cover);
@@ -19329,15 +19134,15 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             fullYamlObjectForModal.cover.output_pdf = data.pdf || fullYamlObjectForModal.cover.output_pdf || '';
             rememberCoverAssetExistence(data.png, true);
             rememberCoverAssetExistence(servedPng, true);
-            rememberCoverAssetExistence(data.pdf || coverBuilderState.outputPdf, !!(data.pdf || coverBuilderState.outputPdf));
+            rememberCoverAssetExistence(data.pdf || publicationCoverEditor.state.outputPdf, !!(data.pdf || publicationCoverEditor.state.outputPdf));
             rememberCoverAssetExistence(servedPdf || data.pdf, !!(servedPdf || data.pdf));
             if (data.photo_href) {
                 fullYamlObjectForModal.cover.photo_href = data.photo_href;
-                coverBuilderState.photoHref = data.photo_href;
+                publicationCoverEditor.state.photoHref = data.photo_href;
             }
             if (data.photo_path) {
                 fullYamlObjectForModal.cover.photo_path = data.photo_path;
-                coverBuilderState.photoLocalPath = data.photo_path;
+                publicationCoverEditor.state.photoLocalPath = data.photo_path;
             }
             updateCoverDownloadButtons();
             validateCoverDownloadSources();
@@ -19346,13 +19151,13 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                 await refreshCoverAssetsFromFolder();
             } catch (_e) {}
             if (data.svg) {
-                coverBuilderState.savedSvgUrl = data.svg;
-                coverBuilderState.savedSvgPath = data.svg_path || '';
-                currentCoverTemplate = data.svg;
-                lastSavedCoverTemplate = data.svg;
-                if (coverBuilderState.background) {
-                    coverBuilderState.background.sourceUrl = data.svg;
-                    coverBuilderState.background.templateUrl = data.svg;
+                publicationCoverEditor.state.savedSvgUrl = data.svg;
+                publicationCoverEditor.state.savedSvgPath = data.svg_path || '';
+                publicationCoverEditor.currentTemplate = data.svg;
+                publicationCoverEditor.savedTemplate = data.svg;
+                if (publicationCoverEditor.state.background) {
+                    publicationCoverEditor.state.background.sourceUrl = data.svg;
+                    publicationCoverEditor.state.background.templateUrl = data.svg;
                 }
                 fullYamlObjectForModal.cover.output_svg = data.svg;
                 // Track doc-specific cover for browser: store under cover.template too
@@ -19363,32 +19168,32 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             updateCoverDownloadButtons();
             const cacheBustSrc = data.png + (data.png.includes('?') ? '&' : '?') + 'v=' + Date.now();
             const svgBust = data.svg ? data.svg + (data.svg.includes('?') ? '&' : '?') + 'v=' + Date.now() : '';
-            const preview = document.getElementById('coverBuilderPreview');
-            if (preview && coverBuilderState.background) {
+            const preview = publicationCoverEditor.element('coverBuilderPreview');
+            if (preview && publicationCoverEditor.state.background) {
                 // Refresh background to new SVG for render, preserving current dataUrl if set
                 if (svgBust) {
-                    coverBuilderState.background.sourceUrl = svgBust;
-                    coverBuilderState.background.templateUrl = svgBust;
+                    publicationCoverEditor.state.background.sourceUrl = svgBust;
+                    publicationCoverEditor.state.background.templateUrl = svgBust;
                 }
-                renderCoverOverlay(coverBuilderState.background);
+                renderCoverOverlay(publicationCoverEditor.state.background);
             }
             // Restore element visibility/state from snapshot so hidden elements persist after compose
-            coverBuilderState.elements = normalizeCoverElements(elementsSnapshot);
+            publicationCoverEditor.state.elements = normalizeCoverElements(elementsSnapshot);
             renderCoverElementList();
             // Guard against any late mutations; reapply snapshot on next tick
             setTimeout(() => {
-                coverBuilderState.elements = normalizeCoverElements(elementsSnapshot);
+                publicationCoverEditor.state.elements = normalizeCoverElements(elementsSnapshot);
                 renderCoverElementList();
-                if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
+                if (publicationCoverEditor.state.background) renderCoverOverlay(publicationCoverEditor.state.background);
             }, 0);
             // Extra guard after async preview refresh completes
             setTimeout(() => {
-                coverBuilderState.elements = normalizeCoverElements(elementsSnapshot);
+                publicationCoverEditor.state.elements = normalizeCoverElements(elementsSnapshot);
                 renderCoverElementList();
-                if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
+                if (publicationCoverEditor.state.background) renderCoverOverlay(publicationCoverEditor.state.background);
             }, 300);
             // Update proof with latest composed PNG (higher quality look than vector dialog)
-            const proofBody = document.getElementById('coverBuilderProofBody');
+            const proofBody = publicationCoverEditor.element('coverBuilderProofBody');
             if (proofBody) {
                 proofBody.innerHTML = '';
                 const wrapper = document.createElement('div');
@@ -19441,21 +19246,21 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             // Server now persists SVG/bitmap into the publication cover folder; prefer those for this document
             const composedSvgUrl = data.svg || null;
             if (composedSvgUrl) {
-                currentCoverTemplate = composedSvgUrl;
-                lastSavedCoverTemplate = composedSvgUrl;
-                coverBuilderState.savedSvgUrl = composedSvgUrl;
-                coverBuilderState.savedSvgPath = data.svg_path || '';
+                publicationCoverEditor.currentTemplate = composedSvgUrl;
+                publicationCoverEditor.savedTemplate = composedSvgUrl;
+                publicationCoverEditor.state.savedSvgUrl = composedSvgUrl;
+                publicationCoverEditor.state.savedSvgPath = data.svg_path || '';
                 fullYamlObjectForModal.cover.output_svg = servedSvg;
                 fullYamlObjectForModal.cover_template = servedSvg;
-                coverPreviewCleared = false;
+                publicationCoverEditor.previewCleared = false;
                 rememberCoverAssetExistence(servedSvg, !!servedSvg);
-                if (coverBuilderState.background) {
-                    coverBuilderState.background.sourceUrl = servedSvg;
+                if (publicationCoverEditor.state.background) {
+                    publicationCoverEditor.state.background.sourceUrl = servedSvg;
                     try {
                         const freshParser = new DOMParser();
                         const freshDoc = freshParser.parseFromString(mergedSvg, 'image/svg+xml');
                         if (freshDoc && !freshDoc.querySelector('parsererror')) {
-                            coverBuilderState.background.svgDoc = freshDoc;
+                            publicationCoverEditor.state.background.svgDoc = freshDoc;
                         }
                     } catch (_pe) {}
                 }
@@ -19656,7 +19461,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                 const locationLabel = result.location || (target ? target.label : 'cover templates');
 
                 // Inline success message inside the picker to avoid closing the Publication Properties modal
-                const picker = document.getElementById('modal_coverPickerContainer');
+                const picker = publicationCoverEditor.element('modal_coverPickerContainer');
                 if (picker) {
                     picker.style.display = 'block';
                     picker.innerHTML = `
@@ -19739,14 +19544,14 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                 sectionHdgSep: document.getElementById('modal_sectionHdgSep')?.value || '\\_--\\_',
                 sectionHdgSize: document.getElementById('modal_sectionHdgSize')?.value || 'normal',
                 sectionHdgStyle: document.getElementById('modal_sectionHdgStyle')?.value || 'normal',
-                cover_template: currentCoverTemplate || ''
+                cover_template: publicationCoverEditor.currentTemplate || ''
             };
 
             formData.accent_palette = buildAccentPalette(formData.accent_color || ACCENT_DEFAULT);
 
             // Cover builder state
             if (!formData.cover) formData.cover = {};
-            const tpl = parseCoverTemplateLocation(currentCoverTemplate || '');
+            const tpl = parseCoverTemplateLocation(publicationCoverEditor.currentTemplate || '');
             const coverAssetStem = (raw) => {
                 if (!raw || typeof raw !== 'string') return '';
                 try {
@@ -19756,28 +19561,28 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                     return String(raw || '').replace(/\.(svg|png|jpg|jpeg|pdf)$/i, '').trim().toLowerCase();
                 }
             };
-            if (currentCoverTemplate) {
+            if (publicationCoverEditor.currentTemplate) {
                 formData.cover.template = tpl.name || formData.cover.template || '';
                 formData.cover.template_source = tpl.source || formData.cover.template_source || '';
-                formData.cover.output_svg = currentCoverTemplate;
+                formData.cover.output_svg = publicationCoverEditor.currentTemplate;
                 // Avoid stale prior output_path from forcing the wrong cover.
                 delete formData.cover.output_path;
-                const sibling = deriveCoverSiblingOutputUrls(currentCoverTemplate);
+                const sibling = deriveCoverSiblingOutputUrls(publicationCoverEditor.currentTemplate);
                 formData.cover.output_png = sibling.png || formData.cover.output_png || '';
                 formData.cover.output_jpg = sibling.jpg || formData.cover.output_jpg || '';
                 formData.cover.output_pdf = sibling.pdf || formData.cover.output_pdf || '';
             }
-            if (coverBuilderState.outputPath || coverBuilderState.outputRasterUrl) {
-                const templateStem = coverAssetStem(currentCoverTemplate || formData.cover.output_svg || '');
-                const rasterStem = coverAssetStem(coverBuilderState.outputRasterUrl || '');
-                const pathStem = coverAssetStem(coverBuilderState.outputPath || '');
+            if (publicationCoverEditor.state.outputPath || publicationCoverEditor.state.outputRasterUrl) {
+                const templateStem = coverAssetStem(publicationCoverEditor.currentTemplate || formData.cover.output_svg || '');
+                const rasterStem = coverAssetStem(publicationCoverEditor.state.outputRasterUrl || '');
+                const pathStem = coverAssetStem(publicationCoverEditor.state.outputPath || '');
                 formData.cover.template = tpl.name || formData.cover.template || '';
                 formData.cover.template_source = tpl.source || formData.cover.template_source || '';
                 if (!templateStem || !rasterStem || rasterStem === templateStem) {
-                    formData.cover.output_png = coverBuilderState.outputRasterUrl || formData.cover.output_png || '';
+                    formData.cover.output_png = publicationCoverEditor.state.outputRasterUrl || formData.cover.output_png || '';
                 }
                 if (!templateStem || !pathStem || pathStem === templateStem) {
-                    formData.cover.output_path = coverBuilderState.outputPath || formData.cover.output_path || '';
+                    formData.cover.output_path = publicationCoverEditor.state.outputPath || formData.cover.output_path || '';
                 }
             }
 

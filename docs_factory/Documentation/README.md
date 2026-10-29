@@ -20,6 +20,40 @@ This folder orginally was intended to contain all architectural, operational, an
 Run `node docs_factory/tests/yaml_initialization_test.js` for focused regressions.
 Set `PHP_BIN` to override the configured MAMP PHP executable.
 
+## Cover editor foundation
+
+[`HOACoverEditor`](../../js/cover-editor.js) owns the single-cover editor's
+mutable state: artwork, selection, zoom, output references, template selection,
+SVG and asset caches, drag state, accent debounce, and undo/redo history.
+Instances have independent defaults and history snapshots; the existing
+50-snapshot history limit is unchanged.
+
+[`publish.php`](../../pages/publish.php) creates `publicationCoverEditor` and
+continues to provide the existing rendering, upload, save, and compose adapters
+in the application's shared JavaScript scope. Document-wide injected font
+resources remain shared intentionally. This is a state/lifecycle extraction,
+not yet a fully instance-based renderer or multi-page cover implementation.
+
+The instance binds to the actual Publication Properties dialog, rather than
+looking up the shared `modal_dialog` ID for cover controls. Its keyboard handler
+only handles events originating inside that dialog and leaves text inputs alone.
+Removing the dialog releases its listeners and cancels pending accent updates.
+Reopening resets the model before loading saved cover properties.
+
+Existing YAML, cover assets, PDF composition, and the single-cover UI are
+unchanged. Front/back controls, page-collection persistence, and duplex output
+are separate follow-up work. Before mounting multiple editors, the remaining
+host adapters and their asynchronous continuations must also become
+instance-specific; creating a second state object alone is not sufficient.
+
+Focused checks:
+
+- `node docs_factory/tests/cover_editor_test.js`
+- Open `docs_factory/tests/cover_text_layout_test.html` on the application host
+  while signed in for the preview/export text-layout checks.
+- `php docs_factory/tests/vector_cover_test.php`
+- `php docs_factory/tests/compose_cover_pdf_test.php`
+
 ## Educational organization referral links
 
 Use `?edu_id=cai` or `?edu_id=echo` on the profile page to select an educational
