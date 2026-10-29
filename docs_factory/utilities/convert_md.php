@@ -305,6 +305,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $extractCover($section);
     }
 
+    $coverBackEnabled = null;
+    foreach ($paletteSections as $section) {
+        if (preg_match('/^cover_back_enabled\s*:\s*(true|false)\s*$/mi', $section, $match)) {
+            $coverBackEnabled = strtolower($match[1]) === 'true';
+            break;
+        }
+    }
+    if ($coverBackEnabled && $coverMeta['enabled'] !== false) {
+        $response['message'] = 'This publication includes a cover back. Two-page cover publishing is not available yet. Uncheck Include cover back in Publication Properties to publish the front cover only; the back design will be retained.';
+        cover_log($response['message']);
+        echo json_encode($response);
+        exit;
+    }
+
     // Helper: resolve cover path/URL to local file (if exists)
     function resolve_cover_path_for_html($val, $docDir)
     {

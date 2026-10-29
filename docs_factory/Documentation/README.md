@@ -22,7 +22,7 @@ Set `PHP_BIN` to override the configured MAMP PHP executable.
 
 ## Cover editor foundation
 
-[`HOACoverEditor`](../../js/cover-editor.js) owns the single-cover editor's
+[`HOACoverEditor`](../../js/cover-editor.js) owns each cover editor's
 mutable state: artwork, selection, zoom, output references, template selection,
 SVG and asset caches, drag state, accent debounce, and undo/redo history.
 Instances have independent defaults and history snapshots; the existing
@@ -42,7 +42,7 @@ to route events to their owning editor, not a mutable "active editor" global.
 Binding the same root to two editors is rejected. Pointer and keyboard listeners
 are editor-owned, deduplicated, and released when the editor closes.
 
-The instance binds to the actual Publication Properties dialog, rather than
+The front instance binds to the actual Publication Properties dialog, rather than
 looking up the shared `modal_dialog` ID for cover controls. Its keyboard handler
 only handles events originating inside that dialog and leaves text inputs alone.
 Removing the dialog releases its listeners and cancels pending accent updates.
@@ -50,25 +50,83 @@ Reopening resets the model before loading saved cover properties. Session guards
 discard obsolete asynchronous text/background updates after close, reset, or a
 newer preview request. Independent editors do not invalidate each other's work.
 
-Existing YAML, cover assets, PDF composition, and the single-cover UI are
-unchanged. Front/back controls, page-collection persistence, and duplex output
-are separate follow-up work. The template-library browser, shared publication
-properties, YAML persistence, upload, download, and compose workflows are still
-publication-host responsibilities. They must be given the appropriate page
-metadata and editor when front/back storage and output are introduced; this
-rendering extraction does not make those workflows multi-page automatically.
-The existing shared image-picker service receives the originating editor for its
-selection callback.
+The back instance binds to its own nested panel. Control IDs are prefixed with
+`back_`, with `data-cover-control` retaining their canonical lookup names.
+Keyboard routing selects the nearest owning editor, so the outer front dialog
+cannot intercept back-editor undo/delete. Removal observation includes ancestors:
+closing the Publication Properties dialog also releases the nested back's
+listeners. The shared template browser and image picker receive the originating
+editor for their selection callbacks.
+
+### Cover-back design checkpoint
+
+The shared Publication Properties form includes **Include cover back**, unchecked
+for legacy publications. Checking reveals an independent editor using the same
+element controls as the front. Select a back template, edit its artwork, then use
+**Save Publication Properties** to save the design. Unchecking hides the editor
+but retains the template and artwork. **Clear Back** intentionally clears the
+design; an enabled empty or failed-to-load back cannot be saved.
+
+[`cover-pages.js`](../../js/cover-pages.js) reads and writes supplemental page
+drafts. The existing `cover`, `cover_template`, and `cover_enabled` values remain
+the authoritative front-cover settings; no migration or duplicate front record is
+created. Supplemental pages use an ordered `cover_pages` list. Currently only
+the entry with `id: back` is edited; future entries and unknown per-page fields
+are preserved. `cover_back_enabled` controls inclusion independently of the
+stored design. For example:
+
+```yaml
+cover_enabled: true
+cover_template: cover/front.svg
+cover:
+  output_svg: cover/front.svg
+cover_back_enabled: false
+cover_pages:
+  - id: back
+    template: cover/back-template.svg
+    elements: []
+    photo_path: ''
+    photo_href: ''
+    photo_id: ''
+    aspect_locked: true
+    author_omit_byline_permission: false
+    export_format: jpeg-high
+```
+
+Back drafts save element geometry and text, not the preview DOM/background or
+temporary tinted-image blob URLs. Reopening reloads the template and restores
+the saved elements. Title/subtitle expressions and front-cover asset references
+are not replaced by back-page values. Default title/subtitle/date/byline elements
+refresh from the current publication properties on reopen, matching the front
+editor; saved geometry and custom text elements remain independent.
+Legacy publications gain no back metadata
+until the feature is used.
+
+This checkpoint does **not** export the back. Its editor therefore has no
+Save Cover, Save as Template, or download buttons yet. Existing front-cover
+exports remain available. Full-document conversion explicitly rejects an enabled
+back when covers are enabled, rather than silently publishing only the front.
+Uncheck Include cover back and save to publish the front alone while retaining
+the back draft. Disabling covers entirely also retains existing behavior.
+Two-page PDF assembly, per-page asset persistence/downloads, physical-size
+validation, and duplex registration overlays are follow-up work.
 
 Focused checks:
 
 - `node docs_factory/tests/cover_editor_test.js`
+- `node docs_factory/tests/cover_pages_test.js` covers metadata retention,
+  isolated on-disk property saves, and the temporary conversion guard.
 - Open `docs_factory/tests/cover_text_layout_test.html` on the application host
   while signed in for the preview/export text-layout checks.
 - With Publication Properties open in the application, load
   `docs_factory/tests/cover_editor_browser_test.js` and call
   `runCoverEditorInstanceTests()` for temporary side-by-side rendered editor checks.
   The fixture disposes its editors and does not save cover or profile data.
+- In a temporary signed-in tab with an existing front cover open, load
+  `docs_factory/tests/cover_back_browser_test.js` and call
+  `runCoverBackBrowserTests()` for back editing, nested keyboard routing,
+  enable/disable, and YAML save/reopen checks. The save request is intercepted;
+  no publication files are changed.
 - `php docs_factory/tests/vector_cover_test.php`
 - `php docs_factory/tests/compose_cover_pdf_test.php`
 

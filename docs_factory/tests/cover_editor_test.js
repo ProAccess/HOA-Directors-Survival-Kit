@@ -109,6 +109,8 @@ const firstControl = { id: 'coverInputX', value: '10' };
 const secondControl = { id: 'coverInputX', value: '20' };
 const firstRoot = makeRoot(firstControl);
 const secondRoot = makeRoot(secondControl);
+firstControl.parentNode = firstRoot;
+secondControl.parentNode = secondRoot;
 first.bind(firstRoot);
 second.bind(secondRoot);
 assert.equal(first.element('coverInputX'), firstControl);
@@ -178,6 +180,7 @@ const actionFunction = name => {
 };
 const integration = vm.createContext({
     publicationCoverEditor: second,
+    HOACoverEditor: Editor,
     navigator: { platform: 'MacIntel' },
     normalizeCoverElements: normalize,
     renderCoverElementList() {},
@@ -206,6 +209,7 @@ assert.equal(second.state.elements[0].x, 1, 'existing keyboard adapter undoes wi
 integration.handleCoverEditorKeydown(keyEvent('y'));
 assert.equal(second.state.elements[0].x, 2, 'existing keyboard adapter redoes');
 const input = { tagName: 'INPUT' };
+input.parentNode = secondRoot;
 secondRoot.contains = target => target === input || target === secondControl;
 const textDelete = keyEvent('Delete', input);
 integration.handleCoverEditorKeydown(textDelete);

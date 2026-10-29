@@ -57,7 +57,9 @@
                 this.observer = new global.MutationObserver(() => {
                     if (this.root === root && !root.isConnected) this.unbind();
                 });
-                this.observer.observe(root.parentNode, { childList: true });
+                for (let parent = root.parentNode; parent; parent = parent.parentNode) {
+                    this.observer.observe(parent, { childList: true });
+                }
             }
         }
 
@@ -102,7 +104,8 @@
             if (!this.root) return null;
             if (this.root.id === id) return this.root;
             // The root may be a detached editor; do not resolve another editor's IDs.
-            return Array.from(this.root.querySelectorAll('[id]')).find(element => element.id === id) || null;
+            return Array.from(this.root.querySelectorAll('[id]')).find(element =>
+                element.id === id || element.getAttribute?.('data-cover-control') === id) || null;
         }
 
         reset() {

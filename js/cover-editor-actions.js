@@ -6,6 +6,7 @@
 
         function handleCoverEditorKeydown(evt) {
             if (!publicationCoverEditor.root?.contains(evt.target)) return;
+            if (HOACoverEditor.forElement(evt.target) !== publicationCoverEditor) return;
             const tag = (evt.target && evt.target.tagName || '').toLowerCase();
             if (tag === 'input' || tag === 'textarea' || tag === 'select' || evt.target?.isContentEditable) return;
             const keyRaw = (evt.key || evt.code || evt.keyCode || '').toString();
