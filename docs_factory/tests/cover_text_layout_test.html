@@ -6,12 +6,16 @@
 <p>Run on the application host while signed in. No covers or profiles are saved.</p>
 <pre id="results">Running...</pre>
 <script src="../../js/cover-editor.js"></script>
+<script src="../../js/cover-editor-actions.js"></script>
 <script>
 async function runTests() {
     const output = document.getElementById('results');
-    const response = await fetch('../../pages/publish.php');
-    if (!response.ok) throw new Error(`Cannot load publishing code: HTTP ${response.status}`);
-    const source = await response.text();
+    const sources = await Promise.all(['../../pages/publish.php', '../../js/cover-editor-actions.js'].map(async url => {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error(`Cannot load cover code: HTTP ${response.status}`);
+        return response.text();
+    }));
+    const source = sources.join('\n');
     const names = [
         'normalizeFontFamilyName', 'canonicalizeFontFamilyForSvg', 'createCoverTextSvgElement',
         'renderCoverElementSvg', 'buildOverlaySvgString', 'buildMergedSvg', 'extractOverlayElements'
@@ -19,9 +23,11 @@ async function runTests() {
     const functions = names.map(name => {
         const start = source.search(new RegExp(`(?:async )?function ${name}\\(`));
         if (start < 0) throw new Error(`Missing function ${name}; check that you are signed in.`);
-        const end = source.indexOf('\n    }', start);
+        const lineStart = source.lastIndexOf('\n', start) + 1;
+        const indentation = source.slice(lineStart, start).match(/^ */)[0];
+        const end = source.indexOf(`\n${indentation}}`, start);
         if (end < 0) throw new Error(`Missing function boundary for ${name}`);
-        return source.slice(start, end + 6);
+        return source.slice(start, end + indentation.length + 2);
     }).join('\n');
     const api = new Function(`
         const publicationCoverEditor = new HOACoverEditor();

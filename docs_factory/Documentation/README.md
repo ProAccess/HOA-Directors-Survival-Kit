@@ -28,29 +28,47 @@ SVG and asset caches, drag state, accent debounce, and undo/redo history.
 Instances have independent defaults and history snapshots; the existing
 50-snapshot history limit is unchanged.
 
+[`cover-editor-actions.js`](../../js/cover-editor-actions.js) provides
+`HOACreateCoverEditorActions(editor)`. Each call creates an editor-specific closure
+for rendering, selection, editing, history, preview loading, accent updates, and
+SVG export. Calls between those actions stay in the same closure, including
+asynchronous callbacks. Font-family suggestions belong to that closure;
+document-wide injected font resources remain shared intentionally.
+
 [`publish.php`](../../pages/publish.php) creates `publicationCoverEditor` and
-continues to provide the existing rendering, upload, save, and compose adapters
-in the application's shared JavaScript scope. Document-wide injected font
-resources remain shared intentionally. This is a state/lifecycle extraction,
-not yet a fully instance-based renderer or multi-page cover implementation.
+binds its actions to the existing single-cover function names for compatibility
+with publication workflows. Cover controls use `HOACoverEditor.forElement(this)`
+to route events to their owning editor, not a mutable "active editor" global.
+Binding the same root to two editors is rejected. Pointer and keyboard listeners
+are editor-owned, deduplicated, and released when the editor closes.
 
 The instance binds to the actual Publication Properties dialog, rather than
 looking up the shared `modal_dialog` ID for cover controls. Its keyboard handler
 only handles events originating inside that dialog and leaves text inputs alone.
 Removing the dialog releases its listeners and cancels pending accent updates.
-Reopening resets the model before loading saved cover properties.
+Reopening resets the model before loading saved cover properties. Session guards
+discard obsolete asynchronous text/background updates after close, reset, or a
+newer preview request. Independent editors do not invalidate each other's work.
 
 Existing YAML, cover assets, PDF composition, and the single-cover UI are
 unchanged. Front/back controls, page-collection persistence, and duplex output
-are separate follow-up work. Before mounting multiple editors, the remaining
-host adapters and their asynchronous continuations must also become
-instance-specific; creating a second state object alone is not sufficient.
+are separate follow-up work. The template-library browser, shared publication
+properties, YAML persistence, upload, download, and compose workflows are still
+publication-host responsibilities. They must be given the appropriate page
+metadata and editor when front/back storage and output are introduced; this
+rendering extraction does not make those workflows multi-page automatically.
+The existing shared image-picker service receives the originating editor for its
+selection callback.
 
 Focused checks:
 
 - `node docs_factory/tests/cover_editor_test.js`
 - Open `docs_factory/tests/cover_text_layout_test.html` on the application host
   while signed in for the preview/export text-layout checks.
+- With Publication Properties open in the application, load
+  `docs_factory/tests/cover_editor_browser_test.js` and call
+  `runCoverEditorInstanceTests()` for temporary side-by-side rendered editor checks.
+  The fixture disposes its editors and does not save cover or profile data.
 - `php docs_factory/tests/vector_cover_test.php`
 - `php docs_factory/tests/compose_cover_pdf_test.php`
 

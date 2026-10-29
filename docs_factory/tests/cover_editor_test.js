@@ -167,11 +167,14 @@ assert.equal(first.originalSvgText, '');
 console.log('PASS per-instance debounce, close cleanup, disposal, and reset defaults');
 
 const publishing = fs.readFileSync(path.join(root, 'pages/publish.php'), 'utf8');
-const section = (start, end) => {
-    const from = publishing.indexOf(start);
-    const to = publishing.indexOf(end, from);
+const actionSource = fs.readFileSync(path.join(root, 'js/cover-editor-actions.js'), 'utf8');
+const actionFunction = name => {
+    const from = actionSource.indexOf(`function ${name}(`);
+    const lineStart = actionSource.lastIndexOf('\n', from) + 1;
+    const indentation = actionSource.slice(lineStart, from).match(/^ */)[0];
+    const to = actionSource.indexOf(`\n${indentation}}`, from);
     assert.ok(from > 0 && to > from);
-    return publishing.slice(from, to);
+    return actionSource.slice(from, to + indentation.length + 2);
 };
 const integration = vm.createContext({
     publicationCoverEditor: second,
@@ -183,8 +186,10 @@ const integration = vm.createContext({
     updateAspectLockUI() {},
     handleCoverDeleteClick: (_event, id) => { integration.deletedId = id; }
 });
-vm.runInContext(section('function resetCoverHistory(', 'function attachCoverUndoListeners('), integration);
-vm.runInContext(section('function handleCoverEditorKeydown(', 'function normalizeCoverElements('), integration);
+for (const name of ['resetCoverHistory', 'ensureCoverHistoryInitialized', 'captureCoverState',
+    'pushCoverHistory', 'restoreCoverState', 'undoCoverChange', 'redoCoverChange', 'handleCoverEditorKeydown']) {
+    vm.runInContext(actionFunction(name), integration);
+}
 second.state.elements = [{ id: 'second-title', x: 1 }];
 second.state.selectedIds = ['second-title'];
 integration.pushCoverHistory();
@@ -217,3 +222,141 @@ assert.ok(!/window\._cover(?:GlobalKeyHandler|KeyListener|KeyDocListener)/.test(
 assert.ok(!/\b(?:let|const)\s+(?:coverBuilderState|currentCoverTemplate|coverHistory|coverDragState)\b/.test(publishing),
     'legacy mutable editor globals are not reintroduced');
 console.log('PASS single-cover adapters, scoped keyboard shortcuts, text-input protection, and global-state removal');
+
+vm.runInContext(actionSource, context);
+const front = new Editor();
+const back = new Editor();
+front.actions = context.HOACreateCoverEditorActions(front);
+back.actions = context.HOACreateCoverEditorActions(back);
+const bindingEnd = publishing.indexOf('} = publicationCoverEditor.actions');
+const bindingStart = publishing.lastIndexOf('const {', bindingEnd) + 'const {'.length;
+const bindings = publishing.slice(bindingStart, bindingEnd).split(',').map(name => name.trim()).filter(Boolean);
+assert.deepEqual(bindings.sort(), Object.keys(front.actions).sort(),
+    'every extracted action has exactly one single-cover compatibility binding');
+const frontLabel = { id: 'coverPreviewZoomLabel', textContent: '' };
+const backLabel = { id: 'coverPreviewZoomLabel', textContent: '' };
+const frontRoot = makeRoot(frontLabel);
+const backRoot = makeRoot(backLabel);
+frontLabel.parentNode = frontRoot;
+backLabel.parentNode = backRoot;
+front.bind(frontRoot);
+back.bind(backRoot);
+assert.equal(Editor.forElement(frontLabel), front);
+assert.equal(Editor.forElement(backLabel), back);
+assert.throws(() => front.bind(backRoot), /already belongs/);
+assert.throws(() => Editor.forElement({}), /bound editor/);
+front.actions.adjustCoverPreviewZoom(0.5);
+back.actions.adjustCoverPreviewZoom(-0.2);
+assert.equal(frontLabel.textContent, '150%');
+assert.equal(backLabel.textContent, '80%');
+assert.equal(front.state.previewZoom, 1.5);
+assert.equal(back.state.previewZoom, 0.8);
+front.actions.toggleCoverAspectLock();
+assert.equal(front.state.aspectLocked, false);
+assert.equal(back.state.aspectLocked, true);
+front.actions.pushCoverHistory();
+assert.equal(front.history.length, 1);
+assert.equal(back.history.length, 0);
+const eventListeners = [];
+context.window = {
+    addEventListener(type, handler) { eventListeners.push({ type, handler }); },
+    removeEventListener(type, handler) {
+        const index = eventListeners.findIndex(entry => entry.type === type && entry.handler === handler);
+        if (index >= 0) eventListeners.splice(index, 1);
+    }
+};
+front.actions.ensureCoverDragListeners();
+back.actions.ensureCoverDragListeners();
+assert.equal(eventListeners.length, 6, 'each editor owns its three pointer handlers');
+front.reset();
+front.actions.ensureCoverDragListeners();
+assert.equal(eventListeners.length, 6, 'reset does not duplicate pointer listeners');
+front.unbind();
+assert.equal(eventListeners.length, 3, 'closing front leaves back pointer handlers intact');
+assert.throws(() => Editor.forElement(frontLabel), /bound editor/);
+assert.equal(Editor.forElement(backLabel), back);
+back.unbind();
+assert.equal(eventListeners.length, 0);
+assert.ok(/HOACoverEditor\.forElement\(this\)\.actions\.updateCoverElementField/.test(publishing));
+assert.ok(/HOACoverEditor\.forElement\(this\)\.actions\.startCoverDrag/.test(actionSource));
+console.log('PASS independent action closures, DOM ownership, zoom, history, aspect controls, and pointer cleanup');
+
+(async () => {
+    const pending = [];
+    context.fullYamlObjectForModal = {};
+    context.getElementValue = id => id === 'modal_yamlTitle' ? '{assn_name}' : '';
+    context.evalExpressions = () => new Promise(resolve => pending.push(resolve));
+    front.state.elements = [{ id: 'title', type: 'text', text: 'Front' }];
+    back.state.elements = [{ id: 'title', type: 'text', text: 'Back' }];
+    const frontUpdate = front.actions.applyCoverTextFromDialog();
+    const backUpdate = back.actions.applyCoverTextFromDialog();
+    assert.equal(pending.length, 2);
+    pending[1]('Back Association');
+    await backUpdate;
+    assert.equal(back.state.elements[0].text, 'Back Association');
+    assert.equal(front.state.elements[0].text, 'Front');
+    pending[0]('Front Association');
+    await frontUpdate;
+    assert.equal(front.state.elements[0].text, 'Front Association');
+    assert.equal(back.state.elements[0].text, 'Back Association');
+    const staleUpdate = front.actions.applyCoverTextFromDialog();
+    front.reset();
+    front.state.elements = [{ id: 'title', type: 'text', text: 'New session' }];
+    pending[2]('Old session');
+    await staleUpdate;
+    assert.equal(front.state.elements[0].text, 'New session', 'late evaluation cannot overwrite a reset editor');
+    front.bind(makeRoot(frontLabel));
+    const closedUpdate = front.actions.applyCoverTextFromDialog();
+    front.unbind();
+    pending[3]('Closed dialog');
+    await closedUpdate;
+    assert.equal(front.state.elements[0].text, 'New session', 'late evaluation cannot overwrite a closed editor');
+    const obsoletePreviewUpdate = front.actions.applyCoverTextFromDialog();
+    front.previewVersion++;
+    pending[4]('Obsolete preview');
+    await obsoletePreviewUpdate;
+    assert.equal(front.state.elements[0].text, 'New session', 'a newer preview invalidates older text evaluation');
+    console.log('PASS reversed async completion, independent text evaluation, and reset/close session guards');
+
+    const pickerStart = publishing.indexOf('async function openCoverImageBrowser(');
+    const pickerEnd = publishing.indexOf('\n    }', pickerStart);
+    vm.runInContext(publishing.slice(pickerStart, pickerEnd + 6), context);
+    const storage = new Map([['isAuthorMode', 'true'], ['currentPath', 'previous/'], ['currentPathFile', 'previous/file']]);
+    context.localStorage = {
+        getItem: key => storage.get(key) ?? null,
+        setItem: (key, value) => storage.set(key, value),
+        removeItem: key => storage.delete(key)
+    };
+    context.window.HOA_CONFIG = { url_path_file_utils: '/files', session: { authorId: '1' } };
+    context.fields = { assn_ID: { value: 'association' } };
+    context.getLastPublicationSelection = () => ({ publicationName: 'Fixture' });
+    context.showImageSelectionDialog = async () => {};
+    const pickerEditor = new Editor();
+    let pickerRenders = 0;
+    pickerEditor.actions = {
+        coverRebuildBackgroundSvg() {},
+        renderCoverOverlay() { pickerRenders++; },
+        renderCoverElementList() {},
+        pushCoverHistory() {}
+    };
+    pickerEditor.state.elements = [{ id: 'photo' }];
+    await context.openCoverImageBrowser('photo', pickerEditor);
+    await context.window.imagePickerOverride({ absolutePath: 'Fixture/images-md/photo.png' });
+    assert.equal(pickerEditor.state.photoLocalPath, 'Fixture/images-md/photo.png');
+    assert.equal(pickerRenders, 1, 'image picker renders the originating editor');
+    assert.equal(front.state.photoLocalPath, '');
+    assert.equal(storage.get('currentPath'), 'previous/');
+    assert.equal(context.window.imagePickerOverride, null);
+    await context.openCoverImageBrowser('photo', pickerEditor);
+    const stalePicker = context.window.imagePickerOverride;
+    pickerEditor.reset();
+    pickerEditor.state.elements = [{ id: 'photo' }];
+    await stalePicker({ absolutePath: 'Fixture/images-md/obsolete.png' });
+    assert.equal(pickerEditor.state.photoLocalPath, '');
+    assert.equal(pickerRenders, 1, 'stale image selection cannot render a reset editor');
+    assert.equal(storage.get('currentPath'), 'previous/');
+    console.log('PASS originating-editor image picker, path restoration, and stale selection cancellation');
+})().catch(error => {
+    console.error(error);
+    process.exitCode = 1;
+});

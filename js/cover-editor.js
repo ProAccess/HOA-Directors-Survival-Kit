@@ -1,6 +1,8 @@
 (function (global) {
     'use strict';
 
+    const owners = new WeakMap();
+
     class HOACoverEditor {
         constructor() {
             this.root = null;
@@ -45,8 +47,12 @@
             if (!root || typeof root.querySelectorAll !== 'function') {
                 throw new TypeError('Cover editor requires a DOM root.');
             }
+            if (owners.has(root) && owners.get(root) !== this) {
+                throw new Error('Cover editor root already belongs to another editor.');
+            }
             this.unbind();
             this.root = root;
+            owners.set(root, this);
             if (root.parentNode && global.MutationObserver) {
                 this.observer = new global.MutationObserver(() => {
                     if (this.root === root && !root.isConnected) this.unbind();
@@ -56,17 +62,40 @@
         }
 
         listen(target, type, listener, options) {
+            if (this.listeners.some(entry => entry.target === target && entry.type === type &&
+                entry.listener === listener && entry.options === options)) return;
             target.addEventListener(type, listener, options);
-            this.listeners.push(() => target.removeEventListener(type, listener, options));
+            this.listeners.push({
+                target, type, listener, options,
+                remove: () => target.removeEventListener(type, listener, options)
+            });
         }
 
         unbind() {
             this.cancelAccentUpdate();
-            this.listeners.forEach(remove => remove());
+            this.listeners.forEach(entry => entry.remove());
             this.listeners = [];
             if (this.observer) this.observer.disconnect();
             this.observer = null;
+            if (this.root) owners.delete(this.root);
+            this.drag.bound = false;
+            this.drag.active = false;
             this.root = null;
+        }
+
+        static forElement(element) {
+            for (let node = element; node; node = node.parentNode) {
+                const editor = owners.get(node);
+                if (editor) return editor;
+            }
+            throw new Error('Cover control is not inside a bound editor.');
+        }
+
+        sessionGuard() {
+            const state = this.state;
+            const root = this.root;
+            const previewVersion = this.previewVersion;
+            return () => this.state === state && this.root === root && this.previewVersion === previewVersion;
         }
 
         element(id) {
@@ -82,6 +111,7 @@
             this.currentTemplate = '';
             this.savedTemplate = '';
             this.previewCleared = false;
+            this.previewVersion = 0;
             this.elementListCollapsed = false;
             this.templateSource = null;
             this.colorsAdjusted = false;
