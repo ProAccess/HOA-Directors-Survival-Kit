@@ -7050,8 +7050,7 @@
                     Logger.verbose(`Output file renamed successfully to: ${renamedFile}`);
                 } catch (renameError) {
                     Logger.error('Failed to rename output file to original base name:', renameError.message);
-                    Logger.warn('Keeping temporary output file due to rename failure');
-                    // Don't fail the entire operation for rename issues, but log the error
+                    throw new Error(`The new document was generated, but its final output could not be saved: ${renameError.message}`);
                 }
             }
 
@@ -7129,7 +7128,7 @@
             // Check if the file already has the desired name (no rename needed)
             if (currentFilePath === desiredFilePath) {
                 Logger.verbose(`Output file already has correct name, skipping rename: ${desiredFilePath}`);
-                return desiredFileName;
+                return desiredFilePath;
             }
 
             Logger.debug(`Renaming output file`, {
@@ -7155,7 +7154,8 @@
                 const checkFormData = new FormData();
                 checkFormData.append('action', 'getFileList');
                 checkFormData.append('assn_ID', fileOperationID);
-                checkFormData.append('pathDir', targetDirPath);
+                checkFormData.append('pathFile', targetDirPath + '/');
+                appendExplicitModeFlags(checkFormData, isAuthorMode);
 
                 Logger.debug(`Sending conflict check request`, {
                     action: 'getFileList',
@@ -7186,6 +7186,7 @@
                         deleteFormData.append('action', 'deleteFile');
                         deleteFormData.append('assn_ID', fileOperationID);
                         deleteFormData.append('pathFile', desiredFilePath);
+                        appendExplicitModeFlags(deleteFormData, isAuthorMode);
 
                         const deleteResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
                             method: 'POST',
@@ -7202,7 +7203,8 @@
                             const verifyFormData = new FormData();
                             verifyFormData.append('action', 'getFileList');
                             verifyFormData.append('assn_ID', fileOperationID);
-                            verifyFormData.append('pathDir', targetDirPath);
+                            verifyFormData.append('pathFile', targetDirPath + '/');
+                            appendExplicitModeFlags(verifyFormData, isAuthorMode);
 
                             const verifyResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
                                 method: 'POST',
@@ -7238,6 +7240,7 @@
                 proactiveDeleteFormData.append('action', 'deleteFile');
                 proactiveDeleteFormData.append('assn_ID', fileOperationID);
                 proactiveDeleteFormData.append('pathFile', desiredFilePath);
+                appendExplicitModeFlags(proactiveDeleteFormData, isAuthorMode);
 
                 try {
                     const proactiveDeleteResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
@@ -7264,6 +7267,7 @@
             moveFormData.append('assn_ID', fileOperationID);
             moveFormData.append('pathFile', currentFilePath);
             moveFormData.append('targetPathFile', desiredFilePath);
+            appendExplicitModeFlags(moveFormData, isAuthorMode);
 
             Logger.debug(`Sending move request`, {
                 action: 'moveFile',
@@ -7286,7 +7290,7 @@
             }
 
             Logger.verbose(`Output file renamed to original base name: ${desiredFileName}`);
-            return desiredFileName;
+            return desiredFilePath;
 
         } catch (error) {
             Logger.error(`Failed to rename output file to original base name:`, error);
@@ -8279,6 +8283,7 @@
                 formData.append('action', 'checkFileExists');
                 formData.append('assn_ID', assnID);
                 formData.append('filePathRelative', relativePath);
+                appendExplicitModeFlags(formData, currentMode === 'author');
 
                 const response = await fetch('/docs_factory/utilities/file_functions.php', {
                     method: 'POST',
@@ -8347,23 +8352,16 @@
 
             console.log('🔍 Using PDF URL:', pdfUrlBusted);
 
-            // Set the PDF source with Safari-specific parameters to force controls
-            const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
-
-            if (isSafari) {
-                // Safari-specific: Add URL fragments to force PDF controls
-                iframe.src = `${pdfUrlBusted}#toolbar=1&navpanes=1&scrollbar=1&view=FitH`;
-                // Also set iframe attributes that may help Safari display controls
-                iframe.setAttribute('allowfullscreen', 'true');
-                iframe.setAttribute('webkitallowfullscreen', 'true');
-            } else {
-                // For Chrome and other browsers, use standard approach
-                iframe.src = pdfUrlBusted;
-            }
+            // Render inside the app rather than depending on a browser PDF plugin.
+            const viewerUrl = new URL('pdf_preview.html', window.location.href);
+            viewerUrl.searchParams.set('file', pdfUrlBusted);
+            viewerUrl.searchParams.set('name', fileName);
+            iframe.title = `PDF Preview: ${fileName}`;
+            iframe.src = viewerUrl.href;
 
             // Add error handling for PDF loading
             iframe.onload = function() {
-                console.log('✅ PDF preview loaded successfully');
+                console.log('PDF preview viewer opened; rendering status is shown inside the viewer.');
             };
 
             iframe.onerror = function() {
@@ -11260,13 +11258,14 @@
                                     </div>
                                         <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap; align-items:center; margin-bottom:8px;">
                                         <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                                            <label for="coverExportFormatSelect" style="margin:0; font-size:0.85em; color:#555;">Export as</label>
+                                            <label for="coverExportFormatSelect" style="margin:0; font-size:0.85em; color:#555;">Raster format</label>
                                             <select id="coverExportFormatSelect" class="form-control form-control-sm" style="width:150px; min-width:140px;" onchange="handleCoverExportFormatChange(this.value)">
                                                 <option value="png-24">PNG-24 (lossless)</option>
                                                 <option value="jpeg-medium">JPEG – Medium</option>
                                                 <option value="jpeg-medium-high">JPEG – Medium-High</option>
                                                 <option value="jpeg-high">JPEG – High</option>
                                             </select>
+                                            <span style="font-size:0.8em; color:#555;">PDF and SVG saved automatically</span>
                                         </div>
                                         <img id="coverComposeSpinner" src="<?php echo $url_path_kit_images; ?>processing.gif" alt="Processing" style="display:none; width:27px; height:27px;" />
                                         <button class="dialog-button" title="Save as template that can be used to create similar covers for your other documents." onclick="saveCoverAsTemplate()">Save as Template</button>
@@ -12242,7 +12241,7 @@
                     bbox = node.getBBox();
                 } catch (_e) {}
             }
-            const x = bbox ? bbox.x : toNum(node.getAttribute('x'), 0);
+            let x = bbox ? bbox.x : toNum(node.getAttribute('x'), 0);
             let y = bbox ? bbox.y : toNum(node.getAttribute('y'), 0);
             const w = bbox ? bbox.width : toNum(node.getAttribute('width'), 0);
             const h = bbox ? bbox.height : toNum(node.getAttribute('height'), 0);
@@ -12263,10 +12262,15 @@
                 const savedH = toNum(node.getAttribute('data-height'), 0);
                 const finalW = savedW || (w || Math.max(fs * 2, (textContent.length ? fs * 0.6 * textContent.length : 0), 20));
                 const finalH = savedH || (h || fs * 1.2);
-                // Nudge upward only for shared/global templates (AI exports baseline vs bbox top)
-                const shouldNudge = (typeof coverTemplateSource === 'string' && coverTemplateSource.toLowerCase() === 'shared');
-                if (shouldNudge) {
-                    y = y - (fs * 0.9);
+                const savedX = toNum(node.getAttribute('data-x'), NaN);
+                const savedY = toNum(node.getAttribute('data-y'), NaN);
+                if (Number.isFinite(savedX)) x = savedX;
+                if (Number.isFinite(savedY)) {
+                    y = savedY;
+                } else if (savedW && savedH && tspans.length) {
+                    // Earlier Cover Builder SVGs stored the first baseline at box y + font size.
+                    x = toNum(tspans[0].getAttribute('x'), x);
+                    y = toNum(tspans[0].getAttribute('y'), y + fs) - fs;
                 }
                 const lockedAttr = node.getAttribute('data-locked');
                 const locked = lockedAttr === '1' || lockedAttr === 'true';
@@ -14247,30 +14251,11 @@
         const selOutline = `<rect x="0" y="0" width="${w}" height="${h}" fill="none" stroke="#007bff" stroke-width="2" stroke-dasharray="4 3" pointer-events="none"></rect>`;
         const selHandles = renderCoverHandlesAtOrigin(w, h, el.id || '');
         if (el.type === 'text') {
-            const fs = el.font?.size || 16;
-            const ff = el.font?.family || '';
-            const fw = el.font?.weight === 'bold' ? 'bold' : (el.font?.weight || 'normal');
-            const fst = el.font?.style === 'italic' ? 'italic' : (el.font?.style || 'normal');
-            const baselineY = y; // SVG text y is on the baseline
-            const ascent = fs * 0.8; // approximate ascent portion of font size
-            const renderY = baselineY - ascent;
-            const lineH = h || fs * 1.3;
-            const normFam = normalizeFontFamilyName(ff);
-            const familyCSS = normFam ? `font-family:${normFam};` : '';
-            const style = `font-size:${fs}px;font-weight:${fw};font-style:${fst};${familyCSS}color:${color};line-height:1.2;white-space:pre-wrap;word-break:break-word;overflow:hidden;width:100%;height:100%;`;
-            const safeText = (el.text || '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
-            const selOutline = isSelected ? `<rect x="${x}" y="${renderY}" width="${w}" height="${lineH}" fill="none" stroke="#007bff" stroke-width="2" stroke-dasharray="4 3" pointer-events="none"></rect>` : '';
-            const hitbox = `<rect x="${x}" y="${renderY}" width="${w}" height="${lineH}" fill="transparent" opacity="0" ${drag} ${click} style="pointer-events:auto;"></rect>`;
-            const handlesText = isSelected ? renderCoverHandles({
-                id: el.id,
-                x,
-                y: renderY,
-                width: w,
-                height: lineH
-            }) : '';
-            return `<g cursor="move">${selOutline}${hitbox}<foreignObject x="${x}" y="${renderY}" width="${w}" height="${lineH}" style="pointer-events:none;">
-                <div xmlns="http://www.w3.org/1999/xhtml" style="${style} pointer-events:none;">${safeText}</div>
-            </foreignObject>${handlesText}</g>`;
+            const text = createCoverTextSvgElement(el);
+            text.removeAttribute('id');
+            text.setAttribute('pointer-events', 'none');
+            const hitbox = `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent" opacity="0" ${drag} ${click} style="pointer-events:auto;"></rect>`;
+            return `<g cursor="move">${outline}${hitbox}${text.outerHTML}${handles}</g>`;
         }
         if (el.type === 'image' && el.imagePath) {
             const href = el.tintedImagePath || el.imagePath;
@@ -17974,6 +17959,63 @@
         return normalized;
     }
 
+    function createCoverTextSvgElement(el, doc = document) {
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const x = Number(el.x) || 0;
+        const y = Number(el.y) || 0;
+        const w = Number(el.width) || 0;
+        const h = Number(el.height) || 0;
+        const fs = Number(el.font?.size) || 16;
+        const fw = el.font?.weight || 'normal';
+        const fst = el.font?.style || 'normal';
+        const fam = canonicalizeFontFamilyForSvg(el.font?.family || 'sans-serif');
+        if (!createCoverTextSvgElement.wrapContext) {
+            createCoverTextSvgElement.wrapContext = document.createElement('canvas').getContext('2d');
+        }
+        const ctx = createCoverTextSvgElement.wrapContext;
+        ctx.font = `${fst} ${fw} ${fs}px ${fam}`;
+        const lines = [];
+        for (const rawLine of (el.text || '').toString().split(/\r?\n/)) {
+            let line = '';
+            for (const word of rawLine.split(/\s+/)) {
+                const candidate = line ? `${line} ${word}` : word;
+                if (line && w > 0 && ctx.measureText(candidate).width > w) {
+                    lines.push(line);
+                    line = word;
+                } else {
+                    line = candidate;
+                }
+            }
+            lines.push(line);
+        }
+        const text = doc.createElementNS(svgNS, 'text');
+        const attrs = {
+            id: el.displayId || el.id || '',
+            'data-z': el.z ?? 0,
+            'data-locked': el.locked ? '1' : '0',
+            'data-x': x,
+            'data-y': y,
+            'data-width': w,
+            'data-height': h,
+            fill: el.color || '#000000',
+            'fill-opacity': el.opacity ?? 1,
+            'font-size': fs,
+            'font-weight': fw,
+            'font-style': fst,
+            'font-family': fam
+        };
+        Object.entries(attrs).forEach(([name, value]) => text.setAttribute(name, value));
+        lines.forEach((line, index) => {
+            const span = doc.createElementNS(svgNS, 'tspan');
+            span.setAttribute('x', x);
+            // Element coordinates are the text-box origin, not the first baseline.
+            span.setAttribute('y', y + fs + index * fs * 1.2);
+            span.textContent = line;
+            text.appendChild(span);
+        });
+        return text;
+    }
+
     // Minimal overlay serializer fallback (used only if DOM merge somehow drops overlays)
     function buildOverlaySvgString(elems) {
         if (!Array.isArray(elems) || !elems.length) return '';
@@ -17991,15 +18033,7 @@
             const elId = esc(el.displayId || el.id || '');
             const elZ = el.z != null ? el.z : 0;
             if (el.type === 'text') {
-                const fs = el.font?.size || 16;
-                const fw = el.font?.weight === 'bold' ? 'bold' : (el.font?.weight || 'normal');
-                const fst = el.font?.style === 'italic' ? 'italic' : (el.font?.style || 'normal');
-                const fam = esc(canonicalizeFontFamilyForSvg(el.font?.family || 'OpenSans') || 'OpenSans');
-                const lines = (el.text || '').toString().split(/\r?\n/);
-                const lineH = fs * 1.2;
-                // SVG text y = baseline; el.y is top-of-box. Offset by +fs so visual top == el.y
-                const tparts = lines.map((ln, idx) => `<tspan x="${x}" y="${y + fs + idx * lineH}">${esc(ln)}</tspan>`).join('');
-                parts.push(`<text id="${elId}" data-z="${elZ}" data-width="${w}" data-height="${h}" fill="${esc(color)}" fill-opacity="${opacity}" font-size="${fs}" font-weight="${fw}" font-style="${fst}" font-family="${fam}">${tparts}</text>`);
+                parts.push(createCoverTextSvgElement(el).outerHTML);
             } else if (el.type === 'image' && el.imagePath) {
                 parts.push(`<image id="${elId}" data-z="${elZ}" href="${esc(el.imagePath)}" x="${x}" y="${y}"${w ? ` width="${w}"` : ''}${h ? ` height="${h}"` : ''} opacity="${opacity}" />`);
             } else if (el.type === 'shape') {
@@ -18354,69 +18388,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                 const flipY = el.flipY ? -1 : 1;
                 const fs = el.font?.size || 16;
                 if (type === 'text') {
-                    // Use tspans (Imagick-friendly) with measured word-wrap to mirror Preview
-                    const fw = el.font?.weight === 'bold' ? 'bold' : (el.font?.weight || 'normal');
-                    const fst = el.font?.style === 'italic' ? 'italic' : (el.font?.style || 'normal');
-                    const fam = el.font?.family ? normalizeFontFamilyName(el.font.family) : '';
-                    const lineHeight = fs * 1.2;
-                    const maxWidth = w > 0 ? w : 9999;
-
-                    const ctx = (function() {
-                        if (!buildMergedSvg._wrapCtx) {
-                            const c = document.createElement('canvas');
-                            buildMergedSvg._wrapCtx = c.getContext('2d');
-                        }
-                        return buildMergedSvg._wrapCtx;
-                    })();
-                    const fontFace = `${fw} ${fst} ${fs}px ${fam || 'sans-serif'}`.replace(/\s+/g, ' ').trim();
-                    ctx.font = fontFace;
-
-                    const wrapLines = (text) => {
-                        const words = (text || '').split(/\s+/);
-                        const out = [];
-                        let cur = '';
-                        for (const word of words) {
-                            const candidate = cur ? cur + ' ' + word : word;
-                            const widthCandidate = ctx.measureText(candidate).width;
-                            const widthCur = cur ? ctx.measureText(cur).width : 0;
-                            if (widthCandidate > maxWidth && cur) {
-                                out.push(cur);
-                                cur = word;
-                            } else if (!cur && widthCandidate > maxWidth) {
-                                // single word too long, hard-break
-                                out.push(candidate);
-                                cur = '';
-                            } else {
-                                cur = candidate;
-                            }
-                        }
-                        if (cur) out.push(cur);
-                        return out;
-                    };
-
-                    const rawLines = (el.text || '').split(/\r?\n/);
-                    const wrapped = rawLines.flatMap(line => wrapLines(line));
-
-                    const t = doc.createElementNS(svgNS, 'text');
-                    t.setAttribute('id', el.displayId || el.id || '');
-                    t.setAttribute('data-z', el.z != null ? el.z : 0);
-                    t.setAttribute('data-locked', el.locked ? '1' : '0');
-                    t.setAttribute('data-width', w);
-                    t.setAttribute('data-height', h);
-                    t.setAttribute('fill', color);
-                    t.setAttribute('fill-opacity', opacity);
-                    t.setAttribute('font-size', fs);
-                    t.setAttribute('font-weight', fw);
-                    t.setAttribute('font-style', fst);
-                    if (fam) t.setAttribute('font-family', fam);
-                    wrapped.forEach((ln, idx) => {
-                        const span = doc.createElementNS(svgNS, 'tspan');
-                        span.setAttribute('x', x);
-                        // SVG text y = baseline; el.y is top-of-box. Offset by +fs so visual top == el.y
-                        span.setAttribute('y', y + fs + idx * lineHeight);
-                        span.textContent = ln;
-                        t.appendChild(span);
-                    });
+                    const t = createCoverTextSvgElement(el, doc);
                     applyHidden(t, el);
                     overlayGroup.appendChild(t);
                 } else if (type === 'image' && el.imagePath) {

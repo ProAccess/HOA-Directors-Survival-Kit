@@ -1436,32 +1436,7 @@ try {
         }
     }
 
-    // Prefer raster->PDF first to guarantee WYSIWYG (photo + white background).
-    try {
-        $pdfCandidate = rtrim($pdfDir, '/\\') . '/' . $pdfName;
-        $rasterPdfSource = ($siblingJpgPath && is_file($siblingJpgPath)) ? $siblingJpgPath : $outPath;
-        $imgPdf = new Imagick($rasterPdfSource);
-        $imgPdf->setImageUnits(Imagick::RESOLUTION_PIXELSPERINCH);
-        $imgPdf->setImageResolution($ppi, $ppi);
-        $imgPdf->setImageBackgroundColor(new ImagickPixel('white'));
-        try {
-            $imgPdf = $imgPdf->mergeImageLayers(Imagick::LAYERMETHOD_FLATTEN);
-        } catch (Exception $_ignoreFlatten) {
-            // Continue with current frame if flatten is unavailable for this delegate.
-        }
-        $imgPdf->setImageFormat('pdf');
-        $imgPdf->writeImage($pdfCandidate);
-        $imgPdf->clear();
-        $imgPdf->destroy();
-        if (is_file($pdfCandidate) && filesize($pdfCandidate) > 0) {
-            $pdfPath = $pdfCandidate;
-            $pdfUrl = $pdfUrlBase . rawurlencode(basename($pdfCandidate));
-        }
-    } catch (Exception $pdfRasterEx) {
-        // If raster path fails, continue to vector attempt below.
-        error_log('[compose_cover] warning: raster PDF generation failed: ' . $pdfRasterEx->getMessage());
-    }
-
+    // Generate PDF from vector artwork before considering raster fallback.
     if (!$pdfPath && $pdfSourceForVector && $rsvgBin) {
         $pdfCandidate = rtrim($pdfDir, '/\\') . '/' . $pdfName;
         // Force letter page size (612x792 pt) so the cover fills the page without margin shrink
@@ -1495,6 +1470,8 @@ try {
 
             $pdfPath = $pdfCandidate;
             $pdfUrl = $pdfUrlBase . rawurlencode(basename($pdfCandidate));
+        } else {
+            error_log('[compose_cover] warning: vector PDF generation failed (exit ' . $ret . ')');
         }
     }
     if ($pdfTempLocalizedSvg && is_file($pdfTempLocalizedSvg)) {
@@ -1503,6 +1480,7 @@ try {
 
     // Fallback: raster PDF from the bitmap if vector render failed
     if (!$pdfPath) {
+        error_log('[compose_cover] warning: using raster PDF fallback; vector cover generation was unavailable or failed');
         try {
             $imgPdf = new Imagick($outPath);
             $imgPdf->setImageUnits(Imagick::RESOLUTION_PIXELSPERINCH);
@@ -1517,7 +1495,7 @@ try {
                 $pdfUrl = $pdfUrlBase . rawurlencode(basename($pdfCandidate));
             }
         } catch (Exception $pdfEx) {
-            // Ignore PDF fallback failures; caller can still use bitmap outputs.
+            error_log('[compose_cover] warning: raster PDF fallback failed: ' . $pdfEx->getMessage());
         }
     }
 

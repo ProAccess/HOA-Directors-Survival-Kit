@@ -102,7 +102,7 @@ author_complete: George Markle, Author, HOA Directors Survival Kit
 toc_separate: false
 toc_float: true
 number_sections: false
-preferred_format: html
+preferred_format: pdf
 accent_color: '#5cac34'
 accent_palette:
   accent-darkest: '#294d17'
@@ -118,7 +118,7 @@ cover_enabled: true
 byline: George Markle, Author, HOA Directors Survival Kit
 author_byline: George Markle, Author, HOA Directors Survival Kit
 cover:
-  template: cover-example-1.svg
+  template: cover-example-meadow.svg
   template_source: author
   export_format: jpeg-high
   export_quality: 0.9
@@ -128,12 +128,11 @@ cover:
   photo_id: photo-1
   photo_local_path: docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/meadow.jpg
   byline: George Markle, Author, HOA Directors Survival Kit
-  output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.png
-  output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.jpg
-  output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.pdf
-  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.svg
-  output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.jpg
-cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.svg
+  output_svg: https://proaccess:8890/docs_factory/utilities/file_functions.php?action=getFile&assn_ID=1&path=Directors_Handbook%2Fcover%2Fcover-example-meadow.svg
+  output_png: https://proaccess:8890/docs_factory/utilities/file_functions.png?action=getFile&assn_ID=1&path=Directors_Handbook%2Fcover%2Fcover-example-meadow.svg
+  output_jpg: https://proaccess:8890/docs_factory/utilities/file_functions.jpg?action=getFile&assn_ID=1&path=Directors_Handbook%2Fcover%2Fcover-example-meadow.svg
+  output_pdf: https://proaccess:8890/docs_factory/utilities/file_functions.pdf?action=getFile&assn_ID=1&path=Directors_Handbook%2Fcover%2Fcover-example-meadow.svg
+cover_template: https://proaccess:8890/docs_factory/utilities/file_functions.php?action=getFile&assn_ID=1&path=Directors_Handbook%2Fcover%2Fcover-example-meadow.svg
 special_author_overrides:
   enabled: false
   budget:

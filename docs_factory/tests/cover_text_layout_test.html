@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Cover text layout regression tests</title>
+<h1>Cover text layout regression tests</h1>
+<p>Run on the application host while signed in. No covers or profiles are saved.</p>
+<pre id="results">Running...</pre>
+<script>
+async function runTests() {
+    const output = document.getElementById('results');
+    const response = await fetch('../../pages/publish.php');
+    if (!response.ok) throw new Error(`Cannot load publishing code: HTTP ${response.status}`);
+    const source = await response.text();
+    const names = [
+        'normalizeFontFamilyName', 'canonicalizeFontFamilyForSvg', 'createCoverTextSvgElement',
+        'renderCoverElementSvg', 'buildOverlaySvgString', 'buildMergedSvg', 'extractOverlayElements'
+    ];
+    const functions = names.map(name => {
+        const start = source.search(new RegExp(`(?:async )?function ${name}\\(`));
+        if (start < 0) throw new Error(`Missing function ${name}; check that you are signed in.`);
+        const end = source.indexOf('\n    }', start);
+        if (end < 0) throw new Error(`Missing function boundary for ${name}`);
+        return source.slice(start, end + 6);
+    }).join('\n');
+    const api = new Function(`
+        const coverBuilderState = { elements: [], selectedIds: [], selectedId: null };
+        let coverTemplateSource = 'author';
+        const renderCoverHandles = () => '';
+        const renderCoverHandlesAtOrigin = () => '';
+        ${functions}
+        return {
+            ${names.join(',')}, state: coverBuilderState,
+            setSource: value => { coverTemplateSource = value; }
+        };
+    `)();
+    let checks = 0;
+    function check(ok, label) {
+        if (!ok) throw new Error(label);
+        checks++;
+    }
+    const parse = svg => new DOMParser().parseFromString(svg, 'image/svg+xml');
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const background = {
+        width: 612, height: 792,
+        svgDoc: parse(`<svg xmlns="${svgNS}" viewBox="0 0 612 792" width="612" height="792"/>`)
+    };
+    const mount = (content, scale) => {
+        const svg = document.createElementNS(svgNS, 'svg');
+        svg.setAttribute('viewBox', '0 0 612 792');
+        svg.style.cssText = `position:absolute;left:0;top:0;width:${612 * scale}px;height:${792 * scale}px;visibility:hidden`;
+        svg.innerHTML = content;
+        document.body.appendChild(svg);
+        return svg;
+    };
+    for (const size of [12, 24, 48]) {
+        const el = {
+            id: 'date', type: 'text', text: 'Rev. November 1, 2026',
+            x: 20, y: 600, width: 500, height: 70, opacity: 0.6,
+            font: { size, family: 'Arial', weight: '400', style: 'normal' }
+        };
+        const merged = await api.buildMergedSvg(background, [el]);
+        check(!!merged, 'Merged SVG builds');
+        const exported = parse(merged).querySelector('#hoakit-overlays text');
+        const fallback = parse(`<svg xmlns="${svgNS}">${api.buildOverlaySvgString([el])}</svg>`).querySelector('text');
+        check(exported.outerHTML === fallback.outerHTML, 'Fallback and merged text use identical layout');
+        check(Number(exported.querySelector('tspan').getAttribute('y')) === el.y + size, 'First baseline uses box origin');
+        check(exported.getAttribute('fill-opacity') === '0.6', 'Text opacity survives');
+        for (const scale of [0.5, 1, 1.75]) {
+            api.state.selectedIds = [el.id];
+            const preview = mount(api.renderCoverElementSvg(el), scale);
+            const published = mount(exported.outerHTML, scale);
+            try {
+                check(!preview.querySelector('foreignObject'), 'Preview uses native SVG text');
+                const p = preview.querySelector('text').getBoundingClientRect();
+                const e = published.querySelector('text').getBoundingClientRect();
+                for (const key of ['x', 'y', 'width', 'height']) {
+                    check(Math.abs(p[key] - e[key]) < 0.01, `Preview/export ${key} matches at size ${size}, zoom ${scale}`);
+                }
+                const hitbox = preview.querySelector('rect[onclick]');
+                check(Number(hitbox.getAttribute('y')) === el.y, 'Drag hitbox uses box origin');
+                check(Number(preview.querySelector('rect[stroke]').getAttribute('y')) === el.y, 'Selection uses box origin');
+            } finally {
+                preview.remove();
+                published.remove();
+            }
+        }
+        for (const scope of ['author', 'user', 'shared']) {
+            api.setSource(scope);
+            let roundTrip = merged;
+            for (let iteration = 0; iteration < 3; iteration++) {
+                const restored = api.extractOverlayElements(parse(roundTrip))[0];
+                check(restored.x === el.x && restored.y === el.y, `No position drift after save/reopen (${scope})`);
+                check(restored.width === el.width && restored.height === el.height, 'Text box dimensions survive');
+                roundTrip = await api.buildMergedSvg(background, [restored]);
+            }
+            const earlier = parse(merged);
+            const oldText = earlier.querySelector('text');
+            oldText.removeAttribute('data-x');
+            oldText.removeAttribute('data-y');
+            const restored = api.extractOverlayElements(earlier)[0];
+            check(restored.x === el.x && restored.y === el.y, 'Earlier Cover Builder baseline recovers box origin');
+        }
+    }
+    const wrapped = {
+        id: 'wrapped', type: 'text', text: 'First line wraps into several words\n\nA & B < C',
+        x: 30, y: 40, width: 110, height: 200,
+        font: { size: 20, family: 'Arial', weight: 'bold', style: 'italic' }
+    };
+    const merged = parse(await api.buildMergedSvg(background, [wrapped]));
+    const preview = parse(`<svg xmlns="${svgNS}">${api.renderCoverElementSvg(wrapped)}</svg>`);
+    const spans = node => Array.from(node.querySelectorAll('tspan')).map(s => [s.textContent, s.getAttribute('y')]);
+    check(JSON.stringify(spans(merged)) === JSON.stringify(spans(preview)), 'Wrapped lines match preview/export');
+    check(spans(merged).some(([line]) => line === ''), 'Explicit blank lines survive');
+    check(merged.querySelector('text').textContent.includes('A & B < C'), 'Special characters remain literal text');
+    output.textContent = `${checks} cover text layout checks passed.`;
+}
+runTests().catch(error => {
+    document.getElementById('results').textContent = `FAIL: ${error.message}`;
+    console.error(error);
+});
+</script>
+</html>

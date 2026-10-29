@@ -93,6 +93,18 @@ other guide — without renaming anything.
   + `App_User_Guide.md` — The main manual for operating the app.
   + `AI_Phase0_Operator_Runbook.md` — Checklist for verifying AI Phase 0 configuration and connectivity.
   + `Cover_Normal_Mode.md`,  `Cover_Author_Mode.md`,  `Cover_System_Internal_Reference.md` — Cover subsystem: end-user guides for both modes, plus an internal troubleshooting reference.
+
+  Cover Builder text uses one SVG renderer for the editor, saved SVG, and export fallback. Text coordinates identify the text-box origin; the first baseline is one font size below it. Saved SVGs retain the box coordinates so reopening a cover does not shift its text. To verify preview/export alignment, wrapping, zoom, and save/reopen stability, open `docs_factory/tests/cover_text_layout_test.html` on the application host while signed in. The test does not save profiles or cover assets.
+
+  Cover composition generates the downloadable PDF from the saved SVG first, preserving vector text and artwork. Raster-to-PDF is a logged fallback only when vector generation is unavailable or fails. Previously composed raster PDFs must be regenerated in Cover Builder; publishing the document alone does not refresh these download assets. Run `php docs_factory/tests/compose_cover_pdf_test.php` to verify downloadable PDF text, photos, page size, and raster fallback.
+
+  For cover-only PDF publications (such as binder inserts), leave the Markdown body empty and enable a saved cover in Publication Properties. Publishing uses that cover as the complete PDF, without rendering a blank body page. YAML front matter and whitespace do not count as body content. A missing or unreadable cover produces an explicit error instead of reusing an old publication. Documents with body content retain the normal rendering and cover-prepending workflow. Run `php docs_factory/tests/vector_cover_test.php` to validate cover-only output alongside the other vector-cover publishing checks.
+
+  Author Test Publish finalizes generated output using explicit author-mode file requests and passes the finalized relative path to preview/download. A finalization failure stops publishing instead of displaying an older output as a successful result. Run `node docs_factory/tests/publication_output_handoff_test.js` to check replacement of older output, preview paths, and failure propagation.
+
+  Cover-only PDF conversion bypasses palette temporary-file preparation and output remapping. Its response must name the PDF actually written (including the `Customized_` prefix when present); author finalization then replaces the final-named publication. Otherwise a pre-existing final-named PDF can incorrectly pass output verification and be shown instead of the new cover.
+
+  PDF Preview uses the app-owned `pages/pdf_preview.html` viewer with the existing PDF.js library, rather than a browser PDF plugin. This also supports VS Code's integrated browser. Controls provide page navigation, zoom, fit width, download, and opening the original PDF externally. Load/render errors appear inside the viewer; PDF resources are released when the preview closes or changes documents. Run `node docs_factory/tests/pdf_preview_test.js` for viewer behavior checks.
   + `Adaptive_Topics_User_Guide.md` — Stored in `sections/admin/` and required from here too; shared with the Administrators Guide, single canonical copy.
   + `Jurisdiction_Author_System_Layers.md` — Visual map of legal authority layers and author/system workflow layers, for new contributors.
 * **appendices/** — Currently empty of active chapters (the deployment cookbook moved to

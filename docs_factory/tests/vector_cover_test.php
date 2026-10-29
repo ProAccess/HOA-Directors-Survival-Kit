@@ -3,7 +3,8 @@
 // Load only the conversion helpers, without the authenticated HTTP entry point.
 $source = file_get_contents(dirname(__DIR__) . '/utilities/convert_md.php');
 foreach (['resolve_cover_path', 'resolve_cover_path_for_html', 'prepare_cover_svg', 'resolve_cover_svg', 'resolve_cover_svg_for_html', 'embed_cover_svg_in_docx',
-    'rasterize_cover_svg_for_docx', 'convert_cover_asset_to_pdf', 'resolve_cover_pdf_for_prepend'] as $name) {
+    'rasterize_cover_svg_for_docx', 'convert_cover_asset_to_pdf', 'resolve_cover_pdf_for_prepend',
+    'markdown_body_is_empty', 'write_cover_only_pdf'] as $name) {
     $start = strpos($source, 'function ' . $name . '(');
     if ($start === false) throw new RuntimeException('Missing helper: ' . $name);
     $tokens = token_get_all('<?php ' . substr($source, $start));
@@ -57,8 +58,78 @@ $svg = '<svg xmlns="http://www.w3.org/2000/svg" width="612" height="792" viewBox
 file_put_contents($dir . '/cover/saved.svg', $svg);
 file_put_contents($dir . '/photo.svg', '<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50"><rect width="50" height="50" fill="blue"/></svg>');
 try {
+    foreach (['', " \r\n\t", "---\ntitle: Insert\n---\n", "---\r\ncover_enabled: true\r\n---\r\n \r\n",
+        "\xEF\xBB\xBF---\ntitle: Insert\n...\n"] as $empty) {
+        checkVector(markdown_body_is_empty($empty), 'empty or metadata-only document has no body');
+    }
+    foreach (["Body text\n", "---\ntitle: Insert\n---\nBody text", "---\ninvalid front matter",
+        "---\ntitle: Insert\n---\n![Art](art.svg)", "```\n---\n```"] as $body) {
+        checkVector(!markdown_body_is_empty($body), 'actual body content stays on normal rendering path');
+    }
     runVectorCommand(['rsvg-convert', '-f', 'png', '-o', $dir . '/photo.png', $dir . '/photo.svg']);
     $meta = ['output_svg' => 'cover/saved.svg', 'output_png' => 'photo.png'];
+    $coverOnlyPath = $dir . '/Cover only.pdf';
+    file_put_contents($coverOnlyPath, 'stale output');
+    write_cover_only_pdf($meta, $dir, $coverOnlyPath);
+    checkVector(str_contains(runVectorCommand(['pdftotext', $coverOnlyPath, '-']), 'VECTOR COVER TEST'), 'cover-only PDF replaces stale output with selectable cover text');
+    checkVector((bool)preg_match('/Pages:\s+1\b/', runVectorCommand(['pdfinfo', $coverOnlyPath])), 'cover-only PDF has exactly one page, with no blank body page');
+    checkVector((bool)preg_match('/image\s+50\s+50/', runVectorCommand(['pdfimages', '-list', $coverOnlyPath])), 'cover-only PDF retains its linked photo');
+    $dispatchStart = strpos($source, "if (\$coverOnlyPdf) {\n        try {");
+    $dispatchEnd = strpos($source, 'chdir($original_dir);', $dispatchStart);
+    $dispatch = substr($source, $dispatchStart, $dispatchEnd - $dispatchStart);
+    $originalInputPath = $markdown_path_file = $dir . '/Cover only.Rmd';
+    $coverOnlyPdf = true;
+    $coverMeta = $meta;
+    $exec_output = [];
+    $return_var = -1;
+    $command = 'this-command-must-not-be-executed-for-a-cover-only-pdf';
+    eval($dispatch);
+    checkVector($return_var === 0 && count($exec_output) === 1, 'cover-only dispatch succeeds without invoking R or LaTeX');
+    checkVector((bool)preg_match('/Pages:\s+1\b/', runVectorCommand(['pdfinfo', $coverOnlyPath])), 'actual conversion dispatch writes a single-page output');
+    $coverMeta = [];
+    eval($dispatch);
+    checkVector($return_var === 1 && str_contains($coverOnlyError, 'enabled cover could not be loaded'), 'cover-only dispatch reports failure even when old output exists');
+    $coverOnlyPdf = false;
+    $command = "printf 'NORMAL_RENDER'";
+    $exec_output = [];
+    eval($dispatch);
+    checkVector($return_var === 0 && $exec_output === ['NORMAL_RENDER'], 'ordinary document dispatch still runs its rendering command');
+    $coverOnlyPdf = true;
+    $markdown_path_file = $originalInputPath = $dir . '/Customized_Cover only.Rmd';
+    $needsTemporaryFile = true;
+    $temporaryFile = null;
+    $outputFileExtension = 'pdf';
+    $return_var = 0;
+    $response = [];
+    $engine = 'rmarkdown';
+    $mappingStart = strpos($source, '// Handle temporary file output mapping');
+    $mappingEnd = strpos($source, "if (\$engine === 'rmarkdown')", $mappingStart);
+    eval(substr($source, $mappingStart, $mappingEnd - $mappingStart));
+    checkVector($actualOutputFileName === 'Customized_Cover only.pdf',
+        'cover-only output mapping reports the file actually written even with temporary-file state');
+    checkVector($actualOutputPath === $dir . '/Customized_Cover only.pdf',
+        'cover-only output verification cannot accept an older final-named PDF');
+    $outputFileExtension = 'pdf';
+    $markdown_path_file = $dir . '/Cover only.Rmd';
+    $baseNameWithSpaces = 'Cover only';
+    $baseNameWithHyphens = 'Cover-only';
+    $actualOutputFileName = 'Cover only.pdf';
+    $actualOutputPath = $coverOnlyPath;
+    $coverBytes = file_get_contents($coverOnlyPath);
+    file_put_contents($dir . '/palette_Cover only.pdf', 'stale palette output');
+    file_put_contents($dir . '/Cover-only.pdf', 'stale hyphenated output');
+    $renameStart = strpos($source, '$desiredOutputPath = dirname($markdown_path_file)');
+    $renameEnd = strpos($source, '// Prepend cover PDF when requested', $renameStart);
+    eval(substr($source, $renameStart, $renameEnd - $renameStart));
+    checkVector(file_get_contents($coverOnlyPath) === $coverBytes, 'stale palette and hyphenated outputs cannot replace a cover-only PDF');
+    $failureReported = false;
+    try {
+        write_cover_only_pdf([], $dir, $coverOnlyPath);
+    } catch (RuntimeException $e) {
+        $failureReported = str_contains($e->getMessage(), 'enabled cover could not be loaded');
+    }
+    checkVector($failureReported, 'missing cover reports an actionable failure rather than using stale output');
+    checkVector(file_get_contents($coverOnlyPath) === $coverBytes, 'failed cover resolution does not damage existing output');
     $prepared = prepare_cover_svg($dir . '/cover/saved.svg', $dir);
     checkVector(str_contains($prepared, 'data:image/png;base64,'), 'SVG linked photos become embedded data');
     checkVector(!str_contains($prepared, '../photo.png'), 'embedded SVG needs no external photo file');
@@ -143,7 +214,8 @@ try {
     foreach ($temporaryAssets as $asset) {
         if (is_file($asset)) unlink($asset);
     }
-    foreach (['cover/saved.svg', 'cover/broken.svg', 'photo.png', 'photo.svg', 'body.md', 'body.docx'] as $file) {
+    foreach (['cover/saved.svg', 'cover/broken.svg', 'photo.png', 'photo.svg', 'body.md', 'body.docx',
+        'Cover only.pdf', 'palette_Cover only.pdf', 'Cover-only.pdf'] as $file) {
         if (is_file($dir . '/' . $file)) unlink($dir . '/' . $file);
     }
     rmdir($dir . '/cover');

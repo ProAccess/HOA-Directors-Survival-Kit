@@ -762,6 +762,40 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         return null;
     }
 
+    function markdown_body_is_empty(string $content): bool
+    {
+        $body = preg_replace('/\A(?:\xEF\xBB\xBF)?---[ \t]*\r?\n.*?\r?\n(?:---|\.\.\.)[ \t]*(?:\r?\n|\z)/s', '', $content, 1);
+        return trim($body) === '';
+    }
+
+    function write_cover_only_pdf(array $coverMeta, string $docDir, string $outputPath): void
+    {
+        $cover = resolve_cover_pdf_for_prepend($coverMeta, $docDir);
+        if (!$cover) {
+            throw new RuntimeException('The document has no body content, and its enabled cover could not be loaded. Save the cover in Cover Builder, then publish again.');
+        }
+        $temporaryOutput = null;
+        try {
+            if (!is_file($cover['path']) || filesize($cover['path']) === 0) {
+                throw new RuntimeException('The cover PDF is empty or missing. Save the cover in Cover Builder, then publish again.');
+            }
+            $temporaryOutput = tempnam(dirname($outputPath), '.cover_only_');
+            if ($temporaryOutput === false || !copy($cover['path'], $temporaryOutput)
+                || !rename($temporaryOutput, $outputPath)) {
+                throw new RuntimeException('The cover-only PDF could not be saved. Check the publication folder permissions and available disk space.');
+            }
+            clearstatcache(true, $outputPath);
+            cover_log('Cover-only PDF saved: ' . $outputPath);
+        } finally {
+            if ($temporaryOutput && is_file($temporaryOutput)) unlink($temporaryOutput);
+            if (!empty($cover['is_temp'])) unlink($cover['path']);
+        }
+    }
+
+    $coverOnlyPdf = $outputFileExtension === 'pdf'
+        && $coverMeta['enabled'] !== false
+        && markdown_body_is_empty($markdownContent);
+
     // Default palette for conversions (aligns to green docx theme)
     $paletteDefaults = [
         'accent-darkest' => '#294d17',
@@ -1048,7 +1082,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // For PDF outputs, ensure eisvogel heading-color follows accent palette and map titlepage colors.
     // Always work on a fresh palette-patched copy so the first PDF run gets the correct colors.
-    if (($format === 'pdf_document' || $outputFileExtension === 'pdf') && !empty($palette['accent'])) {
+    if (!$coverOnlyPdf && ($format === 'pdf_document' || $outputFileExtension === 'pdf') && !empty($palette['accent'])) {
         $headingColorHex = ltrim($palette['accent'], '#');
         $titleTextHex = !empty($palette['accent-dark']) ? ltrim($palette['accent-dark'], '#') : null;
         $titleRuleHex = !empty($palette['accent']) ? ltrim($palette['accent'], '#') : null;
@@ -2132,7 +2166,21 @@ LUA;
     $exec_start = microtime(true);
     log_verbose_msg("[EXEC-START] Executing command at " . date('Y-m-d H:i:s.u') . ": " . $command);
 
-    exec($command . ' 2>&1', $exec_output, $return_var);
+    if ($coverOnlyPdf) {
+        try {
+            $coverOnlyOutput = dirname($markdown_path_file) . '/' . pathinfo($markdown_path_file, PATHINFO_FILENAME) . '.pdf';
+            write_cover_only_pdf($coverMeta, dirname($originalInputPath), $coverOnlyOutput);
+            $exec_output[] = 'Published the cover as the entire PDF because the document body is empty.';
+            $return_var = 0;
+        } catch (RuntimeException $e) {
+            $coverOnlyError = $e->getMessage();
+            $exec_output[] = 'CONVERSION ERROR: ' . $coverOnlyError;
+            $return_var = 1;
+            cover_log('Cover-only PDF failed: ' . $coverOnlyError);
+        }
+    } else {
+        exec($command . ' 2>&1', $exec_output, $return_var);
+    }
     chdir($original_dir);
 
     // Log full exec output when debugging to capture pandoc/lua-filter stderr
@@ -2163,7 +2211,7 @@ LUA;
     $response['debug_output'] = array_merge($response['debug_output'], $exec_output);
 
     // If the tool reported failure but the output file actually exists, treat as warn-only
-    if ($return_var !== 0) {
+    if ($return_var !== 0 && !$coverOnlyPdf) {
         $expectedPaths = [];
 
         // Normal expected output next to the markdown/Rmd being processed
@@ -2189,7 +2237,7 @@ LUA;
     }
 
     // Add PDF-specific recovery for failed conversions with enhanced diagnostics
-    if (($format == "pdf_document" || $outputFileExtension == "pdf") && $return_var !== 0) {
+    if (($format == "pdf_document" || $outputFileExtension == "pdf") && $return_var !== 0 && !$coverOnlyPdf) {
         $recovery_start = microtime(true);
         log_verbose_msg("[RECOVERY-START] PDF conversion failed (code: $return_var), analyzing error and attempting recovery");
 
@@ -2283,7 +2331,7 @@ LUA;
         $response['success'] = true;
 
         // Handle temporary file output mapping
-        if ($needsTemporaryFile) {
+        if ($needsTemporaryFile && !$coverOnlyPdf) {
             // R generated output based on temporary filename, need to move to original filename
             $tempOutputFileName = pathinfo($temporaryFile, PATHINFO_FILENAME) . '.' . $outputFileExtension;
             $tempOutputPath = dirname($temporaryFile) . '/' . $tempOutputFileName;
@@ -2676,7 +2724,7 @@ $(document).ready(function() {
             $paletteOutputPathSpaces = dirname($markdown_path_file) . '/palette_' . $baseNameWithSpaces . '.' . $outputFileExtension;
             $paletteOutputPathHyphens = dirname($markdown_path_file) . '/palette_' . $baseNameWithHyphens . '.' . $outputFileExtension;
             $paletteRenamed = false;
-            if (file_exists($paletteOutputPathSpaces)) {
+            if (!$coverOnlyPdf && file_exists($paletteOutputPathSpaces)) {
                 if (rename($paletteOutputPathSpaces, $desiredOutputPath)) {
                     log_verbose_msg("Renamed palette-prefixed output to " . basename($desiredOutputPath));
                     $actualOutputFileName = basename($desiredOutputPath);
@@ -2684,7 +2732,7 @@ $(document).ready(function() {
                 } else {
                     log_debug_msg("Failed to rename palette output " . $paletteOutputPathSpaces . " to " . $desiredOutputPath);
                 }
-            } elseif (file_exists($paletteOutputPathHyphens)) {
+            } elseif (!$coverOnlyPdf && file_exists($paletteOutputPathHyphens)) {
                 if (rename($paletteOutputPathHyphens, $desiredOutputPath)) {
                     log_verbose_msg("Renamed hyphenated palette output to " . basename($desiredOutputPath));
                     $actualOutputFileName = basename($desiredOutputPath);
@@ -2692,7 +2740,7 @@ $(document).ready(function() {
                 } else {
                     log_debug_msg("Failed to rename palette output " . $paletteOutputPathHyphens . " to " . $desiredOutputPath);
                 }
-            } else {
+            } elseif (!$coverOnlyPdf) {
                 // Fallback: glob any palette_*.<ext> in the directory and rename the first found
                 $paletteGlob = glob(dirname($markdown_path_file) . '/palette_*.' . $outputFileExtension);
                 if (!empty($paletteGlob)) {
@@ -2708,7 +2756,7 @@ $(document).ready(function() {
             }
 
             // Handle hyphenated outputs (spaces -> hyphens) as before
-            if ($baseNameWithSpaces !== $baseNameWithHyphens) {
+            if (!$coverOnlyPdf && $baseNameWithSpaces !== $baseNameWithHyphens) {
                 $hyphenatedOutputFileName = $baseNameWithHyphens . '.' . $outputFileExtension;
                 $hyphenatedOutputPath = dirname($markdown_path_file) . '/' . $hyphenatedOutputFileName;
 
@@ -2734,7 +2782,7 @@ $(document).ready(function() {
             }
 
             // Prepend cover PDF when requested (PDF outputs only)
-            if ($outputFileExtension === 'pdf') {
+            if ($outputFileExtension === 'pdf' && !$coverOnlyPdf) {
                 $finalPdfPath = dirname($markdown_path_file) . '/' . ($actualOutputFileName ?? ($baseNameWithSpaces . '.' . $outputFileExtension));
                 $actualOutputPath = $finalPdfPath;
                 $docDir = dirname($originalInputPath);
@@ -3109,6 +3157,10 @@ $(document).ready(function() {
             $response['message'] = 'Pandoc conversion completed successfully.';
         }
 
+        if ($coverOnlyPdf) {
+            $response['message'] = 'Cover-only PDF published successfully.';
+        }
+
         // Canonicalize output path before verification.
         // Some branches update file name without setting actualOutputPath.
         if (!isset($actualOutputPath) || !$actualOutputPath) {
@@ -3149,6 +3201,9 @@ $(document).ready(function() {
         $explanation = explainConversionFailure($exec_output ?? [], (string)$outputFormatKey, (int)$return_var);
         $response['message'] = $explanation['message']
             . ($explanation['detail'] !== '' ? ' Details: ' . $explanation['detail'] : '');
+        if ($coverOnlyPdf) {
+            $response['message'] = $coverOnlyError;
+        }
         $response['error_detail'] = $explanation['detail'];
         // Also recorded where administrators look (Site Administration, Recent Errors)
         $failureLines = array_values(array_filter(array_map('trim', $exec_output ?? []),
