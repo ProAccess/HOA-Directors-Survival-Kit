@@ -10,12 +10,43 @@ Each manifest publication has a `type` (omitted means `publication`):
 | Type | Meaning | Catalog behavior |
 |---|---|---|
 | `publication` | A document users generate (handbooks, policies) | Listed in Create Documents with the legal-review notice |
-| `companion` | A supporting item, such as binder cover and spine inserts | Listed after publications under "Companion items", without the legal-review notice |
+| `companion` | A Special supporting item, such as binder cover and spine inserts | Listed after publications with its own Special label and description, without the legal-review notice |
 | `internal` | Never offered to users (the Authors and Administrators Guides) | Not submitted; a template whose publications are all internal is rejected, and `deploy-template.sh` asks for `--source-only` |
 
 Catalog submission stores the type in `publications.pub_kind` and refreshes it on every
 submission. Current templates: Directors Handbook `publication`; Directors Binder Cover
 Art Inserts `companion`; HOA Directors Survival Kit (both guides) `internal`.
+
+### Special template settings in Publication Properties
+
+In author mode, **Publication Properties** has a **Special** checkbox immediately
+above Title and Subtitle. It is unchecked for ordinary publications. Checking it
+opens a small panel with a **Label** (1-3 whitespace-separated words) and
+**Brief description**, both required when saving a Special template.
+
+Saving properties sets the selected manifest entry's `type` to `companion` when
+checked, or `publication` when unchecked, and saves `special_label` and
+`special_description` in that entry. These are catalog presentation settings,
+not the manifest's existing publication `label` or the document's YAML title,
+subtitle, or description. Unchecking Special retains its text for later reuse.
+Internal entries have a disabled checkbox and remain `internal`.
+
+The YAML and manifest are saved together: YAML is staged before the manifest is
+updated, and a failed YAML commit rolls back the manifest. A legacy template
+without a manifest gets a single-entry manifest for the selected Markdown/YAML
+pair on explicit properties save; malformed existing manifests are not replaced.
+
+Repackage and resubmit to update the public catalog. The package carries these
+manifest fields unchanged. Create Documents reads each submitted entry's Special
+text from its deployed manifest and displays **Label — Brief description**
+immediately above that item, without a shared Companion heading or horizontal
+rule. Text is escaped and is not interpreted as HTML or template expressions.
+Older companions show no heading until both fields are supplied; their next
+author properties save requires the fields unless Special is unchecked.
+Normal-mode document properties do not edit Special classification.
+
+Run `PHP_BIN=/path/to/php node docs_factory/tests/special_publication_test.js`
+for persistence, validation, catalog rendering, and properties-control regressions.
 
 ## Packaging and catalog submission
 
@@ -25,7 +56,8 @@ publication files unchanged in the package folder and ZIP. Catalog submission
 creates or updates one catalog entry per manifest publication, reading each
 publication's own `yaml_file` for its title, subtitle, and description. It never
 infers a YAML filename from the template folder name. Publication metadata
-remains in YAML; the manifest only identifies the files.
+remains in YAML; the manifest identifies the files and stores classification and
+Special catalog presentation settings.
 
 ### Catalog identity
 
@@ -87,13 +119,22 @@ entry, an administrator sets:
 - **Featured** — `pub_pin_order`, 1–999, or blank for none.
 
 Saves go through `docs_factory/utilities/admin_catalog_actions.php` (admin-only, POST).
-Each row shows whether Create Documents lists the entry and, if not, why: hidden by an
-administrator, the author's publishing permission (`user_info.enable_publishing`) is
-off, catalog files missing on this server, or no catalog identity yet. The status uses
+When Shown is checked but the entry cannot be listed, a small warning beneath the
+checkbox explains why: the author's publishing permission (`user_info.enable_publishing`)
+is off, catalog files are missing on this server, or there is no catalog identity yet.
+Listed entries and unchecked entries have no warning. The warning updates after Save and uses
 the same checks as `pages/publications.php` (`catalogEntryStatus()` in
 `publication_catalog.php`).
 
 Create Documents order: publications, then companion items under their own heading.
+Companion card headers use the theme's medium shade, one step lighter than the
+dark publication headers. Normal-mode publishing uses the same medium shade for a
+companion-only title banner; the selected manifest variant determines the type,
+including for templates that have not yet been submitted to the catalog.
+Create Documents headers follow the active palette. Author-mode Test Publish
+titles remain plain, without companion banner coloring or padding.
+Run `node docs_factory/tests/companion_listing_test.js` for the focused styling
+and variant-selection regressions.
 Within each, featured entries come first in featured order (with a Featured badge), then
 the rest alphabetically by title **as evaluated for the user's profile**, so a title like
 `{assn_name} Directors Handbook` sorts by the association's name rather than its
@@ -148,6 +189,8 @@ their vector quality. Source cover files are not modified.
       "entry_file": "string (required, e.g., 'Authors_Guide_Master.md')",
       "yaml_file": "string (optional, derived from entry_file if omitted)",
       "type": "enum (publication|companion|internal) (optional; default publication)",
+      "special_label": "string (optional; 1-3 word Special catalog label)",
+      "special_description": "string (optional; Special catalog heading description)",
       "intended_for": ["string (board_members|template_authors|system_admins|normal_mode|author_mode)"],
       "output_formats": ["string (html|pdf|docx|latex)"],
       "version": "string (semantic versioning, e.g., '2.1.0')",
@@ -194,6 +237,8 @@ Each publication variant entry:
 | `entry_file` | string | Markdown filename that serves as the master for this variant |
 | `yaml_file` | string | Optional YAML filename (auto-derived as `{entry_file_stem}_YAML.yaml` if omitted) |
 | `type` | enum | `publication` (default), `companion`, or `internal`; see "Publication types" |
+| `special_label` | string | Special catalog heading label; 1-3 words, required when saving checked Special properties |
+| `special_description` | string | Brief Special catalog heading description; required when saving checked Special properties |
 | `intended_for` | array | Audience tags for documentation/filtering |
 | `output_formats` | array | Supported output formats (controls which buttons appear on Publish page) |
 | `version` | string | Semantic version (e.g., `1.0.0`) — bumped on each publication |

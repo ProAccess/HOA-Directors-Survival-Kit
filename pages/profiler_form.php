@@ -2574,6 +2574,23 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             color: <?php echo $color_text_light; ?>;
         }
 
+        .normal-mode .pub-container[data-pub-kind="companion"] .pub-header,
+        .normal-mode tr[data-pub-kind="companion"] .template-list-title {
+            background-color: <?php echo $color_medium_norm; ?>;
+            color: <?php echo $color_text_light; ?>;
+        }
+
+        .author-mode .pub-container[data-pub-kind="companion"] .pub-header {
+            background-color: <?php echo $color_medium_dev; ?>;
+            color: <?php echo $color_text_light; ?>;
+        }
+
+        .normal-mode tr[data-pub-kind="companion"] .template-list-title {
+            display: block;
+            padding: 8px 10px;
+            border-radius: 5px;
+        }
+
         /* Publish Table Background (publish.php) - Dark frame around white table */
         .normal-mode .publish-table-background {
             background-color: <?php echo $color_dark_norm; ?>;

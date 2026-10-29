@@ -107,7 +107,114 @@ function savePublicationsManifest(string $templatePath, array $manifest): bool
         return false;
     }
 
-    return @file_put_contents($manifestPath, $encoded . "\n") !== false;
+    $temporaryPath = @tempnam($templatePath, '.manifest-');
+    if ($temporaryPath === false) {
+        return false;
+    }
+    try {
+        if (@file_put_contents($temporaryPath, $encoded . "\n") !== strlen($encoded) + 1
+            || !@chmod($temporaryPath, is_file($manifestPath) ? fileperms($manifestPath) & 0777 : 0666 & ~umask())) {
+            return false;
+        }
+        return @rename($temporaryPath, $manifestPath);
+    } finally {
+        if (is_file($temporaryPath)) {
+            unlink($temporaryPath);
+        }
+    }
+}
+
+/**
+ * Save author properties and Special catalog presentation for one manifest entry.
+ * Stage YAML first and restore the old manifest if committing YAML fails.
+ */
+function savePublicationPropertiesWithSpecial(string $templatePath, string $entryFile, string $yamlFile, string $yamlContent, array $settings): array
+{
+    if (!is_dir($templatePath) || basename($entryFile) !== $entryFile
+        || !preg_match('/\.md$/i', $entryFile) || !is_file($templatePath . '/' . $entryFile)
+        || basename($yamlFile) !== $yamlFile || !str_ends_with($yamlFile, '_YAML.yaml')) {
+        throw new InvalidArgumentException('Special settings require an existing publication and its YAML file in the template folder.');
+    }
+    if (!isset($settings['enabled']) || !is_bool($settings['enabled'])
+        || !is_string($settings['label'] ?? null) || !is_string($settings['description'] ?? null)) {
+        throw new InvalidArgumentException('Invalid Special template settings.');
+    }
+    $label = trim($settings['label']);
+    $description = trim($settings['description']);
+    if ($settings['enabled'] && ($label === '' || count(preg_split('/\s+/u', $label)) > 3 || $description === '')) {
+        throw new InvalidArgumentException('Special templates require a 1-3 word Label and a Brief description.');
+    }
+
+    $manifestPath = $templatePath . '/_publications.json';
+    $original = loadPublicationsManifest($templatePath);
+    if ($original === null && file_exists($manifestPath)) {
+        throw new RuntimeException('Cannot save Special settings: _publications.json is invalid.');
+    }
+    $id = str_replace('_', '-', strtolower(derivePublicationFolderStem($entryFile)));
+    $manifest = $original ?? [
+        'template_id' => deriveTemplateId(basename($templatePath)),
+        'template_label' => str_replace('_', ' ', basename($templatePath)),
+        'primary_publication' => $id,
+        'publications' => [[
+            'id' => $id,
+            'label' => pathinfo($entryFile, PATHINFO_FILENAME),
+            'entry_file' => $entryFile,
+            'yaml_file' => $yamlFile,
+            'type' => 'publication',
+        ]],
+    ];
+    $matched = false;
+    foreach ($manifest['publications'] ?? [] as $index => $publication) {
+        if (($publication['entry_file'] ?? '') !== $entryFile) {
+            continue;
+        }
+        if (($publication['yaml_file'] ?? derivePublicationYamlFilename($entryFile)) !== $yamlFile) {
+            throw new InvalidArgumentException('Selected YAML does not match the publication manifest.');
+        }
+        $internal = publicationType($publication) === 'internal';
+        if ($internal && $settings['enabled']) {
+            throw new InvalidArgumentException('Internal guides cannot be marked Special.');
+        }
+        $publication['type'] = $internal ? 'internal' : ($settings['enabled'] ? 'companion' : 'publication');
+        $publication['special_label'] = $label;
+        $publication['special_description'] = $description;
+        $manifest['publications'][$index] = $publication;
+        $matched = true;
+        break;
+    }
+    if (!$matched) {
+        throw new InvalidArgumentException('Selected publication was not found in _publications.json.');
+    }
+    $validation = validatePublicationsManifest($manifest);
+    if (!$validation['ok']) {
+        throw new InvalidArgumentException('Cannot save publication properties: ' . implode('; ', $validation['errors']));
+    }
+
+    $yamlPath = $templatePath . '/' . $yamlFile;
+    $temporaryPath = @tempnam($templatePath, '.properties-');
+    if ($temporaryPath === false) {
+        throw new RuntimeException('Could not stage publication properties.');
+    }
+    try {
+        if (@file_put_contents($temporaryPath, $yamlContent) !== strlen($yamlContent)
+            || !@chmod($temporaryPath, is_file($yamlPath) ? fileperms($yamlPath) & 0777 : 0666 & ~umask())) {
+            throw new RuntimeException('Could not stage publication YAML.');
+        }
+        if (!savePublicationsManifest($templatePath, $manifest)) {
+            throw new RuntimeException('Could not save Special template settings.');
+        }
+        if (!@rename($temporaryPath, $yamlPath)) {
+            $restored = $original === null ? unlink($manifestPath) : savePublicationsManifest($templatePath, $original);
+            throw new RuntimeException($restored
+                ? 'Could not save YAML; Special settings were rolled back.'
+                : 'Could not save YAML or restore the manifest. Review _publications.json before continuing.');
+        }
+    } finally {
+        if (is_file($temporaryPath)) {
+            unlink($temporaryPath);
+        }
+    }
+    return $publication;
 }
 
 /**
@@ -319,6 +426,11 @@ function validatePublicationsManifest(array $manifest, string $templatePath = ''
 
         if (!in_array(publicationType($pub), PUBLICATION_TYPES, true)) {
             $errors[] = "{$prefix}.type must be one of: " . implode(', ', PUBLICATION_TYPES) . ' (or omitted)';
+        }
+        foreach (['special_label', 'special_description'] as $field) {
+            if (isset($pub[$field]) && !is_string($pub[$field])) {
+                $errors[] = "{$prefix}.{$field} must be a string";
+            }
         }
 
         // Enforce single source of truth: render/publication properties belong in YAML only.

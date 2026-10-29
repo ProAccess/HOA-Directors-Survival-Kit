@@ -506,6 +506,10 @@ $stats = $dashboard->getStatistics();
             margin: 0 auto;
         }
 
+        .admin-container code {
+            color: #4d4d4d;
+        }
+
         .admin-header {
             background: linear-gradient(135deg, #1e3a5f 0%, #2c5282 100%);
             color: white;
@@ -1105,7 +1109,6 @@ $stats = $dashboard->getStatistics();
                                         <th class="text-center">Uses</th>
                                         <th class="text-center">Shown</th>
                                         <th class="text-center">Featured<br>(1-999)</th>
-                                        <th>Status</th>
                                         <th></th>
                                     </tr>
                                 </thead>
@@ -1133,14 +1136,11 @@ $stats = $dashboard->getStatistics();
                                             <td class="text-center"><?php echo number_format((int)$entry['uses']); ?></td>
                                             <td class="text-center">
                                                 <input type="checkbox" class="catalog-enabled" <?php echo (int)$entry['pub_enable'] === 1 ? 'checked' : ''; ?>>
+                                                <small class="catalog-status-reason text-warning d-block" style="font-size:0.8em;" aria-live="polite"><?php echo (int)$entry['pub_enable'] === 1 && !$entry['status']['listed'] ? htmlspecialchars($entry['status']['reason']) : ''; ?></small>
                                             </td>
                                             <td class="text-center">
                                                 <input type="number" min="1" max="999" step="1" class="catalog-pin-order form-control form-control-sm" style="width:80px; display:inline-block;"
                                                     value="<?php echo $entry['pub_pin_order'] === null ? '' : (int)$entry['pub_pin_order']; ?>">
-                                            </td>
-                                            <td class="catalog-status" style="font-size:0.85em;">
-                                                <span class="badge <?php echo $entry['status']['listed'] ? 'badge-success' : 'badge-secondary'; ?>"><?php echo $entry['status']['listed'] ? 'Listed' : 'Not listed'; ?></span>
-                                                <div class="catalog-status-reason text-muted"><?php echo htmlspecialchars($entry['status']['reason']); ?></div>
                                             </td>
                                             <td>
                                                 <button type="button" class="btn btn-sm btn-outline-primary catalog-action-save">Save</button>
@@ -1342,11 +1342,8 @@ $stats = $dashboard->getStatistics();
                     if (!res.success) return;
                     row.querySelector('.catalog-enabled').checked = String(res.enabled) === '1';
                     row.querySelector('.catalog-pin-order').value = res.pin_order === null ? '' : res.pin_order;
-                    const badge = row.querySelector('.catalog-status .badge');
-                    badge.textContent = res.listed ? 'Listed' : 'Not listed';
-                    badge.classList.toggle('badge-success', res.listed);
-                    badge.classList.toggle('badge-secondary', !res.listed);
-                    row.querySelector('.catalog-status-reason').textContent = res.status;
+                    row.querySelector('.catalog-status-reason').textContent =
+                        String(res.enabled) === '1' && !res.listed ? res.status : '';
                 }).catch(() => {
                     saveBtn.disabled = false;
                     showCatalogAlert('Network error saving the catalog entry.', 'danger');

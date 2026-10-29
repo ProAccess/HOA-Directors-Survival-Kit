@@ -65,6 +65,7 @@ $publications = Db::fetchAll(
 
 // Pass 1: evaluate each entry's text for this profile and resolve its files.
 $entries = [];
+$specialManifests = [];
 foreach ($publications as $row) {
     $pub_id = clean_input($row['pub_id']);
     $pub_title = clean_input($row['pub_title']);
@@ -162,6 +163,23 @@ foreach ($publications as $row) {
         continue;
     }
 
+    $specialLabel = '';
+    $specialDescription = '';
+    if (!$isAuthorMode && ($row['pub_kind'] ?? '') === 'companion') {
+        if (!array_key_exists($template_folder_filesystem_path, $specialManifests)) {
+            $specialManifests[$template_folder_filesystem_path] = loadPublicationsManifest($template_folder_filesystem_path);
+        }
+        $manifest = $specialManifests[$template_folder_filesystem_path];
+        foreach ($manifest['publications'] ?? [] as $publication) {
+            if (($publication['id'] ?? '') === $row['pub_publication_key']
+                && ($publication['entry_file'] ?? '') === $base_pub_filename) {
+                $specialLabel = trim((string)($publication['special_label'] ?? ''));
+                $specialDescription = trim((string)($publication['special_description'] ?? ''));
+                break;
+            }
+        }
+    }
+
     // The user's document folder is named for the entry file, matching its YAML file name
     $generated_doc_folder_base = derivePublicationFolderStem($base_pub_filename);
 
@@ -175,6 +193,8 @@ foreach ($publications as $row) {
         'pub_examples_folder_url', 'template_folder_url', 'generated_doc_folder_base'
     ) + [
         'kind' => (string)($row['pub_kind'] ?? 'publication'),
+        'special_label' => $specialLabel,
+        'special_description' => $specialDescription,
         'pin_order' => $row['pub_pin_order'] === null ? null : (int)$row['pub_pin_order'],
     ];
 }
@@ -190,14 +210,7 @@ usort($entries, static function (array $a, array $b): int {
 
 if (count($entries) > 0) {
     echo "<div>";
-    $companionHeadingShown = false;
     foreach ($entries as $entry) {
-        if ($entry['kind'] === 'companion' && !$companionHeadingShown) {
-            echo "<div class='pub-section-heading' style='margin: 30px 0 12px; padding-bottom: 4px; border-bottom: 2px solid #183F71; font-size: 1.1rem; font-weight: 600;'>"
-                . "Companion items<div style='font-size: .8rem; font-weight: 400; font-style: italic;'>"
-                . "Supporting materials, such as inserts for the binders that hold your documents.</div></div>";
-            $companionHeadingShown = true;
-        }
         renderPublicationEntry($entry, $url_path_kit_images);
     }
     echo "</div>";
@@ -210,6 +223,11 @@ function renderPublicationEntry(array $entry, string $url_path_kit_images): void
 {
     extract($entry);
     $attr = static fn($value): string => htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
+
+    if ($kind === 'companion' && ($special_label ?? '') !== '' && ($special_description ?? '') !== '') {
+        echo "<div class='pub-special-heading' style='margin:20px 0 8px; font-size:.9rem;'><strong>"
+            . $attr($special_label) . "</strong> &mdash; " . $attr($special_description) . "</div>";
+    }
 
     echo "<div class='pub-container'
                   data-pub-id='" . $attr($pub_id) . "'

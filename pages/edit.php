@@ -10039,16 +10039,16 @@ setTimeout(() => {
 
                 console.log('YAML file path:', yamlFilePath);
 
-                // Use the existing getYamlData action which handles template loading and processing
+                // Explicitly initialize YAML in the newly created publication folder.
                 const formData = new FormData();
-                formData.append('action', 'getYamlData');
+                formData.append('action', 'initializeYamlData');
                 formData.append('assn_ID', assnID);
                 formData.append('yamlFileRelativePath', yamlFilePath);
                 formData.append('publicationTitle', title);
                 formData.append('publicationSubtitle', subtitle || '');
                 formData.append('publicationAuthor', author || '');
 
-                console.log('Calling getYamlData action...');
+                console.log('Calling initializeYamlData action...');
 
                 const response = await fetch("<?php echo $url_path_file_utils; ?>", {
                     method: 'POST',
@@ -10056,12 +10056,12 @@ setTimeout(() => {
                 });
 
                 if (!response.ok) {
-                    console.error('getYamlData response not OK:', response.status, response.statusText);
+                    console.error('initializeYamlData response not OK:', response.status, response.statusText);
                     throw new Error(`Server error: ${response.status} ${response.statusText}`);
                 }
 
                 const result = await response.json();
-                console.log('getYamlData result:', result);
+                console.log('initializeYamlData result:', result);
 
                 if (result.success) {
                     console.log(`YAML file created successfully: ${yamlFilePath}`);
@@ -10069,10 +10069,10 @@ setTimeout(() => {
                         success: true
                     };
                 } else {
-                    console.error('getYamlData failed:', result.message);
+                    console.error('initializeYamlData failed:', result.message);
                     return {
                         success: false,
-                        error: result.message || 'Unknown error from getYamlData'
+                        error: result.message || 'Unknown error from initializeYamlData'
                     };
                 }
 
@@ -15075,10 +15075,10 @@ setTimeout(() => {
                     tempRmdFile: tempRmdPath
                 });
 
-                // Ensure YAML file exists - directly use the getYamlData action (same as publish.php)
+                // Proof generation needs a persisted YAML file.
                 console.log("Checking if YAML file exists:", yamlFilePath);
                 const yamlFormData = new FormData();
-                yamlFormData.append('action', 'getYamlData');
+                yamlFormData.append('action', 'initializeYamlData');
                 yamlFormData.append('assn_ID', assn_ID);
                 yamlFormData.append('yamlFileRelativePath', yamlFilePath);
                 yamlFormData.append('publicationTitle', baseName || pubDirectory);
@@ -24116,7 +24116,7 @@ You can test various expressions:
 
             // Ensure YAML file exists
             const yamlFormData = new FormData();
-            yamlFormData.append('action', 'getYamlData');
+            yamlFormData.append('action', 'initializeYamlData');
             yamlFormData.append('assn_ID', assn_ID);
             yamlFormData.append('yamlFileRelativePath', yamlFilePath);
             yamlFormData.append('publicationTitle', baseName || pubDirectory);

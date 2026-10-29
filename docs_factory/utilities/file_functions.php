@@ -339,6 +339,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'entry_file' => (string)($pub['entry_file'] ?? ''),
                 'yaml_file' => (string)($pub['yaml_file'] ?? ''),
                 'type' => (string)($pub['type'] ?? ''),
+                'special_label' => (string)($pub['special_label'] ?? ''),
+                'special_description' => (string)($pub['special_description'] ?? ''),
                 'version' => (string)($pub['version'] ?? ''),
                 'last_published' => $pub['last_published'] ?? null,
             ];
@@ -3669,7 +3671,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             echo json_encode(['success' => false, 'message' => 'Error copying template directory: ' . $e->getMessage()]);
         }
         exit;
-    } elseif ($action === 'getYamlData') {
+    } elseif ($action === 'getYamlData' || $action === 'initializeYamlData') {
         $yamlFileRelativePath = $_POST['yamlFileRelativePath'] ?? '';
         $publicationTitle = $_POST['publicationTitle'] ?? 'Default Title';
         $publicationSubtitle = $_POST['publicationSubtitle'] ?? '';
@@ -3683,11 +3685,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         header('Content-Type: application/json');
         if (empty($yamlFileRelativePath) || empty($assn_ID)) {
-            echo json_encode(['success' => false, 'message' => 'Missing parameters for getYamlData.']);
+            echo json_encode(['success' => false, 'message' => 'Missing parameters for ' . $action . '.']);
             exit;
         }
 
         $fullYamlPath = $rel_pages_base_dir . validatePath($yamlFileRelativePath);
+        $yamlDir = dirname($fullYamlPath);
+        if (!is_dir($yamlDir)) {
+            echo json_encode(['success' => false, 'message' => 'Publication folder not found. Select an existing publication or create one first.']);
+            exit;
+        }
         $templatePath = __DIR__ . '/../gendocs/R_header.yaml'; // More robust path
         $is_template = false;
         $yamlContent = '';
@@ -3703,7 +3710,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             // Convert format:parameter to format.parameter
             //$yamlContent = convert_format_indicators($yamlContent);
         } else {
-            // File doesn't exist, create it from the template
+            // Reads return defaults in memory; only explicit initialization persists them.
             if (!file_exists($templatePath)) {
                 echo json_encode(['success' => false, 'message' => 'YAML template file not found.']);
                 exit;
@@ -3725,14 +3732,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $templateContent
             );
 
-            // Ensure the directory exists before writing
-            $yamlDir = dirname($fullYamlPath);
-            if (!is_dir($yamlDir)) {
-                mkdir($yamlDir, 0777, true);
-            }
-
-            // Save the new YAML file
-            if (file_put_contents($fullYamlPath, $yamlContent) === false) {
+            if ($action === 'initializeYamlData' && file_put_contents($fullYamlPath, $yamlContent) === false) {
                 echo json_encode(['success' => false, 'message' => 'Could not write new YAML file.']);
                 exit;
             }
@@ -3761,6 +3761,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'success' => true,
             'data' => $yamlContent,
             'is_template' => $is_template,
+            'persisted' => !$is_template || $action === 'initializeYamlData',
             'yaml_content' => $yamlContent, // For compatibility with some client-side logic
             'author_hint' => $authorHint ?? ''
         ]);
@@ -3786,18 +3787,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         //$yamlContent = convert_format_indicators($yamlContent);
 
         $fullYamlPath = $rel_pages_base_dir . validatePath($yamlPathFileRelative);
-        $fullYamlPath = $rel_pages_base_dir . validatePath($yamlPathFileRelative);
         $yamlDir = dirname($fullYamlPath);
 
+        if (!is_dir($yamlDir)) {
+            http_response_code(404);
+            echo json_encode(['success' => false, 'message' => 'Publication folder not found. YAML changes were not saved.']);
+            exit;
+        }
         if (strpos(realpath($yamlDir), realpath($rel_pages_base_dir)) !== 0) {
             http_response_code(403);
             echo json_encode(['success' => false, 'message' => 'Access Denied: YAML path outside allowed directory.']);
             exit;
         }
-        if (!is_dir($yamlDir)) { // Should exist if _YAML.yaml was created, but good check
-            mkdir($yamlDir, 0777, true);
-        }
-
         if (file_put_contents($fullYamlPath, $yamlContent) !== false) {
             echo json_encode(['success' => true, 'message' => 'YAML data saved.']);
         } else {
@@ -3831,6 +3832,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // Security check to ensure we are writing inside the user's directory
         if (strpos(realpath(dirname($fullYamlPath)), realpath($rel_pages_base_dir)) !== 0) {
             echo json_encode(['success' => false, 'message' => 'Access Denied: YAML file path is outside the allowed directory.']);
+            exit;
+        }
+
+        if (isset($_POST['specialPublicationSettings'])) {
+            if (empty($_SESSION['is_author_mode'])) {
+                echo json_encode(['success' => false, 'message' => 'Only authors can change Special template settings.']);
+                exit;
+            }
+            try {
+                $settings = json_decode($_POST['specialPublicationSettings'], true, 512, JSON_THROW_ON_ERROR);
+                if (!is_array($settings)) {
+                    throw new InvalidArgumentException('Invalid Special template settings.');
+                }
+                $publication = savePublicationPropertiesWithSpecial(
+                    dirname($fullYamlPath),
+                    (string)($_POST['publicationEntryFile'] ?? ''),
+                    basename($fullYamlPath),
+                    $yamlContentString,
+                    $settings
+                );
+                echo json_encode(['success' => true, 'message' => 'Publication properties saved.', 'publication' => $publication]);
+            } catch (Exception $e) {
+                error_log('saveYamlString Special settings: ' . $e->getMessage());
+                echo json_encode(['success' => false, 'message' => $e->getMessage()]);
+            }
             exit;
         }
 

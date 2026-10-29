@@ -363,8 +363,8 @@ include "docs_factory/utilities/publish_to_catalog.php";
     preg_match_all("/data-pub-title='([^']*)'/", $html, $titlesInOrder);
     $check($titlesInOrder[1] === ['Zz First Featured', 'Second Featured', 'AARDVARK Notes', 'Alpha Guide', 'Handbook', 'Your Community Association Zeta Policies', 'Binder'],
         'featured entries first in administrator order, then titles as evaluated for the profile, companions last');
-    $check(substr_count($html, 'pub-section-heading') === 1 && strpos($html, 'pub-section-heading') < strpos($html, "data-pub-title='Binder'")
-        && strpos($html, 'pub-section-heading') > strpos($html, "data-pub-title='Your Community Association Zeta Policies'"), 'companion items appear under their own heading');
+    $check(!str_contains($html, 'pub-section-heading') && !str_contains($html, 'Companion items'),
+        'shared Companion heading is replaced by per-item Special presentation');
     $binderBlock = substr($html, strpos($html, "data-pub-title='Binder'"));
     $check(!str_contains($binderBlock, 'pub-legal') && str_contains($html, 'pub-legal'), 'companion items omit the legal-review notice');
     $check(substr_count($html, '&#9733; Featured') === 2 && str_contains($binderHtml, "data-pub-kind='companion'"), 'featured badges and type attribute rendered');

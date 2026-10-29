@@ -1331,7 +1331,7 @@
             yamlFormContainer.dataset.currentYamlFile = yamlPathToFetch;
             yamlDataSourceInfo = isRmd ? `RMD front matter for ${publicationName}` : `${yamlPathToFetch}`;
 
-            // Fetch YAML data from server (which creates it from template if it doesn't exist)
+            // Read existing YAML or unsaved template defaults.
             const formData = new FormData();
             formData.append('assn_ID', assn_ID);
             formData.append('action', 'getYamlData');
@@ -2427,6 +2427,7 @@
             const selectedPath = fullEntryPath || `${templateName}/${entryFile}`;
             row.setAttribute('data-selected-md-file', selectedPath);
             row.setAttribute('data-selected-publication-id', radio.value || '');
+            row.setAttribute('data-pub-kind', radio.dataset.pubKind || 'publication');
             if (yamlFile) {
                 row.setAttribute('data-selected-yaml-file', `${templateName}/${yamlFile}`);
             }
@@ -2521,7 +2522,8 @@
                     subtitle: container.dataset.pubSubtitle || '',
                     author: container.dataset.pubAuthor || '',
                     position: container.dataset.position || '',
-                    organization: container.dataset.organization || ''
+                    organization: container.dataset.organization || '',
+                    kind: container.dataset.pubKind || 'publication'
                 };
             });
 
@@ -2586,7 +2588,8 @@
                     publicationAuthor = authorParts.filter(part => part).join(', ');
                 }
 
-                let publicationCellHTML = `<b>${displayName}</b>`;
+                let publicationKind = metadata.kind || 'publication';
+                let publicationCellHTML = `<b class="template-list-title">${displayName}</b>`;
                 const templateId = pubName.replace(/[^a-zA-Z0-9]/g, '_');
                 let defaultMdFile = '';
                 const pubDirResult = await getFileList(assn_ID, pubName);
@@ -2754,6 +2757,7 @@
                     }
 
                     const selectedPub = manifestVariants.find(v => v.id === selectedPublicationId) || manifestVariants[0];
+                    publicationKind = selectedPub.type || 'publication';
                     if (selectedPub && selectedPub.entry_file) {
                         defaultMdFile = `${pubName}/${selectedPub.entry_file}`;
                         if (selectedPub.yaml_file) {
@@ -2776,7 +2780,7 @@
                         const vmeta = variant.yaml_file ? `<span style="color:#777; font-size: 11px;">(${entryDisplay} · ${yamlDisplay})</span>` : `<span style="color:#777; font-size: 11px;">(${entryDisplay})</span>`;
                         publicationCellHTML += `
                             <label style="display:flex; align-items:center; gap:6px; margin:4px 0; cursor:pointer;">
-                                <input type="radio" style="margin:0; align-self:center;" class="publish-variant-radio" name="pubVariant_${templateId}" value="${vid}" data-template-name="${pubName}" data-entry-file="${variant.entry_file}" data-full-entry-path="${fullEntryPath}" data-yaml-file="${variant.yaml_file || ''}" data-variant-label="${vlabelAttr}" ${checked}>
+                                <input type="radio" style="margin:0; align-self:center;" class="publish-variant-radio" name="pubVariant_${templateId}" value="${vid}" data-template-name="${pubName}" data-entry-file="${variant.entry_file}" data-full-entry-path="${fullEntryPath}" data-yaml-file="${variant.yaml_file || ''}" data-variant-label="${vlabelAttr}" data-pub-kind="${variant.type === 'companion' ? 'companion' : 'publication'}" ${checked}>
                                 <span>
                                     <span style="font-weight:600;">${vlabelDisplay}</span> ${vmeta}<br>${vdesc}
                                 </span>
@@ -2988,6 +2992,7 @@
                 `;
 
                 tableHTML += `<tr data-pub-name="${pubName}" 
+                    data-pub-kind="${publicationKind === 'companion' ? 'companion' : 'publication'}"
                     data-pub-title="${publicationTitle}"
                     data-pub-subtitle="${publicationSubtitle}" 
                     data-pub-author="${publicationAuthor}"
@@ -3519,7 +3524,7 @@
         // Check if the YAML file exists and create it if it doesn't
         const formData = new FormData();
         formData.append('assn_ID', assn_ID);
-        formData.append('action', 'getYamlData');
+        formData.append('action', 'initializeYamlData');
         formData.append('yamlFileRelativePath', yamlPathToFetch);
         appendExplicitModeFlags(formData);
 
@@ -3535,10 +3540,13 @@
                 body: formData
             });
             const result = await response.json();
-            return result.success;
+            if (!response.ok || !result.success) {
+                throw new Error(result.message || 'Failed to initialize publication YAML.');
+            }
+            return true;
         } catch (error) {
             console.error("Error ensuring YAML file exists:", error);
-            return false;
+            throw error;
         }
     }
 
@@ -9817,6 +9825,23 @@
                 lastSavedCoverTemplate = fullYamlObjectForModal.cover_template;
             }
 
+            if (getCurrentModeForStorage() === 'author') {
+                const manifestResult = await getManifestVariantsForTemplate(assn_ID, templateName);
+                if (!manifestResult?.success) {
+                    throw new Error('Could not load template classification. Please reopen Publication Properties.');
+                }
+                const publication = manifestResult.publications?.find(pub => pub.entry_file === rootMdFile);
+                if (manifestResult.hasManifest && !publication) {
+                    throw new Error('Selected publication was not found in _publications.json.');
+                }
+                yamlData.specialPublication = {
+                    enabled: publication?.type === 'companion',
+                    internal: publication?.type === 'internal',
+                    label: publication?.special_label || '',
+                    description: publication?.special_description || ''
+                };
+            }
+
             window._publicationModalContext = {
                 templateName,
                 selectedMdFile,
@@ -9850,7 +9875,7 @@
                 const dlgEl = document.getElementById('modal_dialog');
                 if (dlgEl) {
                     dlgEl.addEventListener('keydown', (evt) => {
-                        if (evt.key === 'Enter') {
+                        if (evt.key === 'Enter' && evt.target.id !== 'modal_specialDescription') {
                             evt.preventDefault();
                             evt.stopPropagation();
                         }
@@ -9925,6 +9950,17 @@
 
             // Deep clone to avoid modifying the original
             const yamlData = JSON.parse(JSON.stringify(fullYamlObjectForModal));
+
+            const specialCheckbox = document.getElementById('modal_specialTemplate');
+            const specialSettings = specialCheckbox ? {
+                enabled: specialCheckbox.checked,
+                label: getElementValue('modal_specialLabel').trim(),
+                description: getElementValue('modal_specialDescription').trim()
+            } : null;
+            if (specialSettings?.enabled &&
+                (!specialSettings.label || specialSettings.label.split(/\s+/u).length > 3 || !specialSettings.description)) {
+                throw new Error('Special templates require a 1-3 word Label and a Brief description.');
+            }
 
             const coverEnabled = getCheckboxValue('modal_coverEnabled');
 
@@ -10257,6 +10293,11 @@
             saveFormData.append('assn_ID', assn_ID);
             saveFormData.append('yamlFileRelativePath', yamlPathToSave);
             saveFormData.append('yamlContentString', yamlString);
+            appendExplicitModeFlags(saveFormData);
+            if (specialSettings) {
+                saveFormData.append('specialPublicationSettings', JSON.stringify(specialSettings));
+                saveFormData.append('publicationEntryFile', lastSelection.selectedMdFile.split('/').pop());
+            }
 
             const saveResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
                 method: 'POST',
@@ -10267,6 +10308,18 @@
 
             if (!saveResult.success) {
                 throw new Error(saveResult.message || 'Failed to save YAML');
+            }
+
+            if (saveResult.publication) {
+                const publication = saveResult.publication;
+                const row = document.querySelector(`#publish_publications_table tr[data-pub-name="${lastSelection.publicationName}"]`);
+                if (row) {
+                    row.dataset.pubKind = publication.type;
+                    const radio = [...row.querySelectorAll('.publish-variant-radio')]
+                        .find(input => input.getAttribute('data-entry-file') === publication.entry_file);
+                    if (radio) radio.dataset.pubKind = publication.type;
+                }
+                invalidateTemplateCache();
             }
 
             // Keep in-memory YAML in sync so reopening the modal shows the saved cover/template
@@ -10750,6 +10803,31 @@
                     </div>
                 </div>
                 
+                ${getCurrentModeForStorage() === 'author' ? `
+                <div style="margin-bottom:15px;">
+                    <label for="modal_specialTemplate" style="font-size:0.85em; font-weight:600;"
+                           data-toggle="tooltip" data-placement="top"
+                           title="A <em>Special</em> template is usually one that serves a purpose other than normal article, manual, guide, etc., such as a graphic, binder cover, chart, cheat-sheet, etc.">
+                        <input type="checkbox" id="modal_specialTemplate" aria-controls="modal_specialPanel" aria-expanded="false"
+                               onchange="document.getElementById('modal_specialPanel').hidden = !this.checked; this.setAttribute('aria-expanded', String(this.checked));">
+                        Special
+                    </label>
+                    <small id="modal_specialInternalNotice" hidden style="font-size:0.78em;">Internal guides retain their internal classification.</small>
+                    <div id="modal_specialPanel" hidden style="padding:10px; border:1px solid #ddd; border-radius:4px;">
+                        <p style="font-size:0.78em; margin-bottom:10px;">A <em>Special</em> template is usually one that serves a purpose other than normal article, manual, guide, etc., such as a graphic, binder cover, chart, cheat-sheet, etc. Below, enter a 1-3 word label and a brief description that will be displayed above it in the publications catalog.</p>
+                        <div style="display:grid; grid-template-columns:1fr 2fr; gap:15px;">
+                            <div>
+                                <label for="modal_specialLabel" style="display:block; font-size:0.8em; font-weight:600;">Label</label>
+                                <input type="text" id="modal_specialLabel" style="width:100%; padding:8px; border:1px solid #ccc; border-radius:4px;">
+                            </div>
+                            <div>
+                                <label for="modal_specialDescription" style="display:block; font-size:0.8em; font-weight:600;">Brief description</label>
+                                <textarea id="modal_specialDescription" rows="2" style="width:100%; padding:8px; border:1px solid #ccc; border-radius:4px; resize:vertical;"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>` : ''}
+
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
                     <div>
                         <label for="modal_yamlTitle" style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">Title:</label>
@@ -11302,6 +11380,18 @@
         console.log('🔧 Initializing publication properties form with data:', yamlData);
 
         if (!yamlData) return;
+
+        const specialCheckbox = document.getElementById('modal_specialTemplate');
+        if (specialCheckbox) {
+            const special = yamlData.specialPublication || {};
+            specialCheckbox.checked = !!special.enabled;
+            specialCheckbox.disabled = !!special.internal;
+            specialCheckbox.setAttribute('aria-expanded', String(specialCheckbox.checked));
+            document.getElementById('modal_specialPanel').hidden = !specialCheckbox.checked;
+            document.getElementById('modal_specialInternalNotice').hidden = !special.internal;
+            document.getElementById('modal_specialLabel').value = special.label || '';
+            document.getElementById('modal_specialDescription').value = special.description || '';
+        }
 
         // Populate text input fields with existing data
         const textFields = [{

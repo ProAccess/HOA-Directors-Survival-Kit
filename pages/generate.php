@@ -3023,11 +3023,13 @@
                     title="When checked, the system compares context topics with your CC&Rs and Bylaws, flags likely conflicts, integrates citations into your document, and rewrites portions to optimize customization.">AI Enhance</label>
             </div>
             <?php if (isset($_SESSION['user_type']) && (int)$_SESSION['user_type'] === USER_TYPE_ADMIN) { ?>
+                <span class="author-mode-text">
                 <button class="dialog-button topic-test-trigger" type="button" onclick="showTopicTestDialog()"
                     data-toggle="tooltip"
                     data-placement="bottom"
                     title="Run a fast single-topic extraction test without full document generation.">Test Topic/Subtopic</button>
                 <span id="topicTestSpinnerTop" style="display:none; color:#2c5ea4;" title="Loading topic test..."><i class="fa fa-spinner fa-spin" aria-hidden="true"></i></span>
+                </span>
             <?php } ?>
             <button class="dialog-button button-default" onclick="genDoc()"
                 data-toggle="tooltip"
@@ -3080,11 +3082,13 @@
                 title="When checked, the system compares context topics with your CC&Rs and Bylaws, flags likely conflicts, integrates citations into your document, and rewrites portions to optimize customization.">AI Enhance</label>
         </div>
         <?php if (isset($_SESSION['user_type']) && (int)$_SESSION['user_type'] === USER_TYPE_ADMIN) { ?>
+            <span class="author-mode-text">
             <button class="dialog-button topic-test-trigger" type="button" onclick="showTopicTestDialog()"
                 data-toggle="tooltip"
                 data-placement="bottom"
                 title="Run a fast single-topic extraction test without full document generation.">Test Topic/Subtopic</button>
             <span id="topicTestSpinnerBottom" style="display:none; color:#2c5ea4;" title="Loading topic test..."><i class="fa fa-spinner fa-spin" aria-hidden="true"></i></span>
+            </span>
         <?php } ?>
         <button class="dialog-button button-default" onclick="genDoc()"
             data-toggle="tooltip"

@@ -2,6 +2,24 @@
 
 This folder orginally was intended to contain all architectural, operational, and user-facing documentation for the Directors' Survival Kit application. Documentation was moved into docs_factory/author_files/1/templates/HOA_Directors_Survival_Kit/ directory, enabling convenient publishing using the app's own, powerful publishing capability.
 
+## Publication YAML initialization
+
+`file_functions.php` separates metadata reads from file creation:
+
+- `getYamlData` reads existing YAML or returns unsaved defaults from `R_header.yaml`.
+  Opening properties, restoring format preferences, and loading template metadata
+  must not create YAML files.
+- `initializeYamlData` persists defaults only when YAML is missing. New-publication
+  creation, publishing, and proof generation use this explicit action.
+- Both actions require the destination publication folder to exist. Neither creates
+  publication folders, so stale selections cannot recreate deleted templates.
+  Saving YAML properties also requires an existing folder.
+- Existing YAML is never rewritten by either read or initialization. The response
+  includes `persisted` to distinguish in-memory defaults from saved content.
+
+Run `node docs_factory/tests/yaml_initialization_test.js` for focused regressions.
+Set `PHP_BIN` to override the configured MAMP PHP executable.
+
 ## Educational organization referral links
 
 Use `?edu_id=cai` or `?edu_id=echo` on the profile page to select an educational
