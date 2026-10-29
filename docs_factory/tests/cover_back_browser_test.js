@@ -46,8 +46,16 @@ async function runCoverBackBrowserTests() {
     const originalFetch = window.fetch;
     let savedYaml;
     let saveCount = 0;
+    let composePayload;
     window.fetch = async (url, options) => {
         const body = options?.body;
+        if (String(url).includes('compose_cover.php')) {
+            composePayload = JSON.parse(body);
+            return new Response(JSON.stringify({
+                success: true, svg: '/cover-test/back.svg', pdf: '/cover-test/back.pdf',
+                png: '/cover-test/back.png', path: '/cover-test/back.png'
+            }), { status: 200 });
+        }
         if (body instanceof FormData && body.get('action') === 'saveYamlString') {
             savedYaml = jsyaml.load(body.get('yamlContentString').replace(/^---\s*\n/, '').replace(/\n---\s*$/, ''));
             saveCount++;
@@ -62,6 +70,12 @@ async function runCoverBackBrowserTests() {
     }
     check(saveCount === 1, 'Publication Properties submits exactly one YAML save');
     check(savedYaml.cover_back_enabled === true, 'Include cover back is persisted');
+    check(/^cover-back-[a-f0-9-]+\.png$/.test(composePayload.output_name), 'Back uses a distinct collision-safe asset family');
+    check(composePayload.publication === selection.publicationName, 'Back export targets the selected publication');
+    check(composePayload.merged_svg.includes('hoakit-overlays'), 'Back export includes edited overlay artwork');
+    check(savedYaml.cover_pages.find(page => page.id === 'back').output_svg === 'cover/back.svg',
+        'Back assets are stored only in their supplemental page record');
+    check(composePayload.portable_svg === true, 'Back export embeds images for copied or packaged publications');
     check(savedYaml.cover_pages.find(page => page.id === 'back').elements.find(element => element.id === id).x === x + 7,
         'Back geometry is in the saved YAML');
     check(savedYaml.title === initialYaml.title, 'Title expressions remain intact');
@@ -88,5 +102,5 @@ async function runCoverBackBrowserTests() {
     HOACoverPages.saveBack(disabledYaml, back, false);
     check(disabledYaml.cover_back_enabled === false, 'Disabled flag persists');
     check(JSON.stringify(disabledYaml.cover_pages[0].elements) === beforeSave, 'Disabling retains saved back artwork');
-    return `${checks} cover-back editor/save/reopen checks passed (YAML save intercepted; no publication files changed).`;
+    return `${checks} cover-back editor/export/save/reopen checks passed (composition and YAML save intercepted; no publication files changed).`;
 }

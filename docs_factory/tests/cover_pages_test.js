@@ -47,14 +47,20 @@ restored.elements[0].x = 90;
 assert.equal(yaml.cover_pages[0].elements[0].x, 25, 'read snapshots are independent');
 yaml.cover_pages.push({ id: 'map-page', template: 'map.svg', future_setting: 42 });
 yaml.cover_pages[0].future_back_setting = 'keep';
+yaml.cover_pages[0].output_svg = 'old-back.svg';
+yaml.cover_pages[0].output_digest = 'old-digest';
 Pages.saveBack(yaml, editor, false);
 assert.equal(yaml.cover_back_enabled, false);
 assert.equal(yaml.cover_pages[0].elements[0].x, 40, 'unchecked retains latest edited design');
 assert.equal(yaml.cover_pages[0].future_back_setting, 'keep');
 assert.equal(yaml.cover_pages[1].future_setting, 42, 'future pages are preserved in order');
+assert.equal(yaml.cover_pages[0].output_svg, undefined, 'editing a disabled design invalidates stale export references');
+assert.equal(yaml.cover_pages[0].output_digest, undefined);
+yaml.cover_pages[0].output_svg = 'current-back.svg';
 Pages.saveBack(yaml, editor, true);
 assert.equal(yaml.cover_back_enabled, true);
 assert.equal(yaml.cover_pages.length, 2, 'rechecking does not duplicate back');
+assert.equal(yaml.cover_pages[0].output_svg, 'current-back.svg', 'unchanged design retains its export references');
 editor.state.loadError = true;
 assert.throws(() => Pages.saveBack(yaml, editor, true), /not loaded/);
 Pages.saveBack(yaml, editor, false);
@@ -67,12 +73,12 @@ assert.throws(() => Pages.readBack({ cover_pages: [{ id: 'x' }, { id: 'x' }] }),
 console.log('PASS backward compatibility, independent back snapshots, enable/disable retention, future pages, and invalid metadata');
 
 const convert = fs.readFileSync(path.join(root, 'docs_factory/utilities/convert_md.php'), 'utf8');
-const guardStart = convert.indexOf('    $coverBackEnabled = null;');
+const guardStart = convert.indexOf('    $coverBack = null;');
 const guardEnd = convert.indexOf('    // Helper: resolve cover path', guardStart);
 assert.ok(guardStart > 0 && guardEnd > guardStart);
 const php = process.env.PHP_BIN || '/Applications/MAMP/bin/php/php8.4.17/bin/php';
-function dispatch(sections, enabled) {
-    const setup = `function cover_log($message) {} $response = ['success'=>false]; $coverMeta = ['enabled'=>${enabled === null ? 'null' : enabled ? 'true' : 'false'}]; $paletteSections = json_decode(base64_decode('${Buffer.from(JSON.stringify(sections)).toString('base64')}'),true);`;
+function dispatch(sections, enabled, format = 'pdf') {
+    const setup = `require 'vendor/autoload.php'; use HOAKit\\CoverPages; function cover_log($message) {} $response = ['success'=>false]; $outputFileExtension = '${format}'; $paletteSections = json_decode(base64_decode('${Buffer.from(JSON.stringify([`cover_enabled: ${enabled === false ? 'false' : 'true'}\n` + (sections[0] || ''), ...sections.slice(1)])).toString('base64')}'),true);`;
     const result = spawnSync(php, ['-r', setup + convert.slice(guardStart, guardEnd) + 'echo "CONTINUE";'], { encoding: 'utf8' });
     assert.equal(result.status, 0, result.stderr);
     return result.stdout;
@@ -80,15 +86,14 @@ function dispatch(sections, enabled) {
 assert.equal(dispatch(['cover_enabled: true'], true), 'CONTINUE');
 assert.equal(dispatch(['cover_back_enabled: false'], true), 'CONTINUE');
 assert.equal(dispatch(['cover_back_enabled: true'], false), 'CONTINUE', 'disabling covers retains old publishing behavior');
-for (const enabled of [true, null]) {
-    const result = JSON.parse(dispatch(['cover_back_enabled: true'], enabled));
-    assert.equal(result.success, false);
-    assert.match(result.message, /Two-page cover publishing is not available yet/);
-}
+const savedBackSection = 'cover_back_enabled: true\ncover_pages:\n  - id: back\n    output_svg: cover/back.svg\n';
+assert.equal(dispatch([savedBackSection], true), 'CONTINUE', 'saved back can reach PDF conversion');
+assert.match(JSON.parse(dispatch([savedBackSection], true, 'docx')).message, /PDF publishing only/);
+assert.match(JSON.parse(dispatch(['cover_back_enabled: true'], true)).message, /no saved artwork/);
 assert.equal(dispatch(['cover_back_enabled: false', 'cover_back_enabled: true'], true), 'CONTINUE',
     'front matter retains precedence over a stale companion value');
 assert.equal(JSON.parse(dispatch(['title: Book', 'cover_back_enabled: true'], true)).success, false);
-console.log('PASS explicit output guard, disabled-cover behavior, and metadata-source precedence');
+console.log('PASS PDF back dispatch, unsupported-format guard, missing-artwork errors, and metadata-source precedence');
 
 const yamlContent = '---\n' + JSON.stringify(yaml, null, 2) + '\n---\n';
 const persistence = spawnSync(php, ['-r', `
@@ -130,6 +135,7 @@ for (const mode of ['author', 'normal']) {
     const markup = markupContext.createPublicationPropertiesModalContent('Fixture', 'pdf', {});
     assert.match(markup, /id="modal_coverBackEnabled"/, `${mode} mode includes the back checkbox`);
     assert.match(markup, /id="publicationCoverBackPanel" hidden/, `${mode} mode starts with the back panel hidden`);
-    assert.match(markup, /Two-page publishing and duplex alignment are not available yet/);
+    assert.match(markup, /PDF publishing includes Front, Back, then document content/);
+    assert.match(markup, /Other publication formats and duplex alignment controls do not yet support the back/);
 }
-console.log('PASS shared normal/author back controls, collapsed defaults, and draft-output notice');
+console.log('PASS shared normal/author back controls, collapsed defaults, and PDF-output notice');

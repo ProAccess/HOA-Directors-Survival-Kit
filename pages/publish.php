@@ -10139,6 +10139,10 @@
             const _sectionHdgSize = getElementValue('modal_sectionHdgSize', 'normal');
             const _sectionHdgStyle = getElementValue('modal_sectionHdgStyle', 'normal');
 
+            if (yamlData.cover_back_enabled && coverEnabled) {
+                await persistCoverBackAssets(yamlData, lastSelection.publicationName, assn_ID);
+            }
+
             // Cover builder state persistence
             if (!yamlData.cover) yamlData.cover = {};
             // Persist edited SVG (if applicable) before final YAML save
@@ -11250,7 +11254,8 @@
                         </label>
                         <div style="font-size:0.8em; color:#555; margin-bottom:8px;">
                             Save the independent back design with Publication Properties. Unchecking keeps the design.
-                            Two-page publishing and duplex alignment are not available yet; publishing is blocked while both covers are enabled.
+                            PDF publishing includes Front, Back, then document content. Both graphics must have the same page size.
+                            Other publication formats and duplex alignment controls do not yet support the back.
                         </div>
                         <div id="publicationCoverBackPanel" hidden>
                             <div style="font-weight:600; margin-bottom:8px;">Cover Back</div>
@@ -11280,6 +11285,86 @@
         publicationCoverBackEditor.actions.renderCoverElementList();
         publicationCoverBackEditor.actions.renderCoverOverlay(null);
         document.getElementById('coverBackLoadStatus').textContent = 'No back template selected.';
+    }
+
+    function resolveCoverBackAssetUrl(asset, publicationName = getLastPublicationSelection()?.publicationName) {
+        if (!asset?.startsWith('cover/')) return asset;
+        if (!publicationName) throw new Error('Select a publication before loading its cover-back artwork.');
+        const context = getCoverRuntimeContext();
+        const area = context.isAuthorMode ? 'authorfiles' : 'userfiles';
+        const folder = context.isAuthorMode ? 'templates' : 'documents';
+        return `${window.location.origin}/docs_factory/${area}/${encodeURIComponent(context.fileUserId)}/${folder}/${encodeURIComponent(publicationName)}/${asset}`;
+    }
+
+    async function persistCoverBackAssets(yamlData, publicationName, assnId) {
+        const editor = publicationCoverBackEditor;
+        const isCurrent = editor.sessionGuard();
+        const page = HOACoverPages.readBack(yamlData);
+        if (!page?.template || !editor.state.background?.dataUrl || editor.state.loadError) {
+            throw new Error('Load a valid cover-back design before saving.');
+        }
+        await editor.actions.applyCoverTextFromDialog();
+        if (!isCurrent()) throw new Error('The cover-back editor changed during saving. Please save again.');
+        HOACoverPages.saveBack(yamlData, editor, true);
+        const elements = JSON.parse(JSON.stringify(editor.state.elements));
+        const designSnapshot = JSON.stringify(HOACoverPages.snapshot(editor));
+        const designIsCurrent = () => isCurrent() &&
+            JSON.stringify(HOACoverPages.snapshot(editor)) === designSnapshot;
+        const mergedSvg = sanitizeMergedSvgString(
+            await editor.actions.buildMergedSvg(editor.state.background, elements, true));
+        if (!isCurrent()) throw new Error('The cover-back editor changed during saving. Please save again.');
+        if (!mergedSvg) throw new Error('The cover-back artwork could not be prepared. Reload its template and try again.');
+        const digest = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',
+            new TextEncoder().encode(mergedSvg))), byte => byte.toString(16).padStart(2, '0')).join('');
+        if (!designIsCurrent()) throw new Error('The cover-back design changed during export. Please save again.');
+        if (page.output_digest === digest && page.output_svg && page.output_pdf && page.output_png) {
+            const assets = await Promise.all([page.output_svg, page.output_pdf, page.output_png].map(url =>
+                fetch(resolveCoverBackAssetUrl(url, publicationName), { method: 'HEAD', credentials: 'same-origin' })));
+            if (!designIsCurrent()) throw new Error('The cover-back design changed during export. Please save again.');
+            if (assets.every(asset => asset.ok && !/json|html/i.test(asset.headers.get('content-type') || ''))) return;
+            console.warn('Saved back assets are missing; regenerating the cover back.');
+        }
+        const template = parseCoverTemplateLocation(page.template);
+        const response = await fetch(COVER_COMPOSE_API, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'same-origin',
+            body: JSON.stringify({
+                template_source: template.source,
+                template_name: template.name,
+                publication: publicationName,
+                assn_id: assnId,
+                output_name: `cover-back-${crypto.randomUUID()}.png`,
+                export_format: 'png',
+                force_overwrite: false,
+                portable_svg: true,
+                merged_svg: mergedSvg,
+                elements,
+                photo_path: page.photo_path,
+                photo_href: page.photo_href
+            })
+        });
+        const responseText = await response.text();
+        let result;
+        try {
+            result = JSON.parse(responseText);
+        } catch (error) {
+            console.error('Cover-back export returned invalid JSON', response.status, responseText.slice(0, 200));
+            throw new Error(`The cover-back export returned an invalid response (HTTP ${response.status}). Please try saving again; check the server log if the problem persists.`);
+        }
+        if (!response.ok || !result?.success || !result.svg || !result.pdf || !result.png) {
+            throw new Error(result?.error || 'The cover back could not be exported completely. Publication Properties were not saved.');
+        }
+        if (!designIsCurrent()) {
+            throw new Error('The cover-back design changed during export. Please save again.');
+        }
+        const savedPage = yamlData.cover_pages.find(item => item.id === 'back');
+        const relativeAsset = url => 'cover/' + new URL(url, window.location.origin).pathname.split('/').pop();
+        savedPage.output_svg = relativeAsset(result.svg);
+        savedPage.output_pdf = relativeAsset(result.pdf);
+        savedPage.output_png = relativeAsset(result.png);
+        savedPage.output_path = savedPage.output_png;
+        savedPage.output_digest = digest;
     }
 
     async function initializeCoverBackEditor() {
@@ -11312,8 +11397,8 @@
     async function loadCoverBackDesign(page) {
         const editor = publicationCoverBackEditor;
         editor.reset();
-        editor.currentTemplate = page.template;
-        editor.savedTemplate = page.template;
+        editor.currentTemplate = resolveCoverBackAssetUrl(page.template);
+        editor.savedTemplate = editor.currentTemplate;
         const loadingState = editor.state;
         editor.state.photoHref = page.photo_href || '';
         editor.state.photoLocalPath = page.photo_path || '';
@@ -11331,6 +11416,12 @@
         status.textContent = 'Loading cover back...';
         await editor.actions.updateCoverTemplatePreview();
         if (!editor.root || editor.state !== loadingState) return;
+        if (!editor.state.background?.dataUrl && page.output_svg) {
+            editor.currentTemplate = resolveCoverBackAssetUrl(page.output_svg);
+            editor.savedTemplate = editor.currentTemplate;
+            await editor.actions.updateCoverTemplatePreview();
+            if (!editor.root || editor.state !== loadingState) return;
+        }
         if (!editor.state.background?.dataUrl) {
             editor.state.loadError = true;
             status.textContent = 'The cover back could not be loaded. Select its template again before saving.';

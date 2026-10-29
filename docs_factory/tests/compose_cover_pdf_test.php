@@ -71,13 +71,41 @@ try {
     $info = runCoverPdfCommand(['pdfinfo', $pdfPath]);
     checkCoverPdf((bool) preg_match('/Page size:\s+612 x 792 pts/', $info), 'downloaded cover uses letter page size');
 
+    $persistStart = strpos($source, '// Persist merged SVG alongside the bitmap');
+    $persistEnd = strpos($source, '// Optional: generate a vector-preserving PDF', $persistStart);
+    if ($persistStart === false || $persistEnd === false) throw new RuntimeException('Cannot locate SVG persistence block.');
+    $persistSvg = substr($source, $persistStart, $persistEnd - $persistStart);
+    $payload = ['portable_svg' => true];
+    $coverDir = $outputDir = $dir;
+    $coverUrlBase = $outputUrlBase = '/cover/';
+    $outputName = 'portable.png';
+    $photoServedUrl = 'https://original-author.invalid/photo.png';
+    $photoRelativePath = $photoLocalPath = $bgPhotoPathOrUrl = null;
+    $mergedSvg = '<svg xmlns="http://www.w3.org/2000/svg"><image href="https://original-author.invalid/photo.png"/></svg>';
+    $mergedSvgForRaster = str_replace($photoServedUrl,
+        'data:image/png;base64,' . base64_encode(file_get_contents($dir . '/photo.png')), $mergedSvg);
+    eval($persistSvg);
+    $portable = file_get_contents($dir . '/portable.svg');
+    checkCoverPdf(str_contains($portable, 'data:image/png;base64,') && !str_contains($portable, 'original-author.invalid'),
+        'portable SVG stores embedded artwork rather than original author URLs');
+    $mergedSvgForRaster = $mergedSvg;
+    $portableFailure = false;
+    try {
+        eval($persistSvg);
+    } catch (RuntimeException $error) {
+        $portableFailure = str_contains($error->getMessage(), 'could not be embedded');
+    }
+    checkCoverPdf($portableFailure, 'portable export rejects unresolved images explicitly');
+    checkCoverPdf(file_get_contents($dir . '/portable.svg') === $portable,
+        'invalid portable artwork cannot replace the last valid SVG');
+
     $pdfSourceForVector = null;
     $pdfPath = $pdfUrl = null;
     eval($generatePdf);
     checkCoverPdf(is_file($pdfPath), 'raster-only covers still generate a downloadable PDF');
     checkCoverPdf(trim(runCoverPdfCommand(['pdftotext', $pdfPath, '-']), " \t\r\n\f") === '', 'raster fallback replaces previous vector PDF');
 } finally {
-    foreach (['photo.png', 'cover.svg', 'cover.png', 'cover.jpg', 'cover.pdf'] as $name) {
+    foreach (['photo.png', 'cover.svg', 'cover.png', 'cover.jpg', 'cover.pdf', 'portable.svg'] as $name) {
         if (is_file($dir . '/' . $name)) unlink($dir . '/' . $name);
     }
     rmdir($dir);

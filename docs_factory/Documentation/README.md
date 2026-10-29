@@ -58,7 +58,7 @@ closing the Publication Properties dialog also releases the nested back's
 listeners. The shared template browser and image picker receive the originating
 editor for their selection callbacks.
 
-### Cover-back design checkpoint
+### Cover-back editing and PDF publishing
 
 The shared Publication Properties form includes **Include cover back**, unchecked
 for legacy publications. Checking reveals an independent editor using the same
@@ -68,7 +68,8 @@ but retains the template and artwork. **Clear Back** intentionally clears the
 design; an enabled empty or failed-to-load back cannot be saved.
 
 [`cover-pages.js`](../../js/cover-pages.js) reads and writes supplemental page
-drafts. The existing `cover`, `cover_template`, and `cover_enabled` values remain
+designs and invalidates their export references when artwork changes. The existing
+`cover`, `cover_template`, and `cover_enabled` values remain
 the authoritative front-cover settings; no migration or duplicate front record is
 created. Supplemental pages use an ordered `cover_pages` list. Currently only
 the entry with `id: back` is edited; future entries and unknown per-page fields
@@ -91,9 +92,13 @@ cover_pages:
     aspect_locked: true
     author_omit_byline_permission: false
     export_format: jpeg-high
+    output_svg: cover/cover-back-example.svg
+    output_pdf: cover/cover-back-example.pdf
+    output_png: cover/cover-back-example.png
+    output_digest: SHA-256-of-exported-artwork
 ```
 
-Back drafts save element geometry and text, not the preview DOM/background or
+Back designs save element geometry and text, not the preview DOM/background or
 temporary tinted-image blob URLs. Reopening reloads the template and restores
 the saved elements. Title/subtitle expressions and front-cover asset references
 are not replaced by back-page values. Default title/subtitle/date/byline elements
@@ -102,20 +107,58 @@ editor; saved geometry and custom text elements remain independent.
 Legacy publications gain no back metadata
 until the feature is used.
 
-This checkpoint does **not** export the back. Its editor therefore has no
-Save Cover, Save as Template, or download buttons yet. Existing front-cover
-exports remain available. Full-document conversion explicitly rejects an enabled
-back when covers are enabled, rather than silently publishing only the front.
-Uncheck Include cover back and save to publish the front alone while retaining
-the back draft. Disabling covers entirely also retains existing behavior.
-Two-page PDF assembly, per-page asset persistence/downloads, physical-size
-validation, and duplex registration overlays are follow-up work.
+With both cover checkboxes enabled, **Save Publication Properties** composes the
+back into its own uniquely named SVG/PDF/PNG asset family in the publication's
+cover folder. It never overwrites the front or the selected library template.
+An unchanged export is reused when its artwork digest matches and its files are
+still available. Composition failure prevents the properties save. Disabled
+designs remain editable drafts and do not generate assets.
+Back output references are publication-relative, and exported SVGs embed their
+images. Copied/packaged publications therefore do not depend on the author's
+original asset folder or hostname. If the editable source template is no longer
+available, the editor can reopen the saved SVG artwork instead.
+
+PDF publishing produces **Front, Back, Body**, or exactly **Front, Back** when the
+Markdown body is empty. The back is the reverse of the front graphic, not a page
+appended to the end of the document. Choose the appropriate two-sided printer
+setting when printing; lettering is not mirrored automatically.
+
+[`CoverPages.php`](../src/CoverPages.php) uses Symfony YAML to read supplemental
+metadata, with front matter taking precedence over companion YAML. After
+dependency changes, run `composer install` on deployment. The converter continues
+using the existing front-only path for publications without an enabled back.
+Back publishing requires **qpdf 11 or newer** (JSON version 2): it retains the body's PDF catalog so bookmarks,
+named destinations, and TOC links continue to target the original body pages.
+Both graphics must be single-page PDFs with matching physical media/crop boxes
+(within 0.5 point), unrotated and at their original size. Mismatches are reported
+instead of stretching or cropping artwork.
+
+Enabled backs are currently supported only for **PDF**. Other full-document
+formats report an explicit error. Uncheck Include cover back and save to publish
+the front alone while retaining the back design; disabling covers entirely also
+retains existing behavior. Standalone back-download/template buttons, duplex
+edge/alignment controls, and nonprinting reference overlays remain follow-up work.
+Printer registration can vary even when digital page geometry matches.
+
+Two-page PDF runs render under unique staging filenames in the publication
+folder. The existing output is replaced only after successful rendering,
+assembly, and page-count verification; errors return no output link and retain
+the previous published PDF. Staging files are cleaned on request shutdown.
 
 Focused checks:
 
 - `node docs_factory/tests/cover_editor_test.js`
+- `node docs_factory/tests/cover_back_export_test.js` covers independent asset
+  routing, portability, reuse, regeneration, and failed/obsolete exports.
 - `node docs_factory/tests/cover_pages_test.js` covers metadata retention,
-  isolated on-disk property saves, and the temporary conversion guard.
+  isolated on-disk property saves, PDF dispatch, and unsupported-format errors.
+- `php docs_factory/tests/cover_pages_pdf_test.php` verifies real page assembly,
+  vector text, page counts, matching geometry, named destinations, and bookmarks.
+- `php docs_factory/tests/cover_pages_conversion_test.php` runs the actual
+  converter in isolated CLI sessions/publication folders, including R/LaTeX body
+  rendering and failure retention. It requires the configured publishing tools.
+- `cover_back_browser_test.js` verifies independent editing/export/save/reopen
+  in a temporary signed-in tab; composition and YAML saves are intercepted.
 - Open `docs_factory/tests/cover_text_layout_test.html` on the application host
   while signed in for the preview/export text-layout checks.
 - With Publication Properties open in the application, load

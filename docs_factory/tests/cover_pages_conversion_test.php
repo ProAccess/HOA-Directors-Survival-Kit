@@ -1,0 +1,117 @@
+<?php
+
+// Run the actual conversion endpoint in isolated CLI sessions and publication folders.
+$root = dirname(__DIR__, 2);
+$name = 'cover_pages_validation_' . bin2hex(random_bytes(8));
+$dir = $root . '/docs_factory/authorfiles/1/templates/' . $name;
+$sessionDir = sys_get_temp_dir() . '/' . $name;
+mkdir($dir);
+mkdir($dir . '/cover');
+mkdir($dir . '/css-md');
+mkdir($sessionDir);
+
+function checkConversion(bool $condition, string $message): void
+{
+    if (!$condition) throw new RuntimeException($message);
+    echo "PASS $message\n";
+}
+
+function convertFixture(string $format = 'pdf', ?string $rBinary = null): array
+{
+    global $root, $name, $sessionDir;
+    $bootstrap = 'session_save_path(' . var_export($sessionDir, true) . ');'
+        . 'session_id("fixture"); session_start();'
+        . '$_SESSION = ["login"=>true, "author_id"=>"1", "is_author_mode"=>true]; session_write_close();'
+        . '$_SERVER["REQUEST_METHOD"]="POST"; $_SERVER["HTTP_HOST"]="proaccess:8890";'
+        . '$_POST=' . var_export(['assn_ID' => '1', 'markdownFile' => "$name/Fixture.Rmd",
+            'format' => $format, 'isAuthorMode' => 'true', 'legal_optimization' => 'false'], true) . ';'
+        . 'chdir(' . var_export($root . '/docs_factory/utilities', true) . '); include "convert_md.php";';
+    $stderr = tmpfile();
+    $env = null;
+    if ($rBinary !== null) $env = array_merge(getenv(), ['R_BIN' => $rBinary]);
+    $process = proc_open([PHP_BINARY, '-r', $bootstrap],
+        [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => $stderr], $pipes, $root, $env);
+    if (!is_resource($process)) throw new RuntimeException('Cannot start converter.');
+    fclose($pipes[0]);
+    $output = stream_get_contents($pipes[1]);
+    fclose($pipes[1]);
+    $status = proc_close($process);
+    rewind($stderr);
+    $errors = stream_get_contents($stderr);
+    fclose($stderr);
+    $response = json_decode($output, true);
+    if ($status !== 0 || !is_array($response)) {
+        throw new RuntimeException("Converter failed: $output\n$errors");
+    }
+    return $response;
+}
+
+function fixtureYaml(bool $back = true): string
+{
+    return "---\ntitle: Fixture\nbook: true\nclassoption: [oneside, openany]\npapersize: Letter\ntoc: false\ncover_enabled: true\ncover_back_enabled: " . ($back ? 'true' : 'false')
+        . "\ncover:\n  output_svg: cover/front.svg\ncover_pages:\n  - id: back\n    output_svg: cover/back.svg\n"
+        . "output:\n  pdf_document:\n    toc: false\n---\n";
+}
+
+function pdfPages(string $path): int
+{
+    return (int) shell_exec('qpdf --show-npages ' . escapeshellarg($path));
+}
+
+try {
+    foreach (['front' => 'FRONT GRAPHIC', 'back' => 'BACK GRAPHIC'] as $side => $label) {
+        file_put_contents("$dir/cover/$side.svg",
+            '<svg xmlns="http://www.w3.org/2000/svg" width="612pt" height="792pt" viewBox="0 0 612 792">'
+            . '<rect width="612" height="792" fill="white"/><text x="30" y="80" font-size="24">' . $label . '</text></svg>');
+    }
+    file_put_contents("$dir/css-md/pdf.tex", '');
+    file_put_contents("$dir/Fixture.Rmd", fixtureYaml());
+    file_put_contents("$dir/Fixture.pdf", 'old output');
+    $result = convertFixture();
+    checkConversion($result['success'], 'actual cover-only endpoint succeeds: ' . $result['message']);
+    checkConversion($result['output_file'] === "$name/Fixture.pdf", 'response names the final publication, not a staging file');
+    checkConversion(pdfPages("$dir/Fixture.pdf") === 2, 'actual endpoint publishes exactly two graphics without R/LaTeX body pages');
+    checkConversion(count(glob("$dir/hoakit_graphics_*")) === 0 && count(glob("$dir/palette_hoakit_graphics_*")) === 0,
+        'endpoint cleans all named staging files');
+    $before = file_get_contents("$dir/Fixture.pdf");
+    $unsupported = convertFixture('docx');
+    checkConversion(!$unsupported['success'] && str_contains($unsupported['message'], 'PDF publishing only'),
+        'actual endpoint explicitly rejects unsupported back formats');
+    checkConversion(file_get_contents("$dir/Fixture.pdf") === $before, 'unsupported format leaves the existing PDF intact');
+
+    file_put_contents("$dir/Fixture.Rmd", fixtureYaml() . "\n# Body heading\n\nBODY CONTENT.\n");
+    $failed = convertFixture('pdf', '/usr/bin/false');
+    checkConversion(!$failed['success'], 'body render failure is reported rather than serving an old output');
+    checkConversion(file_get_contents("$dir/Fixture.pdf") === $before, 'body render failure preserves the previous published PDF');
+    $result = convertFixture();
+    checkConversion($result['success'], 'actual R/LaTeX body plus two graphic pages succeeds: ' . $result['message']);
+    checkConversion(pdfPages("$dir/Fixture.pdf") === 3, 'actual body conversion produces Front Back Body with exactly three pages');
+    $text = shell_exec('pdftotext ' . escapeshellarg("$dir/Fixture.pdf") . ' -');
+    checkConversion(strpos($text, 'FRONT GRAPHIC') < strpos($text, 'BACK GRAPHIC')
+        && strpos($text, 'BACK GRAPHIC') < strpos($text, 'BODY CONTENT'), 'actual converted PDF has exact Front Back Body order');
+    $before = file_get_contents("$dir/Fixture.pdf");
+    file_put_contents("$dir/cover/back.svg", str_replace('612pt', '500pt', file_get_contents("$dir/cover/back.svg")));
+    $failed = convertFixture();
+    checkConversion(!$failed['success'] && $failed['output_file'] === null && str_contains($failed['message'], 'same physical page size'),
+        'actual body conversion reports cover size errors with no success-shaped output link');
+    checkConversion(file_get_contents("$dir/Fixture.pdf") === $before, 'assembly failure after body render preserves the previous published PDF');
+    file_put_contents("$dir/Fixture.Rmd", fixtureYaml());
+    $failed = convertFixture();
+    checkConversion(!$failed['success'], 'cover-only endpoint also reports mismatched page sizes');
+    checkConversion(file_get_contents("$dir/Fixture.pdf") === $before, 'cover-only failure preserves the previous published PDF');
+} finally {
+    foreach (new DirectoryIterator($dir) as $entry) {
+        if ($entry->isFile()) unlink($entry->getPathname());
+    }
+    foreach (['cover', 'css-md'] as $folder) {
+        foreach (new DirectoryIterator("$dir/$folder") as $entry) {
+            if ($entry->isFile()) unlink($entry->getPathname());
+        }
+        rmdir("$dir/$folder");
+    }
+    rmdir($dir);
+    foreach (new DirectoryIterator($sessionDir) as $entry) {
+        if ($entry->isFile()) unlink($entry->getPathname());
+    }
+    rmdir($sessionDir);
+}

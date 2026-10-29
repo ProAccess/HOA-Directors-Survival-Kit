@@ -67,6 +67,11 @@
             if (!previous && !enabled && !editor.currentTemplate) return;
             const pages = this.pages(yaml).map(page => JSON.parse(JSON.stringify(page)));
             const page = this.snapshot(editor, previous || {});
+            const designChanged = Object.keys(this.snapshot(editor)).some(key =>
+                JSON.stringify(page[key]) !== JSON.stringify(previous?.[key]));
+            if (designChanged) {
+                Object.keys(page).filter(key => key.startsWith('output_')).forEach(key => { delete page[key]; });
+            }
             const index = pages.findIndex(page => page.id === 'back');
             if (index < 0) pages.push(page);
             else pages[index] = page;

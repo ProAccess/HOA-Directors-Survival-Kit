@@ -10,6 +10,7 @@ require_once __DIR__ . '/../src/LegalZoneProcessor.php';
 
 use HOAKit\LegalPackageResolver;
 use HOAKit\LegalZoneProcessor;
+use HOAKit\CoverPages;
 
 // R/pandoc renders can run for minutes; holding the session lock would block every
 // other request for this user. $_SESSION stays readable after this call.
@@ -305,15 +306,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $extractCover($section);
     }
 
-    $coverBackEnabled = null;
-    foreach ($paletteSections as $section) {
-        if (preg_match('/^cover_back_enabled\s*:\s*(true|false)\s*$/mi', $section, $match)) {
-            $coverBackEnabled = strtolower($match[1]) === 'true';
-            break;
+    $coverBack = null;
+    try {
+        $coverBack = CoverPages::readBack($paletteSections);
+        if ($coverBack && $outputFileExtension !== 'pdf') {
+            throw new RuntimeException('Cover backs currently support PDF publishing only. Choose PDF, or uncheck Include cover back and save Publication Properties to publish another format.');
         }
-    }
-    if ($coverBackEnabled && $coverMeta['enabled'] !== false) {
-        $response['message'] = 'This publication includes a cover back. Two-page cover publishing is not available yet. Uncheck Include cover back in Publication Properties to publish the front cover only; the back design will be retained.';
+    } catch (RuntimeException $error) {
+        $response['message'] = $error->getMessage();
         cover_log($response['message']);
         echo json_encode($response);
         exit;
@@ -806,9 +806,55 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
+    function write_cover_pages_pdf(array $front, array $back, string $docDir, ?string $body, string $output): void
+    {
+        $frontPdf = resolve_cover_pdf_for_prepend($front, $docDir);
+        $backPdf = null;
+        try {
+            if (!$frontPdf) throw new RuntimeException('The front cover could not be loaded. Save it before publishing a cover back.');
+            // Do not fall back to a possibly stale sibling when saved back artwork is broken.
+            $backSvg = resolve_cover_path($back['output_svg'], $docDir);
+            if (!$backSvg || strtolower(pathinfo($backSvg, PATHINFO_EXTENSION)) !== 'svg') {
+                throw new RuntimeException('The saved cover-back SVG is missing. Save Publication Properties again.');
+            }
+            $backPdf = convert_cover_asset_to_pdf($backSvg);
+            if (!$backPdf) throw new RuntimeException('The cover-back artwork could not be rendered. Check its linked images and save Publication Properties again.');
+            CoverPages::assemble($frontPdf['path'], $backPdf['path'], $body, $output);
+        } finally {
+            if (!empty($frontPdf['is_temp'])) unlink($frontPdf['path']);
+            if (!empty($backPdf['is_temp'])) unlink($backPdf['path']);
+        }
+    }
+
     $coverOnlyPdf = $outputFileExtension === 'pdf'
         && $coverMeta['enabled'] !== false
         && markdown_body_is_empty($markdownContent);
+
+    $coverPagesFinalPath = null;
+    $coverPagesError = null;
+    if ($coverBack) {
+        // Render under a unique name so a failed body render/assembly cannot replace the last published PDF.
+        $finalStem = pathinfo($originalInputPath, PATHINFO_FILENAME);
+        if (!$coverOnlyPdf && str_starts_with($finalStem, 'Customized_')) $finalStem = substr($finalStem, 11);
+        $coverPagesFinalPath = dirname($originalInputPath) . '/' . $finalStem . '.pdf';
+        $stageStem = 'hoakit_graphics_' . bin2hex(random_bytes(12));
+        $stageInput = dirname($originalInputPath) . '/' . $stageStem . '.Rmd';
+        if (!copy($originalInputPath, $stageInput)) {
+            $response['message'] = 'Cannot stage the publication for two-page cover publishing. Check folder permissions.';
+            cover_log($response['message']);
+            echo json_encode($response);
+            exit;
+        }
+        register_shutdown_function(static function () use ($stageInput, $stageStem): void {
+            foreach ([$stageStem, 'palette_' . $stageStem] as $stem) {
+                foreach (['Rmd', 'pdf', 'tex', 'log', 'aux', 'out', 'toc', 'knit.md', 'utf8.md'] as $extension) {
+                    $path = dirname($stageInput) . '/' . $stem . '.' . $extension;
+                    if (is_file($path) && !unlink($path)) error_log('[cover_pages] Cannot clean staging file: ' . $path);
+                }
+            }
+        });
+        $markdown_path_file = $originalInputPath = $stageInput;
+    }
 
     // Default palette for conversions (aligns to green docx theme)
     $paletteDefaults = [
@@ -2183,7 +2229,11 @@ LUA;
     if ($coverOnlyPdf) {
         try {
             $coverOnlyOutput = dirname($markdown_path_file) . '/' . pathinfo($markdown_path_file, PATHINFO_FILENAME) . '.pdf';
-            write_cover_only_pdf($coverMeta, dirname($originalInputPath), $coverOnlyOutput);
+            if (!empty($coverBack)) {
+                write_cover_pages_pdf($coverMeta, $coverBack, dirname($originalInputPath), null, $coverOnlyOutput);
+            } else {
+                write_cover_only_pdf($coverMeta, dirname($originalInputPath), $coverOnlyOutput);
+            }
             $exec_output[] = 'Published the cover as the entire PDF because the document body is empty.';
             $return_var = 0;
         } catch (RuntimeException $e) {
@@ -2754,7 +2804,7 @@ $(document).ready(function() {
                 } else {
                     log_debug_msg("Failed to rename palette output " . $paletteOutputPathHyphens . " to " . $desiredOutputPath);
                 }
-            } elseif (!$coverOnlyPdf) {
+            } elseif (!$coverOnlyPdf && !$coverBack) {
                 // Fallback: glob any palette_*.<ext> in the directory and rename the first found
                 $paletteGlob = glob(dirname($markdown_path_file) . '/palette_*.' . $outputFileExtension);
                 if (!empty($paletteGlob)) {
@@ -2803,21 +2853,31 @@ $(document).ready(function() {
                 $coverEnabled = ($coverMeta['enabled'] === null) ? true : $coverMeta['enabled'];
                 cover_log('Cover prepend check: enabled=' . ($coverEnabled ? 'true' : 'false') . ' finalPdf=' . (file_exists($finalPdfPath) ? 'exists' : 'missing') . ' path=' . $finalPdfPath);
                 if ($coverEnabled && file_exists($finalPdfPath)) {
-                    $coverPdfInfo = resolve_cover_pdf_for_prepend($coverMeta, $docDir);
-                    $coverPdf = $coverPdfInfo['path'] ?? null;
-                    cover_log('Resolved cover prepend PDF path: ' . ($coverPdf ?: 'none'));
-                    $merged = false;
-                    if ($coverPdf) {
-                        $merged = merge_cover_pdf($coverPdf, $finalPdfPath);
-                    }
-                    if ($merged) {
-                        cover_log('Cover PDF prepended successfully: ' . basename($coverPdf));
+                    if ($coverBack) {
+                        try {
+                            write_cover_pages_pdf($coverMeta, $coverBack, $docDir, $finalPdfPath, $finalPdfPath);
+                            cover_log('Front and back prepended successfully.');
+                        } catch (RuntimeException $error) {
+                            $coverPagesError = $error->getMessage();
+                            cover_log('Two-page cover assembly failed: ' . $coverPagesError);
+                        }
                     } else {
-                        cover_log('Cover PDF merge skipped or failed (cover=' . ($coverPdf ?: 'none') . ').');
-                    }
+                        $coverPdfInfo = resolve_cover_pdf_for_prepend($coverMeta, $docDir);
+                        $coverPdf = $coverPdfInfo['path'] ?? null;
+                        cover_log('Resolved cover prepend PDF path: ' . ($coverPdf ?: 'none'));
+                        $merged = false;
+                        if ($coverPdf) {
+                            $merged = merge_cover_pdf($coverPdf, $finalPdfPath);
+                        }
+                        if ($merged) {
+                            cover_log('Cover PDF prepended successfully: ' . basename($coverPdf));
+                        } else {
+                            cover_log('Cover PDF merge skipped or failed (cover=' . ($coverPdf ?: 'none') . ').');
+                        }
 
-                    if (!empty($coverPdfInfo['is_temp']) && !empty($coverPdfInfo['path'])) {
-                        @unlink($coverPdfInfo['path']);
+                        if (!empty($coverPdfInfo['is_temp']) && !empty($coverPdfInfo['path'])) {
+                            @unlink($coverPdfInfo['path']);
+                        }
                     }
                 }
             }
@@ -3209,7 +3269,24 @@ $(document).ready(function() {
             log_verbose_msg("[OUTPUT-CHECK] Output file verified: $actualOutputPath (" . filesize($actualOutputPath) . " bytes)");
         }
 
-        $response['output_file'] = dirname($markdownFileRelativePath) . '/' . $actualOutputFileName;
+        if ($coverPagesFinalPath) {
+            if ($coverPagesError) {
+                $response['success'] = false;
+                $response['message'] = $coverPagesError;
+            } elseif ($response['success']) {
+                if (!rename($actualOutputPath, $coverPagesFinalPath)) {
+                    $response['success'] = false;
+                    $response['message'] = 'Cannot replace the published PDF with its front and back pages. The previous output was retained.';
+                    cover_log($response['message']);
+                } else {
+                    $actualOutputPath = $coverPagesFinalPath;
+                    $actualOutputFileName = basename($coverPagesFinalPath);
+                    $response['message'] = 'PDF published with front and back graphic pages.';
+                }
+            }
+        }
+        $response['output_file'] = $response['success']
+            ? dirname($markdownFileRelativePath) . '/' . $actualOutputFileName : null;
     } else {
         // Explain the failure in plain language, keeping the tool's own line as a detail
         $explanation = explainConversionFailure($exec_output ?? [], (string)$outputFormatKey, (int)$return_var);

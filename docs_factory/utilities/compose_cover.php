@@ -38,6 +38,9 @@ if (!is_array($payload)) {
     echo json_encode(['success' => false, 'error' => 'Invalid JSON payload']);
     exit;
 }
+if (!empty($payload['portable_svg'])) {
+    set_time_limit($publish_config['timeout_config']['pdf_conversion_timeout'] ?? 180);
+}
 
 // In normal mode, prefer explicit assn_id from the request so output context does not depend
 // on session restoration timing. Author mode continues to use author_id.
@@ -1356,7 +1359,8 @@ try {
         $svgDir = $coverDir ?: $outputDir;
         $svgUrlBaseFinal = $coverUrlBase ?: $outputUrlBase;
         $svgPathCandidate = rtrim($svgDir, '/\\') . '/' . $svgName;
-        $finalSvg = $mergedSvg;
+        $portableSvg = !empty($payload['portable_svg']);
+        $finalSvg = $portableSvg ? $mergedSvgForRaster : $mergedSvg;
         // Enforce right-aligned fill for primary cover photo in saved SVG path.
         $finalSvg = preg_replace('/(<image[^>]*id="photo-1"[^>]*preserveAspectRatio=")([^"]*)(")/i', '$1xMaxYMid slice$3', $finalSvg, 1);
         $finalSvg = preg_replace('/(<image[^>]*id="photo-1"[^>]*\sx=")([^"]*)(")/i', '${1}0${3}', $finalSvg, 1);
@@ -1372,7 +1376,7 @@ try {
             $replacementHref = $replacementHrefForSearch;
         }
 
-        if ($replacementHref) {
+        if ($replacementHref && !$portableSvg) {
             $servedBase = $url_base . $utilities_segment . 'file_functions.php';
             $finalSvg = rewrite_saved_svg_background_href($finalSvg, $replacementHref, [
                 $photoServedUrl,
@@ -1382,6 +1386,16 @@ try {
                 $replacementHrefForSearch,
                 $servedBase
             ]);
+        }
+        if ($portableSvg) {
+            $portableDoc = new DOMDocument();
+            if (!$portableDoc->loadXML($finalSvg)) throw new RuntimeException('The portable cover SVG is invalid.');
+            foreach ($portableDoc->getElementsByTagNameNS('*', 'image') as $image) {
+                $href = $image->getAttribute('href') ?: $image->getAttributeNS('http://www.w3.org/1999/xlink', 'href');
+                if (!str_starts_with($href, 'data:image/')) {
+                    throw new RuntimeException('A cover image could not be embedded. Check its source image and try saving again.');
+                }
+            }
         }
         $written = file_put_contents($svgPathCandidate, $finalSvg);
         if ($written !== false) {
