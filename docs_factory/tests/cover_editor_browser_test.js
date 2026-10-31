@@ -240,6 +240,24 @@ async function runCoverEditorInstanceTests() {
         } finally {
             subtitleInput.value = originalSubtitle;
         }
+        check(normalizeFontFamilyName('Oswald-Bold, Oswald') === 'Oswald' &&
+            normalizeFontFamilyName("CormorantSC-SemiBold, 'Cormorant SC'") === 'Cormorant SC' &&
+            normalizeFontFamilyName('EncodeSansSemiCondensed-Medium') === 'Encode Sans Semi Condensed' &&
+            normalizeFontFamilyName('Poppins-BoldItalic') === 'Poppins' &&
+            normalizeFontFamilyName("OpenSans-Bold, 'Open Sans'") === 'Open Sans' &&
+            normalizeFontFamilyName('Georgia') === 'Georgia',
+            'Illustrator PostScript font names map to cover font families');
+        check(normalizeFontWeightValue('Black') === '900' && normalizeFontWeightValue('ExtraBold') === '800' &&
+            normalizeFontWeightValue('Extra Light') === '200' && normalizeFontWeightValue('Thin') === '100' &&
+            normalizeFontWeightValue('SemiBold') === '600' && normalizeFontWeightValue('Bold') === '700',
+            'Named font weights map to CSS weights');
+        front.actions.populateFontFamilyOptions([]);
+        const fontOptions = Array.from(front.element('coverInputFontFamily').options).map(option => option.value);
+        check(COVER_FONT_FAMILIES.every(family => fontOptions.includes(family)), 'Every cover font is offered');
+        front.actions.updateFontWeightOptionsForFamily('Oswald', '700');
+        const oswaldWeights = Array.from(front.element('coverInputFontWeight').options).map(option => option.value);
+        check(oswaldWeights.join() === '200,300,400,500,600,700' && front.element('coverInputFontWeight').value === '700',
+            'Font weights offered match the installed weights');
         front.root.remove();
         await new Promise(resolve => setTimeout(resolve, 0));
         check(front.root === null && front.listeners.length === 0, 'Removing front must release its listeners');

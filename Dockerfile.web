@@ -6,8 +6,9 @@ FROM php:8.2-apache
 # is no separate "convert" service actually wired up in the app code, so this image must be
 # self-sufficient for publishing (PDF/DOCX/HTML/cover generation) to work at all.
 # libuv1-dev is required by R's 'fs' package (transitive dep of rmarkdown via bslib/sass).
-# fonts-open-sans supplies the cover font: rsvg-convert renders cover text only with installed
-# fonts (SVG @font-face is ignored), and a missing font is silently substituted.
+# fonts-open-sans supplies the default cover font: rsvg-convert renders cover text only with
+# installed fonts (SVG @font-face is ignored), and a missing font is silently substituted.
+# fontconfig provides fc-cache for the bundled cover fonts copied in below.
 RUN apt-get update && apt-get install -y --no-install-recommends \
     git \
     curl \
@@ -22,6 +23,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     ghostscript \
     librsvg2-bin \
     fonts-open-sans \
+    fontconfig \
     qpdf \
     poppler-utils \
     pandoc \
@@ -82,6 +84,12 @@ RUN a2enmod rewrite headers
 # across several jurisdictions can legitimately take minutes. Raise Apache's own ceiling so
 # it isn't the thing that kills a long legitimate run.
 RUN sed -i -E 's/^Timeout[[:space:]]+[0-9]+/Timeout 3600/' /etc/apache2/apache2.conf
+
+# Cover fonts that Debian does not package (SIL Open Font License; licenses travel with the
+# files). rsvg-convert finds them through fontconfig. Kept after the slow R/TeX layers so
+# adding a font does not rebuild them.
+COPY docker/fonts/ /usr/local/share/fonts/hoakit/
+RUN fc-cache -f
 
 WORKDIR /var/www/html
 

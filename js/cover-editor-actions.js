@@ -1789,6 +1789,39 @@
             ensureCoverDragListeners();
             updateAddElementAvailability();
             applyCoverPreviewZoom();
+            rerenderAfterCoverFontsLoad();
+        }
+
+        // Line breaks are measured on a canvas; a web font still loading would be measured with fallback metrics.
+        function coverTextFontsPending(elements) {
+            if (!global.document?.fonts) return [];
+            const specs = new Set((elements || []).filter(el => el?.type === 'text').map(el =>
+                `${el.font?.style || 'normal'} ${el.font?.weight || 'normal'} ${Number(el.font?.size) || 16}px "${canonicalizeFontFamilyForSvg(el.font?.family || 'sans-serif')}"`));
+            return [...specs].filter(spec => {
+                try {
+                    return !document.fonts.check(spec);
+                } catch (_e) {
+                    return false;
+                }
+            });
+        }
+
+        async function ensureCoverFontsLoaded(elements = publicationCoverEditor.state.elements) {
+            const pending = coverTextFontsPending(elements);
+            if (!pending.length) return false;
+            await Promise.all(pending.map(spec => document.fonts.load(spec).catch(() => [])));
+            return true;
+        }
+
+        function rerenderAfterCoverFontsLoad() {
+            if (!global.document?.fonts) return;
+            publicationCoverEditor.listen(global, 'hoakit-webfonts-loaded', rerenderAfterCoverFontsLoad);
+            const isCurrent = publicationCoverEditor.sessionGuard();
+            ensureCoverFontsLoaded().then(loaded => {
+                if (loaded && isCurrent() && publicationCoverEditor.state.background) {
+                    renderCoverOverlay(publicationCoverEditor.state.background);
+                }
+            });
         }
 
         function applyCoverPreviewZoom() {
@@ -2732,7 +2765,12 @@
 
             // Catalog of supported weights per allowed family; keep values numeric for CSS
             const catalog = {
-                'open sans': ['300', '400', '500', '600', '700', '800'],
+                // Weights installed on the server; Debian's Open Sans has no Medium (500).
+                'open sans': ['300', '400', '600', '700', '800'],
+                'cormorant sc': ['300', '400', '500', '600', '700'],
+                'encode sans semi condensed': ['100', '200', '300', '400', '500', '600', '700', '800', '900'],
+                'oswald': ['200', '300', '400', '500', '600', '700'],
+                'poppins': ['100', '200', '300', '400', '500', '600', '700', '800', '900'],
                 'arial': ['400', '700'],
                 'helvetica': ['400', '700'],
                 'times new roman': ['400', '700'],
@@ -4489,7 +4527,7 @@
         function populateFontFamilyOptions(families) {
             const sel = publicationCoverEditor.element('coverInputFontFamily');
             if (!sel) return;
-            const allowedFamilies = ['Open Sans', 'Arial', 'Helvetica', 'Times New Roman', 'Georgia', 'Garamond', 'Courier New', 'Verdana'];
+            const allowedFamilies = [...COVER_FONT_FAMILIES, 'Arial', 'Helvetica', 'Times New Roman', 'Georgia', 'Garamond', 'Courier New', 'Verdana'];
             const allowedSet = new Set(allowedFamilies.map(f => normalizeFontFamilyName(f).toLowerCase()));
             const seen = new Set();
             const entries = [];
@@ -4644,6 +4682,8 @@
 
                 const COVER_MERGE_DEBUG = (window?.HOA_CONFIG?.debug || window?.COVER_MERGE_DEBUG) ? true : false;
                 const logCover = COVER_MERGE_DEBUG ? console.log.bind(console) : null;
+                // Exported line breaks must be measured with the final fonts.
+                await ensureCoverFontsLoaded(elements);
                 if (logCover) {
                     logCover('cover merge start', {
                         width,

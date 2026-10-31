@@ -105,13 +105,23 @@ The container's position is saved with the text, so the alignment buttons descri
 Cover text falls into two kinds, and each has its own rule.
 
 * **Fixed lettering** never changes, such as the name on a binder spine. Convert it to outlines in Illustrator (**Type > Create Outlines**). Outlined lettering reproduces exactly, with no font required.
-* **Field text** (Title, Subtitle, Date, and Byline) must remain live text. **Set it in Open Sans.**
+* **Field text** (Title, Subtitle, Date, and Byline) must remain live text. **Set it in one of the cover fonts below.**
 
-**Open Sans is the cover font.** It is installed on the publishing server, and the Cover Builder displays it in every browser, so the published cover matches what you see in the editor. Readers see Open Sans on any computer: published PDFs carry the font with them, and Word and HTML covers are placed as pictures.
+**Cover fonts.** These five typefaces are installed on the publishing server, and the Cover Builder displays each of them in every browser. The published cover matches what you see in the editor. Readers see the same typeface on any computer: published PDFs carry their fonts with them, and Word and HTML covers are placed as pictures.
+
+| Font | Character | Weights | Italic |
+|---|---|---|---|
+| Open Sans | Friendly, highly readable sans serif; the default | Light, Regular, Semibold, Bold, Extra Bold | Yes |
+| Cormorant SC | Elegant serif in small capitals; lowercase letters appear as smaller capitals | Light through Bold | No |
+| Encode Sans Semi Condensed | Readable sans serif that fits more words on a line | Thin through Black | No |
+| Oswald | Tall, condensed display sans serif for strong titles | Extra Light through Bold | No |
+| Poppins | Modern geometric sans serif | Thin through Black | Yes |
+
+To use one in Illustrator, install the same font on your computer from Google Fonts, then export as described below. The Cover Builder recognizes the font names Illustrator writes into the SVG.
 
 **Embedding a font in the SVG does not work.** The published cover is produced on the server, which uses only the fonts installed there. A font embedded in the SVG is ignored.
 
-**Use other fonts only after they are installed on the server.** The Cover Builder's font list also offers Arial, Courier New, Garamond, Georgia, Helvetica, Times New Roman, and Verdana. Many computers include these, but the standard publishing server does not. When a font is missing, the server substitutes another one, which changes the look and can change line widths enough that text no longer fits its container. If a design needs another font, ask the server administrator to install it first, then check the published PDF.
+**Use other fonts only after they are installed on the server.** The Cover Builder's font list also offers Arial, Courier New, Garamond, Georgia, Helvetica, Times New Roman, and Verdana. Many computers include these, but the standard publishing server does not. When a font is missing, the server substitutes another one, which changes the look and can change line widths enough that text no longer fits its container. Choosing a weight or italic that a cover font lacks has the same effect. If a design needs another font, ask the server administrator to install it first, then check the published PDF.
 
 The typeface, color, size, weight, and style you set in Illustrator are read automatically, including bold and italic.
 
@@ -179,7 +189,7 @@ Change Photo swaps the image while keeping the frame. Embed images in the SVG (s
 * `hoakit-overlays` sits inside a top-level layer.
 * Every field and container has a unique, correctly spelled name.
 * Each container is an unpainted rectangle directly inside `hoakit-overlays`, next to its text.
-* Fixed lettering is outlined; field text is set in Open Sans.
+* Fixed lettering is outlined; field text is set in one of the cover fonts.
 * Variables and expressions are in Publication Properties, not in the artwork.
 * The artboard is 8.5 × 11 inches.
 * The SVG was exported with Object IDs set to Layer Names.

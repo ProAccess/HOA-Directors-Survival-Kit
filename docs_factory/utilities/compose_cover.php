@@ -361,7 +361,11 @@ function resolve_font_path($font)
         'verdana' => ['Verdana.ttf', 'Verdana-Bold.ttf'],
         'arial' => ['Arial.ttf', 'Arial Bold.ttf'],
         'helvetica' => ['Helvetica.ttc', 'Helvetica.dfont'],
-        'opensans' => ['OpenSans-Regular.ttf', 'OpenSans.ttf']
+        'opensans' => ['OpenSans-Regular.ttf', 'OpenSans.ttf', 'OpenSans-VariableFont_wdth,wght.ttf'],
+        'cormorantsc' => ['CormorantSC-Regular.ttf'],
+        'encodesanssemicondensed' => ['EncodeSansSemiCondensed-Regular.ttf'],
+        'oswald' => ['Oswald-VariableFont_wght.ttf', 'Oswald-Regular.ttf'],
+        'poppins' => ['Poppins-Regular.ttf']
     ];
 
     $systemDirs = [
@@ -372,7 +376,13 @@ function resolve_font_path($font)
         '/System/Library/Fonts/',
         '/System/Library/Fonts/Helvetica/',
         '/System/Library/Fonts/Cache/',
-        '/System/Library/AssetsV2/com_apple_MobileAsset_Font6/'
+        '/System/Library/AssetsV2/com_apple_MobileAsset_Font6/',
+        // Docker image: Debian fonts-open-sans and the bundled docker/fonts families
+        '/usr/share/fonts/truetype/open-sans/',
+        '/usr/local/share/fonts/hoakit/CormorantSC/',
+        '/usr/local/share/fonts/hoakit/EncodeSansSemiCondensed/',
+        '/usr/local/share/fonts/hoakit/Oswald/',
+        '/usr/local/share/fonts/hoakit/Poppins/'
     ];
 
     $candidates = [];

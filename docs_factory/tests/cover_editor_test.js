@@ -247,6 +247,48 @@ assert.ok(!/\b(?:let|const)\s+(?:coverBuilderState|currentCoverTemplate|coverHis
     'legacy mutable editor globals are not reintroduced');
 console.log('PASS single-cover adapters, scoped keyboard shortcuts, text-input protection, and global-state removal');
 
+const publishFunction = name => {
+    const from = publishing.indexOf(`function ${name}(`);
+    const to = publishing.indexOf('\n    }', from);
+    assert.ok(from > 0 && to > from, `${name} exists in publish.php`);
+    return publishing.slice(from, to + 6);
+};
+const fontContext = vm.createContext({});
+const fontList = publishing.match(/const COVER_FONT_FAMILIES = \[[^\]]*\];/);
+assert.ok(fontList, 'cover font list exists');
+vm.runInContext(fontList[0].replace('const ', 'var '), fontContext);
+['normalizeFontFamilyName', 'normalizeFontWeightValue'].forEach(name => vm.runInContext(publishFunction(name), fontContext));
+assert.deepEqual([...fontContext.COVER_FONT_FAMILIES].sort(),
+    ['Cormorant SC', 'Encode Sans Semi Condensed', 'Open Sans', 'Oswald', 'Poppins']);
+for (const [raw, family] of [
+    ['Oswald-Bold, Oswald', 'Oswald'],
+    ["CormorantSC-SemiBold, 'Cormorant SC'", 'Cormorant SC'],
+    ['EncodeSansSemiCondensed-Medium', 'Encode Sans Semi Condensed'],
+    ['Poppins-BoldItalic', 'Poppins'],
+    ["OpenSans-Bold, 'Open Sans'", 'Open Sans'],
+    ['open sans', 'Open Sans'],
+    ['Georgia', 'Georgia']
+]) {
+    assert.equal(fontContext.normalizeFontFamilyName(raw), family, `${raw} maps to ${family}`);
+}
+for (const [raw, weight] of [['Thin', '100'], ['Extra Light', '200'], ['Light', '300'], ['Medium', '500'],
+    ['SemiBold', '600'], ['Bold', '700'], ['ExtraBold', '800'], ['Black', '900'], ['700', '700']]) {
+    assert.equal(fontContext.normalizeFontWeightValue(raw), weight, `${raw} weight is ${weight}`);
+}
+const dockerfile = fs.readFileSync(path.join(root, 'Dockerfile.web'), 'utf8');
+assert.ok(/fonts-open-sans/.test(dockerfile) && /COPY docker\/fonts\/ \/usr\/local\/share\/fonts\/hoakit\//.test(dockerfile),
+    'the Docker image installs every cover font');
+for (const dir of ['CormorantSC', 'EncodeSansSemiCondensed', 'Oswald', 'Poppins']) {
+    const files = fs.readdirSync(path.join(root, 'docker/fonts', dir));
+    assert.ok(files.includes('OFL.txt') && files.some(file => file.endsWith('.ttf')), `${dir} ships its fonts and license`);
+}
+for (const family of fontContext.COVER_FONT_FAMILIES) {
+    const key = family.toLowerCase();
+    assert.ok(publishing.includes(`'${key}': 'https://fonts.googleapis.com/`), `${family} previews with its web font`);
+    assert.ok(actionSource.includes(`'${key}': [`), `${family} lists its installed weights`);
+}
+console.log('PASS cover font names, weights, web-font previews, and bundled server fonts');
+
 vm.runInContext(actionSource, context);
 const front = new Editor();
 const back = new Editor();

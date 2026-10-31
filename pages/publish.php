@@ -13069,17 +13069,30 @@
         injectedFontFaces.add(key);
     }
 
+    // Cover fonts installed on the publishing server (Debian fonts-open-sans plus docker/fonts).
+    const COVER_FONT_FAMILIES = ['Open Sans', 'Cormorant SC', 'Encode Sans Semi Condensed', 'Oswald', 'Poppins'];
+
     function normalizeFontFamilyName(fam) {
         if (!fam) return '';
         const f = fam.replace(/['"]/g, '').trim();
         if (!f) return '';
-        const lower = f.toLowerCase();
-        if (lower.includes('opensans') || lower === 'open sans') return 'Open Sans';
+        // Illustrator lists the PostScript name first, e.g. "Oswald-Bold, Oswald".
+        for (const token of f.split(',')) {
+            const key = token.trim().toLowerCase().replace(/-.*$/, '').replace(/\s+/g, '');
+            const known = COVER_FONT_FAMILIES.find(name => name.toLowerCase().replace(/\s+/g, '') === key);
+            if (known) return known;
+        }
+        if (f.toLowerCase().includes('opensans')) return 'Open Sans';
         return f;
     }
 
+    // Preview and line-break measurement must use the same weights the server renders.
     const GOOGLE_FONT_MAP = {
-        'open sans': 'https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap'
+        'open sans': 'https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap',
+        'cormorant sc': 'https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@300;400;500;600;700&display=swap',
+        'encode sans semi condensed': 'https://fonts.googleapis.com/css2?family=Encode+Sans+Semi+Condensed:wght@100;200;300;400;500;600;700;800;900&display=swap',
+        'oswald': 'https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap',
+        'poppins': 'https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap'
     };
 
     function ensureFallbackFontsFromFamilies(families) {
@@ -13092,6 +13105,8 @@
             const link = document.createElement('link');
             link.rel = 'stylesheet';
             link.href = href;
+            // Cover editors re-measure line breaks once the font faces are declared.
+            link.addEventListener('load', () => window.dispatchEvent(new Event('hoakit-webfonts-loaded')));
             document.head.appendChild(link);
             injectedWebFontLinks.add(href);
         });
@@ -13101,12 +13116,14 @@
         if (!val && val !== 0) return '400';
         const raw = String(val).trim();
         if (/^\d+$/.test(raw)) return raw;
-        const lower = raw.toLowerCase();
-        if (lower.includes('extra') && lower.includes('light')) return '200';
+        const lower = raw.toLowerCase().replace(/[\s-]+/g, '');
+        if (lower.includes('thin') || lower.includes('hairline')) return '100';
+        if (lower.includes('extralight') || lower.includes('ultralight')) return '200';
         if (lower.includes('light')) return '300';
         if (lower.includes('medium')) return '500';
-        if (lower.includes('semi') || lower.includes('demi')) return '600';
-        if (lower.includes('black') || lower.includes('heavy') || lower.includes('extra bold')) return '800';
+        if (lower.includes('semibold') || lower.includes('demibold')) return '600';
+        if (lower.includes('extrabold') || lower.includes('ultrabold')) return '800';
+        if (lower.includes('black') || lower.includes('heavy')) return '900';
         if (lower.includes('bold')) return '700';
         return '400';
     }
@@ -13114,6 +13131,8 @@
     function fontWeightLabel(weightStr) {
         const w = String(weightStr);
         switch (w) {
+            case '100':
+                return 'Thin (100)';
             case '200':
                 return 'Extra Light (200)';
             case '300':
@@ -13127,7 +13146,9 @@
             case '700':
                 return 'Bold (700)';
             case '800':
-                return 'Black (800)';
+                return 'Extra Bold (800)';
+            case '900':
+                return 'Black (900)';
             default:
                 return `Weight ${w}`;
         }

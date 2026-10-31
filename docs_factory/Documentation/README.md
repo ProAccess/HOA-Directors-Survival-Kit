@@ -62,15 +62,32 @@ the editor controls—are documented in the Authors Guide section
 [Cover Builder: Designing Cover Artwork](../authorfiles/1/templates/HOA_Directors_Survival_Kit/sections/author/Cover_Builder_Artwork.md).
 Cover PDFs are produced by `rsvg-convert`, which uses only fonts installed on the
 server and ignores SVG `@font-face` embedding; a missing font is silently
-substituted (for example, Helvetica). Open Sans is the supported cover font.
-`Dockerfile.web` installs `fonts-open-sans`. On a local macOS host (MAMP),
-install the Open Sans family for all users (`/Library/Fonts`): Homebrew's
-`rsvg-convert` finds fonts through macOS (CoreText), not fontconfig, and picks up
-newly installed fonts without a restart. Variable and static font files both
-render correct weights. With the variable font, `pdffonts` may label bold text
-`OpenSans-Regular` (CoreText) or `CairoFont-*` (fontconfig). To verify, publish
-a cover and confirm that `pdffonts` lists Open Sans rather than Helvetica, then
-check the weight visually.
+substituted (for example, Helvetica). The supported cover fonts are listed in
+`COVER_FONT_FAMILIES` (`publish.php`): Open Sans, Cormorant SC, Encode Sans Semi
+Condensed, Oswald, and Poppins. `Dockerfile.web` installs Open Sans from Debian
+(`fonts-open-sans`) and copies the others, which Debian does not package, from
+[`docker/fonts/`](../../docker/fonts/) (SIL Open Font License, with each
+`OFL.txt`) into `/usr/local/share/fonts/hoakit/`.
+
+To add a cover font, keep these in step: the font files and license in
+`docker/fonts/`, `COVER_FONT_FAMILIES`, `GOOGLE_FONT_MAP` (editor preview and
+line-break measurement), the weight catalog in
+`updateFontWeightOptionsForFamily()`, `resolve_font_path()` in `compose_cover.php`,
+and the Fonts table in the Authors Guide. Offer only weights and styles that are
+installed on the server; otherwise the PDF substitutes a different face than the
+preview shows.
+`normalizeFontFamilyName()` maps Illustrator's PostScript names (for example,
+`Oswald-Bold, Oswald`) to the family. The editor waits for web fonts before it
+measures line breaks, and re-renders when they arrive.
+
+On a local macOS host (MAMP), install every cover font for all users
+(`/Library/Fonts`): Homebrew's `rsvg-convert` finds fonts through macOS
+(CoreText), not fontconfig, and picks up newly installed fonts without a restart.
+The `docker/fonts/` files can be installed directly. Variable and static font
+files both render correct weights. With a variable font, `pdffonts` may label bold
+text `OpenSans-Regular` (CoreText) or `CairoFont-*` (fontconfig). To verify,
+publish a cover and confirm that `pdffonts` lists the cover font rather than
+Helvetica, then check the weight visually.
 
 [`publish.php`](../../pages/publish.php) creates `publicationCoverEditor` and
 binds its actions to the existing single-cover function names for compatibility
