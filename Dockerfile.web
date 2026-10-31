@@ -6,6 +6,8 @@ FROM php:8.2-apache
 # is no separate "convert" service actually wired up in the app code, so this image must be
 # self-sufficient for publishing (PDF/DOCX/HTML/cover generation) to work at all.
 # libuv1-dev is required by R's 'fs' package (transitive dep of rmarkdown via bslib/sass).
+# fonts-open-sans supplies the cover font: rsvg-convert renders cover text only with installed
+# fonts (SVG @font-face is ignored), and a missing font is silently substituted.
 RUN apt-get update && apt-get install -y --no-install-recommends \
     git \
     curl \
@@ -19,6 +21,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libuv1-dev \
     ghostscript \
     librsvg2-bin \
+    fonts-open-sans \
     qpdf \
     poppler-utils \
     pandoc \

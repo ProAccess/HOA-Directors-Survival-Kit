@@ -38,6 +38,8 @@ For predictable results, keep final cover assets in the template-local cover fol
 
 This reduces confusion when multiple versions of similarly named covers exist.
 
+To prepare new cover artwork, see **Cover Builder: Designing Cover Artwork**.
+
 ## If the Wrong Cover Is Published
 1. Reopen Publication Properties.
 2. Click Select Cover and choose the intended cover again.

@@ -236,6 +236,8 @@ Authors have the same cover selection ability as normal users, plus the ability 
 
 > **Author tip:** After selecting or editing a cover, always confirm the status line before saving. This prevents accidentally publishing with an older cover design that was previously saved for the same template.
 
+To design your own cover artwork, including layer organization, text fields, fonts, and Illustrator export settings, see **Cover Builder: Designing Cover Artwork**.
+
 ---
 
 #### 6d. Cover Fallback: What Happens If No Cover Is Found

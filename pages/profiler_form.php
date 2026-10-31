@@ -14704,6 +14704,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     modalBody.style.setProperty('flex', '1', 'important');
                     modalBody.style.setProperty('overflow-y', 'auto', 'important');
                     modalBody.style.setProperty('padding', '0', 'important');
+                    // The body fills the fixed-height dialog; lift the general .modal-body height cap.
+                    modalBody.style.setProperty('max-height', 'none', 'important');
+                    modalBody.style.setProperty('min-height', '0', 'important');
                 }
             }
 

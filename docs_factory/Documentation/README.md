@@ -43,30 +43,34 @@ locking survive SVG export and reimport. Artwork outside `hoakit-overlays`
 remains background artwork; an SVG without editable overlays still previews.
 The same group importer handles My Templates and Global Templates. Global
 templates without this group retain their legacy discovery and customization.
-Title, Subtitle, Date, and Byline placeholders inside artwork groups are
-substituted too. Their resolved text is kept separately from the original group
-SVG, so refreshing a profile can evaluate the original placeholders again
-without changing group transforms or the source template.
-Text areas are authored in the SVG rather than configured in the editor.
-Inside `hoakit-overlays`, a text element named for
-its field (`Title`, `Subtitle`, `Date`, `Byline`, optionally numbered such as
-`Subtitle-1`) pairs with a rectangle of the same name plus `-container`
-(`Subtitle-1-container`). The rectangle defines the wrapping width and available
-height and is never drawn or listed. Illustrator does not export area-type
-frames or guides, so draw the container as an ordinary unpainted rectangle.
-Every numbered occurrence receives the field's value. Typeface, color, size,
-weight, and style are read from attributes or Illustrator's CSS classes. The
-first baseline stays where Illustrator placed it. Alignment is inferred from the
-text's position in its container, and overlong values shrink to fit without
-changing the designed font size. Saved SVGs record these settings as text
-`data-*` attributes, so the container is not needed after the first import.
-Text attributes (font, Leading, Align, and the text itself) appear only when a
-text element is selected. Leading is the baseline-to-baseline distance; empty
-means automatic (1.2 × font size). Align positions lines within the text box.
-For container-linked text, the caret buttons beside the Text label move the box
-to the container's left edge, center, or right edge, so a box narrowed for
-wrapping can be re-centered over its panel. The container bounds are saved
-with the text.
+Placeholders inside artwork groups are substituted into a separate resolved copy
+(`resolvedGroupSvg`), so a profile change re-evaluates the original placeholders
+without altering group transforms or the source template.
+
+Field text pairs with its `-container` rectangle at import
+(`extractOverlayElements`). Container bounds become the text box, and
+`coverFieldKey()` maps numbered names such as `Subtitle-1`, or Illustrator's
+`data-name`, to their field. Typography is read from attributes or CSS classes.
+Text rendering, wrapping, Align, Leading, and shrink-to-fit share one path,
+`createCoverTextSvgElement()`. Saved SVGs record the box, alignment,
+designed font size, leading, and container bounds as text `data-*`
+attributes, so containers are not needed after the first import.
+
+The author-facing rules—layer organization, naming, fields and variables,
+containers, fonts, colors, photos, page size, Illustrator export settings, and
+the editor controls—are documented in the Authors Guide section
+[Cover Builder: Designing Cover Artwork](../authorfiles/1/templates/HOA_Directors_Survival_Kit/sections/author/Cover_Builder_Artwork.md).
+Cover PDFs are produced by `rsvg-convert`, which uses only fonts installed on the
+server and ignores SVG `@font-face` embedding; a missing font is silently
+substituted (for example, Helvetica). Open Sans is the supported cover font.
+`Dockerfile.web` installs `fonts-open-sans`. On a local macOS host (MAMP),
+install the Open Sans family for all users (`/Library/Fonts`): Homebrew's
+`rsvg-convert` finds fonts through macOS (CoreText), not fontconfig, and picks up
+newly installed fonts without a restart. Variable and static font files both
+render correct weights. With the variable font, `pdffonts` may label bold text
+`OpenSans-Regular` (CoreText) or `CairoFont-*` (fontconfig). To verify, publish
+a cover and confirm that `pdffonts` lists Open Sans rather than Helvetica, then
+check the weight visually.
 
 [`publish.php`](../../pages/publish.php) creates `publicationCoverEditor` and
 binds its actions to the existing single-cover function names for compatibility

@@ -1,0 +1,186 @@
+# Cover Builder: Designing Cover Artwork
+
+The Cover section of Publication Properties includes the **Cover Builder**, an editor that turns an SVG design into a cover that fills itself in from the publication's Title, Subtitle, Date, and Byline. A well-prepared design adapts to every association's profile without anyone touching the artwork again.
+
+This section explains how to prepare that artwork. The rules are few, and they fit naturally into a vector design app. Most authors find it easiest to compose the cover in **Adobe Illustrator** (or a similar app), follow the layer and naming rules below, and export to SVG.
+
+## How the Cover Builder Reads Your Artwork
+
+Every cover design has two parts:
+
+* **The editable layer**, a layer or group named `hoakit-overlays`. Each item placed *directly* inside it becomes one row in the Cover Builder's **Elements** list, where it can be moved, resized, recolored, hidden, or locked.
+* **Background artwork**, which is everything else. It appears exactly as designed and cannot be edited in the Cover Builder.
+
+A few behaviors follow from this:
+
+* The Elements list shows items topmost first, matching Illustrator's Layers panel.
+* A group inside `hoakit-overlays` stays one element. Its contents, positions, and colors are preserved exactly, and it moves and resizes as a single piece.
+* Text fields named Title, Subtitle, Date, or Byline receive their values from Publication Properties.
+* Rectangles whose names end in `-container` define text areas. They never print and never appear in the Elements list.
+
+## Organizing Your Layers
+
+Use this structure in Illustrator's Layers panel:
+
+```text
+Elements                     top-level layer
+└── hoakit-overlays          everything the Cover Builder can edit
+    ├── Subtitle-1           text field
+    ├── Subtitle-1-container text area for Subtitle-1
+    ├── Subtitle-2           text field
+    ├── Subtitle-2-container text area for Subtitle-2
+    └── Spine-lettering      group of fixed artwork, edited as one piece
+```
+
+Follow these rules:
+
+* **Keep `hoakit-overlays` inside a top-level layer**, such as Elements. Illustrator can export a file's only top-level layer as the SVG itself, which would leave no `hoakit-overlays` group for the Cover Builder to find.
+* **Put text fields and their containers directly inside `hoakit-overlays`**, not inside a group. Text inside a group still receives its value, but it stays on one line and cannot use a container.
+* **Group everything else.** Items placed directly in `hoakit-overlays` must be text, rectangles, ellipses, polygons, paths, lines, images, or groups. Circles, polylines, and symbols placed there on their own are dropped, so put them inside a group. Grouping is also the safest way to keep complex artwork exactly as drawn.
+* **Anything that should never change can stay outside `hoakit-overlays`** as background artwork.
+
+## Naming Rules
+
+The Cover Builder identifies items by the names you give them in Illustrator's Layers panel. Those names become the element names in the exported SVG.
+
+* Use letters, numbers, and hyphens. Avoid spaces.
+* Make every name unique. When two items share a name, Illustrator renames one of them. To repeat a field, number it instead: `Subtitle-1`, `Subtitle-2`.
+* Capitalization doesn't matter: `Subtitle` and `subtitle` are the same field.
+
+These names have special meanings:
+
+| Name | Meaning |
+|---|---|
+| `hoakit-overlays` | The editable layer |
+| `Title`, `Subtitle`, `Date`, `Byline` | Text fields filled from Publication Properties. A number may follow, such as `Title-2`. |
+| *field name*`-container` | The text area for that field, such as `Subtitle-1-container` |
+| `photo-1` | The replaceable photo (see **Photos** below) |
+
+## Text Fields and Variables
+
+Each text field's value comes from Publication Properties:
+
+| Field name | Value comes from |
+|---|---|
+| Title | Title |
+| Subtitle | Subtitle |
+| Date | Date |
+| Byline | Author byline |
+
+The words you type into a field in your artwork are placeholders. They establish the font, size, color, and position; the Cover Builder replaces them with the publication's value. Every numbered copy of a field receives the same value.
+
+**Put profile variables in Publication Properties, not in the artwork.** Publication Properties values are evaluated against the current profile each time the cover is displayed. For example:
+
+```text
+Publication Properties > Title:   {assn_name} Directors Binder
+Cover for Redwood Acres shows:    Redwood Acres Directors Binder
+```
+
+Because the artwork itself never changes, the same design works for every association and for every test profile you use in Author Mode.
+
+Two cautions:
+
+* **Don't type template expressions (brace notation) into artwork text.** Keep variables and expressions in Publication Properties.
+* **Avoid the words Title, Subtitle, Date, or Byline as decorative text inside a group.** Inside a group, text that consists of just a field name is treated as that field and replaced.
+
+## Text Areas (Containers)
+
+Illustrator's area-type frames and guides are not included in an SVG export. To define where a field's text may wrap, draw a separate rectangle called a *container*:
+
+1. Draw an ordinary rectangle covering the area the text may fill. Don't click it with the Type tool, which turns it into an area-type frame.
+2. Name it after its text field plus `-container`, for example `Subtitle-1-container`.
+3. Give it no fill and no stroke, and keep it directly inside `hoakit-overlays`. Lock it in Illustrator if that helps you avoid moving it.
+4. Position the placeholder text where the first line should begin.
+
+When the cover loads, the Cover Builder:
+
+* Keeps the first line where you placed it, wraps text to the container's width, and stops at the container's bottom edge.
+* Sets the alignment from your placement. Text placed flush against the container's left or right edge is left- or right-aligned; anything else is centered. To center a field, center its placeholder over the container in Illustrator.
+* Shrinks text that doesn't fit, never below 4 points. Shorter values return to the designed size.
+
+The container's position is saved with the text, so the alignment buttons described below continue to work after the cover is saved and reopened.
+
+## Fonts
+
+Cover text falls into two kinds, and each has its own rule.
+
+* **Fixed lettering** never changes, such as the name on a binder spine. Convert it to outlines in Illustrator (**Type > Create Outlines**). Outlined lettering reproduces exactly, with no font required.
+* **Field text** (Title, Subtitle, Date, and Byline) must remain live text. **Set it in Open Sans.**
+
+**Open Sans is the cover font.** It is installed on the publishing server, and the Cover Builder displays it in every browser, so the published cover matches what you see in the editor. Readers see Open Sans on any computer: published PDFs carry the font with them, and Word and HTML covers are placed as pictures.
+
+**Embedding a font in the SVG does not work.** The published cover is produced on the server, which uses only the fonts installed there. A font embedded in the SVG is ignored.
+
+**Use other fonts only after they are installed on the server.** The Cover Builder's font list also offers Arial, Courier New, Garamond, Georgia, Helvetica, Times New Roman, and Verdana. Many computers include these, but the standard publishing server does not. When a font is missing, the server substitutes another one, which changes the look and can change line widths enough that text no longer fits its container. If a design needs another font, ask the server administrator to install it first, then check the published PDF.
+
+The typeface, color, size, weight, and style you set in Illustrator are read automatically, including bold and italic.
+
+## Colors and the Accent Color
+
+Covers adapt to the publication's **Accent Color**:
+
+* Colored text and shapes in `hoakit-overlays` are matched to the accent palette. Text uses a darker accent shade.
+* In **Global Templates**, colored artwork throughout the design is also shifted to the accent color. This applies to colors set by the SVG's style classes, Illustrator's default.
+* **Black, white, and grays are never changed.** Use them for anything that must keep its exact color.
+
+## Photos
+
+To let users replace a photo with **Change Photo**:
+
+* Name the photo `photo-1`.
+* Place it inside a clipping mask that defines its frame.
+* Keep it outside `hoakit-overlays`, as part of the background.
+
+Change Photo swaps the image while keeping the frame. Embed images in the SVG (see the export settings below) so the design is self-contained.
+
+## Page Size and Cover Backs
+
+* **Use a US Letter portrait artboard: 8.5 × 11 inches (612 × 792 points).** Published covers are fitted to a letter-size page.
+* **Cover backs** (Include cover back) follow the same rules and use the same artboard size. The back is not mirrored automatically. Design it as it will appear when the sheet is turned over. With the usual long-edge flip, left and right swap: a cut line 1 inch from the front's left edge is 1 inch from the back's right edge.
+* A cover back is currently published only in **PDF**.
+
+## Exporting from Adobe Illustrator
+
+1. Choose **File > Export > Export As**, select **SVG** as the format, and check **Use Artboards**.
+2. In the SVG Options dialog, use these settings:
+
+| Option | Setting | Why |
+|---|---|---|
+| Styling | Internal CSS | Fonts and colors are read from style classes, and Global Templates can adapt to the accent color |
+| Font | SVG | Keeps field text live. **Convert To Outlines** would outline the fields too, so outline fixed lettering with **Type > Create Outlines** before exporting instead. |
+| Images | Embed | Keeps the design self-contained |
+| Object IDs | Layer Names | Carries your layer names into the SVG; **required** |
+| Decimal | 1 or 2 | Sufficient precision |
+| Minify | Off | Keeps the file readable |
+
+3. Save the file to one of the cover template folders:
+   * Global Templates: docs_factory/publications/cover_templates/
+   * My Templates: docs_factory/authorfiles/[author_ID]/cover_templates/
+   * The template's own cover folder: docs_factory/authorfiles/[author_ID]/templates/[Template_Name]/cover/
+
+**After re-exporting a design**, publications that already saved a cover continue to use their saved copy. To pick up your changes, click **Select Cover**, choose the updated file again, and click **Save Publication Properties**.
+
+## Using the Cover Builder
+
+* **Elements list.** Click a row to select it. Use the eye to show or hide an element, the lock to protect it, and the trash can to delete it. Drag rows to change their stacking order.
+* **Add.** Choose an element type and click **Add** to place new text, an image, or a shape.
+* **Position and size.** X, Y, Width, Height, Scale, and Z-layer adjust the selected element. The link icon keeps proportions, and the Transform buttons flip or rotate it.
+* **Text controls** appear only when a text element is selected:
+  * **Font Family**, **Font Size**, **Font Weight**, and **Font Style** set the typeface.
+  * **Leading** is the distance between lines. Leave it empty for automatic leading (1.2 × the font size).
+  * **Align** positions lines within the text box: left, center, or right.
+  * **Text** shows the content. For Title, Subtitle, Date, and Byline, change the wording in Publication Properties; the Cover Builder fills it in.
+* **Container alignment buttons.** For a text field with a container, three buttons beside the Text label move the text box to the container's left edge, center, or right edge. To change where lines break, narrow the field's **Width**, then click the center button to re-center the box over its container.
+* **Keyboard.** Undo with ⌘Z (Ctrl+Z on Windows). Redo with ⇧⌘Z or ⌘Y (Ctrl+Y). Delete or Backspace removes the selected element.
+* **Saving.** Click **Save Publication Properties** to save the cover. Confirm that the status line in the Cover section shows your file.
+
+## Checklist Before Publishing
+
+* `hoakit-overlays` sits inside a top-level layer.
+* Every field and container has a unique, correctly spelled name.
+* Each container is an unpainted rectangle directly inside `hoakit-overlays`, next to its text.
+* Fixed lettering is outlined; field text is set in Open Sans.
+* Variables and expressions are in Publication Properties, not in the artwork.
+* The artboard is 8.5 × 11 inches.
+* The SVG was exported with Object IDs set to Layer Names.
+* The published PDF shows the correct values, fonts, and colors.
