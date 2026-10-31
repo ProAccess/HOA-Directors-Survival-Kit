@@ -178,6 +178,26 @@ const actionFunction = name => {
     assert.ok(from > 0 && to > from);
     return actionSource.slice(from, to + indentation.length + 2);
 };
+const assetUrlContext = vm.createContext({
+    URL,
+    global: { location: { href: 'https://proaccess:8890/pages/profiler_form.php' } }
+});
+vm.runInContext(actionFunction('isSvgCoverUrl'), assetUrlContext);
+assert.equal(
+    assetUrlContext.isSvgCoverUrl('https://proaccess:8890/docs_factory/utilities/file_functions.php?action=getFile&path=authorfiles%2F1%2Ftemplates%2FDirectors_Binder_Spine_Art_Inserts%2Fcover%2FBinder%20spine%20front.svg'),
+    true,
+    'query-based publication cover URLs retain their SVG type'
+);
+assert.equal(
+    assetUrlContext.isSvgCoverUrl('/docs_factory/authorfiles/1/cover_templates/Binder%20spine%20front.svg'),
+    true,
+    'direct SVG cover URLs remain recognized'
+);
+assert.equal(
+    assetUrlContext.isSvgCoverUrl('https://proaccess:8890/docs_factory/utilities/file_functions.php?action=getFile&path=cover%2Ffront.pdf'),
+    false,
+    'query-based PDF URLs are not misclassified as SVGs'
+);
 const integration = vm.createContext({
     publicationCoverEditor: second,
     HOACoverEditor: Editor,
@@ -286,6 +306,74 @@ assert.ok(/HOACoverEditor\.forElement\(this\)\.actions\.startCoverDrag/.test(act
 console.log('PASS independent action closures, DOM ownership, zoom, history, aspect controls, and pointer cleanup');
 
 (async () => {
+    const backgroundOnlyUrl = 'data:image/svg+xml;base64,PHN2Zy8+';
+    const backgroundOnlyEditor = {
+        currentTemplate: 'local-static.svg',
+        previewCleared: false,
+        savedTemplate: '',
+        previewVersion: 0,
+        templateSource: null,
+        state: { elements: [], background: null },
+        sessionGuard: () => () => true
+    };
+    let renderedBackground = null;
+    const backgroundOnlyContext = vm.createContext({
+        publicationCoverEditor: backgroundOnlyEditor,
+        ACCENT_DEFAULT: '#336699',
+        getElementValue: () => '',
+        loadCoverTemplateBackground: async () => ({
+            dataUrl: backgroundOnlyUrl,
+            width: 600,
+            height: 800,
+            svgDoc: {
+                documentElement: { tagName: 'svg', getAttribute: () => null },
+                querySelectorAll: () => [],
+                querySelector: () => null,
+                getElementById: () => null
+            }
+        }),
+        parseCoverTemplateLocation: () => ({ source: 'author' }),
+        extractOverlayElements: () => [],
+        normalizeCoverElements: elements => elements,
+        renderCoverElementList() {},
+        updateAddElementAvailability() {},
+        renderCoverOverlay: background => { renderedBackground = background; },
+        window: {},
+        console
+    });
+    vm.runInContext(`async ${actionFunction('updateCoverTemplatePreview')}`, backgroundOnlyContext);
+    await backgroundOnlyContext.updateCoverTemplatePreview();
+    assert.equal(backgroundOnlyEditor.state.elements.length, 0, 'static cover SVGs may have no editable overlay elements');
+    assert.equal(renderedBackground?.dataUrl, backgroundOnlyUrl,
+        'static cover SVG background still renders when no overlay group exists');
+    console.log('PASS static SVG background renders without editable overlay elements');
+    let explicitOverlay = false;
+    backgroundOnlyContext.parseCoverTemplateLocation = () => ({ source: 'shared' });
+    const loadBackgroundOnly = backgroundOnlyContext.loadCoverTemplateBackground;
+    backgroundOnlyContext.loadCoverTemplateBackground = async () => {
+        const bg = await loadBackgroundOnly();
+        bg.svgDoc.querySelector = selector =>
+            explicitOverlay && selector === '#hoakit-overlays' ? {} : null;
+        return bg;
+    };
+    explicitOverlay = true;
+    renderedBackground = null;
+    await backgroundOnlyContext.updateCoverTemplatePreview();
+    assert.equal(renderedBackground?.dataUrl, backgroundOnlyUrl,
+        'global templates with explicit overlays use the group-preserving import path');
+    let legacySeeded = false;
+    backgroundOnlyContext.seedElementsFromSvg = async () => {
+        legacySeeded = true;
+        backgroundOnlyEditor.previewVersion++;
+    };
+    explicitOverlay = false;
+    backgroundOnlyEditor.sessionGuard = () => {
+        const version = backgroundOnlyEditor.previewVersion;
+        return () => version === backgroundOnlyEditor.previewVersion;
+    };
+    await backgroundOnlyContext.updateCoverTemplatePreview();
+    assert.equal(legacySeeded, true, 'global templates without explicit overlays keep legacy seeding');
+
     const pending = [];
     context.fullYamlObjectForModal = {};
     context.getElementValue = id => id === 'modal_yamlTitle' ? '{assn_name}' : '';

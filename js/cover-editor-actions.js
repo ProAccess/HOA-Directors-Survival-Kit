@@ -4,6 +4,18 @@
     global.HOACreateCoverEditorActions = function (publicationCoverEditor) {
         const fontCandidates = new Set();
 
+        function isSvgCoverUrl(url) {
+            if (!url) return false;
+            const parsedUrl = new URL(url, global.location.href);
+            const assetPath = parsedUrl.searchParams.get('path') || parsedUrl.pathname;
+            return assetPath.toLowerCase().endsWith('.svg');
+        }
+
+        // "Subtitle-1", "Subtitle_2" and Illustrator's data-name="Subtitle" all identify the subtitle field.
+        function coverFieldKey(name) {
+            return (name || '').toString().trim().toLowerCase().replace(/[-_ ]?\d+$/, '');
+        }
+
         function handleCoverEditorKeydown(evt) {
             if (!publicationCoverEditor.root?.contains(evt.target)) return;
             if (HOACoverEditor.forElement(evt.target) !== publicationCoverEditor) return;
@@ -202,17 +214,26 @@
                     tempSvg.style.position = 'absolute';
                     tempSvg.style.visibility = 'hidden';
                     tempSvg.style.pointerEvents = 'none';
+                    svgDoc.querySelectorAll('defs, style').forEach(def => tempSvg.appendChild(def.cloneNode(true)));
                     const clone = node.cloneNode(true);
-                    tempSvg.appendChild(clone);
+                    const wrapper = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+                    wrapper.appendChild(clone);
+                    tempSvg.appendChild(wrapper);
                     document.body.appendChild(tempSvg);
-                    const bb = clone.getBBox();
+                    const bb = wrapper.getBBox();
                     document.body.removeChild(tempSvg);
                     return bb;
                 } catch (_e) {
                     return null;
                 }
             };
-            const nodeList = overlay.querySelectorAll('text,image,rect,polygon,path,line,ellipse,g');
+            const isContainer = node => /-container$/i.test(node.getAttribute('id') || '');
+            const nodeList = Array.from(overlay.children).filter(node => !isContainer(node));
+            // Author-drawn text areas: "Subtitle-1" wraps within the box drawn as "Subtitle-1-container".
+            const containers = new Map(Array.from(overlay.children).filter(isContainer).map(node => [
+                node.getAttribute('id').toLowerCase().replace(/-container$/, ''),
+                measureWithContext(node)
+            ]));
             nodeList.forEach(node => {
                 if (!node || node.nodeType !== 1) return;
                 const tag = (node.tagName || '').toLowerCase();
@@ -246,16 +267,41 @@
                     const textContent = tspans.length ?
                         tspans.map(ts => ts.textContent || '').join('\n').trim() :
                         (node.textContent || '').trim();
-                    const fs = toNum(node.getAttribute('font-size'), h || 18);
-                    const fam = canonicalizeFontFamilyForSvg(node.getAttribute('font-family') || 'OpenSans') || 'OpenSans';
-                    const color = node.getAttribute('fill') || '#000000';
+                    // Attributes come from Cover Builder exports; Illustrator exports put these in CSS classes.
+                    const textStyle = name => node.getAttribute(name) || styles[name] || '';
+                    const fs = toNum(node.getAttribute('data-font-size'), toNum(textStyle('font-size'), h || 18));
+                    const fam = canonicalizeFontFamilyForSvg(textStyle('font-family') || 'OpenSans') || 'OpenSans';
+                    const color = normalizeHexColor(textStyle('fill')) || textStyle('fill') || '#000000';
                     // Prefer data-width/data-height saved at write time; otherwise use bbox size
-                    const savedW = toNum(node.getAttribute('data-width'), 0);
-                    const savedH = toNum(node.getAttribute('data-height'), 0);
+                    let savedW = toNum(node.getAttribute('data-width'), 0);
+                    let savedH = toNum(node.getAttribute('data-height'), 0);
+                    let savedX = toNum(node.getAttribute('data-x'), NaN);
+                    let savedY = toNum(node.getAttribute('data-y'), NaN);
+                    let align = node.getAttribute('data-align') || '';
+                    let autoFit = node.getAttribute('data-autofit') === '1';
+                    const box = containers.get(id);
+                    if (box && box.width > 0 && box.height > 0) {
+                        // Keep Illustrator's first baseline; box coordinates are the text-box origin.
+                        const first = tspans[0] || node;
+                        const matrix = node.transform?.baseVal?.consolidate?.()?.matrix;
+                        const localX = toNum(first.getAttribute('x'), 0);
+                        const localY = toNum(first.getAttribute('y'), 0);
+                        const baselineY = matrix ? matrix.b * localX + matrix.d * localY + matrix.f : localY;
+                        savedX = box.x;
+                        savedW = box.width;
+                        savedY = Math.max(box.y - fs, baselineY - fs);
+                        savedH = box.y + box.height - savedY;
+                        if (!align && bbox) {
+                            // Gap equality depends on font loading; flush edges do not.
+                            const tolerance = Math.max(2, box.width * 0.05);
+                            const leftGap = bbox.x - box.x;
+                            const rightGap = box.x + box.width - (bbox.x + bbox.width);
+                            align = leftGap <= tolerance ? 'left' : (rightGap <= tolerance ? 'right' : 'center');
+                        }
+                        autoFit = true;
+                    }
                     const finalW = savedW || (w || Math.max(fs * 2, (textContent.length ? fs * 0.6 * textContent.length : 0), 20));
                     const finalH = savedH || (h || fs * 1.2);
-                    const savedX = toNum(node.getAttribute('data-x'), NaN);
-                    const savedY = toNum(node.getAttribute('data-y'), NaN);
                     if (Number.isFinite(savedX)) x = savedX;
                     if (Number.isFinite(savedY)) {
                         y = savedY;
@@ -278,10 +324,13 @@
                         opacity,
                         font: {
                             size: fs,
-                            weight: node.getAttribute('font-weight') || 'normal',
-                            style: node.getAttribute('font-style') || 'normal',
+                            weight: textStyle('font-weight') || 'normal',
+                            style: textStyle('font-style') || 'normal',
                             family: fam
                         },
+                        align: align || 'left',
+                        autoFit,
+                        field: coverFieldKey(node.getAttribute('data-name') || idRaw),
                         text: textContent,
                         z: zVal,
                         locked,
@@ -353,7 +402,25 @@
                         visible
                     };
                     z++;
-                    if (shapeKind === 'polygon' && node.getAttribute('points')) {
+                    if (shapeKind === 'group') {
+                        const clone = node.cloneNode(true);
+                        [clone, ...clone.querySelectorAll('*')].forEach(child => {
+                            const styles = styleMap(child);
+                            Object.entries(styles).forEach(([name, value]) => {
+                                if (!child.style.getPropertyValue(name)) child.style.setProperty(name, value);
+                            });
+                        });
+                        clone.removeAttribute('id');
+                        clone.removeAttribute('class');
+                        clone.removeAttribute('opacity');
+                        clone.removeAttribute('display');
+                        clone.removeAttribute('data-hidden');
+                        clone.style.removeProperty('opacity');
+                        clone.style.removeProperty('display');
+                        common.groupSvg = new XMLSerializer().serializeToString(clone);
+                        common.groupBounds = { x, y, width: w, height: h };
+                        common.locked = ['1', 'true'].includes(node.getAttribute('data-locked'));
+                    } else if (shapeKind === 'polygon' && node.getAttribute('points')) {
                         const ptsStr = node.getAttribute('points');
                         const pts = ptsStr.trim().split(/\s+/).map(p => p.split(/[\s,]/).filter(Boolean).map(Number)).filter(a => a.length === 2 && a.every(Number.isFinite)).map(p => ({
                             x: p[0],
@@ -404,11 +471,8 @@
                     return;
                 }
             });
-            const isSharedTemplate = (typeof publicationCoverEditor.templateSource === 'string' && publicationCoverEditor.templateSource.toLowerCase() === 'shared');
-            // Only resort z-order for non-shared templates; for shared (global) templates keep traversal order
-            if (!isSharedTemplate) {
-                elems.sort((a, b) => (b.z || 0) - (a.z || 0));
-            }
+            // Explicit overlays list topmost first, as Illustrator's Layers panel does, for every template source.
+            elems.sort((a, b) => (b.z || 0) - (a.z || 0));
             return elems;
         }
 
@@ -578,9 +642,33 @@
                 return t === key || t === `${key}:` || t === `{${key}}` || t === `{${key}_complete}`;
             };
 
+            const groupUpdates = await Promise.all(publicationCoverEditor.state.elements
+                .filter(el => el?.type === 'group' && el.groupSvg)
+                .map(async el => {
+                    const doc = new DOMParser().parseFromString(el.groupSvg, 'image/svg+xml');
+                    if (doc.querySelector('parsererror')) throw new Error(`Invalid SVG artwork for group ${el.id}`);
+                    await Promise.all(Array.from(doc.querySelectorAll('text')).map(async node => {
+                        const raw = node.textContent || '';
+                        const field = coverFieldKey(node.getAttribute('data-name') || node.getAttribute('id'));
+                        const key = Object.keys(map).find(key => field === key || placeholderMatch(raw, key));
+                        const text = key ? map[key] : await evaluateCoverExpression(raw);
+                        if (!text || text === raw) return;
+                        const spans = Array.from(node.querySelectorAll('tspan'));
+                        if (spans.length) {
+                            spans[0].textContent = text;
+                            spans.slice(1).forEach(span => { span.textContent = ''; });
+                        } else {
+                            node.textContent = text;
+                        }
+                    }));
+                    return { el, svg: new XMLSerializer().serializeToString(doc.documentElement) };
+                }));
+            if (!isCurrent()) return;
+            groupUpdates.forEach(({ el, svg }) => { el.resolvedGroupSvg = svg; });
+
             publicationCoverEditor.state.elements.forEach(el => {
                 if (el?.type !== 'text') return;
-                const key = (el.id || el.displayId || '').toLowerCase();
+                const key = el.field || coverFieldKey(el.displayId || el.id);
                 const mapped = map[key];
                 if (mapped) {
                     el.text = mapped;
@@ -702,7 +790,7 @@
         async function loadCoverTemplateBackground(url, accentHex = null) {
             const isCurrent = publicationCoverEditor.sessionGuard();
             if (!url) return null;
-            const isSvg = url.toLowerCase().endsWith('.svg');
+            const isSvg = isSvgCoverUrl(url);
             if (!isSvg && publicationCoverEditor.templateCache.has(url)) return publicationCoverEditor.templateCache.get(url);
             // For SVG, skip cache to avoid stale rendering issues
 
@@ -999,6 +1087,36 @@
             return handles.map(hd => `<rect x="${hd.cx - size/2}" y="${hd.cy - size/2}" width="${size}" height="${size}" fill="#fff" stroke="#007bff" stroke-width="2" rx="2" ry="2" cursor="nwse-resize" onpointerdown="HOACoverEditor.forElement(this).actions.startCoverDrag(event,'${id}','${hd.k}')"></rect>`).join('');
         }
 
+        function createCoverGroupSvgElement(el, doc = document) {
+            const svgNS = 'http://www.w3.org/2000/svg';
+            const parsed = new DOMParser().parseFromString(el.resolvedGroupSvg || el.groupSvg, 'image/svg+xml');
+            if (parsed.querySelector('parsererror')) throw new Error(`Invalid SVG artwork for group ${el.id}`);
+            const group = doc.createElementNS(svgNS, 'g');
+            group.setAttribute('id', el.displayId || el.id || '');
+            group.setAttribute('data-z', el.z ?? 0);
+            group.setAttribute('data-locked', el.locked ? '1' : '0');
+            group.setAttribute('opacity', el.opacity ?? 1);
+            if (el.visible === false) {
+                group.setAttribute('data-hidden', '1');
+                group.setAttribute('opacity', '0');
+            }
+            const bounds = el.groupBounds;
+            const x = Number(el.x) || 0;
+            const y = Number(el.y) || 0;
+            const w = Number(el.width) || 0;
+            const h = Number(el.height) || 0;
+            const sx = bounds.width ? w / bounds.width : 1;
+            const sy = bounds.height ? h / bounds.height : 1;
+            const positioned = doc.createElementNS(svgNS, 'g');
+            positioned.setAttribute('transform',
+                `translate(${x + w / 2},${y + h / 2}) rotate(${Number(el.rotation) || 0}) ` +
+                `scale(${el.flipX ? -sx : sx},${el.flipY ? -sy : sy}) ` +
+                `translate(${-bounds.x - bounds.width / 2},${-bounds.y - bounds.height / 2})`);
+            positioned.appendChild(doc.importNode(parsed.documentElement, true));
+            group.appendChild(positioned);
+            return group;
+        }
+
         function renderCoverElementSvg(el) {
             if (!el) return '';
             const x = Number(el.x) || 0;
@@ -1033,6 +1151,12 @@
             const handles = isSelected ? renderCoverHandles(el) : '';
             const selOutline = `<rect x="0" y="0" width="${w}" height="${h}" fill="none" stroke="#007bff" stroke-width="2" stroke-dasharray="4 3" pointer-events="none"></rect>`;
             const selHandles = renderCoverHandlesAtOrigin(w, h, el.id || '');
+            if (el.type === 'group' && el.groupSvg) {
+                const group = createCoverGroupSvgElement(el);
+                group.setAttribute('pointer-events', 'none');
+                const hitbox = `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent" ${drag} ${click} style="pointer-events:auto;"></rect>`;
+                return `<g cursor="move">${group.outerHTML}${outline}${hitbox}${handles}</g>`;
+            }
             if (el.type === 'text') {
                 const text = createCoverTextSvgElement(el);
                 text.removeAttribute('id');
@@ -2246,6 +2370,7 @@
                 renderCoverColorSwatches();
                 return;
             }
+
             ensureCoverElementBases(el);
             setVal('coverInputX', el.x || 0);
             setVal('coverInputY', el.y || 0);
@@ -4351,29 +4476,44 @@
             const y = Number(el.y) || 0;
             const w = Number(el.width) || 0;
             const h = Number(el.height) || 0;
-            const fs = Number(el.font?.size) || 16;
+            const designSize = Number(el.font?.size) || 16;
             const fw = el.font?.weight || 'normal';
             const fst = el.font?.style || 'normal';
             const fam = canonicalizeFontFamilyForSvg(el.font?.family || 'sans-serif');
+            const align = ['center', 'right'].includes(el.align) ? el.align : 'left';
             if (!createCoverTextSvgElement.wrapContext) {
                 createCoverTextSvgElement.wrapContext = document.createElement('canvas').getContext('2d');
             }
             const ctx = createCoverTextSvgElement.wrapContext;
-            ctx.font = `${fst} ${fw} ${fs}px ${fam}`;
-            const lines = [];
-            for (const rawLine of (el.text || '').toString().split(/\r?\n/)) {
-                let line = '';
-                for (const word of rawLine.split(/\s+/)) {
-                    const candidate = line ? `${line} ${word}` : word;
-                    if (line && w > 0 && ctx.measureText(candidate).width > w) {
-                        lines.push(line);
-                        line = word;
-                    } else {
-                        line = candidate;
+            const wrapAt = size => {
+                ctx.font = `${fst} ${fw} ${size}px ${fam}`;
+                const wrapped = [];
+                let tooWide = false;
+                for (const rawLine of (el.text || '').toString().split(/\r?\n/)) {
+                    let line = '';
+                    for (const word of rawLine.split(/\s+/)) {
+                        const candidate = line ? `${line} ${word}` : word;
+                        if (line && w > 0 && ctx.measureText(candidate).width > w) {
+                            wrapped.push(line);
+                            line = word;
+                        } else {
+                            line = candidate;
+                        }
+                        if (w > 0 && ctx.measureText(word).width > w) tooWide = true;
                     }
+                    wrapped.push(line);
                 }
-                lines.push(line);
+                return { wrapped, fits: !tooWide && (h <= 0 || wrapped.length * size * 1.2 <= h) };
+            };
+            let fs = designSize;
+            let { wrapped: lines, fits } = wrapAt(fs);
+            // Auto-fit only shrinks; the designed size is kept so shorter values render full-size.
+            while (el.autoFit && w > 0 && !fits && fs > 4) {
+                fs = Math.max(4, fs - 0.5);
+                ({ wrapped: lines, fits } = wrapAt(fs));
             }
+            if (el.autoFit && !fits) console.warn('Cover text does not fit its text box', { id: el.id, text: el.text });
+            const anchorX = align === 'center' ? x + w / 2 : align === 'right' ? x + w : x;
             const text = doc.createElementNS(svgNS, 'text');
             const attrs = {
                 id: el.displayId || el.id || '',
@@ -4383,17 +4523,23 @@
                 'data-y': y,
                 'data-width': w,
                 'data-height': h,
+                'data-align': align,
                 fill: el.color || '#000000',
                 'fill-opacity': el.opacity ?? 1,
                 'font-size': fs,
                 'font-weight': fw,
                 'font-style': fst,
-                'font-family': fam
+                'font-family': fam,
+                'text-anchor': align === 'center' ? 'middle' : align === 'right' ? 'end' : 'start'
             };
+            if (el.autoFit) {
+                attrs['data-autofit'] = '1';
+                attrs['data-font-size'] = designSize;
+            }
             Object.entries(attrs).forEach(([name, value]) => text.setAttribute(name, value));
             lines.forEach((line, index) => {
                 const span = doc.createElementNS(svgNS, 'tspan');
-                span.setAttribute('x', x);
+                span.setAttribute('x', anchorX);
                 // Element coordinates are the text-box origin, not the first baseline.
                 span.setAttribute('y', y + fs + index * fs * 1.2);
                 span.textContent = line;
@@ -4417,7 +4563,9 @@
                 const opacity = el.opacity !== undefined ? el.opacity : 1;
                 const elId = esc(el.displayId || el.id || '');
                 const elZ = el.z != null ? el.z : 0;
-                if (el.type === 'text') {
+                if (el.type === 'group' && el.groupSvg) {
+                    parts.push(createCoverGroupSvgElement(el).outerHTML);
+                } else if (el.type === 'text') {
                     parts.push(createCoverTextSvgElement(el).outerHTML);
                 } else if (el.type === 'image' && el.imagePath) {
                     parts.push(`<image id="${elId}" data-z="${elZ}" href="${esc(el.imagePath)}" x="${x}" y="${y}"${w ? ` width="${w}"` : ''}${h ? ` height="${h}"` : ''} opacity="${opacity}" />`);
@@ -4750,7 +4898,9 @@
                     const flipX = el.flipX ? -1 : 1;
                     const flipY = el.flipY ? -1 : 1;
                     const fs = el.font?.size || 16;
-                    if (type === 'text') {
+                    if (type === 'group' && el.groupSvg) {
+                        overlayGroup.appendChild(createCoverGroupSvgElement(el, doc));
+                    } else if (type === 'text') {
                         const t = createCoverTextSvgElement(el, doc);
                         applyHidden(t, el);
                         overlayGroup.appendChild(t);
@@ -5029,8 +5179,9 @@
             }
             const hasSavedElements = Array.isArray(publicationCoverEditor.state.elements) && publicationCoverEditor.state.elements.length > 0;
 
-            if (skipTransformsForLocal) {
-                // Local templates: rely solely on SVG overlays; no YAML rehydration, no heuristics
+            const hasExplicitOverlays = !!bg?.svgDoc?.querySelector('#hoakit-overlays');
+            if (skipTransformsForLocal || hasExplicitOverlays) {
+                // Explicit overlay groups use the same importer regardless of template storage.
                 let loaded = false;
                 if (bg && bg.svgDoc) {
                     console.log('cover overlay call: parsed svgDoc (local)', {
@@ -5115,6 +5266,7 @@
                     publicationCoverEditor.state.elements = [];
                     renderCoverElementList();
                     updateAddElementAvailability();
+                    renderCoverOverlay(bg);
                     return;
                 }
                 // Seed a background proxy element if a photo frame was detected and no proxy exists yet,
@@ -5156,6 +5308,11 @@
                 await applyCoverTextFromDialog();
                 if (!isCurrent()) return;
                 await maybeApplyAccentPaletteToElements();
+                if (!isCurrent()) return;
+            }
+
+            if (skipTransformsForLocal || hasExplicitOverlays) {
+                await applyCoverTextFromDialog();
                 if (!isCurrent()) return;
             }
 

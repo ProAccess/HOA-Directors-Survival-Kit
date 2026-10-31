@@ -64,6 +64,152 @@ async function runCoverEditorInstanceTests() {
         back.root.querySelector('[aria-label="Zoom in"]').click();
         check(back.element('coverPreviewZoomLabel').textContent === '110%', 'Back zoom button must use back state');
         check(front.element('coverPreviewZoomLabel').textContent === '100%', 'Back zoom must not change front');
+        const overlayDoc = new DOMParser().parseFromString(
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">' +
+            '<defs><style>.artwork { fill: #005d9c; }</style></defs>' +
+            '<rect id="outside" width="600" height="800" fill="white"/>' +
+            '<g id="hoakit-overlays"><g id="Lettering" transform="translate(40 60)">' +
+            '<g id="nested" transform="scale(2)"><path class="artwork" id="letter" d="M0 0L10 10L0 10Z"/>' +
+            '<rect class="artwork" x="20" y="0" width="10" height="10"/></g>' +
+            '</g><rect id="block-background" x="300" y="300" width="100" height="100" fill="#008000"/></g></svg>',
+            'image/svg+xml'
+        );
+        front.state.elements = front.actions.extractOverlayElements(overlayDoc, 'overlay-scope-test');
+        const importedCount = front.state.elements.length;
+        front.state.selectedIds = [];
+        front.actions.renderCoverElementList();
+        const listedIds = Array.from(front.element('coverElementTree').querySelectorAll('.cover-tree-row'))
+            .map(row => row.getAttribute('data-id')).sort();
+        check(JSON.stringify(listedIds) === JSON.stringify(['block-background', 'lettering']),
+            'Only immediate children of hoakit-overlays appear in the elements list');
+        check(front.state.elements.length === importedCount && importedCount === 2,
+            'Nested artwork is preserved within its group rather than flattened');
+        const lettering = front.state.elements.find(el => el.id === 'lettering');
+        check(lettering.x === 40 && lettering.y === 60 && lettering.width === 60 && lettering.height === 20,
+            'Imported group bounds include nested transforms');
+        const preservedGroup = new DOMParser().parseFromString(lettering.groupSvg, 'image/svg+xml');
+        check(preservedGroup.querySelector('#letter').style.fill === 'rgb(0, 93, 156)' &&
+            lettering.groupSvg.includes('scale(2)'),
+            'Original class colors and nested transforms are preserved');
+        const groupPreview = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        front.root.append(groupPreview);
+        groupPreview.innerHTML = front.actions.renderCoverElementSvg(lettering);
+        const initialBounds = groupPreview.querySelector('#Lettering').getBBox();
+        check(initialBounds.x === 40 && initialBounds.y === 60 && initialBounds.width === 60 && initialBounds.height === 20,
+            'Preview geometry matches the imported artwork');
+        const rasterize = async svgText => {
+            const image = new Image();
+            image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgText);
+            await image.decode();
+            const canvas = document.createElement('canvas');
+            canvas.width = 600;
+            canvas.height = 800;
+            const context = canvas.getContext('2d');
+            context.drawImage(image, 0, 0, 600, 800);
+            return context.getImageData(0, 0, 600, 800).data;
+        };
+        const initialMerged = await front.actions.buildMergedSvg(
+            { width: 600, height: 800, svgDoc: overlayDoc }, front.state.elements);
+        const originalPixels = await rasterize(new XMLSerializer().serializeToString(overlayDoc));
+        const exportedPixels = await rasterize(initialMerged);
+        check(originalPixels.every((value, index) => value === exportedPixels[index]),
+            'Exported grouped artwork is pixel-identical to the original SVG');
+        lettering.x += 15;
+        lettering.width *= 2;
+        groupPreview.innerHTML = front.actions.renderCoverElementSvg(lettering);
+        const editedBounds = groupPreview.querySelector('#Lettering').getBBox();
+        check(editedBounds.x === 55 && editedBounds.width === 120 && editedBounds.height === 20,
+            'Moving and resizing a group preserves its internal layout');
+        const merged = await front.actions.buildMergedSvg({ width: 600, height: 800, svgDoc: overlayDoc }, front.state.elements);
+        check(!!merged, 'Grouped artwork exports successfully');
+        const mergedDoc = new DOMParser().parseFromString(merged, 'image/svg+xml');
+        const reimported = front.actions.extractOverlayElements(mergedDoc, 'group-round-trip');
+        const savedLettering = reimported.find(el => el.id === 'lettering');
+        check(reimported.length === 2 && savedLettering?.x === 55 && savedLettering?.width === 120,
+            'SVG export and reimport preserve group geometry and immediate-child scope');
+        lettering.visible = false;
+        groupPreview.innerHTML = front.actions.buildOverlaySvgString(front.state.elements);
+        check(groupPreview.querySelector('#Lettering')?.getAttribute('opacity') === '0',
+            'Group visibility survives SVG serialization');
+        const subtitleInput = document.getElementById('modal_yamlSubtitle');
+        const originalSubtitle = subtitleInput.value;
+        const groupedText = '<g xmlns="http://www.w3.org/2000/svg"><text transform="translate(20 30)">' +
+            '<tspan x="0" y="0">Subtitle</tspan></text></g>';
+        const textGroup = {
+            id: 'grouped-text', type: 'group', groupSvg: groupedText,
+            x: 0, y: 0, width: 100, height: 100,
+            groupBounds: { x: 0, y: 0, width: 100, height: 100 }
+        };
+        front.state.elements = [textGroup];
+        try {
+            subtitleInput.value = 'First profile subtitle';
+            await front.actions.applyCoverTextFromDialog();
+            let resolved = new DOMParser().parseFromString(textGroup.resolvedGroupSvg, 'image/svg+xml');
+            check(resolved.querySelector('text').textContent === 'First profile subtitle',
+                'Grouped subtitle placeholders are substituted');
+            check(resolved.querySelector('text').getAttribute('transform') === 'translate(20 30)',
+                'Grouped text substitution preserves transforms');
+            subtitleInput.value = 'Second profile subtitle';
+            await front.actions.applyCoverTextFromDialog();
+            resolved = new DOMParser().parseFromString(textGroup.resolvedGroupSvg, 'image/svg+xml');
+            check(resolved.querySelector('text').textContent === 'Second profile subtitle' &&
+                textGroup.groupSvg === groupedText,
+                'Repeated substitution uses the original placeholder without changing the source artwork');
+            const illustratorDoc = new DOMParser().parseFromString(
+                '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612.5 792.2"><defs><style>' +
+                '.st0 { fill: none; } .st3 { fill: #fff; font-family: OpenSans-Bold, \'Open Sans\'; ' +
+                'font-size: 16px; font-weight: 700; }</style></defs><g id="hoakit-overlays">' +
+                '<g id="Panel"><rect x="0" y="561.3" width="288" height="230.7" fill="#44813d"/></g>' +
+                '<rect id="Subtitle-2-container" class="st0" x="382.1" y="632" width="173.6" height="147.7"/>' +
+                '<text id="Subtitle-2" class="st3" transform="translate(437.6 644.2)"><tspan x="0" y="0">Subtitle</tspan></text>' +
+                '<rect id="Subtitle-1-container" class="st0" x="58.1" y="632" width="173.6" height="147.7"/>' +
+                '<text id="Subtitle-1" class="st3" transform="translate(113.6 644.2)"><tspan x="0" y="0">Subtitle</tspan></text>' +
+                '</g></svg>', 'image/svg+xml');
+            const imported = front.actions.extractOverlayElements(illustratorDoc, 'container-text-test');
+            check(JSON.stringify(imported.map(el => el.displayId)) === '["Subtitle-1","Subtitle-2","Panel"]',
+                'Containers are not listed, and elements list topmost first');
+            front.templateSource = 'shared';
+            front.state.elements = imported;
+            front.actions.renderCoverElementList();
+            check(imported.find(el => el.id === 'panel').z < Math.min(...imported.filter(el => el.type === 'text').map(el => el.z)),
+                'Re-rendering the list keeps global-template text above the panel it sits on');
+            const fields = imported.filter(el => el.type === 'text');
+            check(fields.every(el => el.color === '#ffffff' && el.font.size === 16 && el.font.weight === '700' &&
+                el.font.family === 'Open Sans'), 'Typeface, color, size, and weight come from Illustrator CSS classes');
+            const left = fields.find(el => el.displayId === 'Subtitle-1');
+            check(left.x === 58.1 && Math.abs(left.width - 173.6) < 0.01 && left.align === 'center' && left.autoFit,
+                'Container bounds define the text box, and centered placement is inferred');
+            check(Math.abs(left.y + left.font.size - 644.2) < 0.01 && Math.abs(left.y + left.height - 779.7) < 0.01,
+                'The first baseline stays where Illustrator placed it and the box ends at the container bottom');
+            front.state.elements = fields;
+            subtitleInput.value = 'Governing Documents and Guidance for Operating Redwood Acres';
+            await front.actions.applyCoverTextFromDialog();
+            check(fields.every(el => el.text === subtitleInput.value), 'Every numbered Subtitle field is substituted');
+            const svgRoot = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svgRoot.innerHTML = front.actions.buildOverlaySvgString([left]);
+            const leftText = svgRoot.querySelector('text');
+            check(leftText.getAttribute('text-anchor') === 'middle' && leftText.querySelectorAll('tspan').length > 1 &&
+                Array.from(leftText.querySelectorAll('tspan')).every(span => Math.abs(Number(span.getAttribute('x')) - 144.9) < 0.01),
+                'Long values wrap into lines centered within the container');
+            left.text = Array(30).fill('Governing Documents').join(' ');
+            svgRoot.innerHTML = front.actions.buildOverlaySvgString([left]);
+            const fitted = svgRoot.querySelector('text');
+            const fittedSize = Number(fitted.getAttribute('font-size'));
+            check(fittedSize < 16 && fitted.querySelectorAll('tspan').length * fittedSize * 1.2 <= left.height &&
+                fitted.getAttribute('data-font-size') === '16' && left.font.size === 16,
+                'Overlong values shrink to fit while the designed size is retained');
+            left.text = subtitleInput.value;
+            const exported = await front.actions.buildMergedSvg({ width: 612.5, height: 792.2, svgDoc: illustratorDoc }, fields);
+            const exportedDoc = new DOMParser().parseFromString(exported, 'image/svg+xml');
+            check(!exportedDoc.querySelector('[id$="-container"]'), 'Containers are not drawn in exported artwork');
+            const reloaded = front.actions.extractOverlayElements(exportedDoc, 'container-round-trip')
+                .find(el => el.displayId === 'Subtitle-1');
+            check(reloaded.x === left.x && Math.abs(reloaded.width - left.width) < 0.01 && reloaded.align === 'center' &&
+                reloaded.autoFit && reloaded.font.size === 16 && reloaded.field === 'subtitle',
+                'Saved SVGs reload with the same text box, alignment, fitting, size, and field');
+        } finally {
+            subtitleInput.value = originalSubtitle;
+        }
         front.root.remove();
         await new Promise(resolve => setTimeout(resolve, 0));
         check(front.root === null && front.listeners.length === 0, 'Removing front must release its listeners');

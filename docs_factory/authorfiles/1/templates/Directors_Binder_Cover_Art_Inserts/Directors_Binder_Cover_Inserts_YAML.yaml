@@ -127,21 +127,21 @@ special_author_overrides:
     gas: 9
     telecom: 3
 cover:
-  template: Binder%20spine%20and%20cover%20inserts.svg
+  template: Binder%20cover%20inserts.svg
   template_source: author
-  photo_href: https://proaccess:8890/docs_factory/utilities/file_functions.php?action=getFile&assn_ID=1&path=templates/Directors_Binder_Cover_Art_Inserts/images-md/meadow.jpg
+  photo_href: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Cover_Art_Inserts/images-md/meadow.jpg
   photo_path: templates/Directors_Binder_Cover_Art_Inserts/images-md/meadow.jpg
   export_format: jpeg-high
   export_quality: 0.9
   author_omit_byline_permission: true
-  photo_local_path: templates/Directors_Binder_Cover_Art_Inserts/images-md/meadow.jpg
+  photo_local_path: docs_factory/authorfiles/1/templates/Directors_Binder_Cover_Art_Inserts/images-md/meadow.jpg
   photo_id: photo-1
   byline: George Markle, Author, HOA Directors Survival Kit
-  output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Cover_Art_Inserts/cover/Binder%20spine%20and%20cover%20inserts.png
-  output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/Directors_Binder_Cover_Art_Inserts/cover/Binder spine and cover inserts.jpg
-  output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Cover_Art_Inserts/cover/Binder%20spine%20and%20cover%20inserts.pdf
-  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Cover_Art_Inserts/cover/Binder%20spine%20and%20cover%20inserts.svg
-  output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Cover_Art_Inserts/cover/Binder%20spine%20and%20cover%20inserts.jpg
-cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Cover_Art_Inserts/cover/Binder%20spine%20and%20cover%20inserts.svg
+  output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Cover_Art_Inserts/cover/Binder%20cover%20inserts.png
+  output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/Directors_Binder_Cover_Art_Inserts/cover/Binder cover inserts.jpg
+  output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Cover_Art_Inserts/cover/Binder%20cover%20inserts.pdf
+  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Cover_Art_Inserts/cover/Binder%20cover%20inserts.svg
+  output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Cover_Art_Inserts/cover/Binder%20cover%20inserts.jpg
+cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Cover_Art_Inserts/cover/Binder%20cover%20inserts.svg
 
 ---

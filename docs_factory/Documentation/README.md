@@ -35,6 +35,32 @@ SVG export. Calls between those actions stay in the same closure, including
 asynchronous callbacks. Font-family suggestions belong to that closure;
 document-wide injected font resources remain shared intentionally.
 
+For SVG designs with an explicit `hoakit-overlays` group, only its immediate children become
+editable entries. A child group stays one artwork element: its nested SVG,
+transforms, and class-based colors are preserved rather than flattened into
+independently positioned paths. Group position, size, rotation, visibility, and
+locking survive SVG export and reimport. Artwork outside `hoakit-overlays`
+remains background artwork; an SVG without editable overlays still previews.
+The same group importer handles My Templates and Global Templates. Global
+templates without this group retain their legacy discovery and customization.
+Title, Subtitle, Date, and Byline placeholders inside artwork groups are
+substituted too. Their resolved text is kept separately from the original group
+SVG, so refreshing a profile can evaluate the original placeholders again
+without changing group transforms or the source template.
+Text areas are authored in the SVG rather than configured in the editor.
+Inside `hoakit-overlays`, a text element named for
+its field (`Title`, `Subtitle`, `Date`, `Byline`, optionally numbered such as
+`Subtitle-1`) pairs with a rectangle of the same name plus `-container`
+(`Subtitle-1-container`). The rectangle defines the wrapping width and available
+height and is never drawn or listed. Illustrator does not export area-type
+frames or guides, so draw the container as an ordinary unpainted rectangle.
+Every numbered occurrence receives the field's value. Typeface, color, size,
+weight, and style are read from attributes or Illustrator's CSS classes. The
+first baseline stays where Illustrator placed it. Alignment is inferred from the
+text's position in its container, and overlong values shrink to fit without
+changing the designed font size. Saved SVGs record these settings as text
+`data-*` attributes, so the container is not needed after the first import.
+
 [`publish.php`](../../pages/publish.php) creates `publicationCoverEditor` and
 binds its actions to the existing single-cover function names for compatibility
 with publication workflows. Cover controls use `HOACoverEditor.forElement(this)`
