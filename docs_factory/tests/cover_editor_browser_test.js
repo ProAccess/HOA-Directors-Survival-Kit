@@ -207,6 +207,36 @@ async function runCoverEditorInstanceTests() {
             check(reloaded.x === left.x && Math.abs(reloaded.width - left.width) < 0.01 && reloaded.align === 'center' &&
                 reloaded.autoFit && reloaded.font.size === 16 && reloaded.field === 'subtitle',
                 'Saved SVGs reload with the same text box, alignment, fitting, size, and field');
+            check(reloaded.container && reloaded.container.x === left.container.x &&
+                reloaded.container.width === left.container.width,
+                'Saved SVGs retain the container used for realignment');
+            front.state.elements = [...fields, imported.find(el => el.id === 'panel')];
+            const subtitle = () => front.state.elements.find(el => el.id === 'subtitle-1');
+            front.actions.selectCoverElementById('panel');
+            check(front.element('coverTextControls').style.display === 'none',
+                'Text attributes are hidden when a non-text element is selected');
+            front.actions.selectCoverElementById('subtitle-1');
+            check(front.element('coverTextControls').style.display === 'contents' &&
+                front.element('coverContainerAlign').style.display === 'flex' &&
+                front.element('coverInputAlign').value === 'center',
+                'Selecting container text shows text attributes, its alignment, and container buttons');
+            front.actions.updateCoverElementField('width', '100');
+            front.actions.alignCoverTextToContainer('center');
+            check(Math.abs(subtitle().x + 50 - (58.1 + 173.6 / 2)) < 0.01, 'Center button centers a resized box on its container');
+            front.actions.alignCoverTextToContainer('right');
+            check(Math.abs(subtitle().x + 100 - (58.1 + 173.6)) < 0.01, 'Right button aligns the box with the container right edge');
+            front.actions.alignCoverTextToContainer('left');
+            check(Math.abs(subtitle().x - 58.1) < 0.01, 'Left button aligns the box with the container left edge');
+            front.actions.updateCoverElementField('leading', '24');
+            front.actions.updateCoverElementField('align', 'right');
+            svgRoot.innerHTML = front.actions.buildOverlaySvgString([subtitle()]);
+            const ledSpans = Array.from(svgRoot.querySelectorAll('tspan'));
+            check(ledSpans.length > 1 && Math.abs(ledSpans[1].getAttribute('y') - ledSpans[0].getAttribute('y') - 24) < 0.01 &&
+                svgRoot.querySelector('text').getAttribute('text-anchor') === 'end' &&
+                Math.abs(Number(ledSpans[0].getAttribute('x')) - (58.1 + 100)) < 0.01,
+                'Leading sets line spacing and Align positions lines within the box');
+            front.actions.updateCoverElementField('leading', '');
+            check(subtitle().leading === null, 'Clearing Leading restores automatic leading');
         } finally {
             subtitleInput.value = originalSubtitle;
         }

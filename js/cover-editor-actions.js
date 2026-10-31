@@ -279,8 +279,13 @@
                     let savedY = toNum(node.getAttribute('data-y'), NaN);
                     let align = node.getAttribute('data-align') || '';
                     let autoFit = node.getAttribute('data-autofit') === '1';
+                    const savedLeading = toNum(node.getAttribute('data-leading'), 0);
+                    const savedContainer = ['x', 'y', 'width', 'height'].map(k => toNum(node.getAttribute(`data-container-${k}`), NaN));
+                    let container = savedContainer.every(Number.isFinite) && savedContainer[2] > 0 ?
+                        { x: savedContainer[0], y: savedContainer[1], width: savedContainer[2], height: savedContainer[3] } : null;
                     const box = containers.get(id);
                     if (box && box.width > 0 && box.height > 0) {
+                        container = { x: box.x, y: box.y, width: box.width, height: box.height };
                         // Keep Illustrator's first baseline; box coordinates are the text-box origin.
                         const first = tspans[0] || node;
                         const matrix = node.transform?.baseVal?.consolidate?.()?.matrix;
@@ -330,6 +335,8 @@
                         },
                         align: align || 'left',
                         autoFit,
+                        leading: savedLeading > 0 ? savedLeading : null,
+                        container,
                         field: coverFieldKey(node.getAttribute('data-name') || idRaw),
                         text: textContent,
                         z: zVal,
@@ -2345,10 +2352,20 @@
             const primaryId = Array.isArray(publicationCoverEditor.state.selectedIds) ? publicationCoverEditor.state.selectedIds[0] : publicationCoverEditor.state.selectedId;
             publicationCoverEditor.state.selectedId = primaryId || publicationCoverEditor.state.selectedId;
             const el = publicationCoverEditor.state.elements.find(e => e.id === primaryId);
+            const textControls = publicationCoverEditor.element('coverTextControls');
+            if (textControls) textControls.style.display = el?.type === 'text' ? 'contents' : 'none';
+            const containerAlign = publicationCoverEditor.element('coverContainerAlign');
+            if (containerAlign) containerAlign.style.display = el?.type === 'text' && el.container ? 'flex' : 'none';
             const setVal = (id, val) => {
                 const node = publicationCoverEditor.element(id);
                 if (node) node.value = val !== undefined && val !== null ? val : '';
             };
+            if (el?.type === 'text') {
+                setVal('coverInputAlign', ['center', 'right'].includes(el.align) ? el.align : 'left');
+                setVal('coverInputLeading', el.leading || '');
+                const leadingInput = publicationCoverEditor.element('coverInputLeading');
+                if (leadingInput) leadingInput.placeholder = `Auto (${+((el.font?.size || 16) * 1.2).toFixed(1)})`;
+            }
             if (!el) {
                 setVal('coverInputX', '');
                 setVal('coverInputY', '');
@@ -2579,6 +2596,11 @@
                     if (rng && rng.value != op) rng.value = op;
                 } else if (field === 'text') {
                     el.text = value;
+                } else if (field === 'align') {
+                    el.align = ['center', 'right'].includes(value) ? value : 'left';
+                } else if (field === 'leading') {
+                    const leading = parseFloat(value);
+                    el.leading = Number.isFinite(leading) && leading > 0 ? leading : null;
                 } else if (field === 'imagePath') {
                     el.imagePath = value;
                 } else if (field === 'color') {
@@ -2674,6 +2696,31 @@
                 }
             });
             if (publicationCoverEditor.state.background) renderCoverOverlay(publicationCoverEditor.state.background);
+            pushCoverHistory();
+            if (subField === 'size') syncCoverElementControls();
+        }
+
+        // Moves the selected text box horizontally to its Illustrator container; text alignment within the box is unchanged.
+        function alignCoverTextToContainer(position) {
+            const ids = Array.isArray(publicationCoverEditor.state.selectedIds) && publicationCoverEditor.state.selectedIds.length ?
+                publicationCoverEditor.state.selectedIds : [publicationCoverEditor.state.selectedId].filter(Boolean);
+            const targets = publicationCoverEditor.state.elements.filter(e => ids.includes(e.id) && e.type === 'text' && e.container);
+            if (!targets.length) return;
+            const editable = targets.filter(e => !e.locked);
+            if (!editable.length) {
+                alert('This element is locked. Unlock it to make changes.');
+                return;
+            }
+            pushCoverHistory();
+            editable.forEach(el => {
+                const box = el.container;
+                const width = Number(el.width) || 0;
+                el.x = position === 'left' ? box.x :
+                    position === 'right' ? box.x + box.width - width :
+                    box.x + (box.width - width) / 2;
+            });
+            if (publicationCoverEditor.state.background) renderCoverOverlay(publicationCoverEditor.state.background);
+            syncCoverElementControls();
             pushCoverHistory();
         }
 
@@ -4481,6 +4528,9 @@
             const fst = el.font?.style || 'normal';
             const fam = canonicalizeFontFamilyForSvg(el.font?.family || 'sans-serif');
             const align = ['center', 'right'].includes(el.align) ? el.align : 'left';
+            const leading = Number(el.leading) > 0 ? Number(el.leading) : null;
+            // Absolute leading shrinks proportionally with auto-fit; otherwise it is 1.2 x font size.
+            const lineHeightAt = size => leading ? leading * size / designSize : size * 1.2;
             if (!createCoverTextSvgElement.wrapContext) {
                 createCoverTextSvgElement.wrapContext = document.createElement('canvas').getContext('2d');
             }
@@ -4503,7 +4553,7 @@
                     }
                     wrapped.push(line);
                 }
-                return { wrapped, fits: !tooWide && (h <= 0 || wrapped.length * size * 1.2 <= h) };
+                return { wrapped, fits: !tooWide && (h <= 0 || size * 1.2 + (wrapped.length - 1) * lineHeightAt(size) <= h) };
             };
             let fs = designSize;
             let { wrapped: lines, fits } = wrapAt(fs);
@@ -4536,12 +4586,19 @@
                 attrs['data-autofit'] = '1';
                 attrs['data-font-size'] = designSize;
             }
+            if (leading) attrs['data-leading'] = leading;
+            if (el.container) {
+                attrs['data-container-x'] = el.container.x;
+                attrs['data-container-y'] = el.container.y;
+                attrs['data-container-width'] = el.container.width;
+                attrs['data-container-height'] = el.container.height;
+            }
             Object.entries(attrs).forEach(([name, value]) => text.setAttribute(name, value));
             lines.forEach((line, index) => {
                 const span = doc.createElementNS(svgNS, 'tspan');
                 span.setAttribute('x', anchorX);
                 // Element coordinates are the text-box origin, not the first baseline.
-                span.setAttribute('y', y + fs + index * fs * 1.2);
+                span.setAttribute('y', y + fs + index * lineHeightAt(fs));
                 span.textContent = line;
                 text.appendChild(span);
             });
@@ -5496,6 +5553,7 @@
             scalePolygon,
             updateCoverElementField,
             updateCoverElementFont,
+            alignCoverTextToContainer,
             updateFontWeightOptionsForFamily,
             maybeTintSvgImage,
             seedElementsFromSvg,

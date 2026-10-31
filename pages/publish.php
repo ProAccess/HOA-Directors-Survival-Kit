@@ -1082,6 +1082,7 @@
         scalePolygon,
         updateCoverElementField,
         updateCoverElementFont,
+        alignCoverTextToContainer,
         updateFontWeightOptionsForFamily,
         maybeTintSvgImage,
         seedElementsFromSvg,
@@ -11148,8 +11149,9 @@
                                                 </div>
                                             </div>
                                         </div>
+                                        <div id="coverTextControls" style="display:contents;">
                                         <hr style="margin:8px 0 6px;">
-                                        <div style="display:grid; grid-template-columns:2fr 1fr; gap:6px;">
+                                        <div style="display:grid; grid-template-columns:1.85fr 0.7fr 1.45fr; gap:6px;">
                                             <div>
                                                 <label style="display:block; font-weight:bold; margin-bottom:5px; font-size:0.8em;">Font Family</label>
                                                 <select id="coverInputFontFamily" class="form-control form-control-sm" onchange="HOACoverEditor.forElement(this).actions.updateCoverElementFont('family', this.value)"></select>
@@ -11159,8 +11161,12 @@
                                                 <label style="display:block; font-weight:bold; margin-bottom:5px; font-size:0.8em;">Font Size</label>
                                                 <input id="coverInputFontSize" type="number" class="form-control form-control-sm" onchange="HOACoverEditor.forElement(this).actions.updateCoverElementFont('size', this.value)">
                                             </div>
+                                            <div>
+                                                <label style="display:block; font-weight:bold; margin-bottom:5px; font-size:0.8em;" title="Distance between baselines of wrapped lines. Leave empty for automatic leading (1.2 &times; font size).">Leading</label>
+                                                <input id="coverInputLeading" type="number" min="0" step="0.1" class="form-control form-control-sm" placeholder="Auto" title="Distance between baselines of wrapped lines. Leave empty for automatic leading (1.2 &times; font size)." onchange="HOACoverEditor.forElement(this).actions.updateCoverElementField('leading', this.value)">
+                                            </div>
                                         </div>
-                                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+                                        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px;">
                                             <div>
                                                 <label style="display:block; font-weight:bold; margin-bottom:5px; font-size:0.8em;">Font Weight</label>
                                                 <select id="coverInputFontWeight" class="form-control form-control-sm" onchange="HOACoverEditor.forElement(this).actions.updateCoverElementFont('weight', this.value)">
@@ -11178,11 +11184,27 @@
                                                     <option value="oblique">oblique</option>
                                                 </select>
                                             </div>
+                                            <div>
+                                                <label style="display:block; font-weight:bold; margin-bottom:5px; font-size:0.8em;">Align</label>
+                                                <select id="coverInputAlign" class="form-control form-control-sm" onchange="HOACoverEditor.forElement(this).actions.updateCoverElementField('align', this.value)">
+                                                    <option value="left">left</option>
+                                                    <option value="center">center</option>
+                                                    <option value="right">right</option>
+                                                </select>
+                                            </div>
                                         </div>
                                         <div style="display:flex; gap:6px; flex-wrap:wrap;"></div>
                                         <div>
-                                            <label style="font-weight:600;">Text (read-only for defaults)</label>
+                                            <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
+                                                <label for="coverInputText" style="font-weight:600; margin:0;">Text (read-only for defaults)</label>
+                                                <div id="coverContainerAlign" role="group" aria-label="Align text box with its container" style="display:none; gap:2px;">
+                                                    <button type="button" class="btn btn-light btn-sm" style="padding:0 6px;" title="Align text box with its container's left edge" aria-label="Align text box with its container's left edge" onclick="HOACoverEditor.forElement(this).actions.alignCoverTextToContainer('left')"><i class="fas fa-caret-left" aria-hidden="true"></i></button>
+                                                    <button type="button" class="btn btn-light btn-sm" style="padding:0 6px;" title="Center text box on its container" aria-label="Center text box on its container" onclick="HOACoverEditor.forElement(this).actions.alignCoverTextToContainer('center')"><i class="fas fa-caret-down" aria-hidden="true"></i></button>
+                                                    <button type="button" class="btn btn-light btn-sm" style="padding:0 6px;" title="Align text box with its container's right edge" aria-label="Align text box with its container's right edge" onclick="HOACoverEditor.forElement(this).actions.alignCoverTextToContainer('right')"><i class="fas fa-caret-right" aria-hidden="true"></i></button>
+                                                </div>
+                                            </div>
                                             <textarea id="coverInputText" rows="2" class="form-control form-control-sm" onchange="HOACoverEditor.forElement(this).actions.updateCoverElementField('text', this.value)"></textarea>
+                                        </div>
                                         </div>
                                     </div>
                                 </div>

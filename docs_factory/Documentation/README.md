@@ -60,6 +60,13 @@ first baseline stays where Illustrator placed it. Alignment is inferred from the
 text's position in its container, and overlong values shrink to fit without
 changing the designed font size. Saved SVGs record these settings as text
 `data-*` attributes, so the container is not needed after the first import.
+Text attributes (font, Leading, Align, and the text itself) appear only when a
+text element is selected. Leading is the baseline-to-baseline distance; empty
+means automatic (1.2 × font size). Align positions lines within the text box.
+For container-linked text, the caret buttons beside the Text label move the box
+to the container's left edge, center, or right edge, so a box narrowed for
+wrapping can be re-centered over its panel. The container bounds are saved
+with the text.
 
 [`publish.php`](../../pages/publish.php) creates `publicationCoverEditor` and
 binds its actions to the existing single-cover function names for compatibility
