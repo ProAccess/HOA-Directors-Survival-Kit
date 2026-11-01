@@ -19539,13 +19539,6 @@ You can test various expressions:
                             return formatted;
                         };
 
-                        // Helper function to escape HTML
-                        const escapeHtml = (text) => {
-                                const notice = document.createElement('div');
-                            div.textContent = text;
-                            return div.innerHTML;
-                        };
-
                         // ==================================================================================
                         // 🎨 HTML ERROR MESSAGE FORMATTING - PRESENTATION LAYER ONLY
                         // ==================================================================================
@@ -23156,13 +23149,6 @@ You can test various expressions:
             console.log(`🎯 Added precise error indicator at position ${actualErrorPos} for token "${errorToken}"`);
         }
 
-        // Utility function to escape HTML
-        function escapeHtml(text) {
-            const div = document.createElement('div');
-            div.textContent = text;
-            return div.innerHTML;
-        }
-
         // Smart typographical quotes for tokens - elegant and never confusing
         function smartQuoteToken(token) {
             const escaped = escapeHtml(token);
@@ -24544,15 +24530,6 @@ You can test various expressions:
             previewWindow.document.write(resultHtml);
             previewWindow.document.close();
             previewWindow.focus();
-        }
-
-        /**
-         * Escape HTML for safe display
-         */
-        function escapeHtml(text) {
-            const div = document.createElement('div');
-            div.textContent = text;
-            return div.innerHTML;
         }
 
         // Make snippet evaluator available globally

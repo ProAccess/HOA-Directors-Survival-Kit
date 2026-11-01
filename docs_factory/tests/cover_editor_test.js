@@ -209,8 +209,12 @@ const integration = vm.createContext({
     updateAspectLockUI() {},
     handleCoverDeleteClick: (_event, id) => { integration.deletedId = id; }
 });
+const textEntryRule = actionSource.match(/const COVER_TEXT_ENTRY = [^;]+;/);
+assert.ok(textEntryRule, 'text-entry selector exists');
+vm.runInContext(textEntryRule[0].replace('const ', 'var '), integration);
 for (const name of ['resetCoverHistory', 'ensureCoverHistoryInitialized', 'captureCoverState',
-    'pushCoverHistory', 'restoreCoverState', 'undoCoverChange', 'redoCoverChange', 'handleCoverEditorKeydown']) {
+    'pushCoverHistory', 'restoreCoverState', 'undoCoverChange', 'redoCoverChange', 'isCoverTextEntry',
+    'handleCoverEditorKeydown']) {
     vm.runInContext(actionFunction(name), integration);
 }
 second.state.elements = [{ id: 'second-title', x: 1 }];
@@ -228,12 +232,23 @@ integration.handleCoverEditorKeydown(keyEvent('z'));
 assert.equal(second.state.elements[0].x, 1, 'existing keyboard adapter undoes within the bound editor');
 integration.handleCoverEditorKeydown(keyEvent('y'));
 assert.equal(second.state.elements[0].x, 2, 'existing keyboard adapter redoes');
-const input = { tagName: 'INPUT' };
+// Mock controls answer closest() the way the browser does for the text-entry selector.
+const input = { tagName: 'INPUT', type: 'text', closest: selector => selector === integration.COVER_TEXT_ENTRY ? input : null };
+const slider = { tagName: 'INPUT', type: 'range', closest: () => null };
 input.parentNode = secondRoot;
-secondRoot.contains = target => target === input || target === secondControl;
+slider.parentNode = secondRoot;
+secondRoot.contains = target => target === input || target === slider || target === secondControl;
 const textDelete = keyEvent('Delete', input);
 integration.handleCoverEditorKeydown(textDelete);
 assert.equal(textDelete.prevented, undefined, 'text editing retains its Delete key');
+const textUndo = keyEvent('z', input);
+integration.handleCoverEditorKeydown(textUndo);
+assert.equal(textUndo.prevented, undefined, 'text fields keep their own typing undo');
+const sliderUndo = keyEvent('z', slider);
+integration.handleCoverEditorKeydown(sliderUndo);
+assert.ok(sliderUndo.prevented && second.state.elements[0].x === 1, 'Cmd-Z on a slider undoes in the Cover Builder');
+integration.handleCoverEditorKeydown(keyEvent('y', slider));
+assert.equal(second.state.elements[0].x, 2, 'redo from a slider restores the change');
 integration.handleCoverEditorKeydown(keyEvent('Delete', { tagName: 'DIV' }));
 assert.equal(integration.deletedId, undefined, 'another dialog cannot delete this editor selection');
 integration.handleCoverEditorKeydown(keyEvent('Delete'));
@@ -288,6 +303,41 @@ for (const family of fontContext.COVER_FONT_FAMILIES) {
     assert.ok(actionSource.includes(`'${key}': [`), `${family} lists its installed weights`);
 }
 console.log('PASS cover font names, weights, web-font previews, and bundled server fonts');
+
+const nameContext = vm.createContext({ URL, window: { location: { origin: 'https://proaccess:8890' } } });
+['coverFileNameFromUrl', 'nextCoverCopyName'].forEach(name => vm.runInContext(publishFunction(name), nameContext));
+const publicationCoverUrl = 'https://proaccess:8890/docs_factory/utilities/file_functions.php?action=getFile&assn_ID=1' +
+    '&path=Directors_Binder_Spine_Art_Inserts%2Fcover%2FBinder%20spine%20front.svg';
+assert.equal(nameContext.coverFileNameFromUrl(publicationCoverUrl), 'Binder spine front.svg',
+    'publication-folder covers report their real file name, not file_functions.php');
+assert.equal(nameContext.coverFileNameFromUrl('https://proaccess:8890/docs_factory/publications/cover_templates/Binder%20spine%20front.svg'),
+    'Binder spine front.svg', 'library cover names are decoded');
+assert.equal(nameContext.nextCoverCopyName(nameContext.coverFileNameFromUrl(publicationCoverUrl)), 'Binder spine front copy 2.svg',
+    'a new copy is named after the real cover file');
+assert.ok(/existingBase = coverFileNameFromUrl\(existingUrl\)/.test(publishing) && /overwriteName = existingBase/.test(publishing),
+    'Save Cover shows and overwrites the real file name');
+console.log('PASS cover file names from publication-folder and library URLs');
+
+const cssContext = vm.createContext({});
+vm.runInContext(actionFunction('parseSvgClassRules'), cssContext);
+const illustratorCss = `
+  .st0 { stroke-dasharray: 8 4; }
+  .st0, .st1, .st6 { fill: none; }
+  .st0, .st1 { stroke: #b3b3b3; }
+  /* comment */
+  .st9, .st10 { font-family: OpenSans-Bold, 'Open Sans'; }
+  .st11 { fill: url(data:image/png;base64,AAA=); }
+  @font-face { font-family: Probe; }
+  text .st1 { fill: red; }`;
+const cssRules = cssContext.parseSvgClassRules({ querySelectorAll: () => [{ textContent: illustratorCss }] });
+assert.deepEqual(JSON.parse(JSON.stringify(cssRules.st0)), { 'stroke-dasharray': '8 4', fill: 'none', stroke: '#b3b3b3' },
+    'grouped selectors apply to every class and add to earlier rules');
+assert.equal(cssRules.st6.fill, 'none', 'the first and last classes in a group both receive the rule');
+assert.equal(cssRules.st1.fill, 'none', 'compound selectors do not override plain class rules');
+assert.equal(cssRules.st10['font-family'], "OpenSans-Bold, 'Open Sans'", 'values containing commas are kept whole');
+assert.equal(cssRules.st11.fill, 'url(data:image/png;base64,AAA=)', 'values containing colons are kept whole');
+assert.ok(!('@font-face' in cssRules), '@-rules are ignored');
+console.log('PASS Illustrator grouped CSS class rules');
 
 vm.runInContext(actionSource, context);
 const front = new Editor();

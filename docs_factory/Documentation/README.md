@@ -51,10 +51,27 @@ Field text pairs with its `-container` rectangle at import
 (`extractOverlayElements`). Container bounds become the text box, and
 `coverFieldKey()` maps numbered names such as `Subtitle-1`, or Illustrator's
 `data-name`, to their field. Typography is read from attributes or CSS classes.
+`parseSvgClassRules()` is the single class-rule parser for both importers. It
+handles Illustrator's grouped selectors (`.st0, .st1 { fill: none; }`), with later
+rules adding to earlier ones, and inline `style` overrides classes. Imported
+groups carry these styles inline, because the editor preview has no copy of
+the SVG's stylesheet.
+Illustrator exports no leading value; for Illustrator text (no `data-width`) with
+two or more lines, leading is read from the baseline spacing of the first two
+lines, scaled by the text transform. One-line placeholders keep automatic
+leading (`null`).
 Text rendering, wrapping, Align, Leading, and shrink-to-fit share one path,
 `createCoverTextSvgElement()`. Saved SVGs record the box, alignment,
-designed font size, leading, and container bounds as text `data-*`
-attributes, so containers are not needed after the first import.
+designed font size, leading, container bounds, and typed text (`data-text`) as
+text `data-*` attributes, so containers are not needed after the first import.
+The importer prefers `data-text` over the rendered lines, so typed line breaks
+reload while automatic wraps do not become hard breaks. Attribute line breaks
+survive only XML serialization (`&#10;`); serialize text elements with
+`XMLSerializer`, never `outerHTML`. `applyCoverTextFromDialog()` keeps a field's
+typed breaks while its words match the Publication Properties value. Return
+inserts a break in the Text box: the dialog's Enter suppression in `publish.php`
+exempts `coverInputText` but still stops propagation to the dialog's
+default-button handler.
 
 The author-facing rules—layer organization, naming, fields and variables,
 containers, fonts, colors, photos, page size, Illustrator export settings, and
@@ -99,6 +116,13 @@ are editor-owned, deduplicated, and released when the editor closes.
 The front instance binds to the actual Publication Properties dialog, rather than
 looking up the shared `modal_dialog` ID for cover controls. Its keyboard handler
 only handles events originating inside that dialog and leaves text inputs alone.
+Safari doesn't focus clicked buttons, rows, SVG, sliders, or checkboxes, and
+dropdowns and color wells lose focus once chosen. Without intervention, ⌘Z would
+target the page body, and Safari would perform Undo Close Tab. A pointerdown in
+the Cover Builder therefore focuses the builder itself (`tabindex="-1"`), and so
+does a `change` from a non-text control. Only text-entry controls
+(`COVER_TEXT_ENTRY`: text and number inputs, textareas, contenteditable) keep
+⌘Z for their own typing undo.
 Removing the dialog releases its listeners and cancels pending accent updates.
 Reopening resets the model before loading saved cover properties. Session guards
 discard obsolete asynchronous text/background updates after close, reset, or a

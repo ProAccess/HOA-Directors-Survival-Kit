@@ -9989,10 +9989,11 @@
                 if (dlgEl) {
                     publicationCoverEditor.bind(dlgEl);
                     publicationCoverEditor.listen(dlgEl, 'keydown', (evt) => {
-                        if (evt.key === 'Enter' && evt.target.id !== 'modal_specialDescription') {
-                            evt.preventDefault();
-                            evt.stopPropagation();
-                        }
+                        if (evt.key !== 'Enter' || evt.target.id === 'modal_specialDescription') return;
+                        // Cover text boxes (front and back) accept Return as a manual line break.
+                        const isCoverText = evt.target.id === 'coverInputText' || evt.target.dataset?.coverControl === 'coverInputText';
+                        if (!isCoverText) evt.preventDefault();
+                        evt.stopPropagation();
                     }, true);
                 }
 
@@ -10175,17 +10176,18 @@
             } else if (publicationCoverEditor.state.dirty) {
                 // Cover was modified — ask user: overwrite existing or save as new copy?
                 const existingUrl = publicationCoverEditor.currentTemplate || publicationCoverEditor.savedTemplate || '';
-                const existingBase = existingUrl.split('?')[0].split('/').pop().replace(/_/g, ' ') || 'cover.svg';
+                const existingBase = coverFileNameFromUrl(existingUrl);
                 const choice = await new Promise((resolve) => {
                     showDialog({
                         title: '💾 Save Cover',
                         dialogMsg: `
                             <div style="padding:10px 0;">
                                 <p style="margin-bottom:14px;">The cover has been modified. How would you like to save it?</p>
-                                <p style="font-size:0.85em; color:#555; margin-bottom:6px;">Current file: <strong>${existingBase}</strong></p>
+                                <p style="font-size:0.85em; color:#555; margin-bottom:6px;">Current file: <strong>${escapeHtml(existingBase)}</strong></p>
                             </div>`,
                         modal: true,
-                        width: '420px',
+                        // Wide enough for all three buttons on one row.
+                        width: 'min(640px, 95vw)',
                         buttons: [{
                                 text: 'Cancel — don\'t save cover',
                                 class: 'btn btn-light btn-sm',
@@ -10222,9 +10224,8 @@
                 });
 
                 if (choice === 'overwrite') {
-                    // Derive base filename from the existing URL, strip any prior "-edited" suffix
-                    const rawBase = existingUrl.split('?')[0].split('/').pop() || 'cover.svg';
-                    const overwriteName = rawBase; // keep same name when overwriting
+                    // Keep the existing file's real name (file_functions.php URLs carry it in their path parameter).
+                    const overwriteName = existingBase;
                     svgPersistResult = await persistCoverSvgIfNeeded(null, null, overwriteName, {
                         forceOverwrite: true,
                         saveMode: 'document'
@@ -13467,7 +13468,7 @@
             const stamp = `<!-- HOA-Kit cover edited ${new Date().toISOString()} elements=${elements.length} -->\n`;
             const mergedToSave = stamp + mergedSvg.replace(/^<\?xml[^>]*>\s*/i, '');
 
-            const baseName = (sourceUrl || publicationCoverEditor.currentTemplate || '').split('/').pop() || 'cover.svg';
+            const baseName = coverFileNameFromUrl(sourceUrl || publicationCoverEditor.currentTemplate || '');
             const outputName = outputNameOverride || nextCoverCopyName(baseName);
             const saveMode = options.saveMode || 'document';
             const publicationName = getLastPublicationSelection()?.publicationName || '';
@@ -13477,7 +13478,8 @@
             if (!forceOverwrite) {
                 const targetScope = options.targetScope || (getCoverRuntimeContext().isAuthorMode ? 'author' : 'user');
                 const exists = await coverTemplateNameExists(outputName, targetScope);
-                const currentBase = (publicationCoverEditor.currentTemplate || publicationCoverEditor.savedTemplate || '').split('?')[0].split('/').pop() || '';
+                const currentRef = publicationCoverEditor.currentTemplate || publicationCoverEditor.savedTemplate || '';
+                const currentBase = currentRef ? coverFileNameFromUrl(currentRef) : '';
                 const nameClashWithCurrent = currentBase && currentBase.toLowerCase() === outputName.toLowerCase();
                 const shouldPrompt = exists.found || nameClashWithCurrent;
                 if (window?.HOA_CONFIG?.debug) {
@@ -13819,8 +13821,9 @@
         if (!url) return 'cover.svg';
         try {
             const u = new URL(url, window.location.origin);
+            // file_functions.php URLs carry the file in their path parameter (already decoded).
             const pathParam = u.searchParams.get('path');
-            const candidate = (pathParam || u.pathname || '').split('/').pop();
+            const candidate = pathParam ? pathParam.split('/').pop() : decodeURIComponent((u.pathname || '').split('/').pop());
             if (candidate) return candidate;
         } catch (_e) {}
         return (url.split('?')[0] || '').split('/').pop() || 'cover.svg';

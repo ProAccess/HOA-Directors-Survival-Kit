@@ -91,12 +91,14 @@ Illustrator's area-type frames and guides are not included in an SVG export. To 
 2. Name it after its text field plus `-container`, for example `Subtitle-1-container`.
 3. Give it no fill and no stroke, and keep it directly inside `hoakit-overlays`. Lock it in Illustrator if that helps you avoid moving it.
 4. Position the placeholder text where the first line should begin.
+5. To carry your leading into the Cover Builder, type the placeholder as two lines (press Return between them) and set the leading you want. The SVG doesn't record leading for a single line, so the Cover Builder reads it from the spacing between the first two lines. The second line must contain at least one character, because Illustrator leaves empty lines out of the export. A single vertical bar (|) works well. The placeholder lines themselves are replaced.
 
 When the cover loads, the Cover Builder:
 
 * Keeps the first line where you placed it, wraps text to the container's width, and stops at the container's bottom edge.
 * Sets the alignment from your placement. Text placed flush against the container's left or right edge is left- or right-aligned; anything else is centered. To center a field, center its placeholder over the container in Illustrator.
-* Shrinks text that doesn't fit, never below 4 points. Shorter values return to the designed size.
+* Uses your leading from a two-line placeholder. A one-line placeholder uses automatic leading (1.2 × the font size), which you can change in the **Leading** field.
+* Shrinks text that doesn't fit, never below 4 points, reducing the leading in proportion. Shorter values return to the designed size.
 
 The container's position is saved with the text, so the alignment buttons described below continue to work after the cover is saved and reopened.
 
@@ -168,7 +170,7 @@ Change Photo swaps the image while keeping the frame. Embed images in the SVG (s
    * My Templates: docs_factory/authorfiles/[author_ID]/cover_templates/
    * The template's own cover folder: docs_factory/authorfiles/[author_ID]/templates/[Template_Name]/cover/
 
-**After re-exporting a design**, publications that already saved a cover continue to use their saved copy. To pick up your changes, click **Select Cover**, choose the updated file again, and click **Save Publication Properties**.
+**After re-exporting a design**, the Cover Builder doesn't reload it automatically, even if Publication Properties is open. Publications that already saved a cover also continue to use their saved copy. To pick up your changes, click **Select Cover**, choose the updated file again, and click **Save Publication Properties**. Selecting a template always imports it fresh.
 
 ## Using the Cover Builder
 
@@ -179,7 +181,7 @@ Change Photo swaps the image while keeping the frame. Embed images in the SVG (s
   * **Font Family**, **Font Size**, **Font Weight**, and **Font Style** set the typeface.
   * **Leading** is the distance between lines. Leave it empty for automatic leading (1.2 × the font size).
   * **Align** positions lines within the text box: left, center, or right.
-  * **Text** shows the content. For Title, Subtitle, Date, and Byline, change the wording in Publication Properties; the Cover Builder fills it in.
+  * **Text** shows the content. For Title, Subtitle, Date, and Byline, change the wording in Publication Properties; the Cover Builder fills it in. To fix an awkward line break, press Return in the Text box where a line should end. Your breaks are kept, and saved with the cover, until the field's wording changes in Publication Properties.
 * **Container alignment buttons.** For a text field with a container, three buttons beside the Text label move the text box to the container's left edge, center, or right edge. To change where lines break, narrow the field's **Width**, then click the center button to re-center the box over its container.
 * **Keyboard.** Undo with ⌘Z (Ctrl+Z on Windows). Redo with ⇧⌘Z or ⌘Y (Ctrl+Y). Delete or Backspace removes the selected element.
 * **Saving.** Click **Save Publication Properties** to save the cover. Confirm that the status line in the Cover section shows your file.

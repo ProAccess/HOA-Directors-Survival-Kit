@@ -16,11 +16,65 @@
             return (name || '').toString().trim().toLowerCase().replace(/[-_ ]?\d+$/, '');
         }
 
+        // Controls with their own typing and native undo; sliders, color wells, checkboxes, and dropdowns have none.
+        const COVER_TEXT_ENTRY = 'textarea, [contenteditable="true"], input:not([type="range"]):not([type="color"])' +
+            ':not([type="checkbox"]):not([type="radio"]):not([type="button"])';
+
+        function isCoverTextEntry(node) {
+            return !!node?.closest?.(COVER_TEXT_ENTRY);
+        }
+
+        // Class rules from an SVG's <style> blocks, keyed by class name. Handles Illustrator's grouped selectors
+        // (".st0, .st1 { fill: none; }"); later rules win and add to earlier ones, as in CSS. Only plain class
+        // selectors are applied; @-rules and compound selectors are ignored.
+        function parseSvgClassRules(svgDoc) {
+            const map = {};
+            Array.from(svgDoc?.querySelectorAll?.('style') || []).forEach(styleNode => {
+                const css = (styleNode.textContent || '').replace(/\/\*[\s\S]*?\*\//g, '');
+                const rule = /([^{}]+)\{([^}]*)\}/g;
+                let m;
+                while ((m = rule.exec(css)) !== null) {
+                    const props = {};
+                    // Split declarations on semicolons outside parentheses and quotes (data: URLs contain them).
+                    const declarations = [];
+                    let current = '', depth = 0, quote = '';
+                    for (const ch of m[2]) {
+                        if (quote) {
+                            if (ch === quote) quote = '';
+                        } else if (ch === '"' || ch === "'") {
+                            quote = ch;
+                        } else if (ch === '(') {
+                            depth++;
+                        } else if (ch === ')') {
+                            depth = Math.max(0, depth - 1);
+                        } else if (ch === ';' && depth === 0) {
+                            declarations.push(current);
+                            current = '';
+                            continue;
+                        }
+                        current += ch;
+                    }
+                    declarations.push(current);
+                    declarations.forEach(declaration => {
+                        const at = declaration.indexOf(':');
+                        if (at < 0) return;
+                        const key = declaration.slice(0, at).trim().toLowerCase();
+                        const value = declaration.slice(at + 1).trim();
+                        if (key && value) props[key] = value;
+                    });
+                    m[1].split(',').forEach(selector => {
+                        const cls = selector.trim().match(/^\.([A-Za-z0-9_-]+)$/);
+                        if (cls) map[cls[1]] = Object.assign(map[cls[1]] || {}, props);
+                    });
+                }
+            });
+            return map;
+        }
+
         function handleCoverEditorKeydown(evt) {
             if (!publicationCoverEditor.root?.contains(evt.target)) return;
             if (HOACoverEditor.forElement(evt.target) !== publicationCoverEditor) return;
-            const tag = (evt.target && evt.target.tagName || '').toLowerCase();
-            if (tag === 'input' || tag === 'textarea' || tag === 'select' || evt.target?.isContentEditable) return;
+            if (isCoverTextEntry(evt.target)) return;
             const keyRaw = (evt.key || evt.code || evt.keyCode || '').toString();
             const key = keyRaw.toLowerCase();
             const keyCode = evt.keyCode;
@@ -108,6 +162,33 @@
             const dlg = publicationCoverEditor.root;
             if (!dlg) return;
             publicationCoverEditor.listen(window, 'keydown', handleCoverEditorKeydown, true);
+            // Safari doesn't focus clicked buttons, rows, or SVG, so shortcuts would target the page body and
+            // Safari would treat Cmd-Z as Undo Close Tab. Clicking in the Cover Builder keeps focus inside it.
+            const builder = publicationCoverEditor.element('modal_coverBuilder');
+            if (!builder) return;
+            if (!builder.hasAttribute('tabindex')) builder.setAttribute('tabindex', '-1');
+            builder.style.outline = 'none';
+            publicationCoverEditor.listen(builder, 'pointerdown', focusCoverBuilderAfterClick, true);
+            publicationCoverEditor.listen(builder, 'change', focusCoverBuilderAfterChange, true);
+        }
+
+        function focusCoverBuilderSoon() {
+            // After the browser's own focus handling; clicked rows and buttons are re-rendered and would lose focus.
+            // Callers only invoke this for non-text controls, so focus left in an earlier text field is stale.
+            setTimeout(() => {
+                const builder = publicationCoverEditor.element('modal_coverBuilder');
+                if (builder?.isConnected) builder.focus({ preventScroll: true });
+            }, 0);
+        }
+
+        function focusCoverBuilderAfterClick(evt) {
+            // Dropdowns and color wells keep focus while their pickers are open; their change event refocuses.
+            if (isCoverTextEntry(evt.target) || evt.target?.closest?.('select, input[type="color"]')) return;
+            focusCoverBuilderSoon();
+        }
+
+        function focusCoverBuilderAfterChange(evt) {
+            if (!isCoverTextEntry(evt.target)) focusCoverBuilderSoon();
         }
 
         function extractOverlayElements(svgDoc, context = 'default') {
@@ -147,45 +228,25 @@
                 return Number.isFinite(n) ? n : d;
             };
             // Build class style map from <style> blocks so stroke widths/colors on lines survive round-trip
-            const classStyles = (() => {
-                const map = {};
-                const styles = Array.from(svgDoc.querySelectorAll('style'));
-                const parseBlock = (txt) => {
-                    // capture .class { ... } blocks and also stroke/width/linecap defaults
-                    const re = /\.([a-zA-Z0-9_-]+)\s*\{([^}]+)\}/g;
-                    let m;
-                    while ((m = re.exec(txt)) !== null) {
-                        const cls = m[1];
-                        const body = m[2];
-                        const props = {};
-                        body.split(';').forEach(p => {
-                            const [k, v] = p.split(':').map(x => x && x.trim());
-                            if (!k || !v) return;
-                            props[k.toLowerCase()] = v;
-                        });
-                        map[cls] = props;
-                    }
-                };
-                styles.forEach(s => parseBlock(s.textContent || ''));
-                return map;
-            })();
+            const classStyles = parseSvgClassRules(svgDoc);
 
             const styleMap = (node) => {
                 const out = {};
-                // inline styles
-                const inline = (node.getAttribute && node.getAttribute('style')) || '';
-                if (inline) {
-                    inline.split(';').map(p => p.trim()).filter(Boolean).forEach(kv => {
-                        const [k, v] = kv.split(':').map(x => x && x.trim());
-                        if (k && v) out[k.toLowerCase()] = v;
-                    });
-                }
-                // class styles
+                // Class rules first; an inline style attribute overrides them, as in CSS.
                 const clsList = ((node.getAttribute && node.getAttribute('class')) || '').split(/\s+/).filter(Boolean);
                 clsList.forEach(c => {
                     const props = classStyles[c];
                     if (props) Object.assign(out, props);
                 });
+                const inline = (node.getAttribute && node.getAttribute('style')) || '';
+                if (inline) {
+                    inline.split(';').map(p => p.trim()).filter(Boolean).forEach(kv => {
+                        const at = kv.indexOf(':');
+                        const k = at < 0 ? '' : kv.slice(0, at).trim();
+                        const v = at < 0 ? '' : kv.slice(at + 1).trim();
+                        if (k && v) out[k.toLowerCase()] = v;
+                    });
+                }
                 return out;
             };
             const pickOpacity = (node) => {
@@ -260,11 +321,11 @@
                 const h = bbox ? bbox.height : toNum(node.getAttribute('height'), 0);
 
                 if (tag === 'text') {
-                    // Read tspan children individually and join with newlines so
-                    // word-wrapped lines round-trip correctly (node.textContent would
-                    // concatenate them without any separator).
+                    // Cover Builder exports keep the typed text in data-text. Otherwise read tspan children
+                    // individually and join with newlines (node.textContent would run lines together).
                     const tspans = Array.from(node.querySelectorAll('tspan'));
-                    const textContent = tspans.length ?
+                    const savedText = node.getAttribute('data-text');
+                    const textContent = savedText !== null ? savedText.trim() : tspans.length ?
                         tspans.map(ts => ts.textContent || '').join('\n').trim() :
                         (node.textContent || '').trim();
                     // Attributes come from Cover Builder exports; Illustrator exports put these in CSS classes.
@@ -280,6 +341,16 @@
                     let align = node.getAttribute('data-align') || '';
                     let autoFit = node.getAttribute('data-autofit') === '1';
                     const savedLeading = toNum(node.getAttribute('data-leading'), 0);
+                    let leading = savedLeading > 0 ? savedLeading : null;
+                    // Illustrator writes no leading value; a multi-line placeholder reveals it as baseline spacing.
+                    // Cover Builder exports (data-width) record leading explicitly, so automatic stays automatic.
+                    if (!leading && !node.hasAttribute('data-width') && tspans.length > 1) {
+                        const y0 = toNum(tspans[0].getAttribute('y'), NaN);
+                        const y1 = toNum(tspans[1].getAttribute('y'), NaN);
+                        const gap = Number.isFinite(y0) && Number.isFinite(y1) ? y1 - y0 : toNum(tspans[1].getAttribute('dy'), NaN);
+                        const scaleY = Math.abs(node.transform?.baseVal?.consolidate?.()?.matrix?.d || 1);
+                        if (Number.isFinite(gap) && gap > 0) leading = +(gap * scaleY).toFixed(2);
+                    }
                     const savedContainer = ['x', 'y', 'width', 'height'].map(k => toNum(node.getAttribute(`data-container-${k}`), NaN));
                     let container = savedContainer.every(Number.isFinite) && savedContainer[2] > 0 ?
                         { x: savedContainer[0], y: savedContainer[1], width: savedContainer[2], height: savedContainer[3] } : null;
@@ -335,7 +406,7 @@
                         },
                         align: align || 'left',
                         autoFit,
-                        leading: savedLeading > 0 ? savedLeading : null,
+                        leading,
                         container,
                         field: coverFieldKey(node.getAttribute('data-name') || idRaw),
                         text: textContent,
@@ -678,7 +749,9 @@
                 const key = el.field || coverFieldKey(el.displayId || el.id);
                 const mapped = map[key];
                 if (mapped) {
-                    el.text = mapped;
+                    // Line breaks typed into the Text box survive while the wording still matches the value.
+                    const words = text => (text || '').replace(/\s+/g, ' ').trim();
+                    if (words(el.text) !== words(mapped)) el.text = mapped;
                     return;
                 }
                 if (map.byline && placeholderMatch(el.text, 'byline')) {
@@ -803,8 +876,10 @@
 
             if (isSvg) {
                 try {
+                    // Revalidate so a design re-exported while the dialog is open is never read from the HTTP cache.
                     const resp = await fetch(url, {
-                        credentials: 'same-origin'
+                        credentials: 'same-origin',
+                        cache: 'no-cache'
                     });
                     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
                     const text = await resp.text();
@@ -2919,38 +2994,21 @@
                 if (['rect', 'ellipse', 'polygon', 'path', 'line'].includes(t)) return 'shape';
                 return null;
             };
-            // Minimal CSS parser for class styles in <style> blocks
-            const styleMap = (() => {
-                const map = {};
-                const styles = Array.from(svgDoc.querySelectorAll('style'));
-                const parseBlock = (txt) => {
-                    const re = /\.([a-zA-Z0-9_-]+)\s*\{([^}]+)\}/g;
-                    let m;
-                    while ((m = re.exec(txt)) !== null) {
-                        const cls = m[1];
-                        const body = m[2];
-                        const props = {};
-                        body.split(';').forEach(p => {
-                            const [k, v] = p.split(':').map(s => s && s.trim());
-                            if (!k || !v) return;
-                            const key = k.toLowerCase();
-                            if (key === 'fill') props.fill = v;
-                            if (key === 'opacity') props.opacity = parseFloat(v);
-                            if (key === 'fill-opacity') props.fillOpacity = parseFloat(v);
-                            if (key === 'stroke') props.stroke = v;
-                            if (key === 'stroke-width') props.strokeWidth = parseFloat(v);
-                            if (key === 'stroke-miterlimit') props.strokeMiterlimit = parseFloat(v);
-                            if (key === 'font-size') props.fontSize = parseFloat(v);
-                            if (key === 'font-family') props.fontFamily = v.replace(/['"]/g, '');
-                            if (key === 'font-style') props.fontStyle = v;
-                            if (key === 'font-weight') props.fontWeight = v;
-                        });
-                        map[cls] = props;
-                    }
-                };
-                styles.forEach(s => parseBlock(s.textContent || ''));
-                return map;
-            })();
+            // Class styles from <style> blocks, reduced to the properties seeding uses
+            const styleMap = Object.fromEntries(Object.entries(parseSvgClassRules(svgDoc)).map(([cls, css]) => {
+                const props = {};
+                if (css.fill) props.fill = css.fill;
+                if (css.opacity) props.opacity = parseFloat(css.opacity);
+                if (css['fill-opacity']) props.fillOpacity = parseFloat(css['fill-opacity']);
+                if (css.stroke) props.stroke = css.stroke;
+                if (css['stroke-width']) props.strokeWidth = parseFloat(css['stroke-width']);
+                if (css['stroke-miterlimit']) props.strokeMiterlimit = parseFloat(css['stroke-miterlimit']);
+                if (css['font-size']) props.fontSize = parseFloat(css['font-size']);
+                if (css['font-family']) props.fontFamily = css['font-family'].replace(/['"]/g, '');
+                if (css['font-style']) props.fontStyle = css['font-style'];
+                if (css['font-weight']) props.fontWeight = css['font-weight'];
+                return [cls, props];
+            }));
             const classStyle = (node) => {
                 const cls = (node.getAttribute('class') || '').split(/\s+/).filter(Boolean);
                 return cls.reduce((acc, c) => Object.assign(acc, styleMap[c] || {}), {});
@@ -4625,6 +4683,8 @@
                 attrs['data-font-size'] = designSize;
             }
             if (leading) attrs['data-leading'] = leading;
+            // The typed text, so manual line breaks reload without turning automatic wraps into hard breaks.
+            attrs['data-text'] = (el.text || '').toString();
             if (el.container) {
                 attrs['data-container-x'] = el.container.x;
                 attrs['data-container-y'] = el.container.y;
@@ -4658,10 +4718,11 @@
                 const opacity = el.opacity !== undefined ? el.opacity : 1;
                 const elId = esc(el.displayId || el.id || '');
                 const elZ = el.z != null ? el.z : 0;
+                // XML serialization escapes line breaks in attributes (data-text); outerHTML would not.
                 if (el.type === 'group' && el.groupSvg) {
-                    parts.push(createCoverGroupSvgElement(el).outerHTML);
+                    parts.push(new XMLSerializer().serializeToString(createCoverGroupSvgElement(el)));
                 } else if (el.type === 'text') {
-                    parts.push(createCoverTextSvgElement(el).outerHTML);
+                    parts.push(new XMLSerializer().serializeToString(createCoverTextSvgElement(el)));
                 } else if (el.type === 'image' && el.imagePath) {
                     parts.push(`<image id="${elId}" data-z="${elZ}" href="${esc(el.imagePath)}" x="${x}" y="${y}"${w ? ` width="${w}"` : ''}${h ? ` height="${h}"` : ''} opacity="${opacity}" />`);
                 } else if (el.type === 'shape') {

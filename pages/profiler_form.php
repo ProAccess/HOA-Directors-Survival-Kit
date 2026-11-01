@@ -8417,7 +8417,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             return result;
         }
 
-        // Helper function to escape HTML in notification (defined first so it's available)
+        // Shared HTML escaping for every page this entry point loads (edit.php, publish.php, ...); define it only here.
         function escapeHtml(text) {
             const div = document.createElement('div');
             div.textContent = text;

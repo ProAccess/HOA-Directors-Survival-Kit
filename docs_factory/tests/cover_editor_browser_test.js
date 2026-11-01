@@ -61,6 +61,48 @@ async function runCoverEditorInstanceTests() {
             key: 'z', metaKey: true, ctrlKey: true, shiftKey: true, bubbles: true
         }));
         check(front.state.elements[0].x === 45, 'Front redo must restore front edit');
+        // Safari leaves focus on the page body after clicking rows or buttons; Cmd-Z there would reopen a closed tab.
+        document.activeElement?.blur?.();
+        front.element('coverElementTree').querySelector('.cover-tree-row')
+            .dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true }));
+        await new Promise(resolve => setTimeout(resolve, 0));
+        check(document.activeElement === front.element('modal_coverBuilder'),
+            'Clicking in the Cover Builder keeps keyboard focus inside it');
+        const clickUndo = new KeyboardEvent('keydown', { key: 'z', metaKey: true, ctrlKey: true, bubbles: true, cancelable: true });
+        document.activeElement.dispatchEvent(clickUndo);
+        check(clickUndo.defaultPrevented && front.state.elements[0].x === 30,
+            'Cmd-Z after a click undoes in the Cover Builder instead of reaching the browser');
+        document.activeElement.dispatchEvent(new KeyboardEvent('keydown', {
+            key: 'z', metaKey: true, ctrlKey: true, shiftKey: true, bubbles: true, cancelable: true
+        }));
+        check(front.state.elements[0].x === 45, 'Shift-Cmd-Z after a click redoes in the Cover Builder');
+        const xInput = front.element('coverInputX');
+        xInput.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true }));
+        xInput.focus();
+        await new Promise(resolve => setTimeout(resolve, 0));
+        check(document.activeElement === xInput, 'Clicking a field leaves focus in the field for typing');
+        const opacitySlider = front.element('coverInputOpacity');
+        opacitySlider.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true }));
+        await new Promise(resolve => setTimeout(resolve, 0));
+        check(document.activeElement === front.element('modal_coverBuilder'),
+            'Using a slider leaves keyboard focus in the Cover Builder');
+        const sliderUndo = new KeyboardEvent('keydown', { key: 'z', metaKey: true, ctrlKey: true, bubbles: true, cancelable: true });
+        opacitySlider.dispatchEvent(sliderUndo);
+        check(sliderUndo.defaultPrevented && front.state.elements[0].x === 30,
+            'Cmd-Z from a focused slider undoes in the Cover Builder');
+        opacitySlider.dispatchEvent(new KeyboardEvent('keydown', {
+            key: 'z', metaKey: true, ctrlKey: true, shiftKey: true, bubbles: true, cancelable: true
+        }));
+        check(front.state.elements[0].x === 45, 'Shift-Cmd-Z from a slider redoes');
+        const familySelect = front.element('coverInputFontFamily');
+        familySelect.focus();
+        familySelect.dispatchEvent(new Event('change', { bubbles: true }));
+        await new Promise(resolve => setTimeout(resolve, 0));
+        check(document.activeElement === front.element('modal_coverBuilder'),
+            'Choosing from a dropdown returns keyboard focus to the Cover Builder');
+        const textUndo = new KeyboardEvent('keydown', { key: 'z', metaKey: true, ctrlKey: true, bubbles: true, cancelable: true });
+        xInput.dispatchEvent(textUndo);
+        check(!textUndo.defaultPrevented, 'Cmd-Z in a number field is left for its own typing undo');
         back.root.querySelector('[aria-label="Zoom in"]').click();
         check(back.element('coverPreviewZoomLabel').textContent === '110%', 'Back zoom button must use back state');
         check(front.element('coverPreviewZoomLabel').textContent === '100%', 'Back zoom must not change front');
@@ -131,6 +173,17 @@ async function runCoverEditorInstanceTests() {
         groupPreview.innerHTML = front.actions.buildOverlaySvgString(front.state.elements);
         check(groupPreview.querySelector('#Lettering')?.getAttribute('opacity') === '0',
             'Group visibility survives SVG serialization');
+        const groupedCssDoc = new DOMParser().parseFromString(
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><style>.st0 { stroke-width: 2px; }' +
+            ' .st0, .st1 { fill: none; } .st0, .st1 { stroke: #b3b3b3; }</style><g id="hoakit-overlays"><g id="Guides">' +
+            '<rect class="st0" width="50" height="50"/><rect class="st1" style="fill:#0000ff" x="60" width="10" height="10"/>' +
+            '</g></g></svg>', 'image/svg+xml');
+        const guides = front.actions.extractOverlayElements(groupedCssDoc, 'grouped-css')[0];
+        const guideShapes = new DOMParser().parseFromString(guides.groupSvg, 'image/svg+xml').querySelectorAll('rect');
+        check(guideShapes[0].style.fill === 'none' && guideShapes[0].style.stroke === 'rgb(179, 179, 179)' &&
+            guideShapes[0].style.strokeWidth === '2px',
+            "Illustrator's grouped CSS rules reach every class in imported artwork");
+        check(guideShapes[1].style.fill === 'rgb(0, 0, 255)', 'An inline style still overrides its class rules');
         const subtitleInput = document.getElementById('modal_yamlSubtitle');
         const originalSubtitle = subtitleInput.value;
         const groupedText = '<g xmlns="http://www.w3.org/2000/svg"><text transform="translate(20 30)">' +
@@ -174,10 +227,23 @@ async function runCoverEditorInstanceTests() {
             check(imported.find(el => el.id === 'panel').z < Math.min(...imported.filter(el => el.type === 'text').map(el => el.z)),
                 'Re-rendering the list keeps global-template text above the panel it sits on');
             const fields = imported.filter(el => el.type === 'text');
+            const leadingDoc = new DOMParser().parseFromString(
+                '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612.5 792.2"><g id="hoakit-overlays">' +
+                '<rect id="Title-container" x="50" y="50" width="200" height="100" fill="none"/>' +
+                '<text id="Title" font-size="16" transform="translate(150 66)"><tspan x="-30" y="0">Title</tspan>' +
+                '<tspan x="-30" y="22.5">Title</tspan></text></g></svg>', 'image/svg+xml');
+            const ledTitle = front.actions.extractOverlayElements(leadingDoc, 'illustrator-leading')[0];
+            check(ledTitle.leading === 22.5, 'Leading is read from a multi-line Illustrator placeholder');
+            check(fields.every(el => el.leading === null), 'A one-line placeholder keeps automatic leading');
+            const autoSaved = new DOMParser().parseFromString('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612.5 792.2">' +
+                front.actions.buildOverlaySvgString([{ ...ledTitle, leading: null, text: 'One two three four five six seven eight nine ten' }]) +
+                '</svg>', 'image/svg+xml');
+            const reloadedAuto = front.actions.extractOverlayElements(autoSaved, 'auto-leading-round-trip')[0];
+            check(reloadedAuto.leading === null, 'Saved automatic leading reloads as automatic');
             check(fields.every(el => el.color === '#ffffff' && el.font.size === 16 && el.font.weight === '700' &&
                 el.font.family === 'Open Sans'), 'Typeface, color, size, and weight come from Illustrator CSS classes');
             const left = fields.find(el => el.displayId === 'Subtitle-1');
-            check(left.x === 58.1 && Math.abs(left.width - 173.6) < 0.01 && left.align === 'center' && left.autoFit,
+            check(Math.abs(left.x - 58.1) < 0.01 && Math.abs(left.width - 173.6) < 0.01 && left.align === 'center' && left.autoFit,
                 'Container bounds define the text box, and centered placement is inferred');
             check(Math.abs(left.y + left.font.size - 644.2) < 0.01 && Math.abs(left.y + left.height - 779.7) < 0.01,
                 'The first baseline stays where Illustrator placed it and the box ends at the container bottom');
@@ -231,11 +297,31 @@ async function runCoverEditorInstanceTests() {
             front.actions.updateCoverElementField('align', 'right');
             svgRoot.innerHTML = front.actions.buildOverlaySvgString([subtitle()]);
             const ledSpans = Array.from(svgRoot.querySelectorAll('tspan'));
-            check(ledSpans.length > 1 && Math.abs(ledSpans[1].getAttribute('y') - ledSpans[0].getAttribute('y') - 24) < 0.01 &&
+            // Auto-fit may shrink the text; leading shrinks in proportion to the designed size.
+            const ledSize = Number(svgRoot.querySelector('text').getAttribute('font-size'));
+            check(ledSpans.length > 1 && Math.abs(ledSpans[1].getAttribute('y') - ledSpans[0].getAttribute('y') - 24 * ledSize / 16) < 0.01 &&
                 svgRoot.querySelector('text').getAttribute('text-anchor') === 'end' &&
                 Math.abs(Number(ledSpans[0].getAttribute('x')) - (58.1 + 100)) < 0.01,
                 'Leading sets line spacing and Align positions lines within the box');
             front.actions.updateCoverElementField('leading', '');
+            const breakText = 'Governing Documents\nand Guidance for Operating Redwood Acres';
+            subtitleInput.value = 'Governing Documents and Guidance for Operating Redwood Acres';
+            // Wide enough that without the typed break, the first line would continue past "Documents".
+            front.actions.updateCoverElementField('width', '400');
+            front.actions.updateCoverElementField('text', breakText);
+            await front.actions.applyCoverTextFromDialog();
+            check(subtitle().text === breakText, 'A typed line break survives while the wording matches the field value');
+            svgRoot.innerHTML = front.actions.buildOverlaySvgString([subtitle()]);
+            check(svgRoot.querySelector('tspan').textContent === 'Governing Documents',
+                'A typed line break ends the line where it was typed');
+            const breakDoc = new DOMParser().parseFromString('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612.5 792.2">' +
+                front.actions.buildOverlaySvgString([subtitle()]) + '</svg>', 'image/svg+xml');
+            check(svgRoot.querySelectorAll('tspan').length > 1 &&
+                front.actions.extractOverlayElements(breakDoc, 'typed-break-round-trip')[0].text === breakText,
+                'Saved covers reload typed line breaks without turning automatic wraps into hard breaks');
+            subtitleInput.value = 'A New Subtitle';
+            await front.actions.applyCoverTextFromDialog();
+            check(subtitle().text === 'A New Subtitle', 'Changing the field value replaces the typed text');
             check(subtitle().leading === null, 'Clearing Leading restores automatic leading');
         } finally {
             subtitleInput.value = originalSubtitle;
