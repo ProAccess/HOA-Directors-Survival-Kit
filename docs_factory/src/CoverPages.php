@@ -14,6 +14,10 @@ final class CoverPages
             str_contains($section, 'cover_back_enabled'))) return null;
         $metadata = [];
         foreach ($sections as $section) {
+            // Companion YAML files are saved as delimited blocks (---, then a closing --- or ...).
+            // The closing marker would otherwise start a second YAML document, which the parser rejects.
+            $section = preg_replace('/\A(?:\xEF\xBB\xBF)?---[ \t]*\r?\n/', '', $section, 1);
+            $section = preg_replace('/\r?\n(?:---|\.\.\.)[ \t]*\s*\z/', "\n", $section, 1);
             try {
                 $parsed = Yaml::parse($section, Yaml::PARSE_CUSTOM_TAGS);
             } catch (ParseException $error) {

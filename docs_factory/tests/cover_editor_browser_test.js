@@ -17,6 +17,14 @@ async function runCoverEditorInstanceTests() {
             const root = document.createElement('section');
             root.style.cssText = 'width:48%;min-width:400px;';
             root.append(source.cloneNode(true));
+            // Dialogs opened before the case buttons existed lack them; add the same controls to the test copy.
+            if (!root.querySelector('#coverTextCase')) {
+                const caseGroup = document.createElement('div');
+                caseGroup.id = 'coverTextCase';
+                caseGroup.innerHTML = ['capital', 'upper'].map(textCase =>
+                    `<button type="button" data-text-case="${textCase}" aria-pressed="false"></button>`).join('');
+                root.appendChild(caseGroup);
+            }
             fixture.append(root);
             const editor = new HOACoverEditor();
             editor.actions = HOACreateCoverEditorActions(editor);
@@ -100,9 +108,27 @@ async function runCoverEditorInstanceTests() {
         await new Promise(resolve => setTimeout(resolve, 0));
         check(document.activeElement === front.element('modal_coverBuilder'),
             'Choosing from a dropdown returns keyboard focus to the Cover Builder');
-        const textUndo = new KeyboardEvent('keydown', { key: 'z', metaKey: true, ctrlKey: true, bubbles: true, cancelable: true });
-        xInput.dispatchEvent(textUndo);
-        check(!textUndo.defaultPrevented, 'Cmd-Z in a number field is left for its own typing undo');
+        const heightInput = front.element('coverInputH');
+        heightInput.focus();
+        const heightBefore = front.state.elements[0].height;
+        heightInput.value = String(heightBefore + 20);
+        heightInput.dispatchEvent(new Event('input', { bubbles: true }));
+        const typingUndo = new KeyboardEvent('keydown', { key: 'z', metaKey: true, ctrlKey: true, bubbles: true, cancelable: true });
+        heightInput.dispatchEvent(typingUndo);
+        check(!typingUndo.defaultPrevented, 'Cmd-Z while typing in a field is left for the field to undo');
+        heightInput.dispatchEvent(new Event('change', { bubbles: true }));
+        await new Promise(resolve => setTimeout(resolve, 0));
+        check(front.state.elements[0].height === heightBefore + 20, 'Applying a field changes the design');
+        const appliedUndo = new KeyboardEvent('keydown', { key: 'z', metaKey: true, ctrlKey: true, bubbles: true, cancelable: true });
+        heightInput.dispatchEvent(appliedUndo);
+        check(appliedUndo.defaultPrevented && front.state.elements[0].height === heightBefore &&
+            Number(heightInput.value) === heightBefore,
+            'Cmd-Z in a field after its change undoes the design instead of reaching Safari');
+        heightInput.dispatchEvent(new KeyboardEvent('keydown', {
+            key: 'z', metaKey: true, ctrlKey: true, shiftKey: true, bubbles: true, cancelable: true
+        }));
+        check(front.state.elements[0].height === heightBefore + 20, 'Shift-Cmd-Z in a field redoes the design');
+        heightInput.blur();
         back.root.querySelector('[aria-label="Zoom in"]').click();
         check(back.element('coverPreviewZoomLabel').textContent === '110%', 'Back zoom button must use back state');
         check(front.element('coverPreviewZoomLabel').textContent === '100%', 'Back zoom must not change front');
@@ -322,6 +348,37 @@ async function runCoverEditorInstanceTests() {
             subtitleInput.value = 'A New Subtitle';
             await front.actions.applyCoverTextFromDialog();
             check(subtitle().text === 'A New Subtitle', 'Changing the field value replaces the typed text');
+            subtitleInput.value = 'the HOA board\u2019s guide to well-run meetings';
+            await front.actions.applyCoverTextFromDialog();
+            const caseButtons = front.element('coverTextCase');
+            front.actions.setCoverTextCase('upper');
+            svgRoot.innerHTML = front.actions.buildOverlaySvgString([subtitle()]);
+            check(svgRoot.querySelector('text').textContent.replace(/\s+/g, ' ') === 'THE HOA BOARD\u2019S GUIDE TO WELL-RUN MEETINGS' &&
+                subtitle().text === subtitleInput.value &&
+                caseButtons.querySelector('[data-text-case="upper"]').getAttribute('aria-pressed') === 'true',
+                'Upper Case displays capitals and leaves the typed text unchanged');
+            front.actions.setCoverTextCase('capital');
+            svgRoot.innerHTML = front.actions.buildOverlaySvgString([subtitle()]);
+            check(svgRoot.querySelector('text').textContent.replace(/\s+/g, ' ') === 'The HOA Board\u2019s Guide To Well-Run Meetings' &&
+                caseButtons.querySelector('[data-text-case="upper"]').getAttribute('aria-pressed') === 'false',
+                'Capital Case capitalizes each word, keeping acronyms and apostrophes intact');
+            subtitleInput.value = 'operating rules for redwood acres';
+            await front.actions.applyCoverTextFromDialog();
+            svgRoot.innerHTML = front.actions.buildOverlaySvgString([subtitle()]);
+            check(svgRoot.querySelector('text').textContent.replace(/\s+/g, ' ') === 'Operating Rules For Redwood Acres',
+                'The case setting keeps applying when the profile wording changes');
+            const caseDoc = new DOMParser().parseFromString('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612.5 792.2">' +
+                front.actions.buildOverlaySvgString([subtitle()]) + '</svg>', 'image/svg+xml');
+            const caseReloaded = front.actions.extractOverlayElements(caseDoc, 'case-round-trip')[0];
+            check(caseReloaded.textCase === 'capital' && caseReloaded.text === 'operating rules for redwood acres',
+                'Saved covers reload the case setting and the typed text');
+            front.actions.undoCoverChange();
+            check(subtitle().textCase === 'upper', 'Undo restores the previous case');
+            front.actions.redoCoverChange();
+            front.actions.setCoverTextCase('capital');
+            check(subtitle().textCase === null &&
+                caseButtons.querySelector('[data-text-case="capital"]').getAttribute('aria-pressed') === 'false',
+                'Clicking the active case turns it off');
             check(subtitle().leading === null, 'Clearing Leading restores automatic leading');
         } finally {
             subtitleInput.value = originalSubtitle;

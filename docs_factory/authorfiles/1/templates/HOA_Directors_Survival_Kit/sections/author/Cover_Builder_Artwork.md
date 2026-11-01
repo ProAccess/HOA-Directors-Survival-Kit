@@ -182,9 +182,11 @@ Change Photo swaps the image while keeping the frame. Embed images in the SVG (s
   * **Leading** is the distance between lines. Leave it empty for automatic leading (1.2 × the font size).
   * **Align** positions lines within the text box: left, center, or right.
   * **Text** shows the content. For Title, Subtitle, Date, and Byline, change the wording in Publication Properties; the Cover Builder fills it in. To fix an awkward line break, press Return in the Text box where a line should end. Your breaks are kept, and saved with the cover, until the field's wording changes in Publication Properties.
+* **Case buttons.** **Aa** (Capital Case) capitalizes the first letter of each word, and **AA** (Upper Case) shows all capitals. Other letters keep their case, so acronyms such as HOA stay intact. Case is a setting on the text box, not a change to the wording, so it keeps applying when the Title or Subtitle changes in Publication Properties. Click the highlighted button again to turn it off.
 * **Container alignment buttons.** For a text field with a container, three buttons beside the Text label move the text box to the container's left edge, center, or right edge. To change where lines break, narrow the field's **Width**, then click the center button to re-center the box over its container.
 * **Keyboard.** Undo with ⌘Z (Ctrl+Z on Windows). Redo with ⇧⌘Z or ⌘Y (Ctrl+Y). Delete or Backspace removes the selected element.
-* **Saving.** Click **Save Publication Properties** to save the cover. Confirm that the status line in the Cover section shows your file.
+* **Saving.** Each design has its own buttons at its bottom: **Save** stores that design with this document and updates its cover PDF, and **Save as Template** saves it to your templates for reuse. **Save Publication Properties** also saves both designs. Confirm that the status line in the Cover section shows your file.
+* **Download Cover PDF**, below both designs, downloads the saved cover as one PDF: the front, followed by the back when **Include cover back** is checked. It's ready to print two-sided. Save each design first; if one has unsaved changes, the button tells you which.
 
 ## Checklist Before Publishing
 

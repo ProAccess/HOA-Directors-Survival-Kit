@@ -24,6 +24,20 @@
             return !!node?.closest?.(COVER_TEXT_ENTRY);
         }
 
+        // A field's value as last applied to the design (on focus, after a change, after undo/redo). Typing beyond it
+        // is the field's own to undo; otherwise the browser has no undo left for the field, since updating the design
+        // rewrites its value, and Safari would treat Cmd-Z as Undo Close Tab.
+        const committedFieldValues = new WeakMap();
+
+        function rememberCommittedFieldValue(field) {
+            if (isCoverTextEntry(field) && 'value' in field) committedFieldValues.set(field, field.value);
+        }
+
+        function hasUncommittedTyping(field) {
+            if (!('value' in field) || !committedFieldValues.has(field)) return true;
+            return field.value !== committedFieldValues.get(field);
+        }
+
         // Class rules from an SVG's <style> blocks, keyed by class name. Handles Illustrator's grouped selectors
         // (".st0, .st1 { fill: none; }"); later rules win and add to earlier ones, as in CSS. Only plain class
         // selectors are applied; @-rules and compound selectors are ignored.
@@ -74,13 +88,15 @@
         function handleCoverEditorKeydown(evt) {
             if (!publicationCoverEditor.root?.contains(evt.target)) return;
             if (HOACoverEditor.forElement(evt.target) !== publicationCoverEditor) return;
-            if (isCoverTextEntry(evt.target)) return;
             const keyRaw = (evt.key || evt.code || evt.keyCode || '').toString();
             const key = keyRaw.toLowerCase();
             const keyCode = evt.keyCode;
+            const isDeleteKey = key === 'delete' || key === 'backspace' || keyCode === 46 || keyCode === 8;
+            // Fields keep their own typing keys; their Cmd-Z/Y/S reach the Cover Builder once their edit is applied.
+            if (isCoverTextEntry(evt.target) && (isDeleteKey || hasUncommittedTyping(evt.target))) return;
 
             // Delete/backspace should work without a modifier key.
-            if (key === 'delete' || key === 'backspace' || keyCode === 46 || keyCode === 8) {
+            if (isDeleteKey) {
                 const primaryId = Array.isArray(publicationCoverEditor.state.selectedIds) && publicationCoverEditor.state.selectedIds.length ? publicationCoverEditor.state.selectedIds[0] : publicationCoverEditor.state.selectedId;
                 if (primaryId) {
                     evt.preventDefault();
@@ -113,6 +129,8 @@
                 } else {
                     undoCoverChange();
                 }
+                // The field now shows the restored value; that is its new starting point.
+                rememberCommittedFieldValue(evt.target);
             }
         }
 
@@ -170,6 +188,7 @@
             builder.style.outline = 'none';
             publicationCoverEditor.listen(builder, 'pointerdown', focusCoverBuilderAfterClick, true);
             publicationCoverEditor.listen(builder, 'change', focusCoverBuilderAfterChange, true);
+            publicationCoverEditor.listen(builder, 'focusin', evt => rememberCommittedFieldValue(evt.target), true);
         }
 
         function focusCoverBuilderSoon() {
@@ -188,7 +207,12 @@
         }
 
         function focusCoverBuilderAfterChange(evt) {
-            if (!isCoverTextEntry(evt.target)) focusCoverBuilderSoon();
+            if (isCoverTextEntry(evt.target)) {
+                // After the change handlers have applied (and rewritten) the field's value.
+                setTimeout(() => rememberCommittedFieldValue(evt.target), 0);
+                return;
+            }
+            focusCoverBuilderSoon();
         }
 
         function extractOverlayElements(svgDoc, context = 'default') {
@@ -407,6 +431,7 @@
                         align: align || 'left',
                         autoFit,
                         leading,
+                        textCase: ['capital', 'upper'].includes(node.getAttribute('data-text-case')) ? node.getAttribute('data-text-case') : null,
                         container,
                         field: coverFieldKey(node.getAttribute('data-name') || idRaw),
                         text: textContent,
@@ -2470,6 +2495,12 @@
             };
             if (el?.type === 'text') {
                 setVal('coverInputAlign', ['center', 'right'].includes(el.align) ? el.align : 'left');
+                publicationCoverEditor.element('coverTextCase')?.querySelectorAll('[data-text-case]').forEach(button => {
+                    const active = button.getAttribute('data-text-case') === el.textCase;
+                    button.setAttribute('aria-pressed', String(active));
+                    button.style.background = active ? '#d6dae0' : '';
+                    button.style.borderColor = active ? '#8a929a' : '';
+                });
                 setVal('coverInputLeading', el.leading || '');
                 const leadingInput = publicationCoverEditor.element('coverInputLeading');
                 if (leadingInput) leadingInput.placeholder = `Auto (${+((el.font?.size || 16) * 1.2).toFixed(1)})`;
@@ -2809,6 +2840,25 @@
         }
 
         // Moves the selected text box horizontally to its Illustrator container; text alignment within the box is unchanged.
+        // Toggles a display case for the selected text boxes; choosing the active case turns it off.
+        function setCoverTextCase(textCase) {
+            const ids = Array.isArray(publicationCoverEditor.state.selectedIds) && publicationCoverEditor.state.selectedIds.length ?
+                publicationCoverEditor.state.selectedIds : [publicationCoverEditor.state.selectedId].filter(Boolean);
+            const targets = publicationCoverEditor.state.elements.filter(e => ids.includes(e.id) && e.type === 'text');
+            if (!targets.length) return;
+            const editable = targets.filter(e => !e.locked);
+            if (!editable.length) {
+                alert('This element is locked. Unlock it to make changes.');
+                return;
+            }
+            const next = editable.every(el => el.textCase === textCase) ? null : textCase;
+            pushCoverHistory();
+            editable.forEach(el => { el.textCase = next; });
+            if (publicationCoverEditor.state.background) renderCoverOverlay(publicationCoverEditor.state.background);
+            syncCoverElementControls();
+            pushCoverHistory();
+        }
+
         function alignCoverTextToContainer(position) {
             const ids = Array.isArray(publicationCoverEditor.state.selectedIds) && publicationCoverEditor.state.selectedIds.length ?
                 publicationCoverEditor.state.selectedIds : [publicationCoverEditor.state.selectedId].filter(Boolean);
@@ -4613,6 +4663,15 @@
             }
         }
 
+        // Text as displayed: the typed text with the box's case setting applied (the typed text itself is unchanged).
+        function coverDisplayText(el) {
+            const text = (el?.text || '').toString();
+            if (el?.textCase === 'upper') return text.toLocaleUpperCase();
+            // Like CSS text-transform: capitalize; other letters keep their case so acronyms such as HOA survive.
+            if (el?.textCase === 'capital') return text.replace(/(^|[\s\-\u2013\u2014\/(\["\u201C\u2018])(\p{Ll})/gu, (_m, before, letter) => before + letter.toLocaleUpperCase());
+            return text;
+        }
+
         function createCoverTextSvgElement(el, doc = document) {
             const svgNS = 'http://www.w3.org/2000/svg';
             const x = Number(el.x) || 0;
@@ -4635,7 +4694,7 @@
                 ctx.font = `${fst} ${fw} ${size}px ${fam}`;
                 const wrapped = [];
                 let tooWide = false;
-                for (const rawLine of (el.text || '').toString().split(/\r?\n/)) {
+                for (const rawLine of coverDisplayText(el).split(/\r?\n/)) {
                     let line = '';
                     for (const word of rawLine.split(/\s+/)) {
                         const candidate = line ? `${line} ${word}` : word;
@@ -4683,6 +4742,7 @@
                 attrs['data-font-size'] = designSize;
             }
             if (leading) attrs['data-leading'] = leading;
+            if (['capital', 'upper'].includes(el.textCase)) attrs['data-text-case'] = el.textCase;
             // The typed text, so manual line breaks reload without turning automatic wraps into hard breaks.
             attrs['data-text'] = (el.text || '').toString();
             if (el.container) {
@@ -5655,6 +5715,7 @@
             updateCoverElementField,
             updateCoverElementFont,
             alignCoverTextToContainer,
+            setCoverTextCase,
             updateFontWeightOptionsForFamily,
             maybeTintSvgImage,
             seedElementsFromSvg,

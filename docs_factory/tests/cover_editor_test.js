@@ -212,9 +212,10 @@ const integration = vm.createContext({
 const textEntryRule = actionSource.match(/const COVER_TEXT_ENTRY = [^;]+;/);
 assert.ok(textEntryRule, 'text-entry selector exists');
 vm.runInContext(textEntryRule[0].replace('const ', 'var '), integration);
+vm.runInContext('var committedFieldValues = new WeakMap();', integration);
 for (const name of ['resetCoverHistory', 'ensureCoverHistoryInitialized', 'captureCoverState',
     'pushCoverHistory', 'restoreCoverState', 'undoCoverChange', 'redoCoverChange', 'isCoverTextEntry',
-    'handleCoverEditorKeydown']) {
+    'rememberCommittedFieldValue', 'hasUncommittedTyping', 'handleCoverEditorKeydown']) {
     vm.runInContext(actionFunction(name), integration);
 }
 second.state.elements = [{ id: 'second-title', x: 1 }];
@@ -241,9 +242,25 @@ secondRoot.contains = target => target === input || target === slider || target 
 const textDelete = keyEvent('Delete', input);
 integration.handleCoverEditorKeydown(textDelete);
 assert.equal(textDelete.prevented, undefined, 'text editing retains its Delete key');
+input.value = '151.5';
 const textUndo = keyEvent('z', input);
 integration.handleCoverEditorKeydown(textUndo);
-assert.equal(textUndo.prevented, undefined, 'text fields keep their own typing undo');
+assert.equal(textUndo.prevented, undefined, 'a field whose value was never applied keeps its own undo');
+integration.rememberCommittedFieldValue(input);
+input.value = '151';
+const typingUndo = keyEvent('z', input);
+integration.handleCoverEditorKeydown(typingUndo);
+assert.equal(typingUndo.prevented, undefined, 'unapplied typing in a field is undone by the field');
+input.value = '151.5';
+const appliedUndo = keyEvent('z', input);
+integration.handleCoverEditorKeydown(appliedUndo);
+assert.ok(appliedUndo.prevented && second.state.elements[0].x === 1,
+    'Cmd-Z in a field after its change is applied undoes the design instead of reaching Safari');
+integration.handleCoverEditorKeydown(keyEvent('y', input));
+assert.equal(second.state.elements[0].x, 2, 'redo from a field restores the change');
+const fieldDelete = keyEvent('Delete', input);
+integration.handleCoverEditorKeydown(fieldDelete);
+assert.equal(fieldDelete.prevented, undefined, 'Delete in a field still edits the field');
 const sliderUndo = keyEvent('z', slider);
 integration.handleCoverEditorKeydown(sliderUndo);
 assert.ok(sliderUndo.prevented && second.state.elements[0].x === 1, 'Cmd-Z on a slider undoes in the Cover Builder');
@@ -338,6 +355,86 @@ assert.equal(cssRules.st10['font-family'], "OpenSans-Bold, 'Open Sans'", 'values
 assert.equal(cssRules.st11.fill, 'url(data:image/png;base64,AAA=)', 'values containing colons are kept whole');
 assert.ok(!('@font-face' in cssRules), '@-rules are ignored');
 console.log('PASS Illustrator grouped CSS class rules');
+
+// Cover output layout: each design saves itself; one Download Cover PDF below both.
+{
+    const template = publishing.slice(publishing.indexOf('function createPublicationPropertiesModalContent'),
+        publishing.indexOf('function handleCoverBackEnabledToggle'));
+    const live = template.replace(/<!--[\s\S]*?-->/g, '');
+    assert.ok(template.includes('id="coverExportFormatSelect"') && !live.includes('id="coverExportFormatSelect"'),
+        'the raster-format control is kept, commented out');
+    for (const id of ['coverDownloadPdfBtn', 'coverDownloadSvgBtn', 'coverDownloadJpgBtn', 'coverDownloadPngBtn']) {
+        assert.ok(template.includes(`id="${id}"`) && !live.includes(`id="${id}"`), `${id} is kept, commented out`);
+    }
+    assert.ok(!live.includes('data-cover-output-controls'), 'no live controls are dropped from the back clone');
+    const saveRow = live.slice(live.indexOf('data-cover-save-controls'), live.indexOf('</div>', live.indexOf('data-cover-save-controls')));
+    assert.ok(saveRow.includes('saveCoverDesignAsTemplate(HOACoverEditor.forElement(this))') &&
+        saveRow.includes('saveCoverDesign(HOACoverEditor.forElement(this))') && saveRow.includes('>Save<'),
+        'Save as Template and Save act on the design they belong to');
+    const stack = [];
+    let collapseClose = -1;
+    for (const m of live.matchAll(/<div\b[^>]*>|<\/div>/g)) {
+        if (m[0].startsWith('</')) {
+            const opened = stack.pop();
+            if (opened === 'modal_coverCollapse') { collapseClose = m.index; break; }
+        } else {
+            stack.push((m[0].match(/id="([^"]+)"/) || [])[1] || '');
+        }
+    }
+    const collapseOpen = live.indexOf('id="modal_coverCollapse"');
+    for (const id of ['modal_coverBackEnabled', 'publicationCoverBackPanel', 'coverPdfDownloadBtn']) {
+        const at = live.indexOf(`id="${id}"`);
+        assert.ok(at > collapseOpen && at < collapseClose, `${id} is shown only while Include cover is checked`);
+    }
+    assert.ok(live.indexOf('id="coverPdfDownloadBtn"') > live.indexOf('id="publicationCoverBackPanel"'),
+        'Download Cover PDF sits below both designs');
+}
+const routing = vm.createContext({ calls: [] });
+vm.runInContext(`var publicationCoverEditor = { id: 'front' }, publicationCoverBackEditor = { id: 'back' };
+    function composeCoverNow() { calls.push('front save'); }
+    function saveCoverBack() { calls.push('back save'); }
+    function saveCoverAsTemplate() { calls.push('front template'); }
+    function saveCoverBackAsTemplate() { calls.push('back template'); }`, routing);
+['saveCoverDesign', 'saveCoverDesignAsTemplate'].forEach(name => vm.runInContext(publishFunction(name), routing));
+vm.runInContext(`saveCoverDesign(publicationCoverEditor); saveCoverDesign(publicationCoverBackEditor);
+    saveCoverDesignAsTemplate(publicationCoverEditor); saveCoverDesignAsTemplate(publicationCoverBackEditor);`, routing);
+assert.deepEqual([...routing.calls], ['front save', 'back save', 'front template', 'back template'],
+    'each design\'s buttons save that design');
+
+(async () => {
+    const downloads = vm.createContext({ URL, window: { location: { origin: 'https://proaccess:8890' } }, setTimeout });
+    vm.runInContext(publishFunction('coverFileNameFromUrl'), downloads);
+    vm.runInContext(`async ${publishFunction('downloadCoverPdf')}`, downloads);
+    vm.runInContext(`var COVER_PDF_DOWNLOAD_API = '/download'; var alerts = [], requests = [], backChecked = true;
+        var getCheckboxValue = () => backChecked;
+        var getLastPublicationSelection = () => ({ publicationName: 'Binder' });
+        var getCoverRuntimeContext = () => ({ assnId: '' });
+        var showAlert = a => alerts.push(a);
+        var document = { getElementById: () => null };
+        var fetch = async (url, init) => { requests.push(JSON.parse(init.body)); return { ok: false, json: async () => ({ error: 'stop' }) }; };
+        var publicationCoverEditor = { currentTemplate: 'front.svg', state: { background: {}, dirty: false } };
+        var publicationCoverBackEditor = { currentTemplate: 'cover/back.svg', state: { background: {}, dirty: false } };
+        var fullYamlObjectForModal = { cover: { output_pdf: 'https://proaccess:8890/docs_factory/authorfiles/1/templates/Binder/cover/Binder%20front.pdf' },
+            cover_pages: [{ id: 'back', template: 'cover/back.svg', output_pdf: 'cover/cover-back-1.pdf' }] };`, downloads);
+    await downloads.downloadCoverPdf();
+    assert.equal(downloads.alerts.length, 1, 'a failed request is reported');
+    assert.deepEqual(JSON.parse(JSON.stringify(downloads.requests[0])),
+        { publication: 'Binder', front_pdf: 'Binder front.pdf', back_pdf: 'cover-back-1.pdf', assn_id: '' },
+        'the saved front and back PDFs are requested by file name');
+    vm.runInContext('backChecked = false; requests.length = 0; alerts.length = 0;', downloads);
+    await downloads.downloadCoverPdf();
+    assert.equal(downloads.requests[0].back_pdf, '', 'the back is left out when Include cover back is unchecked');
+    vm.runInContext(`backChecked = true; requests.length = 0; alerts.length = 0;
+        publicationCoverEditor.state.dirty = true; publicationCoverBackEditor.currentTemplate = 'cover/other.svg';`, downloads);
+    await downloads.downloadCoverPdf();
+    assert.equal(downloads.requests.length, 0, 'unsaved designs are not downloaded');
+    assert.ok(/front cover has unsaved changes/.test(downloads.alerts[0].message) &&
+        /back cover has unsaved changes/.test(downloads.alerts[0].message), 'the user is told which design to save');
+    console.log('PASS per-design Save buttons, retired raster controls, and Download Cover PDF');
+})().catch(error => {
+    console.error(error);
+    process.exitCode = 1;
+});
 
 vm.runInContext(actionSource, context);
 const front = new Editor();

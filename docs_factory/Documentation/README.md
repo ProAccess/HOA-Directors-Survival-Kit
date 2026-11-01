@@ -72,6 +72,10 @@ typed breaks while its words match the Publication Properties value. Return
 inserts a break in the Text box: the dialog's Enter suppression in `publish.php`
 exempts `coverInputText` but still stops propagation to the dialog's
 default-button handler.
+The **Aa**/**AA** buttons (`setCoverTextCase()`) toggle a text element's
+`textCase` (`capital` or `upper`, saved as `data-text-case`). `coverDisplayText()`
+applies it at render time, before wrapping, so `text` and `data-text` keep the
+typed wording and field refreshes stay case-styled.
 
 The author-facing rules—layer organization, naming, fields and variables,
 containers, fonts, colors, photos, page size, Illustrator export settings, and
@@ -120,9 +124,16 @@ Safari doesn't focus clicked buttons, rows, SVG, sliders, or checkboxes, and
 dropdowns and color wells lose focus once chosen. Without intervention, ⌘Z would
 target the page body, and Safari would perform Undo Close Tab. A pointerdown in
 the Cover Builder therefore focuses the builder itself (`tabindex="-1"`), and so
-does a `change` from a non-text control. Only text-entry controls
+does a `change` from a non-text control. Text-entry controls
 (`COVER_TEXT_ENTRY`: text and number inputs, textareas, contenteditable) keep
-⌘Z for their own typing undo.
+⌘Z for their own typing only while their value differs from the value last
+applied to the design (recorded on focus, after `change`, and after undo/redo).
+Applying a field rewrites its value, which leaves the browser no field undo, so
+⌘Z there undoes the design instead. Delete/Backspace always stay with the field.
+Page-wide, `guardBrowserUndoShortcuts()` in `profiler_form.php` absorbs any
+⌘/Ctrl-Z or -Y not already handled, such as by CodeMirror or the Cover Builder.
+It also absorbs those keys in a text field with no typing since it was focused.
+Safari would otherwise perform Undo Close Tab, switching tabs unexpectedly.
 Removing the dialog releases its listeners and cancels pending accent updates.
 Reopening resets the model before loading saved cover properties. Session guards
 discard obsolete asynchronous text/background updates after close, reset, or a
@@ -139,11 +150,39 @@ editor for their selection callbacks.
 ### Cover-back editing and PDF publishing
 
 The shared Publication Properties form includes **Include cover back**, unchecked
-for legacy publications. Checking reveals an independent editor using the same
-element controls as the front. Select a back template, edit its artwork, then use
-**Save Publication Properties** to save the design. Unchecking hides the editor
+for legacy publications. It, the back editor, and **Download Cover PDF** live inside
+the cover section, so they are shown only while **Include cover** is checked.
+Checking reveals an independent editor using the same element controls as the
+front. Select a back template, edit its artwork, then save the design with its
+**Save** button or **Save Publication Properties**. Unchecking hides the editor
 but retains the template and artwork. **Clear Back** intentionally clears the
 design; an enabled empty or failed-to-load back cannot be saved.
+
+### Cover output controls
+
+Each builder ends with **Save as Template** and **Save**. The row
+(`data-cover-save-controls`) is cloned into the back, and its handlers,
+`saveCoverDesign(editor)` and `saveCoverDesignAsTemplate(editor)`, route to the
+owning design. Front: `composeCoverNow()` and `saveCoverAsTemplate()`. Back:
+`saveCoverBack()` composes its assets now through `persistCoverBackAssets()`,
+and `saveCoverBackAsTemplate()` writes the back's merged SVG to the user's or
+author's `cover_templates` without changing the back's template.
+
+The raster-format select and per-format download buttons are retired from the
+UI but kept in HTML comments, with their JavaScript in place. Cover saves still
+produce the raster (default `jpeg-high`) that Word and HTML publishing need.
+
+**Download Cover PDF**, below both designs, calls `downloadCoverPdf()`, which
+posts the saved PDF file names to
+[`download_cover_pdf.php`](../utilities/download_cover_pdf.php). The endpoint
+resolves them only within the session owner's publication `cover/` folder,
+rejects a PDF older than its same-named SVG as out of date, and streams either
+the front or `CoverPages::assemble(front, back)`, two pages with matching page
+boxes. The client refuses to download a design that is unsaved: its editor is
+dirty, it lacks a saved PDF, or the back's saved template differs.
+Edits, Title/Subtitle/Date changes that alter cover text, and accent changes
+(for recolorable templates) mark the affected design dirty. Saving clears it.
+Accent and text changes update both designs.
 
 [`cover-pages.js`](../../js/cover-pages.js) reads and writes supplemental page
 designs and invalidates their export references when artwork changes. The existing
@@ -214,8 +253,8 @@ instead of stretching or cropping artwork.
 Enabled backs are currently supported only for **PDF**. Other full-document
 formats report an explicit error. Uncheck Include cover back and save to publish
 the front alone while retaining the back design; disabling covers entirely also
-retains existing behavior. Standalone back-download/template buttons, duplex
-edge/alignment controls, and nonprinting reference overlays remain follow-up work.
+retains existing behavior. Duplex edge/alignment controls and nonprinting
+reference overlays remain follow-up work.
 Printer registration can vary even when digital page geometry matches.
 
 Two-page PDF runs render under unique staging filenames in the publication

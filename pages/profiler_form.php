@@ -3151,6 +3151,29 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             }
         }
 
+        // Safari performs Undo Close Tab (and Redo) when ⌘Z reaches it with nothing on the page to undo, unexpectedly
+        // switching tabs. Undo shortcuts stay with whatever can use them: typing in a field, CodeMirror, and the Cover
+        // Builder (each handles them first); otherwise the app absorbs them.
+        (function guardBrowserUndoShortcuts() {
+            const TEXT_ENTRY = 'textarea, [contenteditable="true"], [contenteditable=""], input:not([type="range"]):not([type="color"])' +
+                ':not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="file"])';
+            const valueAtFocus = new WeakMap();
+            const fieldValue = field => ('value' in field ? field.value : field.textContent);
+            document.addEventListener('focusin', event => {
+                const field = event.target?.closest?.(TEXT_ENTRY);
+                if (field) valueAtFocus.set(field, fieldValue(field));
+            }, true);
+            document.addEventListener('keydown', event => {
+                if (event.defaultPrevented || event.altKey || !(event.metaKey || event.ctrlKey)) return;
+                const key = (event.key || '').toLowerCase();
+                if (key !== 'z' && key !== 'y') return;
+                // A field the user has typed in since focusing it has its own undo history.
+                const field = event.target?.closest?.(TEXT_ENTRY);
+                if (field && (!valueAtFocus.has(field) || valueAtFocus.get(field) !== fieldValue(field))) return;
+                event.preventDefault();
+            });
+        })();
+
         document.addEventListener('DOMContentLoaded', function() { // When document is loaded
             document.addEventListener('keydown', function(event) { // When key is pressed
                 if (event.ctrlKey && event.shiftKey && event.key === 'P') { // Detect Ctrl-Shift-P key combination for Setup mode

@@ -1083,6 +1083,7 @@
         updateCoverElementField,
         updateCoverElementFont,
         alignCoverTextToContainer,
+        setCoverTextCase,
         updateFontWeightOptionsForFamily,
         maybeTintSvgImage,
         seedElementsFromSvg,
@@ -1129,6 +1130,7 @@
     const stripDocsFactoryPrefix = (p) => (p || '').replace(/^docs_factory\//i, '');
     const COVER_COMPOSE_API = '<?php echo $url_base . $utilities_segment; ?>compose_cover.php';
     const COVER_SAVE_SVG_API = '<?php echo $url_base . $utilities_segment; ?>save_cover_svg.php';
+    const COVER_PDF_DOWNLOAD_API = '<?php echo $url_base . $utilities_segment; ?>download_cover_pdf.php';
     const COVER_DELETE_API = '<?php echo $url_base . $utilities_segment; ?>delete_cover_template.php';
     const COVER_AUTHOR_SEGMENT = '<?php echo $authorfiles_segment; ?>';
     const COVER_USER_SEGMENT = '<?php echo $userfiles_segment; ?>';
@@ -9997,24 +9999,34 @@
                     }, true);
                 }
 
-                // Update cover text when dialog fields change
+                // Update cover text when dialog fields change; a changed cover needs saving again.
                 const textFields = ['modal_yamlTitle', 'modal_yamlSubtitle', 'modal_yamlDate', 'modal_yamlDescription'];
+                const coverTexts = editor => JSON.stringify((editor.state.elements || []).map(el => [el.text, el.resolvedGroupSvg]));
                 textFields.forEach(id => {
                     const el = document.getElementById(id);
                     if (el) {
                         el.addEventListener('input', async () => {
-                            await applyCoverTextFromDialog();
-                            renderCoverOverlay(publicationCoverEditor.state.background);
+                            for (const editor of [publicationCoverEditor, publicationCoverBackEditor]) {
+                                if (!editor.state.background) continue;
+                                const before = coverTexts(editor);
+                                await editor.actions.applyCoverTextFromDialog();
+                                if (coverTexts(editor) !== before) editor.state.dirty = true;
+                                editor.actions.renderCoverOverlay(editor.state.background);
+                            }
                             refreshCatalogSyncBadgeFromForm();
                         });
                     }
                 });
 
-                // Refresh color swatches on accent change
+                // Refresh color swatches on accent change; recolored covers (all but the user's own templates) need saving again.
                 const accentInput = document.getElementById('modal_accentColor');
                 if (accentInput) {
                     accentInput.addEventListener('input', () => {
                         renderCoverColorSwatches();
+                        publicationCoverBackEditor.actions.renderCoverColorSwatches();
+                        for (const editor of [publicationCoverEditor, publicationCoverBackEditor]) {
+                            if (editor.state.background && editor.templateSource !== 'user') editor.state.dirty = true;
+                        }
                     });
                 }
 
@@ -10167,8 +10179,8 @@
                 publicationCoverEditor.state.outputPdf = '';
                 publicationCoverEditor.state.outputPdfPath = '';
             }
-            if (publicationCoverEditor.state.savedSvgUrl && publicationCoverEditor.state.savedSvgPath) {
-                // Already persisted this session — reuse
+            if (publicationCoverEditor.state.savedSvgUrl && publicationCoverEditor.state.savedSvgPath && !publicationCoverEditor.state.dirty) {
+                // Already persisted this session and not edited since — reuse
                 svgPersistResult = {
                     url: publicationCoverEditor.state.savedSvgUrl,
                     path: publicationCoverEditor.state.savedSvgPath
@@ -11198,10 +11210,16 @@
                                         <div>
                                             <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
                                                 <label for="coverInputText" style="font-weight:600; margin:0;">Text (read-only for defaults)</label>
-                                                <div id="coverContainerAlign" role="group" aria-label="Align text box with its container" style="display:none; gap:2px;">
-                                                    <button type="button" class="btn btn-light btn-sm" style="padding:0 6px;" title="Align text box with its container's left edge" aria-label="Align text box with its container's left edge" onclick="HOACoverEditor.forElement(this).actions.alignCoverTextToContainer('left')"><i class="fas fa-caret-left" aria-hidden="true"></i></button>
-                                                    <button type="button" class="btn btn-light btn-sm" style="padding:0 6px;" title="Center text box on its container" aria-label="Center text box on its container" onclick="HOACoverEditor.forElement(this).actions.alignCoverTextToContainer('center')"><i class="fas fa-caret-down" aria-hidden="true"></i></button>
-                                                    <button type="button" class="btn btn-light btn-sm" style="padding:0 6px;" title="Align text box with its container's right edge" aria-label="Align text box with its container's right edge" onclick="HOACoverEditor.forElement(this).actions.alignCoverTextToContainer('right')"><i class="fas fa-caret-right" aria-hidden="true"></i></button>
+                                                <div style="display:flex; align-items:center; gap:8px;">
+                                                    <div id="coverTextCase" role="group" aria-label="Text case" style="display:flex; gap:2px;">
+                                                        <button type="button" class="btn btn-light btn-sm" data-text-case="capital" aria-pressed="false" style="padding:0 6px; font-weight:600; font-size:0.8em; line-height:1.6;" title="Capital Case: capitalize the first letter of each word (click again to turn off)" aria-label="Capital Case: capitalize the first letter of each word (click again to turn off)" onclick="HOACoverEditor.forElement(this).actions.setCoverTextCase('capital')">Aa</button>
+                                                        <button type="button" class="btn btn-light btn-sm" data-text-case="upper" aria-pressed="false" style="padding:0 6px; font-weight:600; font-size:0.8em; line-height:1.6;" title="Upper Case: show all letters as capitals (click again to turn off)" aria-label="Upper Case: show all letters as capitals (click again to turn off)" onclick="HOACoverEditor.forElement(this).actions.setCoverTextCase('upper')">AA</button>
+                                                    </div>
+                                                    <div id="coverContainerAlign" role="group" aria-label="Align text box with its container" style="display:none; gap:2px;">
+                                                        <button type="button" class="btn btn-light btn-sm" style="padding:0 6px;" title="Align text box with its container's left edge" aria-label="Align text box with its container's left edge" onclick="HOACoverEditor.forElement(this).actions.alignCoverTextToContainer('left')"><i class="fas fa-caret-left" aria-hidden="true"></i></button>
+                                                        <button type="button" class="btn btn-light btn-sm" style="padding:0 6px;" title="Center text box on its container" aria-label="Center text box on its container" onclick="HOACoverEditor.forElement(this).actions.alignCoverTextToContainer('center')"><i class="fas fa-caret-down" aria-hidden="true"></i></button>
+                                                        <button type="button" class="btn btn-light btn-sm" style="padding:0 6px;" title="Align text box with its container's right edge" aria-label="Align text box with its container's right edge" onclick="HOACoverEditor.forElement(this).actions.alignCoverTextToContainer('right')"><i class="fas fa-caret-right" aria-hidden="true"></i></button>
+                                                    </div>
                                                 </div>
                                             </div>
                                             <textarea id="coverInputText" rows="2" class="form-control form-control-sm" onchange="HOACoverEditor.forElement(this).actions.updateCoverElementField('text', this.value)"></textarea>
@@ -11236,7 +11254,8 @@
                                         <span style="color:#888; font-size:0.9em;">Preview will render after a cover template is selected.</span>
                                         </div>
                                     </div>
-                                        <div data-cover-output-controls style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap; align-items:center; margin-bottom:8px;">
+                                        <!-- Raster export-format choice retired from the UI: covers save as SVG and PDF, and the raster
+                                             image Word/HTML publishing needs is still produced at the default quality (jpeg-high).
                                         <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
                                             <label for="coverExportFormatSelect" style="margin:0; font-size:0.85em; color:#555;">Raster format</label>
                                             <select id="coverExportFormatSelect" class="form-control form-control-sm" style="width:150px; min-width:140px;" onchange="HOACoverEditor.forElement(this).actions.handleCoverExportFormatChange(this.value)">
@@ -11247,10 +11266,14 @@
                                             </select>
                                             <span style="font-size:0.8em; color:#555;">PDF and SVG saved automatically</span>
                                         </div>
-                                        <img id="coverComposeSpinner" src="<?php echo $url_path_kit_images; ?>processing.gif" alt="Processing" style="display:none; width:27px; height:27px;" />
-                                        <button class="dialog-button" title="Save as template that can be used to create similar covers for your other documents." onclick="saveCoverAsTemplate()">Save as Template</button>
-                                        <button class="dialog-button" title="Save your changes for this document cover." onclick="composeCoverNow()">Save Cover</button>
-                                    </div>
+                                        -->
+                                        <!-- Shared by the front and back builders (the back clones this row); buttons act on their own design. -->
+                                        <div data-cover-save-controls style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap; align-items:center; margin-bottom:8px;">
+                                            <img id="coverComposeSpinner" src="<?php echo $url_path_kit_images; ?>processing.gif" alt="Processing" style="display:none; width:27px; height:27px;" />
+                                            <button type="button" class="dialog-button" title="Save this design as a template you can reuse for covers of your other documents." onclick="saveCoverDesignAsTemplate(HOACoverEditor.forElement(this))">Save as Template</button>
+                                            <button type="button" class="dialog-button" title="Save this design for this document and update its cover PDF." onclick="saveCoverDesign(HOACoverEditor.forElement(this))">Save</button>
+                                        </div>
+                                        <!-- Per-format downloads retired from the UI in favor of Download Cover PDF (front and back).
                                         <div data-cover-output-controls style="display:flex; gap:3px; justify-content:flex-end; flex-wrap:wrap; align-items:center; margin-bottom:0;">
                                             <label style="margin:0; font-size:0.85em; color:#555;">Download cover</label>
                                             <button id="coverDownloadPdfBtn" class="dialog-button" style="padding:2px 4px; display:flex; align-items:center; gap:3px; min-width:60px; font-size:0.75em;" title="For printed version of document. Excellent quality." onclick="downloadCoverAsset('pdf')">
@@ -11266,31 +11289,39 @@
                                                 <i class="fas fa-download" aria-hidden="true"></i><span style="padding-left:3px;">PNG</span>
                                             </button>
                                         </div>
+                                        -->
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    <div style="margin-top:12px;">
-                        <label style="display:flex; align-items:center; gap:6px; font-size:0.9em; font-weight:600;">
-                            <input type="checkbox" id="modal_coverBackEnabled" aria-controls="publicationCoverBackPanel" aria-expanded="false" onchange="handleCoverBackEnabledToggle(this.checked)">
-                            Include cover back
-                        </label>
-                        <div style="font-size:0.8em; color:#555; margin-bottom:8px;">
-                            Save the independent back design with Publication Properties. Unchecking keeps the design.
-                            PDF publishing includes Front, Back, then document content. Both graphics must have the same page size.
-                            Other publication formats and duplex alignment controls do not yet support the back.
-                        </div>
-                        <div id="publicationCoverBackPanel" hidden>
-                            <div style="font-weight:600; margin-bottom:8px;">Cover Back</div>
-                            <div style="display:flex; gap:8px; margin-bottom:8px;">
-                                <button type="button" class="dialog-button" onclick="openCoverTemplateBrowser(publicationCoverBackEditor)">Select Back Template</button>
-                                <button type="button" class="dialog-button" onclick="clearCoverBackSelection()">Clear Back</button>
+                            <div style="margin-top:12px;">
+                                <label style="display:flex; align-items:center; gap:6px; font-size:0.9em; font-weight:600;">
+                                    <input type="checkbox" id="modal_coverBackEnabled" aria-controls="publicationCoverBackPanel" aria-expanded="false" onchange="handleCoverBackEnabledToggle(this.checked)">
+                                    Include cover back
+                                </label>
+                                <div style="font-size:0.8em; color:#555; margin-bottom:8px;">
+                                    Design the back below and save it with its Save button or with Save Publication Properties. Unchecking keeps the design.
+                                    PDF publishing includes Front, Back, then document content. Both graphics must have the same page size.
+                                    Other publication formats and duplex alignment controls do not yet support the back.
+                                </div>
+                                <div id="publicationCoverBackPanel" hidden>
+                                    <div style="font-weight:600; margin-bottom:8px;">Cover Back</div>
+                                    <div style="display:flex; gap:8px; margin-bottom:8px;">
+                                        <button type="button" class="dialog-button" onclick="openCoverTemplateBrowser(publicationCoverBackEditor)">Select Back Template</button>
+                                        <button type="button" class="dialog-button" onclick="clearCoverBackSelection()">Clear Back</button>
+                                    </div>
+                                    <div id="coverBackLoadStatus" role="status" style="font-size:0.85em; margin-bottom:8px;"></div>
+                                    <div id="back_modal_coverPickerContainer" data-cover-control="modal_coverPickerContainer" style="display:none; margin-bottom:10px; max-height:420px; overflow:auto;"></div>
+                                    <div id="coverBackEditorMount"></div>
+                                </div>
                             </div>
-                            <div id="coverBackLoadStatus" role="status" style="font-size:0.85em; margin-bottom:8px;"></div>
-                            <div id="back_modal_coverPickerContainer" data-cover-control="modal_coverPickerContainer" style="display:none; margin-bottom:10px; max-height:420px; overflow:auto;"></div>
-                            <div id="coverBackEditorMount"></div>
+                            <div style="display:flex; justify-content:flex-end; align-items:center; gap:8px; flex-wrap:wrap; margin-top:12px;">
+                                <span style="font-size:0.8em; color:#555;">The front cover, followed by the back when included.</span>
+                                <img id="coverPdfDownloadSpinner" src="<?php echo $url_path_kit_images; ?>processing.gif" alt="Processing" style="display:none; width:27px; height:27px;" />
+                                <button type="button" id="coverPdfDownloadBtn" class="dialog-button" title="Download the saved cover as one PDF: the front, followed by the back when included. Save each design first." onclick="downloadCoverPdf()">
+                                    <i class="fas fa-download" aria-hidden="true"></i> Download Cover PDF
+                                </button>
+                            </div>
                         </div>
-                    </div>
                 </div>
             </div>
         `;
@@ -12209,15 +12240,17 @@
 
         // Keep Cover Builder color swatches in sync with the accent palette
         if (typeof renderCoverColorSwatches === 'function') renderCoverColorSwatches();
+        publicationCoverBackEditor.actions.renderCoverColorSwatches();
 
-        // Recolor the active cover after the accent changes
+        // Recolor the active front and back covers after the accent changes
         scheduleAccentCoverReapply();
+        publicationCoverBackEditor.actions.scheduleAccentCoverReapply();
     }
 
     // Cover template helpers
 
 
-    async function openCoverTemplateBrowser(editor = publicationCoverEditor) {
+    async function openCoverTemplateBrowser(editor = publicationCoverEditor, options = {}) {
         const owner = editor;
         const publicationCoverEditor = owner;
         const container = publicationCoverEditor.element('modal_coverPickerContainer');
@@ -12229,7 +12262,8 @@
             alert('Please select a profile first (top bar) before choosing a cover template.');
             return;
         }
-        container.innerHTML = '<div style="padding:8px;">Loading cover templates...</div>';
+        // A refresh (e.g., after a delete) keeps the current cards until the new list arrives, so nothing jumps.
+        if (!options.refresh) container.innerHTML = '<div style="padding:8px;">Loading cover templates...</div>';
 
         try {
             const ctx = getCoverRuntimeContext();
@@ -12479,8 +12513,8 @@
                         <div style="width:100%; height:320px; border:1px solid #ccc; border-radius:4px; overflow:hidden; background:#fff; display:flex; align-items:center; justify-content:center;">
                             <object data="${preview || served}" type="${objType}" style="width:100%; height:100%; border:0; pointer-events:none;" aria-label="${safeName} preview"><div style="color:#888; text-align:center; padding:20px;">Preview not available</div></object>
                         </div>
-                        <button class="btn btn-sm btn-danger" title="Delete this cover" style="position:absolute; right:8px; bottom:8px; padding:2px 8px; font-size:12px; line-height:1;"
-                                onclick="event.stopPropagation(); confirmDeleteCoverTemplate('${safeName.replace(/'/g, "\'")}', '${source}', '${relPath.replace(/'/g, "\'")}', HOACoverEditor.forElement(this))">
+                        <button type="button" class="btn btn-sm btn-danger" title="Delete this cover" style="position:absolute; right:8px; bottom:8px; padding:2px 8px; font-size:12px; line-height:1;"
+                                onclick="event.stopPropagation(); confirmDeleteCoverTemplate('${safeName.replace(/'/g, "\'")}', '${source}', '${relPath.replace(/'/g, "\'")}', HOACoverEditor.forElement(this), this)">
                             X
                         </button>
                     </div>
@@ -12515,8 +12549,8 @@
                     const pagesLabel = t.pages && t.pages > 1 ? '<div style="color:#b00; font-size:0.8em;">Multi-page PDF not allowed</div>' : '';
                     const canDelete = group.source === 'author' || group.source === 'user';
                     const deleteBtn = canDelete ? `
-                        <button class="btn btn-sm btn-danger" title="Delete this template" style="position:absolute; right:8px; bottom:8px; padding:2px 8px; font-size:12px; line-height:1;"
-                                onclick="event.stopPropagation(); confirmDeleteCoverTemplate('${safeLabel}', '${group.source}', '', HOACoverEditor.forElement(this))">
+                        <button type="button" class="btn btn-sm btn-danger" title="Delete this template" style="position:absolute; right:8px; bottom:8px; padding:2px 8px; font-size:12px; line-height:1;"
+                                onclick="event.stopPropagation(); confirmDeleteCoverTemplate('${safeLabel}', '${group.source}', '', HOACoverEditor.forElement(this), this)">
                             X
                         </button>
                     ` : '';
@@ -12615,17 +12649,45 @@
                 hideCoverTemplateBrowser();
             };
 
-            window.confirmDeleteCoverTemplate = async function(name, source, relPath, editor = owner) {
+            window.confirmDeleteCoverTemplate = async function(name, source, relPath, editor = owner, button = null) {
                 if (!name || !source) return;
                 const confirmed = window.confirm(`Are you sure you want to delete "${name}"?`);
                 if (!confirmed) return;
+                // The clicked X becomes processing.gif until the deletion and list refresh finish.
+                let spinner = null;
+                if (button) {
+                    spinner = document.createElement('img');
+                    spinner.src = '<?php echo $url_path_kit_images; ?>processing.gif';
+                    spinner.alt = 'Deleting';
+                    spinner.title = `Deleting ${name}`;
+                    spinner.style.cssText = 'position:absolute; right:8px; bottom:8px; width:27px; height:27px;';
+                    button.style.display = 'none';
+                    button.after(spinner);
+                }
                 try {
                     await deleteCoverTemplate(name, source, relPath);
-                    // Reload list after delete
-                    openCoverTemplateBrowser(editor);
+                    // Reload the list in place: rebuilding it would otherwise scroll the picker and the dialog back to the top.
+                    const container = editor.element('modal_coverPickerContainer');
+                    const scrolled = [];
+                    for (let node = container; node; node = node.parentElement) {
+                        if (node.scrollTop) scrolled.push([node, node.scrollTop]);
+                    }
+                    const pageScroll = window.scrollY;
+                    if (container) container.style.minHeight = container.offsetHeight + 'px';
+                    try {
+                        await openCoverTemplateBrowser(editor, { refresh: true });
+                    } finally {
+                        if (container) container.style.minHeight = '';
+                        scrolled.forEach(([node, top]) => { node.scrollTop = top; });
+                        window.scrollTo(window.scrollX, pageScroll);
+                    }
                 } catch (err) {
                     console.error('Delete cover template failed:', err);
                     alert(err.message || 'Delete failed');
+                } finally {
+                    // Normally the refreshed list replaces the card; after a failure the X returns.
+                    if (spinner) spinner.remove();
+                    if (button) button.style.display = '';
                 }
             };
 
@@ -14401,6 +14463,8 @@
 
             // Re-render status bar/thumbnail and refresh buttons after assets settled
             await updateCoverTemplatePreview();
+            // The saved files now match the design; later edits mark it unsaved again.
+            publicationCoverEditor.state.dirty = false;
             updateCoverTemplateStatusLabel();
             updateCoverDownloadButtons();
             validateCoverDownloadSources();
@@ -14413,6 +14477,183 @@
             });
         } finally {
             setCoverComposeSpinner(false);
+        }
+    }
+
+    // The Save and Save as Template buttons appear under both the front and back designs; each acts on its own design.
+    function saveCoverDesign(editor = publicationCoverEditor) {
+        return editor === publicationCoverBackEditor ? saveCoverBack() : composeCoverNow();
+    }
+
+    function saveCoverDesignAsTemplate(editor = publicationCoverEditor) {
+        return editor === publicationCoverBackEditor ? saveCoverBackAsTemplate() : saveCoverAsTemplate();
+    }
+
+    async function withCoverSpinner(editor, work) {
+        const spinner = editor.element('coverComposeSpinner');
+        if (spinner) spinner.style.display = 'inline-block';
+        try {
+            return await work();
+        } finally {
+            if (spinner) spinner.style.display = 'none';
+        }
+    }
+
+    // Composes the back's SVG/PDF/PNG now, as Save Publication Properties would, so its PDF is current for download.
+    async function saveCoverBack() {
+        const editor = publicationCoverBackEditor;
+        const publicationName = getLastPublicationSelection()?.publicationName || '';
+        const status = document.getElementById('coverBackLoadStatus');
+        try {
+            if (!publicationName) throw new Error('No publication is selected.');
+            await withCoverSpinner(editor, async () => {
+                const yamlData = JSON.parse(JSON.stringify(fullYamlObjectForModal || {}));
+                HOACoverPages.saveBack(yamlData, editor, true);
+                await persistCoverBackAssets(yamlData, publicationName, fields?.assn_ID?.value || '');
+                if (!fullYamlObjectForModal) fullYamlObjectForModal = {};
+                fullYamlObjectForModal.cover_pages = yamlData.cover_pages;
+                editor.state.dirty = false;
+            });
+            if (status) status.textContent = 'Cover back saved. Use Save Publication Properties to keep it with this publication.';
+        } catch (error) {
+            console.error('Saving the cover back failed:', error);
+            showAlert && showAlert({
+                title: 'Cover Builder',
+                message: `The cover back could not be saved: ${error.message}`,
+                type: 'danger'
+            });
+        }
+    }
+
+    // Saves the back design to My Templates; the back keeps its current design and template.
+    async function saveCoverBackAsTemplate() {
+        const editor = publicationCoverBackEditor;
+        if (!editor.currentTemplate || !editor.state.background?.dataUrl) {
+            showAlert && showAlert({
+                title: 'Cover Builder',
+                message: 'Select and load a back template before saving.',
+                type: 'warning'
+            });
+            return;
+        }
+        const tpl = parseCoverTemplateLocation(editor.currentTemplate);
+        const nameResult = await promptCoverSaveName(ensureSvgExtension(coverFileNameFromUrl(editor.currentTemplate)), tpl.source, {
+            mode: 'template'
+        });
+        if (!nameResult?.name) return;
+        try {
+            await withCoverSpinner(editor, async () => {
+                await editor.actions.applyCoverTextFromDialog();
+                const mergedSvg = sanitizeMergedSvgString(
+                    await editor.actions.buildMergedSvg(editor.state.background, editor.state.elements, true));
+                if (!mergedSvg) throw new Error('The back design could not be prepared. Reload its template and try again.');
+                const stamp = `<!-- HOA-Kit cover edited ${new Date().toISOString()} elements=${editor.state.elements.length} -->\n`;
+                const resp = await fetch(COVER_SAVE_SVG_API, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    credentials: 'same-origin',
+                    body: JSON.stringify({
+                        svg_content: stamp + mergedSvg.replace(/^<\?xml[^>]*>\s*/i, ''),
+                        output_name: nameResult.name,
+                        assn_id: getCoverRuntimeContext().assnId || '',
+                        save_mode: 'template'
+                    })
+                });
+                const data = await resp.json().catch(() => null);
+                if (!resp.ok || !data?.success) throw new Error(data?.error || `HTTP ${resp.status}`);
+            });
+            showAlert && showAlert({
+                title: 'Cover Builder',
+                message: `Template saved as ${nameResult.name}. You can reuse it for other documents.`,
+                type: 'success'
+            });
+        } catch (error) {
+            console.error('Saving the back as a template failed:', error);
+            showAlert && showAlert({
+                title: 'Cover Builder',
+                message: `Save failed: ${error.message}`,
+                type: 'danger'
+            });
+        }
+    }
+
+    // One PDF from the saved designs: the front, followed by the back when included.
+    async function downloadCoverPdf() {
+        const front = publicationCoverEditor;
+        const back = publicationCoverBackEditor;
+        const includeBack = getCheckboxValue('modal_coverBackEnabled');
+        const publicationName = getLastPublicationSelection()?.publicationName || '';
+        const frontPdf = fullYamlObjectForModal?.cover?.output_pdf || '';
+        const backPage = (Array.isArray(fullYamlObjectForModal?.cover_pages) ? fullYamlObjectForModal.cover_pages : [])
+            .find(page => page?.id === 'back');
+        const backPdf = backPage?.output_pdf || '';
+        const problems = [];
+        if (!front.currentTemplate || !front.state.background) {
+            problems.push('Select a front cover design.');
+        } else if (front.state.dirty || !frontPdf) {
+            problems.push('The front cover has unsaved changes. Click Save under the front cover.');
+        }
+        if (includeBack) {
+            if (!back.currentTemplate || !back.state.background) {
+                problems.push('Select a back cover design, or uncheck Include cover back.');
+            } else if (back.state.dirty || !backPdf || backPage.template !== back.currentTemplate) {
+                problems.push('The back cover has unsaved changes. Click Save under the back cover.');
+            }
+        }
+        if (problems.length) {
+            showAlert && showAlert({
+                title: 'Download Cover PDF',
+                message: problems.join(' '),
+                type: 'warning'
+            });
+            return;
+        }
+        const button = document.getElementById('coverPdfDownloadBtn');
+        const spinner = document.getElementById('coverPdfDownloadSpinner');
+        if (button) button.disabled = true;
+        if (spinner) spinner.style.display = 'inline-block';
+        try {
+            const resp = await fetch(COVER_PDF_DOWNLOAD_API, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                credentials: 'same-origin',
+                body: JSON.stringify({
+                    publication: publicationName,
+                    front_pdf: coverFileNameFromUrl(frontPdf),
+                    back_pdf: includeBack ? coverFileNameFromUrl(backPdf) : '',
+                    assn_id: getCoverRuntimeContext().assnId || ''
+                })
+            });
+            if (!resp.ok) {
+                const data = await resp.json().catch(() => null);
+                throw new Error(data?.error || `HTTP ${resp.status}`);
+            }
+            const blob = await resp.blob();
+            const disposition = resp.headers.get('Content-Disposition') || '';
+            const encodedName = disposition.match(/filename\*=UTF-8''([^;]+)/i);
+            const filename = encodedName ? decodeURIComponent(encodedName[1]) : 'cover.pdf';
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        } catch (error) {
+            console.error('Cover PDF download failed:', error);
+            showAlert && showAlert({
+                title: 'Download Cover PDF',
+                message: error.message,
+                type: 'danger'
+            });
+        } finally {
+            if (button) button.disabled = false;
+            if (spinner) spinner.style.display = 'none';
         }
     }
 

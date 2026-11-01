@@ -68,6 +68,13 @@ checkPages(CoverPages::readBack(["cover_back_enabled: false\n", $valid]) === nul
 checkPages(CoverPages::readBack(["cover_enabled: false\n", $valid]) === null, 'disabled covers preserve front-only behavior');
 checkPages(CoverPages::readBack(['old non-YAML legacy input']) === null, 'legacy publications without back settings retain their existing reader');
 checkPages(CoverPages::readBack(["title: Test\n", $valid]) !== null, 'companion supplies missing back settings');
+// Save Publication Properties writes companion YAML as a delimited block, with Windows or Unix line endings.
+foreach (["---\n" . $valid . "\n---", "---\r\n" . str_replace("\n", "\r\n", $valid) . "\r\n---\r\n", "---\n" . $valid . "...\n"] as $delimited) {
+    checkPages(CoverPages::readBack([$delimited])['output_svg'] === 'cover/back: graphic.svg',
+        'companion YAML saved between --- markers is read as one document');
+}
+checkPages(CoverPages::readBack(["title: 'a --- b'\n" . $valid])['output_svg'] === 'cover/back: graphic.svg',
+    'dashes inside values are not treated as markers');
 expectPagesFailure(fn() => CoverPages::readBack(["cover_back_enabled: 'true'\n"]), 'true or false');
 expectPagesFailure(fn() => CoverPages::readBack(["cover_back_enabled: true\n"]), 'no saved artwork');
 expectPagesFailure(fn() => CoverPages::readBack(["cover_back_enabled: true\ncover_pages: {}\n"]), 'no saved artwork');
