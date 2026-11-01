@@ -108,13 +108,17 @@ the Administrators Guide's Server Deployment Guide.
 measures line breaks, and re-renders when they arrive.
 
 On a local macOS host (MAMP), install every cover font for all users
-(`/Library/Fonts`): Homebrew's `rsvg-convert` finds fonts through macOS
-(CoreText), not fontconfig, and picks up newly installed fonts without a restart.
+(`/Library/Fonts`). `config.php` sets `PANGOCAIRO_BACKEND=fc` on macOS so
+Homebrew's `rsvg-convert` finds fonts through fontconfig, as on the server. Its
+default CoreText lookup works from a terminal, but MAMP's Apache is launched as root
+outside the login session and gets only system fonts from it, so every cover font
+silently became Helvetica. Newly installed fonts are picked up without a restart.
 The `docker/fonts/` files can be installed directly. Variable and static font
-files both render correct weights. With a variable font, `pdffonts` may label bold
-text `OpenSans-Regular` (CoreText) or `CairoFont-*` (fontconfig). To verify,
+files both render correct weights. With a variable font, `pdffonts` may label the
+text `CairoFont-*` instead of the family name. To verify,
 publish a cover and confirm that `pdffonts` lists the cover font rather than
-Helvetica, then check the weight visually.
+Helvetica, then check the weight visually. A check from a terminal is not enough;
+render through the web server.
 
 [`publish.php`](../../pages/publish.php) creates `publicationCoverEditor` and
 binds its actions to the existing single-cover function names for compatibility

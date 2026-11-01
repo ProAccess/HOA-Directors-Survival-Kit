@@ -366,14 +366,22 @@
                     let autoFit = node.getAttribute('data-autofit') === '1';
                     const savedLeading = toNum(node.getAttribute('data-leading'), 0);
                     let leading = savedLeading > 0 ? savedLeading : null;
+                    const isBuilderExport = node.hasAttribute('data-width');
+                    const matrix = node.transform?.baseVal?.consolidate?.()?.matrix || null;
+                    // Illustrator sets rotated or horizontally scaled type with transform="... rotate(90) scale(.7 1)".
+                    // Cover Builder exports record the same as data-rotation and data-glyph-scale-x.
+                    const shape = coverTextTransformShape(matrix);
+                    let rotation = isBuilderExport ? toNum(node.getAttribute('data-rotation'), 0) : shape.rotation;
+                    let glyphScaleX = isBuilderExport ? toNum(node.getAttribute('data-glyph-scale-x'), 1) : shape.glyphScaleX;
+                    if (!(glyphScaleX > 0)) glyphScaleX = 1;
+                    const transformedType = !isBuilderExport && (rotation !== 0 || Math.abs(glyphScaleX - 1) > 0.001 || Math.abs(shape.sizeScale - 1) > 0.001);
                     // Illustrator writes no leading value; a multi-line placeholder reveals it as baseline spacing.
                     // Cover Builder exports (data-width) record leading explicitly, so automatic stays automatic.
-                    if (!leading && !node.hasAttribute('data-width') && tspans.length > 1) {
+                    if (!leading && !isBuilderExport && tspans.length > 1) {
                         const y0 = toNum(tspans[0].getAttribute('y'), NaN);
                         const y1 = toNum(tspans[1].getAttribute('y'), NaN);
                         const gap = Number.isFinite(y0) && Number.isFinite(y1) ? y1 - y0 : toNum(tspans[1].getAttribute('dy'), NaN);
-                        const scaleY = Math.abs(node.transform?.baseVal?.consolidate?.()?.matrix?.d || 1);
-                        if (Number.isFinite(gap) && gap > 0) leading = +(gap * scaleY).toFixed(2);
+                        if (Number.isFinite(gap) && gap > 0) leading = +(gap * shape.sizeScale).toFixed(2);
                     }
                     const savedContainer = ['x', 'y', 'width', 'height'].map(k => toNum(node.getAttribute(`data-container-${k}`), NaN));
                     let container = savedContainer.every(Number.isFinite) && savedContainer[2] > 0 ?

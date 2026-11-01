@@ -47,6 +47,14 @@ if ((string)getenv('HOME') === '') {
     putenv('HOME=' . sys_get_temp_dir());
 }
 
+// On macOS, rsvg-convert's text library (Pango) asks the CoreText font service by default.
+// MAMP's Apache is launched as root outside the login session and gets only system fonts
+// from that service, so every cover font in /Library/Fonts silently became Helvetica.
+// The fontconfig backend reads the font files directly, as the Linux server does.
+if (PHP_OS_FAMILY === 'Darwin' && (string)getenv('PANGOCAIRO_BACKEND') === '') {
+    putenv('PANGOCAIRO_BACKEND=fc');
+}
+
 // --- External binary paths (env-overridable for production/Docker; MAMP/Homebrew paths as fallback) ---
 // Resolution order: explicit env var -> `command -v` on PATH -> known install locations.
 // Set R_BIN/PANDOC_BIN/RSVG_BIN/GS_BIN/PHP_CLI_BIN in .env to override on hosts where none of this applies.

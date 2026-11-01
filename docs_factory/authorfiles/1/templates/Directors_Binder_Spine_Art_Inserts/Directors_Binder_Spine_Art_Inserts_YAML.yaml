@@ -131,11 +131,12 @@ cover:
   template_source: author
   export_format: jpeg-high
   export_quality: 0.9
-  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Spine_Art_Inserts/cover/Binder%20spine%20front.svg
   author_omit_byline_permission: false
-  output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Spine_Art_Inserts/cover/Binder%20spine%20front.jpg
+  output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/Directors_Binder_Spine_Art_Inserts/cover/Binder spine front.jpg
   output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Spine_Art_Inserts/cover/Binder%20spine%20front.pdf
+  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Spine_Art_Inserts/cover/Binder%20spine%20front.svg
   output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Spine_Art_Inserts/cover/Binder%20spine%20front.png
+  output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Spine_Art_Inserts/cover/Binder%20spine%20front.jpg
 cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Spine_Art_Inserts/cover/Binder%20spine%20front.svg
 cover_pages:
   - id: back
@@ -1151,10 +1152,10 @@ cover_pages:
     aspect_locked: true
     author_omit_byline_permission: false
     export_format: jpeg-high
-    output_svg: cover/cover-back-9ef24a21-13f9-40af-a27e-6c27c942febc.svg
-    output_pdf: cover/cover-back-9ef24a21-13f9-40af-a27e-6c27c942febc.pdf
-    output_png: cover/cover-back-9ef24a21-13f9-40af-a27e-6c27c942febc.png
-    output_path: cover/cover-back-9ef24a21-13f9-40af-a27e-6c27c942febc.png
+    output_svg: cover/cover-back-98f4f9b6-215f-47af-8262-bae55d215192.svg
+    output_pdf: cover/cover-back-98f4f9b6-215f-47af-8262-bae55d215192.pdf
+    output_png: cover/cover-back-98f4f9b6-215f-47af-8262-bae55d215192.png
+    output_path: cover/cover-back-98f4f9b6-215f-47af-8262-bae55d215192.png
     output_digest: 134874884e5cea32c1632a883ae5ac1eed0b339b7ddbadd61563c6a986220e3b
 cover_back_enabled: true
 
