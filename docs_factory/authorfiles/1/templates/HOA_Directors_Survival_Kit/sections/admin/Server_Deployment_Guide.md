@@ -83,6 +83,11 @@ docker compose -f docker-compose.prod.yml up -d
 
 The first command (`build`) assembles the recipe — expect this to take several minutes
 the first time. The second command (`up -d`) starts the app running in the background.
+Then install the app's add-ons, as described in Step 4 of "Rebuilding the app" below:
+
+```bash
+docker compose -f docker-compose.prod.yml exec web composer install --no-dev --optimize-autoloader
+```
 
 ### Step 5: Set up the database (first time only)
 
@@ -132,6 +137,18 @@ it changes anything. It then:
 If the backup fails, nothing else happens and nothing on the server changes. Send the
 message to your technical contact.
 
+**Before you type `yes`, scan the dry-run list for these names.** Most updates need
+nothing more than `./deploy.sh --live`. A few files, though, mean the server needs an
+extra step after the update finishes:
+
+| If the list includes...                                                | After the update, follow...       |
+| ---------------------------------------------------------------------- | --------------------------------- |
+| `Dockerfile.web`, anything in `docker/`, or `latex-packages.txt` | "Rebuilding the app," Steps 1–5  |
+| `composer.lock` or `composer.json` (and none of the files above)   | "Rebuilding the app," Step 4 only |
+
+If you're not sure, follow the full rebuild recipe. Running it when it wasn't needed does
+no harm; the app is just unavailable for a minute or two while it restarts.
+
 ### Publishing an updated template
 
 When a template (for example, the Directors Handbook) has been updated on a developer's
@@ -147,16 +164,177 @@ are not touched. The Authors and Administrators Guides are internal and never go
 menu; your technical contact updates them with `--source-only` added to the end of the
 command.
 
-### When you're told to "rebuild" (rare)
+### Rebuilding the app (occasional)
 
-Occasionally a change adds something the recipe itself needs (not just a page or feature,
-but a new underlying tool). Your technical contact will tell you when this is required.
-When they do, run this on the server:
+Now and then, an update adds something to the recipe itself rather than to the app's
+pages: a new font for cover text, a new document-creation program, or a new add-on that
+the app's code depends on. These don't take effect until the server rebuilds. The table
+in "Publishing a code update" above tells you when that applies, and your technical
+contact may also tell you directly.
+
+**Do this after `./deploy.sh --live` has finished**, so the server already has the new
+files.
+
+**Step 1: Connect to the server.** From your own computer:
+
+```bash
+ssh root@your-server-address
+```
+
+Replace `your-server-address` with the address your technical contact gave you. Every
+command in the remaining steps is typed on the server.
+
+**Step 2: Go to the app's folder.**
 
 ```bash
 cd /var/www/html
-docker compose -f docker-compose.prod.yml up -d --build
 ```
+
+**Step 3: Rebuild and restart.** Paste these two lines one at a time, waiting for each to
+finish:
+
+```bash
+docker compose -f docker-compose.prod.yml build
+docker compose -f docker-compose.prod.yml up -d
+```
+
+The first (`build`) assembles the updated recipe. It can take several minutes and prints
+a lot of text; that's normal. The second (`up -d`) swaps the running app for the new one.
+The site is briefly unavailable while it restarts.
+
+**Step 4: Update the app's add-ons.** This step is easy to miss, and skipping it can
+leave features broken even though the site loads. Paste:
+
+```bash
+docker compose -f docker-compose.prod.yml exec web composer install --no-dev --optimize-autoloader
+```
+
+It ends with a line such as `Generating optimized autoload files`. A note that there is
+"Nothing to install, update or remove" is also fine; it means the add-ons were already
+current.
+
+*Why this is a separate step:* the app keeps its add-ons (in a folder named `vendor`) on
+the server itself rather than inside the recipe, and code updates deliberately don't copy
+that folder. This command brings it up to date with the list the developer sent
+(`composer.lock`).
+
+**Step 5: Check that it worked.**
+
+```bash
+docker compose -f docker-compose.prod.yml ps
+```
+
+The `STATUS` column should say `Up`. Then confirm the site answers:
+
+```bash
+curl -fsS http://127.0.0.1/index.php >/dev/null && echo OK
+```
+
+You should see `OK`. If the update added cover fonts, confirm the server can find one of
+them, for example:
+
+```bash
+docker compose -f docker-compose.prod.yml exec web fc-match "Oswald"
+```
+
+The answer should name Oswald (for example, `Oswald-VariableFont_wght.ttf: "Oswald" "Regular"`).
+If it names a different font, such as DejaVu, the font didn't install: send the output
+of Step 3 to your technical contact.
+
+Finally, open the website in your browser, log in, and publish a small document as a
+PDF. If that works, you're done. Type `exit` to disconnect from the server.
+
+**If any step prints an error,** stop there, copy the last 30–40 lines on the screen, and
+send them to your technical contact. Members' documents and profiles aren't affected by
+a rebuild; they live in a separate folder that these commands don't touch.
+
+### Adding a new cover font (occasional)
+
+The Cover Builder can use only fonts that are installed on the server. If a font is
+missing, the server quietly substitutes another, so the published cover won't match the
+design. Adding a font has three parts: download it, add it to the app on a developer's
+computer, and rebuild the server so it picks the font up.
+
+*Why not just copy the font file onto the server?* The server's fonts are part of the
+recipe described in "What This App Needs to Run." A font copied there by hand would vanish
+at the next rebuild, and the Cover Builder wouldn't list it. Fonts travel to the server
+with a code update, like everything else.
+
+#### Part 1: Choose and download the font
+
+1. **Pick a font from Google Fonts** (fonts.google.com). These fonts are free to install
+   on a server, and the Cover Builder uses Google's copy to show the font in your browser
+   while you design. A font from anywhere else needs your technical contact's review
+   first: its license must allow installing it on a server and embedding it in PDFs.
+2. On the font's page, select **Get font**, then **Download all**, and unzip the file.
+3. Look inside the unzipped folder. You'll need:
+   - `OFL.txt`: the license, which must travel with the font.
+   - The font files, ending in `.ttf`. If there's a folder named `static`, use the files
+     in it (one per weight, such as `Lora-Bold.ttf`). If not, use the file or files with
+     `VariableFont` in the name. Don't mix the two kinds.
+
+#### Part 2: Add the font to the app (on a developer's computer)
+
+4. **Put the files in the app's font folder.** In the app's code, create a folder under
+   `docker/fonts/` named after the font with the spaces removed (for example,
+   `docker/fonts/Lora` or `docker/fonts/PlayfairDisplay`). Copy the `.ttf` files and
+   `OFL.txt` into it.
+5. **Add the font to the Cover Builder's list.** This is a few short code changes,
+   listed under "Cover editor foundation" in the developer README
+   (`docs_factory/Documentation/README.md`). Ask your developer, or the AI assistant, to
+   "add the cover font in `docker/fonts/Lora` following the README checklist." The
+   automated cover tests confirm that nothing was missed:
+
+   ```bash
+   node docs_factory/tests/cover_editor_test.js
+   ```
+
+6. **Install the font on the developer's Mac too**, so covers published there match the
+   server. Install it for all users:
+
+   ```bash
+   sudo cp docker/fonts/Lora/*.ttf /Library/Fonts/
+   ```
+
+   Replace `Lora` with the folder name from Step 4. The Mac asks for your login
+   password. Then, in the local app, set some cover text in the new font, publish the
+   cover as a PDF, and check its appearance. Authors who design artwork in Illustrator
+   should install the font on their own computers as well.
+
+#### Part 3: Put the font on the server
+
+7. **Preview the update** from the developer's computer:
+
+   ```bash
+   ./deploy.sh --dry-run
+   ```
+
+   The list should include the new files under `docker/fonts/`. As the table in
+   "Publishing a code update" says, that means a rebuild.
+8. **Send the update:**
+
+   ```bash
+   ./deploy.sh --live
+   ```
+
+9. **Rebuild the server** by following "Rebuilding the app," Steps 1–5, above. In
+   Step 5's font check, use the new font's name:
+
+   ```bash
+   docker compose -f docker-compose.prod.yml exec web fc-match "Lora"
+   ```
+
+   The answer must name the new font. If it names a different one (such as DejaVu
+   Sans), the font isn't installed. Check that the files are in their own folder under
+   `docker/fonts/` and end in `.ttf` or `.otf`, then send the output to your technical
+   contact.
+10. **Try it in the live app.** Open the Cover Builder, choose the new font for a text
+    area, save, and publish the cover as a PDF. The text should appear in the new font,
+    in the weight you chose.
+
+**Removing a font** works the same way in reverse. Before you remove one, check that no
+saved cover or cover template still uses it, because those covers would switch to a
+substitute font the next time they're published.
 
 ### Restarting the app
 

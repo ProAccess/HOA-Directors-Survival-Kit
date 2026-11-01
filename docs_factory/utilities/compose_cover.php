@@ -364,6 +364,7 @@ function resolve_font_path($font)
         'opensans' => ['OpenSans-Regular.ttf', 'OpenSans.ttf', 'OpenSans-VariableFont_wdth,wght.ttf'],
         'cormorantsc' => ['CormorantSC-Regular.ttf'],
         'encodesanssemicondensed' => ['EncodeSansSemiCondensed-Regular.ttf'],
+        'meaculpa' => ['MeaCulpa-Regular.ttf'],
         'oswald' => ['Oswald-VariableFont_wght.ttf', 'Oswald-Regular.ttf'],
         'poppins' => ['Poppins-Regular.ttf']
     ];
@@ -381,6 +382,7 @@ function resolve_font_path($font)
         '/usr/share/fonts/truetype/open-sans/',
         '/usr/local/share/fonts/hoakit/CormorantSC/',
         '/usr/local/share/fonts/hoakit/EncodeSansSemiCondensed/',
+        '/usr/local/share/fonts/hoakit/MeaCulpa/',
         '/usr/local/share/fonts/hoakit/Oswald/',
         '/usr/local/share/fonts/hoakit/Poppins/'
     ];

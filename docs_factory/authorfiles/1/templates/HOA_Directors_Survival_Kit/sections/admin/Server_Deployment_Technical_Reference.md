@@ -218,12 +218,29 @@ If migrations fail, the code is already deployed; the script stops with the comm
 re-run once the migration is fixed. Restore from the backup only if the new code itself
 is the problem.
 
-Only rebuild the image when `Dockerfile.web` or `docs_factory/gendocs/templates/latex-packages.txt`
-changes (a new system package, PHP extension, R package, or LaTeX package):
+Rebuild the image when `Dockerfile.web`, anything under `docker/` (bundled cover fonts,
+entrypoint, SMTP configuration), or `docs_factory/gendocs/templates/latex-packages.txt`
+changes (a new system package, PHP extension, R package, LaTeX package, or font). Because
+`docker-compose.prod.yml` bind-mounts the repo over `/var/www/html`, the `vendor/` the image
+build installs is hidden; the app uses the host's `vendor/`, which `deploy.sh` never syncs.
+So also run `composer install` in the container after a rebuild and after **any**
+`composer.lock` change, even a code-only deploy:
 
 ```bash
-ssh root@<host> "cd /var/www/html && docker compose -f docker-compose.prod.yml up -d --build"
+ssh root@<host> "cd /var/www/html \
+  && docker compose -f docker-compose.prod.yml up -d --build \
+  && docker compose -f docker-compose.prod.yml exec web composer install --no-dev --optimize-autoloader"
 ```
+
+For a `composer.lock`-only change, run just the `exec web composer install` command.
+After a font change, confirm with `docker compose -f docker-compose.prod.yml exec web
+fc-match "Oswald"`; rsvg-convert silently substitutes a missing font. The Cookbook's
+"Rebuilding the app" gives the same sequence step by step, and its "Adding a new cover
+font" covers the whole path from download to verified PDF. Fonts must go through
+`docker/fonts/` and a rebuild: anything copied into the running container's font
+directories is lost on the next rebuild. The code checklist for a new font (font list,
+web-font preview, weight catalog, `resolve_font_path()`, tests) is in the developer
+README (`docs_factory/Documentation/README.md`, "Cover editor foundation").
 
 Settings — host, server paths, data and backup locations, retention — live in
 `scripts/deploy_common.sh` and can be overridden per run through the environment, for

@@ -291,9 +291,10 @@ assert.ok(fontList, 'cover font list exists');
 vm.runInContext(fontList[0].replace('const ', 'var '), fontContext);
 ['normalizeFontFamilyName', 'normalizeFontWeightValue'].forEach(name => vm.runInContext(publishFunction(name), fontContext));
 assert.deepEqual([...fontContext.COVER_FONT_FAMILIES].sort(),
-    ['Cormorant SC', 'Encode Sans Semi Condensed', 'Open Sans', 'Oswald', 'Poppins']);
+    ['Cormorant SC', 'Encode Sans Semi Condensed', 'Mea Culpa', 'Open Sans', 'Oswald', 'Poppins']);
 for (const [raw, family] of [
     ['Oswald-Bold, Oswald', 'Oswald'],
+    ["MeaCulpa-Regular, 'Mea Culpa'", 'Mea Culpa'],
     ["CormorantSC-SemiBold, 'Cormorant SC'", 'Cormorant SC'],
     ['EncodeSansSemiCondensed-Medium', 'Encode Sans Semi Condensed'],
     ['Poppins-BoldItalic', 'Poppins'],
@@ -310,7 +311,7 @@ for (const [raw, weight] of [['Thin', '100'], ['Extra Light', '200'], ['Light', 
 const dockerfile = fs.readFileSync(path.join(root, 'Dockerfile.web'), 'utf8');
 assert.ok(/fonts-open-sans/.test(dockerfile) && /COPY docker\/fonts\/ \/usr\/local\/share\/fonts\/hoakit\//.test(dockerfile),
     'the Docker image installs every cover font');
-for (const dir of ['CormorantSC', 'EncodeSansSemiCondensed', 'Oswald', 'Poppins']) {
+for (const dir of ['CormorantSC', 'EncodeSansSemiCondensed', 'MeaCulpa', 'Oswald', 'Poppins']) {
     const files = fs.readdirSync(path.join(root, 'docker/fonts', dir));
     assert.ok(files.includes('OFL.txt') && files.some(file => file.endsWith('.ttf')), `${dir} ships its fonts and license`);
 }

@@ -13133,7 +13133,7 @@
     }
 
     // Cover fonts installed on the publishing server (Debian fonts-open-sans plus docker/fonts).
-    const COVER_FONT_FAMILIES = ['Open Sans', 'Cormorant SC', 'Encode Sans Semi Condensed', 'Oswald', 'Poppins'];
+    const COVER_FONT_FAMILIES = ['Open Sans', 'Cormorant SC', 'Encode Sans Semi Condensed', 'Mea Culpa', 'Oswald', 'Poppins'];
 
     function normalizeFontFamilyName(fam) {
         if (!fam) return '';
@@ -13154,6 +13154,7 @@
         'open sans': 'https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap',
         'cormorant sc': 'https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@300;400;500;600;700&display=swap',
         'encode sans semi condensed': 'https://fonts.googleapis.com/css2?family=Encode+Sans+Semi+Condensed:wght@100;200;300;400;500;600;700;800;900&display=swap',
+        'mea culpa': 'https://fonts.googleapis.com/css2?family=Mea+Culpa&display=swap',
         'oswald': 'https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap',
         'poppins': 'https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap'
     };

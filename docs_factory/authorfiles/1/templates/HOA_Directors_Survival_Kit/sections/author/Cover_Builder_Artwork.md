@@ -109,13 +109,14 @@ Cover text falls into two kinds, and each has its own rule.
 * **Fixed lettering** never changes, such as the name on a binder spine. Convert it to outlines in Illustrator (**Type > Create Outlines**). Outlined lettering reproduces exactly, with no font required.
 * **Field text** (Title, Subtitle, Date, and Byline) must remain live text. **Set it in one of the cover fonts below.**
 
-**Cover fonts.** These five typefaces are installed on the publishing server, and the Cover Builder displays each of them in every browser. The published cover matches what you see in the editor. Readers see the same typeface on any computer: published PDFs carry their fonts with them, and Word and HTML covers are placed as pictures.
+**Cover fonts.** These six typefaces are installed on the publishing server, and the Cover Builder displays each of them in every browser. The published cover matches what you see in the editor. Readers see the same typeface on any computer: published PDFs carry their fonts with them, and Word and HTML covers are placed as pictures.
 
 | Font | Character | Weights | Italic |
 |---|---|---|---|
 | Open Sans | Friendly, highly readable sans serif; the default | Light, Regular, Semibold, Bold, Extra Bold | Yes |
 | Cormorant SC | Elegant serif in small capitals; lowercase letters appear as smaller capitals | Light through Bold | No |
 | Encode Sans Semi Condensed | Readable sans serif that fits more words on a line | Thin through Black | No |
+| Mea Culpa | Flowing calligraphic script; best for a short accent such as a name or a single word, set large | Regular only | No |
 | Oswald | Tall, condensed display sans serif for strong titles | Extra Light through Bold | No |
 | Poppins | Modern geometric sans serif | Thin through Black | Yes |
 
@@ -123,7 +124,7 @@ To use one in Illustrator, install the same font on your computer from Google Fo
 
 **Embedding a font in the SVG does not work.** The published cover is produced on the server, which uses only the fonts installed there. A font embedded in the SVG is ignored.
 
-**Use other fonts only after they are installed on the server.** The Cover Builder's font list also offers Arial, Courier New, Garamond, Georgia, Helvetica, Times New Roman, and Verdana. Many computers include these, but the standard publishing server does not. When a font is missing, the server substitutes another one, which changes the look and can change line widths enough that text no longer fits its container. Choosing a weight or italic that a cover font lacks has the same effect. If a design needs another font, ask the server administrator to install it first, then check the published PDF.
+**Use other fonts only after they are installed on the server.** The Cover Builder's font list also offers Arial, Courier New, Garamond, Georgia, Helvetica, Times New Roman, and Verdana. Many computers include these, but the standard publishing server does not. When a font is missing, the server substitutes another one, which changes the look and can change line widths enough that text no longer fits its container. Choosing a weight or italic that a cover font lacks has the same effect. If a design needs another font, ask the server administrator to install it first (the Administrators Guide's Server Deployment Guide explains how, under "Adding a new cover font"), then check the published PDF.
 
 The typeface, color, size, weight, and style you set in Illustrator are read automatically, including bold and italic.
 

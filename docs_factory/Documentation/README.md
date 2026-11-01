@@ -85,18 +85,24 @@ Cover PDFs are produced by `rsvg-convert`, which uses only fonts installed on th
 server and ignores SVG `@font-face` embedding; a missing font is silently
 substituted (for example, Helvetica). The supported cover fonts are listed in
 `COVER_FONT_FAMILIES` (`publish.php`): Open Sans, Cormorant SC, Encode Sans Semi
-Condensed, Oswald, and Poppins. `Dockerfile.web` installs Open Sans from Debian
+Condensed, Mea Culpa, Oswald, and Poppins. `Dockerfile.web` installs Open Sans from Debian
 (`fonts-open-sans`) and copies the others, which Debian does not package, from
 [`docker/fonts/`](../../docker/fonts/) (SIL Open Font License, with each
 `OFL.txt`) into `/usr/local/share/fonts/hoakit/`.
 
 To add a cover font, keep these in step: the font files and license in
-`docker/fonts/`, `COVER_FONT_FAMILIES`, `GOOGLE_FONT_MAP` (editor preview and
+`docker/fonts/<Folder>/`, `COVER_FONT_FAMILIES`, `GOOGLE_FONT_MAP` (editor preview and
 line-break measurement), the weight catalog in
-`updateFontWeightOptionsForFamily()`, `resolve_font_path()` in `compose_cover.php`,
-and the Fonts table in the Authors Guide. Offer only weights and styles that are
+`updateFontWeightOptionsForFamily()`, `resolve_font_path()` in `compose_cover.php`
+(both the family-to-file map and the `/usr/local/share/fonts/hoakit/<Folder>/` entry
+in its directory list), the expected family and folder lists in
+`docs_factory/tests/cover_editor_test.js`, and the Fonts table in the Authors Guide.
+Offer only weights and styles that are
 installed on the server; otherwise the PDF substitutes a different face than the
-preview shows.
+preview shows. The font reaches production only through an image rebuild, because
+`Dockerfile.web` copies `docker/fonts/` into the system font folder at build time; the
+step-by-step procedure, including the `fc-match` check, is "Adding a new cover font" in
+the Administrators Guide's Server Deployment Guide.
 `normalizeFontFamilyName()` maps Illustrator's PostScript names (for example,
 `Oswald-Bold, Oswald`) to the family. The editor waits for web fonts before it
 measures line breaks, and re-renders when they arrive.

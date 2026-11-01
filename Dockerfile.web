@@ -89,7 +89,8 @@ RUN sed -i -E 's/^Timeout[[:space:]]+[0-9]+/Timeout 3600/' /etc/apache2/apache2.
 # files). rsvg-convert finds them through fontconfig. Kept after the slow R/TeX layers so
 # adding a font does not rebuild them.
 COPY docker/fonts/ /usr/local/share/fonts/hoakit/
-RUN fc-cache -f
+# COPY keeps host modes; a font folder saved owner-only would be unreadable to www-data.
+RUN chmod -R a+rX /usr/local/share/fonts/hoakit && fc-cache -f
 
 WORKDIR /var/www/html
 
