@@ -173,8 +173,14 @@ ssh root@<host> "cd /var/www/html && docker compose -f docker-compose.prod.yml u
 - `docs_factory/publications/` — server-side author-published templates
 - `docs_factory/authorfiles/` — author template working copies (run a second, targeted`rsync` for `authorfiles/1/`, the canonical template library, when that content changes)
 - `.env`, `certs/`, `node_modules/`, `vendor/` (server installs its own via Composer)
+- `*.lock` runtime lock files — except the project's root `composer.lock`, which must
+  sync because the image build runs `composer install` from it. An out-of-date server
+  lock fails the build with "Required package … is not present in the lock file."
 
-`rsync`'s `--exclude-from` does **not** support git-style `!` negation. For an exception
+`rsync`'s `--exclude-from` does **not** support git-style `!` negation. A file-level
+exception works only as a `+ ` include line *above* the broader exclude, anchored to the
+transfer root (as `+ /composer.lock` precedes `*.lock`); the first matching rule wins.
+For a directory exception
 (like syncing only `authorfiles/1/`), sync that subtree directly instead of trying to
 carve out an include/exclude rule against the whole-repo sync — an `--include=
 'docs_factory/authorfiles/1/***'` / `--exclude='docs_factory/authorfiles/***'` combo

@@ -66,6 +66,9 @@ docs_factory/gendocs/legal_packages/cache/last_saved/
 dependency_index_*.json
 # Per-machine AI account state; a local one would show a false notice on the server.
 docs_factory/gendocs/legal_packages/cache/ai_account_status.json
+# The project's composer.lock must reach the server (the image build installs from it);
+# this anchored include must stay above *.lock, which matches runtime lock files.
++ /composer.lock
 *.lock
 
 docs_factory/gendocs/legal_packages/cache/statutes_nj
