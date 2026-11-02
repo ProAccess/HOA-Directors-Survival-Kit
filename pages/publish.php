@@ -1,11 +1,15 @@
 <!-- Publish.php included -->
-<script src="<?php echo $url_base; ?>js/cover-editor.js"></script>
-<script src="<?php echo $url_base; ?>js/cover-editor-actions.js"></script>
-<script src="<?php echo $url_base; ?>js/cover-pages.js"></script>
+<?php // The ?v= modification time makes browsers fetch these scripts again whenever they change. ?>
+<script src="<?php echo $url_base; ?>js/cover-editor.js?v=<?php echo (int)@filemtime(__DIR__ . '/../js/cover-editor.js'); ?>"></script>
+<script src="<?php echo $url_base; ?>js/cover-editor-actions.js?v=<?php echo (int)@filemtime(__DIR__ . '/../js/cover-editor-actions.js'); ?>"></script>
+<script src="<?php echo $url_base; ?>js/cover-pages.js?v=<?php echo (int)@filemtime(__DIR__ . '/../js/cover-pages.js'); ?>"></script>
 <script>
     const publicationCoverEditor = new HOACoverEditor();
     const publicationCoverBackEditor = new HOACoverEditor();
     publicationCoverBackEditor.actions = HOACreateCoverEditorActions(publicationCoverBackEditor);
+    // Each design's Save button is enabled only when there is something to save.
+    publicationCoverEditor.onStateChanged = editor => updateCoverSaveButton(editor);
+    publicationCoverBackEditor.onStateChanged = editor => updateCoverSaveButton(editor);
 
     // Set up authorModeChanged event listener for autofill button and author fields - use a single setup approach
     function setupPublishAuthorModeListener() {
@@ -1031,6 +1035,8 @@
         renderCoverColorSwatches,
         selectCoverColorSwatch,
         handleCoverColorInputChange,
+        syncCoverHexField,
+        handleCoverHexInputChange,
         setCoverColorMode,
         updateCoverColorModeUI,
         clearCoverSelection,
@@ -9996,6 +10002,11 @@
                         const isCoverText = evt.target.id === 'coverInputText' || evt.target.dataset?.coverControl === 'coverInputText';
                         if (!isCoverText) evt.preventDefault();
                         evt.stopPropagation();
+                        // Return applies a typed hex color; preventing the default would otherwise skip the change event.
+                        if (evt.target.id === 'coverInputColorHex' || evt.target.dataset?.coverControl === 'coverInputColorHex') {
+                            HOACoverEditor.forElement(evt.target).actions.handleCoverHexInputChange(evt.target);
+                        }
+                        if (evt.target.id === 'modal_accentColorHex') applyAccentHexInput(evt.target);
                     }, true);
                 }
 
@@ -10018,14 +10029,14 @@
                     }
                 });
 
-                // Refresh color swatches on accent change; recolored covers (all but the user's own templates) need saving again.
+                // Refresh color swatches on accent change; recolored covers (shared templates only) need saving again.
                 const accentInput = document.getElementById('modal_accentColor');
                 if (accentInput) {
                     accentInput.addEventListener('input', () => {
                         renderCoverColorSwatches();
                         publicationCoverBackEditor.actions.renderCoverColorSwatches();
                         for (const editor of [publicationCoverEditor, publicationCoverBackEditor]) {
-                            if (editor.state.background && editor.templateSource !== 'user') editor.state.dirty = true;
+                            if (editor.state.background && !['user', 'author'].includes(editor.templateSource)) editor.state.dirty = true;
                         }
                     });
                 }
@@ -11006,7 +11017,7 @@
                                data-placement="top"
                                title="Primary accent color for headings, SVG fills, and derived shades"
                                oninput="updateAccentSwatches(); HOACoverEditor.forElement(this).actions.renderCoverColorSwatches();" onchange="updateAccentSwatches(); HOACoverEditor.forElement(this).actions.renderCoverColorSwatches();">
-                            <span id="modal_accentColorHex" style="font-family:monospace; font-size:0.85em; color:#333;"></span>
+                            <input type="text" id="modal_accentColorHex" class="form-control form-control-sm" style="width:90px; font-family:monospace;" maxlength="7" spellcheck="false" autocomplete="off" placeholder="#RRGGBB" title="Hex accent color, such as #5CAC34" aria-label="Accent hex color" onchange="applyAccentHexInput(this)">
                         </div>
                         <div id="modal_accentSwatches" style="display:flex; flex-wrap:nowrap; gap:12px; align-items:flex-start; justify-content:flex-start; margin-top:4px; font-size:0.8em; color:#444; overflow-x:auto; padding-bottom:4px;">
                             <div class="accent-swatch" data-key="accent-darkest" data-label="accent-darkest" style="text-align:center; min-width:72px;"></div>
@@ -11143,7 +11154,8 @@
                                                         <button id="coverColorModeStroke" type="button" class="btn btn-light btn-sm" style="width:32px; height:32px; padding:0; display:flex; align-items:center; justify-content:center; background:#f8f9fa;" title="Stroke color" onclick="HOACoverEditor.forElement(this).actions.setCoverColorMode('stroke')"><i class="far fa-square" style="color:#222; font-size:19px;"></i></button>
                                                     </div>
                                                     <span style="display:inline-block; width:1px; height:24px; background:#ccc; margin:0 6px;"></span>
-                                                    <input id="coverInputColor" type="color" class="form-control form-control-sm" style="width:60px; padding:0;" title="Select any color" onchange="HOACoverEditor.forElement(this).actions.handleCoverColorInputChange(this.value)">
+                                                    <input id="coverInputColor" type="color" class="form-control form-control-sm" style="width:60px; padding:0;" title="Select any color" oninput="HOACoverEditor.forElement(this).actions.syncCoverHexField(this.value)" onchange="HOACoverEditor.forElement(this).actions.handleCoverColorInputChange(this.value)">
+                                                    <input id="coverInputColorHex" type="text" class="form-control form-control-sm" style="width:84px; font-family:monospace;" maxlength="7" spellcheck="false" autocomplete="off" placeholder="#RRGGBB" title="Hex color, such as #5FB336" aria-label="Hex color" onchange="HOACoverEditor.forElement(this).actions.handleCoverHexInputChange(this)">
                                                     <div style="display:flex; align-items:center; gap:6px; flex:1 1 auto; flex-wrap:wrap;">
                                                         <div id="coverColorSwatches" style="display:flex; gap:4px; flex-wrap:wrap; flex:1 1 auto;"></div>
                                                         <div style="display:flex; align-items:center; gap:4px; min-width:140px;">
@@ -11270,8 +11282,8 @@
                                         <!-- Shared by the front and back builders (the back clones this row); buttons act on their own design. -->
                                         <div data-cover-save-controls style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap; align-items:center; margin-bottom:8px;">
                                             <img id="coverComposeSpinner" src="<?php echo $url_path_kit_images; ?>processing.gif" alt="Processing" style="display:none; width:27px; height:27px;" />
-                                            <button type="button" class="dialog-button" title="Save this design as a template you can reuse for covers of your other documents." onclick="saveCoverDesignAsTemplate(HOACoverEditor.forElement(this))">Save as Template</button>
-                                            <button type="button" class="dialog-button" title="Save this design for this document and update its cover PDF." onclick="saveCoverDesign(HOACoverEditor.forElement(this))">Save</button>
+                                            <button type="button" id="coverSaveTemplateButton" class="dialog-button" title="Save this design as a template you can reuse for covers of your other documents." onclick="saveCoverDesignAsTemplate(HOACoverEditor.forElement(this))">Save as Template</button>
+                                            <button type="button" id="coverSaveDesignButton" class="dialog-button" title="Save this design for this document and update its cover PDF." onclick="saveCoverDesign(HOACoverEditor.forElement(this))">Save</button>
                                         </div>
                                         <!-- Per-format downloads retired from the UI in favor of Download Cover PDF (front and back).
                                         <div data-cover-output-controls style="display:flex; gap:3px; justify-content:flex-end; flex-wrap:wrap; align-items:center; margin-bottom:0;">
@@ -11309,6 +11321,10 @@
                                         <button type="button" class="dialog-button" onclick="openCoverTemplateBrowser(publicationCoverBackEditor)">Select Back Template</button>
                                         <button type="button" class="dialog-button" onclick="clearCoverBackSelection()">Clear Back</button>
                                     </div>
+                                    <div id="coverBackStatusBar" style="display:none; margin-bottom:8px; padding:6px 10px; border-radius:4px; font-size:0.82em; background:#eef6ee; border:1px solid #b2d9b2; color:#2a6a2a;">
+                                        <span id="coverBackStatusLabel" style="font-weight:600;">✔ Saved back:</span>
+                                        <span id="coverBackStatusName" style="font-family:monospace; margin-left:4px;"></span>
+                                    </div>
                                     <div id="coverBackLoadStatus" role="status" style="font-size:0.85em; margin-bottom:8px;"></div>
                                     <div id="back_modal_coverPickerContainer" data-cover-control="modal_coverPickerContainer" style="display:none; margin-bottom:10px; max-height:420px; overflow:auto;"></div>
                                     <div id="coverBackEditorMount"></div>
@@ -11339,6 +11355,30 @@
         publicationCoverBackEditor.actions.renderCoverElementList();
         publicationCoverBackEditor.actions.renderCoverOverlay(null);
         document.getElementById('coverBackLoadStatus').textContent = 'No back template selected.';
+        updateCoverBackStatusLabel('');
+    }
+
+    // Names the back's template above the back editor, as the front's bar names its saved cover. The back's own
+    // files have generated names, so the template it was made from is the meaningful name.
+    function updateCoverBackStatusLabel(templateUrl) {
+        const bar = document.getElementById('coverBackStatusBar');
+        const label = document.getElementById('coverBackStatusLabel');
+        const nameEl = document.getElementById('coverBackStatusName');
+        if (!bar || !label || !nameEl) return;
+        if (!templateUrl) {
+            bar.style.display = 'none';
+            nameEl.textContent = '';
+            return;
+        }
+        const name = coverFileNameFromUrl(templateUrl);
+        const saved = (fullYamlObjectForModal?.cover_pages || []).find(page => page?.id === 'back');
+        const isSaved = !!saved?.output_svg && !!saved.template && coverFileNameFromUrl(saved.template) === name;
+        label.textContent = isSaved ? '✔ Saved back:' : 'Selected back:';
+        bar.style.background = isSaved ? '#eef6ee' : '#f5f5f5';
+        bar.style.borderColor = isSaved ? '#b2d9b2' : '#ccc';
+        bar.style.color = isSaved ? '#2a6a2a' : '#333';
+        nameEl.textContent = name;
+        bar.style.display = '';
     }
 
     function resolveCoverBackAssetUrl(asset, publicationName = getLastPublicationSelection()?.publicationName) {
@@ -11479,6 +11519,7 @@
         if (!editor.state.background?.dataUrl) {
             editor.state.loadError = true;
             status.textContent = 'The cover back could not be loaded. Select its template again before saving.';
+            updateCoverBackStatusLabel('');
             return;
         }
         if (Array.isArray(page.elements) && page.elements.length) {
@@ -11494,6 +11535,7 @@
         editor.actions.pushCoverHistory();
         editor.state.dirty = false;
         status.textContent = 'Back design loaded. Use Save Publication Properties to keep your changes.';
+        updateCoverBackStatusLabel(page.template);
     }
 
     /**
@@ -12215,15 +12257,38 @@
         updateAccentSwatches();
     }
 
+    // Typed accent color: applied through the picker's own events so swatches, covers, and dirty state follow.
+    function applyAccentHexInput(field) {
+        const input = document.getElementById('modal_accentColor');
+        if (!field || !input) return;
+        const typed = field.value.trim().replace(/^#/, '');
+        if (!/^([0-9a-f]{3}|[0-9a-f]{6})$/i.test(typed)) {
+            field.classList.add('is-invalid');
+            return;
+        }
+        const hex = '#' + (typed.length === 3 ? typed.replace(/./g, c => c + c) : typed).toLowerCase();
+        field.classList.remove('is-invalid');
+        if (input.value.toLowerCase() === hex) {
+            field.value = hex.toUpperCase();
+            return;
+        }
+        input.value = hex;
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+
     function updateAccentSwatches() {
         const input = document.getElementById('modal_accentColor');
         if (!input) return;
         const base = input.value || ACCENT_DEFAULT;
         const palette = buildAccentPalette(base);
 
-        // Update hex label beside the picker
-        const hexSpan = document.getElementById('modal_accentColorHex');
-        if (hexSpan) hexSpan.textContent = base;
+        // Update hex field beside the picker
+        const hexField = document.getElementById('modal_accentColorHex');
+        if (hexField) {
+            hexField.value = base.toUpperCase();
+            hexField.classList.remove('is-invalid');
+        }
 
         document.querySelectorAll('#modal_accentSwatches .accent-swatch').forEach(el => {
             const key = el.getAttribute('data-key');
@@ -14465,6 +14530,7 @@
             // Re-render status bar/thumbnail and refresh buttons after assets settled
             await updateCoverTemplatePreview();
             // The saved files now match the design; later edits mark it unsaved again.
+            publicationCoverEditor.state.savedOutputsMissing = false;
             publicationCoverEditor.state.dirty = false;
             updateCoverTemplateStatusLabel();
             updateCoverDownloadButtons();
@@ -14482,8 +14548,44 @@
     }
 
     // The Save and Save as Template buttons appear under both the front and back designs; each acts on its own design.
-    function saveCoverDesign(editor = publicationCoverEditor) {
-        return editor === publicationCoverBackEditor ? saveCoverBack() : composeCoverNow();
+    async function saveCoverDesign(editor = publicationCoverEditor) {
+        try {
+            return await (editor === publicationCoverBackEditor ? saveCoverBack() : composeCoverNow());
+        } finally {
+            updateCoverSaveButton(editor);
+        }
+    }
+
+    // Save is available only when a design has something to save: an edit since it was loaded or saved, or a design
+    // (such as a newly selected template) that is not yet the one saved with this publication. Save as Template copies
+    // the design to My Templates, which is useful even when unchanged, so it needs only a loaded design.
+    function updateCoverSaveButton(editor) {
+        if (!editor?.root) return;
+        const button = editor.element('coverSaveDesignButton');
+        const templateButton = editor.element('coverSaveTemplateButton');
+        const hasDesign = !!(editor.currentTemplate && editor.state.background && !editor.state.loadError);
+        let needsSave = false;
+        if (hasDesign) {
+            if (editor.state.savedOutputsMissing) {
+                // The saved files were found missing or out of date (for example, by Download Cover PDF).
+                needsSave = true;
+            } else if (editor === publicationCoverBackEditor) {
+                const saved = (fullYamlObjectForModal?.cover_pages || []).find(page => page?.id === 'back');
+                const savedHere = !!saved?.output_svg && !!saved.template &&
+                    coverFileNameFromUrl(saved.template) === coverFileNameFromUrl(editor.currentTemplate);
+                needsSave = editor.state.dirty || !savedHere;
+            } else {
+                needsSave = editor.state.dirty || !editor.state.savedSvgUrl;
+            }
+        }
+        const setEnabled = (control, enabled, disabledTitle) => {
+            if (!control) return;
+            if (!control.dataset.enabledTitle) control.dataset.enabledTitle = control.title;
+            control.disabled = !enabled;
+            control.title = enabled ? control.dataset.enabledTitle : disabledTitle;
+        };
+        setEnabled(button, needsSave, hasDesign ? 'No changes to save. Edit the design to enable Save.' : 'Select a design first.');
+        setEnabled(templateButton, hasDesign, 'Select a design first.');
     }
 
     function saveCoverDesignAsTemplate(editor = publicationCoverEditor) {
@@ -14513,9 +14615,11 @@
                 await persistCoverBackAssets(yamlData, publicationName, fields?.assn_ID?.value || '');
                 if (!fullYamlObjectForModal) fullYamlObjectForModal = {};
                 fullYamlObjectForModal.cover_pages = yamlData.cover_pages;
+                editor.state.savedOutputsMissing = false;
                 editor.state.dirty = false;
             });
             if (status) status.textContent = 'Cover back saved. Use Save Publication Properties to keep it with this publication.';
+            updateCoverBackStatusLabel((fullYamlObjectForModal?.cover_pages || []).find(page => page?.id === 'back')?.template || '');
         } catch (error) {
             console.error('Saving the cover back failed:', error);
             showAlert && showAlert({
@@ -14631,6 +14735,12 @@
             });
             if (!resp.ok) {
                 const data = await resp.json().catch(() => null);
+                // The named design's saved PDF is missing or out of date: enable its Save button so it can be recreated.
+                const stale = data?.side === 'back' ? back : (data?.side === 'front' ? front : null);
+                if (stale) {
+                    stale.state.savedOutputsMissing = true;
+                    updateCoverSaveButton(stale);
+                }
                 throw new Error(data?.error || `HTTP ${resp.status}`);
             }
             const blob = await resp.blob();

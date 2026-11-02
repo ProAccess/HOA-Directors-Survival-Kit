@@ -82,6 +82,36 @@ expectPagesFailure(fn() => CoverPages::readBack([$valid . "  - id: back\n    out
 expectPagesFailure(fn() => CoverPages::readBack(["cover_back_enabled: true\ncover_pages: [broken\n"]), 'Cannot read publication cover settings');
 expectPagesFailure(fn() => CoverPages::readBack(["cover_back_enabled: true\ncover_pages: []\n", $valid]), 'no saved artwork');
 
+// Superseded cover-back sets are removed once no publication YAML refers to them.
+$pub = sys_get_temp_dir() . '/hoakit-prune-' . bin2hex(random_bytes(4));
+mkdir("$pub/cover", 0777, true);
+$kept = 'cover-back-11111111-1111-4111-8111-111111111111';
+$other = 'cover-back-22222222-2222-4222-8222-222222222222';
+$stale = 'cover-back-33333333-3333-4333-8333-333333333333';
+$fresh = 'cover-back-44444444-4444-4444-8444-444444444444';
+file_put_contents("$pub/Pub_YAML.yaml", "---\r\ncover_pages:\r\n  - id: back\r\n    output_svg: cover/$kept.svg\r\n---");
+file_put_contents("$pub/Variant_YAML.yaml", "cover_pages:\n  - id: back\n    output_pdf: cover/$other.pdf\n");
+foreach ([$kept, $other, $stale, $fresh] as $set) {
+    foreach (['svg', 'pdf', 'png', 'jpg'] as $ext) file_put_contents("$pub/cover/$set.$ext", 'x');
+}
+file_put_contents("$pub/cover/Binder spine front.svg", 'front');
+foreach ([$kept, $other, $stale] as $set) {
+    foreach (glob("$pub/cover/$set.*") as $file) touch($file, time() - 3600);
+}
+$removed = CoverPages::pruneUnusedBackOutputs($pub);
+sort($removed);
+checkPages($removed === ["$stale.jpg", "$stale.pdf", "$stale.png", "$stale.svg"],
+    'only the unreferenced, older cover-back set is removed');
+checkPages(count(glob("$pub/cover/$kept.*")) === 4 && count(glob("$pub/cover/$other.*")) === 4,
+    'sets referenced by any YAML in the publication are kept');
+checkPages(count(glob("$pub/cover/$fresh.*")) === 4, 'a set saved within the grace period is kept');
+checkPages(is_file("$pub/cover/Binder spine front.svg"), 'front cover files are never touched');
+checkPages(CoverPages::pruneUnusedBackOutputs("$pub/missing") === [], 'a publication without a cover folder is left alone');
+array_map('unlink', glob("$pub/cover/*"));
+rmdir("$pub/cover");
+array_map('unlink', glob("$pub/*"));
+rmdir($pub);
+
 $dir = sys_get_temp_dir() . '/cover-pages-pdf-' . bin2hex(random_bytes(8));
 mkdir($dir);
 try {

@@ -76,6 +76,21 @@ The **Aa**/**AA** buttons (`setCoverTextCase()`) toggle a text element's
 `textCase` (`capital` or `upper`, saved as `data-text-case`). `coverDisplayText()`
 applies it at render time, before wrapping, so `text` and `data-text` keep the
 typed wording and field refreshes stay case-styled.
+Text elements also carry `rotation` (degrees) and `glyphScaleX` (horizontal
+glyph scale relative to the font size). `coverTextTransformShape()` splits an
+Illustrator text transform such as `translate(...) rotate(90) scale(.7 1)` into
+those two values plus a font-size scale. The box (`x`, `y`, `width`, `height`)
+is the unrotated layout box, turned about its center. The importer places it
+from the first baseline's start point, so placement is exact even if the
+measured run length is not. Point text gets 10% length headroom to avoid wrapping, and a
+rotated `-container` is kept in the text's own frame. Exports write
+`data-rotation`, `data-glyph-scale-x`, and the matching `transform`. Unrotated,
+unscaled text takes the original import path unchanged. Horizontally scaled text
+(`glyphScaleX` ≠ 1) is exported with one positioned `tspan` per letter, measured on
+the canvas including kerning. librsvg's PDF output (2.61, cairo 1.18) squeezes the
+glyphs of a scaled run but not the spacing between them, so a single run comes out
+about 1 ÷ scale too long in published PDFs, although PNG output and browsers are
+correct. Keep the per-letter export, and test scaled text by rendering a PDF, not only a PNG.
 
 The author-facing rules—layer organization, naming, fields and variables,
 containers, fonts, colors, photos, page size, Illustrator export settings, and
@@ -166,7 +181,45 @@ Checking reveals an independent editor using the same element controls as the
 front. Select a back template, edit its artwork, then save the design with its
 **Save** button or **Save Publication Properties**. Unchecking hides the editor
 but retains the template and artwork. **Clear Back** intentionally clears the
-design; an enabled empty or failed-to-load back cannot be saved.
+design; an enabled empty or failed-to-load back cannot be saved. Like the front's
+"Saved cover" bar, `updateCoverBackStatusLabel()` names the back's template above the
+back editor: "Saved back" when the publication's saved back was made from it, otherwise
+"Selected back". The back's own files have generated names, so the template name is shown.
+
+`state.dirty` is an accessor (`HOACoverEditor.reset()`). Every assignment to it,
+including unchanged values, calls `editor.onStateChanged`, as do reset, bind, and each
+`renderCoverOverlay()`. The render matters because some loads, such as choosing a
+template card, set `dirty` before the new background exists, and every load, edit,
+undo and clear ends with a render. `updateCoverSaveButton()` in `publish.php` recomputes
+from the current state each time, so no call is needed at each site.
+
+`publish.php` loads `cover-editor.js`, `cover-editor-actions.js`, and `cover-pages.js` with a
+`?v=<file modification time>` query, so browsers (including VS Code's built-in browser)
+fetch them again after every change, here or after a deploy. Keep the version
+query on any script tag added for the cover editor.
+
+On the canvas, every click is preceded by a press that starts a drag (`startCoverDrag`).
+A press with Shift, Command, or Control keeps the current selection, so
+`handleCoverElementClick` can add or remove the element. A modified drag (Command constrains
+the move to one axis) keeps the dragged element selected. In the Elements list,
+`selectCoverElementById()` follows list conventions: Shift-click selects the range from
+`editor.selectionAnchor` (the last plain or Command click, in either place) to the clicked
+row, in the displayed row order (`.cover-tree-row[data-id]`, topmost first). Command- or
+Control-click toggles one row, and Command-Shift-click adds a range. **Save** is enabled for an edit, or for a design that isn't yet the
+publication's saved one (the front's `savedSvgUrl` is empty, or the back's template
+differs from `cover_pages`). **Save as Template** needs only a loaded design.
+When **Download Cover PDF** finds a design's saved PDF missing or out of date, the
+endpoint names that design (`side`). The design is marked `state.savedOutputsMissing`,
+which enables its Save button, because saving recreates the files. A successful save
+clears the flag.
+
+Each changed back save writes a new `cover/cover-back-<uuid>` set (SVG, PDF, PNG,
+JPG). An unchanged design reuses the saved set by digest. The unique name keeps the
+previous set valid until the YAML records the new one, and avoids stale browser
+caches. After `saveYamlString` writes publication properties,
+`CoverPages::pruneUnusedBackOutputs()` deletes sets that no YAML file in the
+publication folder mentions. Sets less than 10 minutes old are kept so an in-flight save
+is not disturbed, and front cover files are never touched.
 
 ### Cover output controls
 

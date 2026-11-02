@@ -13,6 +13,10 @@
             this.templateCache = new Map();
             this.svgCache = new Map();
             this.tintedSvgCache = new Map();
+            // Called when the design's saved status may have changed: every assignment to state.dirty (even to its
+            // current value), reset, bind, and each preview render, which ends every load, edit, undo, and clear.
+            // Listeners such as the Save buttons recompute from the current state each time.
+            this.onStateChanged = null;
             this.reset();
         }
 
@@ -53,6 +57,7 @@
             this.unbind();
             this.root = root;
             owners.set(root, this);
+            this.notifyStateChanged();
             if (root.parentNode && global.MutationObserver) {
                 this.observer = new global.MutationObserver(() => {
                     if (this.root === root && !root.isConnected) this.unbind();
@@ -110,12 +115,25 @@
 
         reset() {
             this.cancelAccentUpdate();
-            this.state = HOACoverEditor.createState();
+            const state = HOACoverEditor.createState();
+            let dirty = false;
+            Object.defineProperty(state, 'dirty', {
+                enumerable: true,
+                configurable: true,
+                get: () => dirty,
+                set: value => {
+                    dirty = !!value;
+                    if (this.state === state) this.notifyStateChanged();
+                }
+            });
+            this.state = state;
             this.currentTemplate = '';
             this.savedTemplate = '';
             this.previewCleared = false;
             this.previewVersion = 0;
             this.elementListCollapsed = false;
+            // The element a Shift-click range in the Elements list extends from (the last plain or Command click).
+            this.selectionAnchor = null;
             this.templateSource = null;
             this.colorsAdjusted = false;
             this.hueAdjusted = false;
@@ -130,6 +148,16 @@
             this.templateCache.clear();
             this.svgCache.clear();
             this.tintedSvgCache.clear();
+            this.notifyStateChanged();
+        }
+
+        notifyStateChanged() {
+            if (typeof this.onStateChanged !== 'function') return;
+            try {
+                this.onStateChanged(this);
+            } catch (error) {
+                global.console?.warn('Cover editor dirty listener failed', error);
+            }
         }
 
         cancelAccentUpdate() {

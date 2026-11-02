@@ -108,6 +108,9 @@ Cover text falls into two kinds, and each has its own rule.
 
 * **Fixed lettering** never changes, such as the name on a binder spine. Convert it to outlines in Illustrator (**Type > Create Outlines**). Outlined lettering reproduces exactly, with no font required.
 * **Field text** (Title, Subtitle, Date, and Byline) must remain live text. **Set it in one of the cover fonts below.**
+* **Rotated or condensed live text** keeps its rotation and horizontal scale from Illustrator, such as spine lettering turned 90° and set at 70% width. It appears in the Cover Builder and the published cover exactly where the SVG places it. Keep condensed live text inside `hoakit-overlays` (or outline it): the PDF converter spaces horizontally scaled background text too widely, and only text in `hoakit-overlays` is corrected for this.
+
+**Positioning live lettering.** The Cover Builder and the publishing server space letters with the font's built-in spacing, which matches Illustrator when **Kerning** is **Auto** and **Tracking** is **0** in the Character panel. Export with **Decimal** set to **3** (see the export settings below) so the text's size and scaling arrive exactly. To center lettering between guides, turn on **Align To Glyph Bounds** in the Align panel's options; it centers the visible letters rather than the text's full line height. Outlined lettering avoids these concerns.
 
 **Cover fonts.** These six typefaces are installed on the publishing server, and the Cover Builder displays each of them in every browser. The published cover matches what you see in the editor. Readers see the same typeface on any computer: published PDFs carry their fonts with them, and Word and HTML covers are placed as pictures.
 
@@ -130,11 +133,12 @@ The typeface, color, size, weight, and style you set in Illustrator are read aut
 
 ## Colors and the Accent Color
 
-Covers adapt to the publication's **Accent Color**:
+Covers started from a **Global Template** adapt to the publication's **Accent Color**:
 
 * Colored text and shapes in `hoakit-overlays` are matched to the accent palette. Text uses a darker accent shade.
-* In **Global Templates**, colored artwork throughout the design is also shifted to the accent color. This applies to colors set by the SVG's style classes, Illustrator's default.
+* Colored artwork throughout the design is also shifted to the accent color. This applies to colors set by the SVG's style classes, Illustrator's default.
 * **Black, white, and grays are never changed.** Use them for anything that must keep its exact color.
+* **Your own colors are kept.** Covers saved with a publication, and templates in My Templates, reopen exactly as saved; changing the Accent Color does not recolor them. Set colors with the swatches or a hex value, then save.
 
 ## Photos
 
@@ -163,7 +167,7 @@ Change Photo swaps the image while keeping the frame. Embed images in the SVG (s
 | Font | SVG | Keeps field text live. **Convert To Outlines** would outline the fields too, so outline fixed lettering with **Type > Create Outlines** before exporting instead. |
 | Images | Embed | Keeps the design self-contained |
 | Object IDs | Layer Names | Carries your layer names into the SVG; **required** |
-| Decimal | 1 or 2 | Sufficient precision |
+| Decimal | 3 | Keeps text scaling exact. With fewer places, a horizontal scale of 66.6% is written as 70% and the published lettering runs about 5% longer than in Illustrator. |
 | Minify | Off | Keeps the file readable |
 
 3. Save the file to one of the cover template folders:
@@ -176,8 +180,10 @@ Change Photo swaps the image while keeping the frame. Embed images in the SVG (s
 ## Using the Cover Builder
 
 * **Elements list.** Click a row to select it. Use the eye to show or hide an element, the lock to protect it, and the trash can to delete it. Drag rows to change their stacking order.
+* **Selecting several elements.** In the Elements list, Shift-click selects every row from the last row you clicked to this one, ⌘-click (Ctrl-click on Windows) adds or removes a single row, and ⌘-Shift-click adds a range to the selection. In the preview, where elements have no order, Shift- or ⌘-click adds or removes a single element. A color, opacity, or stroke change then applies to every selected element, for example to recolor all of a design's lines at once. The controls show the values of the first selected element. Locked elements are not changed.
 * **Add.** Choose an element type and click **Add** to place new text, an image, or a shape.
 * **Position and size.** X, Y, Width, Height, Scale, and Z-layer adjust the selected element. The link icon keeps proportions, and the Transform buttons flip or rotate it.
+* **Color.** The fill and stroke buttons choose which color you're setting. Click the large swatch for your computer's color picker, type a hex value such as `#5FB336` in the box beside it and press Return, or click one of the palette swatches.
 * **Text controls** appear only when a text element is selected:
   * **Font Family**, **Font Size**, **Font Weight**, and **Font Style** set the typeface.
   * **Leading** is the distance between lines. Leave it empty for automatic leading (1.2 × the font size).
@@ -186,7 +192,7 @@ Change Photo swaps the image while keeping the frame. Embed images in the SVG (s
 * **Case buttons.** **Aa** (Capital Case) capitalizes the first letter of each word, and **AA** (Upper Case) shows all capitals. Other letters keep their case, so acronyms such as HOA stay intact. Case is a setting on the text box, not a change to the wording, so it keeps applying when the Title or Subtitle changes in Publication Properties. Click the highlighted button again to turn it off.
 * **Container alignment buttons.** For a text field with a container, three buttons beside the Text label move the text box to the container's left edge, center, or right edge. To change where lines break, narrow the field's **Width**, then click the center button to re-center the box over its container.
 * **Keyboard.** Undo with ⌘Z (Ctrl+Z on Windows). Redo with ⇧⌘Z or ⌘Y (Ctrl+Y). Delete or Backspace removes the selected element.
-* **Saving.** Each design has its own buttons at its bottom: **Save** stores that design with this document and updates its cover PDF, and **Save as Template** saves it to your templates for reuse. **Save Publication Properties** also saves both designs. Confirm that the status line in the Cover section shows your file.
+* **Saving.** Each design has its own buttons at its bottom: **Save** stores that design with this document and updates its cover PDF, and **Save as Template** saves it to your templates for reuse. **Save** is available only when there is something to save: an edit, or a newly selected template. **Save as Template** is available whenever a design is loaded, so you can save a finished cover as a template right after saving it. **Save Publication Properties** also saves both designs. Confirm that the status line in the Cover section shows your file.
 * **Download Cover PDF**, below both designs, downloads the saved cover as one PDF: the front, followed by the back when **Include cover back** is checked. It's ready to print two-sided. Save each design first; if one has unsaved changes, the button tells you which.
 
 ## Checklist Before Publishing

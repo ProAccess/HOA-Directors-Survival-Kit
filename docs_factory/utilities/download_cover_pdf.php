@@ -11,11 +11,12 @@ require_once(__DIR__ . '/../../vendor/autoload.php');
 
 use HOAKit\CoverPages;
 
-function cover_pdf_error(int $status, string $message): void
+function cover_pdf_error(int $status, string $message, string $side = ''): void
 {
     http_response_code($status);
     header('Content-Type: application/json');
-    echo json_encode(['success' => false, 'error' => $message]);
+    // "side" (front or back) tells the editor which design must be saved again to recreate its PDF.
+    echo json_encode(['success' => false, 'error' => $message] + ($side !== '' ? ['side' => $side] : []));
     exit;
 }
 
@@ -49,7 +50,7 @@ $ownerRoot = $isAuthorMode
     : rtrim($path_userfiles, '/\\') . '/' . $ownerId . '/' . $documents_area_segment;
 $coverDir = realpath($ownerRoot . $publication . '/cover');
 if ($coverDir === false || !is_dir($coverDir)) {
-    cover_pdf_error(404, 'This publication has no saved cover yet. Click Save under the front cover first.');
+    cover_pdf_error(404, 'This publication has no saved cover yet. Click Save under the front cover first.', 'front');
 }
 
 // A saved cover PDF in this publication's cover folder, rejected when its SVG was saved after it.
@@ -57,15 +58,15 @@ function saved_cover_pdf(string $coverDir, string $name, string $side): string
 {
     $name = basename($name);
     if ($name === '' || strtolower(pathinfo($name, PATHINFO_EXTENSION)) !== 'pdf') {
-        cover_pdf_error(400, "The $side cover has no saved PDF. Click Save under the $side cover first.");
+        cover_pdf_error(400, "The $side cover has no saved PDF. Click Save under the $side cover first.", $side);
     }
     $path = realpath($coverDir . '/' . $name);
     if ($path === false || dirname($path) !== $coverDir || !is_file($path) || filesize($path) === 0) {
-        cover_pdf_error(404, "The $side cover PDF is missing. Click Save under the $side cover first.");
+        cover_pdf_error(404, "The $side cover PDF is missing. Click Save under the $side cover first.", $side);
     }
     $svg = substr($path, 0, -4) . '.svg';
     if (is_file($svg) && filemtime($svg) > filemtime($path) + 2) {
-        cover_pdf_error(409, "The $side cover PDF is out of date. Click Save under the $side cover first.");
+        cover_pdf_error(409, "The $side cover PDF is out of date. Click Save under the $side cover first.", $side);
     }
     return $path;
 }

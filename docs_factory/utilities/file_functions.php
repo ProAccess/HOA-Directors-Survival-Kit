@@ -18,6 +18,18 @@ if (file_exists($aiAutoloadPath)) {
     require_once $aiAutoloadPath;
 }
 
+/** After publication properties are saved, removes cover-back sets the publication no longer uses. Never fails a save. */
+function pruneSupersededCoverBacks(string $publicationDir): void
+{
+    try {
+        if (!class_exists(\HOAKit\CoverPages::class)) return;
+        $deleted = \HOAKit\CoverPages::pruneUnusedBackOutputs($publicationDir);
+        if ($deleted) error_log('Removed superseded cover-back files in ' . $publicationDir . ': ' . implode(', ', $deleted));
+    } catch (Throwable $e) {
+        error_log('Cover-back cleanup skipped: ' . $e->getMessage());
+    }
+}
+
 function getPublicationAuthorFallbackFromUserRecord(string $fallback = ''): string
 {
     if (!isset($_SESSION['login']) || !$_SESSION['login']) {
@@ -3852,6 +3864,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $yamlContentString,
                     $settings
                 );
+                pruneSupersededCoverBacks(dirname($fullYamlPath));
                 echo json_encode(['success' => true, 'message' => 'Publication properties saved.', 'publication' => $publication]);
             } catch (Exception $e) {
                 error_log('saveYamlString Special settings: ' . $e->getMessage());
@@ -3863,6 +3876,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // This is the key fix: file_put_contents() by default overwrites the file.
         // This prevents the creation of a multi-document YAML stream.
         if (file_put_contents($fullYamlPath, $yamlContentString) !== false) {
+            pruneSupersededCoverBacks(dirname($fullYamlPath));
             echo json_encode(['success' => true, 'message' => 'YAML properties saved successfully.']);
         } else {
             echo json_encode(['success' => false, 'message' => 'Failed to write to YAML file. Check file permissions.']);

@@ -119,6 +119,33 @@ final class CoverPages
         return $coordinates;
     }
 
+    /**
+     * Deletes cover-back output sets in a publication's cover folder that no publication YAML file refers to.
+     * Each changed back save writes a new cover-back-<uuid> set, keeping the previous one valid until the YAML
+     * records the new set; superseded sets are removed here. Sets newer than the grace period are kept so a save
+     * still in progress (for example, in another tab) is not disturbed. Returns the deleted file names.
+     */
+    public static function pruneUnusedBackOutputs(string $publicationDir, int $graceSeconds = 600): array
+    {
+        $coverDir = rtrim($publicationDir, '/') . '/cover';
+        if (!is_dir($coverDir)) return [];
+        $references = '';
+        foreach (array_merge(glob($publicationDir . '/*.yaml') ?: [], glob($publicationDir . '/*_YAML.txt') ?: []) as $yamlFile) {
+            $text = @file_get_contents($yamlFile);
+            // An unreadable publication file could hold the only reference; delete nothing.
+            if ($text === false) return [];
+            $references .= $text;
+        }
+        $deleted = [];
+        foreach (scandir($coverDir) ?: [] as $name) {
+            if (!preg_match('/^(cover-back-[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})\.(?:svg|pdf|png|jpe?g)$/i', $name, $match)) continue;
+            $path = $coverDir . '/' . $name;
+            if (str_contains($references, $match[1]) || !is_file($path) || time() - (int)filemtime($path) < $graceSeconds) continue;
+            if (@unlink($path)) $deleted[] = $name;
+        }
+        return $deleted;
+    }
+
     public static function assemble(string $front, string $back, ?string $body, string $output): void
     {
         $frontBox = self::pageBox($front);

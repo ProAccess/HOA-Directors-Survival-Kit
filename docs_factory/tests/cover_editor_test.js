@@ -36,6 +36,29 @@ const makeRoot = (element, id = 'editor') => ({
 assert.notEqual(first.state, second.state);
 assert.notEqual(first.state.elements, second.state.elements);
 assert.notEqual(first.state.selectedIds, second.state.selectedIds);
+{
+    // Every assignment to state.dirty (and every reset) reaches the listener, so Save buttons follow loads and saves.
+    const watched = new Editor();
+    const seen = [];
+    watched.onStateChanged = editor => seen.push(editor.state.dirty);
+    watched.state.dirty = 1;
+    watched.state.dirty = false;
+    watched.state.dirty = false;
+    const stale = watched.state;
+    watched.reset();
+    stale.dirty = true;
+    watched.pushHistory();
+    assert.deepEqual(seen, [true, false, false, false, true], 'dirty assignments notify; a replaced state does not');
+    assert.equal(JSON.parse(JSON.stringify(watched.state)).dirty, true, 'dirty still serializes with the state');
+    watched.onStateChanged = () => { throw new Error('listener failure'); };
+    const warnings = [];
+    const savedConsole = context.console;
+    context.console = { warn: () => warnings.push('warned') };
+    watched.state.dirty = false;
+    context.console = savedConsole;
+    assert.equal(watched.state.dirty, false, 'a failing listener does not block editing');
+    assert.deepEqual(warnings, ['warned'], 'a failing listener is reported');
+}
 first.currentTemplate = 'first.svg';
 first.savedTemplate = 'first-saved.svg';
 first.templateSource = 'author';
@@ -395,12 +418,67 @@ vm.runInContext(`var publicationCoverEditor = { id: 'front' }, publicationCoverB
     function composeCoverNow() { calls.push('front save'); }
     function saveCoverBack() { calls.push('back save'); }
     function saveCoverAsTemplate() { calls.push('front template'); }
-    function saveCoverBackAsTemplate() { calls.push('back template'); }`, routing);
-['saveCoverDesign', 'saveCoverDesignAsTemplate'].forEach(name => vm.runInContext(publishFunction(name), routing));
+    function saveCoverBackAsTemplate() { calls.push('back template'); }
+    function updateCoverSaveButton(editor) { calls.push('refresh ' + editor.id); }`, routing);
+['saveCoverDesign', 'saveCoverDesignAsTemplate'].forEach(name => {
+    const source = publishFunction(name);
+    vm.runInContext(/\bawait\b/.test(source) && !/^async /.test(source) ? `async ${source}` : source, routing);
+});
 vm.runInContext(`saveCoverDesign(publicationCoverEditor); saveCoverDesign(publicationCoverBackEditor);
     saveCoverDesignAsTemplate(publicationCoverEditor); saveCoverDesignAsTemplate(publicationCoverBackEditor);`, routing);
-assert.deepEqual([...routing.calls], ['front save', 'back save', 'front template', 'back template'],
+assert.deepEqual(routing.calls.filter(call => !call.startsWith('refresh')), ['front save', 'back save', 'front template', 'back template'],
     'each design\'s buttons save that design');
+setImmediate(() => assert.deepEqual(routing.calls.filter(call => call.startsWith('refresh')), ['refresh front', 'refresh back'],
+    'each design\'s Save button is refreshed after saving'));
+
+{
+    // Save is enabled only for an edit or a design not yet saved with the publication.
+    const buttons = vm.createContext({ URL, window: { location: { origin: 'https://proaccess:8890' } } });
+    vm.runInContext(publishFunction('coverFileNameFromUrl'), buttons);
+    vm.runInContext(publishFunction('updateCoverSaveButton'), buttons);
+    const makeEditor = (id, state, currentTemplate) => {
+        const button = { title: 'Save this design', dataset: {}, disabled: false };
+        const templateButton = { title: 'Save as a template', dataset: {}, disabled: false };
+        return { id, button, templateButton, root: {}, currentTemplate, state,
+            element: name => name === 'coverSaveDesignButton' ? button : name === 'coverSaveTemplateButton' ? templateButton : null };
+    };
+    const front = makeEditor('front', { background: {}, dirty: false, savedSvgUrl: 'cover/front.svg' }, 'cover/front.svg');
+    const back = makeEditor('back', { background: {}, dirty: false }, 'https://x/cover_templates/Binder%20spine%20back.svg');
+    buttons.publicationCoverEditor = front;
+    buttons.publicationCoverBackEditor = back;
+    buttons.fullYamlObjectForModal = { cover_pages: [{ id: 'back', template: 'https://y/Binder%20spine%20back.svg', output_svg: 'cover/cover-back-1.svg' }] };
+    const state = editor => (buttons.updateCoverSaveButton(editor), editor.button.disabled ? 'disabled' : 'enabled');
+    assert.equal(state(front), 'disabled', 'an unchanged saved front cannot be saved again');
+    assert.match(front.button.title, /No changes/, 'a disabled Save explains why');
+    assert.equal(front.templateButton.disabled, false, 'an unchanged design can still be saved as a template');
+    front.state.dirty = true;
+    assert.equal(state(front), 'enabled', 'an edited front can be saved');
+    assert.equal(front.button.title, 'Save this design', 'the original tooltip returns when Save is enabled');
+    front.state.dirty = false;
+    front.state.savedSvgUrl = '';
+    assert.equal(state(front), 'enabled', 'a newly selected front template can be saved');
+    assert.equal(state(back), 'disabled', 'an unchanged saved back cannot be saved again');
+    back.state.savedOutputsMissing = true;
+    assert.equal(state(back), 'enabled', 'a back whose saved files are missing can be saved again to recreate them');
+    back.state.savedOutputsMissing = false;
+    back.currentTemplate = 'https://x/cover_templates/Other%20back.svg';
+    assert.equal(state(back), 'enabled', 'a newly selected back template can be saved');
+    back.currentTemplate = 'https://x/cover_templates/Binder%20spine%20back.svg';
+    back.state.dirty = true;
+    assert.equal(state(back), 'enabled', 'an edited back can be saved');
+    back.state.loadError = true;
+    assert.equal(state(back), 'disabled', 'a back that failed to load cannot be saved');
+    assert.equal(back.templateButton.disabled, true, 'a back that failed to load cannot be saved as a template');
+    front.currentTemplate = '';
+    assert.equal(state(front), 'disabled', 'Save is disabled when no design is loaded');
+    assert.ok(front.templateButton.disabled && /Select a design/.test(front.templateButton.title),
+        'Save as Template is disabled, with an explanation, when no design is loaded');
+    front.currentTemplate = 'cover/front.svg';
+    state(front);
+    assert.ok(!front.templateButton.disabled && front.templateButton.title === 'Save as a template',
+        'Save as Template and its tooltip return when a design is loaded');
+    console.log('PASS Save buttons are enabled only when a design has something to save');
+}
 
 (async () => {
     const downloads = vm.createContext({ URL, window: { location: { origin: 'https://proaccess:8890' } }, setTimeout });
@@ -411,6 +489,8 @@ assert.deepEqual([...routing.calls], ['front save', 'back save', 'front template
         var getLastPublicationSelection = () => ({ publicationName: 'Binder' });
         var getCoverRuntimeContext = () => ({ assnId: '' });
         var showAlert = a => alerts.push(a);
+        var refreshed = [];
+        var updateCoverSaveButton = editor => refreshed.push(editor === publicationCoverBackEditor ? 'back' : 'front');
         var document = { getElementById: () => null };
         var fetch = async (url, init) => { requests.push(JSON.parse(init.body)); return { ok: false, json: async () => ({ error: 'stop' }) }; };
         var publicationCoverEditor = { currentTemplate: 'front.svg', state: { background: {}, dirty: false } };
@@ -425,6 +505,14 @@ assert.deepEqual([...routing.calls], ['front save', 'back save', 'front template
     vm.runInContext('backChecked = false; requests.length = 0; alerts.length = 0;', downloads);
     await downloads.downloadCoverPdf();
     assert.equal(downloads.requests[0].back_pdf, '', 'the back is left out when Include cover back is unchecked');
+    assert.equal(downloads.refreshed.length, 0, 'an error that names no design enables no Save button');
+    vm.runInContext(`backChecked = true; requests.length = 0; alerts.length = 0;
+        fetch = async (url, init) => { requests.push(JSON.parse(init.body));
+            return { ok: false, json: async () => ({ error: 'The back cover PDF is missing. Click Save under the back cover first.', side: 'back' }) }; };`, downloads);
+    await downloads.downloadCoverPdf();
+    assert.ok(downloads.publicationCoverBackEditor.state.savedOutputsMissing && !downloads.publicationCoverEditor.state.savedOutputsMissing &&
+        JSON.stringify(downloads.refreshed) === '["back"]' && /back cover PDF is missing/.test(downloads.alerts[0].message),
+        'a missing back PDF enables the back\'s Save button so its files can be recreated');
     vm.runInContext(`backChecked = true; requests.length = 0; alerts.length = 0;
         publicationCoverEditor.state.dirty = true; publicationCoverBackEditor.currentTemplate = 'cover/other.svg';`, downloads);
     await downloads.downloadCoverPdf();
@@ -463,6 +551,107 @@ front.actions.adjustCoverPreviewZoom(0.5);
 back.actions.adjustCoverPreviewZoom(-0.2);
 assert.equal(frontLabel.textContent, '150%');
 assert.equal(backLabel.textContent, '80%');
+{
+    // A choice of template clears the design before its background loads; every render refreshes Save buttons.
+    const rendered = new Editor();
+    rendered.actions = context.HOACreateCoverEditorActions(rendered);
+    const preview = { id: 'coverBuilderPreview', innerHTML: '', style: {}, setAttribute() {}, addEventListener() {} };
+    const previewRoot = makeRoot(preview, 'renderRoot');
+    preview.parentNode = previewRoot;
+    rendered.bind(previewRoot);
+    let refreshes = 0;
+    rendered.onStateChanged = () => refreshes++;
+    rendered.actions.renderCoverOverlay(null);
+    assert.ok(/Select a cover template/.test(preview.innerHTML) && refreshes === 1,
+        'rendering an empty preview refreshes the Save buttons');
+    rendered.unbind();
+}
+{
+    // Several elements can be selected from the Elements list (as on the canvas) and recolored together.
+    const multi = new Editor();
+    multi.actions = context.HOACreateCoverEditorActions(multi);
+    // The Elements list shows the topmost element first, so its order differs from the stored order.
+    const shownOrder = ['title', 'line-c', 'line-b', 'line-a'];
+    const rows = shownOrder.map(id => ({ id: '', getAttribute: name => name === 'data-id' ? id : null }));
+    const listRoot = {
+        id: 'multiRoot', parentNode: {}, isConnected: true,
+        querySelectorAll: selector => selector.includes('cover-tree-row') ? rows : [],
+        contains: () => false
+    };
+    multi.bind(listRoot);
+    multi.state.elements = [
+        { id: 'line-a', type: 'shape', shape: 'rect', color: '#111111', x: 0, y: 0, width: 4, height: 100 },
+        { id: 'line-b', type: 'shape', shape: 'rect', color: '#222222', x: 10, y: 0, width: 4, height: 100 },
+        { id: 'line-c', type: 'shape', shape: 'rect', color: '#444444', x: 20, y: 0, width: 4, height: 100 },
+        { id: 'title', type: 'text', text: 'Title', color: '#333333', x: 0, y: 0, width: 100, height: 20, font: { size: 16 } }
+    ];
+    const click = (id, mods = {}) => multi.actions.selectCoverElementById(id, { stopPropagation() {}, ...mods });
+    click('line-a');
+    click('line-b', { metaKey: true });
+    assert.deepEqual([...multi.state.selectedIds], ['line-a', 'line-b'], 'Command-click adds a row to the selection');
+    const priorConsole = context.console;
+    context.console = { log() {}, warn() {}, debug() {}, info() {} };
+    multi.actions.updateCoverElementField('color', '#005d9c');
+    context.console = priorConsole;
+    assert.deepEqual(multi.state.elements.map(el => el.color), ['#005d9c', '#005d9c', '#444444', '#333333'],
+        'a color change applies to every selected element and nothing else');
+    click('line-b', { metaKey: true });
+    assert.deepEqual([...multi.state.selectedIds], ['line-a'], 'Command-click on a selected row removes it');
+    click('title');
+    click('line-b', { shiftKey: true });
+    assert.deepEqual([...multi.state.selectedIds], ['title', 'line-c', 'line-b'],
+        'Shift-click selects the rows from the last clicked row to this one, in the order shown');
+    click('line-a', { shiftKey: true });
+    assert.deepEqual([...multi.state.selectedIds], ['title', 'line-c', 'line-b', 'line-a'],
+        'a further Shift-click extends the range from the same starting row');
+    click('line-c');
+    click('line-a', { shiftKey: true });
+    assert.deepEqual([...multi.state.selectedIds], ['line-c', 'line-b', 'line-a'], 'a Shift-click range replaces the selection');
+    click('title', { metaKey: true });
+    click('line-c', { metaKey: true, shiftKey: true });
+    assert.deepEqual([...multi.state.selectedIds].sort(), ['line-a', 'line-b', 'line-c', 'title'],
+        'Command-Shift-click adds a range to the selection');
+    click('title');
+    assert.deepEqual([...multi.state.selectedIds], ['title'], 'a plain click selects only that row');
+    multi.selectionAnchor = null;
+    multi.state.selectedIds = ['line-c'];
+    click('line-a', { shiftKey: true });
+    assert.deepEqual([...multi.state.selectedIds], ['line-c', 'line-b', 'line-a'],
+        'before any click, a Shift-click range starts at the row already selected');
+    multi.unbind();
+    // On the canvas each click is preceded by a press that starts a drag; a modified press must keep the selection.
+    const overlay = {
+        id: 'coverBuilderOverlaySvg',
+        viewBox: { baseVal: { width: 100, height: 100 } },
+        getBoundingClientRect: () => ({ left: 0, top: 0, width: 100, height: 100 })
+    };
+    const canvasRoot = makeRoot(overlay, 'canvasRoot');
+    overlay.parentNode = canvasRoot;
+    multi.bind(canvasRoot);
+    const event = (mods = {}) => ({ clientX: 5, clientY: 5, stopPropagation() {}, preventDefault() {}, ...mods });
+    const press = (id, mods) => {
+        multi.actions.startCoverDrag(event(mods), id);
+        multi.actions.endCoverDrag?.();
+        multi.actions.handleCoverElementClick(event(mods), id);
+    };
+    context.console = { log() {}, warn() {}, debug() {}, info() {} };
+    press('line-a');
+    press('line-b', { shiftKey: true });
+    assert.deepEqual([...multi.state.selectedIds], ['line-a', 'line-b'], 'Shift-click on the canvas adds an element');
+    press('title', { metaKey: true });
+    assert.deepEqual([...multi.state.selectedIds], ['line-a', 'line-b', 'title'], 'Command-click on the canvas adds an element');
+    press('line-b', { ctrlKey: true });
+    assert.deepEqual([...multi.state.selectedIds], ['line-a', 'title'], 'a modified click on a selected element removes it');
+    multi.actions.startCoverDrag(event({ metaKey: true }), 'title');
+    multi.drag.moved = true;
+    multi.actions.handleCoverElementClick(event({ metaKey: true }), 'title');
+    assert.deepEqual([...multi.state.selectedIds], ['line-a', 'title'], 'a Command-drag keeps the dragged element selected');
+    press('line-b');
+    assert.deepEqual([...multi.state.selectedIds], ['line-b'], 'a plain canvas click selects only that element');
+    context.console = priorConsole;
+    multi.unbind();
+    console.log('PASS several elements can be selected and recolored together');
+}
 assert.equal(front.state.previewZoom, 1.5);
 assert.equal(back.state.previewZoom, 0.8);
 front.actions.toggleCoverAspectLock();

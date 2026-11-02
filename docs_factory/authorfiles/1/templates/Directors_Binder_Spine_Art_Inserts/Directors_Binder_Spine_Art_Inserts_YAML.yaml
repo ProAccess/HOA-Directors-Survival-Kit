@@ -135,8 +135,8 @@ cover:
   output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/Directors_Binder_Spine_Art_Inserts/cover/Binder spine front.jpg
   output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Spine_Art_Inserts/cover/Binder%20spine%20front.pdf
   output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Spine_Art_Inserts/cover/Binder%20spine%20front.svg
-  output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Spine_Art_Inserts/cover/Binder%20spine%20front.png
   output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Spine_Art_Inserts/cover/Binder%20spine%20front.jpg
+  output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Spine_Art_Inserts/cover/Binder%20spine%20front.png
 cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Spine_Art_Inserts/cover/Binder%20spine%20front.svg
 cover_pages:
   - id: back
@@ -274,8 +274,8 @@ cover_pages:
         type: group
         x: 12.300000190734863
         'y': -0.699999988079071
-        width: 588.1000366210938
-        height: 796
+        width: 586.6000366210938
+        height: 793.4000244140625
         color: '#000000'
         fill: '#000000'
         stroke: none
@@ -287,34 +287,18 @@ cover_pages:
           <g xmlns="http://www.w3.org/2000/svg">
                 <g id="Guides_2">
                   <g>
-                    <path class="st6" d="M571.1,790.6" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
-                    <path class="st6" d="M571.1-.4" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
-                    <path class="st6" d="M557.6,790.6" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
-                    <path class="st6" d="M557.6-.4" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
-                    <path class="st6" d="M600.3,795.3" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
-                    <path class="st6" d="M530.6,790.6" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
-                    <path class="st6" d="M530.6-.4" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
-                  </g>
-                  <g>
-                    <path class="st6" d="M364.1,791.7" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
                     <line class="st6" x1="368.6" y1="-.3" x2="368.6" y2="791.7" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
-                    <path class="st6" d="M377.6,791.7" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
                     <line class="st6" x1="386.6" y1="-.3" x2="386.6" y2="791.7" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
                     <line class="st6" x1="395.6" y1="-.3" x2="395.6" y2="791.7" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
                     <line class="st6" x1="341.6" y1="-.7" x2="341.6" y2="791.3" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
                     <line class="st6" x1="350.6" y1="-.7" x2="350.6" y2="791.3" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
-                    <path class="st6" d="M404.6,791.7" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
                   </g>
                   <g>
-                    <path class="st6" d="M571.1,792.7" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
                     <line class="st6" x1="566.6" y1="-.3" x2="566.6" y2="792.7" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
-                    <path class="st6" d="M557.6,792.7" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
                     <line class="st6" x1="548.6" y1="-.3" x2="548.6" y2="792.7" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
                     <line class="st6" x1="539.6" y1="-.3" x2="539.6" y2="792.7" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
-                    <path class="st6" d="M600.4,792.3" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
                     <line class="st6" x1="593.6" y1="-.7" x2="593.6" y2="792.3" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
                     <line class="st6" x1="584.6" y1="-.7" x2="584.6" y2="792.3" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
-                    <path class="st6" d="M530.6,792.7" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
                   </g>
                   <polygon class="st0" points="377.7 791.7 377.7 -.3 467.7 -.3 557.7 -.3 557.7 791.7 377.7 791.7" style="stroke-dasharray: 8, 4, 4, 4, 8, 4; fill: none; stroke-width: 0.5px; stroke: rgb(179, 179, 179);"/>
                   <polygon class="st1" points="357.4 791.7 357.4 -.3 467.7 -.3 577.9 -.3 577.9 791.7 357.4 791.7" style="fill: none; stroke-width: 0.5px; stroke: rgb(179, 179, 179); stroke-dasharray: 12, 4, 12, 4, 12, 4;"/>
@@ -498,34 +482,18 @@ cover_pages:
                 </g>
                 <g id="Guides_1">
                   <g>
-                    <path class="st6" d="M247,790.6" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
-                    <path class="st6" d="M247-.4" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
-                    <path class="st6" d="M233.6,790.6" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
-                    <path class="st6" d="M233.6-.4" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
-                    <path class="st6" d="M276.3,795.3" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
-                    <path class="st6" d="M206.6,790.6" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
-                    <path class="st6" d="M206.6-.4" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
-                  </g>
-                  <g>
-                    <path class="st6" d="M40,791.7" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
                     <line class="st6" x1="44.5" y1="-.3" x2="44.5" y2="791.7" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
-                    <path class="st6" d="M53.5,791.7" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
                     <line class="st6" x1="62.5" y1="-.3" x2="62.5" y2="791.7" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
                     <line class="st6" x1="71.5" y1="-.3" x2="71.5" y2="791.7" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
                     <line class="st6" x1="17.6" y1="-.7" x2="17.6" y2="791.3" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
                     <line class="st6" x1="26.6" y1="-.7" x2="26.6" y2="791.3" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
-                    <path class="st6" d="M80.5,791.7" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
                   </g>
                   <g>
-                    <path class="st6" d="M247.1,792.7" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
                     <line class="st6" x1="242.6" y1="-.3" x2="242.6" y2="792.7" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
-                    <path class="st6" d="M233.6,792.7" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
                     <line class="st6" x1="224.6" y1="-.3" x2="224.6" y2="792.7" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
                     <line class="st6" x1="215.6" y1="-.3" x2="215.6" y2="792.7" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
-                    <path class="st6" d="M276.3,792.3" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
                     <line class="st6" x1="269.6" y1="-.7" x2="269.6" y2="792.3" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
                     <line class="st6" x1="260.6" y1="-.7" x2="260.6" y2="792.3" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
-                    <path class="st6" d="M206.6,792.7" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
                   </g>
                   <polygon class="st0" points="53.6 791.7 53.6 -.3 143.6 -.3 233.6 -.3 233.6 791.7 53.6 791.7" style="stroke-dasharray: 8, 4, 4, 4, 8, 4; fill: none; stroke-width: 0.5px; stroke: rgb(179, 179, 179);"/>
                   <polygon class="st1" points="33.3 791.7 33.3 -.3 143.6 -.3 253.9 -.3 253.9 791.7 33.3 791.7" style="fill: none; stroke-width: 0.5px; stroke: rgb(179, 179, 179); stroke-dasharray: 12, 4, 12, 4, 12, 4;"/>
@@ -712,42 +680,26 @@ cover_pages:
         groupBounds:
           x: 12.300000190734863
           'y': -0.699999988079071
-          width: 588.1000366210938
-          height: 796
+          width: 586.6000366210938
+          height: 793.4000244140625
         locked: false
         parentId: null
         resolvedGroupSvg: |-
           <g xmlns="http://www.w3.org/2000/svg">
                 <g id="Guides_2">
                   <g>
-                    <path class="st6" d="M571.1,790.6" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
-                    <path class="st6" d="M571.1-.4" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
-                    <path class="st6" d="M557.6,790.6" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
-                    <path class="st6" d="M557.6-.4" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
-                    <path class="st6" d="M600.3,795.3" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
-                    <path class="st6" d="M530.6,790.6" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
-                    <path class="st6" d="M530.6-.4" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
-                  </g>
-                  <g>
-                    <path class="st6" d="M364.1,791.7" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
                     <line class="st6" x1="368.6" y1="-.3" x2="368.6" y2="791.7" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
-                    <path class="st6" d="M377.6,791.7" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
                     <line class="st6" x1="386.6" y1="-.3" x2="386.6" y2="791.7" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
                     <line class="st6" x1="395.6" y1="-.3" x2="395.6" y2="791.7" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
                     <line class="st6" x1="341.6" y1="-.7" x2="341.6" y2="791.3" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
                     <line class="st6" x1="350.6" y1="-.7" x2="350.6" y2="791.3" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
-                    <path class="st6" d="M404.6,791.7" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
                   </g>
                   <g>
-                    <path class="st6" d="M571.1,792.7" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
                     <line class="st6" x1="566.6" y1="-.3" x2="566.6" y2="792.7" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
-                    <path class="st6" d="M557.6,792.7" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
                     <line class="st6" x1="548.6" y1="-.3" x2="548.6" y2="792.7" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
                     <line class="st6" x1="539.6" y1="-.3" x2="539.6" y2="792.7" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
-                    <path class="st6" d="M600.4,792.3" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
                     <line class="st6" x1="593.6" y1="-.7" x2="593.6" y2="792.3" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
                     <line class="st6" x1="584.6" y1="-.7" x2="584.6" y2="792.3" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
-                    <path class="st6" d="M530.6,792.7" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
                   </g>
                   <polygon class="st0" points="377.7 791.7 377.7 -.3 467.7 -.3 557.7 -.3 557.7 791.7 377.7 791.7" style="stroke-dasharray: 8, 4, 4, 4, 8, 4; fill: none; stroke-width: 0.5px; stroke: rgb(179, 179, 179);"/>
                   <polygon class="st1" points="357.4 791.7 357.4 -.3 467.7 -.3 577.9 -.3 577.9 791.7 357.4 791.7" style="fill: none; stroke-width: 0.5px; stroke: rgb(179, 179, 179); stroke-dasharray: 12, 4, 12, 4, 12, 4;"/>
@@ -931,34 +883,18 @@ cover_pages:
                 </g>
                 <g id="Guides_1">
                   <g>
-                    <path class="st6" d="M247,790.6" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
-                    <path class="st6" d="M247-.4" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
-                    <path class="st6" d="M233.6,790.6" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
-                    <path class="st6" d="M233.6-.4" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
-                    <path class="st6" d="M276.3,795.3" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
-                    <path class="st6" d="M206.6,790.6" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
-                    <path class="st6" d="M206.6-.4" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
-                  </g>
-                  <g>
-                    <path class="st6" d="M40,791.7" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
                     <line class="st6" x1="44.5" y1="-.3" x2="44.5" y2="791.7" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
-                    <path class="st6" d="M53.5,791.7" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
                     <line class="st6" x1="62.5" y1="-.3" x2="62.5" y2="791.7" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
                     <line class="st6" x1="71.5" y1="-.3" x2="71.5" y2="791.7" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
                     <line class="st6" x1="17.6" y1="-.7" x2="17.6" y2="791.3" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
                     <line class="st6" x1="26.6" y1="-.7" x2="26.6" y2="791.3" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
-                    <path class="st6" d="M80.5,791.7" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
                   </g>
                   <g>
-                    <path class="st6" d="M247.1,792.7" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
                     <line class="st6" x1="242.6" y1="-.3" x2="242.6" y2="792.7" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
-                    <path class="st6" d="M233.6,792.7" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
                     <line class="st6" x1="224.6" y1="-.3" x2="224.6" y2="792.7" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
                     <line class="st6" x1="215.6" y1="-.3" x2="215.6" y2="792.7" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
-                    <path class="st6" d="M276.3,792.3" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
                     <line class="st6" x1="269.6" y1="-.7" x2="269.6" y2="792.3" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
                     <line class="st6" x1="260.6" y1="-.7" x2="260.6" y2="792.3" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
-                    <path class="st6" d="M206.6,792.7" style="fill: none; stroke: rgb(217, 217, 217); stroke-width: 0.2px;"/>
                   </g>
                   <polygon class="st0" points="53.6 791.7 53.6 -.3 143.6 -.3 233.6 -.3 233.6 791.7 53.6 791.7" style="stroke-dasharray: 8, 4, 4, 4, 8, 4; fill: none; stroke-width: 0.5px; stroke: rgb(179, 179, 179);"/>
                   <polygon class="st1" points="33.3 791.7 33.3 -.3 143.6 -.3 253.9 -.3 253.9 791.7 33.3 791.7" style="fill: none; stroke-width: 0.5px; stroke: rgb(179, 179, 179); stroke-dasharray: 12, 4, 12, 4, 12, 4;"/>
@@ -1142,21 +1078,17 @@ cover_pages:
                   <text class="st10" transform="translate(90.5 343.9)" style="fill: rgb(173, 179, 170); font-family: Helvetica, Helvetica; font-size: 10px;"><tspan x="0" y="0">BINDER DIMENSIONS </tspan><tspan x="18.1" y="12">VARY AMONG </tspan><tspan x="6.7" y="24">MANUFACTURERS </tspan><tspan x="2.5" y="36">AND LOT NUMBERS. </tspan><tspan x="13" y="48">PLEASE VERIFY </tspan><tspan x="9.5" y="60">CORRECT WIDTH </tspan><tspan x="6.4" y="72">BEFORE CUTTING.</tspan></text>
                 </g>
               </g>
-        baseWidth: 588.1000366210938
-        baseHeight: 796
-        rotation: 0
-        scale: 1
     photo_href: ''
     photo_path: ''
     photo_id: ''
     aspect_locked: true
     author_omit_byline_permission: false
     export_format: jpeg-high
-    output_svg: cover/cover-back-98f4f9b6-215f-47af-8262-bae55d215192.svg
-    output_pdf: cover/cover-back-98f4f9b6-215f-47af-8262-bae55d215192.pdf
-    output_png: cover/cover-back-98f4f9b6-215f-47af-8262-bae55d215192.png
-    output_path: cover/cover-back-98f4f9b6-215f-47af-8262-bae55d215192.png
-    output_digest: 134874884e5cea32c1632a883ae5ac1eed0b339b7ddbadd61563c6a986220e3b
+    output_svg: cover/cover-back-d912ef29-0b99-45dd-99ea-514fcf2e5cc4.svg
+    output_pdf: cover/cover-back-d912ef29-0b99-45dd-99ea-514fcf2e5cc4.pdf
+    output_png: cover/cover-back-d912ef29-0b99-45dd-99ea-514fcf2e5cc4.png
+    output_path: cover/cover-back-d912ef29-0b99-45dd-99ea-514fcf2e5cc4.png
+    output_digest: a2a8697e60cda9556f33bb4f10c675148e870c7985776b6938eec7d9e48b4267
 cover_back_enabled: true
 
 ---

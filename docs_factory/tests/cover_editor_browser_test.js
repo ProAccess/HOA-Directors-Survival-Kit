@@ -266,6 +266,63 @@ async function runCoverEditorInstanceTests() {
                 '</svg>', 'image/svg+xml');
             const reloadedAuto = front.actions.extractOverlayElements(autoSaved, 'auto-leading-round-trip')[0];
             check(reloadedAuto.leading === null, 'Saved automatic leading reloads as automatic');
+            // Spine lettering: Illustrator point text turned 90 degrees and condensed to 70%.
+            const spineSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612.5 792.2"><defs><style>' +
+                '.st2 { font-family: CormorantSC-SemiBold, \'Cormorant SC\'; font-size: 77.5px; font-weight: 600; } ' +
+                '.st2, .st3 { fill: #005d9c; }</style></defs><g id="hoakit-overlays">' +
+                '<text id="Spine_letters_L" class="st2" transform="translate(117.7 34) rotate(90) scale(.7 1)">' +
+                '<tspan x="0" y="0">DIRECTOR’S BINDER</tspan></text></g></svg>';
+            const spineDoc = new DOMParser().parseFromString(spineSvg, 'image/svg+xml');
+            const spine = front.actions.extractOverlayElements(spineDoc, 'rotated-point-text')[0];
+            check(spine.rotation === 90 && Math.abs(spine.glyphScaleX - 0.7) < 0.001 && spine.font.size === 77.5 &&
+                spine.font.family === 'Cormorant SC' && spine.color === '#005d9c' && !spine.autoFit,
+                'Rotated, condensed Illustrator type keeps its rotation, horizontal scale, size, typeface, and color');
+            const inkBox = markup => {
+                const probe = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                probe.setAttribute('viewBox', '0 0 612.5 792.2');
+                probe.style.cssText = 'position:absolute; visibility:hidden; width:612.5px; height:792.2px;';
+                probe.innerHTML = '<style>.st2 { font-family: \'Cormorant SC\'; font-size: 77.5px; font-weight: 600; }</style>' +
+                    `<g>${markup}</g>`;
+                document.body.appendChild(probe);
+                const bb = probe.querySelector('g').getBBox();
+                probe.remove();
+                return bb;
+            };
+            const original = inkBox(new XMLSerializer().serializeToString(spineDoc.querySelector('text')));
+            const spineSaved = front.actions.buildOverlaySvgString([spine]);
+            const drawn = inkBox(spineSaved.replace(/^<g id="hoakit-overlays">|<\/g>$/g, ''));
+            check(['x', 'y', 'width', 'height'].every(k => Math.abs(drawn[k] - original[k]) < 1.5) && drawn.height > drawn.width * 4,
+                `Rotated text is drawn vertically where Illustrator placed it (${['x', 'y', 'width', 'height'].map(k => `${k} ${drawn[k].toFixed(1)}/${original[k].toFixed(1)}`).join(', ')})`);
+            const spineText = new DOMParser().parseFromString(`<svg xmlns="http://www.w3.org/2000/svg">${spineSaved}</svg>`, 'image/svg+xml').querySelector('text');
+            check(new Set(Array.from(spineText.querySelectorAll('tspan')).map(span => span.getAttribute('y'))).size === 1,
+                'Rotated point text stays on one line');
+            const letters = Array.from(spineText.querySelectorAll('tspan'));
+            check(letters.length === 'DIRECTOR’SBINDER'.length && letters.every(span => span.textContent.length === 1) &&
+                letters.every((span, i) => i === 0 || Number(span.getAttribute('x')) > Number(letters[i - 1].getAttribute('x'))),
+                'Horizontally scaled text places each letter, so PDF output keeps the scaled spacing');
+            const spineReloaded = front.actions.extractOverlayElements(
+                new DOMParser().parseFromString(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612.5 792.2">${spineSaved}</svg>`, 'image/svg+xml'),
+                'rotated-round-trip')[0];
+            check(spineReloaded.rotation === 90 && spineReloaded.glyphScaleX === 0.7 && spineReloaded.font.size === 77.5 &&
+                ['x', 'y', 'width', 'height'].every(k => Math.abs(spineReloaded[k] - spine[k]) < 0.01),
+                'Saved rotated text reloads unchanged');
+            const plainReloaded = front.actions.extractOverlayElements(
+                new DOMParser().parseFromString(`<svg xmlns="http://www.w3.org/2000/svg">${front.actions.buildOverlaySvgString([{ ...spine, rotation: 0, glyphScaleX: 1 }])}</svg>`, 'image/svg+xml'),
+                'unrotated-round-trip')[0];
+            check(plainReloaded.rotation === 0 && plainReloaded.glyphScaleX === 1 &&
+                !/transform=/.test(front.actions.buildOverlaySvgString([plainReloaded])),
+                'Unrotated text saves without a transform');
+            const turnedAreaDoc = new DOMParser().parseFromString(
+                '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612.5 792.2"><g id="hoakit-overlays">' +
+                '<rect id="Spine-container" x="100" y="40" width="80" height="480" fill="none"/>' +
+                '<text id="Spine" font-size="40" transform="translate(120 40) rotate(90)"><tspan x="0" y="0">Spine</tspan></text>' +
+                '</g></svg>', 'image/svg+xml');
+            const turnedArea = front.actions.extractOverlayElements(turnedAreaDoc, 'rotated-area-text')[0];
+            check(turnedArea.rotation === 90 && turnedArea.autoFit && turnedArea.align === 'left' &&
+                Math.abs(turnedArea.width - 480) < 0.01 && Math.abs(turnedArea.height - 80) < 0.01 &&
+                Math.abs(turnedArea.x + 240 - 140) < 0.01 && Math.abs(turnedArea.y + 40 - 280) < 0.01 &&
+                turnedArea.container && Math.abs(turnedArea.container.width - 480) < 0.01,
+                'Rotated area text wraps along the length of its container');
             check(fields.every(el => el.color === '#ffffff' && el.font.size === 16 && el.font.weight === '700' &&
                 el.font.family === 'Open Sans'), 'Typeface, color, size, and weight come from Illustrator CSS classes');
             const left = fields.find(el => el.displayId === 'Subtitle-1');

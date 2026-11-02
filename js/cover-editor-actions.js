@@ -387,11 +387,51 @@
                     let container = savedContainer.every(Number.isFinite) && savedContainer[2] > 0 ?
                         { x: savedContainer[0], y: savedContainer[1], width: savedContainer[2], height: savedContainer[3] } : null;
                     const box = containers.get(id);
-                    if (box && box.width > 0 && box.height > 0) {
+                    const fsEff = transformedType ? +(fs * shape.sizeScale).toFixed(2) : fs;
+                    if (transformedType) {
+                        // The box is laid out unrotated and turned about its center, so place it from the point where
+                        // Illustrator starts the first baseline; the start stays exact even if the measured length is not.
+                        const first = tspans[0] || node;
+                        const flat = node.cloneNode(true);
+                        flat.removeAttribute('transform');
+                        const local = measureWithContext(flat);
+                        const localStartX = local && local.width ? local.x : toNum(first.getAttribute('x'), 0);
+                        const runLength = (local && local.width ? local.width : fs * 0.6 * textContent.length) * shape.lengthScale;
+                        const start = { x: matrix.a * localStartX + matrix.c * toNum(first.getAttribute('y'), 0) + matrix.e,
+                            y: matrix.b * localStartX + matrix.d * toNum(first.getAttribute('y'), 0) + matrix.f };
+                        const turn = (dx, dy, deg) => {
+                            const r = deg * Math.PI / 180;
+                            return { x: dx * Math.cos(r) - dy * Math.sin(r), y: dx * Math.sin(r) + dy * Math.cos(r) };
+                        };
+                        if (box && box.width > 0 && box.height > 0) {
+                            const quarterTurn = Math.abs(Math.sin(rotation * Math.PI / 180)) > 0.5;
+                            savedW = quarterTurn ? box.height : box.width;
+                            savedH = quarterTurn ? box.width : box.height;
+                            savedX = box.x + box.width / 2 - savedW / 2;
+                            savedY = box.y + box.height / 2 - savedH / 2;
+                            // The container is kept in the text's own (unrotated) frame, where alignment applies.
+                            container = { x: savedX, y: savedY, width: savedW, height: savedH };
+                            if (!align) {
+                                const back = turn(start.x - (box.x + box.width / 2), start.y - (box.y + box.height / 2), -rotation);
+                                const runStart = box.x + box.width / 2 + back.x;
+                                const tolerance = Math.max(2, savedW * 0.05);
+                                const leftGap = runStart - savedX;
+                                const rightGap = savedX + savedW - (runStart + runLength);
+                                align = leftGap <= tolerance ? 'left' : (rightGap <= tolerance ? 'right' : 'center');
+                            }
+                            autoFit = true;
+                        } else {
+                            // Point text: headroom keeps a font that loads after measuring from forcing a line break.
+                            savedW = runLength * 1.1;
+                            savedH = fsEff * 1.2 + (Math.max(1, tspans.length) - 1) * (leading || fsEff * 1.2);
+                            const center = turn(savedW / 2, savedH / 2 - fsEff, rotation);
+                            savedX = start.x + center.x - savedW / 2;
+                            savedY = start.y + center.y - savedH / 2;
+                        }
+                    } else if (box && box.width > 0 && box.height > 0) {
                         container = { x: box.x, y: box.y, width: box.width, height: box.height };
                         // Keep Illustrator's first baseline; box coordinates are the text-box origin.
                         const first = tspans[0] || node;
-                        const matrix = node.transform?.baseVal?.consolidate?.()?.matrix;
                         const localX = toNum(first.getAttribute('x'), 0);
                         const localY = toNum(first.getAttribute('y'), 0);
                         const baselineY = matrix ? matrix.b * localX + matrix.d * localY + matrix.f : localY;
@@ -431,11 +471,13 @@
                         color,
                         opacity,
                         font: {
-                            size: fs,
+                            size: fsEff,
                             weight: textStyle('font-weight') || 'normal',
                             style: textStyle('font-style') || 'normal',
                             family: fam
                         },
+                        rotation,
+                        glyphScaleX,
                         align: align || 'left',
                         autoFit,
                         leading,
@@ -664,9 +706,16 @@
             return best;
         }
 
+        // Only shared global templates adapt to the accent. Author and member covers keep the colors they were
+        // saved with, as their backgrounds already do (loadCoverTemplateBackground).
+        function coverAdaptsToAccent() {
+            const source = publicationCoverEditor.templateSource;
+            return source !== 'user' && source !== 'author';
+        }
+
         async function maybeApplyAccentPaletteToElements() {
             if (publicationCoverEditor.colorsAdjusted) return;
-            if (publicationCoverEditor.templateSource === 'user') return;
+            if (!coverAdaptsToAccent()) return;
             const base = getElementValue('modal_accentColor') || ACCENT_DEFAULT;
             const palette = buildAccentPalette(base);
             if (!palette || !palette.accent) return;
@@ -837,14 +886,50 @@
                     inp.value = val;
                 }
             }
+            syncCoverHexField(targetVal);
             updateCoverElementField(mode === 'stroke' ? 'stroke' : 'color', targetVal);
             renderCoverColorSwatches();
         }
 
         function handleCoverColorInputChange(val) {
             const mode = (publicationCoverEditor.state.colorMode === 'stroke') ? 'stroke' : 'fill';
+            syncCoverHexField(val);
             updateCoverElementField(mode === 'stroke' ? 'stroke' : 'color', val);
             renderCoverColorSwatches();
+        }
+
+        // The native color picker shows RGB in some browsers, so the hex value is shown and editable beside it.
+        function syncCoverHexField(val) {
+            const field = publicationCoverEditor.element('coverInputColorHex');
+            if (!field) return;
+            const none = !val || ['transparent', 'none'].includes(String(val).trim().toLowerCase());
+            const hex = none ? null : cssColorToHex(String(val));
+            field.value = hex ? hex.toUpperCase() : '';
+            field.placeholder = none ? 'None' : '#RRGGBB';
+            field.classList.remove('is-invalid');
+        }
+
+        function handleCoverHexInputChange(field) {
+            if (!field) return;
+            const typed = field.value.trim();
+            const hex = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.test(typed) ? normalizeHexColor(typed) : null;
+            if (!hex) {
+                // Keep the typing so it can be corrected; the swatch and element are unchanged.
+                field.classList.add('is-invalid');
+                return;
+            }
+            const inp = publicationCoverEditor.element('coverInputColor');
+            if (inp) inp.value = hex;
+            // Return applies the color and leaving the field fires change again; apply (and add an undo step) once.
+            const key = publicationCoverEditor.state.colorMode === 'stroke' ? 'stroke' : 'color';
+            const ids = publicationCoverEditor.state.selectedIds?.length ? publicationCoverEditor.state.selectedIds :
+                (publicationCoverEditor.state.selectedId ? [publicationCoverEditor.state.selectedId] : []);
+            const targets = publicationCoverEditor.state.elements.filter(el => ids.includes(el.id));
+            if (targets.length && targets.every(el => cssColorToHex(String(el[key] || '')) === hex)) {
+                syncCoverHexField(hex);
+                return;
+            }
+            handleCoverColorInputChange(hex);
         }
 
         function setCoverColorMode(mode) {
@@ -1277,7 +1362,9 @@
                 text.removeAttribute('id');
                 text.setAttribute('pointer-events', 'none');
                 const hitbox = `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent" opacity="0" ${drag} ${click} style="pointer-events:auto;"></rect>`;
-                return `<g cursor="move">${outline}${hitbox}${text.outerHTML}${handles}</g>`;
+                // The outline, hitbox, and handles turn with rotated text so they cover what is drawn.
+                const turned = rotation ? ` transform="rotate(${rotation} ${x + w / 2} ${y + h / 2})"` : '';
+                return `<g cursor="move"><g${turned}>${outline}${hitbox}</g>${text.outerHTML}<g${turned}>${handles}</g></g>`;
             }
             if (el.type === 'image' && el.imagePath) {
                 const href = el.tintedImagePath || el.imagePath;
@@ -1390,7 +1477,12 @@
             if (selTarget && selTarget.locked) return; // locked elements are not selectable
 
             const ids = Array.isArray(publicationCoverEditor.state.selectedIds) ? [...publicationCoverEditor.state.selectedIds] : [];
-            if (multi) {
+            if (multi && publicationCoverEditor.drag.moved) {
+                // A modified drag (Command constrains the move to one axis) ends with a click; keep the moved
+                // element selected instead of toggling it.
+                if (!ids.includes(id)) ids.push(id);
+                publicationCoverEditor.state.selectedIds = ids;
+            } else if (multi) {
                 if (ids.includes(id)) {
                     // toggle off
                     const next = ids.filter(x => x !== id);
@@ -1402,6 +1494,9 @@
             } else {
                 publicationCoverEditor.state.selectedIds = [id];
             }
+            // In the preview Shift adds a single element (elements there have no order); a later Shift-click in the
+            // Elements list extends a range from here.
+            publicationCoverEditor.selectionAnchor = id;
             publicationCoverEditor.state.selectedId = publicationCoverEditor.state.selectedIds[0];
             // Keep photoFrame synced to background proxy when it is selected so its coords are preserved
             const selEl = publicationCoverEditor.state.elements.find(e => e.id === publicationCoverEditor.state.selectedId);
@@ -1502,8 +1597,12 @@
             if (!pos) return;
             // Capture pre-drag state to allow multiple undo steps
             pushCoverHistory();
-            publicationCoverEditor.state.selectedIds = [id];
-            publicationCoverEditor.state.selectedId = id;
+            // A Shift-, Command-, or Control-click adds or removes the element in handleCoverElementClick, which runs
+            // after this; replacing the selection here would discard the elements already selected.
+            if (!(evt.shiftKey || evt.metaKey || evt.ctrlKey)) {
+                publicationCoverEditor.state.selectedIds = [id];
+                publicationCoverEditor.state.selectedId = id;
+            }
             publicationCoverEditor.drag.active = true;
             publicationCoverEditor.drag.id = id;
             publicationCoverEditor.drag.mode = mode;
@@ -1711,6 +1810,7 @@
             if (!bg || !bg.dataUrl) {
                 container.innerHTML = '<span style="color:#888; font-size:0.9em;">Select a cover template first.</span>';
                 updateAddElementAvailability();
+                publicationCoverEditor.notifyStateChanged?.();
                 return;
             }
             container.setAttribute('tabindex', '0');
@@ -1898,6 +1998,8 @@
             updateAddElementAvailability();
             applyCoverPreviewZoom();
             rerenderAfterCoverFontsLoad();
+            // Every load, edit, undo, and clear ends with a render; let Save buttons follow the design now shown.
+            publicationCoverEditor.notifyStateChanged?.();
         }
 
         // Line breaks are measured on a canvas; a web font still loading would be measured with fallback metrics.
@@ -2293,7 +2395,29 @@
         function selectCoverElementById(id, evt = null, multiIds = null) {
             if (!id) return;
             if (evt) evt.stopPropagation();
-            const ids = Array.isArray(multiIds) && multiIds.length ? multiIds : [id];
+            let ids = Array.isArray(multiIds) && multiIds.length ? multiIds : [id];
+            const current = Array.isArray(publicationCoverEditor.state.selectedIds) ? publicationCoverEditor.state.selectedIds : [];
+            const toggle = !!(evt && (evt.metaKey || evt.ctrlKey));
+            // The range starts at the last clicked row, or at the current selection when nothing has been clicked yet
+            // (the list selects its first row when it opens).
+            const anchor = publicationCoverEditor.selectionAnchor || current[0] || null;
+            if (!multiIds && evt?.shiftKey && anchor && anchor !== id) {
+                // Shift-click selects the rows from the last clicked row to this one, in the order shown;
+                // with Command or Control held, the range is added to the current selection.
+                const shown = publicationCoverEditor.root ?
+                    Array.from(publicationCoverEditor.root.querySelectorAll('.cover-tree-row[data-id]')).map(row => row.getAttribute('data-id')) : [];
+                const order = shown.includes(anchor) && shown.includes(id) ? shown : publicationCoverEditor.state.elements.map(el => el.id);
+                const [from, to] = [order.indexOf(anchor), order.indexOf(id)].sort((a, b) => a - b);
+                const range = from >= 0 ? order.slice(from, to + 1) : [id];
+                ids = toggle ? [...current, ...range.filter(x => !current.includes(x))] : range;
+            } else if (!multiIds && (toggle || evt?.shiftKey)) {
+                // Command- or Control-click (or Shift-click with no earlier click) adds a row or removes it.
+                ids = current.includes(id) ? current.filter(x => x !== id) : [...current, id];
+                if (!ids.length) ids = [id];
+                publicationCoverEditor.selectionAnchor = id;
+            } else if (!multiIds) {
+                publicationCoverEditor.selectionAnchor = id;
+            }
             publicationCoverEditor.state.selectedIds = ids;
             publicationCoverEditor.state.selectedId = ids[0] || '';
             syncCoverElementControls();
@@ -2521,6 +2645,7 @@
                 setVal('coverInputScale', '');
                 setVal('coverInputFontSize', '');
                 setVal('coverInputColor', '#000000');
+                syncCoverHexField('#000000');
                 setVal('coverInputStrokeWidth', 0);
                 setVal('coverInputOpacity', 100);
                 setVal('coverInputOpacityNumber', 100);
@@ -2545,6 +2670,7 @@
             const mode = (publicationCoverEditor.state.colorMode === 'stroke') ? 'stroke' : 'fill';
             const currentColorVal = mode === 'stroke' ? (el.stroke || '#333333') : (el.color || '#000000');
             setVal('coverInputColor', currentColorVal);
+            syncCoverHexField(currentColorVal);
             const inferredStrokeWidth = (() => {
                 if (el.stroke === 'none' || el.stroke === 'transparent') return 0;
                 if (el.strokeWidth !== undefined && el.strokeWidth !== null) return el.strokeWidth;
@@ -4672,6 +4798,17 @@
             }
         }
 
+        // Splits a text transform into the parts the editor models: rotation (degrees), horizontal glyph
+        // scaling relative to the font size (Illustrator's horizontal scale), and the font-size scale.
+        function coverTextTransformShape(matrix) {
+            if (!matrix) return { rotation: 0, glyphScaleX: 1, sizeScale: 1, lengthScale: 1 };
+            const lengthScale = Math.hypot(matrix.a, matrix.b) || 1;
+            const sizeScale = Math.abs((matrix.a * matrix.d - matrix.b * matrix.c) / lengthScale) || 1;
+            let rotation = Math.round(Math.atan2(matrix.b, matrix.a) * 18000 / Math.PI) / 100;
+            rotation = ((rotation % 360) + 360) % 360;
+            return { rotation, glyphScaleX: +(lengthScale / sizeScale).toFixed(4), sizeScale, lengthScale };
+        }
+
         // Text as displayed: the typed text with the box's case setting applied (the typed text itself is unchanged).
         function coverDisplayText(el) {
             const text = (el?.text || '').toString();
@@ -4693,6 +4830,8 @@
             const fam = canonicalizeFontFamilyForSvg(el.font?.family || 'sans-serif');
             const align = ['center', 'right'].includes(el.align) ? el.align : 'left';
             const leading = Number(el.leading) > 0 ? Number(el.leading) : null;
+            const rotation = Number(el.rotation) || 0;
+            const glyphScaleX = Number(el.glyphScaleX) > 0 ? Number(el.glyphScaleX) : 1;
             // Absolute leading shrinks proportionally with auto-fit; otherwise it is 1.2 x font size.
             const lineHeightAt = size => leading ? leading * size / designSize : size * 1.2;
             if (!createCoverTextSvgElement.wrapContext) {
@@ -4707,13 +4846,13 @@
                     let line = '';
                     for (const word of rawLine.split(/\s+/)) {
                         const candidate = line ? `${line} ${word}` : word;
-                        if (line && w > 0 && ctx.measureText(candidate).width > w) {
+                        if (line && w > 0 && ctx.measureText(candidate).width * glyphScaleX > w) {
                             wrapped.push(line);
                             line = word;
                         } else {
                             line = candidate;
                         }
-                        if (w > 0 && ctx.measureText(word).width > w) tooWide = true;
+                        if (w > 0 && ctx.measureText(word).width * glyphScaleX > w) tooWide = true;
                     }
                     wrapped.push(line);
                 }
@@ -4752,6 +4891,17 @@
             }
             if (leading) attrs['data-leading'] = leading;
             if (['capital', 'upper'].includes(el.textCase)) attrs['data-text-case'] = el.textCase;
+            // Turned about the box center; horizontal glyph scaling is anchored at the alignment point.
+            const transforms = [];
+            if (rotation) {
+                attrs['data-rotation'] = rotation;
+                transforms.push(`rotate(${rotation} ${x + w / 2} ${y + h / 2})`);
+            }
+            if (glyphScaleX !== 1) {
+                attrs['data-glyph-scale-x'] = glyphScaleX;
+                transforms.push(`translate(${anchorX} 0) scale(${glyphScaleX} 1) translate(${-anchorX} 0)`);
+            }
+            if (transforms.length) attrs.transform = transforms.join(' ');
             // The typed text, so manual line breaks reload without turning automatic wraps into hard breaks.
             attrs['data-text'] = (el.text || '').toString();
             if (el.container) {
@@ -4761,13 +4911,37 @@
                 attrs['data-container-height'] = el.container.height;
             }
             Object.entries(attrs).forEach(([name, value]) => text.setAttribute(name, value));
+            // librsvg's PDF output squeezes the letters of horizontally scaled text but not the spacing between
+            // them, so such text runs far too long in published PDFs. Placing each letter separately avoids it.
+            const placeEachLetter = glyphScaleX !== 1;
+            if (placeEachLetter) ctx.font = `${fst} ${fw} ${fs}px ${fam}`;
             lines.forEach((line, index) => {
-                const span = doc.createElementNS(svgNS, 'tspan');
-                span.setAttribute('x', anchorX);
                 // Element coordinates are the text-box origin, not the first baseline.
-                span.setAttribute('y', y + fs + index * lineHeightAt(fs));
-                span.textContent = line;
-                text.appendChild(span);
+                const baseline = y + fs + index * lineHeightAt(fs);
+                if (!placeEachLetter) {
+                    const span = doc.createElementNS(svgNS, 'tspan');
+                    span.setAttribute('x', anchorX);
+                    span.setAttribute('y', baseline);
+                    span.textContent = line;
+                    text.appendChild(span);
+                    return;
+                }
+                const chars = Array.from(line);
+                const lineWidth = ctx.measureText(line).width;
+                const start = align === 'center' ? anchorX - lineWidth / 2 : align === 'right' ? anchorX - lineWidth : anchorX;
+                let prefix = '';
+                chars.forEach(ch => {
+                    prefix += ch;
+                    if (!/\s/.test(ch)) {
+                        const span = doc.createElementNS(svgNS, 'tspan');
+                        // Where this letter starts, including kerning with the letter before it.
+                        span.setAttribute('x', +(start + ctx.measureText(prefix).width - ctx.measureText(ch).width).toFixed(3));
+                        span.setAttribute('y', baseline);
+                        span.setAttribute('text-anchor', 'start');
+                        span.textContent = ch;
+                        text.appendChild(span);
+                    }
+                });
             });
             return text;
         }
@@ -5336,7 +5510,7 @@
             // Determine template source; default to shared when unknown so shared/global recoloring applies
             const tplInfo = parseCoverTemplateLocation(publicationCoverEditor.currentTemplate || '');
             if (!publicationCoverEditor.templateSource && tplInfo?.source) publicationCoverEditor.templateSource = tplInfo.source;
-            const isUserTemplate = publicationCoverEditor.templateSource === 'user';
+            const isUserTemplate = !coverAdaptsToAccent();
 
             publicationCoverEditor.colorsAdjusted = false;
             publicationCoverEditor.hueAdjusted = false;
@@ -5625,13 +5799,13 @@
             );
 
             // Apply accent palette to all elements for shared/global templates before rendering
-            if (publicationCoverEditor.templateSource !== 'user' && !publicationCoverEditor.colorsAdjusted) {
+            if (coverAdaptsToAccent() && !publicationCoverEditor.colorsAdjusted) {
                 await maybeApplyAccentPaletteToElements();
                 if (!isCurrent()) return;
             }
 
             // Re-hue only style-sourced fills/strokes to the accent hue after palette mapping (shared/global only)
-            if (publicationCoverEditor.templateSource !== 'user' && !publicationCoverEditor.hueAdjusted) {
+            if (coverAdaptsToAccent() && !publicationCoverEditor.hueAdjusted) {
                 const accentHex = getElementValue('modal_accentColor') || ACCENT_DEFAULT;
                 const hueChanged = applyAccentHueRemapToStyledElements(accentHex);
                 if (hueChanged) publicationCoverEditor.hueAdjusted = true;
@@ -5672,6 +5846,8 @@
             renderCoverColorSwatches,
             selectCoverColorSwatch,
             handleCoverColorInputChange,
+            syncCoverHexField,
+            handleCoverHexInputChange,
             setCoverColorMode,
             updateCoverColorModeUI,
             clearCoverSelection,

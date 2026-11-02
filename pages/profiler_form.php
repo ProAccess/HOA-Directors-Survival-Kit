@@ -2705,6 +2705,23 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             border-color: var(--btn-default-hover) !important;
         }
 
+        /* Disabled dialog buttons must look unavailable; the rules above would otherwise style them as active. */
+        .dialog-button:disabled,
+        .dialog-button:disabled:hover {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .dialog-button:not(.button-default):disabled:hover {
+            background-color: var(--btn-bg) !important;
+            border-color: var(--btn-text) !important;
+        }
+
+        .dialog-button.button-default:disabled:hover {
+            background-color: var(--btn-default-bg) !important;
+            border-color: var(--btn-default-bg) !important;
+        }
+
         /* Ensure proper display and layout */
         .progress-button {
             display: inline-block;
