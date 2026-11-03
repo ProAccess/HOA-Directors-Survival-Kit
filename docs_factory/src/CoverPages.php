@@ -122,15 +122,19 @@ final class CoverPages
     /**
      * Deletes cover-back output sets in a publication's cover folder that no publication YAML file refers to.
      * Each changed back save writes a new cover-back-<uuid> set, keeping the previous one valid until the YAML
-     * records the new set; superseded sets are removed here. Sets newer than the grace period are kept so a save
-     * still in progress (for example, in another tab) is not disturbed. Returns the deleted file names.
+     * records the new set. Called when publication properties are saved and when their dialog closes, so sets from
+     * abandoned or superseded edits do not accumulate. A tab still editing the same publication recovers: its Save
+     * Publication Properties regenerates missing back files. Returns the deleted file names.
      */
-    public static function pruneUnusedBackOutputs(string $publicationDir, int $graceSeconds = 600): array
+    public static function pruneUnusedBackOutputs(string $publicationDir): array
     {
         $coverDir = rtrim($publicationDir, '/') . '/cover';
         if (!is_dir($coverDir)) return [];
+        $yamlFiles = array_merge(glob($publicationDir . '/*.yaml') ?: [], glob($publicationDir . '/*_YAML.txt') ?: []);
+        // Without the publication's YAML there is no way to know which set is in use; delete nothing.
+        if (!$yamlFiles) return [];
         $references = '';
-        foreach (array_merge(glob($publicationDir . '/*.yaml') ?: [], glob($publicationDir . '/*_YAML.txt') ?: []) as $yamlFile) {
+        foreach ($yamlFiles as $yamlFile) {
             $text = @file_get_contents($yamlFile);
             // An unreadable publication file could hold the only reference; delete nothing.
             if ($text === false) return [];
@@ -140,7 +144,7 @@ final class CoverPages
         foreach (scandir($coverDir) ?: [] as $name) {
             if (!preg_match('/^(cover-back-[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})\.(?:svg|pdf|png|jpe?g)$/i', $name, $match)) continue;
             $path = $coverDir . '/' . $name;
-            if (str_contains($references, $match[1]) || !is_file($path) || time() - (int)filemtime($path) < $graceSeconds) continue;
+            if (str_contains($references, $match[1]) || !is_file($path)) continue;
             if (@unlink($path)) $deleted[] = $name;
         }
         return $deleted;

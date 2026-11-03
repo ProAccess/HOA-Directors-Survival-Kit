@@ -5,6 +5,7 @@
 .env
 .env.*
 Debug log.txt
+**/phpinfo.php
 vendor/
 node_modules/
 composer.phar

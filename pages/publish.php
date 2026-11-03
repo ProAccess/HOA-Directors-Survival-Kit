@@ -9904,6 +9904,27 @@
     /**
      * Open publication info modal for a specific template
      */
+    // Back saves write new cover-back-<uuid> files that the publication uses only once its YAML records them. When the
+    // Publication Properties dialog closes (Save, Cancel, or close button), the server removes the sets its YAML does
+    // not use, so abandoned and superseded back saves never accumulate.
+    function pruneCoverBacksWhenDialogCloses(dialog, assnId, selectedMdFile) {
+        const parent = dialog?.parentNode;
+        if (!parent || typeof MutationObserver !== 'function') return;
+        const yamlPath = resolveYamlPathForMarkdown(selectedMdFile);
+        const observer = new MutationObserver(() => {
+            if (dialog.isConnected) return;
+            observer.disconnect();
+            const form = new FormData();
+            form.append('action', 'pruneCoverBacks');
+            form.append('assn_ID', assnId);
+            form.append('yamlFileRelativePath', yamlPath);
+            appendExplicitModeFlags(form);
+            fetch("<?php echo $url_path_file_utils; ?>", { method: 'POST', body: form, credentials: 'same-origin' })
+                .catch(error => console.warn('Cover-back cleanup request failed:', error));
+        });
+        observer.observe(parent, { childList: true });
+    }
+
     async function openPublicationInfoModal(templateName, rootMdFile) {
         console.log(`📝 Opening publication info modal for: ${templateName}/${rootMdFile}`);
 
@@ -9996,6 +10017,7 @@
                 const dlgEl = document.getElementById('modal_dialog');
                 if (dlgEl) {
                     publicationCoverEditor.bind(dlgEl);
+                    pruneCoverBacksWhenDialogCloses(dlgEl, assn_ID, selectedMdFile);
                     publicationCoverEditor.listen(dlgEl, 'keydown', (evt) => {
                         if (evt.key !== 'Enter' || evt.target.id === 'modal_specialDescription') return;
                         // Cover text boxes (front and back) accept Return as a manual line break.
@@ -10072,7 +10094,56 @@
     /**
      * Save all changes from publication properties modal
      */
+    // The status line shown beside the spinner while Publication Properties are saved; ignored when no save is showing.
+    function setPublicationSaveStatus(text) {
+        const status = document.getElementById('publicationSaveStatus');
+        if (status) status.textContent = text;
+    }
+
+    // Saving can take a while (the back cover may be regenerated). Show progress, and accept no other click or Escape
+    // until it finishes: overlapping saves would each export the back and could record a mix of them.
     async function savePublicationPropertiesModal() {
+        if (savePublicationPropertiesModal.inFlight) return;
+        const dialog = document.getElementById('modal_dialog');
+        const saveButton = dialog?.querySelector('button[onclick*="savePublicationPropertiesModal"]');
+        const footer = saveButton?.parentElement || null;
+        const controls = dialog ? Array.from(dialog.querySelectorAll('.modal-footer button, .modal-header button, .modal-header .close'))
+            .filter(control => !control.disabled) : [];
+        const spinner = document.createElement('img');
+        spinner.src = '<?php echo $url_path_kit_images; ?>processing.gif';
+        spinner.alt = 'Saving';
+        spinner.style.cssText = 'width:27px; height:27px; margin-right:8px; vertical-align:middle;';
+        const status = document.createElement('span');
+        status.id = 'publicationSaveStatus';
+        status.setAttribute('role', 'status');
+        status.setAttribute('aria-live', 'polite');
+        status.style.cssText = 'font-size:0.85em; color:#555; margin-right:8px; vertical-align:middle;';
+        status.textContent = 'Checking publication properties…';
+        const blockEscape = event => {
+            if (event.key !== 'Escape') return;
+            event.preventDefault();
+            event.stopImmediatePropagation();
+        };
+        savePublicationPropertiesModal.inFlight = true;
+        controls.forEach(control => { control.disabled = true; });
+        if (footer && saveButton) {
+            footer.insertBefore(status, saveButton);
+            footer.insertBefore(spinner, saveButton);
+        }
+        document.addEventListener('keydown', blockEscape, true);
+        try {
+            await savePublicationPropertiesNow();
+        } finally {
+            savePublicationPropertiesModal.inFlight = false;
+            document.removeEventListener('keydown', blockEscape, true);
+            status.remove();
+            spinner.remove();
+            // After a failed save the dialog stays open for corrections.
+            controls.forEach(control => { control.disabled = false; });
+        }
+    }
+
+    async function savePublicationPropertiesNow() {
         console.log('💾 Saving all publication properties...');
 
         // Get association ID (same as used in openPublicationInfoModal)
@@ -10249,12 +10320,14 @@
                 if (choice === 'overwrite') {
                     // Keep the existing file's real name (file_functions.php URLs carry it in their path parameter).
                     const overwriteName = existingBase;
+                    setPublicationSaveStatus(`Writing ${overwriteName}…`);
                     svgPersistResult = await persistCoverSvgIfNeeded(null, null, overwriteName, {
                         forceOverwrite: true,
                         saveMode: 'document'
                     });
                 } else if (choice === 'new') {
                     // Default naming adds a timestamp/edited suffix
+                    setPublicationSaveStatus('Writing a new copy of the front cover…');
                     svgPersistResult = await persistCoverSvgIfNeeded(null, null, null, {
                         saveMode: 'document'
                     });
@@ -10444,6 +10517,7 @@
             saveFormData.append('yamlFileRelativePath', yamlPathToSave);
             saveFormData.append('yamlContentString', yamlString);
             appendExplicitModeFlags(saveFormData);
+            setPublicationSaveStatus(`Writing ${String(yamlPathToSave).split('/').pop()}…`);
             if (specialSettings) {
                 saveFormData.append('specialPublicationSettings', JSON.stringify(specialSettings));
                 saveFormData.append('publicationEntryFile', lastSelection.selectedMdFile.split('/').pop());
@@ -11399,6 +11473,7 @@
         }
         await editor.actions.applyCoverTextFromDialog();
         if (!isCurrent()) throw new Error('The cover-back editor changed during saving. Please save again.');
+        setPublicationSaveStatus('Checking the cover back…');
         HOACoverPages.saveBack(yamlData, editor, true);
         const elements = JSON.parse(JSON.stringify(editor.state.elements));
         const designSnapshot = JSON.stringify(HOACoverPages.snapshot(editor));
@@ -11411,14 +11486,22 @@
         const digest = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',
             new TextEncoder().encode(mergedSvg))), byte => byte.toString(16).padStart(2, '0')).join('');
         if (!designIsCurrent()) throw new Error('The cover-back design changed during export. Please save again.');
-        if (page.output_digest === digest && page.output_svg && page.output_pdf && page.output_png) {
+        // The back's files are named after its template, like the front's, and replaced in place when it changes.
+        const outputName = coverBackOutputName(page.template, yamlData);
+        const savedName = String(page.output_svg || '').split('/').pop().replace(/\.svg$/i, '');
+        if (page.output_digest === digest && savedName === outputName && page.output_modified &&
+            page.output_svg && page.output_pdf && page.output_png) {
             const assets = await Promise.all([page.output_svg, page.output_pdf, page.output_png].map(url =>
-                fetch(resolveCoverBackAssetUrl(url, publicationName), { method: 'HEAD', credentials: 'same-origin' })));
+                fetch(resolveCoverBackAssetUrl(url, publicationName), { method: 'HEAD', credentials: 'same-origin', cache: 'no-store' })));
             if (!designIsCurrent()) throw new Error('The cover-back design changed during export. Please save again.');
-            if (assets.every(asset => asset.ok && !/json|html/i.test(asset.headers.get('content-type') || ''))) return;
-            console.warn('Saved back assets are missing; regenerating the cover back.');
+            // A back saved and then abandoned with Cancel overwrites these files, so the files must still be the ones
+            // this record describes; the server's modification time is compared, not the browser's clock.
+            const unchanged = assets[0].headers.get('last-modified') === page.output_modified;
+            if (unchanged && assets.every(asset => asset.ok && !/json|html/i.test(asset.headers.get('content-type') || ''))) return;
+            console.warn('Saved back files are missing or were replaced; regenerating the cover back.');
         }
         const template = parseCoverTemplateLocation(page.template);
+        setPublicationSaveStatus(`Writing ${outputName}.svg, .pdf, .png, and .jpg…`);
         const response = await fetch(COVER_COMPOSE_API, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -11428,9 +11511,9 @@
                 template_name: template.name,
                 publication: publicationName,
                 assn_id: assnId,
-                output_name: `cover-back-${crypto.randomUUID()}.png`,
+                output_name: `${outputName}.png`,
                 export_format: 'png',
-                force_overwrite: false,
+                force_overwrite: true,
                 portable_svg: true,
                 merged_svg: mergedSvg,
                 elements,
@@ -11453,12 +11536,39 @@
             throw new Error('The cover-back design changed during export. Please save again.');
         }
         const savedPage = yamlData.cover_pages.find(item => item.id === 'back');
-        const relativeAsset = url => 'cover/' + new URL(url, window.location.origin).pathname.split('/').pop();
+        const relativeAsset = url => {
+            const name = new URL(url, window.location.origin).pathname.split('/').pop();
+            try {
+                return 'cover/' + decodeURIComponent(name);
+            } catch (_e) {
+                return 'cover/' + name;
+            }
+        };
         savedPage.output_svg = relativeAsset(result.svg);
         savedPage.output_pdf = relativeAsset(result.pdf);
         savedPage.output_png = relativeAsset(result.png);
         savedPage.output_path = savedPage.output_png;
         savedPage.output_digest = digest;
+        // The server's time for the file just written, so a later reuse check can tell whether it was replaced.
+        const written = await fetch(resolveCoverBackAssetUrl(savedPage.output_svg, publicationName),
+            { method: 'HEAD', credentials: 'same-origin', cache: 'no-store' }).catch(() => null);
+        savedPage.output_modified = written?.ok ? (written.headers.get('last-modified') || '') : '';
+    }
+
+    // The back's output name: its template's name, with " back" added if that is also the front's name, so the
+    // two designs never overwrite each other.
+    function coverBackOutputName(templateUrl, yamlData) {
+        const stemOf = url => {
+            let name = String(url || '').split('#')[0].split('?')[0].split('/').pop();
+            try { name = decodeURIComponent(name); } catch (_e) {}
+            return name.replace(/\.(svg|pdf|png|jpe?g)$/i, '').trim();
+        };
+        let stem = stemOf(templateUrl);
+        if (!stem || /^cover-back-[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(stem)) stem = 'Cover back';
+        const frontEditor = typeof publicationCoverEditor !== 'undefined' ? publicationCoverEditor : null;
+        const frontStems = [yamlData?.cover?.output_svg, yamlData?.cover?.output_pdf,
+            frontEditor?.state?.savedSvgUrl].map(stemOf).filter(Boolean).map(name => name.toLowerCase());
+        return frontStems.includes(stem.toLowerCase()) ? `${stem} back` : stem;
     }
 
     async function initializeCoverBackEditor() {

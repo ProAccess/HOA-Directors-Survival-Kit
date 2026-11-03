@@ -18,7 +18,7 @@ if (file_exists($aiAutoloadPath)) {
     require_once $aiAutoloadPath;
 }
 
-/** After publication properties are saved, removes cover-back sets the publication no longer uses. Never fails a save. */
+/** After publication properties are saved or their dialog closes, removes cover-back sets no longer used. Never fails. */
 function pruneSupersededCoverBacks(string $publicationDir): void
 {
     try {
@@ -3817,6 +3817,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             http_response_code(500);
             echo json_encode(['success' => false, 'message' => 'Failed to save YAML data.']);
         }
+        exit;
+    } elseif ($action === 'pruneCoverBacks') { // Publication Properties closed: remove back-cover sets its YAML does not use
+        $yamlFileRelativePath = $_POST['yamlFileRelativePath'] ?? null;
+        if ($yamlFileRelativePath) {
+            $yamlFileRelativePath = str_replace($area_segment, "", $yamlFileRelativePath);
+        }
+        header('Content-Type: application/json');
+        if (!$assn_ID || !$yamlFileRelativePath) {
+            echo json_encode(['success' => false, 'message' => 'Missing parameters for pruneCoverBacks.']);
+            exit;
+        }
+        $publicationDir = realpath(dirname($rel_pages_base_dir . validatePath($yamlFileRelativePath)));
+        $baseDir = realpath($rel_pages_base_dir);
+        if ($publicationDir === false || $baseDir === false || !str_starts_with($publicationDir, rtrim($baseDir, '/') . '/')) {
+            echo json_encode(['success' => false, 'message' => 'Access Denied: publication path is outside the allowed directory.']);
+            exit;
+        }
+        pruneSupersededCoverBacks($publicationDir);
+        echo json_encode(['success' => true]);
         exit;
     } elseif ($action === 'saveYamlString') { // This action saves a YAML string to a file
         $yamlFileRelativePath = $_POST['yamlFileRelativePath'] ?? null;

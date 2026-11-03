@@ -5,7 +5,7 @@ author: George Markle
 author_id: '1'
 date: Rev. November 1, 2026
 titlepage: false
-# titlepage-background disabled when cover_enabled is true
+titlepage-background: ../../../../publications/images-common/title-page.pdf
 titlepage-rule-color: 1b75bb
 titlepage-rule-height: '3'
 toc: true
@@ -117,22 +117,6 @@ author_omit_byline_permission: true
 cover_enabled: true
 byline: George Markle, Author, HOA Directors Survival Kit
 author_byline: George Markle, Author, HOA Directors Survival Kit
-cover:
-  template: cover-example-meadow.svg
-  template_source: author
-  export_format: jpeg-high
-  export_quality: 0.9
-  author_omit_byline_permission: true
-  photo_path: templates/Directors_Handbook/images-md/meadow.jpg
-  photo_href: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/meadow.jpg
-  photo_id: photo-1
-  photo_local_path: docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/meadow.jpg
-  byline: George Markle, Author, HOA Directors Survival Kit
-  output_svg: https://proaccess:8890/docs_factory/utilities/file_functions.php?action=getFile&assn_ID=1&path=Directors_Handbook%2Fcover%2Fcover-example-meadow.svg
-  output_png: https://proaccess:8890/docs_factory/utilities/file_functions.png?action=getFile&assn_ID=1&path=Directors_Handbook%2Fcover%2Fcover-example-meadow.svg
-  output_jpg: https://proaccess:8890/docs_factory/utilities/file_functions.jpg?action=getFile&assn_ID=1&path=Directors_Handbook%2Fcover%2Fcover-example-meadow.svg
-  output_pdf: https://proaccess:8890/docs_factory/utilities/file_functions.pdf?action=getFile&assn_ID=1&path=Directors_Handbook%2Fcover%2Fcover-example-meadow.svg
-cover_template: https://proaccess:8890/docs_factory/utilities/file_functions.php?action=getFile&assn_ID=1&path=Directors_Handbook%2Fcover%2Fcover-example-meadow.svg
 special_author_overrides:
   enabled: false
   budget:
@@ -145,6 +129,22 @@ special_author_overrides:
     garbage: 18
     gas: 9
     telecom: 3
+cover:
+  template: cover-example-meadow.svg
+  template_source: author
+  photo_href: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/meadow.jpg
+  photo_path: templates/Directors_Handbook/images-md/meadow.jpg
+  output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-meadow.png
+  output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-meadow.jpg
+  output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-meadow.pdf
+  export_format: jpeg-high
+  export_quality: 0.9
+  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-meadow.svg
+  author_omit_byline_permission: true
+  photo_local_path: docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/meadow.jpg
+  photo_id: photo-1
+  output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-meadow.jpg
+cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-meadow.svg
 ---
 
 
@@ -1140,20 +1140,11 @@ library(ggplot2)
 budget_data <- data.frame(
   category = c(
 
-    "Corporate (insurance,
-admin, legal)",
-    "Utilities
-(electric, water,
-gas, sewer, garbage)",
-    "Fixed Maintenance
-(landscape, pest,
-pool, security)",
-    "Repairs/Supplies
-(roof, plumbing,
-electrical, paving)",
-    "Reserves
-(replacement
-fund transfer)"
+    "Corporate (insurance,\nadmin, legal)",
+    "Utilities\n(electric, water,\ngas, sewer, garbage)",
+    "Fixed Maintenance\n(landscape, pest,\npool, security)",
+    "Repairs/Supplies\n(roof, plumbing,\nelectrical, paving)",
+    "Reserves\n(replacement\nfund transfer)"
 
   ), 
   pct = c(12, 34, 15, 6, 33)
@@ -1207,8 +1198,7 @@ utils_data <- data.frame(
     "Sewer",
     "Garbage",
     "Gas",
-    "Telephone/
-Internet"
+    "Telephone/\nInternet"
   ),
   pct = c(18, 29, 24, 18, 9, 3)
 )

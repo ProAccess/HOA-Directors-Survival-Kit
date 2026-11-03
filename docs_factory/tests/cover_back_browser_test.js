@@ -70,7 +70,11 @@ async function runCoverBackBrowserTests() {
     }
     check(saveCount === 1, 'Publication Properties submits exactly one YAML save');
     check(savedYaml.cover_back_enabled === true, 'Include cover back is persisted');
-    check(/^cover-back-[a-f0-9-]+\.png$/.test(composePayload.output_name), 'Back uses a distinct collision-safe asset family');
+    const frontStem = decodeURIComponent(String(initialYaml.cover?.output_svg || '').split('/').pop()).replace(/\.svg$/i, '');
+    check(composePayload.force_overwrite === true &&
+        composePayload.output_name === `${coverBackOutputName(back.currentTemplate, initialYaml)}.png` &&
+        composePayload.output_name !== `${frontStem}.png`,
+        'Back files are named after its template, never the front cover\'s name, and replaced in place');
     check(composePayload.publication === selection.publicationName, 'Back export targets the selected publication');
     check(composePayload.merged_svg.includes('hoakit-overlays'), 'Back export includes edited overlay artwork');
     check(savedYaml.cover_pages.find(page => page.id === 'back').output_svg === 'cover/back.svg',

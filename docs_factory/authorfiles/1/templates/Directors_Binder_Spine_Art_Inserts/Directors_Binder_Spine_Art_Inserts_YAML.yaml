@@ -1084,11 +1084,12 @@ cover_pages:
     aspect_locked: true
     author_omit_byline_permission: false
     export_format: jpeg-high
-    output_svg: cover/cover-back-d912ef29-0b99-45dd-99ea-514fcf2e5cc4.svg
-    output_pdf: cover/cover-back-d912ef29-0b99-45dd-99ea-514fcf2e5cc4.pdf
-    output_png: cover/cover-back-d912ef29-0b99-45dd-99ea-514fcf2e5cc4.png
-    output_path: cover/cover-back-d912ef29-0b99-45dd-99ea-514fcf2e5cc4.png
+    output_svg: cover/Binder spine back.svg
+    output_pdf: cover/Binder spine back.pdf
+    output_png: cover/Binder spine back.png
+    output_path: cover/Binder spine back.png
     output_digest: a2a8697e60cda9556f33bb4f10c675148e870c7985776b6938eec7d9e48b4267
+    output_modified: Mon, 02 Nov 2026 03:35:11 GMT
 cover_back_enabled: true
 
 ---

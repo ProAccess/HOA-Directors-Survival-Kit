@@ -12,6 +12,7 @@
 */.DS_Store
 
 # Local diagnostics and logs
+phpinfo.php
 Debug log.txt
 *.log
 

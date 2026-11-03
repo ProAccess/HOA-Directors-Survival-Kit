@@ -2,6 +2,27 @@
 
 This folder orginally was intended to contain all architectural, operational, and user-facing documentation for the Directors' Survival Kit application. Documentation was moved into docs_factory/author_files/1/templates/HOA_Directors_Survival_Kit/ directory, enabling convenient publishing using the app's own, powerful publishing capability.
 
+## Production secret protection
+
+Never deploy public `phpinfo()` diagnostics: their output can disclose process
+environment credentials even when `.env` is readable only by root. The root
+`.htaccess` denies `phpinfo.php` at any directory level; deployment and Docker
+build exclusions also omit that filename. Exclusions do not remove an existing
+server copy: explicitly remove `pages/phpinfo.php` when updating an older server.
+Keep production `.env` owned by root with mode `0600`; use `0600` for local
+environment files as well.
+
+After blocking a diagnostic exposure, revoke and replace the Anthropic API key
+and assess other credentials present in the environment. Recreate the web
+container after updating its protected environment file; a simple container
+restart does not load changed Compose environment values. Review diagnostic
+access logs and provider usage for abuse. Do not paste credentials into chat,
+logs, command arguments, or diagnostic output.
+
+Verify the diagnostic URL returns `403` or `404` using a HEAD-only request, not
+by viewing its body. Check file permissions using `stat`, not by printing the
+environment file or rendered Compose configuration.
+
 ## Publication YAML initialization
 
 `file_functions.php` separates metadata reads from file creation:
@@ -213,13 +234,28 @@ endpoint names that design (`side`). The design is marked `state.savedOutputsMis
 which enables its Save button, because saving recreates the files. A successful save
 clears the flag.
 
-Each changed back save writes a new `cover/cover-back-<uuid>` set (SVG, PDF, PNG,
-JPG). An unchanged design reuses the saved set by digest. The unique name keeps the
-previous set valid until the YAML records the new one, and avoids stale browser
-caches. After `saveYamlString` writes publication properties,
-`CoverPages::pruneUnusedBackOutputs()` deletes sets that no YAML file in the
-publication folder mentions. Sets less than 10 minutes old are kept so an in-flight save
-is not disturbed, and front cover files are never touched.
+Like the front, the back's files (SVG, PDF, PNG, JPG) are named after its template, for
+example `cover/Binder spine back.*`. `coverBackOutputName()` appends " back" if that name is also
+the front cover's. A changed back replaces its files in place (`force_overwrite`), and the
+YAML records readable relative paths. An unchanged design reuses the saved files when three
+things match: the merged-SVG digest, the file name, and `output_modified`, the server's
+`Last-Modified` time for the SVG, recorded right after writing. A back saved and then abandoned
+with Cancel has rewritten the files, so its time no longer matches and the next save regenerates
+them. The server's time is used because the browser's clock can differ from the server's.
+
+Earlier versions named each back save `cover/cover-back-<uuid>`.
+`CoverPages::pruneUnusedBackOutputs()` deletes such sets once no YAML file in the publication
+folder mentions them. It runs after `saveYamlString` writes publication properties, and when the
+Publication Properties dialog closes by any route: `pruneCoverBacksWhenDialogCloses()` in
+`publish.php` watches for the dialog's removal and calls the `pruneCoverBacks` action. It deletes
+nothing when the folder has no publication YAML, and never touches the template-named files.
+
+`savePublicationPropertiesModal()` wraps the save (`savePublicationPropertiesNow()`). It ignores
+repeated clicks while a save is running and shows `processing.gif` beside the button. It also
+disables the dialog's Save, Cancel and close buttons and blocks Escape, because overlapping
+saves would each export the back and fail the "changed during export" check. A status line before the spinner
+(`setPublicationSaveStatus()`, a no-op outside this save) names each step: checking the
+form, checking the back, the back files being written, the front cover SVG, and the YAML file.
 
 ### Cover output controls
 

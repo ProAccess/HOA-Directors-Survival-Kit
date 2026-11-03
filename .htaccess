@@ -2,6 +2,17 @@
 # PHP include/require still works — this only blocks HTTP access to these paths.
 # Apache 2.4+ and 2.2 syntax both included for portability across hosts.
 
+# Runtime diagnostics disclose secrets even when .env itself is protected.
+<FilesMatch "(?i)^phpinfo\.php$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
 <FilesMatch "^\.env">
     <IfModule mod_authz_core.c>
         Require all denied
