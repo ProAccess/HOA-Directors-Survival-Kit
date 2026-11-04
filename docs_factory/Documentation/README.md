@@ -2,6 +2,21 @@
 
 This folder orginally was intended to contain all architectural, operational, and user-facing documentation for the Directors' Survival Kit application. Documentation was moved into docs_factory/author_files/1/templates/HOA_Directors_Survival_Kit/ directory, enabling convenient publishing using the app's own, powerful publishing capability.
 
+## Fenced code blocks in PDF output
+
+`place-image.lua` leaves fenced code blocks to Pandoc's native writers, including
+LaTeX syntax highlighting. The former handler returned a `RawInline` from a
+block callback, which discarded code blocks in PDF output; its custom listing
+environment also referenced an undefined `codestyle`. Inline-code styling remains
+unchanged. Do not convert a block into an inline element.
+
+Run `php docs_factory/tests/fenced_code_pdf_test.php` to check the restored
+deployment-guide command through the publishing filters in LaTeX, HTML, Word,
+and an actual PDF, including extracted PDF text. The test requires Pandoc,
+XeLaTeX, and `pdftotext`; override paths with `PANDOC_BIN`, `PDF_ENGINE`, and
+`PDFTOTEXT_BIN`. Run `php docs_factory/tests/inline_code_latex_test.php` for
+related inline-code regressions.
+
 ## Production secret protection
 
 Never deploy public `phpinfo()` diagnostics: their output can disclose process

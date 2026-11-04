@@ -3275,25 +3275,6 @@ function recordParam(name, value,
 end
 
 -- **************************************************************************************************
--- Intercept CodeBlock to control for Latex/pdf
-function CodeBlock(cb)
-    if (FORMAT:match "latex") or
-        (FORMAT:match "pdf") then
-        print("cb.text: " ..
-                  tostring(cb.text))
-        txt = cb.text
-        results =
-            "\\lstset{style=codestyle}\\begin{lstlisting}\n" ..
-                txt ..
-                "\\end{lstlisting}"
-        return pandoc.RawInline(
-            'latex', results)
-    else
-        return nil -- No change
-    end
-end
-
--- **************************************************************************************************
 -- Intercept Code to control for Latex/pdf
 function Code(el, s, attr)
     if (FORMAT:match "latex") or
@@ -4016,5 +3997,4 @@ end
 return {traverse='topdown',
     {Meta=Meta}, -- Must be first
     {Code=Code},
-    {CodeBlock=CodeBlock},
     {Image=Image}}

@@ -151,12 +151,15 @@ no harm; the app is just unavailable for a minute or two while it restarts.
 
 ### Publishing an updated template
 
-When a template (for example, the Directors Handbook) has been updated on a developer's
-computer, publish it to members with:
+When a template has been updated on a developer's computer, open a terminal in the
+project's root folder on that computer. To publish the updated Directors Handbook
+to members, run:
 
 ```bash
 ./deploy-template.sh Directors_Handbook
 ```
+
+For another template, replace `Directors_Handbook` with its template folder name.
 
 This saves a backup, copies only that template's files, and adds the new version to the
 template menu members see. Other templates, other authors' work, and members' documents
@@ -288,7 +291,6 @@ with a code update, like everything else.
    ```bash
    node docs_factory/tests/cover_editor_test.js
    ```
-
 6. **Install the font on the developer's Mac too**, so covers published there match the
    server. Install it for all users:
 
@@ -316,7 +318,6 @@ with a code update, like everything else.
    ```bash
    ./deploy.sh --live
    ```
-
 9. **Rebuild the server** by following "Rebuilding the app," Steps 1–5, above. In
    Step 5's font check, use the new font's name:
 

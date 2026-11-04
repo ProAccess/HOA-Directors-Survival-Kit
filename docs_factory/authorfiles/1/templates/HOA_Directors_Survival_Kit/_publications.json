@@ -14,7 +14,9 @@
             "version": "1.0.0",
             "last_published": null,
             "created": "2026-07-05T01:56:49+00:00",
-            "created_by": 1
+            "created_by": 1,
+            "special_label": "",
+            "special_description": ""
         },
         {
             "id": "hoa-directors-survival-kit-administrators-guide",
@@ -26,7 +28,9 @@
             "version": "1.0.0",
             "last_published": null,
             "created": "2026-07-05T02:14:40+00:00",
-            "created_by": 1
+            "created_by": 1,
+            "special_label": "",
+            "special_description": ""
         }
     ]
 }

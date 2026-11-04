@@ -83,13 +83,13 @@ header-includes:
 editor_options:
   markdown:
     wrap: 90
-title: HOA Directors Survival Kit — Administrator's Guide
-subtitle: An explanation of underlying software architecture and guide for setting up and maintaining software and server
+title: HOA Directors Survival Kit — Author’s Guide
+subtitle: An author’s guide for creating HOA Kit-compatible customizable templates
 author: George Markle
 author_id: '1'
-date: November 1, 2026
+date: Rev. November 1, 2026
 cover:
-  template: cover-technical-guide.svg
+  template: cover-authors-guide.svg
   template_source: author
   photo_href: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/images-md/meadow.jpg
   photo_path: templates/HOA_Directors_Survival_Kit/images-md/meadow.jpg
@@ -99,12 +99,12 @@ cover:
   photo_local_path: docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/images-md/meadow.jpg
   photo_id: photo-1
   byline: George Markle, Author, HOA Directors Survival Kit
-  output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-technical-guide.png
-  output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-technical-guide.jpg
-  output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-technical-guide.pdf
-  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-technical-guide.svg
-  output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-technical-guide.jpg
-description: This contains technical descriptions of underlying architecture that enable customization of documents for an HOA's jurisdiction, CC&Rs and Bylaws. It provides *how-to* information for the systems that locate and maintain jurisdiction authoritative sources, extraction of information related to HOA topics and subtopics, and their integration and customization of HOA templates and documents.
+  output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-authors-guide.png
+  output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-authors-guide.jpg
+  output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-authors-guide.pdf
+  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-authors-guide.svg
+  output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-authors-guide.jpg
+description: The Homeowners Association Directors Survival Kit also contains tools that allow attorneys and other HOA industry professionals to create their own customizable templates. They can be displayed in the menu of templates from which HOA directors and managers can select for publishing for their own associations.
 author_prefix: ''
 author_suffix: ''
 author_position: Author
@@ -126,11 +126,11 @@ accent_palette:
   accent-lighter: '#d2f2c2'
   accent-lightest: '#eeffe6'
 index:
-  enabled: false
+  enabled: true
   columns: 2
   headings: true
   heading_style: ''
-cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-technical-guide.svg
+cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-authors-guide.svg
 cover_enabled: true
 byline: George Markle, Author, HOA Directors Survival Kit
 special_author_overrides:
