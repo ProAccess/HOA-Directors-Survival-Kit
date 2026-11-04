@@ -128,10 +128,7 @@ final class AiSpendLedger
     {
         if (!is_array($json)) return;
         $usage = (array)($json['usage'] ?? []);
-        // Cache writes cost 1.25x and reads 0.1x an ordinary input token; the provider's input_tokens leaves both out.
-        $input = (int)($usage['input_tokens'] ?? 0)
-            + (int)round((int)($usage['cache_creation_input_tokens'] ?? 0) * 1.25 + (int)($usage['cache_read_input_tokens'] ?? 0) * 0.1);
-        $usd = self::estimateUsd($input, (int)($usage['output_tokens'] ?? 0), (int)($usage['server_tool_use']['web_search_requests'] ?? 0), $model);
+        $usd = self::estimateResponseUsd($usage, $model) ?? 0.0;
         self::$requestUsd += $usd;
         if (self::$scope === '') return;
         self::update(self::$scope, static function (array $ledger) use ($usd): array {
@@ -163,6 +160,46 @@ final class AiSpendLedger
     public static function estimateUsd(int $inputTokens, int $outputTokens, int $webSearches, string $model = ''): float
     {
         $config = is_array($GLOBALS['ai_cost_estimates'] ?? null) ? $GLOBALS['ai_cost_estimates'] : [];
+        $rates = self::ratesForModel($model);
+        return ($inputTokens / 1_000_000) * (float)($rates['per_million_input_usd'] ?? 0)
+            + ($outputTokens / 1_000_000) * (float)($rates['per_million_output_usd'] ?? 0)
+            + $webSearches * (float)($config['per_web_search_usd'] ?? 0);
+    }
+
+    /** Null means usage or pricing is unavailable, not a free request. Cache weighting matches the batch estimate. */
+    public static function estimateResponseUsd(array $usage, string $model): ?float
+    {
+        if (self::measuredUsage($usage) === null) return null;
+        $rates = self::ratesForModel($model);
+        $searches = (int)($usage['server_tool_use']['web_search_requests'] ?? 0);
+        $required = [$rates['per_million_input_usd'] ?? null, $rates['per_million_output_usd'] ?? null];
+        if ($searches > 0) $required[] = $GLOBALS['ai_cost_estimates']['per_web_search_usd'] ?? null;
+        foreach ($required as $rate) {
+            if (!is_numeric($rate) || !is_finite((float)$rate) || (float)$rate < 0) return null;
+        }
+        $input = $usage['input_tokens'] + (int)round(
+            ($usage['cache_creation_input_tokens'] ?? 0) * 1.25 + ($usage['cache_read_input_tokens'] ?? 0) * 0.1
+        );
+        return self::estimateUsd($input, $usage['output_tokens'], $searches, $model);
+    }
+
+    /** Only numerical usage fields are permitted into the audit, never other response data. */
+    public static function measuredUsage(array $usage): ?array
+    {
+        $values = [
+            $usage['input_tokens'] ?? null, $usage['output_tokens'] ?? null,
+            $usage['cache_creation_input_tokens'] ?? 0, $usage['cache_read_input_tokens'] ?? 0,
+            $usage['server_tool_use']['web_search_requests'] ?? 0,
+        ];
+        foreach ($values as $value) {
+            if (!is_int($value) || $value < 0) return null;
+        }
+        return $values;
+    }
+
+    private static function ratesForModel(string $model): array
+    {
+        $config = is_array($GLOBALS['ai_cost_estimates'] ?? null) ? $GLOBALS['ai_cost_estimates'] : [];
         $rates = is_array($config['default'] ?? null) ? $config['default'] : [];
         $modelKey = strtolower(trim($model));
         foreach ((array)($config['tiers'] ?? []) as $tier => $tierRates) {
@@ -171,9 +208,7 @@ final class AiSpendLedger
                 break;
             }
         }
-        return ($inputTokens / 1_000_000) * (float)($rates['per_million_input_usd'] ?? 0)
-            + ($outputTokens / 1_000_000) * (float)($rates['per_million_output_usd'] ?? 0)
-            + $webSearches * (float)($config['per_web_search_usd'] ?? 0);
+        return $rates;
     }
 
     /** Reads, changes and writes a ledger under an exclusive lock, so concurrent requests of one batch add up. */

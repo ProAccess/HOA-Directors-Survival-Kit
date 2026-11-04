@@ -314,7 +314,7 @@ class ProviderAiClient extends AbstractAiClient
             CURLOPT_TIMEOUT => $this->timeoutSecs,
         ]);
 
-        $raw = curl_exec($ch);
+        $raw = AuditedProviderTransport::execute($ch, 'models', '', AiUsageAudit::feature());
         if ($raw === false) {
             curl_close($ch);
             return [];
@@ -355,7 +355,7 @@ class ProviderAiClient extends AbstractAiClient
             CURLOPT_HEADER => true,
         ]);
 
-        $raw = curl_exec($ch);
+        $raw = AuditedProviderTransport::execute($ch, 'messages', (string)$payload['model'], AiUsageAudit::feature(), true);
         if ($raw === false) {
             $err = curl_error($ch);
             curl_close($ch);

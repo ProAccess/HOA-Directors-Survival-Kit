@@ -1159,7 +1159,7 @@ class GovdocModifiedService
         ]);
 
         $started = microtime(true);
-        $raw = curl_exec($ch);
+        $raw = \HOAKit\AI\AuditedProviderTransport::execute($ch, 'models', '', 'governing_documents');
         $elapsedMs = (int)round((microtime(true) - $started) * 1000);
 
         if ($raw === false) {

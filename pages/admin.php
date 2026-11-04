@@ -683,6 +683,11 @@ $stats = $dashboard->getStatistics();
         </div>
 
         <!-- Quick Stats Cards -->
+        <div class="alert alert-info">
+            <strong>AI usage and estimated cost:</strong>
+            <a href="/pages/admin_ai_usage.php">View today, last 7 days, and current month; download detailed CSV</a>.
+            Compare application records with provider usage and billing.
+        </div>
         <div class="row stats-overview">
             <!-- Total Users -->
             <div class="col-lg-3 col-md-6 mb-4">

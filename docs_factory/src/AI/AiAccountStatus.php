@@ -46,8 +46,9 @@ final class AiAccountStatus
         if (!is_dir($dir)) @mkdir($dir, 0775, true);
         @file_put_contents(self::path(), json_encode([
             'problem' => $code,
-            'provider_message' => mb_substr($providerMessage, 0, 300),
-            'request_id' => $requestId,
+            // Provider errors can echo sensitive request content. Persist only the classified problem.
+            'provider_message' => '',
+            'request_id' => preg_match('/^req_[a-zA-Z0-9_-]{1,120}$/D', $requestId) ? $requestId : '',
             'at' => date('c'),
             'at_ts' => microtime(true),
         ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE), LOCK_EX);

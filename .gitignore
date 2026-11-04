@@ -34,6 +34,8 @@ certs/
 *.log
 *.sql
 !migrations/0006_publication_retirements.sql
+!migrations/0007_ai_usage_audit.sql
+!migrations/0008_ai_usage_audit_coverage.sql
 *.sqlite
 
 # OS generated files #

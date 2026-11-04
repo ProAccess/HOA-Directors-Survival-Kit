@@ -1,0 +1,22 @@
+CREATE TABLE ai_usage_audit (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    started_at DATETIME(6) NOT NULL,
+    finished_at DATETIME(6) NULL,
+    source VARCHAR(8) NOT NULL,
+    user_id BIGINT UNSIGNED NULL,
+    feature VARCHAR(40) NOT NULL,
+    endpoint VARCHAR(16) NOT NULL,
+    model VARCHAR(100) NOT NULL,
+    outcome VARCHAR(24) NOT NULL DEFAULT 'pending',
+    http_status SMALLINT UNSIGNED NULL,
+    request_id VARCHAR(128) NOT NULL DEFAULT '',
+    usage_state VARCHAR(16) NOT NULL DEFAULT 'unknown',
+    input_tokens BIGINT UNSIGNED NULL,
+    output_tokens BIGINT UNSIGNED NULL,
+    cache_write_tokens BIGINT UNSIGNED NULL,
+    cache_read_tokens BIGINT UNSIGNED NULL,
+    web_search_requests BIGINT UNSIGNED NULL,
+    estimated_usd DECIMAL(18,8) NULL,
+    INDEX ai_usage_started (started_at),
+    INDEX ai_usage_outcome_started (outcome, started_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

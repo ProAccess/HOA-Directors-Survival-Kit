@@ -197,6 +197,8 @@ if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
     require_once __DIR__ . '/publication_retirement.php';
     $settings = $publish_config['cleanup_config'] ?? [];
     $now = time();
+    $auditRemoved = \HOAKit\AI\AiUsageAudit::prune();
+    echo "AI usage audit: removed {$auditRemoved} record(s) older than one year (UTC).\n";
     $days = (int)($settings['test_output_days'] ?? 0);
     // Missing migration/private storage must never silently turn cleanup into a success.
     try {
