@@ -39,6 +39,8 @@ services:
       TZ: ${APP_TIMEZONE:-America/Los_Angeles}
       # What the app learns about AI calls (calibration, spend ledgers); see the ai_state mount
       AI_STATE_DIR: /var/hoakit-ai-state
+      CATALOG_RETIREMENT_PRIVATE_DIR: /var/hoakit-retirements
+      CATALOG_RETIREMENT_BASE_URL: ${APP_URL:-}
       DB_HOST: ${DB_HOST:-127.0.0.1}
       DB_PORT: ${DB_PORT:-3306}
       DB_NAME: ${DB_NAME}
@@ -79,6 +81,12 @@ services:
       - type: bind
         source: ${HOAKIT_DATA_ROOT:-/srv/hoakit-data}/ai_state
         target: /var/hoakit-ai-state
+        bind:
+          create_host_path: false
+      # Verified retirement ZIPs are never web-served; provision mode 0700, web-user owned.
+      - type: bind
+        source: ${HOAKIT_DATA_ROOT:-/srv/hoakit-data}/retirements
+        target: /var/hoakit-retirements
         bind:
           create_host_path: false
       # Dashboard job queue and results (./server-ops.sh setup), outside the web root.

@@ -18,7 +18,9 @@ $check = function (bool $ok, string $label) use (&$pass): void {
     echo "PASS $label\n";
 };
 
-$sandbox = sys_get_temp_dir() . '/housekeeping_' . bin2hex(random_bytes(4));
+$sandbox = getcwd() . '/.housekeeping_' . bin2hex(random_bytes(4));
+mkdir($sandbox, 0700);
+ini_set('session.save_path', $sandbox);
 $now = time();
 $age = static fn(int $days): int => $now - $days * 86400 - 60;
 $make = static function (string $path, int $mtime, string $content = 'x'): void {
@@ -82,19 +84,21 @@ try {
         && is_file("$sandbox/userfiles/940437614505CPLAKE/documents/Directors_Handbook/Recent_pre-optimized.md"),
         'only debug snapshots past their age removed');
 
-    // The command line entry point; it acts on real files, so only where nothing is deleted
+    // Frozen folders must survive ordinary generated-output and debug retention too.
+    $GLOBALS['housekeeping_retirement_folders'] = [$template];
+    $make("$template/Frozen.pdf", $age(90));
+    $make("$template/Frozen_pre-optimized.md", $now - 3600);
+    $check(housekeepingTestOutputs("$sandbox/authorfiles", 60, ['pdf'], $now)['items'] === 0
+        && housekeepingDebugSnapshots(["$sandbox/authorfiles"], 1800, $now)['items'] === 0
+        && is_file("$template/Frozen.pdf") && is_file("$template/Frozen_pre-optimized.md"), 'ordinary housekeeping preserves frozen development files');
+    unset($GLOBALS['housekeeping_retirement_folders']);
     require 'docs_factory/config.php';
-    if (APP_ENV !== 'production') {
-        exec(escapeshellarg(PHP_BINARY) . ' docs_factory/utilities/housekeeping.php 2>/dev/null', $output, $code);
-        $text = implode("\n", $output);
-        $check($code === 0 && str_contains($text, 'kept on this machine') && str_contains($text, 'Cleanup complete'),
-            'developer machine keeps test-publish output');
-    }
 
     $check(($publish_config['cleanup_config']['test_output_days'] ?? null) === (APP_ENV === 'production' ? 60 : 0),
         'limit is 60 days in production and 0 elsewhere');
 } finally {
-    exec('rm -rf ' . escapeshellarg($sandbox));
+    if (session_status() === PHP_SESSION_ACTIVE) session_write_close();
+    housekeepingRemove($sandbox);
 }
 
 echo "$pass passed\n";

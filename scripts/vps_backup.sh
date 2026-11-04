@@ -5,7 +5,7 @@
 #   vps_backup.sh <code_path> <data_root> <backup_root> <keep> <label>
 #
 # Each snapshot is <backup_root>/<timestamp>-<sequence>-<label>/ containing:
-#   data/<userfiles|publications|authorfiles|ai_state>/  copies; unchanged files are hard links
+#   data/<userfiles|publications|authorfiles|ai_state|retirements>/ copies; unchanged files are hard links
 #                                               to the previous snapshot, so repeated
 #                                               snapshots use little extra space
 #   database.sql.gz                             mysqldump of DB_NAME from <code_path>/.env
@@ -60,7 +60,7 @@ for candidate in $(ls -1d "$BACKUP_ROOT"/*/ 2>/dev/null | sort -r); do
     fi
 done
 
-for dir in userfiles publications authorfiles ai_state; do
+for dir in userfiles publications authorfiles ai_state retirements; do
     if [[ -d "$DATA_ROOT/$dir" ]]; then
         source_dir="$DATA_ROOT/$dir"
     elif [[ -d "$CODE_PATH/docs_factory/$dir" ]]; then

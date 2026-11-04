@@ -101,6 +101,8 @@ function loadPublicationsManifest(string $templatePath): ?array
  */
 function savePublicationsManifest(string $templatePath, array $manifest): bool
 {
+    require_once __DIR__ . '/publication_retirement.php';
+    assertCatalogDevelopmentWrite($templatePath);
     $manifestPath = $templatePath . '/_publications.json';
     $encoded = json_encode($manifest, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
     if (!is_string($encoded)) {
@@ -130,6 +132,8 @@ function savePublicationsManifest(string $templatePath, array $manifest): bool
  */
 function savePublicationPropertiesWithSpecial(string $templatePath, string $entryFile, string $yamlFile, string $yamlContent, array $settings): array
 {
+    require_once __DIR__ . '/publication_retirement.php';
+    assertCatalogDevelopmentWrite($templatePath);
     if (!is_dir($templatePath) || basename($entryFile) !== $entryFile
         || !preg_match('/\.md$/i', $entryFile) || !is_file($templatePath . '/' . $entryFile)
         || basename($yamlFile) !== $yamlFile || !str_ends_with($yamlFile, '_YAML.yaml')) {

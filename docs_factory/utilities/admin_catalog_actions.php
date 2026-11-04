@@ -6,12 +6,13 @@
  * JSON endpoint behind the Site Administration dashboard's Template Catalog table
  * (pages/admin.php). Changes only administrator settings; titles, files, and type
  * come from the author's template and are refreshed by catalog submission.
- * Deletion can remove an entry or its entire distributed package.
+ * Retirement always affects the entire author/template package.
  *
  * Actions (POST):
- *   update_catalog_entry { pub_id, enabled (0|1), pin_order (blank = not featured, 1-999) }
+ *   update_catalog_entry { pub_id, csrf, enabled (0|1), pin_order (blank = not featured, 1-999) }
  *   preview_catalog_deletion { pub_id, csrf }
- *   delete_catalog_entry { pub_id, csrf, scope (entry|package), confirmation }
+ *   retire_catalog_package { pub_id, csrf, scope (unpublish|delete), confirmation }
+ *   cancel_retirement / retry_retirement { retirement_id, csrf }
  */
 
 session_start();
@@ -21,6 +22,7 @@ include_once(__DIR__ . '/../config.php');
 include_once(__DIR__ . '/../../hoa_kit_db.php');
 require_once(__DIR__ . '/../../vendor/autoload.php');
 require_once(__DIR__ . '/publication_catalog.php');
+require_once(__DIR__ . '/publication_retirement.php');
 
 use HOAKit\Db;
 
@@ -41,25 +43,25 @@ if (!isset($_SESSION['login']) || !$_SESSION['login']) {
 
 // Refresh role from DB to avoid stale-session admin access (mirrors admin.php).
 $currentUid = (int)($_SESSION['uid'] ?? 0);
-$roleRow = $currentUid > 0 ? Db::fetchOne('SELECT user_type FROM users WHERE uid = ? LIMIT 1', [$currentUid]) : null;
-$_SESSION['user_type'] = (int)($roleRow['user_type'] ?? USER_TYPE_USER);
+$roleRow = $currentUid > 0 ? Db::fetchOne('SELECT user_type, is_suspended FROM users WHERE uid = ? LIMIT 1', [$currentUid]) : null;
+$_SESSION['user_type'] = empty($roleRow['is_suspended']) ? (int)($roleRow['user_type'] ?? USER_TYPE_USER) : USER_TYPE_USER;
 if ($_SESSION['user_type'] !== USER_TYPE_ADMIN) {
     http_response_code(403);
     respondCatalog(false, 'Admin access required.');
 }
 
 $action = (string)($_POST['action'] ?? '');
-if (in_array($action, ['preview_catalog_deletion', 'delete_catalog_entry'], true)) {
-    if (empty($_SESSION['catalog_csrf']) || !hash_equals($_SESSION['catalog_csrf'], (string)($_POST['csrf'] ?? ''))) {
-        http_response_code(403);
-        respondCatalog(false, 'Your confirmation session expired. Reload the dashboard.');
-    }
+if (empty($_SESSION['catalog_csrf']) || !hash_equals($_SESSION['catalog_csrf'], (string)($_POST['csrf'] ?? ''))) {
+    http_response_code(403);
+    respondCatalog(false, 'Your confirmation session expired. Reload the dashboard.');
+}
+if (in_array($action, ['preview_catalog_deletion', 'retire_catalog_package', 'cancel_retirement', 'retry_retirement'], true)) {
     try {
         $pubId = (int)($_POST['pub_id'] ?? 0);
         if ($action === 'preview_catalog_deletion') {
             $preview = catalogDeletionPreview($pubId);
             $entry = $preview['entry'];
-            respondCatalog(true, 'Review the deletion scope.', [
+            respondCatalog(true, 'Review all entries sharing this package.', [
                 'title' => $entry['pub_title'],
                 'folder' => 'authors/' . (int)$entry['pub_author_ID'] . '/templates/' . $entry['pub_template_folder'],
                 'entries' => array_map(static fn(array $row): array => [
@@ -69,15 +71,43 @@ if (in_array($action, ['preview_catalog_deletion', 'delete_catalog_entry'], true
                 'confirmation' => $preview['confirmation'],
             ]);
         }
-        $result = deleteCatalogPublication($pubId, (string)($_POST['scope'] ?? ''), (string)($_POST['confirmation'] ?? ''), $path_publications);
-        error_log('Catalog deletion by admin ' . $currentUid . ': ' . json_encode($result['deleted_ids']));
-        respondCatalog(true, 'Deleted ' . count($result['deleted_ids']) . ' catalog entry/entries. Publishing history was preserved.', $result);
+        $id = (int)($_POST['retirement_id'] ?? 0);
+        if ($action === 'cancel_retirement') {
+            cancelCatalogRetirement($id, $currentUid);
+            respondCatalog(true, 'Retirement canceled. Previous visibility settings restored; author permissions and file availability still apply.');
+        }
+        if ($action === 'retire_catalog_package') {
+            $id = beginCatalogRetirement($pubId, (string)($_POST['scope'] ?? ''), (string)($_POST['confirmation'] ?? ''), $currentUid);
+        }
+        $job = Db::fetchOne('SELECT * FROM publication_retirements WHERE id = ?', [$id]);
+        if (!$job) throw new InvalidArgumentException('Unknown retirement.');
+        catalogAuthorLock((int)$job['author_id']);
+        $job = Db::fetchOne('SELECT * FROM publication_retirements WHERE id = ?', [$id]);
+        if (!$job['active']) throw new InvalidArgumentException('This retirement is no longer active.');
+        if ($action === 'retry_retirement' && !in_array($job['status'], ['preparing', 'notification_failed', 'unpublishing', 'cleanup_failed', 'cleaning'], true)) {
+            throw new InvalidArgumentException('This retirement is pending normally and does not need a retry.');
+        }
+        $private = '';
+        if ($job['operation'] === 'delete') {
+            try {
+                $private = catalogRetirementPrivateRoot();
+            } catch (Throwable $e) {
+                catalogRetirementError($id, $job['cleanup_started_at'] === null ? 'notification_failed' : 'cleanup_failed', $e);
+                throw $e;
+            }
+        }
+        if ($job['operation'] === 'delete' && $job['cleanup_started_at'] === null) {
+            notifyCatalogRetirement($id, $path_authorfiles, $private, (string)getenv('CATALOG_RETIREMENT_BASE_URL'));
+            respondCatalog(true, 'Archive verified and warning email accepted. The 60-day download and 62-day cleanup countdown has started.');
+        }
+        cleanupCatalogRetirement($id, $path_authorfiles, $path_publications, $private);
+        respondCatalog(true, 'Package unpublished/cleaned up. All related catalog entries removed; user documents and publishing history preserved.');
     } catch (InvalidArgumentException $e) {
         respondCatalog(false, $e->getMessage());
     } catch (Throwable $e) {
-        error_log('admin_catalog_actions deletion: ' . $e->getMessage());
+        error_log('admin_catalog_actions retirement: ' . $e->getMessage());
         http_response_code(500);
-        respondCatalog(false, 'Deletion failed. Refresh the dashboard before retrying; see the server error log for details.');
+        respondCatalog(false, 'Retirement failed: ' . $e->getMessage() . ' Reload the dashboard to review its durable status.');
     }
 }
 if ($action !== 'update_catalog_entry') {
@@ -100,6 +130,8 @@ try {
         respondCatalog(false, "Catalog entry #{$pubId} no longer exists.");
     }
 } catch (InvalidArgumentException $e) {
+    respondCatalog(false, $e->getMessage());
+} catch (RuntimeException $e) {
     respondCatalog(false, $e->getMessage());
 } catch (Throwable $e) {
     error_log('admin_catalog_actions: ' . $e->getMessage());

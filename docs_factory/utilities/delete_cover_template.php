@@ -140,6 +140,8 @@ if (!file_exists($target)) {
 }
 
 // Delete main file and optional sidecar JSON
+require_once __DIR__ . '/publication_retirement.php';
+guardCatalogWritePaths([$target], $path_authorfiles, $isAuthorMode ? (int)$authorId : 0);
 $jsonSidecar = preg_replace('/\.(pdf|svg)$/i', '.json', $target);
 $errors = [];
 if (!@unlink($target)) {

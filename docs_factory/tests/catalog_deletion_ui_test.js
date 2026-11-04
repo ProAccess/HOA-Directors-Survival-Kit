@@ -28,10 +28,10 @@ const get = (id) => {
     return elements.get(id);
 };
 const entryInput = new Element();
-entryInput.value = 'entry';
+entryInput.value = 'unpublish';
 entryInput.checked = true;
 const packageInput = get('catalogDeletePackage');
-packageInput.value = 'package';
+packageInput.value = 'delete';
 const rows = new Map([11, 12, 21].map((id) => [id, new Element()]));
 rows.get(11).dataset = {pubId: '11'};
 const deleteButton = new Element();
@@ -40,6 +40,8 @@ const modalEvents = {};
 let visible = false;
 let click;
 let pending;
+let reloads = 0;
+let confirmAction = true;
 const requests = [];
 const replies = [];
 const modal = {
@@ -55,6 +57,7 @@ const modal = {
     }
 };
 vm.runInNewContext(script, {
+    window: {location: {reload() { reloads++; }}, confirm: () => confirmAction},
     document: {
         getElementById: get,
         querySelectorAll: () => [entryInput, packageInput],
@@ -97,16 +100,17 @@ const open = async (reply = preview) => {
     assert.equal(get('catalogDeleteName').textContent, preview.title);
     assert.equal(get('catalogDeleteEntries').children.length, 2);
     assert.equal(requests[0].csrf, 'test-csrf');
-    assert.equal(get('catalogDeleteConfirm').textContent, 'Delete catalog entry');
+    assert.equal(get('catalogDeleteConfirm').textContent, 'Unpublish package');
     modal.modal('hide');
     assert.equal(requests.length, 1, 'cancel must not send deletion');
-    console.log('PASS preview lists affected entries, uses text safely, defaults to entry-only and Cancel');
+    console.log('PASS preview lists all shared entries safely, defaults to unpublish and Cancel');
 
     await open();
     packageInput.checked = true;
     packageInput.listeners.change();
-    assert.match(get('catalogDeleteWarning').textContent, /ALL its contents/);
-    replies.push({success: true, deleted_ids: [11, 12], message: 'Deleted', warning: null, wait: true});
+    assert.match(get('catalogDeleteWarning').textContent, /60-day download and 62-day cleanup/);
+    assert.match(get('catalogDeleteWarning').textContent, /Edits and resubmission freeze/);
+    replies.push({success: true, message: 'Scheduled', wait: true});
     const request = get('catalogDeleteConfirm').listeners.click.call(get('catalogDeleteConfirm'));
     await flush();
     assert.equal(get('catalogDeleteConfirm').disabled, true);
@@ -115,31 +119,53 @@ const open = async (reply = preview) => {
     assert.equal(get('catalogDeleteCancel').disabled, true);
     modal.modal('hide');
     assert.equal(visible, true, 'cannot close while deleting');
-    const before = requests.length;
+    const beforeDoubleClick = requests.length;
     await get('catalogDeleteConfirm').listeners.click.call(get('catalogDeleteConfirm'));
-    assert.equal(requests.length, before, 'double-click must not delete twice');
+    assert.equal(requests.length, beforeDoubleClick, 'double-click must not delete twice');
     pending();
     await request;
-    assert.equal(requests.at(-1).scope, 'package');
+    assert.equal(requests.at(-1).scope, 'delete');
+    assert.equal(requests.at(-1).action, 'retire_catalog_package');
     assert.equal(requests.at(-1).confirmation, 'fingerprint');
-    assert.equal(rows.get(11).removed, true);
-    assert.equal(rows.get(12).removed, true);
-    assert.notEqual(rows.get(21).removed, true);
+    assert.equal(reloads, 1, 'reload shows durable status and deadlines');
     assert.equal(visible, false);
     assert.equal(packageInput.disabled, false);
     assert.equal(entryInput.disabled, false);
     assert.equal(get('catalogDeleteCancel').disabled, false);
-    console.log('PASS package warning, in-flight protection, confirmed scope, affected-row refresh');
+    console.log('PASS schedule warning, in-flight protection, confirmed scope and durable dashboard refresh');
 
     packageInput.checked = false;
     await open({...preview, package_allowed: false});
     assert.equal(packageInput.disabled, true);
+    assert.equal(entryInput.disabled, true);
+    assert.equal(get('catalogDeleteConfirm').disabled, true, 'unsafe identity disables both package actions');
+    await open(preview);
     replies.push({success: false, message: 'Catalog changed'});
     await get('catalogDeleteConfirm').listeners.click.call(get('catalogDeleteConfirm'));
     assert.equal(visible, true);
     assert.equal(get('catalogDeleteError').textContent, 'Catalog changed');
     assert.equal(get('catalogDeleteConfirm').disabled, false);
     console.log('PASS unsafe package option disabled and server errors keep dialog open');
+    const retirementBtn = new Element();
+    retirementBtn.dataset = {action: 'cancel_retirement', id: '42'};
+    confirmAction = false;
+    const before = requests.length;
+    click({target: {closest: (selector) => selector === '.catalog-retirement-action' ? retirementBtn : null}});
+    assert.equal(requests.length, before, 'canceling confirmation makes no request');
+    confirmAction = true;
+    replies.push({success: true});
+    click({target: {closest: (selector) => selector === '.catalog-retirement-action' ? retirementBtn : null}});
+    await flush();
+    assert.equal(requests.at(-1).action, 'cancel_retirement');
+    assert.equal(requests.at(-1).retirement_id, '42');
+    assert.equal(requests.at(-1).csrf, 'test-csrf');
+    retirementBtn.dataset.action = 'retry_retirement';
+    replies.push({success: false, message: 'Notification failed'});
+    click({target: {closest: (selector) => selector === '.catalog-retirement-action' ? retirementBtn : null}});
+    await flush();
+    assert.equal(retirementBtn.disabled, false);
+    assert.equal(get('catalogActionAlerts').children[0].children[0].textContent, 'Notification failed');
+    console.log('PASS cancellation confirmation and retry errors use CSRF and visible feedback');
 })().catch((error) => {
     console.error(error);
     process.exitCode = 1;

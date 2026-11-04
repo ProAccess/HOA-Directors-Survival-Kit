@@ -33,6 +33,7 @@ certs/
 ######################
 *.log
 *.sql
+!migrations/0006_publication_retirements.sql
 *.sqlite
 
 # OS generated files #

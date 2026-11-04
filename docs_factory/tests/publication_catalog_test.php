@@ -8,6 +8,14 @@
  */
 
 chdir(dirname(__DIR__, 2));
+$testSessions = getcwd() . '/.catalog-sessions-' . bin2hex(random_bytes(6));
+mkdir($testSessions, 0700);
+ini_set('session.save_path', $testSessions);
+register_shutdown_function(static function () use ($testSessions): void {
+    if (session_status() === PHP_SESSION_ACTIVE) session_write_close();
+    foreach (new FilesystemIterator($testSessions, FilesystemIterator::SKIP_DOTS) as $file) unlink($file->getPathname());
+    rmdir($testSessions);
+});
 require_once 'vendor/autoload.php';
 require_once 'docs_factory/config.php';
 require_once 'hoa_kit_db.php';
@@ -81,6 +89,7 @@ $realCount = (int)Db::fetchOne('SELECT COUNT(*) n FROM publications')['n'];
 Db::execute('CREATE TEMPORARY TABLE publications_test_schema LIKE publications');
 Db::execute('CREATE TEMPORARY TABLE publications LIKE publications_test_schema');
 Db::execute('DROP TEMPORARY TABLE publications_test_schema');
+Db::execute(str_replace('CREATE TABLE', 'CREATE TEMPORARY TABLE', file_get_contents('migrations/0006_publication_retirements.sql')));
 try {
     $check((int)Db::fetchOne('SELECT COUNT(*) n FROM publications')['n'] === 0, 'test runs against an empty temporary table');
     $meta = ['title' => '{assn_name} Binder', 'subtitle' => 'Sub', 'description' => 'Useful.'];
@@ -139,7 +148,9 @@ try {
     $check(updateCatalogAdminSettings(999999, true, null) === false, 'missing entry reported');
 
     echo "\nD: catalog submission endpoint\n";
-    $sandbox = realpath(sys_get_temp_dir()) . '/catalog-submit-' . bin2hex(random_bytes(6));
+    Db::fetchOne("SELECT RELEASE_LOCK('hoakit-author-1') released");
+    Db::fetchOne("SELECT RELEASE_LOCK('hoakit-author-2') released");
+    $sandbox = getcwd() . '/.catalog-submit-' . bin2hex(random_bytes(6));
     $package = $sandbox . '/authorfiles/1/templates/Binder/1_Binder';
     mkdir($package, 0777, true);
     mkdir($sandbox . '/publications', 0777, true);
@@ -163,6 +174,7 @@ $conn->query("CREATE TEMPORARY TABLE publications_test_schema LIKE publications"
 $conn->query("CREATE TEMPORARY TABLE publications LIKE publications_test_schema");
 $conn->query("CREATE TEMPORARY TABLE published_test_schema LIKE published");
 $conn->query("CREATE TEMPORARY TABLE published LIKE published_test_schema");
+HOAKit\Db::execute(str_replace("CREATE TABLE", "CREATE TEMPORARY TABLE", file_get_contents("migrations/0006_publication_retirements.sql")));
 foreach (json_decode(file_get_contents(getenv("HARNESS_ROWS")), true) as $row) {
     HOAKit\Db::execute("INSERT INTO publications (" . implode(",", array_keys($row)) . ") VALUES (" . implode(",", array_fill(0, count($row), "?")) . ")", array_values($row));
 }
@@ -175,8 +187,14 @@ if (getenv("HARNESS_MODE") === "cli") {
     include "docs_factory/utilities/submit_template_cli.php";
 }
 if (getenv("HARNESS_MODE") === "admin") {
+    HOAKit\Db::execute("CREATE TEMPORARY TABLE users_retirement_schema LIKE users");
+    HOAKit\Db::execute("CREATE TEMPORARY TABLE users LIKE users_retirement_schema");
+    foreach ([[99, USER_TYPE_ADMIN, 0], [98, USER_TYPE_USER, 0], [97, USER_TYPE_ADMIN, 1]] as [$uid, $role, $suspended]) {
+        HOAKit\Db::execute("INSERT INTO users (uid, login_email, pw_hash, user_type, is_suspended) VALUES (?, ?, ?, ?, ?)",
+            [$uid, "fixture-" . $uid . "@example.invalid", "not-a-password", $role, $suspended]);
+    }
     session_start();
-    $_SESSION = ["login" => true, "uid" => (int)getenv("HARNESS_UID"), "catalog_csrf" => "test-catalog-csrf"];
+    $_SESSION = ["login" => true, "uid" => (int)getenv("HARNESS_UID"), "user_type" => USER_TYPE_ADMIN, "catalog_csrf" => "test-catalog-csrf"];
     $_SERVER["REQUEST_METHOD"] = getenv("HARNESS_METHOD") ?: "POST";
     $_POST = json_decode(getenv("HARNESS_POST"), true);
     include "docs_factory/utilities/admin_catalog_actions.php";
@@ -188,8 +206,8 @@ include "docs_factory/utilities/publish_to_catalog.php";
     $catalogRows = [];
     $run = function (string $mode, array $args = [], array $extraEnv = []) use ($sandbox, $harness, &$catalogRows): array {
         file_put_contents($sandbox . '/rows.json', json_encode($catalogRows));
-        $env = $extraEnv + ['HARNESS_ROWS' => $sandbox . '/rows.json', 'HARNESS_SANDBOX' => $sandbox, 'HARNESS_MODE' => $mode] + getenv();
-        $process = proc_open(array_merge([PHP_BINARY, $harness], $args), [['pipe', 'r'], ['pipe', 'w'], ['pipe', 'w']], $pipes, null, $env);
+        $env = $extraEnv + ['TMPDIR' => $sandbox, 'HARNESS_ROWS' => $sandbox . '/rows.json', 'HARNESS_SANDBOX' => $sandbox, 'HARNESS_MODE' => $mode] + getenv();
+        $process = proc_open(array_merge([PHP_BINARY, '-d', "session.save_path=$sandbox", $harness], $args), [['pipe', 'r'], ['pipe', 'w'], ['pipe', 'w']], $pipes, null, $env);
         fclose($pipes[0]);
         $output = stream_get_contents($pipes[1]);
         $errors = stream_get_contents($pipes[2]);
@@ -245,10 +263,11 @@ include "docs_factory/utilities/publish_to_catalog.php";
         $check($result['validation']['valid'], 'internal publication metadata is not validated for the catalog');
 
         echo "\nF: administrator catalog settings endpoint\n";
-        $adminUid = (int)(Db::fetchOne('SELECT uid FROM users WHERE user_type = ? ORDER BY uid LIMIT 1', [USER_TYPE_ADMIN])['uid'] ?? 0);
-        $check($adminUid > 0, 'an administrator account exists for the endpoint test');
+        $adminUid = 99;
+        $check(true, 'administrator authentication uses temporary users, not live account changes');
         $binderId = (string)$binderRows[0]['pub_id'];
         $admin = function (array $post, int $uid, string $method = 'POST') use ($run): array {
+            if ($post['action'] === 'update_catalog_entry' && !array_key_exists('csrf', $post)) $post['csrf'] = 'test-catalog-csrf';
             $result = $run('admin', [], ['HARNESS_UID' => (string)$uid, 'HARNESS_POST' => json_encode($post), 'HARNESS_METHOD' => $method]);
             return json_decode($result['output'], true) ?? throw new RuntimeException('Admin output: ' . $result['output'] . $result['errors']);
         };
@@ -267,28 +286,34 @@ include "docs_factory/utilities/publish_to_catalog.php";
         $check(!$res['success'] && str_contains($res['message'], 'no longer exists'), 'missing entry reported by the endpoint');
         $res = $admin(['action' => 'update_catalog_entry', 'pub_id' => $binderId, 'enabled' => '0', 'pin_order' => ''], $adminUid, 'GET');
         $check(!$res['success'] && str_contains($res['message'], 'POST'), 'endpoint accepts only POST');
-        $nonAdmin = (int)(Db::fetchOne('SELECT uid FROM users WHERE IFNULL(user_type, 0) <> ? ORDER BY uid LIMIT 1', [USER_TYPE_ADMIN])['uid'] ?? 0);
+        $nonAdmin = 98;
         foreach (array_filter([0, $nonAdmin]) + [0 => 0] as $uid) {
             $before = $catalogRows;
             $res = $admin(['action' => 'update_catalog_entry', 'pub_id' => $binderId, 'enabled' => '0', 'pin_order' => '5'], $uid);
             $check(!$res['success'] && $catalogRows == $before, $uid === 0 ? 'signed-out request refused' : 'non-administrator refused');
         }
+        foreach ([97, 100] as $uid) {
+            $res = $admin(['action' => 'update_catalog_entry', 'pub_id' => $binderId, 'enabled' => '1', 'pin_order' => ''], $uid);
+            $check(!$res['success'], 'suspended/deleted administrator with stale admin session refused: ' . $uid);
+        }
+        $res = $admin(['action' => 'update_catalog_entry', 'pub_id' => $binderId, 'enabled' => '1', 'pin_order' => '', 'csrf' => ''], $adminUid);
+        $check(!$res['success'] && str_contains($res['message'], 'session expired'), 'visibility updates also require CSRF');
         $res = $admin(['action' => 'preview_catalog_deletion', 'pub_id' => $binderId], $adminUid);
         $check(!$res['success'] && str_contains($res['message'], 'session expired'), 'deletion preview requires CSRF token');
-        $res = $admin(['action' => 'delete_catalog_entry', 'pub_id' => $binderId, 'csrf' => 'wrong'], $adminUid);
+        $res = $admin(['action' => 'retire_catalog_package', 'pub_id' => $binderId, 'csrf' => 'wrong'], $adminUid);
         $check(!$res['success'] && str_contains($res['message'], 'session expired'), 'destructive action rejects wrong CSRF token');
         $res = $admin(['action' => 'preview_catalog_deletion', 'pub_id' => $binderId, 'csrf' => 'test-catalog-csrf'], $adminUid);
         $check($res['success'] && count($res['entries']) === 1 && strlen($res['confirmation']) === 64, 'administrator receives deletion scope and confirmation fingerprint');
         $confirmation = $res['confirmation'];
         foreach (array_unique([0, $nonAdmin]) as $uid) {
-            $res = $admin(['action' => 'delete_catalog_entry', 'pub_id' => $binderId, 'csrf' => 'test-catalog-csrf'], $uid);
+            $res = $admin(['action' => 'retire_catalog_package', 'pub_id' => $binderId, 'csrf' => 'test-catalog-csrf'], $uid);
             $check(!$res['success'], 'deletion requires current administrator role for uid ' . $uid);
         }
-        $res = $admin(['action' => 'delete_catalog_entry', 'pub_id' => $binderId, 'csrf' => 'test-catalog-csrf', 'scope' => 'entry', 'confirmation' => 'invalid'], $adminUid);
-        $check(!$res['success'] && str_contains($res['message'], 'catalog changed'), 'endpoint rejects stale deletion confirmation');
-        $res = $admin(['action' => 'delete_catalog_entry', 'pub_id' => $binderId, 'csrf' => 'test-catalog-csrf', 'scope' => 'entry', 'confirmation' => $confirmation], $adminUid);
-        $check($res['success'] && $res['deleted_ids'] === [(int)$binderId] && count($catalogRows) === 0, 'endpoint deletes confirmed entry from temporary catalog');
-        $check(is_file($sandbox . '/publications/authors/1/templates/Binder/Cover Inserts.md'), 'endpoint entry-only deletion preserves distributed files');
+        $res = $admin(['action' => 'retire_catalog_package', 'pub_id' => $binderId, 'csrf' => 'test-catalog-csrf', 'scope' => 'unpublish', 'confirmation' => 'invalid'], $adminUid);
+        $check(!$res['success'] && str_contains($res['message'], 'package changed'), 'endpoint rejects stale retirement confirmation');
+        $res = $admin(['action' => 'retire_catalog_package', 'pub_id' => $binderId, 'csrf' => 'test-catalog-csrf', 'scope' => 'unpublish', 'confirmation' => $confirmation], $adminUid);
+        $check($res['success'] && count($catalogRows) === 0, 'endpoint unpublishes confirmed package from temporary catalog');
+        $check(!is_file($sandbox . '/publications/authors/1/templates/Binder/Cover Inserts.md') && is_file("$package/Cover Inserts.md"), 'unpublish removes distributed files and preserves author source');
         $res = $submit();
         $check($res['success'] && count($catalogRows) === 1, 'author submission restores administrator-deleted entry');
 

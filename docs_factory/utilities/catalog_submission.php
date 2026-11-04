@@ -32,6 +32,8 @@ function submitTemplateToCatalog(int $authorId, string $templateName, string $au
     if ($authorId <= 0 || !isSafeCatalogFolderName($templateName)) {
         throw new RuntimeException('Invalid author or template folder name.');
     }
+    require_once __DIR__ . '/publication_retirement.php';
+    assertCatalogTemplateWritable($authorId, $templateName);
 
     // The package folder is prefixed with the author id, e.g. "1_Directors_Handbook"
     $packageFolderName = $authorId . '_' . $templateName;

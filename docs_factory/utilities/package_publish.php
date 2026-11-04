@@ -20,6 +20,8 @@ require_once __DIR__ . '/publications_manifest.php';
  */
 function deleteDirectoryRecursive($dir)
 {
+    require_once __DIR__ . '/publication_retirement.php';
+    assertCatalogDevelopmentWrite($dir);
     if (!is_dir($dir)) {
         error_log("deleteDirectoryRecursive: Path is not a directory: " . $dir);
         return false;
@@ -89,6 +91,8 @@ function packagePublishIsConflictCopyWithBaseSibling(string $fullPath): bool
 
 function copyDirectoryRecursive($src, $dst, $replaceExisting = false)
 {
+    require_once __DIR__ . '/publication_retirement.php';
+    assertCatalogDevelopmentWrite($dst);
     if (!is_dir($src)) {
         error_log("copyDirectoryRecursive: Source is not a directory: " . $src);
         return false;
@@ -182,11 +186,14 @@ function copyDirectoryRecursive($src, $dst, $replaceExisting = false)
 function packageTemplateForPublication($author_id, $template_folder, $markdown_file, ?string $templates_base_path = null)
 {
     try {
+        require_once __DIR__ . '/../../vendor/autoload.php';
+        require_once __DIR__ . '/publication_retirement.php';
         global $publish_config;
 
         // Determine base paths
         $authorfiles_base = $templates_base_path ?? getFileOperationBasePath($author_id);
         $template_path = $authorfiles_base . $template_folder;
+        assertCatalogDevelopmentWrite($template_path);
 
         $packagingRules = $publish_config['packaging_rules'] ?? [];
         $includeRootFiles = $packagingRules['include_root_files'] ?? [];

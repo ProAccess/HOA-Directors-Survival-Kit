@@ -46,6 +46,8 @@ try {
 
     $authorId = (int)($_POST['authorId'] ?? ($_SESSION['uid'] ?? 0));
     $publicationName = trim((string)($_POST['publicationName'] ?? ''));
+    require_once __DIR__ . '/publication_retirement.php';
+    assertCatalogTemplateWritable($authorId, $publicationName);
 
     if ($authorId <= 0 || $publicationName === '') {
         echo json_encode(['success' => false, 'message' => 'Missing required parameters']);

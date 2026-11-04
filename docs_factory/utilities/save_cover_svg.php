@@ -80,6 +80,8 @@ if ($saveMode === 'template') {
     }
 }
 
+require_once __DIR__ . '/publication_retirement.php';
+guardCatalogWritePaths([$targetDir, $targetDir . basename($outputName)], $path_authorfiles, $isAuthorMode ? (int)$authorId : 0);
 if (!is_dir($targetDir) && !mkdir($targetDir, 0777, true)) {
     http_response_code(500);
     echo json_encode(['success' => false, 'error' => 'Unable to create cover_templates folder']);

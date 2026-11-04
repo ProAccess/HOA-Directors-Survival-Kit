@@ -39,7 +39,8 @@ function catalogPublicationNamingError(array $publication): ?string
 
 function isSafeCatalogFolderName(string $folder): bool
 {
-    return $folder !== '' && basename($folder) === $folder && $folder[0] !== '.';
+    return $folder !== '' && basename($folder) === $folder && $folder[0] !== '.'
+        && !preg_match('/[\\\\\x00-\x1f\x7f]/', $folder);
 }
 
 /** @return list<array<string,mixed>> */
@@ -78,17 +79,20 @@ function catalogPublicationsInManifest(array $manifest): array
  */
 function updateCatalogAdminSettings(int $pubId, bool $enabled, ?int $pinOrder): bool
 {
+    require_once __DIR__ . '/publication_retirement.php';
     if ($pinOrder !== null && ($pinOrder < 1 || $pinOrder > 999)) {
         throw new InvalidArgumentException('Featured position must be between 1 and 999.');
     }
-    if (Db::fetchOne('SELECT pub_id FROM publications WHERE pub_id = ?', [$pubId]) === null) {
+    $entry = Db::fetchOne('SELECT * FROM publications WHERE pub_id = ?', [$pubId]);
+    if ($entry === null) {
         return false;
     }
+    assertCatalogTemplateWritable((int)$entry['pub_author_ID'], (string)$entry['pub_template_folder']);
     Db::execute('UPDATE publications SET pub_enable = ?, pub_pin_order = ? WHERE pub_id = ?', [$enabled ? 1 : 0, $pinOrder, $pubId]);
     return true;
 }
 
-/** The confirmation fingerprint prevents deleting a package whose entries changed. */
+/** The confirmation fingerprint prevents retiring a package whose entries changed. */
 function catalogDeletionPreview(int $pubId, bool $lock = false): array
 {
     $entry = Db::fetchOne('SELECT * FROM publications WHERE pub_id = ?' . ($lock ? ' FOR UPDATE' : ''), [$pubId]);
@@ -104,7 +108,7 @@ function catalogDeletionPreview(int $pubId, bool $lock = false): array
     return [
         'entry' => $entry,
         'entries' => $entries,
-        'package_allowed' => (int)$entry['pub_author_ID'] > 0 && isSafeCatalogFolderName($folder),
+        'package_allowed' => (int)$entry['pub_author_ID'] > 0 && isSafeCatalogFolderName($folder) && !str_contains($folder, '\\'),
         'confirmation' => hash('sha256', json_encode($entries, JSON_THROW_ON_ERROR)),
     ];
 }
@@ -127,79 +131,6 @@ function removeCatalogDeletionTree(string $path): void
 }
 
 /**
- * Move package files out of the web tree before committing database changes.
- * History retains its title and other download details, but no dangling pub_id.
- */
-function deleteCatalogPublication(int $pubId, string $scope, string $confirmation, string $publicationsRoot): array
-{
-    if (!in_array($scope, ['entry', 'package'], true)) {
-        throw new InvalidArgumentException('Choose catalog entry or entire template package.');
-    }
-    $quarantine = null;
-    $packagePath = null;
-    try {
-        $ids = Db::transaction(static function () use ($pubId, $scope, $confirmation, $publicationsRoot, &$quarantine, &$packagePath): array {
-            $preview = catalogDeletionPreview($pubId, true);
-            if (!hash_equals($preview['confirmation'], $confirmation)) {
-                throw new InvalidArgumentException('The catalog changed. Reopen Delete and review the affected entries.');
-            }
-            $entry = $preview['entry'];
-            $ids = $scope === 'entry' ? [$pubId] : array_map(static fn(array $row): int => (int)$row['pub_id'], $preview['entries']);
-            if ($scope === 'package') {
-                if (!$preview['package_allowed']) {
-                    throw new InvalidArgumentException('This entry has no safe package identity. Delete the catalog entry only.');
-                }
-                $root = realpath($publicationsRoot);
-                if ($root === false) {
-                    throw new RuntimeException('The distributed template root is unavailable.');
-                }
-                $packagePath = $root . '/authors/' . (int)$entry['pub_author_ID'] . '/templates/' . $entry['pub_template_folder'];
-                if (file_exists($packagePath) || is_link($packagePath)) {
-                    $resolved = realpath($packagePath);
-                    if (is_link($packagePath) || $resolved === false || $resolved !== $packagePath || !is_dir($packagePath)) {
-                        throw new RuntimeException('Package path is not a regular directory within the distributed template root.');
-                    }
-                    $quarantine = sys_get_temp_dir() . '/hoakit-catalog-delete-' . bin2hex(random_bytes(16));
-                    if (!mkdir($quarantine, 0700)) {
-                        $quarantine = null;
-                        throw new RuntimeException('Unable to create private template deletion staging.');
-                    }
-                    if (!rename($packagePath, $quarantine . '/package')) {
-                        throw new RuntimeException('Unable to stage the distributed package for deletion.');
-                    }
-                }
-            }
-            foreach ($ids as $id) {
-                Db::execute('UPDATE published SET pub_id = NULL WHERE pub_id = ?', [$id]);
-                Db::execute('DELETE FROM publications WHERE pub_id = ?', [$id]);
-            }
-            return $ids;
-        });
-    } catch (Throwable $e) {
-        if ($quarantine !== null) {
-            if (is_dir($quarantine . '/package') && !rename($quarantine . '/package', $packagePath)) {
-                error_log('Catalog deletion rollback could not restore package from ' . $quarantine);
-                throw new RuntimeException('Deletion failed and package restoration requires administrator attention.', 0, $e);
-            }
-            if (!rmdir($quarantine)) {
-                error_log('Unable to remove empty catalog deletion staging: ' . $quarantine);
-            }
-        }
-        throw $e;
-    }
-    $warning = null;
-    if ($quarantine !== null) {
-        try {
-            removeCatalogDeletionTree($quarantine);
-        } catch (Throwable $e) {
-            error_log('Catalog deletion cleanup failed at ' . $quarantine . ': ' . $e->getMessage());
-            $warning = 'The package is no longer available and its catalog entries were deleted, but private staging cleanup failed. An administrator must inspect the server error log.';
-        }
-    }
-    return ['deleted_ids' => $ids, 'warning' => $warning];
-}
-
-/**
  * Create or refresh the catalog row for one manifest publication.
  * Existing rows keep their pub_id and enabled setting; a new row is enabled
  * only when its metadata passed validation.
@@ -208,6 +139,8 @@ function deleteCatalogPublication(int $pubId, string $scope, string $confirmatio
  */
 function upsertCatalogPublication(int $authorId, string $templateFolder, array $publication, array $metadata, bool $enableIfNew): array
 {
+    require_once __DIR__ . '/publication_retirement.php';
+    assertCatalogTemplateWritable($authorId, $templateFolder);
     $key = (string)$publication['id'];
     $entryFile = (string)$publication['entry_file'];
     $kind = publicationType($publication);

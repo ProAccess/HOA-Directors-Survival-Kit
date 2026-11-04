@@ -21,6 +21,9 @@ if (file_exists($aiAutoloadPath)) {
 /** After publication properties are saved or their dialog closes, removes cover-back sets no longer used. Never fails. */
 function pruneSupersededCoverBacks(string $publicationDir): void
 {
+    global $path_authorfiles;
+    require_once __DIR__ . '/publication_retirement.php';
+    guardCatalogWritePaths([$publicationDir . '/cover'], $path_authorfiles);
     try {
         if (!class_exists(\HOAKit\CoverPages::class)) return;
         $deleted = \HOAKit\CoverPages::pruneUnusedBackOutputs($publicationDir);
@@ -175,6 +178,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     $rel_pages_base_dir = getFileOperationBasePath($assn_ID); // Mode-aware base directory
     $user_publications_path = $rel_pages_base_dir; // Same as rel_pages_base_dir
+    require_once __DIR__ . '/publication_retirement.php';
+    $GLOBALS['catalog_file_request_read_only'] = in_array($action, [
+        'getFileList', 'openFile', 'getPublicationsManifestStatus', 'getPublicationsManifest',
+        'getPublicationRegistration', 'readDocumentReport', 'checkFileExists', 'getYamlData',
+        'getFileModTime', 'downloadFile', 'downloadAuthorFile', 'openAuthorFileForApp',
+        'checkFileSize', 'directoryExists', 'getUserInfo', 'checkPackageExists',
+        'getProfileList', 'loadProfile',
+    ], true);
+    // Cover every source/destination, including arrays used by bulk operations.
+    // Actual validated paths are checked again by validatePath below.
+    if (!$GLOBALS['catalog_file_request_read_only']) {
+        $retirementPaths = [];
+        $collectRetirementPaths = static function ($value, $key) use (&$retirementPaths, $rel_pages_base_dir): void {
+            if (is_scalar($value) && preg_match('/path|file|folder|directory|publication|template|parent/i', (string)$key)
+                && !preg_match('/content|data|profile|force|mode/i', (string)$key)) {
+                $value = (string)$value;
+                $retirementPaths[] = $rel_pages_base_dir . str_replace('templates/', '', ltrim(str_replace('..', '', $value), '/'));
+                if (str_starts_with($value, '/')) $retirementPaths[] = $value;
+            }
+        };
+        array_walk_recursive($_POST, $collectRetirementPaths);
+        guardCatalogWritePaths($retirementPaths, $path_authorfiles, !empty($_SESSION['is_author_mode']) ? (int)($_SESSION['author_id'] ?? $_SESSION['uid'] ?? 0) : 0);
+    }
 
     if ($pathFile !== "") { // If a path is provided
         $pathFile = validatePath($pathFile); // Validate the path to prevent directory traversal
@@ -189,6 +215,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $isFile = true;
             $filename = basename($pathFile); // Get the filename
         }
+    }
+
+    if (!$GLOBALS['catalog_file_request_read_only']) {
+        guardCatalogWritePaths([$rel_pages_base_dir . $pathFile], $path_authorfiles);
     }
 
     // Ensure user's base documents directory exists
@@ -7614,6 +7644,8 @@ function isConflictCopyWithBaseSibling(string $fullPath): bool
 
 function copyDirectory($source, $dest)
 {
+    require_once __DIR__ . '/publication_retirement.php';
+    assertCatalogDevelopmentWrite($dest);
     if (!is_dir($source)) {
         throw new InvalidArgumentException("Source directory does not exist: $source");
     }
@@ -7660,6 +7692,8 @@ function copyDirectory($source, $dest)
 // Add helper function to delete directory and its contents
 function deleteDirectory($dir)
 {
+    require_once __DIR__ . '/publication_retirement.php';
+    assertCatalogDevelopmentWrite($dir);
     if (!is_dir($dir)) {
         return true;
     }
@@ -7694,6 +7728,11 @@ function validatePath($fpath)
     $fpath = str_replace('..', '', $fpath); // Remove any occurrences of .. (parent directory)
 
 
+    global $rel_pages_base_dir, $path_authorfiles;
+    require_once __DIR__ . '/publication_retirement.php';
+    if (empty($GLOBALS['catalog_file_request_read_only'])) {
+        guardCatalogWritePaths([$rel_pages_base_dir . $fpath], $path_authorfiles);
+    }
     return $fpath;
 }
 
@@ -7762,6 +7801,9 @@ function getFileList($fullPathToList)
 // Write a generated document to a file on the server
 function saveToFile($assn_ID, $full_path, $content)
 {
+    global $path_authorfiles;
+    require_once __DIR__ . '/publication_retirement.php';
+    guardCatalogWritePaths([$full_path], $path_authorfiles);
     $directory = dirname($full_path) . "/";   // Get full
     if (!is_dir($directory)) {  // Ensure the directory exists
         if (!mkdir($directory, 0777, true)) { // Create directories recursively
@@ -8508,6 +8550,8 @@ function processEmbeddedIfStatements($text, &$fieldReferences, &$log, &$warnings
  */
 function duplicateDirectoryRecursive($source, $destination)
 {
+    require_once __DIR__ . '/publication_retirement.php';
+    assertCatalogDevelopmentWrite($destination);
     if (!is_dir($source)) {
         return false;
     }

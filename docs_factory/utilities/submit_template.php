@@ -45,6 +45,8 @@ if ($action !== 'submitTemplate') {
 
 $templateName = $_POST['templateName'] ?? '';
 $authorId = $_POST['authorId'] ?? '';
+require_once __DIR__ . '/publication_retirement.php';
+guardCatalogWritePaths([rtrim($path_authorfiles, '/') . '/' . (int)$authorId . '/templates/' . $templateName], $path_authorfiles, (int)$authorId);
 $publicationSuccess = ($_POST['publicationSuccess'] ?? 'false') === 'true';
 $publicationMessage = $_POST['publicationMessage'] ?? '';
 

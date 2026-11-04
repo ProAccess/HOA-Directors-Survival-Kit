@@ -113,7 +113,10 @@ confirm "$prompt" || { echo "Cancelled."; exit 1; }
 remote_backup "pre-template-$TEMPLATE"
 
 echo "Syncing template source..."
-"${RSYNC_TEMPLATE[@]}" "$SOURCE/" "${DEPLOY_HOST}:$TARGET/"
+# This includes --source-only: submission validation alone is too late to freeze rsync.
+# Run the receiver itself inside the container under the application's writer lock.
+RSYNC_RECEIVER="cd $(printf '%q' "$DEPLOY_PATH") && $COMPOSE_CMD$(quote_args exec -T -u www-data web php docs_factory/utilities/catalog_rsync_cli.php "$AUTHOR" "$TEMPLATE")"
+"${RSYNC_TEMPLATE[@]}" --rsync-path="$RSYNC_RECEIVER" "$SOURCE/" "${DEPLOY_HOST}:$TARGET/"
 # The app runs as www-data; it writes the package folder and ZIP into this folder.
 remote "chown -R $HOAKIT_WEB_OWNER $(printf '%q' "$TARGET") && chmod -R u+rwX,go+rX $(printf '%q' "$TARGET")"
 

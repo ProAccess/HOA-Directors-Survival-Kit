@@ -70,6 +70,8 @@ if ($safeName === '' || $safeName === '.' || $safeName === '..') {
 }
 
 // Ensure target folder exists
+require_once __DIR__ . '/publication_retirement.php';
+guardCatalogWritePaths([$baseDir . $safeName], $path_authorfiles, $isAuthorMode ? (int)$authorId : 0);
 if (!is_dir($baseDir) && !mkdir($baseDir, 0777, true)) {
     http_response_code(500);
     echo json_encode(['success' => false, 'error' => 'Failed to create cover_templates directory']);

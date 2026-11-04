@@ -122,6 +122,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
     $markdown_path_file = $baseUserFilesPath . $markdownFileRelativePath;
+    require_once __DIR__ . '/publication_retirement.php';
+    guardCatalogWritePaths([$markdown_path_file], $path_authorfiles, $isAuthorMode ? (int)($_SESSION['author_id'] ?? $_SESSION['uid'] ?? 0) : 0);
 
     if (!file_exists($markdown_path_file)) {
         log_verbose_msg("File not found at constructed path: " . $markdown_path_file);

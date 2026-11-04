@@ -244,6 +244,9 @@ if (!$encoded) {
     exit(1);
 }
 
+require_once __DIR__ . '/../config.php';
+require_once __DIR__ . '/publication_retirement.php';
+assertCatalogDevelopmentWrite($templatePath);
 if (@file_put_contents($manifestPath, $encoded . "\n") === false) {
     fwrite(STDERR, "Error: Failed to write _publications.json.\n");
     exit(1);

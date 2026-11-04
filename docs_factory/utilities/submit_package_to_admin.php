@@ -50,6 +50,8 @@ try {
     }
 
     $fullZipPath = $zipPath;
+    require_once __DIR__ . '/publication_retirement.php';
+    guardCatalogWritePaths([$fullZipPath, rtrim($path_authorfiles, '/') . '/' . (int)($_SESSION['author_id'] ?? $_SESSION['uid'] ?? 0) . '/templates/' . $templateName], $path_authorfiles);
     if (!is_file($fullZipPath)) {
         echo json_encode(['success' => false, 'message' => 'Zip file not found']);
         exit;

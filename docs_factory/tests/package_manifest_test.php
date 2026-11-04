@@ -2,7 +2,7 @@
 
 require_once dirname(__DIR__) . '/utilities/package_publish.php';
 
-$root = realpath(sys_get_temp_dir()) . '/package-manifest-' . bin2hex(random_bytes(8));
+$root = dirname(__DIR__, 2) . '/.package-manifest-' . bin2hex(random_bytes(8));
 mkdir($root);
 mkdir($root . '/Binder');
 $publish_config = [];

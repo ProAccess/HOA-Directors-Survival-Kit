@@ -48,13 +48,9 @@ if (!isset($_SESSION['login']) || !$_SESSION['login']) {
 
 // Refresh role from database to avoid stale-session admin access.
 $currentUid = (int)($_SESSION['uid'] ?? 0);
-if ($currentUid > 0) {
-    $roleRow = Db::fetchOne('SELECT user_type FROM users WHERE uid = ? LIMIT 1', [$currentUid]);
-    if ($roleRow !== null) {
-        $_SESSION['user_type'] = (int)($roleRow['user_type'] ?? USER_TYPE_USER);
-        $_SESSION['is_admin'] = ($_SESSION['user_type'] === USER_TYPE_ADMIN) ? 1 : 0;
-    }
-}
+$roleRow = $currentUid > 0 ? Db::fetchOne('SELECT user_type, is_suspended FROM users WHERE uid = ? LIMIT 1', [$currentUid]) : null;
+$_SESSION['user_type'] = empty($roleRow['is_suspended']) ? (int)($roleRow['user_type'] ?? USER_TYPE_USER) : USER_TYPE_USER;
+$_SESSION['is_admin'] = ($_SESSION['user_type'] === USER_TYPE_ADMIN) ? 1 : 0;
 
 // Verify admin role
 if (!isset($_SESSION['user_type']) || (int)$_SESSION['user_type'] !== USER_TYPE_ADMIN) {
@@ -470,6 +466,7 @@ $users_for_perms = Db::fetchAll(
 
 // Template catalog: what Create Documents lists, and administrator settings for each entry
 $catalog_entries = fetchCatalogEntriesForAdmin();
+$catalog_retirements = Db::fetchAll('SELECT * FROM publication_retirements ORDER BY active DESC, id DESC LIMIT 200');
 foreach ($catalog_entries as &$catalog_entry) {
     $catalog_entry['status'] = catalogEntryStatus($catalog_entry, $path_publications);
 }
@@ -1096,8 +1093,11 @@ $stats = $dashboard->getStatistics();
                         <strong>Shown</strong> &mdash; Listed in Create Documents (unchecked hides the entry; nothing is deleted).<br>
                         <strong>Featured</strong> &mdash; Position at the top of its section (1 = first) with a &#9733; Featured badge; blank = not featured.
                         Other entries follow alphabetically by title.
-                        <br><strong>Delete</strong> &mdash; Remove one catalog entry or an entire distributed template package.
-                        Author working files, member documents, and publishing history are preserved. Authors may resubmit deleted entries.
+                        <br><strong>Retire package</strong> &mdash; Both choices affect ALL catalog entries sharing its folder.
+                        Unpublish removes the distributed package now and preserves development files for resubmission.
+                        Schedule permanent deletion freezes and unlists the folder, verifies a private archive, and warns the author:
+                        downloads expire after 60 days; cleanup is due after 62 days, only after successful email submission.
+                        User documents and publishing history are preserved.
                     </p>
                     <?php if (empty($catalog_entries)): ?>
                         <div class="alert alert-info" style="margin-bottom:0;">No templates have been submitted to the catalog yet.</div>
@@ -1149,7 +1149,7 @@ $stats = $dashboard->getStatistics();
                                             </td>
                                             <td>
                                                 <button type="button" class="btn btn-sm btn-outline-primary catalog-action-save">Save</button>
-                                                <button type="button" class="btn btn-sm btn-outline-danger catalog-action-delete">Delete...</button>
+                                                <button type="button" class="btn btn-sm btn-outline-danger catalog-action-delete">Retire package...</button>
                                             </td>
                                         </tr>
                                     <?php endforeach; ?>
@@ -1157,6 +1157,41 @@ $stats = $dashboard->getStatistics();
                             </table>
                         </div>
                     <?php endif; ?>
+                    <h3 class="mt-4">Publication retirements (UTC)</h3>
+                    <p class="text-muted">Pending or failed retirements remain unlisted and frozen. Retry notification starts a new countdown only when accepted.
+                        Cancellation restores the recorded visibility settings, not removed files. Cleanup failures retry during daily housekeeping.</p>
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead><tr><th>Folder / operation</th><th>Status / administrator</th><th>Notification / deadlines</th><th>Failure / actions</th></tr></thead>
+                            <tbody>
+                            <?php foreach ($catalog_retirements as $retirement): ?>
+                                <tr>
+                                    <td><?php echo (int)$retirement['author_id'] . ' / ' . htmlspecialchars($retirement['template_folder']); ?><br><?php echo htmlspecialchars($retirement['operation']); ?></td>
+                                    <td><?php echo htmlspecialchars($retirement['status']); ?><br>Requested by #<?php echo (int)$retirement['requested_by']; ?>
+                                        at <?php echo gmdate('Y-m-d H:i:s', (int)$retirement['requested_at']); ?>
+                                        <?php if ($retirement['canceled_by']): ?><br>Canceled by #<?php echo (int)$retirement['canceled_by']; ?><?php endif; ?>
+                                        <?php if ($retirement['finished_at']): ?><br>Finished <?php echo gmdate('Y-m-d H:i:s', (int)$retirement['finished_at']); ?><?php endif; ?>
+                                    </td>
+                                    <td>
+                                        <?php foreach (['notified_at' => 'Email accepted', 'download_until' => 'Download expires', 'cleanup_after' => 'Cleanup due', 'cleanup_started_at' => 'Cleanup started'] as $dateKey => $label): ?>
+                                            <?php echo $label . ': ' . ($retirement[$dateKey] === null ? 'not started' : gmdate('Y-m-d H:i:s', (int)$retirement[$dateKey])); ?><br>
+                                        <?php endforeach; ?>
+                                        <?php echo htmlspecialchars((string)$retirement['notified_email']); ?>
+                                    </td>
+                                    <td><span class="text-danger"><?php echo htmlspecialchars((string)$retirement['last_error']); ?></span>
+                                        <br>Failed attempts: <?php echo (int)$retirement['attempts']; ?>
+                                        <?php if ($retirement['active'] && $retirement['operation'] === 'delete' && $retirement['cleanup_started_at'] === null): ?>
+                                            <button type="button" class="btn btn-sm btn-outline-secondary catalog-retirement-action" data-action="cancel_retirement" data-id="<?php echo (int)$retirement['id']; ?>">Cancel retirement</button>
+                                        <?php endif; ?>
+                                        <?php if ($retirement['active'] && in_array($retirement['status'], ['preparing', 'notification_failed', 'unpublishing', 'cleanup_failed', 'cleaning'], true)): ?>
+                                            <button type="button" class="btn btn-sm btn-outline-warning catalog-retirement-action" data-action="retry_retirement" data-id="<?php echo (int)$retirement['id']; ?>">Retry</button>
+                                        <?php endif; ?>
+                                    </td>
+                                </tr>
+                            <?php endforeach; ?>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1308,22 +1343,23 @@ $stats = $dashboard->getStatistics();
     <div class="modal fade" id="catalogDeleteModal" tabindex="-1" role="dialog" aria-labelledby="catalogDeleteTitle" aria-hidden="true">
         <div class="modal-dialog"><div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="catalogDeleteTitle">Delete publication</h5>
+                <h5 class="modal-title" id="catalogDeleteTitle">Retire publication package</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">&times;</button>
             </div>
             <div class="modal-body">
                 <p id="catalogDeleteName" class="font-weight-bold"></p>
-                <label class="d-block"><input type="radio" name="catalogDeleteScope" value="entry" checked> Delete this catalog entry only (keep all template files).</label>
-                <label class="d-block"><input type="radio" name="catalogDeleteScope" value="package" id="catalogDeletePackage"> Delete the entire distributed package and all catalog entries below.</label>
+                <label class="d-block"><input type="radio" name="catalogDeleteScope" value="unpublish" checked> Unpublish: remove distributed package and ALL related catalog rows now; keep development folder. Resubmission is allowed.</label>
+                <label class="d-block"><input type="radio" name="catalogDeleteScope" value="delete" id="catalogDeletePackage"> Schedule permanent deletion: hide all entries now; archive, notify, freeze, then remove development folder and distributed package after 62 days.</label>
                 <p>Distributed folder: <code id="catalogDeleteFolder"></code></p>
                 <ul id="catalogDeleteEntries"></ul>
                 <p class="alert alert-danger" id="catalogDeleteWarning"></p>
-                <p>Author working files, members' existing documents, and publishing history will not be deleted. Author resubmission may restore deleted entries.</p>
+                <p>Members' existing documents and publishing history are preserved in both cases.
+                    Only Unpublish preserves the development folder for resubmission. Scheduled permanent deletion removes that folder at cleanup; backup copies expire under normal retention.</p>
                 <div id="catalogDeleteError" class="text-danger" role="alert"></div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-dismiss="modal" id="catalogDeleteCancel">Cancel</button>
-                <button type="button" class="btn btn-danger" id="catalogDeleteConfirm">Delete catalog entry</button>
+                <button type="button" class="btn btn-danger" id="catalogDeleteConfirm">Unpublish package</button>
             </div>
         </div></div>
     </div>
@@ -1340,11 +1376,12 @@ $stats = $dashboard->getStatistics();
                 return document.querySelector('input[name="catalogDeleteScope"]:checked').value;
             }
             function updateDeleteWarning() {
-                const packageSelected = deletionScope() === 'package';
+                const packageSelected = deletionScope() === 'delete';
                 document.getElementById('catalogDeleteWarning').textContent = packageSelected
-                    ? 'Permanently delete the distributed folder and ALL its contents, plus every catalog entry listed above. This cannot be undone.'
-                    : 'Delete only the selected catalog entry. All distributed files and other entries will remain.';
-                document.getElementById('catalogDeleteConfirm').textContent = packageSelected ? 'Delete entire package' : 'Delete catalog entry';
+                    ? 'ALL listed entries share one folder. Edits and resubmission freeze immediately. A verified private ZIP and accepted warning email are required before the 60-day download and 62-day cleanup countdown begins. Development and distributed folders are deleted at cleanup; user documents and history remain.'
+                    : 'Remove ALL listed catalog entries for this publication and the entire distributed package now. Preserve the author development folder, user documents, and history. Authors may resubmit.';
+                document.getElementById('catalogDeleteConfirm').textContent = packageSelected ? 'Schedule permanent deletion' : 'Unpublish package';
+                document.getElementById('catalogDeleteConfirm').disabled = deleting || !deletion?.packageAllowed;
             }
             function deletionPost(payload) {
                 return fetch(ENDPOINT, {
@@ -1353,7 +1390,7 @@ $stats = $dashboard->getStatistics();
                     body: new URLSearchParams({...payload, csrf}).toString()
                 }).then(async (response) => {
                     const result = await response.json();
-                    if (!response.ok || !result.success) throw new Error(result.message || 'Catalog deletion request failed.');
+                    if (!response.ok || !result.success) throw new Error(result.message || 'Catalog retirement request failed.');
                     return result;
                 });
             }
@@ -1364,25 +1401,25 @@ $stats = $dashboard->getStatistics();
                 if (!deletion || deleting) return;
                 deleting = true;
                 this.disabled = true;
-                this.textContent = 'Deleting...';
+                this.textContent = 'Processing retirement...';
                 document.querySelectorAll('input[name="catalogDeleteScope"]').forEach((input) => { input.disabled = true; });
                 document.getElementById('catalogDeleteCancel').disabled = true;
                 document.getElementById('catalogDeleteError').textContent = '';
                 try {
                     const result = await deletionPost({
-                        action: 'delete_catalog_entry', pub_id: deletion.id,
+                        action: 'retire_catalog_package', pub_id: deletion.id,
                         scope: deletionScope(), confirmation: deletion.confirmation
                     });
-                    result.deleted_ids.forEach((id) => document.querySelector('tr[data-pub-id="' + id + '"]')?.remove());
                     deleting = false;
                     deleteModal.modal('hide');
-                    showCatalogAlert(result.warning || result.message, result.warning ? 'warning' : 'success');
+                    showCatalogAlert(result.message, 'success');
+                    window.location.reload();
                 } catch (error) {
                     document.getElementById('catalogDeleteError').textContent = error.message;
                 } finally {
                     deleting = false;
                     this.disabled = false;
-                    document.querySelector('input[name="catalogDeleteScope"][value="entry"]').disabled = false;
+                    document.querySelector('input[name="catalogDeleteScope"][value="unpublish"]').disabled = !deletion.packageAllowed;
                     document.getElementById('catalogDeletePackage').disabled = !deletion.packageAllowed;
                     document.getElementById('catalogDeleteCancel').disabled = false;
                     updateDeleteWarning();
@@ -1405,6 +1442,17 @@ $stats = $dashboard->getStatistics();
             }
 
             document.addEventListener('click', function(e) {
+                const retirementBtn = e.target.closest('.catalog-retirement-action');
+                if (retirementBtn) {
+                    if (!window.confirm(retirementBtn.dataset.action === 'cancel_retirement'
+                        ? 'Cancel retirement and restore the recorded visibility settings?'
+                        : 'Retry this retirement operation? Notification retry sends a new download link.')) return;
+                    retirementBtn.disabled = true;
+                    deletionPost({action: retirementBtn.dataset.action, retirement_id: retirementBtn.dataset.id})
+                        .then(() => window.location.reload())
+                        .catch((error) => { showCatalogAlert(error.message, 'danger'); retirementBtn.disabled = false; });
+                    return;
+                }
                 const deleteBtn = e.target.closest('.catalog-action-delete');
                 if (deleteBtn) {
                     if (deleting) return;
@@ -1414,7 +1462,8 @@ $stats = $dashboard->getStatistics();
                         deletion = {id, confirmation: result.confirmation, packageAllowed: result.package_allowed};
                         document.getElementById('catalogDeleteName').textContent = result.title;
                         document.getElementById('catalogDeleteFolder').textContent = result.folder;
-                        document.querySelector('input[name="catalogDeleteScope"][value="entry"]').checked = true;
+                        document.querySelector('input[name="catalogDeleteScope"][value="unpublish"]').checked = true;
+                        document.querySelector('input[name="catalogDeleteScope"][value="unpublish"]').disabled = !result.package_allowed;
                         document.getElementById('catalogDeletePackage').disabled = !result.package_allowed;
                         const entries = document.getElementById('catalogDeleteEntries');
                         entries.replaceChildren();
@@ -1434,6 +1483,7 @@ $stats = $dashboard->getStatistics();
                 if (!saveBtn) return;
                 const row = saveBtn.closest('tr');
                 const payload = {
+                    csrf,
                     action: 'update_catalog_entry',
                     pub_id: row.dataset.pubId,
                     enabled: row.querySelector('.catalog-enabled').checked ? '1' : '0',

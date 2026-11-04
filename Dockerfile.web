@@ -11,6 +11,7 @@ FROM php:8.2-apache
 # fontconfig provides fc-cache for the bundled cover fonts copied in below.
 RUN apt-get update && apt-get install -y --no-install-recommends \
     git \
+    rsync \
     curl \
     unzip \
     zip \

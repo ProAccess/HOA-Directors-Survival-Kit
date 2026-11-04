@@ -8,6 +8,8 @@
  *     default on developer machines (APP_ENV other than 'production').
  *   - HTML download packages (documents/temp/html_pkg_*) older than temp_file_max_age.
  *   - *_pre-optimized.md debug snapshots older than test_debug_file_max_age.
+ *   - Due publication retirements and failed-cleanup retries; active development
+ *     folders are protected from ordinary output/debug retention.
  *
  * On the server, scripts/vps_ops_agent.py runs it daily as the web user and records the
  * result in Site Administration's Recent activity. Command line only:
@@ -77,6 +79,7 @@ function housekeepingTestOutputs(string $authorfilesRoot, int $days, array $exte
         if (is_link($template)) {
             continue;
         }
+        if (housekeepingRetirementFrozen($template)) continue;
         foreach (scandir($template) ?: [] as $name) {
             $path = "$template/$name";
             $isOutputFile = is_file($path) && !is_link($path) && in_array(strtolower(pathinfo($name, PATHINFO_EXTENSION)), $extensions, true);
@@ -121,6 +124,7 @@ function housekeepingDebugSnapshots(array $roots, int $maxAgeSeconds, int $now):
         }
         $files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS));
         foreach ($files as $file) {
+            if (housekeepingRetirementFrozen($file->getPathname())) continue;
             if ($file->isFile() && !$file->isLink() && preg_match('/_pre-optimized\.md$/i', $file->getFilename())
                 && $file->getMTime() < $now - $maxAgeSeconds) {
                 $size = (int)$file->getSize();
@@ -139,11 +143,74 @@ function housekeepingSize(int $bytes): string
     return $bytes >= 1048576 ? round($bytes / 1048576, 1) . ' MB' : round($bytes / 1024) . ' KB';
 }
 
+function housekeepingRetirementFrozen(string $path): bool
+{
+    // The snapshot is useful for tests and canceled folders, but a live check
+    // under the writer lock also protects retirements started during this run.
+    $root = $GLOBALS['housekeeping_author_root'] ?? null;
+    if ($root !== null && str_starts_with($path, rtrim($root, '/') . '/')) {
+        $relative = substr($path, strlen(rtrim($root, '/')) + 1);
+        $parts = explode('/', $relative);
+        if (count($parts) >= 3 && ctype_digit($parts[0]) && $parts[1] === 'templates') {
+            catalogAuthorLock((int)$parts[0]);
+            if (activeCatalogRetirement((int)$parts[0], $parts[2]) !== null) return true;
+        }
+    }
+    foreach ($GLOBALS['housekeeping_retirement_folders'] ?? [] as $folder) {
+        if ($path === $folder || str_starts_with($path, $folder . '/')) return true;
+    }
+    return false;
+}
+
+/** Failures are durable in the dashboard and also fail the server-ops job. */
+function housekeepingCatalogRetirements(string $authorRoot, string $publicationsRoot, string $privateRoot, int $now): array
+{
+    $result = ['completed' => 0, 'failed' => 0];
+    foreach (\HOAKit\Db::fetchAll('SELECT * FROM publication_retirements WHERE active = 1 AND (operation = ? OR (notified_at IS NOT NULL AND cleanup_after <= ?))', ['unpublish', $now]) as $row) {
+        try {
+            cleanupCatalogRetirement((int)$row['id'], $authorRoot, $publicationsRoot, $privateRoot, $now);
+            $result['completed']++;
+        } catch (Throwable $e) {
+            $result['failed']++;
+            fwrite(STDERR, 'Retirement #' . (int)$row['id'] . ' cleanup failed: ' . $e->getMessage() . "\n");
+        }
+    }
+    foreach (\HOAKit\Db::fetchAll("SELECT id FROM publication_retirements WHERE status = 'canceled'") as $row) {
+        $archive = $privateRoot . '/retirement-' . (int)$row['id'] . '.zip';
+        if ((file_exists($archive) || is_link($archive)) && !unlink($archive)) {
+            $result['failed']++;
+            \HOAKit\Db::execute('UPDATE publication_retirements SET last_error = ? WHERE id = ?', ['Unable to purge canceled private archive.', (int)$row['id']]);
+        } else {
+            \HOAKit\Db::execute('UPDATE publication_retirements SET last_error = NULL WHERE id = ?', [(int)$row['id']]);
+        }
+    }
+    return $result;
+}
+
 if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
     require_once __DIR__ . '/../config.php';
+    set_exception_handler(static function (Throwable $e): void {
+        fwrite(STDERR, 'Housekeeping failed: ' . $e->getMessage() . "\n");
+        exit(1);
+    });
+    require_once __DIR__ . '/../../vendor/autoload.php';
+    require_once __DIR__ . '/publication_retirement.php';
     $settings = $publish_config['cleanup_config'] ?? [];
     $now = time();
     $days = (int)($settings['test_output_days'] ?? 0);
+    // Missing migration/private storage must never silently turn cleanup into a success.
+    try {
+        $retirements = housekeepingCatalogRetirements($path_authorfiles, $path_publications, catalogRetirementPrivateRoot(), $now);
+        $GLOBALS['housekeeping_retirement_folders'] = [];
+        $GLOBALS['housekeeping_author_root'] = $path_authorfiles;
+        foreach (\HOAKit\Db::fetchAll('SELECT author_id, template_folder FROM publication_retirements WHERE active = 1') as $row) {
+            $GLOBALS['housekeeping_retirement_folders'][] = rtrim($path_authorfiles, '/') . '/' . (int)$row['author_id'] . '/templates/' . $row['template_folder'];
+        }
+        echo "Publication retirements: {$retirements['completed']} completed, {$retirements['failed']} failed.\n";
+    } catch (Throwable $e) {
+        fwrite(STDERR, 'Publication retirement housekeeping failed: ' . $e->getMessage() . "\n");
+        exit(1);
+    }
 
     $outputs = housekeepingTestOutputs((string)$path_authorfiles, $days,
         (array)($settings['test_output_extensions'] ?? ['html', 'pdf', 'docx', 'tex']), $now);
@@ -158,4 +225,5 @@ if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
     $freed = $outputs['bytes'] + $packages['bytes'] + $snapshots['bytes'];
     echo "Cleanup complete: " . ($outputs['items'] + $packages['items'] + $snapshots['items']) . " item(s) removed, "
         . housekeepingSize($freed) . " freed.\n";
+    exit($retirements['failed'] > 0 ? 1 : 0);
 }

@@ -6,17 +6,12 @@ session_start();
 header('Content-Type: application/json');
 
 require_once(__DIR__ . '/../config.php');
+require_once __DIR__ . '/publication_retirement.php';
 
 // Basic auth guard
 if (!isset($_SESSION['login']) || !$_SESSION['login']) {
     http_response_code(401);
     echo json_encode(['success' => false, 'error' => 'Not authenticated']);
-    exit;
-}
-
-if (!class_exists('Imagick')) {
-    http_response_code(500);
-    echo json_encode(['success' => false, 'error' => 'Imagick extension is not available on this server']);
     exit;
 }
 
@@ -68,6 +63,17 @@ $outputUrlBase = null;
 $coverDir = null;
 $coverUrlBase = null;
 $safePub = $publication ? basename($publication) : null;
+if ($isAuthorMode && $authorId) {
+    require_once __DIR__ . '/publication_retirement.php';
+    guardCatalogWritePaths([
+        rtrim($path_authorfiles, '/') . '/' . (int)$authorId . '/templates/' . ($safePub ?? ''),
+    ], $path_authorfiles, (int)$authorId);
+}
+if (!class_exists('Imagick')) {
+    http_response_code(500);
+    echo json_encode(['success' => false, 'error' => 'Imagick extension is not available on this server']);
+    exit;
+}
 
 // Normalize export quality for JPEG presets
 if ($exportQuality === null) {
@@ -301,6 +307,7 @@ if (!$outputDir || !$outputUrlBase) {
 // Create folders up front so both bitmap and SVG saves succeed
 $dirsToEnsure = array_filter([$outputDir, $coverDir]);
 foreach ($dirsToEnsure as $dirToMake) {
+    guardCatalogWritePaths([$dirToMake], $path_authorfiles);
     if (!is_dir($dirToMake) && !mkdir($dirToMake, 0777, true)) {
         http_response_code(500);
         echo json_encode(['success' => false, 'error' => 'Unable to create output folder: ' . $dirToMake]);
@@ -771,6 +778,7 @@ function materialize_cover_photo($pathOrUrl, $outputDir, $outputUrlBase)
 
     // Try to resolve a readable source on disk
     global $isAuthorMode, $authorId, $userId, $url_base, $authorfiles_segment, $userfiles_segment, $path_authorfiles, $path_userfiles, $path_gendocs_abs, $path_cover_templates_global, $url_cover_templates_global;
+    guardCatalogWritePaths([$destPath], $path_authorfiles);
     $srcPath = resolve_local_image($pathOrUrl, $isAuthorMode, $authorId, $userId, $url_base, $authorfiles_segment, $userfiles_segment, $path_authorfiles, $path_userfiles, $path_gendocs_abs, $path_cover_templates_global, $url_cover_templates_global);
     // Additional mapping: if path is a cover_templates URL or file_utils query, derive directly
     if (!$srcPath) {
@@ -1319,6 +1327,7 @@ try {
         }
     }
 
+    guardCatalogWritePaths([$outPath], $path_authorfiles);
     $img->writeImage($outPath);
 
     $siblingJpgPath = null;
@@ -1341,6 +1350,7 @@ try {
                 $canvas->setImageFormat('jpeg');
                 $canvas->setImageCompression(Imagick::COMPRESSION_JPEG);
                 $canvas->setImageCompressionQuality(90);
+                guardCatalogWritePaths([$jpgPath], $path_authorfiles);
                 $canvas->writeImage($jpgPath);
                 $base->clear();
                 $base->destroy();
@@ -1409,6 +1419,7 @@ try {
                 }
             }
         }
+        guardCatalogWritePaths([$svgPathCandidate], $path_authorfiles);
         $written = file_put_contents($svgPathCandidate, $finalSvg);
         if ($written !== false) {
             $svgPath = $svgPathCandidate;
@@ -1465,6 +1476,7 @@ try {
     // Generate PDF from vector artwork before considering raster fallback.
     if (!$pdfPath && $pdfSourceForVector && $rsvgBin) {
         $pdfCandidate = rtrim($pdfDir, '/\\') . '/' . $pdfName;
+        guardCatalogWritePaths([$pdfCandidate], $path_authorfiles);
         // Force letter page size (612x792 pt) so the cover fills the page without margin shrink
         $cmd = escapeshellcmd($rsvgBin) . ' -f pdf --width 612 --height 792 -o ' . escapeshellarg($pdfCandidate) . ' ' . escapeshellarg($pdfSourceForVector);
         $ret = 0;
@@ -1513,6 +1525,7 @@ try {
             $imgPdf->setImageResolution($ppi, $ppi);
             $imgPdf->setImageFormat('pdf');
             $pdfCandidate = rtrim($pdfDir, '/\\') . '/' . $pdfName;
+            guardCatalogWritePaths([$pdfCandidate], $path_authorfiles);
             $imgPdf->writeImage($pdfCandidate);
             $imgPdf->clear();
             $imgPdf->destroy();
@@ -1559,6 +1572,7 @@ try {
     if ($canFallbackRaster) {
         try {
             $outPath = rtrim(($coverDir ?: $outputDir), '/\\') . '/' . basename($outputName);
+            guardCatalogWritePaths([$outPath], $path_authorfiles);
             $outUrl = ($coverUrlBase ?: $outputUrlBase) . rawurlencode(basename($outputName));
 
             if (!$forceOverwrite && file_exists($outPath)) {
@@ -1625,6 +1639,7 @@ try {
                 $svgDir = $coverDir ?: $outputDir;
                 $svgUrlBaseFinal = $coverUrlBase ?: $outputUrlBase;
                 $svgPathCandidate = rtrim($svgDir, '/\\') . '/' . $svgName;
+                guardCatalogWritePaths([$svgPathCandidate], $path_authorfiles);
                 if (@file_put_contents($svgPathCandidate, $mergedSvg) !== false) {
                     $svgPath = $svgPathCandidate;
                     $svgUrl = $svgUrlBaseFinal . rawurlencode($svgName);

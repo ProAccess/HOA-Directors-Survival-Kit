@@ -742,6 +742,8 @@ try {
                         ? rtrim((string)$path_authorfiles, '/') . '/' . (string)$_SESSION['author_id'] . '/templates/'
                         : rtrim((string)$path_userfiles, '/') . '/' . $assnId . '/documents/';
                     $debugPath = $debugBase . trim($docFolder, '/') . '/' . $safeFilename;
+                    require_once __DIR__ . '/publication_retirement.php';
+                    guardCatalogWritePaths([$debugPath], $path_authorfiles, $isAuthorModeTestPublish ? (int)($_SESSION['author_id'] ?? 0) : 0);
                     $debugDir = dirname($debugPath);
                     if (!is_dir($debugDir)) {
                         @mkdir($debugDir, 0777, true);

@@ -49,6 +49,8 @@ $ownerRoot = $isAuthorMode
     ? rtrim($path_authorfiles, '/\\') . '/' . $ownerId . '/' . $templates_area_segment
     : rtrim($path_userfiles, '/\\') . '/' . $ownerId . '/' . $documents_area_segment;
 $coverDir = realpath($ownerRoot . $publication . '/cover');
+require_once __DIR__ . '/publication_retirement.php';
+guardCatalogWritePaths([$ownerRoot . $publication], $path_authorfiles, $isAuthorMode ? (int)$authorId : 0);
 if ($coverDir === false || !is_dir($coverDir)) {
     cover_pdf_error(404, 'This publication has no saved cover yet. Click Save under the front cover first.', 'front');
 }
