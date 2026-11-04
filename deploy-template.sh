@@ -17,7 +17,7 @@ set -euo pipefail
 #    Its package folder and ZIP are not synced; the server builds its own.
 # 3. On the server, packages the template and submits it to the catalog with the same
 #    validation as Package & Publish. Existing catalog entries keep their pub_id and
-#    enabled/disabled setting. Nothing else in authorfiles, publications, or userfiles
+#    administrator visibility and author withdrawal. Nothing else in authorfiles, publications, or userfiles
 #    is touched.
 #
 # Settings are in scripts/deploy_common.sh. The default author is 1.

@@ -142,6 +142,7 @@ $entry = fetchCatalogEntriesForAdmin($pubId)[0];
 $status = catalogEntryStatus($entry, $path_publications);
 respondCatalog(true, "Saved catalog entry #{$pubId}. " . $status['reason'], [
     'enabled' => (int)$entry['pub_enable'],
+    'author_withdrawn' => (bool)$entry['pub_author_withdrawn'],
     'pin_order' => $entry['pub_pin_order'] === null ? null : (int)$entry['pub_pin_order'],
     'listed' => $status['listed'],
     'status' => $status['reason'],

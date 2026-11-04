@@ -122,7 +122,8 @@ Saves go through `docs_factory/utilities/admin_catalog_actions.php` (admin-only,
 When Shown is checked but the entry cannot be listed, a small warning beneath the
 checkbox explains why: the author's publishing permission (`user_info.enable_publishing`)
 is off, catalog files are missing on this server, or there is no catalog identity yet.
-Listed entries and unchecked entries have no warning. The warning updates after Save and uses
+Author withdrawal also appears here, including when Shown is unchecked. Other unchecked
+entries have no warning. The warning updates after Save and uses
 the same checks as `pages/publications.php` (`catalogEntryStatus()` in
 `publication_catalog.php`).
 
@@ -140,11 +141,53 @@ the rest alphabetically by title **as evaluated for the user's profile**, so a t
 `{assn_name} Directors Handbook` sorts by the association's name rather than its
 expression.
 
-Submission status distinguishes catalog-enabled, catalog-disabled, validation
-issues, and failed submission. A successful notification email does not change
-the catalog outcome. The administration dashboard currently has no catalog
-enable/disable control; the stored `publications.pub_enable` setting is not
-editable through an application panel.
+Submission status distinguishes catalog-enabled, administrator-hidden, author-withdrawn,
+validation issues, and failed submission. A successful notification email does not change
+the catalog outcome.
+
+### Author Publish and Unpublish
+
+The author activity is **Publish**. **Test Publish** remains the name of the test
+rendering control: creating test files does not publish to the catalog. After the
+existing test-validation and HTML/PDF checks pass, **Publish…** opens the packaging
+destination in the main application. Submit the package there to publish it.
+
+**Unpublish…** is available for a selected catalog entry independently of test
+validation. Its destination previews every entry sharing the author/template package:
+Select the catalog entry to withdraw or restore there. The default matches the
+calling development root when possible; older catalog entries remain manageable
+even after a development root has been renamed or removed.
+
+- **Publish updated version…** opens the same packaging flow, without first
+  withdrawing the old entry. Existing test and file requirements still apply.
+- **Temporarily withdraw chosen entry** affects that entry alone. **Restore to
+  catalog** reverses author withdrawal, but never overrides administrator visibility
+  or publishing permission.
+- **Unpublish/remove entire distributed package…** requires confirmation of the
+  complete affected-entry list. It removes the distributed files and all catalog
+  rows for that package, not author development files, member documents, or
+  publishing history. Shared retirement cleanup records any failure durably; a
+  failed removal remains frozen for administrator retry, not scheduled source deletion.
+
+Both destinations place **← Return to Publish** near the top. This is an application
+transition, not browser Back: preserve author mode, the calling template/root entry,
+format, live form/filter/expanded-row state, focus, and scroll position. Future
+destinations reached from Publish should follow the same convention.
+
+Migration `0009_publication_author_withdrawal.sql` adds `pub_author_withdrawn`
+independently of administrator-owned `pub_enable` and `pub_pin_order`. Web and CLI
+resubmission preserve all three settings; restoration is explicit. Retirement
+cancellation restores administrator settings without clearing author withdrawal.
+Author requests use session identity, refreshed account permissions, CSRF, the
+author-scoped advisory lock, and the same active-retirement freeze. The author
+endpoint never accepts scheduled deletion or removes development originals.
+
+Focused regressions: `php docs_factory/tests/author_publication_test.php` exercises
+the service and real dispatcher with connection-local temporary tables and
+project-local fixture files; `node docs_factory/tests/author_publication_ui_test.js`
+checks destination transitions, confirmations, selected entries, and return state.
+The existing publication catalog, retirement, and freeze endpoint suites cover
+Create Documents, CLI promotion, administrator settings, and retirement cancellation.
 
 ## Table-of-contents setting in publication YAML
 

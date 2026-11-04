@@ -114,8 +114,8 @@ function submitTemplateToCatalog(int $authorId, string $templateName, string $au
         $message = 'Template submitted to catalog with validation issues: ' . implode(', ', $allIssues);
     } elseif (!$published) {
         $message = 'Template submitted successfully and metadata validation passed. '
-            . 'The existing catalog entry remains disabled and is not available to users. '
-            . 'Resubmission preserves its enabled/disabled setting.';
+            . 'One or more catalog entries remain hidden or author-withdrawn and are not available to users. '
+            . 'Resubmission preserves administrator visibility and author withdrawal. Use Restore to catalog explicitly for withdrawn entries.';
     } else {
         $message = 'Template successfully published to catalog and enabled for users.';
     }

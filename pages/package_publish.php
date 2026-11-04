@@ -26,6 +26,15 @@ if (!defined('APP_ROOT')) {
         margin: 0 auto;
     }
 
+    #authorWithdrawalDestination .author-catalog-action {
+        width: 100%;
+        min-height: 64px;
+        margin: 0;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        flex-shrink: 0;
+    }
+
     .template-info-section {
         background: #f8f9fa;
         border: 1px solid #dee2e6;
@@ -105,12 +114,15 @@ if (!defined('APP_ROOT')) {
     }
 </style>
 
+<nav aria-label="Return navigation" style="padding: 8px; text-align: left;">
+    <a href="#page_publish" onclick="event.preventDefault(); HOAAuthorPublication.returnToPublish()">← Return to Publish</a>
+</nav>
 <div class="package-publish-container">
     <!-- Template Selection and Info Section -->
     <div class="template-info-section">
         <h3>📦 Template Ready for Packaging</h3>
         <div id="selectedTemplateInfo">
-            <p><em>Select a template from Test & Publish to package it for publication.</em></p>
+            <p><em>Select a template from Publish to package it for publication. Test Publish renders test files only; catalog submission is a separate step.</em></p>
         </div>
     </div>
 
@@ -275,7 +287,7 @@ if (!defined('APP_ROOT')) {
             console.log('🔍 Template selection result:', selectedTemplate);
 
             if (!selectedTemplate) {
-                showValidationError("⚠️ No template selected from Test Publish. Please complete a successful Test Publish first.");
+                showValidationError("⚠️ No template selected from Publish. Select a template and complete its test rendering first.");
                 return false;
             }
 
@@ -619,7 +631,7 @@ if (!defined('APP_ROOT')) {
         console.log('📝 Opening publication info dialog');
 
         if (!window.currentTemplateData) {
-            showAlert('No template selected', 'Please select a template from Test Publish first.', 'error');
+            showAlert('No template selected', 'Please select a template from Publish first.', 'error');
             return;
         }
 
@@ -645,7 +657,7 @@ if (!defined('APP_ROOT')) {
 
         if (!window.currentTemplateData) {
             console.error('❌ No template data available');
-            showAlert('No template selected', 'Please select a template from Test Publish first.', 'error');
+            showAlert('No template selected', 'Please select a template from Publish first.', 'error');
             return;
         }
 
@@ -739,7 +751,7 @@ if (!defined('APP_ROOT')) {
 
         if (!window.currentTemplateData) {
             console.error('❌ No template data available');
-            showAlert('No template selected', 'Please select a template from Test Publish first.', 'error');
+            showAlert('No template selected', 'Please select a template from Publish first.', 'error');
             return;
         }
 
@@ -902,6 +914,7 @@ if (!defined('APP_ROOT')) {
             console.log('📤 Step 5: Checking for existing publication...');
             const existingCheckFormData = new FormData();
             existingCheckFormData.append('action', 'checkExistingPublication');
+            existingCheckFormData.append('csrf', window.HOA_AUTHOR_CATALOG_CSRF);
             existingCheckFormData.append('authorId', authorId);
             existingCheckFormData.append('templateName', templateName);
 
@@ -1001,6 +1014,7 @@ if (!defined('APP_ROOT')) {
             try {
                 const publishFormData = new FormData();
                 publishFormData.append('action', 'publishToCatalog');
+                publishFormData.append('csrf', window.HOA_AUTHOR_CATALOG_CSRF);
                 publishFormData.append('authorId', authorId);
                 publishFormData.append('templateName', templateName);
 

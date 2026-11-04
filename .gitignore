@@ -36,6 +36,7 @@ certs/
 !migrations/0006_publication_retirements.sql
 !migrations/0007_ai_usage_audit.sql
 !migrations/0008_ai_usage_audit_coverage.sql
+!migrations/0009_publication_author_withdrawal.sql
 *.sqlite
 
 # OS generated files #

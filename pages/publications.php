@@ -58,6 +58,7 @@ $publications = Db::fetchAll(
      FROM publications p
      JOIN user_info u ON p.pub_author_ID = u.uid
      WHERE p.pub_enable = 1
+     AND p.pub_author_withdrawn = 0
      AND u.enable_publishing = 1
      AND p.pub_template_folder IS NOT NULL
      AND p.pub_publication_key IS NOT NULL"

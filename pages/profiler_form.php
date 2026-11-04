@@ -2810,7 +2810,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 <img class="img-fluid progress-img disabled" src="/docs_factory/images/progress_create_documents.svg" alt="Create Documents" data-normal-src="/docs_factory/images/progress_create_documents.svg" data-author-src="/docs_factory/images/progress_templates_create.svg" data-normal-alt="Create Documents" data-author-alt="Create Templates" />
             </div>
             <div id="progress_edit_img" class="progress-button">
-                <img class="img-fluid progress-img disabled" src="/docs_factory/images/progress_edit_documents.svg" alt="Edit Documents" data-normal-src="/docs_factory/images/progress_edit_documents.svg" data-author-src="/docs_factory/images/progress_test_publish.svg" data-normal-alt="Edit Documents" data-author-alt="Publish" />
+                <img class="img-fluid progress-img disabled" src="/docs_factory/images/progress_edit_documents.svg" alt="Edit Documents" data-normal-src="/docs_factory/images/progress_edit_documents.svg" data-author-src="/docs_factory/images/progress_publish_documents.svg" data-normal-alt="Edit Documents" data-author-alt="Publish" />
             </div>
             <div id="progress_publish_img" class="progress-button">
                 <img class="img-fluid progress-img outline" src="/docs_factory/images/progress_publish_documents.svg" alt="Publish" data-normal-src="/docs_factory/images/progress_publish_documents.svg" data-author-src="/docs_factory/images/progress_template_publish.svg" data-normal-alt="Publish Documents" data-author-alt="Publish Template" />
@@ -5313,6 +5313,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                    <p>Use this section to test how your document templates render with different association profiles, essential to verify compatibility with different association types and data configurations. You can preview the results to ensure your templates work correctly across various HOA scenarios.</p>
                     <p>Once your templates have been tested and refined, you can proceed to package them for sharing with users via their <em>Create Documents</em> page.</p>
                     <h4>Package your template and submit for publishing</h4>
+                    <p><strong>Test Publish</strong> only renders test files; it does not add a template to the catalog. After validating HTML and PDF, use <strong>Publish…</strong> to package and submit. <strong>Unpublish…</strong> works independently of test validation: publish an update without withdrawing first, temporarily withdraw or restore the chosen entry, or remove the entire distributed package. Package removal preserves your originals, member documents, and publishing history.</p>
+                    <p>Use <strong>← Return to Publish</strong> at the top of either destination to return to the same selection and page state.</p>
                     <p>Package your completed templates with publication metadata and make them available in the template library for other users. You can</p>
                     <ul>
                         <li>Add template descriptions publiication metadata</li>
@@ -6401,7 +6403,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             }
 
             // Initialize Package & Publish tab when activated
-            if (activity === 'package-publish' && typeof onPackagePublishTabActivated === 'function') {
+            if (activity === 'package-publish' && !window.HOAAuthorPublication?.withdrawing && typeof onPackagePublishTabActivated === 'function') {
                 onPackagePublishTabActivated();
             }
         }

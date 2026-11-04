@@ -47,7 +47,7 @@ function isSafeCatalogFolderName(string $folder): bool
 function findCatalogPublicationsForTemplate(int $authorId, string $templateFolder): array
 {
     return Db::fetchAll(
-        'SELECT pub_id, pub_title, pub_publication_key, pub_filename, pub_enable
+        'SELECT pub_id, pub_title, pub_publication_key, pub_filename, pub_enable, pub_author_withdrawn
          FROM publications WHERE pub_author_ID = ? AND pub_template_folder = ? ORDER BY pub_id',
         [$authorId, $templateFolder]
     );
@@ -135,7 +135,7 @@ function removeCatalogDeletionTree(string $path): void
  * Existing rows keep their pub_id and enabled setting; a new row is enabled
  * only when its metadata passed validation.
  *
- * @return array{pub_id:int, publication_key:string, enabled:bool, created:bool}
+ * @return array{pub_id:int, publication_key:string, enabled:bool, author_withdrawn:bool, created:bool}
  */
 function upsertCatalogPublication(int $authorId, string $templateFolder, array $publication, array $metadata, bool $enableIfNew): array
 {
@@ -148,7 +148,7 @@ function upsertCatalogPublication(int $authorId, string $templateFolder, array $
         throw new InvalidArgumentException("Publication {$key} is internal and does not belong in the catalog.");
     }
     $existing = Db::fetchOne(
-        'SELECT pub_id, pub_enable FROM publications
+        'SELECT pub_id, pub_enable, pub_author_withdrawn FROM publications
          WHERE pub_author_ID = ? AND pub_template_folder = ? AND pub_publication_key = ?',
         [$authorId, $templateFolder, $key]
     );
@@ -161,7 +161,8 @@ function upsertCatalogPublication(int $authorId, string $templateFolder, array $
         return [
             'pub_id' => (int)$existing['pub_id'],
             'publication_key' => $key,
-            'enabled' => (int)$existing['pub_enable'] === 1,
+            'enabled' => (int)$existing['pub_enable'] === 1 && (int)$existing['pub_author_withdrawn'] === 0,
+            'author_withdrawn' => (bool)$existing['pub_author_withdrawn'],
             'created' => false,
             'kind' => $kind,
         ];
@@ -175,7 +176,7 @@ function upsertCatalogPublication(int $authorId, string $templateFolder, array $
         [$metadata['title'], $metadata['subtitle'], $metadata['description'], $authorId, $entryFile,
             $templateFolder, $key, $kind, $enableIfNew ? 1 : 0, 5]
     );
-    return ['pub_id' => $pubId, 'publication_key' => $key, 'enabled' => $enableIfNew, 'created' => true, 'kind' => $kind];
+    return ['pub_id' => $pubId, 'publication_key' => $key, 'enabled' => $enableIfNew, 'author_withdrawn' => false, 'created' => true, 'kind' => $kind];
 }
 
 /**
@@ -186,7 +187,7 @@ function upsertCatalogPublication(int $authorId, string $templateFolder, array $
 function fetchCatalogEntriesForAdmin(?int $pubId = null): array
 {
     $sql = 'SELECT p.pub_id, p.pub_title, p.pub_subtitle, p.pub_author_ID, p.pub_filename,
-                   p.pub_template_folder, p.pub_publication_key, p.pub_kind, p.pub_enable, p.pub_pin_order,
+                   p.pub_template_folder, p.pub_publication_key, p.pub_kind, p.pub_enable, p.pub_pin_order, p.pub_author_withdrawn,
                    ui.name_first, ui.name_last, ui.organization,
                    IFNULL(ui.enable_publishing, 0) AS enable_publishing,
                    (SELECT COUNT(*) FROM published d WHERE d.pub_id = p.pub_id) AS uses
@@ -218,7 +219,10 @@ function catalogEntryStatus(array $entry, string $publicationsRoot): array
         return ['listed' => false, 'reason' => 'Not listed: the catalog files are missing on this server; resubmit the template.'];
     }
     if ((int)$entry['pub_enable'] !== 1) {
-        return ['listed' => false, 'reason' => 'Hidden by an administrator.'];
+        return ['listed' => false, 'reason' => 'Hidden by an administrator.' . (!empty($entry['pub_author_withdrawn']) ? ' Also temporarily withdrawn by the author.' : '')];
+    }
+    if (!empty($entry['pub_author_withdrawn'])) {
+        return ['listed' => false, 'reason' => 'Temporarily withdrawn by the author. Restore to catalog explicitly to list it again.'];
     }
     return ['listed' => true, 'reason' => 'Listed in Create Documents.'];
 }

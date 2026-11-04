@@ -20,13 +20,20 @@ require 'vendor/autoload.php';
 session_start();
 require 'docs_factory/config.php';
 require 'hoa_kit_db.php';
+foreach (['users', 'user_info'] as $table) {
+    HOAKit\Db::execute("CREATE TEMPORARY TABLE {$table}_author_schema LIKE $table");
+    HOAKit\Db::execute("CREATE TEMPORARY TABLE $table LIKE {$table}_author_schema");
+}
+HOAKit\Db::execute('INSERT INTO users (uid, login_email, pw_hash) VALUES (77, ?, ?)', ['author@example.invalid', 'not-a-password']);
+HOAKit\Db::execute('INSERT INTO user_info (uid, state, enable_author_mode, enable_publishing, enable_legal_maint, enable_system_legal_maint) VALUES (77, ?, 1, 1, 0, 0)', ['CA']);
 HOAKit\Db::execute(str_replace('CREATE TABLE', 'CREATE TEMPORARY TABLE', file_get_contents('migrations/0006_publication_retirements.sql')));
 HOAKit\Db::execute("INSERT INTO publication_retirements (author_id, template_folder, operation, status, requested_by, requested_at, visibility_snapshot) VALUES (77, 'Frozen', 'delete', 'pending', 99, 1, '[]')");
 $path_authorfiles = getenv('FIXTURE_ROOT') . '/authorfiles/';
 $path_userfiles = getenv('FIXTURE_ROOT') . '/userfiles/';
-$_SESSION = ['login' => true, 'uid' => 77, 'author_id' => 77, 'is_author_mode' => true, 'assn_ID' => 'fixture'];
+$_SESSION = ['login' => true, 'uid' => 77, 'author_id' => 77, 'is_author_mode' => true, 'assn_ID' => 'fixture', 'author_catalog_csrf' => 'test-author-csrf'];
 $_SERVER['REQUEST_METHOD'] = 'POST';
 $_POST = json_decode(getenv('FIXTURE_POST'), true);
+$_POST['csrf'] = 'test-author-csrf';
 $_FILES = ['fileToUpload' => ['error' => UPLOAD_ERR_OK, 'name' => 'cover.svg', 'tmp_name' => getenv('FIXTURE_ROOT') . '/upload.svg']];
 $payloadText = getenv('FIXTURE_JSON');
 class FixtureInput {

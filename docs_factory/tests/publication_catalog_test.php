@@ -200,7 +200,15 @@ if (getenv("HARNESS_MODE") === "admin") {
     include "docs_factory/utilities/admin_catalog_actions.php";
 }
 $_SERVER["REQUEST_METHOD"] = "POST";
-$_POST = ["action" => "publishToCatalog", "authorId" => "1", "templateName" => "Binder"];
+foreach (["users", "user_info"] as $table) {
+    HOAKit\Db::execute("CREATE TEMPORARY TABLE {$table}_author_schema LIKE $table");
+    HOAKit\Db::execute("CREATE TEMPORARY TABLE $table LIKE {$table}_author_schema");
+}
+HOAKit\Db::execute("INSERT INTO users (uid, login_email, pw_hash) VALUES (1, ?, ?)", ["author@example.invalid", "not-a-password"]);
+HOAKit\Db::execute("INSERT INTO user_info (uid, state, enable_author_mode, enable_publishing, enable_legal_maint, enable_system_legal_maint) VALUES (1, ?, 1, 1, 0, 0)", ["CA"]);
+session_start();
+$_SESSION = ["login" => true, "uid" => 1, "is_author_mode" => true, "author_catalog_csrf" => "test-author-csrf"];
+$_POST = ["action" => "publishToCatalog", "authorId" => "1", "templateName" => "Binder", "csrf" => "test-author-csrf"];
 include "docs_factory/utilities/publish_to_catalog.php";
 ');
     $catalogRows = [];
@@ -334,6 +342,19 @@ include "docs_factory/utilities/publish_to_catalog.php";
         $check(is_file("$source/1_Guide/_publications.json") && is_file($sandbox . '/publications/authors/1/templates/Guide/Board-Guide.md'), 'CLI builds the package and the catalog copy');
         $cli = $run('cli', ['--author', '1', '--template', 'Guide']);
         $check($cli['exit'] === 0 && str_contains($cli['output'], 'pub_id ' . $guideRow['pub_id']) && str_contains($cli['output'], 'updated'), 'CLI resubmission updates the same entry');
+        foreach ($catalogRows as &$catalogRow) {
+            if ($catalogRow['pub_template_folder'] === 'Guide') {
+                $catalogRow['pub_author_withdrawn'] = 1;
+                $catalogRow['pub_enable'] = 0;
+                $catalogRow['pub_pin_order'] = 8;
+            }
+        }
+        unset($catalogRow);
+        $cli = $run('cli', ['--author', '1', '--template', 'Guide']);
+        $guideRow = array_values(array_filter($catalogRows, fn($r) => $r['pub_template_folder'] === 'Guide'))[0];
+        $check($cli['exit'] === 0 && str_contains($cli['output'], 'updated, disabled')
+            && (int)$guideRow['pub_author_withdrawn'] === 1 && (int)$guideRow['pub_enable'] === 0 && (int)$guideRow['pub_pin_order'] === 8,
+            'CLI promotion preserves explicit author withdrawal and administrator hidden/featured settings');
         unlink("$source/_publications.json");
         $cli = $run('cli', ['--author', '1', '--template', 'Guide']);
         $check($cli['exit'] === 1 && str_contains($cli['errors'], '_publications.json'), 'CLI reports failure with a non-zero exit code');
@@ -378,6 +399,7 @@ include "docs_factory/utilities/publish_to_catalog.php";
         );
     }
     Db::execute("INSERT INTO publications (pub_author_ID, pub_title, pub_filename, pub_template_folder, pub_publication_key, pub_enable) VALUES (1, 'Hidden', 'Directors Handbook.md', 'Directors_Handbook', 'hidden-entry', 0)");
+    Db::execute("INSERT INTO publications (pub_author_ID, pub_title, pub_filename, pub_template_folder, pub_publication_key, pub_enable, pub_author_withdrawn) VALUES (1, 'Withdrawn', 'Directors Handbook.md', 'Directors_Handbook', 'withdrawn-entry', 1, 1)");
 
     Db::execute("INSERT INTO publications (pub_author_ID, pub_title, pub_filename, pub_enable) VALUES (1, 'No identity', 'Directors Handbook.md', 1)");
     $statusById = [];
@@ -386,6 +408,7 @@ include "docs_factory/utilities/publish_to_catalog.php";
     }
     $check($statusById['directors-handbook']['listed'], 'status: a valid enabled entry is listed');
     $check(!$statusById['hidden-entry']['listed'] && str_contains($statusById['hidden-entry']['reason'], 'Hidden by an administrator'), 'status: hidden entry explained');
+    $check(!$statusById['withdrawn-entry']['listed'] && str_contains($statusById['withdrawn-entry']['reason'], 'withdrawn by the author'), 'status: author-withdrawn entry explained independently of Shown');
     $check(!$statusById['missing-entry']['listed'] && str_contains($statusById['missing-entry']['reason'], 'catalog files are missing'), 'status: missing files explained');
     $check(!$statusById['none']['listed'] && str_contains($statusById['none']['reason'], 'resubmit'), 'status: entry without identity explained');
     $check(!$statusById['escape']['listed'], 'status: unsafe folder not listed');
@@ -414,6 +437,7 @@ include "docs_factory/utilities/publish_to_catalog.php";
     $check(!str_contains($binderBlock, 'pub-legal') && str_contains($html, 'pub-legal'), 'companion items omit the legal-review notice');
     $check(substr_count($html, '&#9733; Featured') === 2 && str_contains($binderHtml, "data-pub-kind='companion'"), 'featured badges and type attribute rendered');
     $check(!str_contains($html, "data-pub-title='Hidden'"), 'hidden entry not listed');
+    $check(!str_contains($html, "data-pub-title='Withdrawn'"), 'author-withdrawn entry excluded from Create Documents and selected-entry menu data');
     $handbookHtml = (string)$container('Handbook');
     $check(str_contains($handbookHtml, "data-generated-doc-folder-base='Directors_Handbook'"), 'Handbook keeps the existing document folder');
     $check($container('Missing') === null, 'entry file missing from the catalog folder is skipped');

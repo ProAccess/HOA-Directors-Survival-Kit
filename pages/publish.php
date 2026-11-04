@@ -1,4 +1,13 @@
 <!-- Publish.php included -->
+<?php
+if (empty($_SESSION['author_catalog_csrf'])) {
+    $_SESSION['author_catalog_csrf'] = bin2hex(random_bytes(32));
+}
+?>
+<script>
+window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalog_csrf']); ?>;
+</script>
+<script src="<?php echo $url_base; ?>js/author-publication.js?v=<?php echo (int)@filemtime(__DIR__ . '/../js/author-publication.js'); ?>"></script>
 <?php // The ?v= modification time makes browsers fetch these scripts again whenever they change. ?>
 <script src="<?php echo $url_base; ?>js/cover-editor.js?v=<?php echo (int)@filemtime(__DIR__ . '/../js/cover-editor.js'); ?>"></script>
 <script src="<?php echo $url_base; ?>js/cover-editor-actions.js?v=<?php echo (int)@filemtime(__DIR__ . '/../js/cover-editor-actions.js'); ?>"></script>
@@ -2524,6 +2533,7 @@
 
             toggleCatalogMetadataEditor(false);
             refreshCatalogSyncBadgeFromForm();
+            HOAAuthorPublication.selectionChanged();
         } catch (error) {
             console.error('Failed to update catalog metadata:', error);
             alert(`Failed to update catalog metadata: ${error.message}`);
@@ -3101,14 +3111,19 @@
                                 </button>
                             </div>
                         </div>
-                        <button class="dialog-button button-default author-mode-text" style="padding: 8px; font-size: 13px; width: 100%; background: #28a745; color: white; box-sizing: border-box; margin: 0; border: 1px solid transparent;" 
+                        <div style="display: flex; gap: 6px;">
+                        <button class="dialog-button button-default author-mode-text" style="padding: 8px; font-size: 13px; flex: 1; min-width: 0; background: #28a745; color: white; box-sizing: border-box; margin: 0; border: 1px solid transparent;"
                             onclick="packageAndPublishTemplate('${pubName}', getSelectedRootMdFileForTemplate('${pubName}', '${rootMdFile}'))" 
                                 id="package_${templateId}" disabled
                                 data-toggle="tooltip"
                                 data-placement="bottom"
                                 data-original-title="Once you have successfully Test Published for both the HTML and PDF formats, this button will be enabled">
-                            📦 Package & Publish
+                            📦 Publish…
                         </button>
+                        <button class="dialog-button button-default author-mode-text author-unpublish" style="padding: 8px; font-size: 13px; flex: 1; min-width: 0; background: #28a745; color: white; box-sizing: border-box; margin: 0; border: 1px solid transparent;" type="button" disabled
+                            onclick="HOAAuthorPublication.openWithdrawal(this.closest('tr'))">Unpublish…</button>
+                        </div>
+                        <small class="author-catalog-status author-mode-text" role="status"></small>
                     </div>
                 `;
 
@@ -3306,6 +3321,9 @@
 
             // Check for format-specific files and enable Preview/Download buttons
             await updateAllPreviewDownloadButtonStates();
+            if (document.body.classList.contains('author-mode')) {
+                await HOAAuthorPublication.refreshStatuses();
+            }
 
             updateConditionalFieldsVisibility(); // Call conditional field visibility
             updateTestProfileVisibility(); // Update test profile section visibility
@@ -8925,10 +8943,11 @@
      * Proceed to Package & Publish tab
      */
     function proceedToPackagePublish() {
+        HOAAuthorPublication.showPackaging();
         // Navigate to Package & Publish tab
         if (typeof activateCollapsible === 'function') {
             console.log("📦 Activating Package & Publish tab");
-            activateCollapsible('package-publish');
+            activateCollapsible('package-publish').then(() => window.scrollTo(0, 0));
         } else {
             console.error("activateCollapsible function not available");
             alert("Unable to switch to Package & Publish tab. Please click the Package & Publish tab manually.");
@@ -9604,6 +9623,10 @@
 
 
     function onPublishTabActivated() {
+        if (HOAAuthorPublication.consumeReturn()) {
+            HOAAuthorPublication.refreshStatuses();
+            return;
+        }
         console.log("Publish tab activated. Loading publications.");
         const errMsgEl = document.getElementById('publish_pubGenErrMsg');
         if (typeof fields !== 'undefined' && fields.assn_ID && fields.assn_ID.value) {
@@ -16827,6 +16850,7 @@
      * Sets the template selection and navigates to the Package & Publish tab
      */
     async function packageAndPublishTemplate(templateName, rootMdFile) {
+        HOAAuthorPublication.remember(templateName, rootMdFile);
         console.log(`📦 Package & Publish: ${templateName}/${rootMdFile}`);
 
         try {
