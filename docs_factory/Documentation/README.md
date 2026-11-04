@@ -23,6 +23,38 @@ Verify the diagnostic URL returns `403` or `404` using a HEAD-only request, not
 by viewing its body. Check file permissions using `stat`, not by printing the
 environment file or rendered Compose configuration.
 
+## Template Catalog deletion
+
+Site Administration Dashboard > Template Catalog > Delete opens a preview of the
+selected entry and every entry sharing its author and distributed template folder.
+Entry-only deletion preserves all package files. Entire-package deletion removes
+the distributed folder and all catalog rows that share it, including hidden rows.
+Author working sources and members' existing documents are never targeted.
+The existing Shown checkbox remains the reversible alternative to deletion.
+
+Publishing history retains its recorded title, author, format, and other details;
+only its link to the deleted catalog ID is cleared. Author resubmission can create
+a new catalog entry with a new ID; historical uses are not reassigned to that ID.
+No database migration is required.
+
+Deletion requires a current database-verified administrator role and a session
+CSRF token. A confirmation fingerprint detects catalog changes since preview.
+Package directories must be real directories, not symlinks. Files are staged in a
+private temporary directory before the database transaction commits; transaction
+failure restores the original folder. Once committed, staged files are removed
+without following symlinks. A cleanup failure is explicitly reported and logged
+with the staging location for administrator recovery. Database and filesystem
+operations are not crash-atomic: a process/server failure during staging can
+require manual restoration from the private staging directory or backup.
+
+Run `php docs_factory/tests/catalog_deletion_test.php` and
+`php docs_factory/tests/publication_catalog_test.php` for deletion, history,
+rollback, authorization, CSRF, resubmission, and existing catalog regressions.
+Both use connection-local temporary tables, never delete live catalog data,
+and operate on randomly named filesystem sandboxes.
+Run `node docs_factory/tests/catalog_deletion_ui_test.js` for dialog flow,
+confirmation scope, in-flight protection, error display, and affected-row refresh.
+
 ## Publication YAML initialization
 
 `file_functions.php` separates metadata reads from file creation:

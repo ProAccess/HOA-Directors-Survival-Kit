@@ -65,6 +65,9 @@ if (!isset($_SESSION['user_type']) || (int)$_SESSION['user_type'] !== USER_TYPE_
 
 // At this point, user is verified admin
 $is_admin = true;
+if (empty($_SESSION['catalog_csrf'])) {
+    $_SESSION['catalog_csrf'] = bin2hex(random_bytes(32));
+}
 
 // ============================================================================
 // ADMIN DASHBOARD DATA PROVIDER CLASS
@@ -1093,6 +1096,8 @@ $stats = $dashboard->getStatistics();
                         <strong>Shown</strong> &mdash; Listed in Create Documents (unchecked hides the entry; nothing is deleted).<br>
                         <strong>Featured</strong> &mdash; Position at the top of its section (1 = first) with a &#9733; Featured badge; blank = not featured.
                         Other entries follow alphabetically by title.
+                        <br><strong>Delete</strong> &mdash; Remove one catalog entry or an entire distributed template package.
+                        Author working files, member documents, and publishing history are preserved. Authors may resubmit deleted entries.
                     </p>
                     <?php if (empty($catalog_entries)): ?>
                         <div class="alert alert-info" style="margin-bottom:0;">No templates have been submitted to the catalog yet.</div>
@@ -1144,6 +1149,7 @@ $stats = $dashboard->getStatistics();
                                             </td>
                                             <td>
                                                 <button type="button" class="btn btn-sm btn-outline-primary catalog-action-save">Save</button>
+                                                <button type="button" class="btn btn-sm btn-outline-danger catalog-action-delete">Delete...</button>
                                             </td>
                                         </tr>
                                     <?php endforeach; ?>
@@ -1299,10 +1305,89 @@ $stats = $dashboard->getStatistics();
         })();
     </script>
 
+    <div class="modal fade" id="catalogDeleteModal" tabindex="-1" role="dialog" aria-labelledby="catalogDeleteTitle" aria-hidden="true">
+        <div class="modal-dialog"><div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="catalogDeleteTitle">Delete publication</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="catalogDeleteName" class="font-weight-bold"></p>
+                <label class="d-block"><input type="radio" name="catalogDeleteScope" value="entry" checked> Delete this catalog entry only (keep all template files).</label>
+                <label class="d-block"><input type="radio" name="catalogDeleteScope" value="package" id="catalogDeletePackage"> Delete the entire distributed package and all catalog entries below.</label>
+                <p>Distributed folder: <code id="catalogDeleteFolder"></code></p>
+                <ul id="catalogDeleteEntries"></ul>
+                <p class="alert alert-danger" id="catalogDeleteWarning"></p>
+                <p>Author working files, members' existing documents, and publishing history will not be deleted. Author resubmission may restore deleted entries.</p>
+                <div id="catalogDeleteError" class="text-danger" role="alert"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal" id="catalogDeleteCancel">Cancel</button>
+                <button type="button" class="btn btn-danger" id="catalogDeleteConfirm">Delete catalog entry</button>
+            </div>
+        </div></div>
+    </div>
+
     <!-- Template Catalog actions (AJAX, same pattern as User Permissions) -->
     <script>
         (function() {
             const ENDPOINT = '/docs_factory/utilities/admin_catalog_actions.php';
+            const csrf = <?php echo json_encode($_SESSION['catalog_csrf']); ?>;
+            let deletion = null;
+            let deleting = false;
+            const deleteModal = $('#catalogDeleteModal');
+            function deletionScope() {
+                return document.querySelector('input[name="catalogDeleteScope"]:checked').value;
+            }
+            function updateDeleteWarning() {
+                const packageSelected = deletionScope() === 'package';
+                document.getElementById('catalogDeleteWarning').textContent = packageSelected
+                    ? 'Permanently delete the distributed folder and ALL its contents, plus every catalog entry listed above. This cannot be undone.'
+                    : 'Delete only the selected catalog entry. All distributed files and other entries will remain.';
+                document.getElementById('catalogDeleteConfirm').textContent = packageSelected ? 'Delete entire package' : 'Delete catalog entry';
+            }
+            function deletionPost(payload) {
+                return fetch(ENDPOINT, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+                    body: new URLSearchParams({...payload, csrf}).toString()
+                }).then(async (response) => {
+                    const result = await response.json();
+                    if (!response.ok || !result.success) throw new Error(result.message || 'Catalog deletion request failed.');
+                    return result;
+                });
+            }
+            document.querySelectorAll('input[name="catalogDeleteScope"]').forEach((input) => input.addEventListener('change', updateDeleteWarning));
+            deleteModal.on('hide.bs.modal', function(e) { if (deleting) e.preventDefault(); });
+            deleteModal.on('shown.bs.modal', function() { document.getElementById('catalogDeleteCancel').focus(); });
+            document.getElementById('catalogDeleteConfirm').addEventListener('click', async function() {
+                if (!deletion || deleting) return;
+                deleting = true;
+                this.disabled = true;
+                this.textContent = 'Deleting...';
+                document.querySelectorAll('input[name="catalogDeleteScope"]').forEach((input) => { input.disabled = true; });
+                document.getElementById('catalogDeleteCancel').disabled = true;
+                document.getElementById('catalogDeleteError').textContent = '';
+                try {
+                    const result = await deletionPost({
+                        action: 'delete_catalog_entry', pub_id: deletion.id,
+                        scope: deletionScope(), confirmation: deletion.confirmation
+                    });
+                    result.deleted_ids.forEach((id) => document.querySelector('tr[data-pub-id="' + id + '"]')?.remove());
+                    deleting = false;
+                    deleteModal.modal('hide');
+                    showCatalogAlert(result.warning || result.message, result.warning ? 'warning' : 'success');
+                } catch (error) {
+                    document.getElementById('catalogDeleteError').textContent = error.message;
+                } finally {
+                    deleting = false;
+                    this.disabled = false;
+                    document.querySelector('input[name="catalogDeleteScope"][value="entry"]').disabled = false;
+                    document.getElementById('catalogDeletePackage').disabled = !deletion.packageAllowed;
+                    document.getElementById('catalogDeleteCancel').disabled = false;
+                    updateDeleteWarning();
+                }
+            });
 
             function showCatalogAlert(message, type) {
                 const container = document.getElementById('catalogActionAlerts');
@@ -1320,6 +1405,31 @@ $stats = $dashboard->getStatistics();
             }
 
             document.addEventListener('click', function(e) {
+                const deleteBtn = e.target.closest('.catalog-action-delete');
+                if (deleteBtn) {
+                    if (deleting) return;
+                    deleteBtn.disabled = true;
+                    const id = deleteBtn.closest('tr').dataset.pubId;
+                    deletionPost({action: 'preview_catalog_deletion', pub_id: id}).then((result) => {
+                        deletion = {id, confirmation: result.confirmation, packageAllowed: result.package_allowed};
+                        document.getElementById('catalogDeleteName').textContent = result.title;
+                        document.getElementById('catalogDeleteFolder').textContent = result.folder;
+                        document.querySelector('input[name="catalogDeleteScope"][value="entry"]').checked = true;
+                        document.getElementById('catalogDeletePackage').disabled = !result.package_allowed;
+                        const entries = document.getElementById('catalogDeleteEntries');
+                        entries.replaceChildren();
+                        result.entries.forEach((entry) => {
+                            const item = document.createElement('li');
+                            item.textContent = '#' + entry.id + ': ' + entry.title + ' (' + entry.file + ')';
+                            entries.appendChild(item);
+                        });
+                        document.getElementById('catalogDeleteError').textContent = '';
+                        updateDeleteWarning();
+                        deleteModal.modal('show');
+                    }).catch((error) => showCatalogAlert(error.message, 'danger'))
+                        .finally(() => { deleteBtn.disabled = false; });
+                    return;
+                }
                 const saveBtn = e.target.closest('.catalog-action-save');
                 if (!saveBtn) return;
                 const row = saveBtn.closest('tr');

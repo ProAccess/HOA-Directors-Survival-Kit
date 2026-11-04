@@ -6,9 +6,12 @@
  * JSON endpoint behind the Site Administration dashboard's Template Catalog table
  * (pages/admin.php). Changes only administrator settings; titles, files, and type
  * come from the author's template and are refreshed by catalog submission.
+ * Deletion can remove an entry or its entire distributed package.
  *
  * Actions (POST):
  *   update_catalog_entry { pub_id, enabled (0|1), pin_order (blank = not featured, 1-999) }
+ *   preview_catalog_deletion { pub_id, csrf }
+ *   delete_catalog_entry { pub_id, csrf, scope (entry|package), confirmation }
  */
 
 session_start();
@@ -45,7 +48,39 @@ if ($_SESSION['user_type'] !== USER_TYPE_ADMIN) {
     respondCatalog(false, 'Admin access required.');
 }
 
-if (($_POST['action'] ?? '') !== 'update_catalog_entry') {
+$action = (string)($_POST['action'] ?? '');
+if (in_array($action, ['preview_catalog_deletion', 'delete_catalog_entry'], true)) {
+    if (empty($_SESSION['catalog_csrf']) || !hash_equals($_SESSION['catalog_csrf'], (string)($_POST['csrf'] ?? ''))) {
+        http_response_code(403);
+        respondCatalog(false, 'Your confirmation session expired. Reload the dashboard.');
+    }
+    try {
+        $pubId = (int)($_POST['pub_id'] ?? 0);
+        if ($action === 'preview_catalog_deletion') {
+            $preview = catalogDeletionPreview($pubId);
+            $entry = $preview['entry'];
+            respondCatalog(true, 'Review the deletion scope.', [
+                'title' => $entry['pub_title'],
+                'folder' => 'authors/' . (int)$entry['pub_author_ID'] . '/templates/' . $entry['pub_template_folder'],
+                'entries' => array_map(static fn(array $row): array => [
+                    'id' => (int)$row['pub_id'], 'title' => $row['pub_title'], 'file' => $row['pub_filename'],
+                ], $preview['entries']),
+                'package_allowed' => $preview['package_allowed'],
+                'confirmation' => $preview['confirmation'],
+            ]);
+        }
+        $result = deleteCatalogPublication($pubId, (string)($_POST['scope'] ?? ''), (string)($_POST['confirmation'] ?? ''), $path_publications);
+        error_log('Catalog deletion by admin ' . $currentUid . ': ' . json_encode($result['deleted_ids']));
+        respondCatalog(true, 'Deleted ' . count($result['deleted_ids']) . ' catalog entry/entries. Publishing history was preserved.', $result);
+    } catch (InvalidArgumentException $e) {
+        respondCatalog(false, $e->getMessage());
+    } catch (Throwable $e) {
+        error_log('admin_catalog_actions deletion: ' . $e->getMessage());
+        http_response_code(500);
+        respondCatalog(false, 'Deletion failed. Refresh the dashboard before retrying; see the server error log for details.');
+    }
+}
+if ($action !== 'update_catalog_entry') {
     respondCatalog(false, 'Unknown action.');
 }
 

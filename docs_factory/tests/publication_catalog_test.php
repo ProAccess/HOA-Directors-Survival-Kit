@@ -161,6 +161,8 @@ require "docs_factory/config.php";
 require "hoa_kit_db.php";
 $conn->query("CREATE TEMPORARY TABLE publications_test_schema LIKE publications");
 $conn->query("CREATE TEMPORARY TABLE publications LIKE publications_test_schema");
+$conn->query("CREATE TEMPORARY TABLE published_test_schema LIKE published");
+$conn->query("CREATE TEMPORARY TABLE published LIKE published_test_schema");
 foreach (json_decode(file_get_contents(getenv("HARNESS_ROWS")), true) as $row) {
     HOAKit\Db::execute("INSERT INTO publications (" . implode(",", array_keys($row)) . ") VALUES (" . implode(",", array_fill(0, count($row), "?")) . ")", array_values($row));
 }
@@ -174,7 +176,7 @@ if (getenv("HARNESS_MODE") === "cli") {
 }
 if (getenv("HARNESS_MODE") === "admin") {
     session_start();
-    $_SESSION = ["login" => true, "uid" => (int)getenv("HARNESS_UID")];
+    $_SESSION = ["login" => true, "uid" => (int)getenv("HARNESS_UID"), "catalog_csrf" => "test-catalog-csrf"];
     $_SERVER["REQUEST_METHOD"] = getenv("HARNESS_METHOD") ?: "POST";
     $_POST = json_decode(getenv("HARNESS_POST"), true);
     include "docs_factory/utilities/admin_catalog_actions.php";
@@ -271,6 +273,24 @@ include "docs_factory/utilities/publish_to_catalog.php";
             $res = $admin(['action' => 'update_catalog_entry', 'pub_id' => $binderId, 'enabled' => '0', 'pin_order' => '5'], $uid);
             $check(!$res['success'] && $catalogRows == $before, $uid === 0 ? 'signed-out request refused' : 'non-administrator refused');
         }
+        $res = $admin(['action' => 'preview_catalog_deletion', 'pub_id' => $binderId], $adminUid);
+        $check(!$res['success'] && str_contains($res['message'], 'session expired'), 'deletion preview requires CSRF token');
+        $res = $admin(['action' => 'delete_catalog_entry', 'pub_id' => $binderId, 'csrf' => 'wrong'], $adminUid);
+        $check(!$res['success'] && str_contains($res['message'], 'session expired'), 'destructive action rejects wrong CSRF token');
+        $res = $admin(['action' => 'preview_catalog_deletion', 'pub_id' => $binderId, 'csrf' => 'test-catalog-csrf'], $adminUid);
+        $check($res['success'] && count($res['entries']) === 1 && strlen($res['confirmation']) === 64, 'administrator receives deletion scope and confirmation fingerprint');
+        $confirmation = $res['confirmation'];
+        foreach (array_unique([0, $nonAdmin]) as $uid) {
+            $res = $admin(['action' => 'delete_catalog_entry', 'pub_id' => $binderId, 'csrf' => 'test-catalog-csrf'], $uid);
+            $check(!$res['success'], 'deletion requires current administrator role for uid ' . $uid);
+        }
+        $res = $admin(['action' => 'delete_catalog_entry', 'pub_id' => $binderId, 'csrf' => 'test-catalog-csrf', 'scope' => 'entry', 'confirmation' => 'invalid'], $adminUid);
+        $check(!$res['success'] && str_contains($res['message'], 'catalog changed'), 'endpoint rejects stale deletion confirmation');
+        $res = $admin(['action' => 'delete_catalog_entry', 'pub_id' => $binderId, 'csrf' => 'test-catalog-csrf', 'scope' => 'entry', 'confirmation' => $confirmation], $adminUid);
+        $check($res['success'] && $res['deleted_ids'] === [(int)$binderId] && count($catalogRows) === 0, 'endpoint deletes confirmed entry from temporary catalog');
+        $check(is_file($sandbox . '/publications/authors/1/templates/Binder/Cover Inserts.md'), 'endpoint entry-only deletion preserves distributed files');
+        $res = $submit();
+        $check($res['success'] && count($catalogRows) === 1, 'author submission restores administrator-deleted entry');
 
         echo "\nE: command-line template promotion\n";
         $source = $sandbox . '/authorfiles/1/templates/Guide';
