@@ -3002,18 +3002,20 @@
         }
     </style>
 
-    <h6 style="padding-top:15px; position: relative;">
+    <div style="padding-top:15px; display:flex; flex-wrap:wrap; align-items:center; gap:12px 20px;">
+    <h6 style="flex:1 1 320px; margin:0;">
         <span id="generateModeDescription">
             <span class="normal-mode-text">Select a template</span>
             <!-- <span class="author-mode-text" style="display: none;">Select a publication template to customize and export</span> -->
         </span>
         <span id="profileWarningIcon" style="display: none;">⚠️</span>
         <span id="profileWarningMessage" style="display: none; font-size: inherit; font-weight: normal;">You must have created a valid profile in order to select a template</span>
+    </h6>
 
         <!-- Top-right Create Document button with error messaging -->
-        <div style="position: absolute; right: 0; top: 0; text-align: right; display: flex; align-items: center; gap: 10px;">
+        <div style="margin-left:auto; max-width:100%; text-align:right; display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:center; gap:10px;">
             <?php if (!(isset($_SESSION['login']) && $_SESSION['login'] == true)) { ?>
-                <div style="font-size: 0.85em; color: var(--icon-color); white-space: nowrap;">You must be logged-in to create a document.</div>
+                <div style="flex-basis:100%; font-size:0.85em; color:var(--icon-color);">Please sign in to create a document.</div>
             <?php } ?>
             <div id="aiEnhanceCreateTopWrap" style="display:flex; align-items:center; gap:4px; white-space:nowrap;">
                 <input type="checkbox" class="ai-enhance-checkbox" id="aiEnhanceCreateTop" onchange="syncCreateAiEnhanceState(this.checked)"
@@ -3037,7 +3039,7 @@
                 title="<?php echo (isset($_SESSION['login']) && $_SESSION['login'] == true) ? 'Click to generate document.' : 'You must be logged in to create a document.'; ?>"
                 <?php echo (isset($_SESSION['login']) && $_SESSION['login'] == true) ? '' : 'disabled style="opacity: 0.6; cursor: not-allowed;"'; ?>>Create Document...</button>
         </div>
-    </h6>
+    </div>
     <p id="pubGenErrMsgTop" class="error" style="text-align:right; margin-top: 10px;"></p>
     <div id="publications" style="padding: 0px 0px;"></div>
 
@@ -3070,9 +3072,9 @@
         </div>
     </div>
 
-    <div style="float:right; position:relative; width:520px; display:flex; align-items:center; justify-content:flex-end; gap:10px;">
+    <div style="width:100%; display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:10px;">
         <?php if (!(isset($_SESSION['login']) && $_SESSION['login'] == true)) { ?>
-            <div style="font-size: 0.85em; color: var(--icon-color); white-space: nowrap;">You must be logged-in to create a document.</div>
+            <div style="flex-basis:100%; text-align:right; font-size:0.85em; color:var(--icon-color);">Please sign in to create a document.</div>
         <?php } ?>
         <div id="aiEnhanceCreateBottomWrap" style="display:flex; align-items:center; gap:4px; white-space:nowrap;">
             <input type="checkbox" class="ai-enhance-checkbox" id="aiEnhanceCreateBottom" onchange="syncCreateAiEnhanceState(this.checked)"

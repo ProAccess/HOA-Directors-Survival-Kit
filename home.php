@@ -98,9 +98,10 @@ include_once("./docs_factory/config.php"); // Inlude globals;
                     </h4>
                     <p style=" font-size: 10px; color:#777"><strong>IMPORTANT DISCLAIMER:</strong> DO NOT PUBLISH OR DISTRIBUTE ANY DOCUMENTS DERIVED FROM THIS WITHOUT THE APPROVAL OF YOUR ASSOCIATION’S ATTORNEY SPECIALIZING IN COMMON INTEREST DEVELOPMENT LAW.</p>
                 </div>
-                <div style="margin: auto; width: 70%; clear:both">
+                <!--                 <div style="margin: auto; width: 70%; clear:both">
                     <div align="center"> <a class="btn btn-success btn-md" href="pages/demo-youtube.htm" target="_blank" role="button" style="margin: 15px">See Demo</a></div>
                 </div>
+ -->
             </div>
         </section>
     </div>
@@ -203,11 +204,11 @@ include_once("./docs_factory/config.php"); // Inlude globals;
         </div>
     </div>
     <hr>
-    <hr>
+    <!--     <hr>
     <div align="center"> <a class="btn btn-success btn-lg" href="/pages/demo-youtube.htm" target="_blank" role="button" style="margin: 15px">See Demo</a><br>
         <br>
     </div>
-
+ -->
     <!-- jQuery (necessary for Bootstrap's JavaScript plugins) -->
     <script src="js/jquery-3.5.1.min.js"></script>
     <!-- Include all compiled plugins (below), or include individual files as needed -->
