@@ -69,9 +69,10 @@ include_once("./docs_factory/config.php"); // Inlude globals;
     <div class="container">
         <img src="images/website%20under%20construction.png"
             class="img-fluid d-block mx-auto my-3" alt="Website under construction">
+        <hr>
         <div id="edu-org-welcome" hidden>
             <div class="d-flex align-items-center flex-wrap my-3">
-                <span class="mr-3">Welcome, members of </span>
+                <!-- <span class="mr-3">Welcome, members of </span> -->
                 <img id="edu-org-welcome-logo" width="250" style="max-width: 100%; height: auto;" alt="">
             </div>
         </div>
@@ -96,7 +97,7 @@ include_once("./docs_factory/config.php"); // Inlude globals;
                 <div class="col-md-5 col-lg-4" style="align-self: center">
                     <h4>
                         <p style="color:#777; font-weight: bold">AI makes it possible —</p>
-                        <p style="color:#777">Homeowners association handbooks customized for your association from information you provide, as well as from your association's CC&Rs and Bylaws, and from state laws. Fully-editable in Microsoft Word®.</p>
+                        <p style="color:#777">Homeowners association handbooks customized for your association from information you provide, your state laws and your association's CC&Rs and Bylaws. Fully-editable in Microsoft Word®.</p>
                     </h4>
                     <p style=" font-size: 10px; color:#777"><strong>IMPORTANT DISCLAIMER:</strong> DO NOT PUBLISH OR DISTRIBUTE ANY DOCUMENTS DERIVED FROM THIS WITHOUT THE APPROVAL OF YOUR ASSOCIATION’S ATTORNEY SPECIALIZING IN COMMON INTEREST DEVELOPMENT LAW.</p>
                 </div>

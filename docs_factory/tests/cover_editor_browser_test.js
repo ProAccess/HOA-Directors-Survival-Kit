@@ -261,6 +261,74 @@ async function runCoverEditorInstanceTests() {
             const ledTitle = front.actions.extractOverlayElements(leadingDoc, 'illustrator-leading')[0];
             check(ledTitle.leading === 22.5, 'Leading is read from a multi-line Illustrator placeholder');
             check(fields.every(el => el.leading === null), 'A one-line placeholder keeps automatic leading');
+            const stackingDoc = new DOMParser().parseFromString(
+                '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 850"><style>' +
+                '.operations { font-family: Arial; font-size: 21px; letter-spacing: .094em; fill: #fff; }' +
+                '</style><g id="hoakit-overlays">' +
+                '<rect id="Base_1" x="0" y="670" width="600" height="180" fill="#54813d" data-z="5"/>' +
+                '<text id="HOA-operations" class="operations" transform="translate(300 805)" text-anchor="middle">' +
+                '<tspan x="0" y="0">HOMEOWNERS ASSOCIATION OPERATIONS</tspan></text>' +
+                '<rect id="Rule" x="50" y="830" width="500" height="4" fill="#fff" data-z="1"/>' +
+                '</g></svg>', 'image/svg+xml');
+            const stacked = front.actions.extractOverlayElements(stackingDoc, 'mixed-layer-metadata');
+            const operations = stacked.find(el => el.id === 'hoa-operations');
+            check(JSON.stringify([...stacked].sort((a, b) => a.z - b.z).map(el => el.displayId)) ===
+                '["Base_1","HOA-operations","Rule"]', 'SVG drawing order overrides stale or partial data-z metadata');
+            check(operations.align === 'center' && Math.abs(operations.x + operations.width / 2 - 300) < .01 &&
+                Math.abs(operations.y + operations.font.size - 805) < .01 &&
+                Math.abs(operations.letterSpacing - 1.974) < .001,
+                'Centered point text retains its SVG anchor, first baseline, and Illustrator tracking');
+            const trackedSaved = front.actions.buildOverlaySvgString(stacked);
+            const trackedDoc = new DOMParser().parseFromString(
+                `<svg xmlns="http://www.w3.org/2000/svg">${trackedSaved}</svg>`, 'image/svg+xml');
+            const trackedText = trackedDoc.querySelector('#HOA-operations');
+            check(trackedText.querySelectorAll('tspan').length ===
+                operations.text.replace(/\s/g, '').length &&
+                [...trackedText.querySelectorAll('tspan')].every(span => span.getAttribute('y') === '805'),
+                'Tracked lettering remains a single line at its original baseline in preview and export');
+            const trackedRestored = front.actions.extractOverlayElements(trackedDoc, 'tracked-text-round-trip')
+                .find(el => el.id === 'hoa-operations');
+            check(trackedRestored.align === operations.align && trackedRestored.text === operations.text &&
+                ['x', 'y', 'width', 'height', 'letterSpacing'].every(key =>
+                    Math.abs(trackedRestored[key] - operations[key]) < .001),
+                'Tracked text alignment, position, dimensions, and spacing survive save and reopen');
+            const pointDoc = stackingDoc.cloneNode(true);
+            const pointNode = pointDoc.querySelector('#HOA-operations');
+            pointNode.removeAttribute('text-anchor');
+            pointNode.setAttribute('transform', 'translate(58.27 805)');
+            const point = front.actions.extractOverlayElements(pointDoc, 'unanchored-point-text')
+                .find(el => el.id === 'hoa-operations');
+            const measureInk = markup => {
+                const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                svg.style.cssText = 'position:absolute;visibility:hidden;width:600px;height:850px';
+                svg.innerHTML = `<style>${pointDoc.querySelector('style').textContent}</style><g>${markup}</g>`;
+                document.body.appendChild(svg);
+                try {
+                    const box = svg.querySelector('g').getBBox();
+                    return { x: box.x, y: box.y, width: box.width, height: box.height };
+                } finally {
+                    svg.remove();
+                }
+            };
+            const pointBefore = measureInk(pointNode.outerHTML);
+            const pointAfter = measureInk(front.actions.buildOverlaySvgString([point]));
+            check(['x', 'y', 'width', 'height'].every(key => Math.abs(pointBefore[key] - pointAfter[key]) < 2.1),
+                'Unanchored tracked lettering retains its original visible position and width');
+            pointNode.setAttribute('text-anchor', 'end');
+            const rightPoint = front.actions.extractOverlayElements(pointDoc, 'right-point-text')
+                .find(el => el.id === 'hoa-operations');
+            check(rightPoint.align === 'right' && Math.abs(rightPoint.x + rightPoint.width - 58.27) < .01,
+                'Right-aligned point text retains its exported anchor');
+            const fittedTracked = { ...operations, width: 100, height: 30, autoFit: true };
+            const fittedTrackedDoc = new DOMParser().parseFromString(
+                `<svg xmlns="http://www.w3.org/2000/svg">${front.actions.buildOverlaySvgString([fittedTracked])}</svg>`,
+                'image/svg+xml');
+            const fittedTrackedNode = fittedTrackedDoc.querySelector('text');
+            const restoredTracking = front.actions.extractOverlayElements(fittedTrackedDoc, 'fitted-tracking')[0];
+            check(Number(fittedTrackedNode.getAttribute('font-size')) < operations.font.size &&
+                Number(fittedTrackedNode.getAttribute('letter-spacing')) < operations.letterSpacing &&
+                Math.abs(restoredTracking.letterSpacing - operations.letterSpacing) < .001,
+                'Auto-fit scales tracking while preserving the designed spacing for reopen');
             const autoSaved = new DOMParser().parseFromString('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612.5 792.2">' +
                 front.actions.buildOverlaySvgString([{ ...ledTitle, leading: null, text: 'One two three four five six seven eight nine ten' }]) +
                 '</svg>', 'image/svg+xml');

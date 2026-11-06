@@ -16,6 +16,17 @@
             return (name || '').toString().trim().toLowerCase().replace(/[-_ ]?\d+$/, '');
         }
 
+        function isCoverPublicationText(el) {
+            return ['title', 'subtitle', 'date', 'byline'].includes(
+                coverFieldKey(el.field || el.displayId || el.id)
+            );
+        }
+
+        function coverPlaceholderMatch(text, key) {
+            const value = (text || '').trim().toLowerCase();
+            return value === key || value === `${key}:` || value === `{${key}}` || value === `{${key}_complete}`;
+        }
+
         // Controls with their own typing and native undo; sliders, color wells, checkboxes, and dropdowns have none.
         const COVER_TEXT_ENTRY = 'textarea, [contenteditable="true"], input:not([type="range"]):not([type="color"])' +
             ':not([type="checkbox"]):not([type="radio"]):not([type="button"])';
@@ -83,6 +94,41 @@
                 }
             });
             return map;
+        }
+
+        function preserveFixedCoverTextFills(svgDoc) {
+            const classStyles = parseSvgClassRules(svgDoc);
+            const inheritedFill = node => {
+                for (let current = node; current?.getAttribute; current = current.parentNode) {
+                    let fill = current.getAttribute('fill') || '';
+                    (current.getAttribute('class') || '').split(/\s+/).filter(Boolean).forEach(cls => {
+                        if (classStyles[cls]?.fill) fill = classStyles[cls].fill;
+                    });
+                    (current.getAttribute('style') || '').split(';').forEach(declaration => {
+                        const at = declaration.indexOf(':');
+                        if (at >= 0 && declaration.slice(0, at).trim().toLowerCase() === 'fill') {
+                            fill = declaration.slice(at + 1).trim();
+                        }
+                    });
+                    if (fill && fill !== 'inherit') return fill;
+                }
+                return '#000000';
+            };
+            // Capture before writing overrides so each tspan retains its own original/inherited fill.
+            const fills = [];
+            svgDoc.querySelectorAll('text').forEach(node => {
+                const name = node.getAttribute('data-name') || node.getAttribute('id');
+                if (isCoverPublicationText({ id: name })) return;
+                if (node.closest('#hoakit-overlays g') &&
+                    ['title', 'subtitle', 'date', 'byline'].some(key =>
+                        coverPlaceholderMatch(node.textContent, key))) return;
+                [node, ...node.querySelectorAll('tspan')].forEach(textNode => {
+                    fills.push([textNode, inheritedFill(textNode)]);
+                });
+            });
+            fills.forEach(([node, fill]) => {
+                node.setAttribute('style', `${node.getAttribute('style') || ''};fill:${fill}`);
+            });
         }
 
         function handleCoverEditorKeydown(evt) {
@@ -329,9 +375,8 @@
                 const hiddenAttr = node.getAttribute('data-hidden');
                 const displayAttr = node.getAttribute('display') || styles['display'] || '';
                 const visible = !(hiddenAttr === '1' || displayAttr === 'none');
-                // Read saved z-index; fall back to document order
-                const savedZ = node.getAttribute('data-z');
-                const zVal = savedZ != null && savedZ !== '' ? Number(savedZ) : z;
+                // SVG paints in document order; Illustrator can retain stale Cover Builder data-z values.
+                const zVal = z;
                 // Try to use bbox within a measured SVG context to include transforms
                 let bbox = measureWithContext(node);
                 if (!bbox || (!bbox.width && !bbox.height && !bbox.x && !bbox.y)) {
@@ -355,6 +400,10 @@
                     // Attributes come from Cover Builder exports; Illustrator exports put these in CSS classes.
                     const textStyle = name => node.getAttribute(name) || styles[name] || '';
                     const fs = toNum(node.getAttribute('data-font-size'), toNum(textStyle('font-size'), h || 18));
+                    const spacingStyle = textStyle('letter-spacing');
+                    const letterSpacing = toNum(node.getAttribute('data-letter-spacing'),
+                        /em$/i.test(spacingStyle) && !/rem$/i.test(spacingStyle) ?
+                            toNum(spacingStyle, 0) * fs : toNum(spacingStyle, 0));
                     const fam = canonicalizeFontFamilyForSvg(textStyle('font-family') || 'OpenSans') || 'OpenSans';
                     const color = normalizeHexColor(textStyle('fill')) || textStyle('fill') || '#000000';
                     // Prefer data-width/data-height saved at write time; otherwise use bbox size
@@ -363,6 +412,11 @@
                     let savedX = toNum(node.getAttribute('data-x'), NaN);
                     let savedY = toNum(node.getAttribute('data-y'), NaN);
                     let align = node.getAttribute('data-align') || '';
+                    if (!align) {
+                        const first = tspans[0] || node;
+                        const anchor = first.getAttribute('text-anchor') || styleMap(first)['text-anchor'] || textStyle('text-anchor');
+                        align = anchor === 'middle' ? 'center' : anchor === 'end' ? 'right' : anchor === 'start' ? 'left' : '';
+                    }
                     let autoFit = node.getAttribute('data-autofit') === '1';
                     const savedLeading = toNum(node.getAttribute('data-leading'), 0);
                     let leading = savedLeading > 0 ? savedLeading : null;
@@ -424,7 +478,9 @@
                             // Point text: headroom keeps a font that loads after measuring from forcing a line break.
                             savedW = runLength * 1.1;
                             savedH = fsEff * 1.2 + (Math.max(1, tspans.length) - 1) * (leading || fsEff * 1.2);
-                            const center = turn(savedW / 2, savedH / 2 - fsEff, rotation);
+                            const centerX = align === 'center' ? runLength / 2 :
+                                align === 'right' ? runLength - savedW / 2 : savedW / 2;
+                            const center = turn(centerX, savedH / 2 - fsEff, rotation);
                             savedX = start.x + center.x - savedW / 2;
                             savedY = start.y + center.y - savedH / 2;
                         }
@@ -432,8 +488,8 @@
                         container = { x: box.x, y: box.y, width: box.width, height: box.height };
                         // Keep Illustrator's first baseline; box coordinates are the text-box origin.
                         const first = tspans[0] || node;
-                        const localX = toNum(first.getAttribute('x'), 0);
-                        const localY = toNum(first.getAttribute('y'), 0);
+                        const localX = toNum(first.getAttribute('x') ?? node.getAttribute('x'), 0);
+                        const localY = toNum(first.getAttribute('y') ?? node.getAttribute('y'), 0);
                         const baselineY = matrix ? matrix.b * localX + matrix.d * localY + matrix.f : localY;
                         savedX = box.x;
                         savedW = box.width;
@@ -447,6 +503,16 @@
                             align = leftGap <= tolerance ? 'left' : (rightGap <= tolerance ? 'right' : 'center');
                         }
                         autoFit = true;
+                    } else if (!isBuilderExport) {
+                        const first = tspans[0] || node;
+                        const localX = toNum(first.getAttribute('x') ?? node.getAttribute('x'), 0);
+                        const localY = toNum(first.getAttribute('y') ?? node.getAttribute('y'), 0);
+                        const anchorX = matrix ? matrix.a * localX + matrix.c * localY + matrix.e : localX;
+                        const baselineY = matrix ? matrix.b * localX + matrix.d * localY + matrix.f : localY;
+                        savedW = (w || fs * 0.6 * textContent.length) * 1.1;
+                        savedH = fs * 1.2 + (Math.max(1, tspans.length) - 1) * (leading || fs * 1.2);
+                        savedX = align === 'center' ? anchorX - savedW / 2 : align === 'right' ? anchorX - savedW : anchorX;
+                        savedY = baselineY - fs;
                     }
                     const finalW = savedW || (w || Math.max(fs * 2, (textContent.length ? fs * 0.6 * textContent.length : 0), 20));
                     const finalH = savedH || (h || fs * 1.2);
@@ -478,6 +544,7 @@
                         },
                         rotation,
                         glyphScaleX,
+                        letterSpacing: letterSpacing * (isBuilderExport ? 1 : shape.sizeScale),
                         align: align || 'left',
                         autoFit,
                         leading,
@@ -735,8 +802,9 @@
                 };
 
                 if (el.type === 'text') {
-                    // Map text color to accent palette (prefers accentDark for fonts)
-                    el.color = applyColor(el.color || '#000000', true);
+                    if (isCoverPublicationText(el)) {
+                        el.color = applyColor(el.color || '#000000', true);
+                    }
                     return;
                 }
                 if (el.type === 'shape') {
@@ -797,11 +865,6 @@
                 date,
                 byline
             };
-            const placeholderMatch = (txt, key) => {
-                const t = (txt || '').trim().toLowerCase();
-                return t === key || t === `${key}:` || t === `{${key}}` || t === `{${key}_complete}`;
-            };
-
             const groupUpdates = await Promise.all(publicationCoverEditor.state.elements
                 .filter(el => el?.type === 'group' && el.groupSvg)
                 .map(async el => {
@@ -810,7 +873,7 @@
                     await Promise.all(Array.from(doc.querySelectorAll('text')).map(async node => {
                         const raw = node.textContent || '';
                         const field = coverFieldKey(node.getAttribute('data-name') || node.getAttribute('id'));
-                        const key = Object.keys(map).find(key => field === key || placeholderMatch(raw, key));
+                        const key = Object.keys(map).find(key => field === key || coverPlaceholderMatch(raw, key));
                         const text = key ? map[key] : await evaluateCoverExpression(raw);
                         if (!text || text === raw) return;
                         const spans = Array.from(node.querySelectorAll('tspan'));
@@ -836,7 +899,7 @@
                     if (words(el.text) !== words(mapped)) el.text = mapped;
                     return;
                 }
-                if (map.byline && placeholderMatch(el.text, 'byline')) {
+                if (map.byline && coverPlaceholderMatch(el.text, 'byline')) {
                     el.text = map.byline;
                 }
             });
@@ -1107,6 +1170,7 @@
                         if (!isSharedGlobal || !baseNorm) return;
                         const styles = Array.from(doc.querySelectorAll('style'));
                         if (!styles.length) return;
+                        preserveFixedCoverTextFills(doc);
                         const remapFill = (txt) => txt.replace(/fill\s*:\s*#([0-9a-fA-F]{3,8})/g, (m, hex) => {
                             const orig = '#' + hex;
                             const norm = normalizeHexColor(orig);
@@ -2059,44 +2123,9 @@
             if (!treeContainer) return;
             publicationCoverEditor.state.elements = normalizeCoverElements(publicationCoverEditor.state.elements || []);
             const elements = Array.isArray(publicationCoverEditor.state.elements) ? publicationCoverEditor.state.elements : [];
-            const isSharedTemplate = (typeof publicationCoverEditor.templateSource === 'string' && publicationCoverEditor.templateSource.toLowerCase() === 'shared');
             const needsZ = elements.some(el => typeof el.z !== 'number');
-            let orderedElements;
-            if (isSharedTemplate) {
-                // Preserve traversal order, but normalize common text ordering to match template authoring
-                const textPriority = ['title', 'subtitle', 'byline', 'date'];
-                const lowerId = (el) => (el.id || el.displayId || '').toLowerCase();
-                const byId = new Map();
-                elements.forEach(el => byId.set(lowerId(el), el));
-                const taken = new Set();
-                const prioritized = [];
-                textPriority.forEach(id => {
-                    const found = byId.get(id);
-                    if (found) {
-                        prioritized.push(found);
-                        taken.add(found);
-                    }
-                });
-                const rest = elements.filter(el => !taken.has(el));
-                orderedElements = [...prioritized, ...rest];
-                // Keep background proxy last
-                const bgProxy = orderedElements.filter(el => el.isBackgroundProxy);
-                const nonBg = orderedElements.filter(el => !el.isBackgroundProxy);
-                orderedElements = [...nonBg, ...bgProxy];
-                // Apply z-index: top of list highest; background proxy at -1
-                const total = orderedElements.length;
-                orderedElements.forEach((el, idx) => {
-                    el.z = (total - idx);
-                    if (el.isBackgroundProxy) {
-                        el.z = -1; // keep behind other overlays
-                    }
-                });
-            } else {
-                if (needsZ) {
-                    updateCoverZFromOrder(elements);
-                }
-                orderedElements = [...elements].sort((a, b) => (b.z || 0) - (a.z || 0));
-            }
+            if (needsZ) updateCoverZFromOrder(elements);
+            const orderedElements = [...elements].sort((a, b) => (b.z || 0) - (a.z || 0));
             if (!Array.isArray(publicationCoverEditor.state.selectedIds)) {
                 publicationCoverEditor.state.selectedIds = [];
                 if (window?.HOA_CONFIG?.debug) {
@@ -4832,12 +4861,16 @@
             const leading = Number(el.leading) > 0 ? Number(el.leading) : null;
             const rotation = Number(el.rotation) || 0;
             const glyphScaleX = Number(el.glyphScaleX) > 0 ? Number(el.glyphScaleX) : 1;
+            const designSpacing = Number(el.letterSpacing) || 0;
+            const spacingAt = size => designSpacing * size / designSize;
             // Absolute leading shrinks proportionally with auto-fit; otherwise it is 1.2 x font size.
             const lineHeightAt = size => leading ? leading * size / designSize : size * 1.2;
             if (!createCoverTextSvgElement.wrapContext) {
                 createCoverTextSvgElement.wrapContext = document.createElement('canvas').getContext('2d');
             }
             const ctx = createCoverTextSvgElement.wrapContext;
+            const measureAt = (text, size) => ctx.measureText(text).width +
+                Math.max(0, Array.from(text).length - 1) * spacingAt(size);
             const wrapAt = size => {
                 ctx.font = `${fst} ${fw} ${size}px ${fam}`;
                 const wrapped = [];
@@ -4846,13 +4879,13 @@
                     let line = '';
                     for (const word of rawLine.split(/\s+/)) {
                         const candidate = line ? `${line} ${word}` : word;
-                        if (line && w > 0 && ctx.measureText(candidate).width * glyphScaleX > w) {
+                        if (line && w > 0 && measureAt(candidate, size) * glyphScaleX > w) {
                             wrapped.push(line);
                             line = word;
                         } else {
                             line = candidate;
                         }
-                        if (w > 0 && ctx.measureText(word).width * glyphScaleX > w) tooWide = true;
+                        if (w > 0 && measureAt(word, size) * glyphScaleX > w) tooWide = true;
                     }
                     wrapped.push(line);
                 }
@@ -4890,6 +4923,10 @@
                 attrs['data-font-size'] = designSize;
             }
             if (leading) attrs['data-leading'] = leading;
+            if (designSpacing) {
+                attrs['data-letter-spacing'] = designSpacing;
+                attrs['letter-spacing'] = spacingAt(fs);
+            }
             if (['capital', 'upper'].includes(el.textCase)) attrs['data-text-case'] = el.textCase;
             // Turned about the box center; horizontal glyph scaling is anchored at the alignment point.
             const transforms = [];
@@ -4913,7 +4950,7 @@
             Object.entries(attrs).forEach(([name, value]) => text.setAttribute(name, value));
             // librsvg's PDF output squeezes the letters of horizontally scaled text but not the spacing between
             // them, so such text runs far too long in published PDFs. Placing each letter separately avoids it.
-            const placeEachLetter = glyphScaleX !== 1;
+            const placeEachLetter = glyphScaleX !== 1 || designSpacing !== 0;
             if (placeEachLetter) ctx.font = `${fst} ${fw} ${fs}px ${fam}`;
             lines.forEach((line, index) => {
                 // Element coordinates are the text-box origin, not the first baseline.
@@ -4927,15 +4964,17 @@
                     return;
                 }
                 const chars = Array.from(line);
-                const lineWidth = ctx.measureText(line).width;
+                const lineWidth = measureAt(line, fs);
                 const start = align === 'center' ? anchorX - lineWidth / 2 : align === 'right' ? anchorX - lineWidth : anchorX;
                 let prefix = '';
-                chars.forEach(ch => {
+                chars.forEach((ch, charIndex) => {
                     prefix += ch;
                     if (!/\s/.test(ch)) {
                         const span = doc.createElementNS(svgNS, 'tspan');
                         // Where this letter starts, including kerning with the letter before it.
-                        span.setAttribute('x', +(start + ctx.measureText(prefix).width - ctx.measureText(ch).width).toFixed(3));
+                        span.setAttribute('x', +(start + ctx.measureText(prefix).width - ctx.measureText(ch).width +
+                            charIndex * spacingAt(fs)).toFixed(3));
+                        span.setAttribute('letter-spacing', '0');
                         span.setAttribute('y', baseline);
                         span.setAttribute('text-anchor', 'start');
                         span.textContent = ch;
@@ -5798,7 +5837,7 @@
                 filterElementsAgainstBackground(publicationCoverEditor.state.elements, publicationCoverEditor.state.background?.svgDoc)
             );
 
-            // Apply accent palette to all elements for shared/global templates before rendering
+            // Adapt publication fields and shapes for shared/global templates before rendering.
             if (coverAdaptsToAccent() && !publicationCoverEditor.colorsAdjusted) {
                 await maybeApplyAccentPaletteToElements();
                 if (!isCurrent()) return;

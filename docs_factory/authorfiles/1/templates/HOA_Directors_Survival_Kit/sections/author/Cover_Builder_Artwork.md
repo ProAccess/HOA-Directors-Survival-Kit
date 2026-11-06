@@ -38,6 +38,7 @@ Follow these rules:
 * **Put text fields and their containers directly inside `hoakit-overlays`**, not inside a group. Text inside a group still receives its value, but it stays on one line and cannot use a container.
 * **Group everything else.** Items placed directly in `hoakit-overlays` must be text, rectangles, ellipses, polygons, paths, lines, images, or groups. Circles, polylines, and symbols placed there on their own are dropped, so put them inside a group. Grouping is also the safest way to keep complex artwork exactly as drawn.
 * **Anything that should never change can stay outside `hoakit-overlays`** as background artwork.
+* **Stack editable items in the order you want them painted.** The Cover Builder follows the exported SVG's drawing order, even when Illustrator retains old Cover Builder layer metadata.
 
 ## Naming Rules
 
@@ -129,14 +130,14 @@ To use one in Illustrator, install the same font on your computer from Google Fo
 
 **Use other fonts only after they are installed on the server.** The Cover Builder's font list also offers Arial, Courier New, Garamond, Georgia, Helvetica, Times New Roman, and Verdana. Many computers include these, but the standard publishing server does not. When a font is missing, the server substitutes another one, which changes the look and can change line widths enough that text no longer fits its container. Choosing a weight or italic that a cover font lacks has the same effect. If a design needs another font, ask the server administrator to install it first (the Administrators Guide's Server Deployment Guide explains how, under "Adding a new cover font"), then check the published PDF.
 
-The typeface, color, size, weight, and style you set in Illustrator are read automatically, including bold and italic.
+The typeface, color, size, weight, style, and letter spacing you set in Illustrator are read automatically, including bold and italic. SVG text anchors preserve left, center, and right alignment. Without an anchor or a container, live text keeps its exported starting position; the Cover Builder does not infer center alignment from its position on the page.
 
 ## Colors and the Accent Color
 
 Covers started from a **Global Template** adapt to the publication's **Accent Color**:
 
-* Colored text and shapes in `hoakit-overlays` are matched to the accent palette. Text uses a darker accent shade.
-* Colored artwork throughout the design is also shifted to the accent color. This applies to colors set by the SVG's style classes, Illustrator's default.
+* Colored publication fields named Title, Subtitle, Date, or Byline, including numbered copies, are matched to a darker accent shade. Other live text keeps its designed color.
+* Colored shapes and other artwork throughout the design are also shifted to the accent color. This applies to colors set by the SVG's style classes, Illustrator's default. Fixed live lettering keeps its original fill even when it shares a style class with a shape.
 * **Black, white, and grays are never changed.** Use them for anything that must keep its exact color.
 * **Your own colors are kept.** Covers saved with a publication, and templates in My Templates, reopen exactly as saved; changing the Accent Color does not recolor them. Set colors with the swatches or a hex value, then save.
 

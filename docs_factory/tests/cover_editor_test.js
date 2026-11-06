@@ -380,6 +380,123 @@ assert.equal(cssRules.st11.fill, 'url(data:image/png;base64,AAA=)', 'values cont
 assert.ok(!('@font-face' in cssRules), '@-rules are ignored');
 console.log('PASS Illustrator grouped CSS class rules');
 
+{
+    const editor = new Editor();
+    const tree = { innerHTML: '' };
+    let listed = [];
+    editor.element = () => tree;
+    const listContext = vm.createContext({
+        publicationCoverEditor: editor,
+        normalizeCoverElements: normalize,
+        buildCoverElementTree: elements => { listed = elements.map(el => el.id); return []; },
+        syncCoverElementControls() {},
+        updateAspectLockUI() {},
+        applyCoverElementListCollapseState() {},
+        updateAddElementAvailability() {}
+    });
+    vm.runInContext(actionFunction('renderCoverElementList'), listContext);
+    for (const source of ['shared', 'author', 'user']) {
+        editor.templateSource = source;
+        editor.state.elements = [
+            { id: 'title', type: 'text', z: 0 },
+            { id: 'Base_1', type: 'shape', z: 1 },
+            { id: 'HOA-operations', type: 'text', z: 2 },
+            { id: 'photo_user', type: 'image', z: -1, isBackgroundProxy: true }
+        ];
+        for (let render = 0; render < 2; render++) {
+            listContext.renderCoverElementList();
+            assert.deepEqual([...listed], ['HOA-operations', 'Base_1', 'title', 'photo_user'],
+                `${source} list follows paint order instead of prioritizing named fields`);
+            assert.deepEqual(editor.state.elements.map(el => el.z), [0, 1, 2, -1],
+                `${source} list rendering never mutates imported layers`);
+        }
+    }
+    console.log('PASS element lists preserve stacking order in shared, author, and user templates');
+}
+
+{
+    const editor = new Editor();
+    editor.templateSource = 'shared';
+    const palette = { accent: '#448026', 'accent-dark': '#254716', 'accent-light': '#88bb66' };
+    const paletteContext = vm.createContext({
+        publicationCoverEditor: editor,
+        ACCENT_DEFAULT: palette.accent,
+        getElementValue: () => palette.accent,
+        buildAccentPalette: () => palette
+    });
+    vm.runInContext(publishFunction('hexToRgb'), paletteContext);
+    for (const name of ['coverFieldKey', 'isCoverPublicationText', 'coverPlaceholderMatch', 'normalizeHexColor',
+        'colorBrightness', 'isNeutralHex', 'closestPaletteByBrightness', 'coverAdaptsToAccent',
+        'maybeApplyAccentPaletteToElements', 'parseSvgClassRules', 'preserveFixedCoverTextFills']) {
+        vm.runInContext(actionFunction(name), paletteContext);
+    }
+    const fields = [
+        { id: 'Title' }, { id: 'Subtitle-1' }, { displayId: 'DATE_2', id: 'text_1' },
+        { field: 'byline', id: 'text_2' }
+    ];
+    const fixed = [
+        { id: 'Base-lettering', text: 'DIRECTOR’S BINDER' },
+        { id: 'HOA-operations' }, { id: 'text_3', text: 'Subtitle' },
+        { id: 'Title-decoration' }, { id: 'Subtitle-container' }
+    ];
+    const makeElements = () => [
+        ...fields.map(el => ({ ...el, type: 'text', color: '#005d9c' })),
+        ...fixed.map(el => ({ ...el, type: 'text', color: '#005d9c' })),
+        { id: 'neutral', type: 'text', field: 'title', color: '#808080' },
+        { id: 'already-accent', type: 'text', field: 'subtitle', color: palette['accent-light'] },
+        { id: 'base', type: 'shape', color: '#005d9c', stroke: '#005d9c' }
+    ];
+    editor.state.elements = makeElements();
+    paletteContext.maybeApplyAccentPaletteToElements();
+    assert.ok(editor.state.elements.slice(0, fields.length).every(el => el.color === palette['accent-dark']),
+        'only recognized publication fields, including numbered and saved fields, receive the dark accent');
+    assert.ok(editor.state.elements.slice(fields.length, fields.length + fixed.length).every(el => el.color === '#005d9c'),
+        'fixed and unnamed text retain their original colors regardless of their wording');
+    assert.equal(editor.state.elements.at(-3).color, '#808080', 'neutral publication fields remain neutral');
+    assert.equal(editor.state.elements.at(-2).color, palette['accent-light'], 'existing palette colors are retained');
+    assert.notEqual(editor.state.elements.at(-1).color, '#005d9c', 'shapes still adapt to the palette');
+    assert.equal(editor.colorsAdjusted, true);
+    for (const source of ['author', 'user']) {
+        editor.templateSource = source;
+        editor.colorsAdjusted = false;
+        editor.state.elements = makeElements();
+        const before = JSON.stringify(editor.state.elements);
+        paletteContext.maybeApplyAccentPaletteToElements();
+        assert.equal(JSON.stringify(editor.state.elements), before, `${source} cover colors remain unchanged`);
+        assert.equal(editor.colorsAdjusted, false);
+    }
+    const node = (attrs = {}, parentNode = null, textContent = '', spans = [], grouped = false) => ({
+        parentNode, textContent,
+        getAttribute: name => attrs[name] ?? null,
+        setAttribute: (name, value) => { attrs[name] = value; },
+        querySelectorAll: () => spans,
+        closest: () => grouped ? parentNode : null
+    });
+    const parent = node({ class: 'shared' });
+    const inherited = node({}, parent);
+    const span = node({ class: 'highlight' }, inherited);
+    inherited.querySelectorAll = () => [span];
+    const decorative = node({ id: 'Base-lettering', class: 'shared' });
+    const explicit = node({ class: 'shared', style: 'font-size:20px;fill:#abcdef' });
+    const named = node({ id: 'Subtitle-2', class: 'shared' });
+    const groupedField = node({ class: 'shared' }, parent, 'Title', [], true);
+    const groupDecoration = node({ class: 'shared' }, parent, 'DIRECTOR’S BINDER', [], true);
+    const doc = { querySelectorAll: selector => selector === 'style' ?
+        [{ textContent: '.shared { fill:#005d9c; } .highlight { fill:#ff9900; }' }] :
+        [inherited, decorative, explicit, named, groupedField, groupDecoration] };
+    paletteContext.preserveFixedCoverTextFills(doc);
+    assert.match(inherited.getAttribute('style'), /fill:#005d9c$/, 'fixed text preserves inherited class fill');
+    assert.match(span.getAttribute('style'), /fill:#ff9900$/, 'tspans preserve their own fill');
+    assert.match(decorative.getAttribute('style'), /fill:#005d9c$/, 'fixed text sharing a shape class is protected');
+    assert.match(explicit.getAttribute('style'), /fill:#abcdef$/, 'inline fill overrides class fill');
+    assert.equal(named.getAttribute('style'), null, 'named publication fields remain eligible for SVG hue remapping');
+    assert.equal(groupedField.getAttribute('style'), null, 'legacy group placeholders remain eligible');
+    assert.match(groupDecoration.getAttribute('style'), /fill:#005d9c$/, 'fixed group lettering is protected');
+    assert.ok(actionFunction('loadCoverTemplateBackground').includes('preserveFixedCoverTextFills(doc)'),
+        'fixed text protection is wired into background SVG style remapping');
+    console.log('PASS publication-field-only palette mapping and fixed SVG text fill preservation');
+}
+
 // Cover output layout: each design saves itself; one Download Cover PDF below both.
 {
     const template = publishing.slice(publishing.indexOf('function createPublicationPropertiesModalContent'),
