@@ -424,77 +424,59 @@ console.log('PASS Illustrator grouped CSS class rules');
         getElementValue: () => palette.accent,
         buildAccentPalette: () => palette
     });
-    vm.runInContext(publishFunction('hexToRgb'), paletteContext);
-    for (const name of ['coverFieldKey', 'isCoverPublicationText', 'coverPlaceholderMatch', 'normalizeHexColor',
-        'colorBrightness', 'isNeutralHex', 'closestPaletteByBrightness', 'coverAdaptsToAccent',
-        'maybeApplyAccentPaletteToElements', 'parseSvgClassRules', 'preserveFixedCoverTextFills']) {
+    for (const name of ['cleanCoverArtworkName', 'parseCoverColorName', 'coverFieldKey', 'coverColorRuleValue', 'coverColorPalette',
+        'applyCoverElementColorRules', 'setCoverElementColorRule', 'maybeApplyAccentPaletteToElements']) {
         vm.runInContext(actionFunction(name), paletteContext);
     }
-    const fields = [
-        { id: 'Title' }, { id: 'Subtitle-1' }, { displayId: 'DATE_2', id: 'text_1' },
-        { field: 'byline', id: 'text_2' }
-    ];
-    const fixed = [
-        { id: 'Base-lettering', text: 'DIRECTOR’S BINDER' },
-        { id: 'HOA-operations' }, { id: 'text_3', text: 'Subtitle' },
-        { id: 'Title-decoration' }, { id: 'Subtitle-container' }
-    ];
     const makeElements = () => [
-        ...fields.map(el => ({ ...el, type: 'text', color: '#005d9c' })),
-        ...fixed.map(el => ({ ...el, type: 'text', color: '#005d9c' })),
-        { id: 'neutral', type: 'text', field: 'title', color: '#808080' },
-        { id: 'already-accent', type: 'text', field: 'subtitle', color: palette['accent-light'] },
-        { id: 'base', type: 'shape', color: '#005d9c', stroke: '#005d9c' }
+        { id: 'Title', type: 'text', color: '#005d9c' },
+        { id: 'Base_1', type: 'shape', color: '#005d9c', stroke: '#333333' },
+        { id: 'Title-2-accent-dark', type: 'text', color: '#ffffff' },
+        { id: 'Base-fill-accent-stroke-hex-44813d', type: 'shape', color: '#005d9c', stroke: '#333333' },
+        { id: 'Line-accent-light', type: 'shape', color: 'none', stroke: '#111111' },
+        { id: 'fixed-hex-abcdef', type: 'text', color: '#123456' }
     ];
-    editor.state.elements = makeElements();
-    paletteContext.maybeApplyAccentPaletteToElements();
-    assert.ok(editor.state.elements.slice(0, fields.length).every(el => el.color === palette['accent-dark']),
-        'only recognized publication fields, including numbered and saved fields, receive the dark accent');
-    assert.ok(editor.state.elements.slice(fields.length, fields.length + fixed.length).every(el => el.color === '#005d9c'),
-        'fixed and unnamed text retain their original colors regardless of their wording');
-    assert.equal(editor.state.elements.at(-3).color, '#808080', 'neutral publication fields remain neutral');
-    assert.equal(editor.state.elements.at(-2).color, palette['accent-light'], 'existing palette colors are retained');
-    assert.notEqual(editor.state.elements.at(-1).color, '#005d9c', 'shapes still adapt to the palette');
-    assert.equal(editor.colorsAdjusted, true);
-    for (const source of ['author', 'user']) {
+    for (const source of ['shared', 'author', 'user']) {
         editor.templateSource = source;
-        editor.colorsAdjusted = false;
         editor.state.elements = makeElements();
-        const before = JSON.stringify(editor.state.elements);
         paletteContext.maybeApplyAccentPaletteToElements();
-        assert.equal(JSON.stringify(editor.state.elements), before, `${source} cover colors remain unchanged`);
-        assert.equal(editor.colorsAdjusted, false);
+        const [title, base, tagged, split, line, fixed] = editor.state.elements;
+        assert.equal(title.color, '#005d9c', 'untagged publication fields keep their colors');
+        assert.equal(base.color, '#005d9c', 'untagged shapes keep their colors');
+        assert.equal(tagged.color, palette['accent-dark'], `${source} tagged white text follows the palette`);
+        assert.equal(split.color, palette.accent);
+        assert.equal(split.stroke, '#44813d');
+        assert.equal(line.color, 'none', 'shorthand never creates an absent fill');
+        assert.equal(line.stroke, palette['accent-light']);
+        assert.equal(fixed.color, '#abcdef');
     }
-    const node = (attrs = {}, parentNode = null, textContent = '', spans = [], grouped = false) => ({
-        parentNode, textContent,
-        getAttribute: name => attrs[name] ?? null,
-        setAttribute: (name, value) => { attrs[name] = value; },
-        querySelectorAll: () => spans,
-        closest: () => grouped ? parentNode : null
-    });
-    const parent = node({ class: 'shared' });
-    const inherited = node({}, parent);
-    const span = node({ class: 'highlight' }, inherited);
-    inherited.querySelectorAll = () => [span];
-    const decorative = node({ id: 'Base-lettering', class: 'shared' });
-    const explicit = node({ class: 'shared', style: 'font-size:20px;fill:#abcdef' });
-    const named = node({ id: 'Subtitle-2', class: 'shared' });
-    const groupedField = node({ class: 'shared' }, parent, 'Title', [], true);
-    const groupDecoration = node({ class: 'shared' }, parent, 'DIRECTOR’S BINDER', [], true);
-    const doc = { querySelectorAll: selector => selector === 'style' ?
-        [{ textContent: '.shared { fill:#005d9c; } .highlight { fill:#ff9900; }' }] :
-        [inherited, decorative, explicit, named, groupedField, groupDecoration] };
-    paletteContext.preserveFixedCoverTextFills(doc);
-    assert.match(inherited.getAttribute('style'), /fill:#005d9c$/, 'fixed text preserves inherited class fill');
-    assert.match(span.getAttribute('style'), /fill:#ff9900$/, 'tspans preserve their own fill');
-    assert.match(decorative.getAttribute('style'), /fill:#005d9c$/, 'fixed text sharing a shape class is protected');
-    assert.match(explicit.getAttribute('style'), /fill:#abcdef$/, 'inline fill overrides class fill');
-    assert.equal(named.getAttribute('style'), null, 'named publication fields remain eligible for SVG hue remapping');
-    assert.equal(groupedField.getAttribute('style'), null, 'legacy group placeholders remain eligible');
-    assert.match(groupDecoration.getAttribute('style'), /fill:#005d9c$/, 'fixed group lettering is protected');
-    assert.ok(actionFunction('loadCoverTemplateBackground').includes('preserveFixedCoverTextFills(doc)'),
-        'fixed text protection is wired into background SVG style remapping');
-    console.log('PASS publication-field-only palette mapping and fixed SVG text fill preservation');
+    const el = { id: 'stable-id', displayId: 'Title-2-accent-dark', type: 'shape', color: '#333333', stroke: '#333333' };
+    paletteContext.setCoverElementColorRule(el, 'fill', 'hex-44813d');
+    assert.equal(el.displayId, 'Title-2-fill-hex-44813d-stroke-accent-dark');
+    paletteContext.setCoverElementColorRule(el, 'stroke', 'hex-44813d');
+    assert.equal(el.displayId, 'Title-2-hex-44813d', 'matching paint instructions collapse to shorthand');
+    paletteContext.setCoverElementColorRule(el, 'fill', 'accent-light');
+    assert.equal(el.displayId, 'Title-2-fill-accent-light-stroke-hex-44813d');
+    assert.equal(el.id, 'stable-id', 'UI identity remains stable during color edits');
+    const text = { id: 'title', displayId: 'Title-accent-dark', type: 'text', color: '#005d9c', stroke: 'none' };
+    paletteContext.setCoverElementColorRule(text, 'fill', 'hex-005d9c');
+    assert.equal(text.displayId, 'Title-hex-005d9c', 'fill-only text does not retain an unused stroke rule');
+    const line = { id: 'line', type: 'shape', color: 'none', stroke: '#333333' };
+    paletteContext.setCoverElementColorRule(line, 'stroke', 'accent-dark');
+    assert.equal(line.displayId, 'line-accent-dark', 'stroke-only geometry needs no unused fill rule');
+    assert.equal(paletteContext.coverFieldKey(el.displayId), 'title', 'suffixes do not break numbered fields');
+    assert.equal(paletteContext.parseCoverColorName('Subtitle-1-container-accent-dark').base, 'Subtitle-1-container');
+    assert.equal(paletteContext.parseCoverColorName('Porch-light').base, 'Porch-light', 'ordinary words are not color instructions');
+    assert.equal(paletteContext.parseCoverColorName('Panel-hex-xyzxyz').base, 'Panel-hex-xyzxyz');
+    for (const name of ['Title-accent_x200B_', 'Subtitle-accent_x200B_', 'Base_1-accent_x200B_', 'Base_2-accent_x200B_']) {
+        assert.equal(paletteContext.parseCoverColorName(name).rules.fill, 'accent');
+        assert.equal(paletteContext.parseCoverColorName(name).rules.stroke, 'accent');
+    }
+    assert.equal(paletteContext.coverFieldKey('Title-accent_x200B_'), 'title');
+    assert.equal(paletteContext.coverFieldKey('Subtitle-accent\u200b'), 'subtitle');
+    assert.equal(paletteContext.parseCoverColorName('Panel-accent_x200B_-dark').rules.fill, 'accent-dark');
+    assert.throws(() => paletteContext.coverColorRuleValue('accent-missing', palette), /Unknown cover palette shade/);
+    console.log('PASS explicit palette and hex instructions, reversible names, fields, and all template levels');
 }
 
 // Cover output layout: each design saves itself; one Download Cover PDF below both.
@@ -545,25 +527,29 @@ vm.runInContext(`saveCoverDesign(publicationCoverEditor); saveCoverDesign(public
     saveCoverDesignAsTemplate(publicationCoverEditor); saveCoverDesignAsTemplate(publicationCoverBackEditor);`, routing);
 assert.deepEqual(routing.calls.filter(call => !call.startsWith('refresh')), ['front save', 'back save', 'front template', 'back template'],
     'each design\'s buttons save that design');
-setImmediate(() => assert.deepEqual(routing.calls.filter(call => call.startsWith('refresh')), ['refresh front', 'refresh back'],
-    'each design\'s Save button is refreshed after saving'));
+setImmediate(() => assert.deepEqual(routing.calls.filter(call => call.startsWith('refresh')), ['refresh front', 'refresh back', 'refresh front', 'refresh back'],
+    'both save actions refresh the originating design buttons'));
 
 {
     // Save is enabled only for an edit or a design not yet saved with the publication.
     const buttons = vm.createContext({ URL, window: { location: { origin: 'https://proaccess:8890' } } });
+    buttons.resolveCoverBackAssetUrl = asset => asset;
     vm.runInContext(publishFunction('coverFileNameFromUrl'), buttons);
     vm.runInContext(publishFunction('updateCoverSaveButton'), buttons);
     const makeEditor = (id, state, currentTemplate) => {
         const button = { title: 'Save this design', dataset: {}, disabled: false };
         const templateButton = { title: 'Save as a template', dataset: {}, disabled: false };
         return { id, button, templateButton, root: {}, currentTemplate, state,
+            savedDesigns: { document: null, template: null },
+            designSignature: () => JSON.stringify([state.elements || [], currentTemplate, state.dirty]),
             element: name => name === 'coverSaveDesignButton' ? button : name === 'coverSaveTemplateButton' ? templateButton : null };
     };
     const front = makeEditor('front', { background: {}, dirty: false, savedSvgUrl: 'cover/front.svg' }, 'cover/front.svg');
     const back = makeEditor('back', { background: {}, dirty: false }, 'https://x/cover_templates/Binder%20spine%20back.svg');
     buttons.publicationCoverEditor = front;
     buttons.publicationCoverBackEditor = back;
-    buttons.fullYamlObjectForModal = { cover_pages: [{ id: 'back', template: 'https://y/Binder%20spine%20back.svg', output_svg: 'cover/cover-back-1.svg' }] };
+    buttons.fullYamlObjectForModal = { cover: { output_svg: 'cover/front.svg' }, cover_template: 'cover/front.svg',
+        cover_pages: [{ id: 'back', template: 'https://x/cover_templates/Binder%20spine%20back.svg', output_svg: 'cover/cover-back-1.svg' }] };
     const state = editor => (buttons.updateCoverSaveButton(editor), editor.button.disabled ? 'disabled' : 'enabled');
     assert.equal(state(front), 'disabled', 'an unchanged saved front cannot be saved again');
     assert.match(front.button.title, /No changes/, 'a disabled Save explains why');
@@ -573,12 +559,15 @@ setImmediate(() => assert.deepEqual(routing.calls.filter(call => call.startsWith
     assert.equal(front.button.title, 'Save this design', 'the original tooltip returns when Save is enabled');
     front.state.dirty = false;
     front.state.savedSvgUrl = '';
+    front.savedDesigns.document = null;
+    buttons.fullYamlObjectForModal.cover.output_svg = '';
     assert.equal(state(front), 'enabled', 'a newly selected front template can be saved');
     assert.equal(state(back), 'disabled', 'an unchanged saved back cannot be saved again');
     back.state.savedOutputsMissing = true;
     assert.equal(state(back), 'enabled', 'a back whose saved files are missing can be saved again to recreate them');
     back.state.savedOutputsMissing = false;
     back.currentTemplate = 'https://x/cover_templates/Other%20back.svg';
+    back.savedDesigns.document = null;
     assert.equal(state(back), 'enabled', 'a newly selected back template can be saved');
     back.currentTemplate = 'https://x/cover_templates/Binder%20spine%20back.svg';
     back.state.dirty = true;
@@ -597,8 +586,130 @@ setImmediate(() => assert.deepEqual(routing.calls.filter(call => call.startsWith
     console.log('PASS Save buttons are enabled only when a design has something to save');
 }
 
+{
+    const buttons = vm.createContext({});
+    vm.runInContext(publishFunction('updateCoverSaveButton'), buttons);
+    const editor = new Editor();
+    const save = { dataset: {}, title: 'Save' };
+    const template = { dataset: {}, title: 'Save as Template' };
+    editor.root = {};
+    editor.element = name => name === 'coverSaveDesignButton' ? save : template;
+    editor.currentTemplate = 'global.svg';
+    editor.state.background = {};
+    editor.state.elements = [{ id: 'Title', text: 'Original' }];
+    buttons.publicationCoverEditor = editor;
+    buttons.publicationCoverBackEditor = {};
+    buttons.fullYamlObjectForModal = {};
+    const refresh = () => buttons.updateCoverSaveButton(editor);
+    refresh();
+    assert.ok(!save.disabled && !template.disabled, 'a newly loaded design can be saved to either destination');
+    editor.markDesignSaved('template');
+    refresh();
+    assert.ok(!save.disabled && template.disabled, 'Save as Template disables only its own button');
+    editor.markDesignSaved('document');
+    refresh();
+    assert.ok(save.disabled && template.disabled, 'both buttons disable after saving to both destinations');
+    editor.state.elements[0].text = 'Changed';
+    editor.state.dirty = true;
+    refresh();
+    assert.ok(!save.disabled && !template.disabled, 'an edit re-enables both destinations');
+    editor.markDesignSaved('document');
+    refresh();
+    assert.ok(save.disabled && !template.disabled, 'document Save leaves the edited reusable template unsaved');
+    editor.state.elements[0].text = 'Original';
+    refresh();
+    assert.ok(!save.disabled && template.disabled, 'undo compares each destination to its own saved design');
+    const pending = editor.designSignature();
+    editor.state.elements[0].text = 'Edited while saving';
+    editor.markDesignSaved('template', pending);
+    refresh();
+    assert.ok(!save.disabled && !template.disabled, 'edits made during a template request remain unsaved');
+    editor.reset();
+    assert.equal(editor.savedDesigns.document, null);
+    assert.equal(editor.savedDesigns.template, null);
+    console.log('PASS independent document/template saves, changes, undo, pending edits, and reset');
+}
+
+{
+    const editor = new Editor();
+    editor.state.elements = [{ id: 'panel', type: 'shape', width: 100, height: 50 }];
+    editor.markDesignSaved('document');
+    const before = editor.designSignature();
+    editor.state.elements[0].baseWidth = 100;
+    editor.state.elements[0].baseHeight = 50;
+    editor.state.elements[0].rotation = 0;
+    editor.state.elements[0].scale = 1;
+    assert.equal(editor.designSignature(), before, 'lazy geometry defaults do not create unsaved changes');
+    editor.state.elements[0].rotation = 10;
+    assert.notEqual(editor.designSignature(), before, 'actual rotation still requires saving');
+    editor.state.elements[0].rotation = 0;
+    editor.state.elements[0].width = 120;
+    editor.state.elements[0].scale = 1.2;
+    assert.notEqual(editor.designSignature(), before, 'actual resizing still requires saving');
+    assert.ok(publishFunction('loadCoverBackDesign').includes("editor.markDesignSaved('document')"),
+        'reopened back establishes its baseline after loading its saved elements and history');
+    console.log('PASS unchanged lazy geometry, real rotation/resizing, and completed back-load baseline');
+}
+
+async function testTemplateSaveDestinations() {
+    for (const side of ['front', 'back']) {
+        for (const succeeds of [true, false]) {
+            const front = new Editor(), back = new Editor();
+            const editor = side === 'front' ? front : back;
+            editor.currentTemplate = 'global.svg';
+            editor.state.background = { dataUrl: 'artwork', sourceUrl: 'global.svg' };
+            editor.state.elements = [{ id: 'Title', text: 'Changed' }];
+            editor.state.dirty = true;
+            editor.state.savedSvgUrl = 'document.svg';
+            editor.savedDesigns.document = 'previous design';
+            editor.actions = { applyCoverTextFromDialog: async () => {},
+                buildMergedSvg: async () => '<svg/>' };
+            const errors = [];
+            const scope = vm.createContext({
+                publicationCoverEditor: front, publicationCoverBackEditor: back,
+                window: {}, console: { error: (...args) => errors.push(args) },
+                fullYamlObjectForModal: { cover: { output_svg: 'document.svg' } },
+                updateBylinePermissionVisibility() {}, setCoverComposeSpinner() {},
+                parseCoverTemplateLocation: () => ({ source: 'shared', name: 'global.svg' }),
+                normalizeCoverElements: elements => elements,
+                applyCoverTextFromDialog: async () => {}, maybeApplyAccentPaletteToElements: async () => {},
+                buildMergedSvg: async () => '<svg/>', sanitizeMergedSvgString: svg => svg,
+                coverFileNameFromUrl: () => 'global.svg', ensureSvgExtension: name => name,
+                promptCoverSaveName: async () => ({ name: 'reusable.svg' }),
+                persistCoverSvgIfNeeded: async () => {
+                    if (!succeeds) throw Error('test failure');
+                    return { url: 'author/reusable.svg', path: 'author/reusable.svg' };
+                },
+                withCoverSpinner: async (_editor, work) => work(),
+                getCoverRuntimeContext: () => ({ assnId: '1' }), COVER_SAVE_SVG_API: '/save',
+                fetch: async () => ({ ok: succeeds, status: succeeds ? 200 : 500,
+                    json: async () => ({ success: succeeds, error: 'test failure' }) }),
+                updateCoverTemplateStatusLabel() {}, showAlert() {}
+            });
+            for (const name of ['saveCoverAsTemplate', 'saveCoverBackAsTemplate']) {
+                const fn = publishFunction(name);
+                vm.runInContext(`async ${fn}`, scope);
+            }
+            await (side === 'front' ? scope.saveCoverAsTemplate() : scope.saveCoverBackAsTemplate());
+            assert.equal(editor.savedDesigns.template, succeeds ? editor.designSignature() : null,
+                `${side} template save records its baseline only on success`);
+            assert.equal(editor.savedDesigns.document, 'previous design', `${side} template save leaves the document baseline alone`);
+            assert.equal(editor.state.savedSvgUrl, 'document.svg', `${side} template save does not masquerade as a document save`);
+            assert.equal(editor.state.dirty, true, `${side} template save does not clear document changes`);
+            assert.equal(errors.length, succeeds ? 0 : 1, `${side} template save errors are reported`);
+        }
+    }
+    console.log('PASS actual front/back template save success and failure paths preserve document save status');
+}
+testTemplateSaveDestinations().catch(error => {
+    console.error(error);
+    process.exitCode = 1;
+});
+
 (async () => {
     const downloads = vm.createContext({ URL, window: { location: { origin: 'https://proaccess:8890' } }, setTimeout });
+    downloads.resolveCoverBackAssetUrl = asset => asset?.startsWith('cover/') ?
+        'https://proaccess:8890/docs_factory/authorfiles/1/templates/Binder/' + asset : asset;
     vm.runInContext(publishFunction('coverFileNameFromUrl'), downloads);
     vm.runInContext(`async ${publishFunction('downloadCoverPdf')}`, downloads);
     vm.runInContext(`var COVER_PDF_DOWNLOAD_API = '/download'; var alerts = [], requests = [], backChecked = true;
@@ -611,7 +722,7 @@ setImmediate(() => assert.deepEqual(routing.calls.filter(call => call.startsWith
         var document = { getElementById: () => null };
         var fetch = async (url, init) => { requests.push(JSON.parse(init.body)); return { ok: false, json: async () => ({ error: 'stop' }) }; };
         var publicationCoverEditor = { currentTemplate: 'front.svg', state: { background: {}, dirty: false } };
-        var publicationCoverBackEditor = { currentTemplate: 'cover/back.svg', state: { background: {}, dirty: false } };
+        var publicationCoverBackEditor = { currentTemplate: 'https://proaccess:8890/docs_factory/authorfiles/1/templates/Binder/cover/back.svg', state: { background: {}, dirty: false } };
         var fullYamlObjectForModal = { cover: { output_pdf: 'https://proaccess:8890/docs_factory/authorfiles/1/templates/Binder/cover/Binder%20front.pdf' },
             cover_pages: [{ id: 'back', template: 'cover/back.svg', output_pdf: 'cover/cover-back-1.pdf' }] };`, downloads);
     await downloads.downloadCoverPdf();
@@ -619,6 +730,13 @@ setImmediate(() => assert.deepEqual(routing.calls.filter(call => call.startsWith
     assert.deepEqual(JSON.parse(JSON.stringify(downloads.requests[0])),
         { publication: 'Binder', front_pdf: 'Binder front.pdf', back_pdf: 'cover-back-1.pdf', assn_id: '' },
         'the saved front and back PDFs are requested by file name');
+    assert.equal(downloads.requests.length, 1, 'an unchanged reopened back resolves its relative saved template before checking');
+    vm.runInContext(`requests.length = 0; alerts.length = 0;
+        publicationCoverBackEditor.currentTemplate = 'https://proaccess:8890/docs_factory/authorfiles/1/templates/Other/cover/back.svg';`, downloads);
+    await downloads.downloadCoverPdf();
+    assert.equal(downloads.requests.length, 0, 'same-named artwork in another folder does not count as the saved back');
+    vm.runInContext(`publicationCoverBackEditor.currentTemplate = resolveCoverBackAssetUrl('cover/back.svg');
+        requests.length = 0; alerts.length = 0;`, downloads);
     vm.runInContext('backChecked = false; requests.length = 0; alerts.length = 0;', downloads);
     await downloads.downloadCoverPdf();
     assert.equal(downloads.requests[0].back_pdf, '', 'the back is left out when Include cover back is unchecked');
@@ -642,6 +760,9 @@ setImmediate(() => assert.deepEqual(routing.calls.filter(call => call.startsWith
     process.exitCode = 1;
 });
 
+context.ACCENT_DEFAULT = '#448026';
+context.getElementValue = () => '';
+context.buildAccentPalette = () => ({ accent: '#448026', 'accent-dark': '#254716' });
 vm.runInContext(actionSource, context);
 const front = new Editor();
 const back = new Editor();
@@ -830,6 +951,7 @@ console.log('PASS independent action closures, DOM ownership, zoom, history, asp
         }),
         parseCoverTemplateLocation: () => ({ source: 'author' }),
         extractOverlayElements: () => [],
+        findCoverPhotoNode: () => null,
         normalizeCoverElements: elements => elements,
         renderCoverElementList() {},
         updateAddElementAvailability() {},

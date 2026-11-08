@@ -1486,7 +1486,7 @@ if (!isset($_SESSION['homepage'])) { // If homepage not yet determined
 // ==============================
 
 // DOCUMENT THEME COLOR DEFINITIONS
-$accent_darkest_brightness = 0.3; // Darkest brightness for accent colors
+/* $accent_darkest_brightness = 0.3; // Darkest brightness for accent colors
 $accent_darker_brightness = 0.5; // Darker brightness for accent colors
 $accent_dark_brightness = 0.7;   // Dark brightness for accent colors
 $accent_medium_brightness = 0.8;  // Base brightness for accent colors
@@ -1500,6 +1500,22 @@ $accent_dark_saturation = 0.7;   // Dark saturation for accent colors
 $accent_medium_saturation = 0.7;  // Base saturation for accent colors
 $accent_light_saturation = 0.5;  // Light saturation for accent colors
 $accent_lighter_saturation = 0.2; // Lighter saturation for accent colors
+$accent_lightest_saturation = 0.1; // Lightest saturation for accent colors
+ */
+$accent_darkest_brightness = 0.3; // Darkest brightness for accent colors
+$accent_darker_brightness = 0.45; // Darker brightness for accent colors
+$accent_dark_brightness = 0.6;   // Dark brightness for accent colors
+$accent_medium_brightness = 0.7;  // Base brightness for accent colors
+$accent_light_brightness = 0.85;  // Light brightness for accent colors
+$accent_lighter_brightness = 0.95; // Lighter brightness for accent
+$accent_lightest_brightness = 1; // Lightest brightness for accent colors
+
+$accent_darkest_brightness_dev = 0.2; // Darkest brightness for dev accent colors
+$accent_darker_saturation = 0.7; // Darker brightness for accent colors
+$accent_dark_saturation = 0.7;   // Dark saturation for accent colors
+$accent_medium_saturation = 0.7;  // Base saturation for accent colors
+$accent_light_saturation = 0.4;  // Light saturation for accent colors
+$accent_lighter_saturation = 0.15; // Lighter saturation for accent colors
 $accent_lightest_saturation = 0.1; // Lightest saturation for accent colors
 
 // SCREEN THEME COLORS

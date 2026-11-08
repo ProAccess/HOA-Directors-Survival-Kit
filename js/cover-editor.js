@@ -138,6 +138,7 @@
             this.colorsAdjusted = false;
             this.hueAdjusted = false;
             this.originalSvgText = '';
+            this.savedDesigns = { document: null, template: null };
             this.drag = {
                 active: false, id: null, mode: 'move', startX: 0, startY: 0,
                 origX: 0, origY: 0, origW: 0, origH: 0, moved: false
@@ -158,6 +159,30 @@
             } catch (error) {
                 global.console?.warn('Cover editor dirty listener failed', error);
             }
+
+        }
+
+        designSignature() {
+            const elements = (this.state.elements || []).map(element => {
+                const el = { ...element };
+                if (!Number.isFinite(el.baseWidth) || el.baseWidth <= 0) el.baseWidth = Number(el.width) || 1;
+                if (!Number.isFinite(el.baseHeight) || el.baseHeight <= 0) el.baseHeight = Number(el.height) || 1;
+                if (!Number.isFinite(el.rotation)) el.rotation = 0;
+                if (!Number.isFinite(el.scale) || el.scale <= 0) el.scale = (Number(el.width) || el.baseWidth) / el.baseWidth;
+                return Object.fromEntries(Object.entries(el).sort(([a], [b]) => a.localeCompare(b)));
+            });
+            return JSON.stringify({
+                elements,
+                artwork: this.originalSvgText || this.state.background?.dataUrl || '',
+                omitByline: !!this.state.authorOmitBylinePermission
+            });
+        }
+
+        markDesignSaved(destination, signature = this.designSignature()) {
+            if (!Object.hasOwn(this.savedDesigns, destination)) throw new Error('Unknown cover save destination.');
+            this.savedDesigns[destination] = signature;
+            if (destination === 'document') this.state.dirty = this.designSignature() !== signature;
+            this.notifyStateChanged();
         }
 
         cancelAccentUpdate() {

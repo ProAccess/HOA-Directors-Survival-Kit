@@ -1017,7 +1017,6 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
 
     // Load configuration from PHP
     const {
-        applyAccentHueRemapToStyledElements,
         scheduleAccentCoverReapply,
         applyAccentToActiveCover,
         updateCoverTemplatePreview,
@@ -1051,6 +1050,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         clearCoverSelection,
         handleCoverBackgroundClick,
         loadCoverTemplateBackground,
+        renderCoverTemplateCardPreview,
         renderCoverHandles,
         renderCoverHandlesAtOrigin,
         renderCoverElementSvg,
@@ -10074,14 +10074,14 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                     }
                 });
 
-                // Refresh color swatches on accent change; recolored covers (shared templates only) need saving again.
+                // Explicit palette instructions remain adaptive at every template storage level.
                 const accentInput = document.getElementById('modal_accentColor');
                 if (accentInput) {
                     accentInput.addEventListener('input', () => {
                         renderCoverColorSwatches();
                         publicationCoverBackEditor.actions.renderCoverColorSwatches();
                         for (const editor of [publicationCoverEditor, publicationCoverBackEditor]) {
-                            if (editor.state.background && !['user', 'author'].includes(editor.templateSource)) editor.state.dirty = true;
+                            if (editor.state.background) editor.state.dirty = true;
                         }
                     });
                 }
@@ -10623,6 +10623,8 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
 
     function filterElementsAgainstBackground(elements, bgDoc) {
         if (!Array.isArray(elements)) return [];
+        // Explicit overlay children are editable artwork, not legacy background-photo duplicates.
+        if (bgDoc?.querySelector('#hoakit-overlays')) return elements;
         const COVER_MERGE_DEBUG = (window?.HOA_CONFIG?.debug || window?.COVER_MERGE_DEBUG) ? true : false;
         const protectedIds = (() => {
             try {
@@ -11667,6 +11669,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         editor.actions.resetCoverHistory();
         editor.actions.pushCoverHistory();
         editor.state.dirty = false;
+        if (page.output_svg && page.output_pdf) editor.markDesignSaved('document');
         status.textContent = 'Back design loaded. Use Save Publication Properties to keep your changes.';
         updateCoverBackStatusLabel(page.template);
     }
@@ -12461,7 +12464,13 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             return;
         }
         // A refresh (e.g., after a delete) keeps the current cards until the new list arrives, so nothing jumps.
-        if (!options.refresh) container.innerHTML = '<div style="padding:8px;">Loading cover templates...</div>';
+        if (!options.refresh) container.innerHTML = '';
+        const loading = document.createElement('div');
+        loading.setAttribute('role', 'status');
+        loading.style.cssText = 'display:flex; align-items:center; gap:8px; padding:8px;';
+        loading.innerHTML = '<img src="<?php echo $url_path_kit_images; ?>processing.gif" alt="" width="27" height="27">Loading cover templates...';
+        container.prepend(loading);
+        container.setAttribute('aria-busy', 'true');
 
         try {
             const ctx = getCoverRuntimeContext();
@@ -12709,7 +12718,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                     <div style="position:relative; border:1px solid #ddd; border-radius:6px; padding:10px; background:#fafafa; display:flex; flex-direction:column; gap:8px; cursor:pointer;" data-url="${served}" data-preview="${preview || served}" data-name="${safeName}" data-source="${source}" data-path="${relPath}" onclick="selectCoverTemplateFromCard(this)">
                         <div style="font-weight:600; font-size:0.8em; color:#333;">${safeName}</div>
                         <div style="width:100%; height:320px; border:1px solid #ccc; border-radius:4px; overflow:hidden; background:#fff; display:flex; align-items:center; justify-content:center;">
-                            <object data="${preview || served}" type="${objType}" style="width:100%; height:100%; border:0; pointer-events:none;" aria-label="${safeName} preview"><div style="color:#888; text-align:center; padding:20px;">Preview not available</div></object>
+                            <div data-cover-card-preview style="width:100%; height:100%; pointer-events:none;" aria-label="${safeName} preview">Loading preview...</div>
                         </div>
                         <button type="button" class="btn btn-sm btn-danger" title="Delete this cover" style="position:absolute; right:8px; bottom:8px; padding:2px 8px; font-size:12px; line-height:1;"
                                 onclick="event.stopPropagation(); confirmDeleteCoverTemplate('${safeName.replace(/'/g, "\'")}', '${source}', '${relPath.replace(/'/g, "\'")}', HOACoverEditor.forElement(this), this)">
@@ -12758,7 +12767,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                             ${pagesLabel}
                             <div style="width:100%; height:320px; border:1px solid #ccc; border-radius:4px; overflow:hidden; background:#fff; display:flex; align-items:center; justify-content:center;">
                                 ${isSvg ?
-                                    `<object data="${previewObjectUrl}" type="image/svg+xml" style="width:100%; height:100%; border:0; pointer-events:none;" aria-label="${safeName} preview"><div style="color:#888; text-align:center; padding:20px;">Preview not available</div></object>` :
+                                    `<div data-cover-card-preview style="width:100%; height:100%; pointer-events:none;" aria-label="${safeName} preview">Loading preview...</div>` :
                                     `<object data="${previewObjectUrl}" type="application/pdf" style="width:100%; height:100%; border:0; pointer-events:none;" aria-label="${safeName} preview"><div style="color:#888; text-align:center; padding:20px;">Preview not available</div></object>`
                                 }
                             </div>
@@ -12794,6 +12803,9 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 <div>${sections || fallbackEmpty}</div>
             `;
 
+            container.querySelectorAll('[data-url]').forEach(card => {
+                owner.actions.renderCoverTemplateCardPreview(card);
+            });
 
             window.selectCoverTemplateFromCard = function(card) {
                 if (card.getAttribute('aria-disabled') === 'true') return;
@@ -12904,6 +12916,9 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                     ${owner === publicationCoverBackEditor ? 'Try selecting the back template again.' : 'Try uploading a cover SVG from the front-cover template browser.'}
                 </div>
             `;
+        } finally {
+            loading.remove();
+            container.removeAttribute('aria-busy');
         }
     }
 
@@ -14119,6 +14134,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         await maybeApplyAccentPaletteToElements();
 
         const mergedSvg = await buildMergedSvg(publicationCoverEditor.state.background, publicationCoverEditor.state.elements, true);
+        const savedDesignSignature = publicationCoverEditor.designSignature();
         if (window?.HOA_CONFIG?.debug) {
             console.debug('composeCoverNow mergedSvg head', mergedSvg ? mergedSvg.slice(0, 200) : null);
         }
@@ -14154,9 +14170,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             if (svgPersistResult && svgPersistResult.url) {
                 publicationCoverEditor.currentTemplate = svgPersistResult.url;
                 publicationCoverEditor.savedTemplate = svgPersistResult.url;
-                publicationCoverEditor.state.savedSvgUrl = svgPersistResult.url;
-                publicationCoverEditor.state.savedSvgPath = svgPersistResult.path;
-                publicationCoverEditor.state.dirty = false;
+                publicationCoverEditor.markDesignSaved('template', savedDesignSignature);
                 if (publicationCoverEditor.state.background) {
                     publicationCoverEditor.state.background.sourceUrl = svgPersistResult.url;
                 }
@@ -14221,6 +14235,9 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         const elements = publicationCoverEditor.state.elements && publicationCoverEditor.state.elements.length ? publicationCoverEditor.state.elements : buildCoverElementsFromDialog();
         publicationCoverEditor.state.elements = normalizeCoverElements(elements);
         const elementsSnapshot = JSON.parse(JSON.stringify(publicationCoverEditor.state.elements || []));
+        const hasBackgroundPhoto = elements.some(el => el.isBackgroundProxy) ||
+            Array.from(publicationCoverEditor.state.background.svgDoc?.querySelectorAll('image') || [])
+                .some(image => !image.closest('#hoakit-overlays'));
         // Work on a local copy of YAML data for persistence
         const yamlData = JSON.parse(JSON.stringify(fullYamlObjectForModal || {}));
         const lastSelection = getLastPublicationSelection();
@@ -14286,6 +14303,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
 
         // Normalize background photo to doc-local served URL and update proxies before compose
         const deriveDocLocalPhotoHref = () => {
+            if (!hasBackgroundPhoto) return '';
             const fromPath = publicationCoverEditor.state.photoLocalPath ? buildServedPhotoUrl(stripDocsFactoryPrefix(publicationCoverEditor.state.photoLocalPath)) : '';
             const fromHref = publicationCoverEditor.state.photoHref || '';
             return fromPath || fromHref || '';
@@ -14353,7 +14371,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         const outputName = `${chosenBase}.${exportExt}`;
 
         // Ensure background href is current (doc-local photo) before merging
-        if (publicationCoverEditor.state.photoHref || publicationCoverEditor.state.photoLocalPath) {
+        if (hasBackgroundPhoto && (publicationCoverEditor.state.photoHref || publicationCoverEditor.state.photoLocalPath)) {
             const hrefForBg = publicationCoverEditor.state.photoHref || buildServedPhotoUrl(publicationCoverEditor.state.photoLocalPath) || publicationCoverEditor.state.photoLocalPath;
             coverRebuildBackgroundSvg(hrefForBg, null, 'pre-compose-refresh');
             // Keep background imageAbsHref in sync so merged SVG uses doc-local
@@ -14368,6 +14386,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         // Build a merged SVG so server rasterization matches the on-screen preview
         const mergedSvgRaw = await buildMergedSvg(publicationCoverEditor.state.background, elementsNormalized, true);
         const mergedSvg = sanitizeMergedSvgString(mergedSvgRaw);
+        const templateMatchesSavedDesign = publicationCoverEditor.savedDesigns.template === publicationCoverEditor.designSignature();
         if (!mergedSvg) {
             setCoverComposeSpinner(false);
             showAlert && showAlert({
@@ -14409,8 +14428,8 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 publication: publicationName,
                 merged_svg: mergedSvg || null,
                 force_overwrite: composeOverwrite,
-                photo_path: normalizePossiblyEncodedPath(publicationCoverEditor.state.photoLocalPath || yamlPhotoPath || ''),
-                photo_href: normalizePossiblyEncodedPath(publicationCoverEditor.state.photoHref || yamlPhotoHref || '')
+                photo_path: hasBackgroundPhoto ? normalizePossiblyEncodedPath(publicationCoverEditor.state.photoLocalPath || yamlPhotoPath || '') : '',
+                photo_href: hasBackgroundPhoto ? normalizePossiblyEncodedPath(publicationCoverEditor.state.photoHref || yamlPhotoHref || '') : ''
             };
             if (window?.HOA_CONFIG?.debug) {
                 console.debug('compose payload', {
@@ -14530,6 +14549,15 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             rememberCoverAssetExistence(servedPng, true);
             rememberCoverAssetExistence(data.pdf || publicationCoverEditor.state.outputPdf, !!(data.pdf || publicationCoverEditor.state.outputPdf));
             rememberCoverAssetExistence(servedPdf || data.pdf, !!(servedPdf || data.pdf));
+            if (!hasBackgroundPhoto) {
+                for (const cover of [fullYamlObjectForModal.cover, yamlData.cover]) {
+                    for (const key of ['photo_href', 'photo_path', 'photo_local_path', 'photo_id']) delete cover[key];
+                }
+                publicationCoverEditor.state.photoHref = '';
+                publicationCoverEditor.state.photoLocalPath = '';
+                publicationCoverEditor.state.photoId = '';
+                publicationCoverEditor.state.photoFrame = null;
+            }
             if (data.photo_href) {
                 fullYamlObjectForModal.cover.photo_href = data.photo_href;
                 publicationCoverEditor.state.photoHref = data.photo_href;
@@ -14665,6 +14693,9 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             // The saved files now match the design; later edits mark it unsaved again.
             publicationCoverEditor.state.savedOutputsMissing = false;
             publicationCoverEditor.state.dirty = false;
+            publicationCoverEditor.markDesignSaved('document');
+            // Reloading the composed SVG changes serialization and asset URLs, not the saved template's design.
+            if (templateMatchesSavedDesign) publicationCoverEditor.markDesignSaved('template');
             updateCoverTemplateStatusLabel();
             updateCoverDownloadButtons();
             validateCoverDownloadSources();
@@ -14689,15 +14720,14 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         }
     }
 
-    // Save is available only when a design has something to save: an edit since it was loaded or saved, or a design
-    // (such as a newly selected template) that is not yet the one saved with this publication. Save as Template copies
-    // the design to My Templates, which is useful even when unchanged, so it needs only a loaded design.
+    // Document output and reusable templates have independent saved-design baselines.
     function updateCoverSaveButton(editor) {
         if (!editor?.root) return;
         const button = editor.element('coverSaveDesignButton');
         const templateButton = editor.element('coverSaveTemplateButton');
         const hasDesign = !!(editor.currentTemplate && editor.state.background && !editor.state.loadError);
         let needsSave = false;
+        const signature = editor.designSignature();
         if (hasDesign) {
             if (editor.state.savedOutputsMissing) {
                 // The saved files were found missing or out of date (for example, by Download Cover PDF).
@@ -14705,10 +14735,16 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             } else if (editor === publicationCoverBackEditor) {
                 const saved = (fullYamlObjectForModal?.cover_pages || []).find(page => page?.id === 'back');
                 const savedHere = !!saved?.output_svg && !!saved.template &&
-                    coverFileNameFromUrl(saved.template) === coverFileNameFromUrl(editor.currentTemplate);
+                    new URL(resolveCoverBackAssetUrl(saved.template), window.location.origin).href ===
+                    new URL(editor.currentTemplate, window.location.origin).href;
                 needsSave = editor.state.dirty || !savedHere;
             } else {
                 needsSave = editor.state.dirty || !editor.state.savedSvgUrl;
+            }
+            if (editor.savedDesigns.document !== null) {
+                needsSave = editor.state.savedOutputsMissing || editor.savedDesigns.document !== signature;
+            } else if (!needsSave) {
+                editor.savedDesigns.document = signature;
             }
         }
         const setEnabled = (control, enabled, disabledTitle) => {
@@ -14718,11 +14754,16 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             control.title = enabled ? control.dataset.enabledTitle : disabledTitle;
         };
         setEnabled(button, needsSave, hasDesign ? 'No changes to save. Edit the design to enable Save.' : 'Select a design first.');
-        setEnabled(templateButton, hasDesign, 'Select a design first.');
+        setEnabled(templateButton, hasDesign && editor.savedDesigns.template !== signature,
+            hasDesign ? 'No changes since saving this design as a template.' : 'Select a design first.');
     }
 
-    function saveCoverDesignAsTemplate(editor = publicationCoverEditor) {
-        return editor === publicationCoverBackEditor ? saveCoverBackAsTemplate() : saveCoverAsTemplate();
+    async function saveCoverDesignAsTemplate(editor = publicationCoverEditor) {
+        try {
+            return await (editor === publicationCoverBackEditor ? saveCoverBackAsTemplate() : saveCoverAsTemplate());
+        } finally {
+            updateCoverSaveButton(editor);
+        }
     }
 
     async function withCoverSpinner(editor, work) {
@@ -14750,6 +14791,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 fullYamlObjectForModal.cover_pages = yamlData.cover_pages;
                 editor.state.savedOutputsMissing = false;
                 editor.state.dirty = false;
+                editor.markDesignSaved('document');
             });
             if (status) status.textContent = 'Cover back saved. Use Save Publication Properties to keep it with this publication.';
             updateCoverBackStatusLabel((fullYamlObjectForModal?.cover_pages || []).find(page => page?.id === 'back')?.template || '');
@@ -14785,6 +14827,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 const mergedSvg = sanitizeMergedSvgString(
                     await editor.actions.buildMergedSvg(editor.state.background, editor.state.elements, true));
                 if (!mergedSvg) throw new Error('The back design could not be prepared. Reload its template and try again.');
+                const savedDesignSignature = editor.designSignature();
                 const stamp = `<!-- HOA-Kit cover edited ${new Date().toISOString()} elements=${editor.state.elements.length} -->\n`;
                 const resp = await fetch(COVER_SAVE_SVG_API, {
                     method: 'POST',
@@ -14801,6 +14844,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 });
                 const data = await resp.json().catch(() => null);
                 if (!resp.ok || !data?.success) throw new Error(data?.error || `HTTP ${resp.status}`);
+                editor.markDesignSaved('template', savedDesignSignature);
             });
             showAlert && showAlert({
                 title: 'Cover Builder',
@@ -14830,13 +14874,18 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         const problems = [];
         if (!front.currentTemplate || !front.state.background) {
             problems.push('Select a front cover design.');
-        } else if (front.state.dirty || !frontPdf) {
+        } else if ((front.savedDesigns?.document != null ?
+            front.savedDesigns.document !== front.designSignature() : front.state.dirty) || !frontPdf) {
             problems.push('The front cover has unsaved changes. Click Save under the front cover.');
         }
         if (includeBack) {
             if (!back.currentTemplate || !back.state.background) {
                 problems.push('Select a back cover design, or uncheck Include cover back.');
-            } else if (back.state.dirty || !backPdf || backPage.template !== back.currentTemplate) {
+            } else if ((back.savedDesigns?.document != null ?
+                back.savedDesigns.document !== back.designSignature() : back.state.dirty) || !backPdf ||
+                (back.savedDesigns?.document == null &&
+                    new URL(resolveCoverBackAssetUrl(backPage.template), window.location.origin).href !==
+                    new URL(back.currentTemplate, window.location.origin).href)) {
                 problems.push('The back cover has unsaved changes. Click Save under the back cover.');
             }
         }

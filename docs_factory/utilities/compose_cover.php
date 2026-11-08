@@ -459,7 +459,7 @@ function resolve_local_image($pathOrUrl, $isAuthorMode, $authorId, $userId, $url
     if (preg_match('#^https?://#i', $pathOrUrl)) {
         $u = parse_url($pathOrUrl);
         if (!empty($u['path'])) {
-            $pathOrUrl = $u['path'];
+            $pathOrUrl = rawurldecode($u['path']);
         }
     }
 
@@ -650,6 +650,15 @@ function rewrite_saved_svg_background_href($svgString, $replacementHref, $matchH
 
     $updated = 0;
     foreach ($images as $img) {
+        // Editable overlay images are not the replaceable background photo, regardless of their names.
+        $inOverlay = false;
+        for ($parent = $img->parentNode; $parent instanceof DOMElement; $parent = $parent->parentNode) {
+            if ($parent->getAttribute('id') === 'hoakit-overlays') {
+                $inOverlay = true;
+                break;
+            }
+        }
+        if ($inOverlay) continue;
         $id = strtolower((string)$img->getAttribute('id'));
         $href = (string)$img->getAttribute('href');
         if ($href === '') {
@@ -680,12 +689,7 @@ function rewrite_saved_svg_background_href($svgString, $replacementHref, $matchH
         }
     }
 
-    // Last resort: if nothing matched, update the first image so saved covers don't retain broken hrefs.
-    if ($updated === 0 && $images->length > 0) {
-        $img = $images->item(0);
-        $img->setAttribute('href', $replacementHref);
-        $img->setAttribute('xlink:href', $replacementHref);
-    }
+    if ($updated === 0) error_log('[compose_cover] No background image matched the saved photo metadata; image hrefs preserved.');
 
     $out = $doc->saveXML();
     libxml_clear_errors();

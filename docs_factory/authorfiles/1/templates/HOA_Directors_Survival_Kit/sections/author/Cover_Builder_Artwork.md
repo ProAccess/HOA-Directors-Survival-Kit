@@ -4,6 +4,12 @@ The Cover section of Publication Properties includes the **Cover Builder**, an e
 
 This section explains how to prepare that artwork. The rules are few, and they fit naturally into a vector design app. Most authors find it easiest to compose the cover in **Adobe Illustrator** (or a similar app), follow the layer and naming rules below, and export to SVG.
 
+### Saving Your Design
+
+Each front or back design has two independent save destinations. **Save** saves the cover for this publication and updates its cover PDF. **Save as Template** saves reusable artwork to My Templates; it does not update the publication's cover PDF.
+
+After a successful save, only that destination's button becomes disabled. Changing the design enables whichever buttons have changes to save. Saving to both destinations disables both buttons until you make another change. Undoing a change can also return the design to its saved state.
+
 ## How the Cover Builder Reads Your Artwork
 
 Every cover design has two parts:
@@ -134,14 +140,41 @@ The typeface, color, size, weight, style, and letter spacing you set in Illustra
 
 ## Colors and the Accent Color
 
-Covers started from a **Global Template** adapt to the publication's **Accent Color**:
+**Artwork keeps its stored colors unless its name requests recoloring.** This applies to publication fields, fixed lettering, shapes, and groups at every template storage level. There is no automatic color matching.
 
-* Colored publication fields named Title, Subtitle, Date, or Byline, including numbered copies, are matched to a darker accent shade. Other live text keeps its designed color.
-* Colored shapes and other artwork throughout the design are also shifted to the accent color. This applies to colors set by the SVG's style classes, Illustrator's default. Fixed live lettering keeps its original fill even when it shares a style class with a shape.
-* **Black, white, and grays are never changed.** Use them for anything that must keep its exact color.
-* **Your own colors are kept.** Covers saved with a publication, and templates in My Templates, reopen exactly as saved; changing the Accent Color does not recolor them. Set colors with the swatches or a hex value, then save.
+Append a color instruction to the object's name in Illustrator:
+
+| Example name | Color instruction |
+|---|---|
+| `Base_1` | Keep its stored colors |
+| `Base_1-accent` | Use the publication's selected Accent Color |
+| `Title-2-accent-dark` | Fill the numbered Title field and use the dark accent shade |
+| `Lettering-hex-44813d` | Use the fixed color #44813d |
+| `Panel-fill-accent-dark-stroke-hex-44813d` | Use a dark accent fill and a fixed-color stroke |
+
+The eight palette instructions are `accent-darkest`, `accent-darker`, `accent-dark`, `accent-medium`, `accent`, `accent-light`, `accent-lighter`, and `accent-lightest`. Fixed colors use `hex-` followed by six hexadecimal digits, without a hash sign in the object name. Instructions are case-insensitive.
+
+An exported object name can contain an invisible zero-width space even when its name looks correct in Illustrator's Layers panel. In the SVG, that character appears as `_x200B_`, so the exported name may be `Title-accent_x200B_`. The Cover Builder removes both the literal character and its encoded form from imported names and updates SVG references to match. Newly saved artwork has clean names; you do not need to rename it in Illustrator. If cleaning would give two objects the same ID, the import reports the conflict rather than guessing which object a reference means.
+
+A plain color suffix applies to existing solid fills and strokes. It does not add a missing fill or stroke. Use `fill-` and `stroke-` to specify different instructions for the two paints. Explicit instructions can recolor black, white, and gray too. Photos, gradients, patterns, clipping paths, and masks are not automatically tinted or flattened.
+
+**Groups pass their instructions down through nested groups.** A child's own fill or stroke instruction takes precedence for that paint. Recoloring a group does not remove its children's explicit choices. Untagged artwork outside a tagged group keeps its stored colors.
+
+**The color controls update the name for you.** Clicking a palette swatch records that shade's name; changing the Accent Color later updates it, including on saved publication covers and My Templates. Typing a hex value or choosing a color with the color picker records a fixed hex instruction, even when that value happens to match a palette shade. Black and white swatches also record fixed colors. The Fill and Stroke controls change only the selected paint. No Fill records `fill-none` or `stroke-none`.
+
+An individual element with only a fill or only a stroke uses the short form, such as `Title-hex-005d9c`; a fill change does not retain an unused stroke-color instruction. Selecting No Stroke on an element that already has no stroke does not add `stroke-none`. A No Fill or No Stroke instruction is meaningful when removing existing paint, especially when overriding an inherited group color.
+
+Each choice replaces the previous instruction for that paint. Selecting another palette shade returns fixed-color artwork to palette-based behavior. Undo and redo restore both the name and the color. Save the cover to retain the instructions when reopening it.
+
+Color suffixes do not change publication-field or container identity: `Subtitle-1-accent-dark` still uses `Subtitle-1-container`. Existing templates without suffixes keep their stored colors; add instructions only where adaptation is wanted. There is no original-color restore command. To start over, select an unmodified source template.
 
 ## Photos
+
+For a fixed photo that remains editable as ordinary artwork, place the image directly inside `hoakit-overlays`. Its name may be `Photo` or another unique name; it is not treated as a background-photo duplicate. Linked image files must be stored beside the SVG or at its referenced relative path. The selection browser and Cover Builder resolve these links from the selected template's folder.
+
+Saving this artwork into the publication's own cover folder preserves the image shown in the editor. A photo selected for an earlier background design does not replace an editable overlay photo.
+
+Linked image filenames may contain spaces. When saving a cover, the PDF renderer resolves the image's URL to its local file and embeds the photo in the PDF; downloading the saved PDF does not require a live link to the image.
 
 To let users replace a photo with **Change Photo**:
 

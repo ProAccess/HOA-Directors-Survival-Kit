@@ -100,12 +100,12 @@ preferred_format: pdf
 accent_color: '#5cac34'
 accent_palette:
   accent-darkest: '#294d17'
-  accent-darker: '#448026'
-  accent-dark: '#5fb336'
-  accent-medium: '#6dcc3d'
+  accent-darker: '#3d7322'
+  accent-dark: '#52992e'
+  accent-medium: '#5fb336'
   accent: '#5cac34'
-  accent-light: '#99e673'
-  accent-lighter: '#d2f2c2'
+  accent-light: '#9fd982'
+  accent-lighter: '#daf2ce'
   accent-lightest: '#eeffe6'
 cover_enabled: true
 byline: George Markle, Author, HOA Directors Survival Kit
@@ -126,18 +126,6 @@ index:
   columns: 2
   headings: true
   heading_style: ''
-cover:
-  template: Binder%20spine%20front.svg
-  template_source: author
-  export_format: jpeg-high
-  export_quality: 0.9
-  author_omit_byline_permission: false
-  output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/Directors_Binder_Spine_Art_Inserts/cover/Binder spine front.jpg
-  output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Spine_Art_Inserts/cover/Binder%20spine%20front.pdf
-  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Spine_Art_Inserts/cover/Binder%20spine%20front.svg
-  output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Spine_Art_Inserts/cover/Binder%20spine%20front.jpg
-  output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Spine_Art_Inserts/cover/Binder%20spine%20front.png
-cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Spine_Art_Inserts/cover/Binder%20spine%20front.svg
 cover_pages:
   - id: back
     template: https://proaccess:8890/docs_factory/publications/cover_templates/Binder%20spine%20back.svg
@@ -1088,8 +1076,20 @@ cover_pages:
     output_pdf: cover/Binder spine back.pdf
     output_png: cover/Binder spine back.png
     output_path: cover/Binder spine back.png
-    output_digest: a2a8697e60cda9556f33bb4f10c675148e870c7985776b6938eec7d9e48b4267
-    output_modified: Mon, 02 Nov 2026 03:35:11 GMT
+    output_digest: e092cf1b90e839fa33e60d0e930adcd5dd886e81cbe0126b3eba4aeb0bd511a0
+    output_modified: Sat, 07 Nov 2026 23:06:54 GMT
 cover_back_enabled: true
+cover:
+  template: Binder%20spine%20front.svg
+  template_source: author
+  output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/Directors_Binder_Spine_Art_Inserts/cover/Binder spine front.jpg
+  output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/Binder%20spine%20front.pdf
+  export_format: jpeg-high
+  export_quality: 0.9
+  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/Binder%20spine%20front.svg
+  author_omit_byline_permission: false
+  output_png: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/Binder%20spine%20front.png
+  output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/Binder%20spine%20front.jpg
+cover_template: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/Binder%20spine%20front.svg
 
 ---

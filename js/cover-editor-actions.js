@@ -13,13 +13,203 @@
 
         // "Subtitle-1", "Subtitle_2" and Illustrator's data-name="Subtitle" all identify the subtitle field.
         function coverFieldKey(name) {
-            return (name || '').toString().trim().toLowerCase().replace(/[-_ ]?\d+$/, '');
+            return parseCoverColorName(name).base.toLowerCase().replace(/[-_ ]?\d+$/, '');
         }
 
-        function isCoverPublicationText(el) {
-            return ['title', 'subtitle', 'date', 'byline'].includes(
-                coverFieldKey(el.field || el.displayId || el.id)
-            );
+        function cleanCoverArtworkName(name) {
+            return (name || '').toString().replace(/_x200b_|\u200b/gi, '').trim();
+        }
+
+        function normalizeCoverSvgNames(doc) {
+            const renamed = new Map();
+            const ids = new Set();
+            const nodes = Array.from(doc.querySelectorAll('[id]'));
+            for (const node of nodes) {
+                const oldId = node.getAttribute('id');
+                const id = cleanCoverArtworkName(oldId);
+                if (!id || ids.has(id)) throw new Error(`Cover artwork names conflict after removing invisible characters: ${oldId}`);
+                ids.add(id);
+                if (oldId !== id) renamed.set(oldId, id);
+            }
+            for (const node of nodes) {
+                const oldId = node.getAttribute('id');
+                if (renamed.has(oldId)) node.setAttribute('id', renamed.get(oldId));
+            }
+            doc.querySelectorAll('[data-name]').forEach(node =>
+                node.setAttribute('data-name', cleanCoverArtworkName(node.getAttribute('data-name'))));
+            rewriteCoverSvgReferences(doc, renamed);
+        }
+
+        function parseCoverColorName(name) {
+            // Illustrator encodes invisible zero-width spaces in object names as _x200B_.
+            let base = cleanCoverArtworkName(name);
+            const rules = {};
+            const suffix = /-(?:(fill|stroke)-)?(accent(?:-(?:darkest|darker|dark|medium|lightest|lighter|light))?|hex-[0-9a-f]{6}|none)$/i;
+            let match;
+            while ((match = base.match(suffix))) {
+                if (match[2].toLowerCase() === 'none' && !match[1]) break;
+                const paints = match[1] ? [match[1].toLowerCase()] : ['fill', 'stroke'];
+                paints.forEach(paint => { if (!rules[paint]) rules[paint] = match[2].toLowerCase(); });
+                base = base.slice(0, match.index);
+            }
+            return { base, rules };
+        }
+
+        function coverColorRuleValue(rule, palette) {
+            if (rule === 'none') return 'none';
+            if (rule?.startsWith('hex-')) return '#' + rule.slice(4);
+            if (!rule) return null;
+            if (!palette[rule]) throw new Error(`Unknown cover palette shade: ${rule}`);
+            return palette[rule];
+        }
+
+        function coverColorPalette() {
+            return buildAccentPalette(getElementValue('modal_accentColor') || ACCENT_DEFAULT);
+        }
+
+        function applyCoverSvgColorRules(svgDoc, palette, inherited = {}) {
+            const classStyles = parseSvgClassRules(svgDoc);
+            const paintOf = (node, paint, parentPaints) => {
+                let value = node.getAttribute(paint) || '';
+                (node.getAttribute('class') || '').split(/\s+/).forEach(cls => {
+                    if (classStyles[cls]?.[paint]) value = classStyles[cls][paint];
+                });
+                (node.getAttribute('style') || '').split(';').forEach(declaration => {
+                    const at = declaration.indexOf(':');
+                    if (at >= 0 && declaration.slice(0, at).trim().toLowerCase() === paint) {
+                        value = declaration.slice(at + 1).trim();
+                    }
+                });
+                return !value || value === 'inherit' ? parentPaints[paint] : value;
+            };
+            const walk = (node, parentRules, parentPaints) => {
+                if (!node?.getAttribute) return;
+                const savedRules = {};
+                for (const paint of ['fill', 'stroke']) {
+                    const value = node.getAttribute(`data-cover-inherited-${paint}`);
+                    if (value) savedRules[paint] = value;
+                }
+                const rules = { ...parentRules, ...savedRules, ...parseCoverColorName(
+                    node.getAttribute('data-name') || node.getAttribute('id')).rules };
+                const paints = {
+                    fill: paintOf(node, 'fill', parentPaints),
+                    stroke: paintOf(node, 'stroke', parentPaints)
+                };
+                // Change only painted leaves. Group fills must not turn a child's explicit fill="none" into paint.
+                if (['path', 'rect', 'circle', 'ellipse', 'polygon', 'polyline', 'line', 'text', 'tspan', 'use'].includes(node.localName)) {
+                    for (const paint of ['fill', 'stroke']) {
+                        const rule = rules[paint];
+                        const value = paints[paint];
+                        if (!rule || !value || /^url\(/i.test(value) ||
+                            (/^(none|transparent)$/i.test(value) && node.getAttribute(`data-cover-${paint}-painted`) !== '1')) continue;
+                        const color = coverColorRuleValue(rule, palette);
+                        node.setAttribute(`data-cover-${paint}-painted`, '1');
+                        node.setAttribute(paint, color);
+                        if (node.style) {
+                            node.style.setProperty(paint, color);
+                        } else {
+                            const styles = (node.getAttribute('style') || '').split(';')
+                                .filter(declaration => declaration.split(':')[0].trim().toLowerCase() !== paint);
+                            node.setAttribute('style', [...styles.filter(Boolean), `${paint}:${color}`].join(';'));
+                        }
+                    }
+                }
+                // Pass the original paint, not the recolored value, to descendants.
+                Array.from(node.children).forEach(child => {
+                    if (!['style', 'linearGradient', 'radialGradient', 'pattern', 'clipPath', 'mask'].includes(child.localName)) {
+                        walk(child, rules, paints);
+                    }
+                });
+            };
+            walk(svgDoc.documentElement, inherited, { fill: '#000000', stroke: 'none' });
+        }
+
+        function applyCoverElementColorRules(el, palette) {
+            const rules = { ...el.inheritedColorRules, ...parseCoverColorName(el.displayId || el.id).rules };
+            if (el.type === 'group' && el.groupSvg) {
+                for (const key of ['groupSvg', 'resolvedGroupSvg']) {
+                    if (!el[key]) continue;
+                    const doc = new DOMParser().parseFromString(el[key], 'image/svg+xml');
+                    if (doc.querySelector('parsererror')) throw new Error(`Invalid SVG artwork for group ${el.id}`);
+                    applyCoverSvgColorRules(doc, palette, rules);
+                    el[key] = new XMLSerializer().serializeToString(doc.documentElement);
+                }
+                return;
+            }
+            if (!['text', 'shape', 'clip'].includes(el.type)) return;
+            for (const paint of ['fill', 'stroke']) {
+                const key = paint === 'fill' ? 'color' : 'stroke';
+                const value = el[key];
+                if (!rules[paint] || !value || /^(none|transparent|url\()/i.test(value)) continue;
+                el[key] = coverColorRuleValue(rules[paint], palette);
+                if (paint === 'fill') el.fill = el[key];
+            }
+        }
+
+        function setCoverElementColorRule(el, paint, rule) {
+            if (!el.svgId) el.svgId = el.displayId || el.id;
+            const parsed = parseCoverColorName(el.displayId || el.id);
+            const rules = { ...parsed.rules, [paint]: rule };
+            const otherPaint = paint === 'fill' ? 'stroke' : 'fill';
+            const otherValue = otherPaint === 'fill' ? el.color : el.stroke;
+            const otherAbsent = !otherValue || ['none', 'transparent'].includes(otherValue);
+            if (el.type !== 'group' && otherAbsent && rules[otherPaint] !== 'none') {
+                delete rules[otherPaint];
+            }
+            const shorthand = rule !== 'none' && el.type !== 'group' && otherAbsent && !rules[otherPaint];
+            el.displayId = parsed.base + (shorthand ? `-${rule}` :
+                rules.fill && rules.fill !== 'none' && rules.fill === rules.stroke ? `-${rules.fill}` :
+                ['fill', 'stroke'].filter(key => rules[key]).map(key => `-${key}-${rules[key]}`).join(''));
+        }
+
+        function findCoverPhotoNode(doc) {
+            return Array.from(doc.querySelectorAll('[id]')).find(node =>
+                ['photo_1', 'photo_x5f_1', 'photo-1'].includes(
+                    parseCoverColorName(node.getAttribute('data-name') || node.getAttribute('id')).base.toLowerCase())) || null;
+        }
+
+        function writeCoverColorMetadata(node, el) {
+            for (const paint of ['fill', 'stroke']) {
+                if (el.inheritedColorRules?.[paint]) {
+                    node.setAttribute(`data-cover-inherited-${paint}`, el.inheritedColorRules[paint]);
+                }
+            }
+        }
+
+        function finalizeCoverSvgColors(doc, elements) {
+            const renamed = new Map();
+            const exported = new Map(Array.from(doc.querySelectorAll('#hoakit-overlays > [id]'))
+                .map(node => [node.getAttribute('id'), node]));
+            for (const el of elements) {
+                const name = el.displayId || el.id;
+                const node = exported.get(name);
+                if (node) writeCoverColorMetadata(node, el);
+                if (el.svgId && el.svgId !== name) renamed.set(el.svgId, name);
+            }
+            rewriteCoverSvgReferences(doc, renamed);
+            applyCoverSvgColorRules(doc, coverColorPalette());
+        }
+
+        function rewriteCoverSvgReferences(doc, renamed) {
+            // Preserve fragment links when importing clean names or exporting color edits.
+            if (renamed.size) doc.querySelectorAll('*').forEach(node => {
+                Array.from(node.attributes).forEach(attr => {
+                    if (!['href', 'fill', 'stroke', 'clip-path', 'mask', 'filter', 'marker-start', 'marker-mid',
+                        'marker-end', 'style', 'cursor'].includes(attr.localName)) return;
+                    let value = attr.value.replace(/url\((['"]?)#([^)'"]+)\1\)/g,
+                        (all, quote, id) => renamed.has(id) ? `url(${quote}#${renamed.get(id)}${quote})` : all);
+                    if (attr.localName === 'href' && value.startsWith('#') && renamed.has(value.slice(1))) {
+                        value = '#' + renamed.get(value.slice(1));
+                    }
+                    if (value !== attr.value) node.setAttributeNS(attr.namespaceURI, attr.name, value);
+                });
+                if (node.localName === 'style') {
+                    for (const [oldId, id] of renamed) {
+                        const escaped = oldId.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                        node.textContent = node.textContent.replace(new RegExp(`#${escaped}(?![\\w-])`, 'g'), () => `#${id}`);
+                    }
+                }
+            });
         }
 
         function coverPlaceholderMatch(text, key) {
@@ -94,41 +284,6 @@
                 }
             });
             return map;
-        }
-
-        function preserveFixedCoverTextFills(svgDoc) {
-            const classStyles = parseSvgClassRules(svgDoc);
-            const inheritedFill = node => {
-                for (let current = node; current?.getAttribute; current = current.parentNode) {
-                    let fill = current.getAttribute('fill') || '';
-                    (current.getAttribute('class') || '').split(/\s+/).filter(Boolean).forEach(cls => {
-                        if (classStyles[cls]?.fill) fill = classStyles[cls].fill;
-                    });
-                    (current.getAttribute('style') || '').split(';').forEach(declaration => {
-                        const at = declaration.indexOf(':');
-                        if (at >= 0 && declaration.slice(0, at).trim().toLowerCase() === 'fill') {
-                            fill = declaration.slice(at + 1).trim();
-                        }
-                    });
-                    if (fill && fill !== 'inherit') return fill;
-                }
-                return '#000000';
-            };
-            // Capture before writing overrides so each tspan retains its own original/inherited fill.
-            const fills = [];
-            svgDoc.querySelectorAll('text').forEach(node => {
-                const name = node.getAttribute('data-name') || node.getAttribute('id');
-                if (isCoverPublicationText({ id: name })) return;
-                if (node.closest('#hoakit-overlays g') &&
-                    ['title', 'subtitle', 'date', 'byline'].some(key =>
-                        coverPlaceholderMatch(node.textContent, key))) return;
-                [node, ...node.querySelectorAll('tspan')].forEach(textNode => {
-                    fills.push([textNode, inheritedFill(textNode)]);
-                });
-            });
-            fills.forEach(([node, fill]) => {
-                node.setAttribute('style', `${node.getAttribute('style') || ''};fill:${fill}`);
-            });
         }
 
         function handleCoverEditorKeydown(evt) {
@@ -267,6 +422,8 @@
                 context
             });
             if (!svgDoc) return [];
+            normalizeCoverSvgNames(svgDoc);
+            applyCoverSvgColorRules(svgDoc, coverColorPalette());
             // getElementById is unreliable on DOMParser SVG docs; use querySelector
             const overlay = svgDoc.querySelector('#hoakit-overlays') || svgDoc.getElementById('hoakit-overlays');
             if (!overlay) {
@@ -358,17 +515,19 @@
                     return null;
                 }
             };
-            const isContainer = node => /-container$/i.test(node.getAttribute('id') || '');
+            const isContainer = node => /-container$/i.test(parseCoverColorName(
+                node.getAttribute('data-name') || node.getAttribute('id')).base);
             const nodeList = Array.from(overlay.children).filter(node => !isContainer(node));
             // Author-drawn text areas: "Subtitle-1" wraps within the box drawn as "Subtitle-1-container".
             const containers = new Map(Array.from(overlay.children).filter(isContainer).map(node => [
-                node.getAttribute('id').toLowerCase().replace(/-container$/, ''),
+                parseCoverColorName(node.getAttribute('data-name') || node.getAttribute('id')).base.toLowerCase().replace(/-container$/, ''),
                 measureWithContext(node)
             ]));
             nodeList.forEach(node => {
                 if (!node || node.nodeType !== 1) return;
                 const tag = (node.tagName || '').toLowerCase();
                 const idRaw = node.getAttribute('id') || `${tag}_${z}`;
+                const authoredName = node.getAttribute('data-name') || idRaw;
                 const id = idRaw.toLowerCase();
                 const opacity = pickOpacity(node);
                 const styles = styleMap(node);
@@ -440,7 +599,7 @@
                     const savedContainer = ['x', 'y', 'width', 'height'].map(k => toNum(node.getAttribute(`data-container-${k}`), NaN));
                     let container = savedContainer.every(Number.isFinite) && savedContainer[2] > 0 ?
                         { x: savedContainer[0], y: savedContainer[1], width: savedContainer[2], height: savedContainer[3] } : null;
-                    const box = containers.get(id);
+                    const box = containers.get(parseCoverColorName(authoredName).base.toLowerCase());
                     const fsEff = transformedType ? +(fs * shape.sizeScale).toFixed(2) : fs;
                     if (transformedType) {
                         // The box is laid out unrotated and turned about its center, so place it from the point where
@@ -528,13 +687,15 @@
                     const locked = lockedAttr === '1' || lockedAttr === 'true';
                     elems.push({
                         id,
-                        displayId: idRaw,
+                        displayId: authoredName,
                         type: 'text',
                         x,
                         y,
                         width: finalW,
                         height: finalH,
                         color,
+                        stroke: textStyle('stroke') || 'none',
+                        strokeWidth: toNum(textStyle('stroke-width'), 0),
                         opacity,
                         font: {
                             size: fsEff,
@@ -566,7 +727,7 @@
                     const locked = lockedAttr === '1' || lockedAttr === 'true';
                     elems.push({
                         id,
-                        displayId: idRaw,
+                        displayId: authoredName,
                         type: 'image',
                         x,
                         y,
@@ -607,7 +768,7 @@
                     else if (tag === 'g') shapeKind = 'group';
                     const common = {
                         id,
-                        displayId: idRaw,
+                        displayId: authoredName,
                         type: tag === 'g' ? 'group' : 'shape',
                         x,
                         y,
@@ -631,6 +792,7 @@
                             });
                         });
                         clone.removeAttribute('id');
+                        clone.removeAttribute('data-name');
                         clone.removeAttribute('class');
                         clone.removeAttribute('opacity');
                         clone.removeAttribute('display');
@@ -689,6 +851,20 @@
                     }
                     elems.push(common);
                     return;
+                }
+            });
+            elems.forEach(el => {
+                const node = nodeList.find(item => (item.getAttribute('id') || '').toLowerCase() === el.id);
+                if (!node) return;
+                el.svgId = node.getAttribute('id');
+                const ancestors = [];
+                for (let parent = node.parentElement; parent; parent = parent.parentElement) ancestors.unshift(parent);
+                el.inheritedColorRules = {};
+                ancestors.forEach(parent => Object.assign(el.inheritedColorRules,
+                    parseCoverColorName(parent.getAttribute('data-name') || parent.getAttribute('id')).rules));
+                for (const paint of ['fill', 'stroke']) {
+                    const value = node.getAttribute(`data-cover-inherited-${paint}`);
+                    if (value) el.inheritedColorRules[paint] = value;
                 }
             });
             // Explicit overlays list topmost first, as Illustrator's Layers panel does, for every template source.
@@ -773,53 +949,9 @@
             return best;
         }
 
-        // Only shared global templates adapt to the accent. Author and member covers keep the colors they were
-        // saved with, as their backgrounds already do (loadCoverTemplateBackground).
-        function coverAdaptsToAccent() {
-            const source = publicationCoverEditor.templateSource;
-            return source !== 'user' && source !== 'author';
-        }
-
         async function maybeApplyAccentPaletteToElements() {
-            if (publicationCoverEditor.colorsAdjusted) return;
-            if (!coverAdaptsToAccent()) return;
-            const base = getElementValue('modal_accentColor') || ACCENT_DEFAULT;
-            const palette = buildAccentPalette(base);
-            if (!palette || !palette.accent) return;
-            const accentDark = palette['accent-dark'] || palette.accent;
-            const paletteVals = palette ? Object.values(palette).map(normalizeHexColor) : [];
-            const applyPalette = (el) => {
-                if (!el) return;
-                // Skip neutral or palette colors
-                const applyColor = (hex, isFont = false) => {
-                    const norm = normalizeHexColor(hex);
-                    if (!norm) return hex;
-                    if (isNeutralHex(norm)) return hex;
-                    if (paletteVals.includes(norm)) return hex;
-                    if (isFont) return accentDark;
-                    const mapped = closestPaletteByBrightness(norm, palette);
-                    return mapped || hex;
-                };
-
-                if (el.type === 'text') {
-                    if (isCoverPublicationText(el)) {
-                        el.color = applyColor(el.color || '#000000', true);
-                    }
-                    return;
-                }
-                if (el.type === 'shape') {
-                    // Apply to fill (color) and stroke; lines only have stroke
-                    const newFill = applyColor(el.color || '#000000', false);
-                    const newStroke = applyColor(el.stroke || newFill, false);
-                    el.color = newFill;
-                    el.stroke = newStroke;
-                }
-            };
-
-            publicationCoverEditor.state.elements = (publicationCoverEditor.state.elements || []).map(el => {
-                applyPalette(el);
-                return el;
-            });
+            const palette = coverColorPalette();
+            (publicationCoverEditor.state.elements || []).forEach(el => applyCoverElementColorRules(el, palette));
             publicationCoverEditor.colorsAdjusted = true;
         }
 
@@ -912,6 +1044,8 @@
             const primaryId = Array.isArray(publicationCoverEditor.state.selectedIds) ? publicationCoverEditor.state.selectedIds[0] : publicationCoverEditor.state.selectedId;
             const selEl = publicationCoverEditor.state.elements?.find(e => e.id === primaryId);
             const mode = (publicationCoverEditor.state.colorMode === 'stroke') ? 'stroke' : 'fill';
+            const currentRule = parseCoverColorName(selEl?.displayId || selEl?.id).rules[mode] ||
+                selEl?.inheritedColorRules?.[mode];
             const currentRaw = mode === 'stroke' ? (selEl?.stroke ?? '') : (selEl?.color ?? '');
             const currentColor = normalizeHexColor(currentRaw) || cssColorToHex(currentRaw);
             const currentIsNone = !currentRaw || ['transparent', 'none'].includes((currentRaw || '').toLowerCase());
@@ -919,26 +1053,25 @@
             const swatchHtml = keys.map(k => {
                 const val = palette?.[k] || '';
                 const title = k.replace('accent-', '').replace('-', ' ');
-                const norm = normalizeHexColor(val);
-                const isSelected = norm && currentColor && norm === currentColor;
+                const isSelected = currentRule === k;
                 const border = isSelected ? '2px solid #222' : '1px solid #ccc';
                 const shadow = isSelected ? '0 0 0 2px #ddd' : 'none';
-                return `<button type="button" class="btn btn-light btn-sm" style="width:22px; height:22px; padding:0; border:${border}; box-shadow:${shadow}; background:${val};" title="${title}" onclick="HOACoverEditor.forElement(this).actions.selectCoverColorSwatch('${val}')"></button>`;
+                return `<button type="button" class="btn btn-light btn-sm" style="width:22px; height:22px; padding:0; border:${border}; box-shadow:${shadow}; background:${val};" title="${title}" onclick="HOACoverEditor.forElement(this).actions.selectCoverColorSwatch('${val}', false, '${k}')"></button>`;
             });
             const noneBorder = currentIsNone ? '2px solid #222' : '1px solid #ccc';
             const noneShadow = currentIsNone ? '0 0 0 2px #ddd' : 'none';
             const noFill = `<button type="button" class="btn btn-light btn-sm" style="width:22px; height:22px; padding:0; border:${noneBorder}; box-shadow:${noneShadow}; background:#fff; background-image:linear-gradient(135deg, transparent 45%, #d00 45%, #d00 55%, transparent 55%);" title="No fill" onclick="HOACoverEditor.forElement(this).actions.selectCoverColorSwatch('transparent', true)"></button>`;
             const blackNorm = normalizeHexColor('#000000');
             const whiteNorm = normalizeHexColor('#ffffff');
-            const blackSelected = blackNorm && currentColor && blackNorm === currentColor;
-            const whiteSelected = whiteNorm && currentColor && whiteNorm === currentColor;
+            const blackSelected = (!currentRule || currentRule === 'hex-000000') && blackNorm === currentColor;
+            const whiteSelected = (!currentRule || currentRule === 'hex-ffffff') && whiteNorm === currentColor;
             const blackBtn = `<button type="button" class="btn btn-light btn-sm" style="width:22px; height:22px; padding:0; border:${blackSelected ? '2px solid #222' : '1px solid #ccc'}; box-shadow:${blackSelected ? '0 0 0 2px #ddd' : 'none'}; background:#000;" title="black" onclick="HOACoverEditor.forElement(this).actions.selectCoverColorSwatch('#000000')"></button>`;
             const whiteBtn = `<button type="button" class="btn btn-light btn-sm" style="width:22px; height:22px; padding:0; border:${whiteSelected ? '2px solid #222' : '1px solid #ccc'}; box-shadow:${whiteSelected ? '0 0 0 2px #ddd' : 'none'}; background:#fff;" title="white" onclick="HOACoverEditor.forElement(this).actions.selectCoverColorSwatch('#ffffff')"></button>`;
             const divider = `<div style="width:1px; height:22px; background:#ccc; margin:0 4px;"></div>`;
             wrap.innerHTML = [blackBtn, whiteBtn, noFill, divider, ...swatchHtml].join('');
         }
 
-        function selectCoverColorSwatch(val, isNone = false) {
+        function selectCoverColorSwatch(val, isNone = false, paletteKey = null) {
             const mode = (publicationCoverEditor.state.colorMode === 'stroke') ? 'stroke' : 'fill';
             const targetVal = isNone ? 'transparent' : val;
             const inp = publicationCoverEditor.element('coverInputColor');
@@ -950,7 +1083,7 @@
                 }
             }
             syncCoverHexField(targetVal);
-            updateCoverElementField(mode === 'stroke' ? 'stroke' : 'color', targetVal);
+            updateCoverElementField(mode === 'stroke' ? 'stroke' : 'color', targetVal, paletteKey);
             renderCoverColorSwatches();
         }
 
@@ -988,7 +1121,8 @@
             const ids = publicationCoverEditor.state.selectedIds?.length ? publicationCoverEditor.state.selectedIds :
                 (publicationCoverEditor.state.selectedId ? [publicationCoverEditor.state.selectedId] : []);
             const targets = publicationCoverEditor.state.elements.filter(el => ids.includes(el.id));
-            if (targets.length && targets.every(el => cssColorToHex(String(el[key] || '')) === hex)) {
+            if (targets.length && targets.every(el => cssColorToHex(String(el[key] || '')) === hex &&
+                parseCoverColorName(el.displayId || el.id).rules[key === 'color' ? 'fill' : 'stroke'] === `hex-${hex.slice(1)}`)) {
                 syncCoverHexField(hex);
                 return;
             }
@@ -1067,6 +1201,7 @@
                     if (!isCurrent()) return null;
                     const parser = new DOMParser();
                     const doc = parser.parseFromString(text, 'image/svg+xml');
+                    normalizeCoverSvgNames(doc);
                     const svgEl = doc.documentElement;
                     const vb = svgEl.getAttribute('viewBox');
                     let width = parseFloat(svgEl.getAttribute('width')) || 1000;
@@ -1162,64 +1297,7 @@
                     const fontFamilies = collectFontFamilies(doc);
                     ensureFallbackFontsFromFamilies(fontFamilies);
 
-                    // Re-hue style-based fills to the accent hue for shared/global templates only (leave user/author untouched)
-                    (function remapStyleFillsToAccent() {
-                        const tplInfo = parseCoverTemplateLocation(url || '');
-                        const isSharedGlobal = tplInfo.source !== 'user' && tplInfo.source !== 'author';
-                        const baseNorm = normalizeHexColor(accentHex) || cssColorToHex(accentHex) || null;
-                        if (!isSharedGlobal || !baseNorm) return;
-                        const styles = Array.from(doc.querySelectorAll('style'));
-                        if (!styles.length) return;
-                        preserveFixedCoverTextFills(doc);
-                        const remapFill = (txt) => txt.replace(/fill\s*:\s*#([0-9a-fA-F]{3,8})/g, (m, hex) => {
-                            const orig = '#' + hex;
-                            const norm = normalizeHexColor(orig);
-                            if (norm === '#ffffff') return m; // keep explicit white fills (text, highlights)
-                            const mapped = remapToAccentHue(orig, baseNorm);
-                            return `fill:${mapped}`;
-                        });
-                        styles.forEach(s => {
-                            const orig = s.textContent || '';
-                            const next = remapFill(orig);
-                            if (next !== orig) s.textContent = next;
-                        });
-                    })();
-
-                    // Re-hue gradient stop colors to the accent hue (shared/global only); preserve offsets/opacity
-                    (function remapGradientStopsToAccent() {
-                        const tplInfo = parseCoverTemplateLocation(url || '');
-                        const isSharedGlobal = tplInfo.source !== 'user' && tplInfo.source !== 'author';
-                        const baseNorm = normalizeHexColor(accentHex) || cssColorToHex(accentHex) || null;
-                        if (!isSharedGlobal || !baseNorm) return;
-                        const grads = Array.from(doc.querySelectorAll('linearGradient, radialGradient'));
-                        grads.forEach(g => {
-                            const stops = Array.from(g.querySelectorAll('stop'));
-                            stops.forEach(st => {
-                                const style = st.getAttribute('style') || '';
-                                const stopColorAttr = st.getAttribute('stop-color');
-                                const stopOpacityAttr = st.getAttribute('stop-opacity');
-                                const styleColorMatch = style.match(/stop-color\s*:\s*([^;]+)/i);
-                                const styleOpacityMatch = style.match(/stop-opacity\s*:\s*([^;]+)/i);
-                                const origColor = (styleColorMatch && styleColorMatch[1]) || stopColorAttr || '';
-                                const norm = normalizeHexColor(origColor) || cssColorToHex(origColor);
-                                if (!norm) return;
-                                if (norm === '#ffffff') return; // keep explicit white stops
-                                const mapped = remapToAccentHue(norm, baseNorm);
-                                // Rebuild style if it contained stop-color/stop-opacity
-                                if (styleColorMatch) {
-                                    let nextStyle = style.replace(/stop-color\s*:[^;]+/i, `stop-color:${mapped}`);
-                                    if (styleOpacityMatch) {
-                                        // keep original opacity
-                                    } else if (stopOpacityAttr) {
-                                        nextStyle += `;stop-opacity:${stopOpacityAttr}`;
-                                    }
-                                    st.setAttribute('style', nextStyle);
-                                } else if (stopColorAttr) {
-                                    st.setAttribute('stop-color', mapped);
-                                }
-                            });
-                        });
-                    })();
+                    applyCoverSvgColorRules(doc, buildAccentPalette(accentHex || ACCENT_DEFAULT));
 
                     // Render from a clone with hidden template text and removed baked overlays so UI overlay toggles work
                     const renderDoc = doc.cloneNode(true);
@@ -1351,6 +1429,47 @@
             return handles.map(hd => `<rect x="${hd.cx - size/2}" y="${hd.cy - size/2}" width="${size}" height="${size}" fill="#fff" stroke="#007bff" stroke-width="2" rx="2" ry="2" cursor="nwse-resize" onpointerdown="HOACoverEditor.forElement(this).actions.startCoverDrag(event,'${id}','${hd.k}')"></rect>`).join('');
         }
 
+        async function renderCoverTemplateCardPreview(card) {
+            const host = card.querySelector('[data-cover-card-preview]');
+            if (!host) return;
+            const isCurrent = publicationCoverEditor.sessionGuard();
+            const scratch = new HOACoverEditor();
+            scratch.actions = global.HOACreateCoverEditorActions(scratch);
+            let bg;
+            try {
+                bg = await scratch.actions.loadCoverTemplateBackground(
+                    card.getAttribute('data-preview') || card.getAttribute('data-url'),
+                    getElementValue('modal_accentColor') || ACCENT_DEFAULT);
+                if (!bg?.svgDoc) throw new Error('Unable to load the SVG preview.');
+                const elements = scratch.actions.extractOverlayElements(bg.svgDoc, 'template-card-preview');
+                await ensureCoverFontsLoaded(elements);
+                if (!isCurrent() || !card.isConnected) return;
+                const doc = bg.svgDoc.cloneNode(true);
+                normalizeFontFamiliesInDoc(doc);
+                const overlay = doc.querySelector('#hoakit-overlays');
+                if (overlay) {
+                    elements.filter(el => el.type === 'text').forEach(el => {
+                        const node = Array.from(overlay.children).find(child => child.getAttribute('id') === el.svgId);
+                        if (node) node.replaceWith(createCoverTextSvgElement(el, doc));
+                    });
+                }
+                // Isolate Illustrator's class names while sharing the application's loaded fonts.
+                const shadow = host.shadowRoot || host.attachShadow({ mode: 'open' });
+                const svg = document.importNode(doc.documentElement, true);
+                svg.setAttribute('width', '100%');
+                svg.setAttribute('height', '100%');
+                svg.style.cssText = 'display:block;width:100%;height:100%;pointer-events:none;';
+                shadow.replaceChildren(svg);
+                host.textContent = '';
+            } catch (error) {
+                console.error('Cover template card preview failed:', error);
+                if (isCurrent() && card.isConnected) host.textContent = `Preview unavailable: ${error.message}`;
+            } finally {
+                if (bg?.dataUrl?.startsWith('blob:')) URL.revokeObjectURL(bg.dataUrl);
+                scratch.dispose();
+            }
+        }
+
         function createCoverGroupSvgElement(el, doc = document) {
             const svgNS = 'http://www.w3.org/2000/svg';
             const parsed = new DOMParser().parseFromString(el.resolvedGroupSvg || el.groupSvg, 'image/svg+xml');
@@ -1378,7 +1497,10 @@
                 `translate(${-bounds.x - bounds.width / 2},${-bounds.y - bounds.height / 2})`);
             positioned.appendChild(doc.importNode(parsed.documentElement, true));
             group.appendChild(positioned);
-            return group;
+            writeCoverColorMetadata(group, el);
+            const colorDoc = new DOMParser().parseFromString(group.outerHTML, 'image/svg+xml');
+            applyCoverSvgColorRules(colorDoc, coverColorPalette());
+            return doc.importNode(colorDoc.documentElement, true);
         }
 
         function renderCoverElementSvg(el) {
@@ -1431,8 +1553,7 @@
                 return `<g cursor="move"><g${turned}>${outline}${hitbox}</g>${text.outerHTML}<g${turned}>${handles}</g></g>`;
             }
             if (el.type === 'image' && el.imagePath) {
-                const href = el.tintedImagePath || el.imagePath;
-                maybeTintSvgImage(el, color, opacity);
+                const href = el.imagePath;
                 return `<g ${drag} ${click} cursor="move">${outline}<image href="${href}" x="${x}" y="${y}" width="${w}" height="${h}" opacity="${opacity}" ${selStroke}></image>${handles}</g>`;
             }
             if (el.type === 'shape') {
@@ -2269,10 +2390,7 @@
             const photoId = publicationCoverEditor.state.photoId || 'photo_x5F_1';
             let node = bg.svgDoc.querySelector(`#${CSS.escape(photoId)}`) || bg.svgDoc.getElementById(photoId);
             if (!node) {
-                node = bg.svgDoc.querySelector('#photo_1, #photo_x5F_1, #photo-1') ||
-                    bg.svgDoc.getElementById('photo_1') ||
-                    bg.svgDoc.getElementById('photo_x5F_1') ||
-                    bg.svgDoc.getElementById('photo-1');
+                node = findCoverPhotoNode(bg.svgDoc);
             }
             if (!node) {
                 node = bg.svgDoc.querySelector('image');
@@ -2876,9 +2994,20 @@
             });
         }
 
-        function updateCoverElementField(field, value) {
+        function updateCoverElementField(field, value, paletteKey = null) {
             const ids = Array.isArray(publicationCoverEditor.state.selectedIds) && publicationCoverEditor.state.selectedIds.length ? publicationCoverEditor.state.selectedIds : (publicationCoverEditor.state.selectedId ? [publicationCoverEditor.state.selectedId] : []);
             if (!ids.length) return;
+            if (field === 'color' || field === 'stroke') {
+                if (publicationCoverEditor.state.elements.some(el => ids.includes(el.id) && el.type === 'image')) {
+                    alert('Images cannot be recolored. Select text, a shape, or an artwork group.');
+                    return;
+                }
+                if (!['none', 'transparent'].includes(value) && !cssColorToHex(String(value))) {
+                    alert('Enter a valid solid color.');
+                    return;
+                }
+                if (paletteKey && !coverColorPalette()[paletteKey]) throw new Error(`Unknown cover palette shade: ${paletteKey}`);
+            }
             pushCoverHistory();
             const applyTo = publicationCoverEditor.state.elements.filter(e => ids.includes(e.id) && !e.locked);
             if (!applyTo.length) {
@@ -2906,10 +3035,15 @@
                 } else if (field === 'imagePath') {
                     el.imagePath = value;
                 } else if (field === 'color') {
+                    const wasAbsent = !el.color || ['none', 'transparent'].includes(el.color);
+                    if (el.type !== 'group' && wasAbsent && ['none', 'transparent'].includes(value)) return;
                     const next = value || '#000000';
                     el.color = next;
                     el.fill = next;
                     el.stroke = el.stroke === undefined ? 'none' : el.stroke;
+                    setCoverElementColorRule(el, 'fill', paletteKey || (['none', 'transparent'].includes(next) ?
+                        'none' : `hex-${cssColorToHex(next).slice(1)}`));
+                    applyCoverElementColorRules(el, coverColorPalette());
                     console.log('cover element color set', {
                         id: el.id,
                         type: el.type,
@@ -2919,7 +3053,12 @@
                         pathDataLen: (el.pathData || '').length
                     });
                 } else if (field === 'stroke') {
+                    const wasAbsent = !el.stroke || ['none', 'transparent'].includes(el.stroke);
+                    if (el.type !== 'group' && wasAbsent && ['none', 'transparent'].includes(value)) return;
                     el.stroke = value || '#333333';
+                    setCoverElementColorRule(el, 'stroke', paletteKey || (['none', 'transparent'].includes(el.stroke) ?
+                        'none' : `hex-${cssColorToHex(el.stroke).slice(1)}`));
+                    applyCoverElementColorRules(el, coverColorPalette());
                     // If any background proxy was edited, push changes to background photo
                     const proxy = applyTo.find(e => e.isBackgroundProxy);
                     if (proxy) {
@@ -2969,6 +3108,7 @@
                 coverRebuildBackgroundSvg(publicationCoverEditor.state.photoHref || proxy.imagePath || '', proxy, 'updateField:proxy-edit');
             }
             if (publicationCoverEditor.state.background) renderCoverOverlay(publicationCoverEditor.state.background);
+            if (field === 'color' || field === 'stroke') renderCoverElementList();
             pushCoverHistory();
         }
 
@@ -3489,7 +3629,7 @@
             // Skip auto-seeding the photo image; background renders it from SVG
             let backgroundPhotoFrame = null;
             let backgroundPhotoId = null;
-            const photoNode = svgDoc.getElementById('photo_1') || svgDoc.getElementById('photo_x5F_1') || svgDoc.getElementById('photo-1');
+            const photoNode = findCoverPhotoNode(svgDoc);
             if (photoNode) {
                 try {
                     const bb = photoNode.getBBox();
@@ -4911,6 +5051,8 @@
                 'data-height': h,
                 'data-align': align,
                 fill: el.color || '#000000',
+                stroke: el.stroke || 'none',
+                'stroke-width': el.strokeWidth || 0,
                 'fill-opacity': el.opacity ?? 1,
                 'font-size': fs,
                 'font-weight': fw,
@@ -4948,6 +5090,7 @@
                 attrs['data-container-height'] = el.container.height;
             }
             Object.entries(attrs).forEach(([name, value]) => text.setAttribute(name, value));
+            writeCoverColorMetadata(text, el);
             // librsvg's PDF output squeezes the letters of horizontally scaled text but not the spacing between
             // them, so such text runs far too long in published PDFs. Placing each letter separately avoids it.
             const placeEachLetter = glyphScaleX !== 1 || designSpacing !== 0;
@@ -5013,7 +5156,10 @@
                 }
             });
             parts.push('</g>');
-            return parts.join('');
+            const doc = new DOMParser().parseFromString(
+                `<svg xmlns="http://www.w3.org/2000/svg">${parts.join('')}</svg>`, 'image/svg+xml');
+            finalizeCoverSvgColors(doc, elems);
+            return new XMLSerializer().serializeToString(doc.querySelector('#hoakit-overlays'));
         }
 
         async function buildMergedSvg(bg, elements, stripTemplateText = false) {
@@ -5153,8 +5299,9 @@
 
                 const bgHref = normalizeImgHref(candidateHref || inlineHref || bg?.imageAbsHref || null);
                 const targetId = publicationCoverEditor.state?.photoId || 'photo_x5F_1';
-                const images = Array.from(root.querySelectorAll('image'));
-                const basePhotoEl = root.querySelector('#photo_1, #photo-1');
+                const images = Array.from(root.querySelectorAll('image')).filter(img => !img.closest('#hoakit-overlays'));
+                const photoCandidate = findCoverPhotoNode(doc);
+                const basePhotoEl = photoCandidate?.closest('#hoakit-overlays') ? null : photoCandidate;
                 const hasBaseImages = images.length > 0 || !!basePhotoEl;
                 const findClipChain = (img) => {
                     let cur = img;
@@ -5226,7 +5373,7 @@
                             }
                         }
                     }
-                } else if (bgHref && width && height) {
+                } else if (bgHref && width && height && !root.querySelector('#hoakit-overlays image')) {
                     const baseImg = doc.createElementNS(svgNS, 'image');
                     baseImg.setAttribute('href', bgHref);
                     baseImg.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', bgHref);
@@ -5244,6 +5391,8 @@
 
                 // Remove any prior injected overlays
                 const old = doc.getElementById('hoakit-overlays');
+                const explicitOverlayIds = new Set(Array.from(old?.children || [])
+                    .map(node => (node.getAttribute('id') || '').toLowerCase()));
                 if (old && old.parentNode) old.parentNode.removeChild(old);
 
                 if (stripTemplateText) {
@@ -5270,6 +5419,7 @@
                     return (elements || []).filter(el => {
                         if (!el) return false;
                         const idLower = (el.id || el.displayId || '').toLowerCase();
+                        if (explicitOverlayIds.has((el.svgId || el.displayId || el.id || '').toLowerCase())) return true;
                         return !blockIds.has(idLower);
                     });
                 })();
@@ -5324,7 +5474,8 @@
                     const type = el.type || 'text';
                     const kind = (el.shape || el.kind || type || '').toLowerCase();
                     const idLower = (el.id || el.displayId || '').toLowerCase();
-                    if (hasBaseImages && ['clip_1', 'clip-x5f-1', 'clip_x5f_1', 'clip-1', 'photo-1', 'photo_1', 'photo'].includes(idLower)) {
+                    if (hasBaseImages && !explicitOverlayIds.has((el.svgId || el.displayId || el.id || '').toLowerCase()) &&
+                        ['clip_1', 'clip-x5f-1', 'clip_x5f_1', 'clip-1', 'photo-1', 'photo_1', 'photo'].includes(idLower)) {
                         return; // skip overlay clip/photo when base already has clipped image
                     }
                     const x = Number(el.x) || 0;
@@ -5351,12 +5502,9 @@
                             coverRebuildBackgroundSvg(publicationCoverEditor.state.photoHref || el.imagePath || '', el, 'export-overlay:image-proxy');
                             return; // do not add proxy as overlay image
                         }
-                        // If the base SVG already has at least one image (e.g., the clipped photo), do not add overlay images
-                        if (images && images.length) return;
-                        // Do not add a duplicate photo overlay if we already have a base photo image; overlays should not replace the clipped base
-                        if (el.displayId && el.displayId.toLowerCase().startsWith('photo') && images.length) {
-                            return;
-                        }
+                        const isExplicitOverlay = explicitOverlayIds.has(
+                            (el.svgId || el.displayId || el.id || '').toLowerCase());
+                        if (images.length && !isExplicitOverlay) return;
                         // Ensure clipPath defs are present if needed
                         let overlayDefs = overlayGroup.querySelector('defs');
                         if (!overlayDefs) {
@@ -5371,6 +5519,8 @@
                             } catch (_e) {}
                         }
                         const imgEl = doc.createElementNS(svgNS, 'image');
+                        imgEl.setAttribute('id', el.displayId || el.id || '');
+                        imgEl.setAttribute('data-z', el.z ?? 0);
                         imgEl.setAttribute('href', el.imagePath);
                         imgEl.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', el.imagePath);
                         imgEl.setAttribute('x', x);
@@ -5451,10 +5601,12 @@
                             applyHidden(poly, el);
                             overlayGroup.appendChild(poly);
                         } else if (type === 'image' && el.imagePath) {
-                            // If base already has images, ignore overlay photo entirely
-                            if (hasBaseImages) return;
-                            // If no base image, allow a single overlay image and attach clip_1 if present
+                            const isExplicitOverlay = explicitOverlayIds.has(
+                                (el.svgId || el.displayId || el.id || '').toLowerCase());
+                            if (hasBaseImages && !isExplicitOverlay) return;
                             const imgEl = doc.createElementNS(svgNS, 'image');
+                            imgEl.setAttribute('id', el.displayId || el.id || '');
+                            imgEl.setAttribute('data-z', el.z ?? 0);
                             imgEl.setAttribute('href', el.imagePath);
                             imgEl.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', el.imagePath);
                             imgEl.setAttribute('x', x);
@@ -5463,7 +5615,7 @@
                             if (h) imgEl.setAttribute('height', h);
                             imgEl.setAttribute('opacity', opacity);
                             imgEl.setAttribute('preserveAspectRatio', 'xMidYMid meet');
-                            if (overlayClipIds.has('clip_1') && root.querySelector('clipPath#clip_1')) {
+                            if (!isExplicitOverlay && overlayClipIds.has('clip_1') && root.querySelector('clipPath#clip_1')) {
                                 imgEl.setAttribute('clip-path', 'url(#clip_1)');
                             }
                             applyHidden(imgEl, el);
@@ -5493,44 +5645,13 @@
                 });
 
                 root.appendChild(overlayGroup);
+                finalizeCoverSvgColors(doc, elements);
                 const serializer = new XMLSerializer();
                 return serializer.serializeToString(doc);
             } catch (err) {
                 console.error('buildMergedSvg failed:', err);
                 return null;
             }
-        }
-
-        function applyAccentHueRemapToStyledElements(accentHex, opts = {}) {
-            const baseNorm = normalizeHexColor(accentHex) || cssColorToHex(accentHex) || ACCENT_DEFAULT;
-            if (!baseNorm || !Array.isArray(publicationCoverEditor.state?.elements)) return false;
-            let changed = false;
-            const remapColor = (val) => {
-                const norm = normalizeHexColor(val) || cssColorToHex(val);
-                if (!norm) return val;
-                if (isNeutralHex(norm)) return val;
-                return remapToAccentHue(norm, baseNorm, opts);
-            };
-            publicationCoverEditor.state.elements.forEach(el => {
-                if (!el) return;
-                const isShape = el.type === 'shape' || el.type === 'clip';
-                if (!isShape) return; // leave text unchanged
-                if (el.color && el.colorFromStyle) {
-                    const next = remapColor(el.color);
-                    if (next && next !== el.color) {
-                        el.color = next;
-                        changed = true;
-                    }
-                }
-                if (el.stroke && el.strokeFromStyle && el.stroke !== 'none' && el.stroke !== 'transparent') {
-                    const nextStroke = remapColor(el.stroke);
-                    if (nextStroke && nextStroke !== el.stroke) {
-                        el.stroke = nextStroke;
-                        changed = true;
-                    }
-                }
-            });
-            return changed;
         }
 
         function scheduleAccentCoverReapply() {
@@ -5546,10 +5667,8 @@
             if (!accentHex) return;
             if (!publicationCoverEditor.currentTemplate && !publicationCoverEditor.state.background) return;
 
-            // Determine template source; default to shared when unknown so shared/global recoloring applies
             const tplInfo = parseCoverTemplateLocation(publicationCoverEditor.currentTemplate || '');
             if (!publicationCoverEditor.templateSource && tplInfo?.source) publicationCoverEditor.templateSource = tplInfo.source;
-            const isUserTemplate = !coverAdaptsToAccent();
 
             publicationCoverEditor.colorsAdjusted = false;
             publicationCoverEditor.hueAdjusted = false;
@@ -5564,17 +5683,10 @@
                 }
             }
 
-            if (!isUserTemplate) {
-                try {
-                    await maybeApplyAccentPaletteToElements();
-                    if (!isCurrent()) return;
-                } catch (err) {
-                    console.warn('cover accent palette apply failed', err);
-                }
-                const hueChanged = applyAccentHueRemapToStyledElements(accentHex);
-                if (hueChanged) publicationCoverEditor.hueAdjusted = true;
-            }
+            await maybeApplyAccentPaletteToElements();
+            if (!isCurrent()) return;
 
+            publicationCoverEditor.state.dirty = true;
             renderCoverOverlay(publicationCoverEditor.state.background);
             renderCoverElementList();
         }
@@ -5642,6 +5754,7 @@
                             const ids = new Set();
                             const imgNodes = Array.from(bg.svgDoc.querySelectorAll('image'));
                             for (const imgNode of imgNodes) {
+                                if (imgNode.closest('#hoakit-overlays')) continue;
                                 const clipAttr = imgNode.getAttribute('clip-path');
                                 if (clipAttr && clipAttr.match(/url\(#.+\)/i)) {
                                     const clipId = clipAttr.replace(/.*url\(#([^\)]+)\).*/, '$1');
@@ -5659,10 +5772,6 @@
                     const filteredOverlay = overlayElems.filter(el => {
                         const idLower = (el.id || el.displayId || '').toLowerCase();
                         if (protectedIds.has(idLower)) return false;
-                        // fallback legacy block list only if we did not detect any protected ids
-                        if (!protectedIds.size) {
-                            return !['photo-1', 'photo_1', 'photo', 'clip_1', 'clip-x5f-1', 'clip_x5f_1', 'clip-1'].includes(idLower);
-                        }
                         return true;
                     });
                     if (filteredOverlay.length) {
@@ -5673,11 +5782,8 @@
                     }
                     // Detect photo frame from saved SVG (mirrors what seedElementsFromSvg does for shared templates)
                     if (!publicationCoverEditor.state.photoFrame) {
-                        const photoNode = bg.svgDoc.querySelector('#photo_1, #photo_x5F_1, #photo-1') ||
-                            bg.svgDoc.getElementById('photo_1') ||
-                            bg.svgDoc.getElementById('photo_x5F_1') ||
-                            bg.svgDoc.getElementById('photo-1');
-                        if (photoNode) {
+                        const photoNode = findCoverPhotoNode(bg.svgDoc);
+                        if (photoNode && !photoNode.closest('#hoakit-overlays')) {
                             try {
                                 const pbb = photoNode.getBBox();
                                 publicationCoverEditor.state.photoFrame = {
@@ -5837,18 +5943,8 @@
                 filterElementsAgainstBackground(publicationCoverEditor.state.elements, publicationCoverEditor.state.background?.svgDoc)
             );
 
-            // Adapt publication fields and shapes for shared/global templates before rendering.
-            if (coverAdaptsToAccent() && !publicationCoverEditor.colorsAdjusted) {
-                await maybeApplyAccentPaletteToElements();
-                if (!isCurrent()) return;
-            }
-
-            // Re-hue only style-sourced fills/strokes to the accent hue after palette mapping (shared/global only)
-            if (coverAdaptsToAccent() && !publicationCoverEditor.hueAdjusted) {
-                const accentHex = getElementValue('modal_accentColor') || ACCENT_DEFAULT;
-                const hueChanged = applyAccentHueRemapToStyledElements(accentHex);
-                if (hueChanged) publicationCoverEditor.hueAdjusted = true;
-            }
+            await maybeApplyAccentPaletteToElements();
+            if (!isCurrent()) return;
 
             renderCoverOverlay(bg);
             renderCoverElementList();
@@ -5858,7 +5954,6 @@
         }
 
         return {
-            applyAccentHueRemapToStyledElements,
             scheduleAccentCoverReapply,
             applyAccentToActiveCover,
             updateCoverTemplatePreview,
@@ -5892,6 +5987,7 @@
             clearCoverSelection,
             handleCoverBackgroundClick,
             loadCoverTemplateBackground,
+            renderCoverTemplateCardPreview,
             renderCoverHandles,
             renderCoverHandlesAtOrigin,
             renderCoverElementSvg,
