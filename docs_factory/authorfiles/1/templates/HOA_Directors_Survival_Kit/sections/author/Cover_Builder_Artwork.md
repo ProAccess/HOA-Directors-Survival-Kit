@@ -24,6 +24,8 @@ A few behaviors follow from this:
 * Text fields named Title, Subtitle, Date, or Byline receive their values from Publication Properties.
 * Rectangles whose names end in `-container` define text areas. They never print and never appear in the Elements list.
 
+Older templates with text and matching container rectangles directly at the SVG root also use those rectangles for layout. The rectangles are omitted from the editor's element list and the exported cover artwork.
+
 ## Organizing Your Layers
 
 Use this structure in Illustrator's Layers panel:
@@ -44,7 +46,7 @@ Follow these rules:
 * **Put text fields and their containers directly inside `hoakit-overlays`**, not inside a group. Text inside a group still receives its value, but it stays on one line and cannot use a container.
 * **Group everything else.** Items placed directly in `hoakit-overlays` must be text, rectangles, ellipses, polygons, paths, lines, images, or groups. Circles, polylines, and symbols placed there on their own are dropped, so put them inside a group. Grouping is also the safest way to keep complex artwork exactly as drawn.
 * **Anything that should never change can stay outside `hoakit-overlays`** as background artwork.
-* **Stack editable items in the order you want them painted.** The Cover Builder follows the exported SVG's drawing order, even when Illustrator retains old Cover Builder layer metadata.
+* **Stack editable items in the order you want them painted.** The Cover Builder follows the exported SVG's drawing order, even when Illustrator retains old Cover Builder layer metadata. Legacy field placeholders recognized by their text, such as Date, also retain that order; place them above a shape when the text should appear on it.
 
 ## Naming Rules
 
@@ -117,7 +119,7 @@ Cover text falls into two kinds, and each has its own rule.
 * **Field text** (Title, Subtitle, Date, and Byline) must remain live text. **Set it in one of the cover fonts below.**
 * **Rotated or condensed live text** keeps its rotation and horizontal scale from Illustrator, such as spine lettering turned 90° and set at 70% width. It appears in the Cover Builder and the published cover exactly where the SVG places it. Keep condensed live text inside `hoakit-overlays` (or outline it): the PDF converter spaces horizontally scaled background text too widely, and only text in `hoakit-overlays` is corrected for this.
 
-**Positioning live lettering.** The Cover Builder and the publishing server space letters with the font's built-in spacing, which matches Illustrator when **Kerning** is **Auto** and **Tracking** is **0** in the Character panel. Export with **Decimal** set to **3** (see the export settings below) so the text's size and scaling arrive exactly. To center lettering between guides, turn on **Align To Glyph Bounds** in the Align panel's options; it centers the visible letters rather than the text's full line height. Outlined lettering avoids these concerns.
+**Positioning live lettering.** The Cover Builder and the publishing server space letters with the font's built-in spacing, which matches Illustrator when **Kerning** is **Auto** and **Tracking** is **0** in the Character panel. Export with **Decimal** set to **4** (see the export settings below) to preserve text and photo scaling. To center lettering between guides, turn on **Align To Glyph Bounds** in the Align panel's options; it centers the visible letters rather than the text's full line height. Outlined lettering avoids these concerns.
 
 **Cover fonts.** These six typefaces are installed on the publishing server, and the Cover Builder displays each of them in every browser. The published cover matches what you see in the editor. Readers see the same typeface on any computer: published PDFs carry their fonts with them, and Word and HTML covers are placed as pictures.
 
@@ -176,6 +178,8 @@ Saving this artwork into the publication's own cover folder preserves the image 
 
 Linked image filenames may contain spaces. When saving a cover, the PDF renderer resolves the image's URL to its local file and embeds the photo in the PDF; downloading the saved PDF does not require a live link to the image.
 
+A clipping path crops a background photo; it does not resize or move the image to fill that path. In Illustrator, edit the image inside its clipping group and make it cover the entire clipping shape, including any intended right and bottom edges. Cover artwork is not automatically inset to printable margins.
+
 To let users replace a photo with **Change Photo**:
 
 * Name the photo `photo-1`.
@@ -201,7 +205,7 @@ Change Photo swaps the image while keeping the frame. Embed images in the SVG (s
 | Font | SVG | Keeps field text live. **Convert To Outlines** would outline the fields too, so outline fixed lettering with **Type > Create Outlines** before exporting instead. |
 | Images | Embed | Keeps the design self-contained |
 | Object IDs | Layer Names | Carries your layer names into the SVG; **required** |
-| Decimal | 3 | Keeps text scaling exact. With fewer places, a horizontal scale of 66.6% is written as 70% and the published lettering runs about 5% longer than in Illustrator. |
+| Decimal | 4 | Preserves text and photo scaling. One decimal place can round a photo's scale from .648 to .6, making it too small to reach the clipping frame's edges. |
 | Minify | Off | Keeps the file readable |
 
 3. Save the file to one of the cover template folders:

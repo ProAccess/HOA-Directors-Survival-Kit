@@ -91,6 +91,110 @@ async function runCoverTemplatePreviewTests() {
             'An explicit overlay photo is retained even when background artwork also has an image');
         check(filterElementsAgainstBackground(editor.state.elements, bg.svgDoc).some(el => el.svgId === 'Photo'),
             'Shared background filtering does not discard an explicit overlay Photo');
+        const legacyUrl = new URL('../docs_factory/publications/cover_templates/cover-example-1.svg', document.baseURI).href;
+        const legacyBg = await editor.actions.loadCoverTemplateBackground(legacyUrl);
+        editor.state.elements = [];
+        editor.state.background = legacyBg;
+        await editor.actions.seedElementsFromSvg(legacyBg.svgDoc, legacyBg.width, legacyBg.height);
+        check(!editor.state.elements.some(el => /-container$/i.test(el.displayId || el.id)),
+            'Legacy import does not list container rectangles as editable artwork');
+        const legacyTitle = editor.state.elements.find(el => el.field === 'title');
+        const legacySubtitle = editor.state.elements.find(el => el.field === 'subtitle');
+        check(Math.abs(legacyTitle?.container?.width - 485.3) < .1 &&
+            Math.abs(legacySubtitle?.container?.width - 435.6) < .1,
+            'Legacy Title and Subtitle reuse author-drawn container widths');
+        const expectedTriangles = {
+            'shape-2-accent-darker': [
+                { x: .29, y: 556.619 }, { x: .29, y: 791.698 }, { x: 67.217, y: 791.698 },
+                { x: 157.304, y: 666.706 }, { x: .29, y: 556.619 }
+            ],
+            'shape-1-accent-light': [
+                { x: 157.304, y: 666.706 }, { x: 67.217, y: 791.698 },
+                { x: 335.573, y: 791.697 }, { x: 157.304, y: 666.706 }
+            ]
+        };
+        const checkTriangles = (elements, stage) => {
+            for (const [id, points] of Object.entries(expectedTriangles)) {
+                const triangle = elements.find(el => (el.svgId || el.displayId || el.id) === id);
+                check(JSON.stringify(triangle?.points) === JSON.stringify(points),
+                    `${stage}: ${id} retains every Illustrator vertex`);
+                check(triangle.width > 0 && triangle.height > 0 && triangle.visible !== false &&
+                    triangle.fill !== 'none', `${stage}: ${id} remains visible with nonzero geometry`);
+            }
+        };
+        checkTriangles(editor.state.elements, 'Legacy import');
+        const checkDate = (elements, stage) => {
+            const date = elements.find(el => (el.displayId || el.id) === 'Date');
+            check(date && Math.abs(date.x - 16.61) < .001 &&
+                Math.abs(date.y + date.font.size - 665.455) < .001,
+                `${stage}: unnamed Date retains its Illustrator baseline`);
+            check(Object.keys(expectedTriangles).every(id =>
+                date.z > elements.find(el => (el.svgId || el.displayId || el.id) === id).z),
+                `${stage}: Date paints above both triangles as in Illustrator`);
+        };
+        checkDate(editor.state.elements, 'Legacy import');
+        const legacyMerged = new DOMParser().parseFromString(
+            await editor.actions.buildMergedSvg(legacyBg, editor.state.elements), 'image/svg+xml');
+        check(!Array.from(legacyMerged.querySelectorAll('[id]')).some(node => /-container$/i.test(node.id)),
+            'Export removes legacy layout containers from printed artwork');
+        const ids = Array.from(legacyMerged.querySelectorAll('[id]')).map(node => node.id);
+        check(new Set(ids).size === ids.length, 'Legacy Save replaces root artwork without duplicating exported IDs');
+        const legacyReopened = editor.actions.extractOverlayElements(legacyMerged);
+        check(legacyReopened.length > 0,
+            'Legacy saved cover reopens successfully in the explicit-overlay importer');
+        checkTriangles(legacyReopened, 'First Save/reopen');
+        checkDate(legacyReopened, 'First Save/reopen');
+        const savedAgain = new DOMParser().parseFromString(await editor.actions.buildMergedSvg(
+            { ...legacyBg, svgDoc: legacyMerged }, legacyReopened), 'image/svg+xml');
+        checkTriangles(editor.actions.extractOverlayElements(savedAgain), 'Second Save/reopen');
+        checkDate(editor.actions.extractOverlayElements(savedAgain), 'Second Save/reopen');
+        const rasterUrl = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(savedAgain)],
+            { type: 'image/svg+xml' }));
+        try {
+            const raster = new Image();
+            raster.src = rasterUrl;
+            await raster.decode();
+            const canvas = document.createElement('canvas');
+            canvas.width = legacyBg.width;
+            canvas.height = legacyBg.height;
+            const context = canvas.getContext('2d');
+            context.drawImage(raster, 0, 0, canvas.width, canvas.height);
+            for (const [id, x, y] of [
+                ['shape-2-accent-darker', 20, 750], ['shape-1-accent-light', 180, 750]
+            ]) {
+                const pixel = Array.from(context.getImageData(x, y, 1, 1).data);
+                context.clearRect(0, 0, 1, 1);
+                if (id === 'shape-1-accent-light') {
+                    const shader = savedAgain.getElementById('shader-accent-ligher');
+                    context.globalAlpha = Number(shader.getAttribute('fill-opacity'));
+                    context.fillStyle = shader.getAttribute('fill');
+                    context.fillRect(0, 0, 1, 1);
+                }
+                context.globalAlpha = Number(savedAgain.getElementById(id).getAttribute('fill-opacity'));
+                context.fillStyle = savedAgain.getElementById(id).getAttribute('fill');
+                context.fillRect(0, 0, 1, 1);
+                context.globalAlpha = 1;
+                const expected = Array.from(context.getImageData(0, 0, 1, 1).data);
+                check(pixel.every((channel, index) => Math.abs(channel - expected[index]) <= 1) && pixel[3] > 0,
+                    `${id} actually paints its expected color after two Saves (${pixel}; expected ${expected})`);
+            }
+        } finally {
+            URL.revokeObjectURL(rasterUrl);
+        }
+        const spacesDoc = legacyMerged.cloneNode(true);
+        Object.keys(expectedTriangles).forEach(id => {
+            const node = spacesDoc.getElementById(id);
+            node.setAttribute('points', node.getAttribute('points').replaceAll(',', ' '));
+        });
+        checkTriangles(editor.actions.extractOverlayElements(spacesDoc), 'Space-separated overlay import');
+        const duplicated = legacyMerged.cloneNode(true);
+        const shape = duplicated.querySelector('#hoakit-overlays > polygon, #hoakit-overlays > rect');
+        check(!!shape, 'Saved legacy fixture contains editable shapes');
+        duplicated.documentElement.insertBefore(shape.cloneNode(true), duplicated.documentElement.firstChild);
+        const recovered = editor.actions.extractOverlayElements(duplicated);
+        check(recovered.length > 0 &&
+            Array.from(duplicated.querySelectorAll('[id]')).filter(node => node.id === shape.id).length === 1,
+            'Older saved files recover duplicate root/overlay shapes while preserving the editable copy');
         return { passed: checks };
     } finally {
         if (bg?.dataUrl?.startsWith('blob:')) URL.revokeObjectURL(bg.dataUrl);

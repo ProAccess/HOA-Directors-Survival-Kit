@@ -48,6 +48,33 @@ Normal-mode document properties do not edit Special classification.
 Run `PHP_BIN=/path/to/php node docs_factory/tests/special_publication_test.js`
 for persistence, validation, catalog rendering, and properties-control regressions.
 
+### Available publishing formats
+
+Publication Properties shows **Make available as...** beside Special, with
+**Word (.docx)**, **Web (.html)**, and **PDF (.pdf)** checkboxes. Hover over the
+group label for its purpose, or over the Special checkbox and label for its
+classification explanation. Publication Properties tooltips render above the
+dialog; the format-group label also supports keyboard focus.
+
+Save Publication Properties records a top-level `available_formats` array in
+the selected publication's YAML file, not in the manifest:
+
+```yaml
+available_formats:
+  - docx
+  - pdf
+```
+
+At least one format must be selected. Publications without this property offer
+all three formats. The publishing dropdown uses this list in both normal and
+author modes and reloads it when switching publication variants. A previously
+selected format that is no longer available is replaced with the first allowed
+format (Word, Web, then PDF). Other format-specific YAML settings are retained.
+The list controls the publishing menu; it does not delete existing outputs.
+
+Run `node docs_factory/tests/publication_available_formats_test.js` for the
+properties, defaults, validation, dropdown, and variant-selection regressions.
+
 ## Packaging and catalog submission
 
 Packages require a valid `_publications.json`. Packaging validates every

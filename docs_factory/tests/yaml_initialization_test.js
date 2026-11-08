@@ -36,9 +36,10 @@ function request(action, relativePath = yamlPath, extra = {}) {
         $assn_ID = 'test-association';
         $area_segment = 'templates/';
         $rel_pages_base_dir = $input['base'] . '/';
+        $path_authorfiles = $input['base'] . '/authorfiles';
         $utilitiesDir = $input['utilities'];
         function getPublicationAuthorFallbackFromUserRecord($author) { return $author; }
-        eval($input['validator']);
+        eval(str_replace('__DIR__', var_export($utilitiesDir, true), $input['validator']));
         eval('if (false) {' . str_replace('__DIR__', '$utilitiesDir', $input['handler']) . '}');
     `], {
         input: JSON.stringify({

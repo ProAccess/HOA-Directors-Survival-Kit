@@ -21,6 +21,14 @@
         }
 
         function normalizeCoverSvgNames(doc) {
+            // Older merges retained root artwork after promoting it into the editable overlay.
+            const overlayIds = new Set(Array.from(doc.querySelectorAll('#hoakit-overlays > [id]'))
+                .map(node => node.getAttribute('id')));
+            Array.from(doc.documentElement.children).forEach(node => {
+                if (['rect', 'path', 'polygon', 'ellipse', 'circle', 'line', 'polyline', 'text'].includes(node.localName) &&
+                    !node.closest('#hoakit-overlays') &&
+                    overlayIds.has(node.getAttribute('id'))) node.remove();
+            });
             const renamed = new Map();
             const ids = new Set();
             const nodes = Array.from(doc.querySelectorAll('[id]'));
@@ -803,13 +811,8 @@
                         common.groupBounds = { x, y, width: w, height: h };
                         common.locked = ['1', 'true'].includes(node.getAttribute('data-locked'));
                     } else if (shapeKind === 'polygon' && node.getAttribute('points')) {
-                        const ptsStr = node.getAttribute('points');
-                        const pts = ptsStr.trim().split(/\s+/).map(p => p.split(/[\s,]/).filter(Boolean).map(Number)).filter(a => a.length === 2 && a.every(Number.isFinite)).map(p => ({
-                            x: p[0],
-                            y: p[1]
-                        }));
                         common.shape = 'polygon';
-                        common.points = pts;
+                        common.points = parsePolygonPoints(node.getAttribute('points'));
                     } else if (shapeKind === 'path' && node.getAttribute('d')) {
                         common.shape = 'path';
                         common.pathData = node.getAttribute('d');
@@ -878,6 +881,19 @@
             publicationCoverEditor.listen(window, 'pointermove', handleCoverPointerMove);
             publicationCoverEditor.listen(window, 'pointerup', endCoverDrag);
             publicationCoverEditor.listen(window, 'pointercancel', endCoverDrag);
+        }
+
+        function parsePolygonPoints(value) {
+            const coordinates = value.trim().split(/[\s,]+/).map(Number);
+            if (coordinates.length < 6 || coordinates.length % 2 ||
+                !coordinates.every(Number.isFinite)) {
+                throw new Error('Cover polygon has invalid points: expected at least three complete coordinate pairs.');
+            }
+            const points = [];
+            for (let i = 0; i < coordinates.length; i += 2) {
+                points.push({ x: coordinates[i], y: coordinates[i + 1] });
+            }
+            return points;
         }
 
         function normalizeHexColor(hex) {
@@ -1301,6 +1317,9 @@
 
                     // Render from a clone with hidden template text and removed baked overlays so UI overlay toggles work
                     const renderDoc = doc.cloneNode(true);
+                    renderDoc.querySelectorAll('[id], [data-name]').forEach(node => {
+                        if (/-container$/i.test(parseCoverColorName(node.getAttribute('data-name') || node.id).base)) node.remove();
+                    });
                     hideOriginalTemplateText(renderDoc);
                     hideOriginalTemplateShapes(renderDoc);
                     Array.from(renderDoc.querySelectorAll('#hoakit-overlays')).forEach(n => n.parentNode && n.parentNode.removeChild(n));
@@ -3546,7 +3565,8 @@
             };
 
             const elems = [];
-            let zCounter = 0;
+            const sourceOrder = new Map(Array.from(svgDoc.querySelectorAll('*'))
+                .map((node, index) => [node, index]));
 
             // We add groups in DOM order during traversal to preserve stacking
             const addText = (id, label, fillDefault, sizeDefault) => {
@@ -3556,10 +3576,6 @@
                 if (node.hasAttribute('id')) return;
                 const nodeId = ensureId('text', id);
                 const transform = getCumulativeTransform(node);
-                const {
-                    tx,
-                    ty
-                } = transform;
                 const clsInline = inlineStyle(node);
                 const clsClass = classStyle(node);
                 const cls = Object.assign({}, clsClass, clsInline);
@@ -3567,28 +3583,11 @@
                 const fsInline = Number.isFinite(cls.fontSize) ? cls.fontSize : NaN;
                 const fsClass = Number.isFinite(clsClass.fontSize) ? clsClass.fontSize : NaN;
                 let fs = Number.isFinite(fsAttr) ? fsAttr : (Number.isFinite(fsClass) ? fsClass : sizeDefault);
-                const hasAttrX = node.hasAttribute('x');
-                const hasAttrY = node.hasAttribute('y');
-                let x = (hasAttrX ? toNum(node.getAttribute('x'), 180) : 180);
-                let y = (hasAttrY ? toNum(node.getAttribute('y'), 180) : 180);
+                const first = node.querySelector('tspan') || node;
+                const x = toNum(first.getAttribute('x') ?? node.getAttribute('x'), 0);
+                const y = toNum(first.getAttribute('y') ?? node.getAttribute('y'), 0);
                 const fill = clsInline.fill || node.getAttribute('fill') || clsClass.fill || fillDefault;
-                // Use bbox when available to position by top-left of text box
-                try {
-                    const bb = node.getBBox();
-                    if (bb) {
-                        // getBBox excludes parent transforms; add tx/ty when falling back to bbox
-                        if (!hasAttrX) x = bb.x;
-                        if (!hasAttrY) y = bb.y;
-                        if (!Number.isFinite(fsAttr) && !Number.isFinite(fsClass) && bb.height) {
-                            fs = Math.max(fs, Math.round(bb.height));
-                        }
-                    }
-                } catch (_e) {}
-                // Apply full cumulative transform to anchor and adjust width/height if bbox provided
                 const mapped = applyMatrix(transform, x, y);
-                x = mapped.x;
-                y = mapped.y;
-                // Do not nudge text; keep SVG-native positioning so it aligns with lines/shapes
                 const text = (node.textContent || '').trim();
                 const familyAttr = normalizeFontFamilyName(node.getAttribute('font-family'));
                 if (familyAttr) {
@@ -3599,8 +3598,8 @@
                     displayId: label || id,
                     type: 'text',
                     parentId: findParentId(node),
-                    x,
-                    y,
+                    x: mapped.x,
+                    y: mapped.y - fs,
                     width: viewW * 0.8,
                     height: fs * 1.2,
                     color: fill,
@@ -3613,7 +3612,7 @@
                     },
                     text,
                     colorFromStyle: Boolean(clsInline.fill || clsClass.fill),
-                    z: zCounter++
+                    z: sourceOrder.get(node)
                 };
                 ensureCoverElementBases(textEl);
                 elems.push(textEl);
@@ -3654,28 +3653,7 @@
 
             // Named shapes
             const pointsBBox = (pts) => {
-                const pairs = pts.trim().split(/\s+/).map(p => p.split(/[,\s]/).filter(Boolean).map(Number)).filter(a => a.length === 2 && a.every(n => Number.isFinite(n)));
-                if (!pairs.length) return null;
-                const xs = pairs.map(p => p[0]);
-                const ys = pairs.map(p => p[1]);
-                const minX = Math.min(...xs);
-                const maxX = Math.max(...xs);
-                const minY = Math.min(...ys);
-                const maxY = Math.max(...ys);
-                return {
-                    x: minX,
-                    y: minY,
-                    width: maxX - minX,
-                    height: maxY - minY
-                };
-            };
-
-            const parsePolygonPoints = (pts) => {
-                const pairs = pts.trim().split(/\s+/).map(p => p.split(/[\s,]/).filter(Boolean).map(Number)).filter(a => a.length === 2 && a.every(n => Number.isFinite(n)));
-                return pairs.map(p => ({
-                    x: p[0],
-                    y: p[1]
-                }));
+                return getPolygonBBox(parsePolygonPoints(pts));
             };
 
             const pushShape = (id, fallback) => {
@@ -3803,7 +3781,7 @@
                     opacity: opacity,
                     colorFromStyle: Boolean(clsInline.fill || clsClass.fill),
                     strokeFromStyle: Boolean(clsInline.stroke || clsClass.stroke || Number.isFinite(clsInline.strokeWidth) || Number.isFinite(clsClass.strokeWidth)),
-                    z: zCounter++
+                    z: sourceOrder.get(node)
                 };
                 if (tag === 'line') {
                     shapeEl.x1 = toNum(node.getAttribute('x1'), x);
@@ -3944,7 +3922,7 @@
                         type: resolvedType,
                         parentId: parentId || findParentId(node),
                         visible: vis,
-                        z: zCounter++,
+                        z: sourceOrder.get(node),
                         clipPath: clipPathAttr || '',
                         clipPathId,
                         clipPathDef
@@ -4050,28 +4028,14 @@
                         let points = null;
                         let pathData = '';
                         if (tag === 'polygon' && node.getAttribute('points')) {
-                            const bb = (() => {
-                                const pairs = node.getAttribute('points').trim().split(/\s+/).map(p => p.split(/[\s,]/).filter(Boolean).map(Number)).filter(a => a.length === 2 && a.every(n => Number.isFinite(n)));
-                                if (!pairs.length) return null;
-                                const xs = pairs.map(p => p[0]);
-                                const ys = pairs.map(p => p[1]);
-                                return {
-                                    x: Math.min(...xs),
-                                    y: Math.min(...ys),
-                                    width: Math.max(...xs) - Math.min(...xs),
-                                    height: Math.max(...ys) - Math.min(...ys)
-                                };
-                            })();
+                            points = parsePolygonPoints(node.getAttribute('points'));
+                            const bb = getPolygonBBox(points);
                             if (bb) {
                                 x = bb.x + tx;
                                 y = bb.y + ty;
                                 w = bb.width;
                                 h = bb.height;
                             }
-                            points = node.getAttribute('points').trim().split(/\s+/).map(p => p.split(/[\s,]/).filter(Boolean).map(Number)).filter(a => a.length === 2 && a.every(n => Number.isFinite(n))).map(p => ({
-                                x: p[0],
-                                y: p[1]
-                            }));
                         }
                         if (tag === 'path') {
                             pathData = node.getAttribute('d') || '';
@@ -4226,14 +4190,37 @@
                 }
             })();
 
-            const finalFiltered = filtered.filter(el => {
+            let finalFiltered = filtered.filter(el => {
+                if (/-container$/i.test(parseCoverColorName(el.displayId || el.id).base)) return false;
                 if ((el.type || '').toLowerCase() !== 'image') return true;
                 if (el.displayId === 'photo_1' && hasNamedPhoto) return false;
                 const idLower = (el.id || el.displayId || '').toLowerCase();
                 if (protectedIds.size && protectedIds.has(idLower)) return false;
                 return true;
             });
+            // Legacy templates keep fields at the SVG root; reuse explicit-overlay text/container layout.
+            const rootContainers = Array.from(svgRoot.children).filter(node =>
+                /-container$/i.test(parseCoverColorName(node.getAttribute('data-name') || node.id).base));
+            if (rootContainers.length) {
+                const textDoc = svgDoc.cloneNode(true);
+                const overlay = textDoc.createElementNS('http://www.w3.org/2000/svg', 'g');
+                overlay.setAttribute('id', 'hoakit-overlays');
+                const fieldNames = new Set(rootContainers.map(node =>
+                    parseCoverColorName(node.getAttribute('data-name') || node.id).base.toLowerCase().replace(/-container$/, '')));
+                Array.from(textDoc.documentElement.children).forEach(node => {
+                    const name = parseCoverColorName(node.getAttribute('data-name') || node.id).base.toLowerCase();
+                    if (/-container$/i.test(name) || (node.localName === 'text' && fieldNames.has(name))) {
+                        overlay.appendChild(node);
+                    }
+                });
+                textDoc.documentElement.appendChild(overlay);
+                const textElements = new Map(extractOverlayElements(textDoc, 'legacy-text-containers')
+                    .filter(el => el.type === 'text').map(el => [el.id, el]));
+                finalFiltered = finalFiltered.map(el => textElements.has(el.id) ?
+                    { ...textElements.get(el.id), z: el.z } : el);
+            }
             // Reassign z based on DOM traversal order to match source stacking
+            finalFiltered.sort((a, b) => a.z - b.z);
             finalFiltered.forEach((el, idx) => {
                 el.z = idx;
             });
@@ -5188,6 +5175,9 @@
                 let doc;
                 if (bg?.svgDoc) {
                     doc = bg.svgDoc.cloneNode(true);
+                    doc.querySelectorAll('[id], [data-name]').forEach(node => {
+                        if (/-container$/i.test(parseCoverColorName(node.getAttribute('data-name') || node.id).base)) node.remove();
+                    });
                 } else if (bg?.dataUrl) {
                     // Build a fresh SVG using the raster background
                     doc = document.implementation.createDocument(svgNS, 'svg');
@@ -5394,6 +5384,13 @@
                 const explicitOverlayIds = new Set(Array.from(old?.children || [])
                     .map(node => (node.getAttribute('id') || '').toLowerCase()));
                 if (old && old.parentNode) old.parentNode.removeChild(old);
+
+                const promotedIds = new Set((elements || []).filter(el => !el.isBackgroundProxy)
+                    .flatMap(el => [el.svgId, el.displayId, el.id].filter(Boolean)));
+                Array.from(root.children).forEach(node => {
+                    if (['rect', 'path', 'polygon', 'ellipse', 'circle', 'line', 'polyline', 'text'].includes(node.localName) &&
+                        promotedIds.has(node.getAttribute('id'))) node.remove();
+                });
 
                 if (stripTemplateText) {
                     removeTemplateTextNodes(doc);

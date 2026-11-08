@@ -76,11 +76,44 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         if (labelEl) labelEl.textContent = getFormatLabel(fmt);
     }
 
+    function getPublicationAvailableFormats(yamlData) {
+        const formats = yamlData.available_formats ?? ['docx', 'html', 'pdf'];
+        if (!Array.isArray(formats) || !formats.length ||
+            formats.some(format => !['docx', 'html', 'pdf'].includes(format))) {
+            throw new Error('Make available as… requires at least one supported format: Word, Web, or PDF.');
+        }
+        return ['docx', 'html', 'pdf'].filter(format => formats.includes(format));
+    }
+
+    function applyPublicationAvailableFormats(row, yamlData) {
+        const formats = getPublicationAvailableFormats(yamlData);
+        row.querySelectorAll('.format-dropdown-menu [data-format]').forEach(item => {
+            const available = formats.includes(item.getAttribute('data-format'));
+            item.hidden = !available;
+            item.style.display = available ? '' : 'none';
+        });
+        const input = row.querySelector('.publish-format-select');
+        if (!input) return;
+        const preferred = input.dataset.userSelected === 'true' ? input.value :
+            (yamlData.preferred_format || input.value);
+        input.value = formats.includes(preferred) ? preferred : formats[0];
+        input.dataset.previousFormat = input.value;
+        setFormatLabel(row, input.value);
+    }
+
+    async function refreshPublicationAvailableFormats(row, assn_ID) {
+        const selectedPath = row.dataset.selectedMdFile;
+        const yamlData = await loadYamlData(assn_ID, row.dataset.pubName, selectedPath, true);
+        if (row.dataset.selectedMdFile !== selectedPath) return;
+        applyPublicationAvailableFormats(row, yamlData);
+        await updatePreviewDownloadButtonStates(row.dataset.templateId);
+    }
+
     function initFormatDropdownForRow(row) {
         if (!row) return;
         const hidden = row.querySelector('.publish-format-select');
         const labelEl = row.querySelector('.format-dropdown-label');
-        const items = row.querySelectorAll('.format-dropdown-menu [data-format]');
+        const items = row.querySelectorAll('.format-dropdown-menu [data-format]:not([hidden])');
         if (!hidden || !labelEl || !items.length) return;
 
         // Dispose any existing tooltips then re-init for standard hover
@@ -713,6 +746,10 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
     <title>Publish Documents</title>
     <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
     <style>
+        .tooltip.publication-properties-tooltip {
+            z-index: 3001;
+        }
+
         .format-dropdown-menu .dropdown-item {
             font-size: 15px;
         }
@@ -2563,6 +2600,15 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 row.setAttribute('data-selected-yaml-file', `${templateName}/${yamlFile}`);
             }
 
+            try {
+                await refreshPublicationAvailableFormats(row, fields.assn_ID.value);
+            } catch (error) {
+                console.error('Could not load available publication formats:', error);
+                showAlert('Publication formats', error.message);
+                return;
+            }
+            if (row.dataset.selectedMdFile !== selectedPath) return;
+
             // Persist selection for this mode/template.
             const fmt = row.querySelector('.publish-format-select')?.value || 'html';
             savePublicationSelection(templateName, selectedPath, fmt);
@@ -3071,7 +3117,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                                     <span class="format-dropdown-label">Select format</span>
                                 </button>
                                 <div class="dropdown-menu format-dropdown-menu" style="width:100%;">
-                                    ${publishFormats.map(format => {
+                                    ${publishFormats.filter(format => ['docx', 'html', 'pdf'].includes(format.value)).map(format => {
                                         const tip = (format.tooltip || format.text || '').replace(/"/g, '&quot;');
                                         return `<a class="dropdown-item" href="javascript:void(0);" data-format="${format.value}" data-toggle="tooltip" data-placement="auto" data-boundary="window" data-original-title="${tip}" title="${tip}">${format.text}</a>`;
                                     }).join('')}
@@ -10188,6 +10234,16 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
 
             // Deep clone to avoid modifying the original
             const yamlData = JSON.parse(JSON.stringify(fullYamlObjectForModal));
+            const formatControls = document.querySelectorAll('[data-publication-available-format]');
+            if (formatControls.length) {
+                yamlData.available_formats = getPublicationAvailableFormats({
+                    available_formats: Array.from(formatControls).filter(input => input.checked)
+                        .map(input => input.value)
+                });
+                if (!yamlData.available_formats.includes(yamlData.preferred_format)) {
+                    yamlData.preferred_format = yamlData.available_formats[0];
+                }
+            }
             HOACoverPages.saveBack(yamlData, publicationCoverBackEditor,
                 getCheckboxValue('modal_coverBackEnabled'));
 
@@ -10571,6 +10627,11 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
 
             // Keep in-memory YAML in sync so reopening the modal shows the saved cover/template
             fullYamlObjectForModal = yamlData;
+            const savedRow = document.querySelector(`#publish_publications_table tr[data-pub-name="${lastSelection.publicationName}"]`);
+            if (savedRow) {
+                applyPublicationAvailableFormats(savedRow, yamlData);
+                await updatePreviewDownloadButtonStates(savedRow.dataset.templateId);
+            }
             const savedTpl = (yamlData.cover && (yamlData.cover.output_svg || yamlData.cover.template || yamlData.cover.template_source)) ||
                 yamlData.cover_template || publicationCoverEditor.currentTemplate || '';
             if (savedTpl) {
@@ -10806,18 +10867,32 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                     </div>
                 </div>
                 
-                ${getCurrentModeForStorage() === 'author' ? `
                 <div style="margin-bottom:15px;">
+                    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:25px; margin-bottom:10px;">
+                    ${getCurrentModeForStorage() === 'author' ? `
                     <label for="modal_specialTemplate" style="font-size:0.85em; font-weight:600;"
                            data-toggle="tooltip" data-placement="top"
-                           title="A <em>Special</em> template is usually one that serves a purpose other than normal article, manual, guide, etc., such as a graphic, binder cover, chart, cheat-sheet, etc.">
+                           title="A Special template serves a purpose other than a normal article, manual, or guide, such as a graphic, binder cover, chart, or cheat-sheet. Enter a 1-3 word label and a brief description to appear above it in the publications catalog.">
                         <input type="checkbox" id="modal_specialTemplate" aria-controls="modal_specialPanel" aria-expanded="false"
                                onchange="document.getElementById('modal_specialPanel').hidden = !this.checked; this.setAttribute('aria-expanded', String(this.checked));">
                         Special
                     </label>
+                    ` : ''}
+                    <fieldset style="border:0; padding:0; margin:0;">
+                        <legend tabindex="0" style="font-size:0.85em; font-weight:600; margin-bottom:4px;"
+                                data-toggle="tooltip" data-placement="top"
+                                title="Choose which output formats appear in this publication's publishing menu, in both normal and author modes. Select at least one.">Make available as…</legend>
+                        <div style="display:flex; flex-wrap:wrap; gap:15px;">
+                            ${[['docx', 'Word (.docx)'], ['html', 'Web (.html)'], ['pdf', 'PDF (.pdf)']].map(([value, label]) =>
+                                `<label for="modal_availableFormat_${value}" style="font-size:0.85em; margin:0;">
+                                    <input type="checkbox" id="modal_availableFormat_${value}" data-publication-available-format value="${value}" checked> ${label}
+                                </label>`).join('')}
+                        </div>
+                    </fieldset>
+                    </div>
+                    ${getCurrentModeForStorage() === 'author' ? `
                     <small id="modal_specialInternalNotice" hidden style="font-size:0.78em;">Internal guides retain their internal classification.</small>
                     <div id="modal_specialPanel" hidden style="padding:10px; border:1px solid #ddd; border-radius:4px;">
-                        <p style="font-size:0.78em; margin-bottom:10px;">A <em>Special</em> template is usually one that serves a purpose other than normal article, manual, guide, etc., such as a graphic, binder cover, chart, cheat-sheet, etc. Below, enter a 1-3 word label and a brief description that will be displayed above it in the publications catalog.</p>
                         <div style="display:grid; grid-template-columns:1fr 2fr; gap:15px;">
                             <div>
                                 <label for="modal_specialLabel" style="display:block; font-size:0.8em; font-weight:600;">Label</label>
@@ -10829,7 +10904,8 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                             </div>
                         </div>
                     </div>
-                </div>` : ''}
+                    ` : ''}
+                </div>
 
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
                     <div>
@@ -11682,6 +11758,11 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
 
         if (!yamlData) return;
 
+        const availableFormats = getPublicationAvailableFormats(yamlData);
+        document.querySelectorAll('[data-publication-available-format]').forEach(input => {
+            input.checked = availableFormats.includes(input.value);
+        });
+
         const specialCheckbox = document.getElementById('modal_specialTemplate');
         if (specialCheckbox) {
             const special = yamlData.specialPublication || {};
@@ -12111,9 +12192,10 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         setTimeout(() => {
             $('#modal_dialog [data-toggle="tooltip"]').each(function() {
                 $(this).tooltip({
-                    trigger: 'hover',
+                    trigger: 'hover focus',
                     html: true,
                     container: 'body',
+                    template: '<div class="tooltip publication-properties-tooltip" role="tooltip"><div class="arrow"></div><div class="tooltip-inner"></div></div>',
                     delay: {
                         "show": 500,
                         "hide": 100
@@ -15402,7 +15484,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
     /**
      * Load YAML data for a specific template (used by modal)
      */
-    async function loadYamlData(assn_ID, publicationName, specificSelectedFileRelativePath) {
+    async function loadYamlData(assn_ID, publicationName, specificSelectedFileRelativePath, requireSuccess = false) {
         try {
             const yamlPathToFetch = specificSelectedFileRelativePath ?
                 resolveYamlPathForMarkdown(specificSelectedFileRelativePath) :
@@ -15449,6 +15531,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                         console.log(`📄 Parsed YAML object:`, yamlObj);
                     } catch (parseError) {
                         console.error('Error parsing YAML content:', parseError);
+                        if (requireSuccess) throw parseError;
                         yamlObj = null;
                     }
                 }
@@ -15494,6 +15577,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                         sectionHdgSize: getYamlValue(yamlObj, selectedFormatKey, 'sectionator.section_hdg_size', 'normal'),
                         // Include preferred_format from top-level YAML (not format-specific)
                         preferred_format: yamlObj.preferred_format || null,
+                        available_formats: yamlObj.available_formats,
                         sectionHdgStyle: getYamlValue(yamlObj, selectedFormatKey, 'sectionator.section_hdg_style', 'normal'),
                         cover_template: yamlObj.cover_template || null,
                         cover_output_svg: (yamlObj.cover && yamlObj.cover.output_svg) || null,
@@ -15520,15 +15604,18 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                     console.log(`📄 Extracted YAML data for modal:`, extractedData);
                     return extractedData;
                 } else {
+                    if (requireSuccess) throw new Error('Publication YAML could not be parsed.');
                     console.warn('YAML object could not be parsed, returning defaults');
                     return {};
                 }
             } else {
+                if (requireSuccess) throw new Error(result.message || 'No publication YAML data was returned.');
                 console.warn('No YAML data found in response, returning defaults');
                 return {};
             }
         } catch (error) {
             console.error('Error loading YAML data:', error);
+            if (requireSuccess) throw error;
             return {};
         }
     }
@@ -15591,21 +15678,12 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             const formatSelect = row.querySelector('.publish-format-select');
 
             if (pubName && formatSelect) {
-                if (formatSelect.dataset.userSelected === 'true') {
-                    continue; // Preserve user-chosen format in this session
-                }
                 try {
-                    const yamlData = await loadYamlData(assn_ID, pubName, null);
-                    if (yamlData?.preferred_format) {
-                        formatSelect.value = yamlData.preferred_format;
-                        setFormatLabel(formatSelect.closest('tr'), yamlData.preferred_format);
-                        // Update the previousFormat data attribute to match
-                        formatSelect.dataset.previousFormat = yamlData.preferred_format;
-                        restoredCount++;
-                        console.log(`✅ Restored format "${yamlData.preferred_format}" for ${pubName}`);
-                    }
+                    await refreshPublicationAvailableFormats(row, assn_ID);
+                    restoredCount++;
                 } catch (error) {
-                    console.warn(`⚠️ Could not restore format for ${pubName}:`, error);
+                    console.error(`Could not restore formats for ${pubName}:`, error);
+                    showAlert('Publication formats', `${pubName}: ${error.message}`);
                 }
             }
         }
