@@ -163,6 +163,12 @@ foreach ($publications as $row) {
         error_log("publications.php: skipping pub_id {$pub_id}; entry file not found: {$template_folder_filesystem_path}{$base_pub_filename}");
         continue;
     }
+    try {
+        $delivery = getPublicationDeliverySettings($template_folder_filesystem_path, $base_pub_filename);
+    } catch (Exception $e) {
+        error_log("publications.php: delivery settings for {$pub_id}: " . $e->getMessage());
+        continue;
+    }
 
     $specialLabel = '';
     $specialDescription = '';
@@ -196,6 +202,8 @@ foreach ($publications as $row) {
         'kind' => (string)($row['pub_kind'] ?? 'publication'),
         'special_label' => $specialLabel,
         'special_description' => $specialDescription,
+        'customized' => $delivery['customized'],
+        'available_formats' => $delivery['available_formats'],
         'pin_order' => $row['pub_pin_order'] === null ? null : (int)$row['pub_pin_order'],
     ];
 }
@@ -223,6 +231,8 @@ if (count($entries) > 0) {
 function renderPublicationEntry(array $entry, string $url_path_kit_images): void
 {
     extract($entry);
+    $customized = $entry['customized'] ?? true;
+    $available_formats = $entry['available_formats'] ?? ['docx', 'pdf'];
     $attr = static fn($value): string => htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 
     if ($kind === 'companion' && ($special_label ?? '') !== '' && ($special_description ?? '') !== '') {
@@ -243,10 +253,13 @@ function renderPublicationEntry(array $entry, string $url_path_kit_images): void
                   data-author-id='" . $attr($author_id) . "'
                   data-generated-doc-folder-base='" . $attr($generated_doc_folder_base) . "'
                   data-pub-kind='" . $attr($kind) . "'
+                  data-customized='" . ($customized ? 'true' : 'false') . "'
                   >";
 
     echo "<div class='pub-header'>";
-    echo "<div class='pub-select'><label for='selectBox_$pub_id' style='font-size:9px; padding:0px 0px'>SELECT</label><input type='checkbox' id='selectBox_$pub_id' name='selectBox' value='$pub_id' class='pub-checkbox' style='width: 18px;height:18px;'></div>";
+    if ($customized) {
+        echo "<div class='pub-select'><label for='selectBox_$pub_id' style='font-size:9px; padding:0px 0px'>SELECT</label><input type='checkbox' id='selectBox_$pub_id' name='selectBox' value='$pub_id' class='pub-checkbox' style='width: 18px;height:18px;'></div>";
+    }
     $featured = $pin_order !== null
         ? "<span class='pub-featured' style='margin-left: 10px; padding: 1px 6px; border-radius: 3px; background: #f5c542; color: #183F71; font-size: .7rem; font-weight: 600; vertical-align: middle;'>&#9733; Featured</span>"
         : '';
@@ -258,7 +271,7 @@ function renderPublicationEntry(array $entry, string $url_path_kit_images): void
     // Add position and organization on new line if present
     $additional_info = '';
     if (!empty($position) || !empty($organization)) {
-        $additional_info = '<br>';
+        $additional_info = ', ';
         if (!empty($position)) {
             $additional_info .= htmlspecialchars($position);
             if (!empty($organization)) {
@@ -269,9 +282,30 @@ function renderPublicationEntry(array $entry, string $url_path_kit_images): void
         }
     }
 
-    echo "<div class='pub-author'><span>&mdash;&nbsp;" . htmlspecialchars($author_display) . $additional_info . "</span></div>";
+    echo "<div class='pub-actions'>";
+    if ($customized) {
+        $tip = $attr('When checked, compares context topics with your CC&Rs and Bylaws and enhances customization using AI. AI output still requires review.');
+        echo "<label for='aiEnhanceCreate_$pub_id' data-toggle='tooltip' title='$tip'><input type='checkbox' class='ai-enhance-checkbox' id='aiEnhanceCreate_$pub_id' checked> AI enhance</label>";
+        $disabled = empty($_SESSION['login']) ? ' disabled' : '';
+        echo "<div><button type='button' class='dialog-button button-default publication-create-button' onclick='genDoc(this.closest(\".pub-container\"))'$disabled>Create &amp; Edit</button></div>";
+    } else {
+        echo "<div class='publication-downloads'>Download: ";
+        foreach ($available_formats as $format) {
+            $file = pathinfo($base_pub_filename, PATHINFO_FILENAME) . '.' . $format;
+            $label = $format === 'docx' ? 'Word (.docx)' : 'PDF (.pdf)';
+            if (is_file($pub_examples_folder_filesystem . $file) && filesize($pub_examples_folder_filesystem . $file) > 0) {
+                echo "<a class='btn btn-sm btn-light' download href='" . $attr($pub_examples_folder_url . rawurlencode($file)) . "'>" . $attr($label) . "</a> ";
+            } else {
+                error_log("publications.php: missing fixed download {$pub_id}: {$file}");
+                echo "<span class='publication-download-unavailable'>" . $attr($label) . " — not yet published</span> ";
+            }
+        }
+        echo "</div>";
+    }
+    echo "</div><div class='pub-author'><span>&mdash;&nbsp;" . htmlspecialchars($author_display) . $additional_info . "</span></div>";
     echo "</div>";
 
+    if ($customized) {
     echo "<div class='pub-examples'>";
     echo "<div class='pub-examples-label'>EXAMPLE</div>";
     if (strlen($link_example_pdf) > 0 || strlen($link_example_html) > 0) {
@@ -283,11 +317,13 @@ function renderPublicationEntry(array $entry, string $url_path_kit_images): void
         }
     }
     echo "</div>";
+    }
 
     echo "<div class='pub-description'>$pub_description</div>";
     // Companion items (e.g. binder inserts) are not legal documents
     if ($kind !== 'companion') {
-        echo "<div class='pub-legal'>Only an attorney specializing in HOA law can review and provide final approval for distribution and use. A customized version of the document will be generated for the jurisdiction that optionally (using the AI Enhance checkbox) may be further optimized for association governing documents and corrected for document assembly deficiencies using artificial intelligence. But AI is subject to errors and document must not be distributed or used without such legal review.";
+        echo "<div class='pub-legal'>Only an attorney specializing in HOA law can review and provide final approval for distribution and use.";
+        if ($customized) echo " A customized version of the document will be generated for the jurisdiction that optionally (using the AI Enhance checkbox) may be further optimized for association governing documents and corrected for document assembly deficiencies using artificial intelligence. But AI is subject to errors and document must not be distributed or used without such legal review.";
         echo "</div>";
     }
     echo "</div>";

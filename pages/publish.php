@@ -77,18 +77,28 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
     }
 
     function getPublicationAvailableFormats(yamlData) {
-        const formats = yamlData.available_formats ?? ['docx', 'html', 'pdf'];
+        const formats = yamlData.available_formats ?? ['docx', 'pdf'];
         if (!Array.isArray(formats) || !formats.length ||
             formats.some(format => !['docx', 'html', 'pdf'].includes(format))) {
-            throw new Error('Make available as… requires at least one supported format: Word, Web, or PDF.');
+            throw new Error('Make available as… requires at least one supported download format: Word or PDF.');
         }
-        return ['docx', 'html', 'pdf'].filter(format => formats.includes(format));
+        const downloads = ['docx', 'pdf'].filter(format => formats.includes(format));
+        if (!downloads.length) throw new Error('Select at least one download format: Word or PDF.');
+        return downloads;
     }
 
     function applyPublicationAvailableFormats(row, yamlData) {
         const formats = getPublicationAvailableFormats(yamlData);
+        row.dataset.customized = String(yamlData.customized !== false);
+        const optimization = row.querySelector('.legal-optimization-checkbox');
+        if (optimization) {
+            optimization.disabled = yamlData.customized === false;
+            optimization.closest('.author-mode-text').classList.toggle('publication-fixed-optimization',
+                yamlData.customized === false);
+        }
         row.querySelectorAll('.format-dropdown-menu [data-format]').forEach(item => {
-            const available = formats.includes(item.getAttribute('data-format'));
+            const available = item.getAttribute('data-format') === 'html' ||
+                formats.includes(item.getAttribute('data-format'));
             item.hidden = !available;
             item.style.display = available ? '' : 'none';
         });
@@ -96,7 +106,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         if (!input) return;
         const preferred = input.dataset.userSelected === 'true' ? input.value :
             (yamlData.preferred_format || input.value);
-        input.value = formats.includes(preferred) ? preferred : formats[0];
+        input.value = preferred === 'html' || formats.includes(preferred) ? preferred : formats[0];
         input.dataset.previousFormat = input.value;
         setFormatLabel(row, input.value);
     }
@@ -746,6 +756,10 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
     <title>Publish Documents</title>
     <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
     <style>
+        .publication-fixed-optimization {
+            display: none !important;
+        }
+
         .tooltip.publication-properties-tooltip {
             z-index: 3001;
         }
@@ -3768,10 +3782,12 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         if (!runtimeYaml || typeof runtimeYaml !== 'object' || Array.isArray(runtimeYaml)) {
             throw new Error('Publication YAML must contain a metadata object.');
         }
-        const resolvedMetadata = await evaluatePublicationMetadataFields(runtimeYaml);
-        for (const key of Object.keys(runtimeYaml)) {
-            if (Object.prototype.hasOwnProperty.call(resolvedMetadata, key)) {
-                runtimeYaml[key] = resolvedMetadata[key];
+        if (runtimeYaml.customized !== false) {
+            const resolvedMetadata = await evaluatePublicationMetadataFields(runtimeYaml);
+            for (const key of Object.keys(runtimeYaml)) {
+                if (Object.prototype.hasOwnProperty.call(resolvedMetadata, key)) {
+                    runtimeYaml[key] = resolvedMetadata[key];
+                }
             }
         }
 
@@ -3953,7 +3969,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         }
     };
 
-    async function convertFile(rmdPath, format, assn_ID) {
+    async function convertFile(rmdPath, format, assn_ID, publicationEntryFile = '') {
         const conversionStartTime = performance.now();
         const operationId = `convert_${format}_${rmdPath}_${Date.now()}`;
 
@@ -4009,12 +4025,16 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
 
             // Add Author mode information for proper path resolution
             convertFormData.append('isAuthorMode', isAuthorMode ? 'true' : 'false');
+            if (isAuthorMode && publicationEntryFile) {
+                convertFormData.append('publicationEntryFile', publicationEntryFile);
+            }
 
             // Append legal optimization flag — read from per-template checkbox (author mode only).
             // Normal-mode users always get legal optimization; the checkbox only affects author Test Publish.
             const templateRowForLegal = document.querySelector(`tr[data-pub-name]`)?.closest('table')?.querySelector(`tr[data-pub-name] #legalOpt_${rmdPath.split('/')[0].replace(/[^a-zA-Z0-9]/g, '_')}`);
             const legalOptCheckbox = document.querySelector(`#legalOpt_${(rmdPath.split('/')[0] || '').replace(/[^a-zA-Z0-9]/g, '_')}`);
-            const legalOptEnabled = !isAuthorMode || !legalOptCheckbox || legalOptCheckbox.checked;
+            const fixedPublication = legalOptCheckbox?.closest('tr')?.dataset.customized === 'false';
+            const legalOptEnabled = !fixedPublication && (!isAuthorMode || !legalOptCheckbox || legalOptCheckbox.checked);
             convertFormData.append('legal_optimization', legalOptEnabled ? 'true' : 'false');
 
             // Enhanced retry logic with intelligent delay scaling
@@ -4269,7 +4289,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             // Convert with added reliability measures
             console.log(`🚀 convertFile starting: ${rmdPathForConversion}, format: ${format}`);
             try {
-                const convertResult = await convertFile(rmdPathForConversion, format, assn_ID);
+                const convertResult = await convertFile(rmdPathForConversion, format, assn_ID, markdownFile.split('/').pop());
                 console.log(`🎯 convertFile RESULT:`, convertResult);
 
                 // Clear working text only for non-template-specific calls
@@ -4455,8 +4475,9 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
 
             // Step 2.5: Enhanced Author Mode Integration with genDoc2()
             const currentMode = getCurrentModeForStorage();
+            const customizedPublication = document.querySelector(`tr[data-pub-name="${templateName}"]`)?.dataset.customized !== 'false';
             console.log(`🚀 PUBDOC: Current mode check: ${currentMode}, isTemplateSpecificCall: ${isTemplateSpecificCall}`);
-            if (currentMode === 'author') {
+            if (currentMode === 'author' && customizedPublication) {
                 console.log("🎭 Author Mode Test Publish: Using enhanced genDoc2() pipeline");
                 updatePubDocStatus('Preparing test profile...');
 
@@ -10234,13 +10255,15 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
 
             // Deep clone to avoid modifying the original
             const yamlData = JSON.parse(JSON.stringify(fullYamlObjectForModal));
+            yamlData.customized = getCheckboxValue('modal_customized');
             const formatControls = document.querySelectorAll('[data-publication-available-format]');
             if (formatControls.length) {
                 yamlData.available_formats = getPublicationAvailableFormats({
                     available_formats: Array.from(formatControls).filter(input => input.checked)
                         .map(input => input.value)
                 });
-                if (!yamlData.available_formats.includes(yamlData.preferred_format)) {
+                if (yamlData.preferred_format !== 'html' &&
+                    !yamlData.available_formats.includes(yamlData.preferred_format)) {
                     yamlData.preferred_format = yamlData.available_formats[0];
                 }
             }
@@ -10881,9 +10904,9 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                     <fieldset style="border:0; padding:0; margin:0;">
                         <legend tabindex="0" style="font-size:0.85em; font-weight:600; margin-bottom:4px;"
                                 data-toggle="tooltip" data-placement="top"
-                                title="Choose which output formats appear in this publication's publishing menu, in both normal and author modes. Select at least one.">Make available as…</legend>
+                                title="Choose the downloadable formats offered for this publication. Select at least one. HTML remains available separately for web publishing.">Make available as…</legend>
                         <div style="display:flex; flex-wrap:wrap; gap:15px;">
-                            ${[['docx', 'Word (.docx)'], ['html', 'Web (.html)'], ['pdf', 'PDF (.pdf)']].map(([value, label]) =>
+                            ${[['docx', 'Word (.docx)'], ['pdf', 'PDF (.pdf)']].map(([value, label]) =>
                                 `<label for="modal_availableFormat_${value}" style="font-size:0.85em; margin:0;">
                                     <input type="checkbox" id="modal_availableFormat_${value}" data-publication-available-format value="${value}" checked> ${label}
                                 </label>`).join('')}
@@ -11000,6 +11023,15 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                            title="Preview of how the author information will appear in the published document">
                 </div>
                 
+                <hr style="margin: 20px 0;">
+                <label for="modal_customized" style="font-size:0.85em; font-weight:600;"
+                       data-toggle="tooltip" data-placement="top"
+                       title="Normally checked, this enables full customization of the publication. Unchecked means the unmodified document is already available for download. This may be appropriate for simple documents already usable universally.">
+                    <input type="checkbox" id="modal_customized" checked aria-controls="modal_customizationSettings"
+                           aria-expanded="true" onchange="document.getElementById('modal_customizationSettings').hidden = !this.checked; this.setAttribute('aria-expanded', String(this.checked));">
+                    Customized
+                </label>
+                <div id="modal_customizationSettings" style="padding-top:7px;">
                 <div style="display: grid; grid-template-columns: 1fr; gap: 15px; margin-bottom: 15px; max-width: 320px;">
                     <div>
                         <label for="modal_yamlDate" style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">Date:</label>
@@ -11514,6 +11546,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                             </div>
                         </div>
                 </div>
+                </div>
             </div>
         `;
     }
@@ -11757,6 +11790,13 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         console.log('🔧 Initializing publication properties form with data:', yamlData);
 
         if (!yamlData) return;
+
+        const customized = document.getElementById('modal_customized');
+        if (customized) {
+            customized.checked = yamlData.customized !== false;
+            customized.setAttribute('aria-expanded', String(customized.checked));
+            document.getElementById('modal_customizationSettings').hidden = !customized.checked;
+        }
 
         const availableFormats = getPublicationAvailableFormats(yamlData);
         document.querySelectorAll('[data-publication-available-format]').forEach(input => {
@@ -15578,6 +15618,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                         // Include preferred_format from top-level YAML (not format-specific)
                         preferred_format: yamlObj.preferred_format || null,
                         available_formats: yamlObj.available_formats,
+                        customized: yamlObj.customized,
                         sectionHdgStyle: getYamlValue(yamlObj, selectedFormatKey, 'sectionator.section_hdg_style', 'normal'),
                         cover_template: yamlObj.cover_template || null,
                         cover_output_svg: (yamlObj.cover && yamlObj.cover.output_svg) || null,
@@ -16122,6 +16163,10 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             showProcessingStatusInTemplateRow(templateId,
                 `<img src="<?php echo $url_path_kit_images ?>processing.gif" width="24px" style="margin-right: 8px; vertical-align: middle;"> ${startingMessage}`,
                 '#007bff');
+
+            if (templateRow.dataset.customized === 'false') {
+                return await pubDoc(templateName, rootMdFile, selectedFormat, null, templateId, false);
+            }
 
             // PHASE 1: Template validation (AUTHOR MODE ONLY)
             // Normal-mode users work with pre-validated templates from the library

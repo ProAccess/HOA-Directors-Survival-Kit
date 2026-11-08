@@ -216,6 +216,7 @@ function packageTemplateForPublication($author_id, $template_folder, $markdown_f
         }
 
         $manifest = requirePackagedPublicationsManifest($template_path);
+        validatePublicationDownloadFiles($template_path, $manifest);
         $templateIdError = templateIdMismatchError($manifest, (string)$template_folder);
         if ($templateIdError !== null) {
             throw new RuntimeException($templateIdError);

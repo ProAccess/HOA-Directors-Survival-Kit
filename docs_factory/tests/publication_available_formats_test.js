@@ -32,7 +32,8 @@ const context = vm.createContext({
     updatePreviewDownloadButtonStates: async () => {}
 });
 vm.runInContext(helpers, context);
-assert.deepEqual(Array.from(context.getPublicationAvailableFormats({})), ['docx', 'html', 'pdf']);
+assert.deepEqual(Array.from(context.getPublicationAvailableFormats({})), ['docx', 'pdf']);
+assert.throws(() => context.getPublicationAvailableFormats({ available_formats: ['html'] }), /Word or PDF/);
 assert.deepEqual(Array.from(context.getPublicationAvailableFormats({ available_formats: ['pdf', 'pdf'] })), ['pdf']);
 for (const invalid of [[], ['latex'], ['pdf', 'bad'], 'pdf', false]) {
     assert.throws(() => context.getPublicationAvailableFormats({ available_formats: invalid }), /at least one supported/);
@@ -43,7 +44,7 @@ for (const mode of ['normal', 'author']) {
     assert.equal(row.input.value, 'pdf', mode);
     assert.equal(row.input.dataset.previousFormat, 'pdf');
     assert.equal(row.label.textContent, 'pdf');
-    assert.deepEqual(row.items.filter(item => !item.hidden).map(item => item.getAttribute()), ['pdf']);
+    assert.deepEqual(row.items.filter(item => !item.hidden).map(item => item.getAttribute()), ['html', 'pdf']);
     context.applyPublicationAvailableFormats(row, {});
     assert.deepEqual(row.items.filter(item => !item.hidden).map(item => item.getAttribute()), ['docx', 'html', 'pdf']);
     row.input.value = 'html';
@@ -51,24 +52,29 @@ for (const mode of ['normal', 'author']) {
     context.applyPublicationAvailableFormats(row, { preferred_format: 'pdf' });
     assert.equal(row.input.value, 'html', 'allowed user selection preserved');
     context.applyPublicationAvailableFormats(row, { available_formats: ['docx'], preferred_format: 'pdf' });
-    assert.equal(row.input.value, 'docx', 'disallowed user selection replaced');
+    assert.equal(row.input.value, 'html', 'HTML remains available separately');
 }
 
-const controls = ['docx', 'html', 'pdf'].map(value => ({ value, checked: true }));
+const controls = ['docx', 'pdf'].map(value => ({ value, checked: true }));
 context.document = { querySelectorAll: () => controls };
 const initialization = section('        const availableFormats =', '        const specialCheckbox =',
     source.indexOf('function initializePublicationPropertiesForm('));
 context.yamlData = { available_formats: ['html', 'pdf'] };
 vm.runInContext(initialization, context);
-assert.deepEqual(controls.filter(control => control.checked).map(control => control.value), ['html', 'pdf']);
+assert.deepEqual(controls.filter(control => control.checked).map(control => control.value), ['pdf']);
 const save = section('            const yamlData = JSON.parse', '            HOACoverPages.saveBack',
     source.indexOf('async function savePublicationPropertiesNow('));
 context.fullYamlObjectForModal = { title: 'Keep', output: { pdf_document: {} }, preferred_format: 'docx' };
+context.getCheckboxValue = () => false;
 const saved = vm.runInContext(`(() => { ${save}; return yamlData; })()`, context);
-assert.deepEqual(Array.from(saved.available_formats), ['html', 'pdf']);
-assert.equal(saved.preferred_format, 'html');
+assert.deepEqual(Array.from(saved.available_formats), ['pdf']);
+assert.equal(saved.preferred_format, 'pdf');
+assert.equal(saved.customized, false);
 assert.equal(saved.title, 'Keep');
 assert.ok(saved.output.pdf_document);
+context.fullYamlObjectForModal.preferred_format = 'html';
+assert.equal(vm.runInContext(`(() => { ${save}; return yamlData; })()`, context).preferred_format, 'html',
+    'separate HTML publishing preference survives property saves');
 controls.forEach(control => { control.checked = false; });
 assert.throws(() => vm.runInContext(`(() => { ${save} })()`, context), /at least one supported/);
 
@@ -79,7 +85,8 @@ for (const mode of ['normal', 'author']) {
     context.getCurrentModeForStorage = () => mode;
     const html = vm.runInContext('`' + markup + '`', context);
     assert.ok(html.includes('Make available as…'));
-    for (const label of ['Word (.docx)', 'Web (.html)', 'PDF (.pdf)']) assert.ok(html.includes(label));
+    for (const label of ['Word (.docx)', 'PDF (.pdf)']) assert.ok(html.includes(label));
+    assert.ok(!html.includes('Web (.html)'));
     assert.equal(html.includes('id="modal_specialTemplate"'), mode === 'author');
     assert.ok(!html.includes('<p '), 'Special explanation moved out of visible panel');
     assert.match(html, /<legend[^>]*data-toggle="tooltip"[^>]*title="/);
@@ -162,7 +169,7 @@ async function run() {
     assert.equal(row.input.value, 'html', 'late response for previous variant is ignored');
     context.loadYamlData = async () => ({ available_formats: ['pdf'] });
     await context.refreshPublicationAvailableFormats(row, '1');
-    assert.equal(row.input.value, 'pdf', 'new variant uses its own formats');
+    assert.equal(row.input.value, 'html', 'new variant retains HTML for separate web publishing');
     assert.ok(source.includes('await refreshPublicationAvailableFormats(row, fields.assn_ID.value)'));
     assert.ok(source.includes('applyPublicationAvailableFormats(savedRow, yamlData)'));
     assert.ok(source.includes('await refreshPublicationAvailableFormats(row, assn_ID)'));

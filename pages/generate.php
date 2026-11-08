@@ -21,18 +21,8 @@
     //var numGenErrors = 0; // Number of document evaluation error messages
     var genErrNum = 0; // Error number for document evaluation error messages
 
-    function syncCreateAiEnhanceState(checked) {
-        const top = document.getElementById('aiEnhanceCreateTop');
-        const bottom = document.getElementById('aiEnhanceCreateBottom');
-
-        if (top) top.checked = !!checked;
-        if (bottom) bottom.checked = !!checked;
-    }
-
     function isCreateAiEnhanceEnabled() {
-        const top = document.getElementById('aiEnhanceCreateTop');
-        const bottom = document.getElementById('aiEnhanceCreateBottom');
-        return !!((top && top.checked) || (bottom && bottom.checked));
+        return !!sel_pub_div?.querySelector?.('.ai-enhance-checkbox')?.checked;
     }
 
     // Expose for later create-document flow decisions.
@@ -41,7 +31,6 @@
     // Load publications when DOM is ready
     document.addEventListener('DOMContentLoaded', function() {
         loadPublications();
-        syncCreateAiEnhanceState(true);
     });
 
     // Set up authorModeChanged event listener - use a single setup approach
@@ -804,6 +793,7 @@
                 }, 100);
 
                 const checkboxes = document.querySelectorAll('.pub-checkbox');
+                $('#publications [data-toggle="tooltip"]').tooltip({ container: 'body', trigger: 'hover focus' });
                 checkboxes.forEach(checkbox => {
                     checkbox.addEventListener('change', function() {
                         if (this.checked) {
@@ -882,6 +872,9 @@
         const warningIcon = document.getElementById('profileWarningIcon');
         const warningMessage = document.getElementById('profileWarningMessage');
         const checkboxes = document.querySelectorAll('.pub-checkbox');
+        document.querySelectorAll('.publication-create-button').forEach(button => {
+            button.disabled = !profileComplete || !canCreateDocument;
+        });
 
         if (!profileComplete) {
             // Show warning
@@ -917,7 +910,16 @@
         }
     }
 
-    async function genDoc() { // Prepare to generate document
+    async function genDoc(publication = null) { // Prepare to generate document
+        if (publication) {
+            const checkbox = publication.querySelector('.pub-checkbox');
+            if (!canCreateDocument || !checkbox || checkbox.disabled || publication.dataset.customized === 'false') {
+                updateErrorMessage('Sign in and complete your association profile before creating a customized document.');
+                return;
+            }
+            checkbox.checked = true;
+            checkbox.dispatchEvent(new Event('change', { bubbles: true }));
+        }
         genErrNum = 0; // Reset # error messages
 
         if (sel_pub_folder.length === 0 || sel_pub_filename.length === 0) {
@@ -2993,7 +2995,7 @@
     }
 </script>
 
-<div id="app" class="b-container">
+<div id="app" class="b-container create-documents-layout">
     <style>
         .ai-enhance-checkbox {
             transform: scale(1.28);
@@ -3017,13 +3019,6 @@
             <?php if (!(isset($_SESSION['login']) && $_SESSION['login'] == true)) { ?>
                 <div style="flex-basis:100%; font-size:0.85em; color:var(--icon-color);">Please sign in to create a document.</div>
             <?php } ?>
-            <div id="aiEnhanceCreateTopWrap" style="display:flex; align-items:center; gap:4px; white-space:nowrap;">
-                <input type="checkbox" class="ai-enhance-checkbox" id="aiEnhanceCreateTop" onchange="syncCreateAiEnhanceState(this.checked)"
-                    data-toggle="tooltip" data-placement="top"
-                    title="When checked, the system compares context topics with your CC&Rs and Bylaws, flags likely conflicts, integrates citations into your document, and rewrites portions to optimize customization.">
-                <label for="aiEnhanceCreateTop" style="margin:0;" data-toggle="tooltip" data-placement="top"
-                    title="When checked, the system compares context topics with your CC&Rs and Bylaws, flags likely conflicts, integrates citations into your document, and rewrites portions to optimize customization.">AI Enhance</label>
-            </div>
             <?php if (isset($_SESSION['user_type']) && (int)$_SESSION['user_type'] === USER_TYPE_ADMIN) { ?>
                 <span class="author-mode-text">
                 <button class="dialog-button topic-test-trigger" type="button" onclick="showTopicTestDialog()"
@@ -3033,11 +3028,6 @@
                 <span id="topicTestSpinnerTop" style="display:none; color:#2c5ea4;" title="Loading topic test..."><i class="fa fa-spinner fa-spin" aria-hidden="true"></i></span>
                 </span>
             <?php } ?>
-            <button class="dialog-button button-default" onclick="genDoc()"
-                data-toggle="tooltip"
-                data-placement="bottom"
-                title="<?php echo (isset($_SESSION['login']) && $_SESSION['login'] == true) ? 'Click to generate document.' : 'You must be logged in to create a document.'; ?>"
-                <?php echo (isset($_SESSION['login']) && $_SESSION['login'] == true) ? '' : 'disabled style="opacity: 0.6; cursor: not-allowed;"'; ?>>Create Document...</button>
         </div>
     </div>
     <p id="pubGenErrMsgTop" class="error" style="text-align:right; margin-top: 10px;"></p>
@@ -3076,13 +3066,6 @@
         <?php if (!(isset($_SESSION['login']) && $_SESSION['login'] == true)) { ?>
             <div style="flex-basis:100%; text-align:right; font-size:0.85em; color:var(--icon-color);">Please sign in to create a document.</div>
         <?php } ?>
-        <div id="aiEnhanceCreateBottomWrap" style="display:flex; align-items:center; gap:4px; white-space:nowrap;">
-            <input type="checkbox" class="ai-enhance-checkbox" id="aiEnhanceCreateBottom" onchange="syncCreateAiEnhanceState(this.checked)"
-                data-toggle="tooltip" data-placement="top"
-                title="When checked, the system compares context topics with your CC&Rs and Bylaws, flags likely conflicts, integrates citations into your document, and rewrites portions to optimize customization.">
-            <label for="aiEnhanceCreateBottom" style="margin:0;" data-toggle="tooltip" data-placement="top"
-                title="When checked, the system compares context topics with your CC&Rs and Bylaws, flags likely conflicts, integrates citations into your document, and rewrites portions to optimize customization.">AI Enhance</label>
-        </div>
         <?php if (isset($_SESSION['user_type']) && (int)$_SESSION['user_type'] === USER_TYPE_ADMIN) { ?>
             <span class="author-mode-text">
             <button class="dialog-button topic-test-trigger" type="button" onclick="showTopicTestDialog()"
@@ -3092,11 +3075,6 @@
             <span id="topicTestSpinnerBottom" style="display:none; color:#2c5ea4;" title="Loading topic test..."><i class="fa fa-spinner fa-spin" aria-hidden="true"></i></span>
             </span>
         <?php } ?>
-        <button class="dialog-button button-default" onclick="genDoc()"
-            data-toggle="tooltip"
-            data-placement="bottom"
-            title="<?php echo (isset($_SESSION['login']) && $_SESSION['login'] == true) ? 'Click to generate document.' : 'You must be logged in to create a document.'; ?>"
-            <?php echo (isset($_SESSION['login']) && $_SESSION['login'] == true) ? '' : 'disabled style="opacity: 0.6; cursor: not-allowed;"'; ?>>Create Document...</button>
     </div>
     <div style="clear:both;"></div>
     <p id="pubGenErrMsg" class="error" style="text-align:right; margin-top: 10px;"></p>

@@ -264,6 +264,68 @@ function getPrimaryPublicationFromManifest(array $manifest): ?array
  * Require a distributable manifest and all of its publication entry/YAML files.
  * Used before packaging and before replacing an existing catalog template.
  */
+function getPublicationDeliverySettings(string $templatePath, string $entryFile): array
+{
+    require_once __DIR__ . '/../../vendor/autoload.php';
+    $yamlPath = rtrim($templatePath, '/') . '/' . derivePublicationYamlFilename($entryFile);
+    if (!is_file($yamlPath)) return ['customized' => true, 'available_formats' => ['docx', 'pdf']];
+    $content = file_get_contents($yamlPath);
+    if ($content === false) throw new RuntimeException('Cannot read publication delivery settings.');
+    $yaml = \Symfony\Component\Yaml\Yaml::parse(trim(preg_replace('/^---\s*\R|\R---\s*$/', '', trim($content))));
+    if (!is_array($yaml)) throw new RuntimeException('Publication YAML must contain properties.');
+    $customized = $yaml['customized'] ?? true;
+    $formats = $yaml['available_formats'] ?? ['docx', 'pdf'];
+    if (!is_bool($customized) || !is_array($formats) ||
+        array_filter($formats, static fn($format): bool => !in_array($format, ['docx', 'html', 'pdf'], true))) {
+        throw new RuntimeException('Invalid publication customization or available formats.');
+    }
+    $formats = array_values(array_intersect(['docx', 'pdf'], $formats));
+    if (!$formats) throw new RuntimeException('Select at least one download format: Word or PDF.');
+    return ['customized' => $customized, 'available_formats' => $formats];
+}
+
+function validatePublicationDownloadFiles(string $templatePath, array $manifest): void
+{
+    foreach ($manifest['publications'] as $publication) {
+        if (($publication['type'] ?? '') === 'internal') continue;
+        $settings = getPublicationDeliverySettings($templatePath, $publication['entry_file']);
+        if ($settings['customized']) continue;
+        foreach ($settings['available_formats'] as $format) {
+            $file = rtrim($templatePath, '/') . '/examples/' .
+                pathinfo($publication['entry_file'], PATHINFO_FILENAME) . '.' . $format;
+            if (!is_file($file) || filesize($file) === 0) {
+                throw new RuntimeException('Publish the required fixed download before submitting: ' . basename($file));
+            }
+        }
+    }
+}
+
+function savePublicationExampleOutput(string $templatePath, string $entryFile, string $outputPath, string $format): void
+{
+    if (!in_array($format, ['docx', 'pdf'], true) || basename($entryFile) !== $entryFile ||
+        strtolower(pathinfo($entryFile, PATHINFO_EXTENSION)) !== 'md' ||
+        !is_file(rtrim($templatePath, '/') . '/' . $entryFile)) {
+        throw new RuntimeException('Published output does not identify a valid publication entry.');
+    }
+    if (!is_file($outputPath) || filesize($outputPath) === 0) {
+        throw new RuntimeException('Cannot publish an empty download.');
+    }
+    $folder = rtrim($templatePath, '/') . '/examples';
+    if (!is_dir($folder) && !mkdir($folder, 0755)) {
+        throw new RuntimeException('Cannot create the publication examples folder.');
+    }
+    $temporary = tempnam($folder, '.publication-');
+    if ($temporary === false) throw new RuntimeException('Cannot stage the publication download.');
+    try {
+        if (!copy($outputPath, $temporary) || !chmod($temporary, 0644) ||
+            !rename($temporary, $folder . '/' . pathinfo($entryFile, PATHINFO_FILENAME) . '.' . $format)) {
+            throw new RuntimeException('Cannot replace the publication download. The previous download was retained.');
+        }
+    } finally {
+        if (is_file($temporary)) unlink($temporary);
+    }
+}
+
 function requirePackagedPublicationsManifest(string $templatePath): array
 {
     $manifest = loadPublicationsManifest($templatePath);

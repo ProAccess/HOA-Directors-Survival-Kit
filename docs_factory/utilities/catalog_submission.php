@@ -47,6 +47,7 @@ function submitTemplateToCatalog(int $authorId, string $templateName, string $au
 
     // 1. Validate the package before changing anything already in the catalog
     $manifest = requirePackagedPublicationsManifest($sourcePath);
+    validatePublicationDownloadFiles($sourcePath, $manifest);
     $templateIdError = templateIdMismatchError($manifest, $templateName);
     if ($templateIdError !== null) {
         throw new RuntimeException($templateIdError);

@@ -51,7 +51,7 @@ for persistence, validation, catalog rendering, and properties-control regressio
 ### Available publishing formats
 
 Publication Properties shows **Make available as...** beside Special, with
-**Word (.docx)**, **Web (.html)**, and **PDF (.pdf)** checkboxes. Hover over the
+**Word (.docx)** and **PDF (.pdf)** checkboxes. Hover over the
 group label for its purpose, or over the Special checkbox and label for its
 classification explanation. Publication Properties tooltips render above the
 dialog; the format-group label also supports keyboard focus.
@@ -65,15 +65,57 @@ available_formats:
   - pdf
 ```
 
-At least one format must be selected. Publications without this property offer
-all three formats. The publishing dropdown uses this list in both normal and
-author modes and reloads it when switching publication variants. A previously
-selected format that is no longer available is replaced with the first allowed
-format (Word, Web, then PDF). Other format-specific YAML settings are retained.
+At least one download format must be selected. Publications without this property
+offer Word and PDF. The publishing dropdown uses this list in both normal and
+author modes and reloads it when switching publication variants. HTML remains
+available separately for web publishing; there is no Web availability checkbox.
+Older lists containing `html` retain their Word/PDF choices but do not offer an
+HTML fixed-download button. A previously selected Word/PDF format that is no longer
+available is replaced with the first allowed download format (Word, then PDF).
+Other format-specific YAML settings are retained.
 The list controls the publishing menu; it does not delete existing outputs.
 
 Run `node docs_factory/tests/publication_available_formats_test.js` for the
 properties, defaults, validation, dropdown, and variant-selection regressions.
+
+### Customized creation and fixed downloads
+
+**Customized**, above Date in Publication Properties, defaults to checked.
+The top-level YAML property `customized: false` marks a ready-to-use publication
+that users download unchanged. Unchecking hides Date and the settings below it
+without deleting their values; author publishing remains available on the
+publishing page. Rechecking restores the settings.
+
+Create Documents uses a responsive entry header: titles and subtitles wrap to
+their full height, actions sit at the top right (above titles on narrow screens),
+and the complete byline spans the remaining width below, right-aligned. Page
+margins reduce below 1200 pixels and again below 768 pixels. Create & Edit sits
+beside AI enhance, using the theme's lightest background and darkest text, with
+the light background on hover or keyboard focus.
+
+Each entry has its own actions:
+
+- Customized publications have their own **AI enhance** checkbox and one
+  **Create & Edit** button. This selects that publication and uses the existing
+  Markdown generation and Edit-page workflow. AI choices are independent between
+  cards. Creating still requires login and a complete profile.
+- Fixed publications show **Download:** and Word/PDF links for their selected
+  formats. They need no association profile or generation step. Missing files
+  are marked **not yet published**, rather than linked to nonexistent outputs.
+
+Successful non-proof author Word/PDF publishing stages and replaces a copy in
+`examples/<entry-file-stem>.<format>`. Fixed author publishing skips the
+association-specific template-generation and AI-enhancement pipeline.
+Downloads always use these published copies, never customized user documents.
+Each output replaces its previous downloadable version only after successful
+conversion; a failed copy retains the previous download and reports an error.
+Publish all required formats before packaging or submitting a fixed publication:
+both operations reject missing or empty fixed-download files.
+Repackage/resubmit after changing delivery settings or published downloads.
+
+Run `node docs_factory/tests/publication_delivery_test.js` for delivery settings,
+fixed-download readiness, output replacement, card rendering, and customization
+controls.
 
 ## Packaging and catalog submission
 

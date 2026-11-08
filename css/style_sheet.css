@@ -745,6 +745,10 @@ button.button-default {
 
 .pub-header {
 	grid-area: header;
+	display: grid;
+	grid-template-columns: 45px minmax(0, 1fr) auto;
+	grid-template-areas: 'select title actions' 'select subtitle actions' 'select author author';
+	gap: 4px 10px;
 	color: white;
 	/*margin: 0px 0px 10px 0px;*/
 	padding: 0px 0px;
@@ -753,9 +757,9 @@ button.button-default {
 }
 
 .pub-author {
-	/*grid-area: header;*/
-	width: 200px;
-	float:right;
+	grid-area: author;
+	min-width: 0;
+	overflow-wrap: anywhere;
 	text-align: right;
 	font-size: .8rem;
 	font-weight: 400;
@@ -764,11 +768,44 @@ button.button-default {
 	padding: 0px 0px;
 }
 
+.pub-actions {
+	grid-area: actions;
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 8px;
+	text-align: right;
+	align-self: start;
+}
+
+.pub-actions label {
+	margin: 0;
+	font-size: .8rem;
+	white-space: nowrap;
+}
+
+.pub-actions .dialog-button.publication-create-button {
+	background: var(--btn-bg, #e8eef7) !important;
+	color: var(--btn-text, #183F71) !important;
+	border: 1px solid var(--btn-text, #183F71);
+	margin: 0;
+	padding: 5px 10px;
+	white-space: nowrap;
+}
+
+.pub-actions .dialog-button.publication-create-button:hover:not(:disabled),
+.pub-actions .dialog-button.publication-create-button:focus-visible {
+	background: var(--btn-hover-bg, #7fbbff) !important;
+	color: var(--btn-text, #183F71) !important;
+}
+
 .pub-title {
 	width:auto;
-	grid-area: header;
+	grid-area: title;
+	min-width: 0;
+	overflow-wrap: anywhere;
 	font-size: 1.25rem;
-	line-height: 1.3rem;
+	line-height: 1.2;
 	font-weight: 600;
 	/*color: white;*/
 	margin: 0px 0px;
@@ -777,27 +814,59 @@ button.button-default {
 
 .pub-subtitle {
 	width: auto;
-	grid-area: header;
+	grid-area: subtitle;
+	min-width: 0;
+	overflow-wrap: anywhere;
 	font-size: 1rem;
-	line-height: 1.2rem;
+	line-height: 1.25;
 	font-weight: 600;
 	/*color: white;*/
-	margin: 0px 10px;
+	margin: 0;
 	padding: 0px 0px;
 }
 
 .pub-select {
-	grid-area: left;
-	float: left;
+	grid-area: select;
 	width: 45px;
 	height: 100%;
-	margin: 0px 10px 0px 0px;
+	margin: 0;
 	padding: 0px 0px 0px 0px;
 	font-size: 1rem;
 	font-weight: 600;
 	text-align: center;
 	color: white;
 	border-right: 1px inset #fff;
+}
+
+.pub-header:not(:has(.pub-select)) {
+	grid-template-columns: minmax(0, 1fr) auto;
+	grid-template-areas: 'title actions' 'subtitle actions' 'author author';
+}
+
+@media (max-width: 1199px) {
+	.b-container.create-documents-layout {
+		margin: 0 15px;
+	}
+}
+
+@media (max-width: 767px) {
+	.b-container.create-documents-layout {
+		margin: 0 5px;
+	}
+
+	.pub-header {
+		grid-template-columns: 40px minmax(0, 1fr);
+		grid-template-areas: 'select actions' 'select title' 'select subtitle' 'select author';
+	}
+
+	.pub-header:not(:has(.pub-select)) {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas: 'actions' 'title' 'subtitle' 'author';
+	}
+
+	.pub-select {
+		width: 40px;
+	}
 }
 
 .pub-checkbox {

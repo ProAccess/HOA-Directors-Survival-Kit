@@ -3287,6 +3287,20 @@ $(document).ready(function() {
                 }
             }
         }
+        if ($response['success'] && $isAuthorMode && !$isProof &&
+            in_array($outputFormatKey, ['docx', 'pdf'], true) && !empty($_POST['publicationEntryFile'])) {
+            try {
+                require_once __DIR__ . '/publications_manifest.php';
+                guardCatalogWritePaths([dirname($markdown_path_file) . '/examples'], $path_authorfiles,
+                    (int)($_SESSION['author_id'] ?? $_SESSION['uid'] ?? 0));
+                savePublicationExampleOutput(dirname($markdown_path_file), (string)$_POST['publicationEntryFile'],
+                    $actualOutputPath, $outputFormatKey);
+            } catch (Exception $e) {
+                $response['success'] = false;
+                $response['message'] = 'Output was generated, but its downloadable copy could not be saved: ' . $e->getMessage();
+                error_log('convert_md.php: ' . $response['message']);
+            }
+        }
         $response['output_file'] = $response['success']
             ? dirname($markdownFileRelativePath) . '/' . $actualOutputFileName : null;
     } else {
