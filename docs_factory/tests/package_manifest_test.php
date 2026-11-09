@@ -37,6 +37,10 @@ file_put_contents($root . '/Binder/Binder_YAML.yaml', "title: Wrong metadata\nde
 require_once dirname(__DIR__) . '/utilities/catalog_submission.php';
 $catalog = file_get_contents(dirname(__DIR__) . '/utilities/catalog_submission.php');
 try {
+    $missingMetadata = validateTemplateMetadata(['title' => '', 'description' => ''], 'Binder');
+    checkPackage(str_contains($missingMetadata['issues'][0], 'Enter a Title in Finalize Publication Info'), 'missing title identifies the author field to complete');
+    checkPackage(str_contains($missingMetadata['issues'][1], 'Enter a Description in Finalize Publication Info')
+        && str_contains($missingMetadata['issues'][1], 'Subtitle does not replace'), 'missing description identifies its field and distinguishes subtitle');
     $result = packageTemplateForPublication('1', 'Binder', 'Cover Inserts.md');
     checkPackage($result['success'], 'manifest-based template packages successfully');
     checkPackage($result['package_info']['yaml_file'] === 'Cover_Inserts_YAML.yaml', 'package reports primary YAML rather than last scanned YAML');
@@ -53,6 +57,29 @@ try {
     checkPackage($zip->getFromName('Cover_Inserts_YAML.yaml') === $yaml, 'ZIP preserves complete source YAML');
     checkPackage($zip->getFromName('Spine_YAML.yaml') !== false, 'ZIP includes secondary publication YAML');
     $zip->close();
+
+    mkdir($root . '/Binder/examples');
+    file_put_contents($root . '/Binder/examples/Cover Inserts.pdf', 'Ready PDF');
+    file_put_contents($root . '/Binder/Cover_Inserts_YAML.yaml', $yaml . "customized: false\navailable_formats: [pdf]\n");
+    $fixedResult = packageTemplateForPublication('1', 'Binder', 'Cover Inserts.md');
+    checkPackage($fixedResult['success'], 'fixed publication packages from uploaded PDF without HTML or test render');
+    checkPackage($zip->open($fixedResult['zip_path']) === true, 'fixed package ZIP opens');
+    checkPackage($zip->getFromName('examples/Cover Inserts.pdf') === 'Ready PDF', 'fixed package includes exact uploaded PDF bytes');
+    $zip->close();
+
+    $legacyManifest = $manifest;
+    $legacyManifest['publications'][0]['yaml_file'] = 'Binder-Cover_YAML.yaml';
+    rename($root . '/Binder/Cover_Inserts_YAML.yaml', $root . '/Binder/Binder-Cover_YAML.yaml');
+    file_put_contents($root . '/Binder/_publications.json', json_encode($legacyManifest));
+    $legacyResult = packageTemplateForPublication('1', 'Binder', 'Cover Inserts.md');
+    checkPackage($legacyResult['success'], 'fixed publication packages with explicit non-derived YAML filename');
+    $legacyPackage = $legacyResult['package_info']['package_path'];
+    $legacyPublication = getPrimaryPublicationFromManifest(requirePackagedPublicationsManifest($legacyPackage));
+    checkPackage(catalogPublicationNamingError($legacyPublication) === null, 'submission naming validation accepts packaged explicit YAML mapping');
+    $legacyMetadata = parseYamlMetadata(file_get_contents(getPublicationYamlPath($legacyPackage, $legacyPublication)));
+    checkPackage($legacyMetadata['title'] === '{assn_name} Binder', 'submission reads metadata from explicitly mapped YAML');
+    rename($root . '/Binder/Binder-Cover_YAML.yaml', $root . '/Binder/Cover_Inserts_YAML.yaml');
+    file_put_contents($root . '/Binder/_publications.json', json_encode($manifest));
 
     unlink($root . '/Binder/Spine_YAML.yaml');
     $failure = packageTemplateForPublication('1', 'Binder', 'Cover Inserts.md');

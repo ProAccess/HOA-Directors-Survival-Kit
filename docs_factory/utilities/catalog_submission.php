@@ -114,9 +114,23 @@ function submitTemplateToCatalog(int $authorId, string $templateName, string $au
     if (!$validation['valid']) {
         $message = 'Template submitted to catalog with validation issues: ' . implode(', ', $allIssues);
     } elseif (!$published) {
-        $message = 'Template submitted successfully and metadata validation passed. '
-            . 'One or more catalog entries remain hidden or author-withdrawn and are not available to users. '
-            . 'Resubmission preserves administrator visibility and author withdrawal. Use Restore to catalog explicitly for withdrawn entries.';
+        $message = 'Your package was submitted and its publication information passed all checks. ';
+        foreach ($savedEntries as $entry) {
+            if ($entry['enabled']) {
+                continue;
+            }
+            $name = '"' . $entry['title'] . '" (catalog entry #' . $entry['pub_id'] . ')';
+            if ($entry['author_withdrawn']) {
+                $message .= $name . ' is not visible in Create Documents because you previously hid it. '
+                    . 'Return to Templates & Content Files, click Unpublish, select this publication, and click Show in catalog. '
+                    . 'If it is still unavailable, ask a site administrator to enable this catalog entry. ';
+            } else {
+                $message .= $name . ' is not visible in Create Documents because its catalog setting is disabled. '
+                    . 'Ask a site administrator to enable this entry: Site Administration > Template Catalog > check Shown. '
+                    . 'Authors cannot change this administrator setting. ';
+            }
+        }
+        $message .= 'You do not need to rebuild or submit the package again.';
     } else {
         $message = 'Template successfully published to catalog and enabled for users.';
     }
@@ -171,10 +185,10 @@ function validateTemplateMetadata($metadata, $templateName)
 {
     $issues = [];
     if (empty($metadata['title'])) {
-        $issues[] = 'Missing title in YAML metadata';
+        $issues[] = 'Missing title in YAML metadata. Enter a Title in Finalize Publication Info.';
     }
     if (empty($metadata['description'])) {
-        $issues[] = 'Missing description in YAML metadata';
+        $issues[] = 'Missing description in YAML metadata. Enter a Description in Finalize Publication Info; a Subtitle does not replace the Description.';
     }
 
     return [

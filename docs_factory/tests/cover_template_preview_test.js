@@ -1,3 +1,88 @@
+// Run in any application-origin page. No publication files or real editor state are changed.
+async function runCoverPhotoPersistenceTests() {
+    const response = await fetch('../js/cover-editor-actions.js');
+    if (!response.ok) throw new Error(`Cannot load cover actions: HTTP ${response.status}`);
+    const factory = new Function('globalThis', 'getElementValue', 'ACCENT_DEFAULT', 'buildAccentPalette',
+        await response.text() + ';return globalThis.HOACreateCoverEditorActions;')(
+        { location }, () => '', '#37728c', () => ({}));
+    const canvas = document.createElement('canvas');
+    canvas.width = 400;
+    canvas.height = 600;
+    const context = canvas.getContext('2d');
+    context.fillStyle = '#247b43';
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    const photoHref = canvas.toDataURL();
+    const original = `<svg xmlns="http://www.w3.org/2000/svg" width="612" height="792" viewBox="0 0 612 792">
+        <defs><clipPath id="clip-1"><polygon points="612,0 612,792 60,792"/></clipPath></defs>
+        <rect width="612" height="792" fill="white"/>
+        <g clip-path="url(#clip-1)"><image id="photo-1" width="400" height="600"
+            transform="translate(59.1 -36.6) scale(1.2)" href="${photoHref}"/></g></svg>`;
+    let saved = new DOMParser().parseFromString(original, 'image/svg+xml');
+    let checks = 0;
+    const check = (condition, message) => {
+        if (!condition) throw new Error(message);
+        checks++;
+    };
+    for (let cycle = 0; cycle < 3; cycle++) {
+        const editor = new HOACoverEditor();
+        editor.actions = factory(editor);
+        editor.originalSvgText = new XMLSerializer().serializeToString(saved);
+        editor.state.photoId = 'photo-1';
+        editor.state.photoHref = photoHref;
+        const bg = { width: 612, height: 792, svgDoc: saved };
+        editor.state.background = bg;
+        const frame = editor.actions.hydratePhotoFrameFromSvg();
+        check(frame && (cycle ? frame.x === 20 && frame.y === -40 && frame.width === 600 && frame.height === 900 :
+            Math.abs(frame.x - 59.1) < .001 && Math.abs(frame.y + 36.6) < .001 &&
+            Math.abs(frame.width - 480) < .001 && Math.abs(frame.height - 720) < .001),
+            `Load ${cycle + 1} reads the saved photo attributes and Illustrator transform, not a detached empty bbox`);
+        const proxy = {
+            id: 'photo_user', type: 'image', isBackgroundProxy: true, imagePath: photoHref,
+            x: cycle ? frame.x : 20,
+            y: cycle ? frame.y : -40,
+            width: cycle ? frame.width : 600,
+            height: cycle ? frame.height : 900,
+            visible: true
+        };
+        editor.state.elements = [proxy];
+        const beforeSvg = new XMLSerializer().serializeToString(saved);
+        const beforeState = JSON.stringify(editor.state.elements);
+        const merged = await editor.actions.buildMergedSvg(bg, editor.state.elements);
+        check(!!merged, `Save ${cycle + 1} exports a cover`);
+        check(new XMLSerializer().serializeToString(saved) === beforeSvg &&
+            editor.originalSvgText === beforeSvg && JSON.stringify(editor.state.elements) === beforeState,
+            `Save ${cycle + 1} does not mutate the live background or photo proxy`);
+        saved = new DOMParser().parseFromString(merged, 'image/svg+xml');
+        const output = saved.querySelector('image');
+        check(saved.querySelectorAll('image').length === 1 && !saved.querySelector('#hoakit-overlays image'),
+            `Save/reopen ${cycle + 1} keeps exactly one clipped photo`);
+        check(Number(output.getAttribute('x')) === 20 && Number(output.getAttribute('y')) === -40 &&
+            Number(output.getAttribute('width')) === 600 && Number(output.getAttribute('height')) === 900 &&
+            !output.hasAttribute('transform'),
+            `Save/reopen ${cycle + 1} preserves the adjusted photo position and size`);
+        check(output.closest('g').getAttribute('clip-path') === 'url(#clip-1)' &&
+            saved.querySelector('#clip-1 polygon').getAttribute('points') === '612,0 612,792 60,792',
+            `Save/reopen ${cycle + 1} preserves Illustrator clipping`);
+        const blobUrl = URL.createObjectURL(new Blob([merged], { type: 'image/svg+xml' }));
+        try {
+            const raster = new Image();
+            raster.src = blobUrl;
+            await raster.decode();
+            const proof = document.createElement('canvas');
+            proof.width = 612;
+            proof.height = 792;
+            const proofContext = proof.getContext('2d');
+            proofContext.drawImage(raster, 0, 0);
+            const pixel = proofContext.getImageData(610, 400, 1, 1).data;
+            check(pixel[0] === 36 && pixel[1] === 123 && pixel[2] === 67 && pixel[3] === 255,
+                `Save/reopen ${cycle + 1} paints the adjusted photo through the right margin`);
+        } finally {
+            URL.revokeObjectURL(blobUrl);
+        }
+    }
+    return { checks };
+}
+
 // Run in a signed-in application page. No covers are saved or selected in the real editor.
 async function runCoverTemplatePreviewTests() {
     const actionsResponse = await fetch('../js/cover-editor-actions.js');

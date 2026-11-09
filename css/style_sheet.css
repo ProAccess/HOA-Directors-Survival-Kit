@@ -746,8 +746,8 @@ button.button-default {
 .pub-header {
 	grid-area: header;
 	display: grid;
-	grid-template-columns: 45px minmax(0, 1fr) auto;
-	grid-template-areas: 'select title actions' 'select subtitle actions' 'select author author';
+	grid-template-columns: minmax(0, 1fr) auto;
+	grid-template-areas: 'title actions' 'subtitle actions' 'author author';
 	gap: 4px 10px;
 	color: white;
 	/*margin: 0px 0px 10px 0px;*/
@@ -825,24 +825,6 @@ button.button-default {
 	padding: 0px 0px;
 }
 
-.pub-select {
-	grid-area: select;
-	width: 45px;
-	height: 100%;
-	margin: 0;
-	padding: 0px 0px 0px 0px;
-	font-size: 1rem;
-	font-weight: 600;
-	text-align: center;
-	color: white;
-	border-right: 1px inset #fff;
-}
-
-.pub-header:not(:has(.pub-select)) {
-	grid-template-columns: minmax(0, 1fr) auto;
-	grid-template-areas: 'title actions' 'subtitle actions' 'author author';
-}
-
 @media (max-width: 1199px) {
 	.b-container.create-documents-layout {
 		margin: 0 15px;
@@ -855,25 +837,9 @@ button.button-default {
 	}
 
 	.pub-header {
-		grid-template-columns: 40px minmax(0, 1fr);
-		grid-template-areas: 'select actions' 'select title' 'select subtitle' 'select author';
-	}
-
-	.pub-header:not(:has(.pub-select)) {
 		grid-template-columns: minmax(0, 1fr);
 		grid-template-areas: 'actions' 'title' 'subtitle' 'author';
 	}
-
-	.pub-select {
-		width: 40px;
-	}
-}
-
-.pub-checkbox {
-	font-size: 1.5rem;
-	font-weight: 600;
-	text-align: center;
-	color: white;
 }
 
 .pub-examples {

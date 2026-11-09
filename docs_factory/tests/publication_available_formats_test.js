@@ -29,7 +29,8 @@ function createRow() {
 const context = vm.createContext({
     console: { log() {}, warn() {}, error() {} }, FormData,
     setFormatLabel: (row, format) => { row.label.textContent = format; },
-    updatePreviewDownloadButtonStates: async () => {}
+    updatePreviewDownloadButtonStates: async () => {},
+    updatePackagePublishButtonState: async () => {}
 });
 vm.runInContext(helpers, context);
 assert.deepEqual(Array.from(context.getPublicationAvailableFormats({})), ['docx', 'pdf']);
@@ -41,22 +42,26 @@ for (const invalid of [[], ['latex'], ['pdf', 'bad'], 'pdf', false]) {
 for (const mode of ['normal', 'author']) {
     const row = createRow();
     context.applyPublicationAvailableFormats(row, { available_formats: ['pdf'], preferred_format: 'docx' });
-    assert.equal(row.input.value, 'pdf', mode);
-    assert.equal(row.input.dataset.previousFormat, 'pdf');
-    assert.equal(row.label.textContent, 'pdf');
-    assert.deepEqual(row.items.filter(item => !item.hidden).map(item => item.getAttribute()), ['html', 'pdf']);
+    assert.equal(row.input.value, 'docx', mode);
+    assert.equal(row.input.dataset.previousFormat, 'docx');
+    assert.equal(row.label.textContent, 'docx');
+    assert.deepEqual(row.items.filter(item => !item.hidden).map(item => item.getAttribute()), formats);
     context.applyPublicationAvailableFormats(row, {});
-    assert.deepEqual(row.items.filter(item => !item.hidden).map(item => item.getAttribute()), ['docx', 'html', 'pdf']);
+    assert.deepEqual(row.items.filter(item => !item.hidden).map(item => item.getAttribute()), formats);
     row.input.value = 'html';
     row.input.dataset.userSelected = 'true';
     context.applyPublicationAvailableFormats(row, { preferred_format: 'pdf' });
     assert.equal(row.input.value, 'html', 'allowed user selection preserved');
     context.applyPublicationAvailableFormats(row, { available_formats: ['docx'], preferred_format: 'pdf' });
     assert.equal(row.input.value, 'html', 'HTML remains available separately');
+    row.input.dataset.userSelected = 'false';
+    context.applyPublicationAvailableFormats(row, { customized: false, available_formats: ['pdf'], preferred_format: 'latex' });
+    assert.equal(row.input.value, 'latex', 'fixed download choices do not restrict supported publishing formats');
 }
 
 const controls = ['docx', 'pdf'].map(value => ({ value, checked: true }));
 context.document = { querySelectorAll: () => controls };
+context.initializePublicationDownloadPicker = () => {};
 const initialization = section('        const availableFormats =', '        const specialCheckbox =',
     source.indexOf('function initializePublicationPropertiesForm('));
 context.yamlData = { available_formats: ['html', 'pdf'] };
@@ -68,7 +73,7 @@ context.fullYamlObjectForModal = { title: 'Keep', output: { pdf_document: {} }, 
 context.getCheckboxValue = () => false;
 const saved = vm.runInContext(`(() => { ${save}; return yamlData; })()`, context);
 assert.deepEqual(Array.from(saved.available_formats), ['pdf']);
-assert.equal(saved.preferred_format, 'pdf');
+assert.equal(saved.preferred_format, 'docx');
 assert.equal(saved.customized, false);
 assert.equal(saved.title, 'Keep');
 assert.ok(saved.output.pdf_document);
@@ -77,6 +82,10 @@ assert.equal(vm.runInContext(`(() => { ${save}; return yamlData; })()`, context)
     'separate HTML publishing preference survives property saves');
 controls.forEach(control => { control.checked = false; });
 assert.throws(() => vm.runInContext(`(() => { ${save} })()`, context), /at least one supported/);
+context.getCheckboxValue = () => true;
+context.fullYamlObjectForModal.available_formats = ['pdf'];
+assert.deepEqual(Array.from(vm.runInContext(`(() => { ${save}; return yamlData; })()`, context).available_formats), ['pdf'],
+    'customized saves retain hidden download settings without requiring selections');
 
 const propertiesStart = source.indexOf('function createPublicationPropertiesModalContent(');
 const markup = section('                <div style="margin-bottom:15px;">',
@@ -84,15 +93,20 @@ const markup = section('                <div style="margin-bottom:15px;">',
 for (const mode of ['normal', 'author']) {
     context.getCurrentModeForStorage = () => mode;
     const html = vm.runInContext('`' + markup + '`', context);
-    assert.ok(html.includes('Make available as…'));
-    for (const label of ['Word (.docx)', 'PDF (.pdf)']) assert.ok(html.includes(label));
-    assert.ok(!html.includes('Web (.html)'));
+    assert.ok(!html.includes('Make available as'));
     assert.equal(html.includes('id="modal_specialTemplate"'), mode === 'author');
     assert.ok(!html.includes('<p '), 'Special explanation moved out of visible panel');
-    assert.match(html, /<legend[^>]*data-toggle="tooltip"[^>]*title="/);
     if (mode === 'author') {
         assert.match(html, /<label for="modal_specialTemplate"[^>]*data-toggle="tooltip"[^>]*title="/);
     }
+    const downloadMarkup = section('                <fieldset id="modal_availableDownloads"',
+        '                <div id="modal_customizationSettings"');
+    const downloadHtml = vm.runInContext('`' + downloadMarkup + '`', context);
+    assert.ok(downloadHtml.includes('Available downloads:'));
+    assert.match(downloadHtml, /id="modal_availableDownloads" hidden/);
+    for (const label of ['Word (.docx)', 'PDF (.pdf)']) assert.ok(downloadHtml.includes(label));
+    assert.ok(!downloadHtml.includes('Web (.html)'));
+    assert.match(downloadHtml, /<legend[^>]*data-toggle="tooltip"[^>]*title="/);
 }
 
 const tooltipOptions = [];

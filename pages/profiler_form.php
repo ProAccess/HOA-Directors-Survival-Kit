@@ -6401,6 +6401,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             if (activity === 'publish' && typeof onPublishTabActivated === 'function') {
                 onPublishTabActivated();
             }
+            if (activity === 'create' && typeof loadPublications === 'function') {
+                await loadPublications();
+            }
 
             // Initialize Package & Publish tab when activated
             if (activity === 'package-publish' && !window.HOAAuthorPublication?.withdrawing && typeof onPackagePublishTabActivated === 'function') {
@@ -13395,6 +13398,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             console.log('assignFields: Completed field assignment');
 
             window.hoaEdOrgCapture.applyToFields(fields, data);
+            if (typeof loadPublications === 'function') {
+                loadPublications();
+            }
         }
 
         //=============== Test Profile Management for Author Mode ===============
@@ -13666,6 +13672,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             }
 
             window.hoaEdOrgCapture.applyToFields(fields);
+            if (typeof loadPublications === 'function') {
+                loadPublications();
+            }
 
             // Force Vue to update
             this.$forceUpdate && this.$forceUpdate();

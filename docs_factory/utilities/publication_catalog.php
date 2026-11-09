@@ -19,8 +19,7 @@ use HOAKit\Db;
 
 /**
  * Catalog entries must name a plain Markdown file in the template folder, and its
- * YAML file must use the name derived from it. Documents created from the entry
- * keep its file name; their folder and YAML file share its derived stem.
+ * YAML file is identified by the manifest, with a derived name only if omitted.
  */
 function catalogPublicationNamingError(array $publication): ?string
 {
@@ -31,8 +30,8 @@ function catalogPublicationNamingError(array $publication): ?string
     }
     $expectedYaml = derivePublicationYamlFilename($entry);
     $yaml = (string)($publication['yaml_file'] ?? $expectedYaml);
-    if ($yaml !== $expectedYaml) {
-        return "YAML file \"{$yaml}\" must be named \"{$expectedYaml}\" to match its entry file \"{$entry}\".";
+    if (!isSafeCatalogFolderName($yaml) || !str_ends_with($yaml, '_YAML.yaml')) {
+        return "YAML file \"{$yaml}\" must be a file in the template folder ending with _YAML.yaml.";
     }
     return null;
 }

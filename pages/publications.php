@@ -235,9 +235,15 @@ function renderPublicationEntry(array $entry, string $url_path_kit_images): void
     $available_formats = $entry['available_formats'] ?? ['docx', 'pdf'];
     $attr = static fn($value): string => htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 
-    if ($kind === 'companion' && ($special_label ?? '') !== '' && ($special_description ?? '') !== '') {
-        echo "<div class='pub-special-heading' style='margin:20px 0 8px; font-size:.9rem;'><strong>"
-            . $attr($special_label) . "</strong> &mdash; " . $attr($special_description) . "</div>";
+    if ($kind === 'companion' && (($special_label ?? '') !== '' || ($special_description ?? '') !== '')) {
+        echo "<div class='pub-special-heading' style='margin:20px 0 8px; font-size:.9rem;'>";
+        if (($special_label ?? '') !== '') {
+            echo '<strong>' . $attr($special_label) . '</strong>';
+        }
+        if (($special_label ?? '') !== '' && ($special_description ?? '') !== '') {
+            echo ' &mdash; ';
+        }
+        echo $attr($special_description ?? '') . '</div>';
     }
 
     echo "<div class='pub-container'
@@ -257,9 +263,6 @@ function renderPublicationEntry(array $entry, string $url_path_kit_images): void
                   >";
 
     echo "<div class='pub-header'>";
-    if ($customized) {
-        echo "<div class='pub-select'><label for='selectBox_$pub_id' style='font-size:9px; padding:0px 0px'>SELECT</label><input type='checkbox' id='selectBox_$pub_id' name='selectBox' value='$pub_id' class='pub-checkbox' style='width: 18px;height:18px;'></div>";
-    }
     $featured = $pin_order !== null
         ? "<span class='pub-featured' style='margin-left: 10px; padding: 1px 6px; border-radius: 3px; background: #f5c542; color: #183F71; font-size: .7rem; font-weight: 600; vertical-align: middle;'>&#9733; Featured</span>"
         : '';
@@ -305,7 +308,6 @@ function renderPublicationEntry(array $entry, string $url_path_kit_images): void
     echo "</div><div class='pub-author'><span>&mdash;&nbsp;" . htmlspecialchars($author_display) . $additional_info . "</span></div>";
     echo "</div>";
 
-    if ($customized) {
     echo "<div class='pub-examples'>";
     echo "<div class='pub-examples-label'>EXAMPLE</div>";
     if (strlen($link_example_pdf) > 0 || strlen($link_example_html) > 0) {
@@ -317,7 +319,6 @@ function renderPublicationEntry(array $entry, string $url_path_kit_images): void
         }
     }
     echo "</div>";
-    }
 
     echo "<div class='pub-description'>$pub_description</div>";
     // Companion items (e.g. binder inserts) are not legal documents

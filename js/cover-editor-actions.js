@@ -2403,6 +2403,35 @@
             };
         }
 
+        function readCoverPhotoFrame(node) {
+            if (!node) return null;
+            const x = parseFloat(node.getAttribute('x')) || 0;
+            const y = parseFloat(node.getAttribute('y')) || 0;
+            const width = parseFloat(node.getAttribute('width'));
+            const height = parseFloat(node.getAttribute('height'));
+            if (!Number.isFinite(width) || width <= 0 || !Number.isFinite(height) || height <= 0) {
+                console.error('Cover photo has no valid SVG width and height:', node.id);
+                return null;
+            }
+            // Detached SVG images have an empty getBBox(); their attributes and transform are still available.
+            const matrix = node.transform.baseVal.consolidate()?.matrix;
+            const corners = [[x, y], [x + width, y], [x, y + height], [x + width, y + height]]
+                .map(([px, py]) => matrix ? {
+                    x: matrix.a * px + matrix.c * py + matrix.e,
+                    y: matrix.b * px + matrix.d * py + matrix.f
+                } : { x: px, y: py });
+            const left = Math.min(...corners.map(point => point.x));
+            const top = Math.min(...corners.map(point => point.y));
+            return {
+                x: left, y: top,
+                width: Math.max(...corners.map(point => point.x)) - left,
+                height: Math.max(...corners.map(point => point.y)) - top,
+                intrinsicWidth: width, intrinsicHeight: height,
+                originalTransform: node.getAttribute('transform') || '',
+                parentId: null
+            };
+        }
+
         function hydratePhotoFrameFromSvg() {
             const bg = publicationCoverEditor.state.background;
             if (!bg || !bg.svgDoc) return null;
@@ -2415,20 +2444,7 @@
                 node = bg.svgDoc.querySelector('image');
             }
             if (!node) return null;
-            try {
-                const bb = node.getBBox();
-                return {
-                    x: bb.x,
-                    y: bb.y,
-                    width: bb.width,
-                    height: bb.height,
-                    intrinsicWidth: parseFloat(node.getAttribute('width')) || bb.width || null,
-                    intrinsicHeight: parseFloat(node.getAttribute('height')) || bb.height || null,
-                    parentId: null
-                };
-            } catch (_e) {
-                return null;
-            }
+            return readCoverPhotoFrame(node);
         }
 
         function applyCoverElementListCollapseState() {
@@ -3631,19 +3647,9 @@
             const photoNode = findCoverPhotoNode(svgDoc);
             if (photoNode) {
                 try {
-                    const bb = photoNode.getBBox();
-                    backgroundPhotoFrame = {
-                        x: bb.x,
-                        y: bb.y,
-                        width: bb.width,
-                        height: bb.height,
-                        parentId: findParentId(photoNode),
-                        originalTransform: photoNode.getAttribute('transform') || ''
-                    };
+                    backgroundPhotoFrame = readCoverPhotoFrame(photoNode);
+                    if (backgroundPhotoFrame) backgroundPhotoFrame.parentId = findParentId(photoNode);
                     backgroundPhotoId = photoNode.getAttribute('id') || null;
-                    // Capture intrinsic dimensions if present
-                    backgroundPhotoFrame.intrinsicWidth = parseFloat(photoNode.getAttribute('width')) || bb.width || null;
-                    backgroundPhotoFrame.intrinsicHeight = parseFloat(photoNode.getAttribute('height')) || bb.height || null;
                     const hrefRaw = photoNode.getAttribute('href') || photoNode.getAttribute('xlink:href') || '';
                     if (hrefRaw) {
                         publicationCoverEditor.state.photoHref = hrefRaw;
@@ -5305,6 +5311,7 @@
                     return null;
                 };
                 const hasClippedBase = images.some(img => !!findClipChain(img));
+                const photoProxy = (elements || []).find(el => el?.isBackgroundProxy);
 
                 if (logCover) {
                     logCover('cover merge base image state', {
@@ -5319,7 +5326,7 @@
                     });
                 }
 
-                if (bgHref && images.length) {
+                if (images.length && (bgHref || photoProxy)) {
                     const pickImage = () => {
                         const clipped = images.find(img => !!findClipChain(img));
                         if (clipped) return clipped;
@@ -5331,8 +5338,22 @@
                     const img = pickImage();
                     if (img) {
                         // Update href only; leave clip-path/group intact
-                        img.setAttribute('href', bgHref);
-                        img.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', bgHref);
+                        if (bgHref) {
+                            img.setAttribute('href', bgHref);
+                            img.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', bgHref);
+                        }
+                        // Export the current proxy geometry into this clone, not the live background.
+                        if (photoProxy) {
+                            if (![photoProxy.x, photoProxy.y, photoProxy.width, photoProxy.height].every(value => Number.isFinite(Number(value))) ||
+                                Number(photoProxy.width) <= 0 || Number(photoProxy.height) <= 0) {
+                                throw new Error('The cover photo has invalid position or size. Adjust the photo before saving.');
+                            }
+                            img.setAttribute('x', Number(photoProxy.x) || 0);
+                            img.setAttribute('y', Number(photoProxy.y) || 0);
+                            img.setAttribute('width', Number(photoProxy.width));
+                            img.setAttribute('height', Number(photoProxy.height));
+                            img.removeAttribute('transform');
+                        }
                         img.setAttribute('preserveAspectRatio', 'xMidYMid meet');
                         if (hideBgImage) {
                             img.setAttribute('opacity', '0');
@@ -5496,7 +5517,6 @@
                         // Skip background proxy elements: they are UI-only helpers and the real
                         // photo image (with its clip-path) already lives in the base SVG.
                         if (el.isBackgroundProxy) {
-                            coverRebuildBackgroundSvg(publicationCoverEditor.state.photoHref || el.imagePath || '', el, 'export-overlay:image-proxy');
                             return; // do not add proxy as overlay image
                         }
                         const isExplicitOverlay = explicitOverlayIds.has(
@@ -5544,7 +5564,7 @@
                         const fill = el.fill || color;
                         const stroke = el.stroke || 'none';
                         if (el.isBackgroundProxy) {
-                            coverRebuildBackgroundSvg(publicationCoverEditor.state.photoHref || el.imagePath || '', el, 'export-overlay:shape-proxy');
+                            return;
                         }
                         const makeTransform = (extra = '') => {
                             const cx = x + w / 2;
@@ -5782,16 +5802,7 @@
                         const photoNode = findCoverPhotoNode(bg.svgDoc);
                         if (photoNode && !photoNode.closest('#hoakit-overlays')) {
                             try {
-                                const pbb = photoNode.getBBox();
-                                publicationCoverEditor.state.photoFrame = {
-                                    x: pbb.x,
-                                    y: pbb.y,
-                                    width: pbb.width,
-                                    height: pbb.height,
-                                    intrinsicWidth: parseFloat(photoNode.getAttribute('width')) || pbb.width || null,
-                                    intrinsicHeight: parseFloat(photoNode.getAttribute('height')) || pbb.height || null,
-                                    originalTransform: photoNode.getAttribute('transform') || ''
-                                };
+                                publicationCoverEditor.state.photoFrame = readCoverPhotoFrame(photoNode);
                                 // Record the actual node id so swaps target the right element.
                                 if (photoNode.id && !publicationCoverEditor.state.photoId) {
                                     publicationCoverEditor.state.photoId = photoNode.id;

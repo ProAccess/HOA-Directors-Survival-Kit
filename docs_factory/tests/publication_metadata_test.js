@@ -21,6 +21,7 @@ const context = vm.createContext({
     FormData,
     getFileDetails: () => ({ dirName: 'Handbook', baseName: 'Customized_Handbook' }),
     getCurrentModeForStorage: () => 'author',
+    isPublicationPreparationRebuildRequested: () => false,
     resolveYamlPathForMarkdown: () => 'Handbook/Handbook_YAML.yaml',
     PUBLISH_CONFIG: { temp_suffixes: { generated: '.Rmd' } },
     appendExplicitModeFlags: (form, author) => form.append('isAuthorMode', String(author)),
@@ -44,7 +45,7 @@ const context = vm.createContext({
         }
         assert.equal(form.get('action'), 'prepareRmdFile');
         preparedRequest = form;
-        return { json: async () => ({ success: true, rmdPathForConversion: 'Handbook/Customized_Handbook.Rmd' }) };
+        return { ok: true, json: async () => ({ success: true, rmdPathForConversion: 'Handbook/Customized_Handbook.Rmd' }) };
     },
 });
 context.window = context;

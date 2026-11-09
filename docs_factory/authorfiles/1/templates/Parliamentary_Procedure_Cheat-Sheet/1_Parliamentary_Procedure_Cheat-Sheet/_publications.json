@@ -1,0 +1,16 @@
+{
+    "template_id": "parliamentary_procedure_cheat_sheet",
+    "template_label": "Parliamentary Procedure Cheat-Sheet",
+    "primary_publication": "parliamentary-procedure-cheat-sheet",
+    "publications": [
+        {
+            "id": "parliamentary-procedure-cheat-sheet",
+            "label": "Parliamentary Procedure Cheat-Sheet",
+            "entry_file": "Parliamentary Procedure Cheat-Sheet.md",
+            "yaml_file": "Parliamentary_Procedure_Cheat-Sheet_YAML.yaml",
+            "type": "companion",
+            "special_label": "",
+            "special_description": ""
+        }
+    ]
+}

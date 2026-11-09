@@ -1,4 +1,5 @@
 <?php
+require_once dirname(__DIR__, 2) . '/vendor/autoload.php';
 
 // Exercise the production Rmd assembler without the authenticated HTTP dispatcher.
 $source = file_get_contents(dirname(__DIR__) . '/utilities/file_functions.php');
@@ -10,7 +11,7 @@ $loadSection = static function (string $start, string $end) use ($source): void 
     }
     eval(substr($source, $from, $to - $from));
 };
-$loadSection('function normalizeRmdTextForLatex(', "/**\n * Prepares an Rmd");
+$loadSection('function normalizeRmdTextForLatex(', 'function getPublicationPreparationSnapshot(');
 $loadSection('function prepareRmdDocument(', "/**\n * Converts an Rmd");
 $loadSection('function strip_yaml_front_matter(', '/* function convert_format_indicators');
 
@@ -72,5 +73,10 @@ try {
     foreach (['source.yaml', 'source.md', 'output.Rmd'] as $name) {
         unlink($testDir . $name);
     }
+    $cacheDir = \HOAKit\PublicationPreparationCache::directoryForStorageRoot($testDir);
+    foreach (glob($cacheDir . '/*.json') as $name) {
+        unlink($name);
+    }
+    rmdir($cacheDir);
     rmdir($testDir);
 }

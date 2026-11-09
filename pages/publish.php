@@ -80,7 +80,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         const formats = yamlData.available_formats ?? ['docx', 'pdf'];
         if (!Array.isArray(formats) || !formats.length ||
             formats.some(format => !['docx', 'html', 'pdf'].includes(format))) {
-            throw new Error('Make available as… requires at least one supported download format: Word or PDF.');
+            throw new Error('Available downloads requires at least one supported download format: Word or PDF.');
         }
         const downloads = ['docx', 'pdf'].filter(format => formats.includes(format));
         if (!downloads.length) throw new Error('Select at least one download format: Word or PDF.');
@@ -88,27 +88,74 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
     }
 
     function applyPublicationAvailableFormats(row, yamlData) {
-        const formats = getPublicationAvailableFormats(yamlData);
         row.dataset.customized = String(yamlData.customized !== false);
+        row.querySelector('.publication-render-controls')?.toggleAttribute('hidden', yamlData.customized === false);
+        row.querySelector('.publication-fixed-downloads')?.toggleAttribute('hidden', yamlData.customized !== false);
+        row.querySelector('.publication-fixed-readiness')?.toggleAttribute('hidden', yamlData.customized !== false);
         const optimization = row.querySelector('.legal-optimization-checkbox');
         if (optimization) {
             optimization.disabled = yamlData.customized === false;
             optimization.closest('.author-mode-text').classList.toggle('publication-fixed-optimization',
                 yamlData.customized === false);
         }
-        row.querySelectorAll('.format-dropdown-menu [data-format]').forEach(item => {
-            const available = item.getAttribute('data-format') === 'html' ||
-                formats.includes(item.getAttribute('data-format'));
-            item.hidden = !available;
-            item.style.display = available ? '' : 'none';
+        const items = Array.from(row.querySelectorAll('.format-dropdown-menu [data-format]'));
+        const formats = items.map(item => item.getAttribute('data-format'));
+        items.forEach(item => {
+            item.hidden = false;
+            item.style.display = '';
         });
         const input = row.querySelector('.publish-format-select');
         if (!input) return;
         const preferred = input.dataset.userSelected === 'true' ? input.value :
             (yamlData.preferred_format || input.value);
-        input.value = preferred === 'html' || formats.includes(preferred) ? preferred : formats[0];
+        input.value = formats.includes(preferred) ? preferred : (formats[0] || input.value);
         input.dataset.previousFormat = input.value;
         setFormatLabel(row, input.value);
+    }
+
+    async function requestFixedPublicationReadiness(entryPath) {
+        const data = new FormData();
+        data.append('action', 'publicationDownloadFiles');
+        data.append('operation', 'readiness');
+        data.append('publicationEntryPath', entryPath);
+        data.append('assn_ID', fields.assn_ID.value);
+        data.append('forceAuthorMode', 'true');
+        const response = await fetch('/docs_factory/utilities/file_functions.php', { method: 'POST', body: data });
+        const result = await response.json();
+        if (!response.ok || !result.success) throw new Error(result.message || 'Cannot verify fixed publication downloads.');
+        return result;
+    }
+
+    async function refreshFixedPublicationActions(row) {
+        const entry = row.dataset.selectedMdFile;
+        const target = row.querySelector('.publication-fixed-downloads');
+        if (!target) return;
+        target.replaceChildren();
+        const result = await requestFixedPublicationReadiness(entry);
+        if (row.dataset.selectedMdFile !== entry || row.dataset.customized !== 'false') return;
+        const message = row.querySelector('.publication-fixed-readiness');
+        if (message) message.textContent = result.reason;
+        const link = (label, format, download) => {
+            const anchor = document.createElement('a');
+            anchor.className = 'dialog-button';
+            anchor.style.cssText = 'padding:4px; font-size:12px; box-sizing:border-box; flex:1; margin:0; text-align:center; text-decoration:none;';
+            if (download) {
+                const icon = document.createElement('i');
+                icon.className = 'fas fa-file-arrow-down';
+                icon.style.fontSize = '14px';
+                anchor.append(icon, document.createTextNode(' ' + label));
+            } else {
+                anchor.textContent = '👁️ ' + label;
+            }
+            anchor.href = result.examples_url + encodeURIComponent(result.base_name + '.' + format);
+            if (download) anchor.download = result.base_name + '.' + format;
+            else { anchor.target = '_blank'; anchor.rel = 'noopener'; }
+            target.append(anchor);
+        };
+        if (result.has_html) link('Preview HTML', 'html', false);
+        if (result.available_formats.includes('pdf')) link('Preview PDF', 'pdf', false);
+        result.available_formats.forEach(format => link('Download ' + (format === 'pdf' ? 'PDF' : 'Word'), format, true));
+        return result;
     }
 
     async function refreshPublicationAvailableFormats(row, assn_ID) {
@@ -117,6 +164,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         if (row.dataset.selectedMdFile !== selectedPath) return;
         applyPublicationAvailableFormats(row, yamlData);
         await updatePreviewDownloadButtonStates(row.dataset.templateId);
+        await updatePackagePublishButtonState(row.dataset.templateId);
     }
 
     function initFormatDropdownForRow(row) {
@@ -871,6 +919,11 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         }
 
         /* Unified checkbox styling - applies to all YAML checkboxes */
+        .publication-render-controls[hidden],
+        .publication-fixed-downloads[hidden] {
+            display: none !important;
+        }
+
         .yaml-checkbox-enhanced {
             border: 2px solid #666 !important;
             outline: 1px solid #333;
@@ -3125,7 +3178,8 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                                 id="pubInfo_${templateId}">
                             📝 Enter Publication Info
                         </button>
-                        <div style="border: 1px solid #ddd; border-radius: 6px; padding: 8px; background-color: #f8f9fa; width: 100%; box-sizing: border-box; margin: 0;">
+                        <div class="publication-fixed-downloads" hidden style="display:flex; flex-wrap:wrap; gap:8px; border:1px solid #ddd; border-radius:6px; padding:8px; background-color:#f8f9fa; width:100%; box-sizing:border-box;"></div>
+                        <div class="publication-render-controls" style="border: 1px solid #ddd; border-radius: 6px; padding: 8px; background-color: #f8f9fa; width: 100%; box-sizing: border-box; margin: 0;">
                             <div class="dropdown" style="width: 100%; margin: 0 0 8px 0;">
                                 <button class="btn btn-sm btn-outline-secondary dropdown-toggle format-dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" style="width:100%; text-align:left; display:flex; align-items:center; justify-content:space-between;">
                                     <span class="format-dropdown-label">Select format</span>
@@ -3138,6 +3192,11 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                                 </div>
                             </div>
                             <input type="hidden" class="publish-format-select" value="${publishFormats[0]?.value || 'html'}" />
+                            <div style="margin: 0 0 6px 0; display: flex; align-items: center; gap: 6px;">
+                                <input type="checkbox" class="publication-rebuild-checkbox" id="rebuildPreparation_${templateId}">
+                                <label for="rebuildPreparation_${templateId}" style="margin: 0; font-size: 12px; cursor: pointer;"
+                                       title="Rerun publication preparation instead of reusing unchanged content. Existing customization and AI tools keep their own cache rules. Each format is always rendered anew.">Rebuild prepared document</label>
+                            </div>
                             <div class="author-mode-text" style="margin: 0 0 6px 0; display: flex; align-items: center; gap: 6px;">
                                 <input type="checkbox" class="legal-optimization-checkbox" id="legalOpt_${templateId}" checked style="cursor: pointer; transform: scale(1.1);" data-toggle="tooltip" data-placement="top" title="When checked, optimizes language for a specific jurisdiction before publishing. Uncheck for faster test output without jurisdiction optimization.">
                                 <label for="legalOpt_${templateId}" style="margin: 0; font-size: 12px; cursor: pointer; color: #555;" data-toggle="tooltip" data-placement="top" title="When checked, optimizes language for a specific jurisdiction before publishing. Uncheck for faster test output without jurisdiction optimization.">Legal optimization</label>
@@ -3171,6 +3230,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                                 </button>
                             </div>
                         </div>
+                        <div class="publication-fixed-readiness" hidden style="font-size:12px; color:#555;"></div>
                         <div style="display: flex; gap: 6px;">
                         <button class="dialog-button button-default author-mode-text" style="padding: 8px; font-size: 13px; flex: 1; min-width: 0; background: #28a745; color: white; box-sizing: border-box; margin: 0; border: 1px solid transparent;"
                             onclick="packageAndPublishTemplate('${pubName}', getSelectedRootMdFileForTemplate('${pubName}', '${rootMdFile}'))" 
@@ -3752,6 +3812,77 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
     // getSelectedPublication() function removed - template row approach doesn't use radio button selection
 
     // Prepare file for conversion
+    function isPublicationPreparationRebuildRequested(markdownFile) {
+        const templateId = markdownFile.split('/')[0].replace(/[^a-zA-Z0-9]/g, '_');
+        return document.getElementById(`rebuildPreparation_${templateId}`)?.checked === true ||
+            window.FORCE_BYPASS_CACHE === true || !!window.HOA_CONFIG?.validationForceFresh;
+    }
+
+    async function requestPublicationAssemblyCache(markdownFile, aiEnabled, previousState = null, processedContent = null) {
+        const authorMode = getCurrentModeForStorage() === 'author';
+        const profile = getSelectedTestProfile();
+        if (typeof formsdata !== 'object' || formsdata === null) {
+            throw new Error('The profile form is not loaded. Reload the page before publishing.');
+        }
+        const profileInputs = {};
+        for (const section of Object.values(formsdata)) {
+            if (!section || typeof section !== 'object') continue;
+            for (const [key, field] of Object.entries(section)) {
+                if (key.startsWith('section') || key.startsWith('setup') || key.startsWith('_') || key.startsWith('pub_')) continue;
+                if (field && typeof field === 'object' && 'value' in field) {
+                    profileInputs[key] = field;
+                }
+            }
+        }
+        const profileValues = {};
+        // formsdata owns profile inputs; fields also contains template-created let() variables.
+        for (const key of Object.keys(profileInputs).sort()) {
+            const field = profileInputs[key];
+            profileValues[key] = {
+                value: field.value,
+                ...(String(field.type).startsWith('checkbox') ? { options: field.options } : {})
+            };
+        }
+        if (!Object.prototype.hasOwnProperty.call(profileValues, 'assn_ID')) {
+            throw new Error('The association profile is not loaded. Reload the page before publishing.');
+        }
+        const currentState = JSON.parse(JSON.stringify({
+            context: {
+                profileAssociationId: extractAssociationIdFromProfileFilename(profile?.filename) || fields.assn_ID.value,
+                profileFilename: profile?.filename || '',
+                fields: profileValues,
+                aiEnabled,
+                configuration: window.HOA_CONFIG || {}
+            },
+            fileOperationID: authorMode ? getAuthorID() : fields.assn_ID.value,
+            authorMode
+        }));
+        if (previousState && (previousState.authorMode !== currentState.authorMode ||
+            previousState.fileOperationID !== currentState.fileOperationID ||
+            JSON.stringify(previousState.context) !== JSON.stringify(currentState.context))) {
+            throw new Error('The profile or preparation settings changed during publishing. Publish again with the current settings.');
+        }
+        const state = previousState || currentState;
+        const fd = new FormData();
+        fd.append('action', 'publicationPreparationCache');
+        fd.append('assn_ID', state.fileOperationID);
+        fd.append('markdownFileRelativePath', markdownFile);
+        fd.append('preparationContext', JSON.stringify(state.context));
+        fd.append('operation', processedContent === null ? 'read' : 'store');
+        fd.append('forceRebuild', isPublicationPreparationRebuildRequested(markdownFile) ? 'true' : 'false');
+        if (processedContent !== null) {
+            fd.append('fingerprint', state.fingerprint);
+            fd.append('processedContent', processedContent);
+        }
+        appendExplicitModeFlags(fd, state.authorMode);
+        const response = await fetch(FILE_UTILS_URL, { method: 'POST', body: fd });
+        const result = await response.json();
+        if (!response.ok || result.success !== true) {
+            throw new Error(result.message || 'Could not verify prepared publication inputs.');
+        }
+        return { ...state, ...result };
+    }
+
     async function prepareFileForConversion(pub, propsContainer, assn_ID) {
         const fileDetails = getFileDetails(pub.markdownFile);
         const publicationName = fileDetails.dirName;
@@ -3800,6 +3931,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         prepareMdFormData.append('outputRmdFileRelativePath', generatedRmdOutputPath);
         prepareMdFormData.append('isAuthorMode', authorModeActive ? 'true' : 'false');
         prepareMdFormData.append('forceAuthorMode', authorModeActive ? 'true' : 'false');
+        prepareMdFormData.append('forceRebuild', isPublicationPreparationRebuildRequested(pub.markdownFile) ? 'true' : 'false');
         prepareMdFormData.append('runtimeYamlContent', "---\n" + jsyaml.dump(runtimeYaml, {
             indent: 2,
             lineWidth: -1,
@@ -3812,9 +3944,10 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         });
         const prepareMdResult = await prepareMdResponse.json();
 
-        if (!prepareMdResult.success || !prepareMdResult.rmdPathForConversion) {
+        if (!prepareMdResponse.ok || !prepareMdResult.success || !prepareMdResult.rmdPathForConversion) {
             throw new Error(prepareMdResult.message || `Failed to prepare .Rmd file from ${pub.markdownFile}.`);
         }
+        console.info(prepareMdResult.cacheHit ? 'Reusing prepared Rmd with a fresh conversion copy.' : 'Prepared a new Rmd master.');
         return prepareMdResult.rmdPathForConversion;
     }
 
@@ -4516,9 +4649,14 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 });
 
                 try {
+                    const assemblyCache = await requestPublicationAssemblyCache(
+                        selectedPublication.markdownFile, legalOptimizationEnabledForGeneration
+                    );
                     // Load template content (or use pre-processed content from validation)
                     let templateContent;
-                    if (preProcessedContent) {
+                    if (assemblyCache.cacheHit) {
+                        updatePubDocStatus('Reusing unchanged prepared content...');
+                    } else if (preProcessedContent) {
                         console.log(`✅ Using pre-processed content from validation (${preProcessedContent.length} chars) - skipping reload`);
                         templateContent = preProcessedContent;
                         updatePubDocStatus('Using prepared content...');
@@ -4544,8 +4682,12 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                     }
 
                     // Use enhanced genDoc2() with author mode options
-                    startTimedStatus('Assembling components and evaluating expressions...');
-                    const genResult = await genDoc2(templateFolderPath, templateContent, null, {
+                    startTimedStatus(assemblyCache.cacheHit
+                        ? 'Reusing unchanged prepared content...'
+                        : 'Assembling components and evaluating expressions...');
+                    const genResult = assemblyCache.cacheHit
+                        ? { success: true, processedContent: assemblyCache.processedContent }
+                        : await genDoc2(templateFolderPath, templateContent, null, {
                         isAuthorMode: true,
                         selectedProfile: selectedProfile,
                         aiEnhanceEnabled: legalOptimizationEnabledForGeneration,
@@ -4576,6 +4718,15 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                     }
 
                     if (genResult.success) {
+                        if (typeof genResult.processedContent !== 'string' || genResult.processedContent.trim() === '') {
+                            throw new Error('Template generation did not produce publishable content.');
+                        }
+                        if (!assemblyCache.cacheHit) {
+                            await requestPublicationAssemblyCache(
+                                selectedPublication.markdownFile, legalOptimizationEnabledForGeneration,
+                                assemblyCache, genResult.processedContent
+                            );
+                        }
                         // Template validation passed
                         console.log("✅ Template validation passed, proceeding with conversion");
                         startTimedStatus(`Converting to ${String(selectedPublication.format || '').toUpperCase()}...`);
@@ -8775,6 +8926,13 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             format: selectedTemplate.formatKey || 'html'
         };
         console.log("📋 Template data stored for Package & Publish:", window.lastSelectedPublication);
+        const row = document.querySelector(`tr[data-pub-name="${selectedTemplate.publicationName}"]`);
+        if (row?.dataset.customized === 'false') {
+            const readiness = await requestFixedPublicationReadiness(selectedTemplate.selectedMdFile);
+            if (!readiness.ready || readiness.customized !== false) throw new Error(readiness.reason);
+            proceedToPackagePublish();
+            return;
+        }
 
         // Check for required HTML and PDF files
         // Extract template folder name from the markdown file path
@@ -9075,6 +9233,13 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         }
 
         try {
+            const selection = getLastPublicationSelection();
+            const row = selection && document.querySelector(`tr[data-pub-name="${selection.publicationName}"]`);
+            if (row?.dataset.customized === 'false') {
+                const readiness = await requestFixedPublicationReadiness(selection.selectedMdFile);
+                if (!readiness.ready || readiness.customized !== false) throw new Error(readiness.reason);
+                return true;
+            }
             // Check if genDoc2 function exists
             if (typeof genDoc2 !== 'function') {
                 throw new Error('genDoc2 function not available. Make sure profiler_form.php has loaded properly.');
@@ -10253,19 +10418,24 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 throw new Error('No YAML data available - modal may not have loaded correctly');
             }
 
+            if (!getCheckboxValue('modal_customized')) {
+                const downloads = document.getElementById('modal_availableDownloads');
+                if (downloads?.downloadImportPending) {
+                    throw new Error('Wait for the download files to finish copying before saving Publication Properties.');
+                }
+                if (downloads?.downloadRequest) {
+                    downloads.applyDownloadStatus(await downloads.downloadRequest('status'));
+                }
+            }
             // Deep clone to avoid modifying the original
             const yamlData = JSON.parse(JSON.stringify(fullYamlObjectForModal));
             yamlData.customized = getCheckboxValue('modal_customized');
             const formatControls = document.querySelectorAll('[data-publication-available-format]');
-            if (formatControls.length) {
+            if (formatControls.length && yamlData.customized === false) {
                 yamlData.available_formats = getPublicationAvailableFormats({
                     available_formats: Array.from(formatControls).filter(input => input.checked)
                         .map(input => input.value)
                 });
-                if (yamlData.preferred_format !== 'html' &&
-                    !yamlData.available_formats.includes(yamlData.preferred_format)) {
-                    yamlData.preferred_format = yamlData.available_formats[0];
-                }
             }
             HOACoverPages.saveBack(yamlData, publicationCoverBackEditor,
                 getCheckboxValue('modal_coverBackEnabled'));
@@ -10276,9 +10446,9 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 label: getElementValue('modal_specialLabel').trim(),
                 description: getElementValue('modal_specialDescription').trim()
             } : null;
-            if (specialSettings?.enabled &&
-                (!specialSettings.label || specialSettings.label.split(/\s+/u).length > 3 || !specialSettings.description)) {
-                throw new Error('Special templates require a 1-3 word Label and a Brief description.');
+            if (specialSettings?.enabled && specialSettings.label &&
+                specialSettings.label.split(/\s+/u).length > 3) {
+                throw new Error('A Special template Label must contain no more than 3 words.');
             }
 
             const coverEnabled = getCheckboxValue('modal_coverEnabled');
@@ -10654,6 +10824,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             if (savedRow) {
                 applyPublicationAvailableFormats(savedRow, yamlData);
                 await updatePreviewDownloadButtonStates(savedRow.dataset.templateId);
+                await updatePackagePublishButtonState(savedRow.dataset.templateId);
             }
             const savedTpl = (yamlData.cover && (yamlData.cover.output_svg || yamlData.cover.template || yamlData.cover.template_source)) ||
                 yamlData.cover_template || publicationCoverEditor.currentTemplate || '';
@@ -10901,28 +11072,17 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                         Special
                     </label>
                     ` : ''}
-                    <fieldset style="border:0; padding:0; margin:0;">
-                        <legend tabindex="0" style="font-size:0.85em; font-weight:600; margin-bottom:4px;"
-                                data-toggle="tooltip" data-placement="top"
-                                title="Choose the downloadable formats offered for this publication. Select at least one. HTML remains available separately for web publishing.">Make available as…</legend>
-                        <div style="display:flex; flex-wrap:wrap; gap:15px;">
-                            ${[['docx', 'Word (.docx)'], ['pdf', 'PDF (.pdf)']].map(([value, label]) =>
-                                `<label for="modal_availableFormat_${value}" style="font-size:0.85em; margin:0;">
-                                    <input type="checkbox" id="modal_availableFormat_${value}" data-publication-available-format value="${value}" checked> ${label}
-                                </label>`).join('')}
-                        </div>
-                    </fieldset>
                     </div>
                     ${getCurrentModeForStorage() === 'author' ? `
                     <small id="modal_specialInternalNotice" hidden style="font-size:0.78em;">Internal guides retain their internal classification.</small>
                     <div id="modal_specialPanel" hidden style="padding:10px; border:1px solid #ddd; border-radius:4px;">
                         <div style="display:grid; grid-template-columns:1fr 2fr; gap:15px;">
                             <div>
-                                <label for="modal_specialLabel" style="display:block; font-size:0.8em; font-weight:600;">Label</label>
+                                <label for="modal_specialLabel" style="display:block; font-size:0.8em; font-weight:600;">Label (optional, up to 3 words)</label>
                                 <input type="text" id="modal_specialLabel" style="width:100%; padding:8px; border:1px solid #ccc; border-radius:4px;">
                             </div>
                             <div>
-                                <label for="modal_specialDescription" style="display:block; font-size:0.8em; font-weight:600;">Brief description</label>
+                                <label for="modal_specialDescription" style="display:block; font-size:0.8em; font-weight:600;">Brief description (optional)</label>
                                 <textarea id="modal_specialDescription" rows="2" style="width:100%; padding:8px; border:1px solid #ccc; border-radius:4px; resize:vertical;"></textarea>
                             </div>
                         </div>
@@ -11028,9 +11188,27 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                        data-toggle="tooltip" data-placement="top"
                        title="Normally checked, this enables full customization of the publication. Unchecked means the unmodified document is already available for download. This may be appropriate for simple documents already usable universally.">
                     <input type="checkbox" id="modal_customized" checked aria-controls="modal_customizationSettings"
-                           aria-expanded="true" onchange="document.getElementById('modal_customizationSettings').hidden = !this.checked; this.setAttribute('aria-expanded', String(this.checked));">
+                           aria-expanded="true" onchange="document.getElementById('modal_customizationSettings').hidden = !this.checked; document.getElementById('modal_availableDownloads').hidden = this.checked; this.setAttribute('aria-expanded', String(this.checked)); document.getElementById('modal_availableDownloads').onCustomizationChanged?.();">
                     Customized
                 </label>
+                <fieldset id="modal_availableDownloads" hidden style="border:0; padding:7px 0 0; margin:0;">
+                    <legend tabindex="0" style="font-size:0.85em; font-weight:600; margin-bottom:4px;"
+                            data-toggle="tooltip" data-placement="top"
+                            title="These indicate ready-made files present in the examples folder. Choose or replace files below. Publishing formats are independent.">Available downloads:</legend>
+                    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:15px; margin-bottom:8px;">
+                        ${[['docx', 'Word (.docx)'], ['pdf', 'PDF (.pdf)']].map(([value, label]) =>
+                            `<label for="modal_availableFormat_${value}" style="font-size:0.85em; margin:0;">
+                                <input type="checkbox" id="modal_availableFormat_${value}" data-publication-available-format value="${value}" aria-readonly="true" onclick="event.preventDefault()"> ${label}
+                            </label>`).join('')}
+                        <div style="display:flex; align-items:center; gap:8px; flex:1 1 300px; min-width:0;">
+                            <label for="modal_downloadBaseName" style="white-space:nowrap; margin:0; font-size:0.85em;">File base name:</label>
+                            <input type="text" id="modal_downloadBaseName" readonly style="flex:1; min-width:0;">
+                        </div>
+                    </div>
+                    <button type="button" id="modal_chooseDownloadFiles" class="dialog-button" ${getCurrentModeForStorage() === 'author' ? '' : 'hidden'}>Choose/replace download files…</button>
+                    <div style="font-size:0.85em; margin-top:8px;">Select both PDF (.pdf) and Word (.docx) versions of the document in the file chooser. If only one version is available, select that file.</div>
+                    <div id="modal_downloadStatus" role="status" style="font-size:0.85em; margin-top:8px;"></div>
+                </fieldset>
                 <div id="modal_customizationSettings" style="padding-top:7px;">
                 <div style="display: grid; grid-template-columns: 1fr; gap: 15px; margin-bottom: 15px; max-width: 320px;">
                     <div>
@@ -11783,6 +11961,108 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         updateCoverBackStatusLabel(page.template);
     }
 
+    function initializePublicationDownloadPicker() {
+        const panel = document.getElementById('modal_availableDownloads');
+        const selection = getLastPublicationSelection();
+        if (!panel || !selection?.selectedMdFile) return;
+        document.getElementById('modal_downloadBaseName').value = selection.selectedMdFile.split('/').pop().replace(/\.md$/i, '');
+        if (getCurrentModeForStorage() !== 'author') return;
+        const entryPath = selection.selectedMdFile;
+        const assnId = fields.assn_ID.value;
+        const status = document.getElementById('modal_downloadStatus');
+        const choose = document.getElementById('modal_chooseDownloadFiles');
+        const customized = document.getElementById('modal_customized');
+        panel.querySelectorAll('[data-publication-available-format]').forEach(input => { input.checked = false; });
+        let formats = [];
+        let busy = false;
+        const fileInput = document.createElement('input');
+        fileInput.type = 'file';
+        fileInput.accept = '.pdf,.docx';
+        fileInput.multiple = true;
+        panel.downloadRequest = async (operation, source = '') => {
+            const data = new FormData();
+            data.append('action', 'publicationDownloadFiles');
+            data.append('assn_ID', assnId);
+            data.append('forceAuthorMode', 'true');
+            data.append('publicationEntryPath', entryPath);
+            data.append('operation', operation);
+            if (source) {
+                if (Array.isArray(source)) source.forEach(file => data.append('downloadFiles[]', file, file.name));
+                else data.append('sourceFilePath', source);
+            }
+            const response = await fetch(window.HOA_CONFIG?.url_path_file_utils || '../docs_factory/utilities/file_functions.php', {
+                method: 'POST', body: data
+            });
+            const result = await response.json();
+            if (!response.ok || !result.success) throw new Error(result.message || 'Cannot read publication downloads.');
+            return result;
+        };
+        panel.applyDownloadStatus = result => {
+            if (!panel.isConnected) return;
+            formats = result.available_formats;
+            panel.querySelector('#modal_downloadBaseName').value = result.base_name;
+            panel.querySelectorAll('[data-publication-available-format]').forEach(input => {
+                input.checked = formats.includes(input.value);
+                input.disabled = false;
+            });
+        };
+        const reportError = error => {
+            console.error('Publication downloads:', error);
+            status.textContent = error.message;
+        };
+        const browse = () => {
+            if (busy) return;
+            fileInput.value = '';
+            fileInput.click();
+        };
+        fileInput.addEventListener('change', () => {
+            const files = Array.from(fileInput.files || []);
+            if (files.length && panel.isConnected) importFile(files);
+        });
+        const importFile = async source => {
+            if (busy) return;
+            busy = true;
+            panel.downloadImportPending = true;
+            choose.disabled = true;
+            status.textContent = 'Copying download files…';
+            try {
+                const result = await panel.downloadRequest('upload', source);
+                if (!panel.isConnected) return;
+                panel.applyDownloadStatus(result);
+                status.textContent = 'Available: ' + formats.map(format => format === 'pdf' ? 'PDF' : 'Word').join(', ') +
+                    '. Original files were not changed. Save Publication Properties, then repackage/resubmit to update the catalog.';
+            } catch (error) {
+                reportError(error);
+                try {
+                    panel.applyDownloadStatus(await panel.downloadRequest('status'));
+                } catch (refreshError) {
+                    reportError(new Error(error.message + ' ' + refreshError.message));
+                }
+            } finally {
+                panel.downloadImportPending = false;
+                busy = false;
+                choose.disabled = false;
+            }
+        };
+        panel.onCustomizationChanged = async () => {
+            if (customized.checked) return;
+            try {
+                panel.applyDownloadStatus(await panel.downloadRequest('status'));
+                if (panel.isConnected && !customized.checked && !formats.length) {
+                    status.textContent = 'Select both PDF (.pdf) and Word (.docx) versions using Choose/replace download files.';
+                }
+            } catch (error) { reportError(error); }
+        };
+        choose.addEventListener('click', browse);
+        panel.downloadRequest('status').then(result => {
+            if (!panel.isConnected) return;
+            panel.applyDownloadStatus(result);
+            if (!customized.checked && !formats.length) {
+                status.textContent = 'Select both PDF (.pdf) and Word (.docx) versions using Choose/replace download files.';
+            }
+        }).catch(reportError);
+    }
+
     /**
      * Initialize the publication properties form with existing data
      */
@@ -11796,12 +12076,14 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             customized.checked = yamlData.customized !== false;
             customized.setAttribute('aria-expanded', String(customized.checked));
             document.getElementById('modal_customizationSettings').hidden = !customized.checked;
+            document.getElementById('modal_availableDownloads').hidden = customized.checked;
         }
 
         const availableFormats = getPublicationAvailableFormats(yamlData);
         document.querySelectorAll('[data-publication-available-format]').forEach(input => {
             input.checked = availableFormats.includes(input.value);
         });
+        initializePublicationDownloadPicker();
 
         const specialCheckbox = document.getElementById('modal_specialTemplate');
         if (specialCheckbox) {
@@ -16173,7 +16455,10 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             // Only authors creating/testing templates need validation
             let validationResult = null; // Declare outside if block for broader scope
 
-            if (isAuthorMode) {
+            const preparedAssembly = isAuthorMode
+                ? await requestPublicationAssemblyCache(selectedMdFile, legalOptimizationEnabled)
+                : null;
+            if (isAuthorMode && !preparedAssembly.cacheHit) {
                 showProcessingStatusInTemplateRow(templateId,
                     '<img src="<?php echo $url_path_kit_images ?>processing.gif" width="24px" style="margin-right: 8px; vertical-align: middle;"> Validating...',
                     window.HOA_THEME_COLORS?.darkest || '#183F71');
@@ -16287,7 +16572,9 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 // Show validation success in template row
                 showValidationSuccessInTemplateRow(templateId);
             } else {
-                console.log('📄 Normal mode - skipping template validation (using pre-validated template from library)');
+                console.log(preparedAssembly?.cacheHit
+                    ? 'Reusing previously validated assembly with unchanged inputs.'
+                    : 'Normal mode - using pre-validated template from library.');
                 // Ensure downstream logic has a safe shape
                 validationResult = {
                     processedContent: null,
@@ -16298,7 +16585,9 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             // PHASE 2: Conversion steps (post-validation processing + conversion)
             const formatDisplayName = PUBLISH_CONFIG.supported_formats[selectedFormat]?.display_name || selectedFormat;
             const progressSummary = validationResult?.result?.progressSummary || validationResult?.progressSummary || null;
-            let finalValidationMessage = 'Starting conversion...';
+            let finalValidationMessage = preparedAssembly?.cacheHit
+                ? 'Reusing unchanged prepared content; starting conversion...'
+                : 'Starting conversion...';
             if (progressSummary?.mode === 'include-precheck') {
                 finalValidationMessage = `Starting conversion... precheck summary: ${progressSummary.includes} files, skipped ${progressSummary.skipped}, checked ${progressSummary.checked}, errors ${progressSummary.errors}`;
             } else if (progressSummary?.mode === 'cache-hit') {
@@ -17037,7 +17326,10 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             console.log(`📝 Template selection set for packaging: ${templateName} -> ${selectedMdFile}`);
 
             // Check if template is already validated
-            if (!isTemplateValidated(selectedMdFile)) {
+            if (templateRow.dataset.customized === 'false') {
+                const readiness = await requestFixedPublicationReadiness(selectedMdFile);
+                if (!readiness.ready || readiness.customized !== false) throw new Error(readiness.reason);
+            } else if (!isTemplateValidated(selectedMdFile)) {
                 console.log('⚠️ Template not validated yet. Must validate before packaging.');
                 alert(`Template "${templateName}" must be tested and validated before packaging. Please click "Test Publish" first.`);
                 return;
@@ -17054,7 +17346,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             };
 
             // Navigate to Package & Publish tab using existing function
-            moveToPackagePublish();
+            await moveToPackagePublish();
 
         } catch (error) {
             console.error('Package & Publish template error:', error);
@@ -17148,6 +17440,15 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
 
         // Get template information from the row
         const templateRow = previewBtn.closest('tr');
+        if (templateRow.dataset.customized === 'false') {
+            try {
+                await refreshFixedPublicationActions(templateRow);
+            } catch (error) {
+                console.error('Fixed publication downloads:', error);
+                templateRow.querySelector('.publication-fixed-downloads').textContent = error.message;
+            }
+            return;
+        }
         const publicationName = templateRow.getAttribute('data-pub-name');
         const rootMdFile = templateRow.getAttribute('data-selected-md-file');
         const formatSelect = templateRow.querySelector('.publish-format-select');
@@ -17216,6 +17517,21 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         const templateRow = packageBtn.closest('tr');
         const publicationName = templateRow.getAttribute('data-pub-name');
         const rootMdFile = templateRow.getAttribute('data-selected-md-file');
+        if (templateRow.dataset.customized === 'false') {
+            try {
+                const readiness = await requestFixedPublicationReadiness(rootMdFile);
+                if (templateRow.dataset.selectedMdFile !== rootMdFile) return;
+                packageBtn.disabled = !readiness.ready || readiness.customized !== false;
+                packageBtn.style.opacity = packageBtn.disabled ? '0.5' : '1';
+                packageBtn.style.cursor = packageBtn.disabled ? 'not-allowed' : 'pointer';
+                $(packageBtn).attr('data-original-title', readiness.reason);
+            } catch (error) {
+                packageBtn.disabled = true;
+                console.error('Fixed publication readiness:', error);
+                $(packageBtn).attr('data-original-title', error.message);
+            }
+            return;
+        }
 
         // Extract folder and filename
         let templateFolder = publicationName;

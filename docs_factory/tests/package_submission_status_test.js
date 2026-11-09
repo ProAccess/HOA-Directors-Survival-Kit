@@ -21,15 +21,30 @@ assert.equal(indicator.textContent, 'Submitted — catalog disabled');
 assert.equal(alerts.at(-1).type, 'warning');
 assert.doesNotMatch(alerts.at(-1).message, /validation issues/i);
 assert.match(alerts.at(-1).message, /Validation passed/);
+assert.equal(alerts.at(-1).title, 'Submitted — Not Yet Visible to Users');
+context.displayPackageSubmissionOutcome({
+    success: true, published: false, validation: { valid: true, issues: [] },
+});
+assert.match(alerts.at(-1).message, /Ask a site administrator to enable it in the Template Catalog/);
+assert.match(alerts.at(-1).message, /do not need to rebuild or submit/);
 context.displayPackageSubmissionOutcome({
     success: true, published: false, validation: { valid: false, issues: ['Missing description'] },
 });
 assert.match(indicator.textContent, /validation issues/);
 assert.match(alerts.at(-1).message, /Missing description/);
+assert.match(alerts.at(-1).message, /Your package was submitted/);
+assert.match(alerts.at(-1).message, /Finalize Publication Info.*Save Publication Properties.*Package Template.*Submit Package/);
+assert.match(alerts.at(-1).message, /not visible to users/);
+assert.match(alerts.at(-1).message, /catalog administrator must enable it/);
 context.displayPackageSubmissionOutcome({
     success: true, published: true, validation: { valid: false, issues: ['Missing title'] },
 });
 assert.match(alerts.at(-1).message, /currently enabled/);
+assert.doesNotMatch(alerts.at(-1).message, /administrator must enable/);
+context.displayPackageSubmissionOutcome({
+    success: true, published: false, validation: { valid: false, issues: [] },
+});
+assert.match(alerts.at(-1).message, /Metadata validation did not pass/);
 context.displayPackageSubmissionOutcome({ success: false, error: 'Server rejected package' });
 assert.equal(indicator.textContent, 'Submission failed');
 assert.equal(alerts.at(-1).type, 'error');

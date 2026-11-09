@@ -21,8 +21,9 @@ Art Inserts `companion`; HOA Directors Survival Kit (both guides) `internal`.
 
 In author mode, **Publication Properties** has a **Special** checkbox immediately
 above Title and Subtitle. It is unchecked for ordinary publications. Checking it
-opens a small panel with a **Label** (1-3 whitespace-separated words) and
-**Brief description**, both required when saving a Special template.
+opens a small panel with an optional **Label** (up to 3 whitespace-separated words)
+and optional **Brief description**. Leave both blank to use Special coloration
+without an additional heading.
 
 Saving properties sets the selected manifest entry's `type` to `companion` when
 checked, or `publication` when unchecked, and saves `special_label` and
@@ -41,8 +42,9 @@ manifest fields unchanged. Create Documents reads each submitted entry's Special
 text from its deployed manifest and displays **Label — Brief description**
 immediately above that item, without a shared Companion heading or horizontal
 rule. Text is escaped and is not interpreted as HTML or template expressions.
-Older companions show no heading until both fields are supplied; their next
-author properties save requires the fields unless Special is unchecked.
+Either field can appear on its own; the separator appears only when both are
+supplied. With neither field, no heading is displayed and Special coloration
+is retained. These optional fields do not replace the required YAML Description.
 Normal-mode document properties do not edit Special classification.
 
 Run `PHP_BIN=/path/to/php node docs_factory/tests/special_publication_test.js`
@@ -50,9 +52,10 @@ for persistence, validation, catalog rendering, and properties-control regressio
 
 ### Available publishing formats
 
-Publication Properties shows **Make available as...** beside Special, with
-**Word (.docx)** and **PDF (.pdf)** checkboxes. Hover over the
-group label for its purpose, or over the Special checkbox and label for its
+Publication Properties shows **Available downloads:** below Customized only
+when **Customized is unchecked**, with **Word (.docx)** and **PDF (.pdf)**
+checkboxes. These select ready-made downloads for fixed publications, not
+publishing formats. Hover over the group label for its purpose, or over the Special checkbox and label for its
 classification explanation. Publication Properties tooltips render above the
 dialog; the format-group label also supports keyboard focus.
 
@@ -65,15 +68,15 @@ available_formats:
   - pdf
 ```
 
-At least one download format must be selected. Publications without this property
-offer Word and PDF. The publishing dropdown uses this list in both normal and
-author modes and reloads it when switching publication variants. HTML remains
-available separately for web publishing; there is no Web availability checkbox.
+At least one download format must be selected for fixed publications. Publications
+without this property offer Word and PDF. Customized publications retain hidden
+download choices without applying them. The publishing dropdown is independent
+of this list in both normal and author modes, including when switching variants.
+HTML remains available for web publishing; there is no Web download checkbox.
 Older lists containing `html` retain their Word/PDF choices but do not offer an
-HTML fixed-download button. A previously selected Word/PDF format that is no longer
-available is replaced with the first allowed download format (Word, then PDF).
-Other format-specific YAML settings are retained.
-The list controls the publishing menu; it does not delete existing outputs.
+HTML fixed-download button. Download changes do not change the preferred
+publishing format or delete existing outputs. Other format-specific YAML
+settings are retained.
 
 Run `node docs_factory/tests/publication_available_formats_test.js` for the
 properties, defaults, validation, dropdown, and variant-selection regressions.
@@ -93,7 +96,16 @@ margins reduce below 1200 pixels and again below 768 pixels. Create & Edit sits
 beside AI enhance, using the theme's lightest background and darkest text, with
 the light background on hover or keyboard focus.
 
-Each entry has its own actions:
+Each entry has its own actions; there is no separate Select checkbox or selection
+column. Create & Edit identifies the publication directly, including its author
+and source template folder.
+
+Catalog metadata is reevaluated after loading or clearing a profile and whenever
+Create Documents is activated, so profile expressions such as the association
+name reflect current values. Older catalog responses cannot overwrite newer
+ones, and refreshes preserve each card's AI enhance choice.
+
+The available actions are:
 
 - Customized publications have their own **AI enhance** checkbox and one
   **Create & Edit** button. This selects that publication and uses the existing
@@ -113,9 +125,101 @@ Publish all required formats before packaging or submitting a fixed publication:
 both operations reject missing or empty fixed-download files.
 Repackage/resubmit after changing delivery settings or published downloads.
 
+Authors can also import ready-made downloads in Publication Properties.
+**Choose/replace download files** opens the native system file chooser with
+PDF/DOCX multi-selection. Instructions ask users to select both versions, or one
+if only one is available. Unchecking Customized displays this guidance when no
+downloads exist; opening the native chooser requires clicking the button.
+Selected files are uploaded from the user's computer. Browser privacy prevents
+automatic discovery of unselected neighboring files. Uppercase format extensions
+are supported. Original files are never renamed or modified.
+
+Imported copies use `examples/<entry-file-stem>.pdf` and
+`examples/<entry-file-stem>.docx`. **File base name** is permanently read-only and
+displays that destination stem. The read-only format checkboxes indicate nonempty
+files actually present, checked on opening and again before saving. These use the
+standard themed checkbox appearance without disabled-state fading; mouse and
+keyboard activation cannot toggle their reported availability. A Word-only
+import does not generate a PDF or HTML preview; existing complementary downloads
+remain available. Empty files, upload errors, unsupported formats, and duplicate
+formats stop the upload before copying. Each replacement is atomic; a later copy failure is reported and
+the successfully copied formats are refreshed so the author can retry.
+
+Canceling the picker leaves the properties dialog open; saving a fixed
+publication still requires at least one real download. Copies are made immediately,
+so closing properties without saving does not undo file replacements. Save
+Publication Properties and repackage/resubmit to update the public catalog.
+The left-side Examples area is available for both customized and fixed
+publications, showing existing PDF and HTML files, never Word. Fixed
+publications retain their separate PDF/Word Download actions. Catalog
+retirement uses the same existing folder-level workflow for fixed and customized
+publications, including their examples and downloads.
+
+On Publish, fixed publications hide the format selector, preparation rebuild,
+legal optimization, Test Publish, and optimization report controls. Their actions
+instead link to the actual example PDF/HTML previews and uploaded PDF/Word
+downloads. Catalog Publish checks the manifest and every fixed entry's declared
+download files; it does not require an HTML test output, expression validation,
+or a test profile. The packaging destination reports Available downloads rather
+than Formats Tested. Unpublish remains enabled only for an existing catalog entry.
+Delivery settings honor the manifest's explicit `yaml_file`, including filenames
+that differ from the automatically derived underscore convention.
+
 Run `node docs_factory/tests/publication_delivery_test.js` for delivery settings,
 fixed-download readiness, output replacement, card rendering, and customization
 controls.
+
+Cover Builder saves the current background-photo position and size directly
+into the exported SVG while retaining its clipping shape. The photo proxy is
+an editing control, not a second printed image. Export does not modify the live
+background; reopening the saved cover reads its image attributes and transform,
+not an empty bounding box from a detached SVG. Run
+`runCoverPhotoPersistenceTests()` from
+`docs_factory/tests/cover_template_preview_test.js` in an application-origin
+browser page for repeated save/reopen geometry and right-margin pixel checks.
+
+### Reusing publication preparation across formats
+
+Publishing always renders the selected output format anew. It no longer needs
+to repeat unchanged preparation before each PDF, Word, or HTML conversion:
+
+- Author Test Publish reuses successfully validated and resolved document
+  assembly when its inputs match the previous preparation.
+- Both modes cache the prepared Rmd content separately from conversion files.
+  Every conversion receives a fresh working Rmd restored from that master.
+  PDF/Word preprocessing cannot modify the reusable master.
+- Editing content, includes, publication metadata, profiles, governing documents,
+  legal-package sources, AI settings, or preparation code invalidates reuse.
+  Author source dependencies are checked conservatively across the available
+  template trees, so an edit to another shared template can also rebuild.
+- Profile checks use the profile form's input values and checkbox selections,
+  not the shared expression-variable registry. Calculated variables created
+  during template evaluation do not count as profile changes.
+- Changing only the selected output format, `preferred_format`, or download
+  `available_formats` does not invalidate assembly. Resolved metadata and
+  format-specific YAML options still participate in Rmd preparation checks.
+  Date-sensitive assembly is checked again on a new calendar day.
+
+Each publishing row has **Rebuild prepared document**. Check it to rerun
+preparation even when inputs are unchanged; uncheck it to allow automatic reuse.
+The customization and legal/AI tools retain their own internal cache rules.
+This control does not promise a new AI response or refresh external legal sources.
+
+Cache records live in private `hoakit-publication-preparation-...` directories
+under PHP's system temporary directory, outside the web-served tree. Each
+directory is keyed by the canonical mode-specific document/template storage root.
+They are not publication assets or downloadable examples. Records are atomically
+replaced, content-integrity checked, and remain available after temporary
+Markdown/Rmd artifacts are cleaned up or the page reloads. A system temporary-file
+purge safely causes fresh preparation, not lost source documents. Cache errors
+and input changes during preparation are reported rather than silently
+publishing stale content.
+
+Run `node docs_factory/tests/publication_preparation_cache_test.js`
+and `php docs_factory/tests/publication_preparation_cache_test.php` for routing,
+dependency invalidation, PDF-to-Word/Word-to-PDF master restoration, forced
+rebuilds, and error handling. These tests isolate preparation and use a render
+stub; they do not benchmark full document conversion.
 
 ## Packaging and catalog submission
 
@@ -127,6 +231,11 @@ publication's own `yaml_file` for its title, subtitle, and description. It never
 infers a YAML filename from the template folder name. Publication metadata
 remains in YAML; the manifest identifies the files and stores classification and
 Special catalog presentation settings.
+
+**Finalize Publication Info** opens Publication Properties for the selected
+manifest entry, including companion publications. Packaging retains the full
+relative Markdown path; the properties dialog receives the entry filename so
+the template folder is not duplicated during manifest or YAML lookup.
 
 ### Catalog identity
 
@@ -144,14 +253,15 @@ but keeps each entry's `pub_id` (referenced by usage history) and its enabled
 setting. A new entry starts enabled only when its metadata passes validation.
 
 A user's document is saved under the entry file's name, in a folder named with
-the entry file's stem (`Directors Handbook.md` -> `Directors_Handbook`); the YAML
-file uses the same stem. Packaging and catalog submission therefore require:
+the entry file's stem (`Directors Handbook.md` -> `Directors_Handbook`).
+Packaging and catalog submission require:
 
 - Each entry file is a Markdown file in the template folder. Spaces, hyphens,
   underscores, and other punctuation are allowed.
-- Each `yaml_file` is the derived name, e.g. `Directors_Handbook_YAML.yaml`.
-  Entries whose names reduce to the same stem (`A-B.md` and `A B.md`) are
-  rejected as duplicate YAML files, since they would share a document folder.
+- Each `yaml_file` identifies a file in the template folder ending with
+  `_YAML.yaml`. Explicit mappings preserve existing names, including hyphens;
+  only omitted mappings use the derived name, e.g. `Directors_Handbook_YAML.yaml`.
+  Duplicate YAML mappings are rejected.
 - `template_id` is derived from the template folder name
   (`Directors_Handbook` -> `directors_handbook`). This catches a manifest copied
   from another template without being updated.
@@ -176,6 +286,21 @@ packages from their author templates before submitting them again.
 Catalog submission continues to preserve an existing record's enabled/disabled
 setting and featured position. Republishing a corrected package does not override an
 administrator's decision to disable or feature a catalog record.
+
+Submission warnings for missing Title or Description identify the field in
+**Finalize Publication Info** and explain the correction sequence: **Save
+Publication Properties**, **Package Template** again, then **Submit Package**.
+The warning also distinguishes a successful submission from validation issues
+and explains that a disabled entry remains invisible until a catalog
+administrator enables it.
+
+When validation passes but publications are unavailable, the submission message
+names each unavailable publication and its catalog entry number, and explains
+why users cannot see it in Create Documents. Disabled entries need
+a site administrator to check **Shown** in **Site Administration > Template
+Catalog**; authors cannot change that setting. Author-hidden
+entries instead receive instructions to open **Unpublish**, select the entry,
+and click **Show in catalog**. Neither case requires another package submission.
 
 ### Catalog administration and ordering
 

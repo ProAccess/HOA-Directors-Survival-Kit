@@ -8560,6 +8560,9 @@ setTimeout(() => {
             } else if (mode === 'upload_target_selection' && activeFileName) {
                 dialogTitle = "Select Target Directory";
                 moveMessageHTML = `<div style="padding: 5px 0 10px 0; text-align: center; font-weight: bold;">Select directory for: <strong>${activeFileName}</strong></div>`;
+            } else if (mode === 'publication_download_selection') {
+                dialogTitle = "Select download file";
+                moveMessageHTML = `<div style="padding:5px 0 10px;">Select PDF (.pdf) or Word (.docx) file for user to download:</div>`;
             } else if (mode === 'include_file_selection') {
                 dialogTitle = "Select File for include()";
                 moveMessageHTML = `<div style="padding: 5px 0 10px 0; text-align: center; font-style: italic;">Navigate to a markdown file and click 'Select' to insert it as an include() statement</div>`;
@@ -8584,6 +8587,9 @@ setTimeout(() => {
 
             // --- Fetch file list, generate options/table ---
             const fileList = await getFileList(assn_ID, currentPath);
+            if (mode === 'publication_download_selection' && fileList.error) {
+                throw new Error(fileList.error);
+            }
             const directoryOptions = generateDirectoryOptions(currentPath);
 
             // Determine file type filter based on mode
@@ -8594,6 +8600,8 @@ setTimeout(() => {
                 fileTypeFilter = 'editable'; // Also filter editable files for open mode
             } else if (mode === 'image_browse') {
                 fileTypeFilter = 'image'; // Only show image files for image selection
+            } else if (mode === 'publication_download_selection') {
+                fileTypeFilter = 'publication_download';
             } else if (mode === 'include_file_selection') {
                 fileTypeFilter = 'markdown'; // Only show markdown files for include()
             }
@@ -8610,7 +8618,7 @@ setTimeout(() => {
             // 🔧 ENHANCED: Use the proper isEditingMarkdownFile() function for consistent validation
             const insertImageDisabled = !isEditingMarkdownFile();
             let topActionButtonsContainerHTML = '';
-            if (mode !== 'move_target_selection' && mode !== 'multi_move_target_selection' && mode !== 'upload_target_selection' && mode !== 'open' && mode !== 'save' && mode !== 'include_file_selection') {
+            if (mode !== 'move_target_selection' && mode !== 'multi_move_target_selection' && mode !== 'upload_target_selection' && mode !== 'open' && mode !== 'save' && mode !== 'include_file_selection' && mode !== 'publication_download_selection') {
                 topActionButtonsContainerHTML = `
                 <div class="file-browser-actions" style="padding-bottom: 8px; border-bottom: 1px solid #ccc; margin-bottom: 10px; text-align: left; display: flex; align-items: flex-start; gap: 10px;">
                     <div class="file-dropdown dialog-buttons-left" style="flex-shrink: 0; padding-bottom: 6px;">
@@ -8775,6 +8783,16 @@ setTimeout(() => {
                     text: "Save",
                     onClick: `${saveAsFuncName}()`
                 }];
+            } else if (mode === 'publication_download_selection') {
+                rightButtons = [{
+                    class: "dialog-button",
+                    text: "Cancel",
+                    onClick: "closeDialog(event)"
+                }, {
+                    class: "dialog-button button-default",
+                    text: "Select",
+                    onClick: "event.target.closest('.modal, .non-modal-dialog').dispatchEvent(new CustomEvent('publicationDownloadSelected'))"
+                }];
             } else { // Default for 'browse' mode or other modes
                 rightButtons = [{
                     class: "dialog-button",
@@ -8785,7 +8803,7 @@ setTimeout(() => {
 
             // --- HTML for the "New Folder" button
             let newFolderBtnContainerHTML = '';
-            if (mode !== 'move_target_selection' && mode !== 'multi_move_target_selection' && mode !== 'upload_target_selection') { // Don't show "New Folder" when selecting target
+            if (mode !== 'move_target_selection' && mode !== 'multi_move_target_selection' && mode !== 'upload_target_selection' && mode !== 'publication_download_selection') { // Don't show "New Folder" when selecting target
                 newFolderBtnContainerHTML = `<div class="dialog-buttons-left"><button class="dialog-button" onclick="newFolderDialog('${assn_ID}', getCurrentDirectoryPath(), '${mode}')"><span">&#10133;</span> New Folder</button></div>`;
             }
 
@@ -8927,6 +8945,32 @@ setTimeout(() => {
                     }
                 }
             });
+            if (mode === 'publication_download_selection') {
+                const browser = document.querySelector('.file-browser-dialog');
+                const dialog = browser?.closest('.modal, .non-modal-dialog');
+                if (!dialog) throw new Error('Download file browser could not be opened.');
+                dialog.classList.add('publication-download-browser');
+                const selectDownload = async path => {
+                    if (!path || !/\.(pdf|docx)$/i.test(path)) {
+                        showAlert('Select a PDF (.pdf) or Word (.docx) file.');
+                        return;
+                    }
+                    if (typeof onSaveCompleteCallback !== 'function') {
+                        showAlert('Download file selection callback is unavailable.');
+                        return;
+                    }
+                    dialog.remove();
+                    await onSaveCompleteCallback(path);
+                };
+                dialog.addEventListener('publicationDownloadSelected', () => {
+                    const row = browser.querySelector('.selected-row');
+                    selectDownload(row?.dataset.filePath);
+                });
+                browser.addEventListener('dblclick', event => {
+                    const row = event.target.closest('tr[data-file-path]');
+                    if (row?.dataset.isDirectory === 'false') selectDownload(row.dataset.filePath);
+                });
+            }
         }
 
         // --- Function to update existing browser view ---
@@ -8971,6 +9015,8 @@ setTimeout(() => {
                     fileTypeFilter = 'editable'; // Only show editable files for editing
                 } else if (mode === 'image_browse') {
                     fileTypeFilter = 'image'; // Only show image files for image selection
+                } else if (mode === 'publication_download_selection') {
+                    fileTypeFilter = 'publication_download';
                 }
 
                 // Store globally for sorting
@@ -9271,6 +9317,9 @@ setTimeout(() => {
 
         // Function to generate file table rows HTML from sorted file list
         function generateFileTableRows(fileList, assn_ID, currentPath, mode, fileTypeFilter = null) {
+            if (fileTypeFilter === 'publication_download') {
+                fileList = fileList.filter(file => file.type === 'directory' || /\.(pdf|docx)$/i.test(file.name));
+            }
             return fileList.map(file => {
                 // Construct full path for navigation/selection
                 const fullPathToItem = currentPath + file.name + (file.type === "directory" ? "/" : "");
@@ -9286,6 +9335,8 @@ setTimeout(() => {
                         isFileActive = isImageFile(file.name);
                     } else if (fileTypeFilter === 'markdown') {
                         isFileActive = file.name.toLowerCase().endsWith('.md');
+                    } else if (fileTypeFilter === 'publication_download') {
+                        isFileActive = /\.(pdf|docx)$/i.test(file.name);
                     }
                 }
 
@@ -9372,7 +9423,7 @@ setTimeout(() => {
                     }
 
                     // Set click handlers for directories in all interactive modes
-                    if (mode === 'browse' || mode === 'open' || mode === 'save' || mode === 'move_target_selection' || mode === 'multi_move_target_selection' || mode === 'upload_target_selection' || mode === 'include_file_selection') {
+                    if (mode === 'browse' || mode === 'open' || mode === 'save' || mode === 'move_target_selection' || mode === 'multi_move_target_selection' || mode === 'upload_target_selection' || mode === 'include_file_selection' || mode === 'publication_download_selection') {
                         rowOnClick = `onclick="handleRowClick(event, this, '${escapedPath}')" ondblclick="handleDoubleClick(event, this, '${escapedPath}', '${assn_ID}')"`;
                     }
                 } else { // isFile
@@ -9388,6 +9439,10 @@ setTimeout(() => {
                         actionsHTML = '<em>(upload target selection)</em>'; // No actions for files in this mode
                         rowOnClick = ''; // Files are not selectable/actionable
                         rowStyle = 'cursor: default; color: #777;';
+                    } else if (mode === 'publication_download_selection') {
+                        actionsHTML = '';
+                        rowOnClick = `onclick="handleRowClick(event, this, '${escapedPath}')"`;
+                        rowStyle = 'cursor: pointer;';
                     } else if (mode === 'include_file_selection') {
                         // Only .md files are selectable for include()
                         if (file.name.toLowerCase().endsWith('.md')) {
@@ -9575,11 +9630,12 @@ setTimeout(() => {
             }
 
             // Determine if actions column should be hidden
-            const hideActionsColumn = (mode === 'open' || mode === 'save' || mode === 'move_target_selection' || mode === 'multi_move_target_selection' || mode === 'upload_target_selection' || mode === 'include_file_selection');
+            const hideActionsColumn = (mode === 'open' || mode === 'save' || mode === 'move_target_selection' || mode === 'multi_move_target_selection' || mode === 'upload_target_selection' || mode === 'include_file_selection' || mode === 'publication_download_selection');
             const tableClass = hideActionsColumn ? 'browse-table hide-actions-column' : 'browse-table';
 
             const tableHTML = `
                 <style>
+                    .non-modal-dialog.publication-download-browser { z-index: 3002 !important; }
                     .hide-actions-column .actions-column { display: none; }
                     .hide-actions-column .actions-cell { display: none; }
                     .hide-actions-column .checkbox-column { display: none; }
@@ -13780,7 +13836,7 @@ setTimeout(() => {
             const mode = dialogElement ? dialogElement.dataset.mode : 'browse';
 
             // For files in open mode, handle single selection directly
-            if (mode === 'open') {
+            if (mode === 'open' || mode === 'publication_download_selection') {
                 selectFileForOpening(row, filePath);
                 return;
             }

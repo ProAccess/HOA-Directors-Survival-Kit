@@ -3931,6 +3931,134 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             echo json_encode(['success' => false, 'message' => 'Failed to write to YAML file. Check file permissions.']);
         }
         exit;
+    } elseif ($action === 'publicationDownloadFiles') {
+        header('Content-Type: application/json');
+        try {
+            if (empty($_SESSION['login']) || empty($_SESSION['is_author_mode']) || empty($_SESSION['author_id'])) {
+                throw new RuntimeException('Only signed-in authors can choose publication downloads.');
+            }
+            $base = realpath($rel_pages_base_dir);
+            $resolveDownloadPath = static function (string $relative) use ($base, $rel_pages_base_dir): string {
+                if (!$base || $relative === '' || str_starts_with($relative, '/')
+                    || str_contains($relative, '\\') || in_array('..', explode('/', $relative), true)) {
+                    throw new RuntimeException('Invalid publication download path.');
+                }
+                $relative = preg_replace('#^templates/#', '', $relative);
+                $candidate = rtrim($rel_pages_base_dir, '/');
+                foreach (explode('/', $relative) as $part) {
+                    $candidate .= '/' . $part;
+                    if (is_link($candidate)) throw new RuntimeException('Download paths cannot contain symbolic links.');
+                }
+                $resolved = realpath($rel_pages_base_dir . validatePath($relative));
+                if (!$resolved || !str_starts_with($resolved, $base . '/')) {
+                    throw new RuntimeException('Download path is outside your author files.');
+                }
+                return $resolved;
+            };
+            $entryPath = $resolveDownloadPath((string)($_POST['publicationEntryPath'] ?? ''));
+            $templatePath = dirname($entryPath);
+            guardCatalogWritePaths([$templatePath], $path_authorfiles);
+            $operation = $_POST['operation'] ?? 'status';
+            if ($operation === 'upload') {
+                $uploads = $_FILES['downloadFiles'] ?? null;
+                if (!is_array($uploads) || !is_array($uploads['name'] ?? null)
+                    || count($uploads['name']) < 1 || count($uploads['name']) > 2) {
+                    throw new RuntimeException('Select PDF and Word versions, or one available version.');
+                }
+                $sources = [];
+                foreach ($uploads['name'] as $index => $name) {
+                    $format = strtolower(pathinfo((string)$name, PATHINFO_EXTENSION));
+                    $temporary = $uploads['tmp_name'][$index] ?? '';
+                    if (!in_array($format, ['pdf', 'docx'], true) || isset($sources[$format])) {
+                        throw new RuntimeException('Select at most one PDF and one Word (.docx) file.');
+                    }
+                    if (($uploads['error'][$index] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK
+                        || !is_uploaded_file($temporary) || !is_readable($temporary) || filesize($temporary) === 0) {
+                        throw new RuntimeException('The selected file could not be uploaded or is empty: ' . basename((string)$name));
+                    }
+                    $sources[$format] = $temporary;
+                }
+                getPublicationDownloadFiles($templatePath, basename($entryPath));
+                foreach ($sources as $format => $temporary) {
+                    savePublicationExampleOutput($templatePath, basename($entryPath), $temporary, $format);
+                }
+                $result = getPublicationDownloadFiles($templatePath, basename($entryPath));
+            } elseif ($operation === 'import') {
+                $source = $resolveDownloadPath((string)($_POST['sourceFilePath'] ?? ''));
+                $result = importPublicationDownloadFiles($templatePath, basename($entryPath), $source);
+            } elseif ($operation === 'list') {
+                $folder = (string)($_POST['sourceFolderPath'] ?? '');
+                $directory = $folder === '' ? $base : $resolveDownloadPath($folder);
+                $result = getFileList($directory);
+                if (isset($result['error'])) throw new RuntimeException($result['error']);
+            } elseif ($operation === 'readiness') {
+                $settings = getPublicationDeliverySettings($templatePath, basename($entryPath));
+                $result = getPublicationDownloadFiles($templatePath, basename($entryPath)) + $settings;
+                $result['missing_formats'] = array_values(array_diff($settings['available_formats'], $result['available_formats']));
+                $manifest = requirePackagedPublicationsManifest($templatePath);
+                $result['ready'] = false;
+                $result['reason'] = '';
+                try {
+                    validatePublicationDownloadFiles($templatePath, $manifest);
+                    $result['ready'] = !$result['missing_formats'];
+                    $result['reason'] = $result['ready'] ? 'Ready to package uploaded downloads.' : 'Upload all declared download formats.';
+                } catch (RuntimeException $e) {
+                    $result['reason'] = $e->getMessage();
+                }
+                $relativeFolder = substr($templatePath, strlen($base) + 1);
+                $result['examples_url'] = rtrim(getAuthorfilesTemplateBaseUrl($_SESSION['author_id'], ''), '/') . '/' .
+                    implode('/', array_map('rawurlencode', explode('/', $relativeFolder))) . '/examples/';
+                $result['has_html'] = is_file($templatePath . '/examples/' . $result['base_name'] . '.html');
+            } elseif ($operation === 'status') {
+                $result = getPublicationDownloadFiles($templatePath, basename($entryPath));
+            } else {
+                throw new RuntimeException('Invalid download operation.');
+            }
+            echo json_encode(['success' => true] + $result);
+        } catch (Exception $e) {
+            error_log('publicationDownloadFiles: ' . $e->getMessage());
+            http_response_code(400);
+            echo json_encode(['success' => false, 'message' => $e->getMessage()]);
+        }
+        exit;
+    } elseif ($action === 'publicationPreparationCache') {
+        header('Content-Type: application/json');
+        try {
+            if (empty($_SESSION['login'])) {
+                throw new RuntimeException('Please log in before preparing a publication.');
+            }
+            $entry = validatePath((string)($_POST['markdownFileRelativePath'] ?? ''));
+            if ($entry === '' || !is_file($rel_pages_base_dir . $entry)) {
+                throw new RuntimeException('Publication source file not found: ' . $entry);
+            }
+            $context = json_decode((string)($_POST['preparationContext'] ?? ''), true, 512, JSON_THROW_ON_ERROR);
+            if (!is_array($context)) {
+                throw new RuntimeException('Invalid publication preparation context.');
+            }
+            $snapshot = getPublicationPreparationSnapshot($assn_ID, $entry, $context);
+            $cache = new \HOAKit\PublicationPreparationCache(
+                \HOAKit\PublicationPreparationCache::directoryForStorageRoot($rel_pages_base_dir)
+            );
+            $operation = $_POST['operation'] ?? 'read';
+            $slot = 'assembly:' . $entry;
+            if ($operation === 'store') {
+                if (!hash_equals($snapshot, (string)($_POST['fingerprint'] ?? ''))) {
+                    throw new RuntimeException('Publication inputs changed during preparation. Publish again to rebuild from the current inputs.');
+                }
+                $cache->write($slot, $snapshot, (string)($_POST['processedContent'] ?? ''));
+                $cachedContent = null;
+            } elseif ($operation === 'read') {
+                $cachedContent = ($_POST['forceRebuild'] ?? 'false') === 'true' ? null : $cache->read($slot, $snapshot);
+            } else {
+                throw new RuntimeException('Unknown publication preparation cache operation.');
+            }
+            echo json_encode(['success' => true, 'fingerprint' => $snapshot,
+                'cacheHit' => $cachedContent !== null, 'processedContent' => $cachedContent]);
+        } catch (Throwable $e) {
+            error_log('Publication preparation cache: ' . $e->getMessage());
+            echo json_encode(['success' => false, 'message' => $e->getMessage()]);
+        }
+        exit;
     } elseif ($action === 'prepareRmdFile') {
         $markdownFileRelativePath = $_POST['markdownFileRelativePath'] ?? null;
         $yamlFileRelativePath = $_POST['yamlFileRelativePath'] ?? null;
@@ -3968,7 +4096,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $markdownFileRelativePath,
                 $yamlFileRelativePath,
                 $outputRmdFileRelativePath,
-                $_POST['runtimeYamlContent'] ?? null
+                $_POST['runtimeYamlContent'] ?? null,
+                ($_POST['forceRebuild'] ?? 'false') === 'true'
             );
             error_log("prepareRmdFile: prepareRmdDocument returned - success: " . ($result['success'] ? 'true' : 'false') . ", message: " . $result['message']);
         } catch (Exception $e) {
@@ -7328,17 +7457,49 @@ function detectUnevaluatedTemplateExpressions($content, $contextLabel = 'content
     return $findings;
 }
 
+function getPublicationPreparationSnapshot(string $assn_ID, string $entry, array $context): string
+{
+    global $path_userfiles, $path_gendocs_abs, $composition_tuning, $ai_model, $ai_legal_model, $ai_model_strategy;
+    $profileId = (string)($context['profileAssociationId'] ?? $assn_ID);
+    if (!preg_match('/^[A-Za-z0-9_-]+$/D', $profileId)) {
+        throw new RuntimeException('Invalid association in publication preparation context.');
+    }
+    $authorMode = !empty($_SESSION['is_author_mode']);
+    $authorId = $_SESSION['author_id'] ?? $assn_ID;
+    $base = getFileOperationBasePath($assn_ID);
+    $roots = [
+        'publication' => ['path' => $authorMode ? $base : dirname($base . $entry), 'kind' => $authorMode ? 'templates' : 'document'],
+        'shared_templates' => ['path' => getPubAuthorTemplatesPath(OUR_AUTHOR_ID), 'kind' => 'templates'],
+        'profile' => ['path' => $path_userfiles . $profileId . '/Profile_' . $profileId . '.json', 'kind' => 'inputs'],
+        'governing_documents' => ['path' => $path_userfiles . $profileId . '/governing_docs', 'kind' => 'inputs'],
+        'legacy_governing_documents' => ['path' => $path_userfiles . $profileId . '/documents/governing_docs', 'kind' => 'inputs'],
+        'governing_topics' => ['path' => $path_userfiles . $profileId . '/Govdoc_Modified', 'kind' => 'inputs'],
+        'legal_packages' => ['path' => $path_gendocs_abs . 'legal_packages', 'kind' => 'inputs'],
+        'author_legal_packages' => ['path' => getAuthorfilesLegalPackagesPath($authorMode ? $authorId : OUR_AUTHOR_ID), 'kind' => 'inputs'],
+        'pages' => ['path' => APP_ROOT . '/pages', 'kind' => 'code'],
+        'javascript' => ['path' => APP_ROOT . '/js', 'kind' => 'code'],
+        'engine' => ['path' => APP_ROOT . '/docs_factory/src', 'kind' => 'code'],
+        'utilities' => ['path' => APP_ROOT . '/docs_factory/utilities', 'kind' => 'code'],
+        'configuration' => ['path' => APP_ROOT . '/docs_factory/config.php', 'kind' => 'code'],
+        'profile_schema' => ['path' => APP_ROOT . '/docs_factory/formfields.json', 'kind' => 'code'],
+        'render_header' => ['path' => $path_gendocs_abs . 'R_header.yaml', 'kind' => 'code'],
+    ];
+    $context['mode'] = $authorMode ? 'author' : 'normal';
+    $context['entry'] = $entry;
+    $context['day'] = date('Y-m-d');
+    $context['composition'] = $composition_tuning;
+    $context['ai_models'] = [$ai_model, $ai_legal_model, $ai_model_strategy];
+    return \HOAKit\PublicationPreparationCache::fingerprint($roots, $context);
+}
+
 /**
- * Prepares an Rmd file by combining YAML front matter with markdown content
- * 
- * @param string $assn_ID Association ID
- * @param string $markdownPath Relative path to markdown file
- * @param string $yamlPath Relative path to YAML file
- * @param string $outputRmdPath Relative path for output Rmd file
- * @param string|null $runtimeYamlContent Resolved metadata copy; never written to the source YAML
- * @return array Result with success status and message
+ * Combines resolved YAML and Markdown into a reusable master and fresh working Rmd.
+ *
+ * @param string|null $runtimeYamlContent Resolved metadata; never saved to source YAML
+ * @param bool $forceRebuild Bypass the prepared Rmd cache
+ * @return array Result with success, message, rmdPath, and cacheHit
  */
-function prepareRmdDocument($assn_ID, $markdownPath, $yamlPath, $outputRmdPath, $runtimeYamlContent = null)
+function prepareRmdDocument($assn_ID, $markdownPath, $yamlPath, $outputRmdPath, $runtimeYamlContent = null, $forceRebuild = false)
 {
     error_log("prepareRmdDocument: START - assn_ID: $assn_ID, markdownPath: $markdownPath, yamlPath: $yamlPath");
 
@@ -7362,6 +7523,9 @@ function prepareRmdDocument($assn_ID, $markdownPath, $yamlPath, $outputRmdPath, 
             throw new Exception("Input file not found: $markdownPath (full path: $fullMarkdownPath)");
         }
         $markdownContent = file_get_contents($fullMarkdownPath);
+        if ($markdownContent === false) {
+            throw new RuntimeException('Cannot read publication Markdown: ' . $markdownPath);
+        }
 
         // Read the YAML file content (auto-create from R_header.yaml if missing and path matches *_YAML.yaml)
         if (!file_exists($fullYamlPath)) {
@@ -7419,6 +7583,9 @@ function prepareRmdDocument($assn_ID, $markdownPath, $yamlPath, $outputRmdPath, 
             }
         }
         $yamlContent = file_get_contents($fullYamlPath);
+        if ($yamlContent === false) {
+            throw new RuntimeException('Cannot read publication YAML: ' . $yamlPath);
+        }
 
         // If YAML exists but is missing expected sections (e.g., output block), regenerate from template once
         if ($yamlContent !== false && strpos($yamlContent, 'output:') === false && str_ends_with($yamlPath, '_YAML.yaml')) {
@@ -7473,6 +7640,23 @@ function prepareRmdDocument($assn_ID, $markdownPath, $yamlPath, $outputRmdPath, 
             $yamlContent = $runtimeYamlContent;
         } else {
             $yamlContent = processYamlTemplateExpressions($yamlContent, $assn_ID);
+        }
+
+        $cache = new \HOAKit\PublicationPreparationCache(
+            \HOAKit\PublicationPreparationCache::directoryForStorageRoot($rel_pages_base_dir)
+        );
+        $cacheSlot = 'rmd:' . $markdownPath . ':' . $yamlPath;
+        $cacheFingerprint = \HOAKit\PublicationPreparationCache::fingerprint(
+            ['assembler' => ['path' => __FILE__, 'kind' => 'code'],
+             'cache_engine' => ['path' => __DIR__ . '/../src/PublicationPreparationCache.php', 'kind' => 'code']],
+            ['markdown' => $markdownContent, 'resolved_yaml' => \HOAKit\PublicationPreparationCache::yamlFingerprint($yamlContent)]
+        );
+        $cachedRmd = $forceRebuild ? null : $cache->read($cacheSlot, $cacheFingerprint);
+        if ($cachedRmd !== null) {
+            // The converter may mutate this working file, never the cached master.
+            \HOAKit\PublicationPreparationCache::writeAtomically($fullOutputRmdPath, $cachedRmd);
+            return ['success' => true, 'message' => 'Reused prepared Rmd; restored a fresh conversion copy.',
+                'rmdPath' => $outputRmdPath, 'cacheHit' => true];
         }
 
         // Convert format indicators if needed
@@ -7535,10 +7719,13 @@ function prepareRmdDocument($assn_ID, $markdownPath, $yamlPath, $outputRmdPath, 
         }
 
         // Write the combined content to the output Rmd file
-        if (file_put_contents($fullOutputRmdPath, $combinedRmdContent) !== false) {
+        $cache->write($cacheSlot, $cacheFingerprint, $combinedRmdContent);
+        \HOAKit\PublicationPreparationCache::writeAtomically($fullOutputRmdPath, $combinedRmdContent);
+        if (is_file($fullOutputRmdPath)) {
             $result['success'] = true;
             $result['message'] = 'Rmd file prepared successfully';
             $result['rmdPath'] = $outputRmdPath;
+            $result['cacheHit'] = false;
         } else {
             $result['message'] = 'Failed to write combined Rmd file';
         }

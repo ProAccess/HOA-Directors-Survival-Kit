@@ -204,14 +204,18 @@ if (!defined('APP_ROOT')) {
             indicator.style.color = '#dc3545';
         } else if (hasIssues) {
             title = 'Submitted with Validation Issues';
-            message = 'Template submitted to catalog with validation issues: ' + issues.join(', ') +
-                (result.published ? ' The catalog entry is currently enabled.' : ' The catalog entry is disabled.');
+            message = 'Your package was submitted, but its publication information needs attention. ' +
+                (issues.length ? issues.join(' ') : 'Metadata validation did not pass.') +
+                ' To correct it: open Finalize Publication Info, complete the listed fields, and click Save Publication Properties. ' +
+                'Then click Package Template again to include your changes, followed by Submit Package. ' +
+                (result.published ? 'The catalog entry is currently enabled.' :
+                    'The catalog entry is disabled and is not visible to users. Resubmission preserves that setting; after validation passes, a catalog administrator must enable it.');
             type = 'warning';
             indicator.textContent = 'Submitted — validation issues';
             indicator.style.color = '#856404';
         } else if (!result.published) {
-            title = 'Submitted — Catalog Entry Disabled';
-            message = result.message || 'Submission succeeded and validation passed. The existing catalog entry remains disabled.';
+            title = 'Submitted — Not Yet Visible to Users';
+            message = result.message || 'Your package was submitted and passed all checks, but is not yet visible to users in Create Documents. Ask a site administrator to enable it in the Template Catalog. You do not need to rebuild or submit the package again.';
             type = 'warning';
             indicator.textContent = 'Submitted — catalog disabled';
             indicator.style.color = '#856404';
@@ -235,7 +239,12 @@ if (!defined('APP_ROOT')) {
             const fullPath = templateData.path;
             const filenameWithExt = fullPath.includes('/') ? fullPath.split('/').pop() : fullPath;
             const baseFilename = filenameWithExt.replace(/\.md$/i, '');
-            const availableFormats = await detectAvailableFormats(templateData.name, baseFilename);
+            const row = document.querySelector(`tr[data-pub-name="${templateData.name}"]`);
+            const fixed = row?.dataset.customized === 'false';
+            const readiness = fixed ? await requestFixedPublicationReadiness(fullPath) : null;
+            if (fixed && (!readiness.ready || readiness.customized !== false)) throw new Error(readiness.reason);
+            const availableFormats = fixed ? readiness.available_formats.map(format => format.toUpperCase()).join(', ') :
+                await detectAvailableFormats(templateData.name, baseFilename);
 
             // Display template name without underscores for readability
             const displayName = templateData.name.replace(/_/g, ' ');
@@ -245,8 +254,8 @@ if (!defined('APP_ROOT')) {
             <div class="template-preview-item">
                 <h5><span class="status-indicator status-ready"></span>${displayName}</h5>
                 <p><strong>Path:</strong> ${templateData.path}</p>
-                <p><strong>Last Test:</strong> ${templateData.lastTest || 'Not tested'}</p>
-                <p><strong>Formats Tested:</strong> ${availableFormats}</p>
+                ${fixed ? '' : `<p><strong>Last Test:</strong> ${templateData.lastTest || 'Not tested'}</p>`}
+                <p><strong>${fixed ? 'Available downloads' : 'Formats Tested'}:</strong> ${availableFormats}</p>
             </div>
         `;
 
@@ -255,6 +264,12 @@ if (!defined('APP_ROOT')) {
 
             // Store template data for later use
             window.currentTemplateData = templateData;
+            const validate = document.getElementById('validateTemplateButton');
+            if (validate) validate.hidden = fixed;
+            if (fixed) {
+                enablePackagingButtons();
+                updateValidationStatus('ready', 'Uploaded downloads verified');
+            }
         }
     }
 
@@ -277,6 +292,15 @@ if (!defined('APP_ROOT')) {
         }
 
         try {
+            const selection = getLastPublicationSelection();
+            const row = selection && document.querySelector(`tr[data-pub-name="${selection.publicationName}"]`);
+            if (row?.dataset.customized === 'false') {
+                const readiness = await requestFixedPublicationReadiness(selection.selectedMdFile);
+                if (!readiness.ready || readiness.customized !== false) throw new Error(readiness.reason);
+                enablePackagingButtons();
+                updateValidationStatus('ready', 'Uploaded downloads verified');
+                return true;
+            }
             // Check if genDoc2 function exists
             if (typeof genDoc2 !== 'function') {
                 throw new Error('genDoc2 function not available. Make sure profiler_form.php has loaded properly.');
@@ -640,7 +664,7 @@ if (!defined('APP_ROOT')) {
 
         // Call the same function used on Test Publish page
         if (typeof openPublicationInfoModal === 'function') {
-            openPublicationInfoModal(templateName, markdownFile);
+            openPublicationInfoModal(templateName, getFileDetails(markdownFile).fullName);
         } else {
             console.error('openPublicationInfoModal function not available');
             showAlert('Error', 'Publication info dialog not available. Please ensure you are in author mode.', 'error');

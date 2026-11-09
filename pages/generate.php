@@ -727,6 +727,8 @@
     }
 
     function loadPublications() {
+        const requestVersion = (loadPublications.requestVersion || 0) + 1;
+        loadPublications.requestVersion = requestVersion;
         // Check actual theme state from body class as well as localStorage
         const bodyIsAuthorMode = document.body.classList.contains('author-mode');
         const bodyIsNormalMode = document.body.classList.contains('normal-mode');
@@ -770,16 +772,25 @@
             formData.append('profileData', JSON.stringify(profileData));
         }
 
-        fetch('<?php echo $url_base; ?>pages/publications.php?primaryColor=' + encodeURIComponent(primaryColor) + '&isAuthorMode=' + isAuthorMode + '&t=' + Date.now(), {
+        return fetch('<?php echo $url_base; ?>pages/publications.php?primaryColor=' + encodeURIComponent(primaryColor) + '&isAuthorMode=' + isAuthorMode + '&t=' + Date.now(), {
                 method: 'POST',
                 body: formData,
                 cache: 'no-cache'
             })
             .then(response => {
+                if (!response.ok) throw new Error(`Cannot load publications (HTTP ${response.status}).`);
                 return response.text();
             })
             .then(data => {
+                if (requestVersion !== loadPublications.requestVersion) return;
+                const aiChoices = new Map(Array.from(document.querySelectorAll('.pub-container'))
+                    .map(card => [card.dataset.pubId, card.querySelector('.ai-enhance-checkbox')?.checked]));
                 document.getElementById('publications').innerHTML = data;
+                document.querySelectorAll('.pub-container').forEach(card => {
+                    const choice = aiChoices.get(card.dataset.pubId);
+                    const checkbox = card.querySelector('.ai-enhance-checkbox');
+                    if (checkbox && typeof choice === 'boolean') checkbox.checked = choice;
+                });
 
                 // Fix Legacy Structure warning text color after content is loaded
                 setTimeout(() => {
@@ -792,76 +803,16 @@
                     });
                 }, 100);
 
-                const checkboxes = document.querySelectorAll('.pub-checkbox');
                 $('#publications [data-toggle="tooltip"]').tooltip({ container: 'body', trigger: 'hover focus' });
-                checkboxes.forEach(checkbox => {
-                    checkbox.addEventListener('change', function() {
-                        if (this.checked) {
-                            checkboxes.forEach(cb => { // Uncheck all other checkboxes
-                                if (cb !== this) {
-                                    cb.checked = false;
-                                }
-                            });
-
-                            const pubContainer = this.closest('.pub-container');
-                            if (pubContainer) {
-                                sel_pub_div = pubContainer; // The main container div itself
-                                sel_pub_ID = pubContainer.dataset.pubId;
-                                sel_pub_name = pubContainer.dataset.pubTitle; // This is the display name/title
-
-                                // Smart path resolution: Use author-based structure if available, otherwise legacy
-                                const pathType = pubContainer.dataset.pathType || 'legacy';
-                                const templatePath = pubContainer.dataset.templatePath || '';
-                                const authorId = pubContainer.dataset.authorId || '';
-
-                                // Use template folder path directly (no library subfolder)
-                                sel_pub_folder = pubContainer.dataset.templateFolderPath;
-
-                                sel_pub_filename = pubContainer.dataset.templateFilename; // e.g., Title.md
-
-                                // Base name for the USER'S generated document folder (from pub_filename)
-                                sel_pub_generated_folder = pubContainer.dataset.generatedDocFolderBase || sel_pub_name.replace(/[^a-zA-Z0-9]/g, '_');
-                                // Construct the folder path where the user's generated document will be saved
-                                // Assuming 'documents_area' is defined in PHP and available to JS, or construct as needed.
-                                // For now, let's assume gen_doc_folder is set later in genDoc2 using sel_pub_ID and sel_pub_name
-                                // This specific construction is better done in genDoc2 where assn_ID is confirmed.
-
-                                updateErrorMessage("");
-
-                                // Show and populate the Publication Properties form (author-mode only)
-                                if (typeof showPublicationPropertiesForm === 'function') {
-                                    showPublicationPropertiesForm(pubContainer);
-                                }
-                            } else {
-                                console.error("Could not find parent .pub-container for selected checkbox.");
-                                // Reset global vars if container not found
-                                sel_pub_div = "";
-                                sel_pub_ID = "";
-                                sel_pub_name = "";
-                                sel_pub_folder = "";
-                                sel_pub_filename = "";
-                                sel_pub_generated_folder = "";
-                            }
-                        } else {
-                            sel_pub_div = "";
-                            sel_pub_ID = "";
-                            sel_pub_name = "";
-                            sel_pub_folder = "";
-                            sel_pub_filename = "";
-                            sel_pub_generated_folder = "";
-
-                            // Hide the Publication Properties form (author-mode only)
-                            if (typeof hidePublicationPropertiesForm === 'function') {
-                                hidePublicationPropertiesForm();
-                            }
-                        }
-                    });
-                });
 
                 // Check profile status after publications are loaded
                 updateTemplateAvailability();
             })
-            .catch(error => console.error('Error loading publications:', error));
+            .catch(error => {
+                if (requestVersion !== loadPublications.requestVersion) return;
+                console.error('Error loading publications:', error);
+                updateErrorMessage(error.message);
+            });
     }
 
     // Use existing isProfileComplete variable to check if profile is complete
@@ -871,7 +822,6 @@
 
         const warningIcon = document.getElementById('profileWarningIcon');
         const warningMessage = document.getElementById('profileWarningMessage');
-        const checkboxes = document.querySelectorAll('.pub-checkbox');
         document.querySelectorAll('.publication-create-button').forEach(button => {
             button.disabled = !profileComplete || !canCreateDocument;
         });
@@ -881,44 +831,31 @@
             if (warningIcon) warningIcon.style.display = 'inline';
             if (warningMessage) warningMessage.style.display = 'inline';
 
-            // Disable all checkboxes
-            checkboxes.forEach(checkbox => {
-                checkbox.disabled = true;
-                checkbox.checked = false;
-                // Add visual styling to show disabled state
-                const container = checkbox.closest('.pub-container');
-                if (container) {
-                    container.style.opacity = '0.6';
-                    container.style.pointerEvents = 'none';
-                }
-            });
         } else {
             // Hide warning
             if (warningIcon) warningIcon.style.display = 'none';
             if (warningMessage) warningMessage.style.display = 'none';
 
-            // Enable all checkboxes
-            checkboxes.forEach(checkbox => {
-                checkbox.disabled = false;
-                // Remove visual styling
-                const container = checkbox.closest('.pub-container');
-                if (container) {
-                    container.style.opacity = '1';
-                    container.style.pointerEvents = 'auto';
-                }
-            });
         }
     }
 
     async function genDoc(publication = null) { // Prepare to generate document
         if (publication) {
-            const checkbox = publication.querySelector('.pub-checkbox');
-            if (!canCreateDocument || !checkbox || checkbox.disabled || publication.dataset.customized === 'false') {
+            const profileComplete = typeof isProfileComplete !== 'undefined' ? isProfileComplete : false;
+            if (!canCreateDocument || !profileComplete || publication.dataset.customized === 'false') {
                 updateErrorMessage('Sign in and complete your association profile before creating a customized document.');
                 return;
             }
-            checkbox.checked = true;
-            checkbox.dispatchEvent(new Event('change', { bubbles: true }));
+            sel_pub_div = publication;
+            sel_pub_ID = publication.dataset.pubId;
+            sel_pub_name = publication.dataset.pubTitle;
+            sel_pub_folder = publication.dataset.templateFolderPath;
+            sel_pub_filename = publication.dataset.templateFilename;
+            sel_pub_generated_folder = publication.dataset.generatedDocFolderBase || sel_pub_name.replace(/[^a-zA-Z0-9]/g, '_');
+            updateErrorMessage('');
+            if (typeof showPublicationPropertiesForm === 'function') {
+                showPublicationPropertiesForm(publication);
+            }
         }
         genErrNum = 0; // Reset # error messages
 
@@ -966,9 +903,7 @@
             // User's document folder, named for the publication's entry file
             const templateFolderName = sel_pub_generated_folder;
 
-            // Get author ID from the publication container with checked checkbox
-            const checkedCheckbox = document.querySelector('.pub-checkbox:checked');
-            const pubContainer = checkedCheckbox?.closest('.pub-container');
+            const pubContainer = sel_pub_div;
             const authorId = pubContainer?.dataset.authorId || '1';
             // Catalog template folder the document is copied from
             const sourceTemplateFolder = pubContainer?.dataset.templateFolderName || '';

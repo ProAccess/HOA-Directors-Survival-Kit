@@ -145,8 +145,8 @@ function savePublicationPropertiesWithSpecial(string $templatePath, string $entr
     }
     $label = trim($settings['label']);
     $description = trim($settings['description']);
-    if ($settings['enabled'] && ($label === '' || count(preg_split('/\s+/u', $label)) > 3 || $description === '')) {
-        throw new InvalidArgumentException('Special templates require a 1-3 word Label and a Brief description.');
+    if ($settings['enabled'] && $label !== '' && count(preg_split('/\s+/u', $label)) > 3) {
+        throw new InvalidArgumentException('A Special template Label must contain no more than 3 words.');
     }
 
     $manifestPath = $templatePath . '/_publications.json';
@@ -267,7 +267,18 @@ function getPrimaryPublicationFromManifest(array $manifest): ?array
 function getPublicationDeliverySettings(string $templatePath, string $entryFile): array
 {
     require_once __DIR__ . '/../../vendor/autoload.php';
-    $yamlPath = rtrim($templatePath, '/') . '/' . derivePublicationYamlFilename($entryFile);
+    $yamlFile = derivePublicationYamlFilename($entryFile);
+    $manifest = loadPublicationsManifest($templatePath);
+    foreach ($manifest['publications'] ?? [] as $publication) {
+        if (($publication['entry_file'] ?? '') === $entryFile) {
+            $yamlFile = $publication['yaml_file'] ?? $yamlFile;
+            break;
+        }
+    }
+    if (!is_string($yamlFile) || basename($yamlFile) !== $yamlFile || !str_ends_with($yamlFile, '_YAML.yaml')) {
+        throw new RuntimeException('Invalid publication YAML filename in manifest.');
+    }
+    $yamlPath = rtrim($templatePath, '/') . '/' . $yamlFile;
     if (!is_file($yamlPath)) return ['customized' => true, 'available_formats' => ['docx', 'pdf']];
     $content = file_get_contents($yamlPath);
     if ($content === false) throw new RuntimeException('Cannot read publication delivery settings.');
@@ -300,6 +311,55 @@ function validatePublicationDownloadFiles(string $templatePath, array $manifest)
     }
 }
 
+function getPublicationDownloadFiles(string $templatePath, string $entryFile): array
+{
+    if (basename($entryFile) !== $entryFile || strtolower(pathinfo($entryFile, PATHINFO_EXTENSION)) !== 'md'
+        || !is_file(rtrim($templatePath, '/') . '/' . $entryFile)) {
+        throw new RuntimeException('Select a publication Markdown entry before choosing downloads.');
+    }
+    $base = pathinfo($entryFile, PATHINFO_FILENAME);
+    if (is_link(rtrim($templatePath, '/') . '/examples')) {
+        throw new RuntimeException('The examples folder cannot be a symbolic link.');
+    }
+    $formats = [];
+    foreach (['docx', 'pdf'] as $format) {
+        $file = rtrim($templatePath, '/') . '/examples/' . $base . '.' . $format;
+        if (is_link($file)) throw new RuntimeException('Download files cannot be symbolic links.');
+        if (is_file($file) && filesize($file) > 0) $formats[] = $format;
+    }
+    return ['base_name' => $base, 'available_formats' => $formats];
+}
+
+function importPublicationDownloadFiles(string $templatePath, string $entryFile, string $sourcePath): array
+{
+    getPublicationDownloadFiles($templatePath, $entryFile);
+    $format = strtolower(pathinfo($sourcePath, PATHINFO_EXTENSION));
+    if (!in_array($format, ['docx', 'pdf'], true) || !is_file($sourcePath) || is_link($sourcePath)
+        || !is_readable($sourcePath) || filesize($sourcePath) === 0) {
+        throw new RuntimeException('Select a nonempty PDF (.pdf) or Word (.docx) file.');
+    }
+    $sources = [$format => $sourcePath];
+    $sourceBase = pathinfo($sourcePath, PATHINFO_FILENAME);
+    $siblings = scandir(dirname($sourcePath));
+    if ($siblings === false) throw new RuntimeException('Cannot read the selected file folder.');
+    foreach ($siblings as $name) {
+        $extension = strtolower(pathinfo($name, PATHINFO_EXTENSION));
+        if ($extension === $format || !in_array($extension, ['docx', 'pdf'], true)
+            || pathinfo($name, PATHINFO_FILENAME) !== $sourceBase) continue;
+        if (isset($sources[$extension])) throw new RuntimeException('More than one complementary file has the same base name.');
+        $sibling = dirname($sourcePath) . '/' . $name;
+        if (is_link($sibling) || !is_file($sibling) || !is_readable($sibling) || filesize($sibling) === 0) {
+            throw new RuntimeException('The complementary download file is empty or unreadable: ' . $name);
+        }
+        $sources[$extension] = $sibling;
+    }
+    // Each replacement is atomic; report any failure, retaining successful copies for retry.
+    foreach ($sources as $extension => $source) {
+        savePublicationExampleOutput($templatePath, $entryFile, $source, $extension);
+    }
+    return getPublicationDownloadFiles($templatePath, $entryFile);
+}
+
 function savePublicationExampleOutput(string $templatePath, string $entryFile, string $outputPath, string $format): void
 {
     if (!in_array($format, ['docx', 'pdf'], true) || basename($entryFile) !== $entryFile ||
@@ -311,6 +371,7 @@ function savePublicationExampleOutput(string $templatePath, string $entryFile, s
         throw new RuntimeException('Cannot publish an empty download.');
     }
     $folder = rtrim($templatePath, '/') . '/examples';
+    if (is_link($folder)) throw new RuntimeException('The examples folder cannot be a symbolic link.');
     if (!is_dir($folder) && !mkdir($folder, 0755)) {
         throw new RuntimeException('Cannot create the publication examples folder.');
     }

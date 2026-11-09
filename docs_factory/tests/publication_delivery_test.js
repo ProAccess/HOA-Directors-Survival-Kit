@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const os = require('node:os');
 const { spawnSync } = require('node:child_process');
 const root = path.join(__dirname, '../..');
 const publish = fs.readFileSync(path.join(root, 'pages/publish.php'), 'utf8');
@@ -60,10 +61,53 @@ try {
         str_contains($html, 'Universal%20Guide.pdf'), 'Fixed card links to both exact example filenames');
     check(!str_contains($html, 'AI enhance') && !str_contains($html, 'Create &amp; Edit') &&
         !str_contains($html, 'pub-checkbox'), 'Fixed card skips generation controls and selection');
+    check(str_contains($html, "class='pub-examples'") && str_contains($html, "class='pub-examples-label'>EXAMPLE")
+        && str_contains($html, 'pdf_icon.svg') && str_contains($html, "target='_blank'"),
+        'Fixed card retains left-side PDF example preview alongside downloads');
+    check(!str_contains($html, 'www-icon.svg'), 'Missing HTML example is not offered');
     $data['customized'] = true;
     ob_start(); renderPublicationEntry($data, ''); $html = ob_get_clean();
     check(str_contains($html, 'Create &amp; Edit') && str_contains($html, 'AI enhance'), 'Customized actions');
+    check(!str_contains($html, 'pub-checkbox') && !str_contains($html, 'pub-select'), 'Customized card has no selection checkbox or column');
     check(!str_contains($html, 'Download:'), 'Customized cards do not download samples as final documents');
+    file_put_contents("$dir/Imported Guide.PDF", 'Imported PDF');
+    file_put_contents("$dir/Imported Guide.DOCX", 'Imported Word');
+    file_put_contents("$dir/examples/Universal Guide.html", '<p>Existing instant preview</p>');
+    $imported = importPublicationDownloadFiles($dir, $entry, "$dir/Imported Guide.PDF");
+    check($imported === ['base_name' => 'Universal Guide', 'available_formats' => ['docx', 'pdf']], 'Canonical name and actual formats');
+    check(file_get_contents("$dir/examples/Universal Guide.pdf") === 'Imported PDF' &&
+        file_get_contents("$dir/examples/Universal Guide.docx") === 'Imported Word', 'Both imported copies renamed to entry stem');
+    check(file_get_contents("$dir/Imported Guide.PDF") === 'Imported PDF' &&
+        file_get_contents("$dir/Imported Guide.DOCX") === 'Imported Word', 'Originals unchanged');
+    check(file_get_contents("$dir/examples/Universal Guide.html") === '<p>Existing instant preview</p>', 'HTML preview untouched');
+    check(!file_exists("$dir/examples/Imported Guide.pdf"), 'No alternative download filename metadata');
+    file_put_contents("$dir/Only Word.docx", 'Only Word');
+    importPublicationDownloadFiles($dir, $entry, "$dir/Only Word.docx");
+    check(file_get_contents("$dir/examples/Universal Guide.pdf") === 'Imported PDF', 'Word-only replacement retains existing PDF');
+    file_put_contents("$dir/Empty.pdf", '');
+    file_put_contents("$dir/Not allowed.html", '<p>HTML</p>');
+    foreach (['Empty.pdf', 'Not allowed.html'] as $invalid) {
+        try { importPublicationDownloadFiles($dir, $entry, "$dir/$invalid"); throw new LogicException('Invalid import accepted'); }
+        catch (RuntimeException $e) {}
+    }
+    file_put_contents("$dir/Bad Pair.pdf", 'PDF');
+    file_put_contents("$dir/Bad Pair.docx", '');
+    try { importPublicationDownloadFiles($dir, $entry, "$dir/Bad Pair.pdf"); throw new LogicException('Empty companion accepted'); }
+    catch (RuntimeException $e) {}
+    check(file_get_contents("$dir/examples/Universal Guide.pdf") === 'Imported PDF', 'Invalid pair rejected before replacing either file');
+    symlink("$dir/Imported Guide.PDF", "$dir/Linked.pdf");
+    try { importPublicationDownloadFiles($dir, $entry, "$dir/Linked.pdf"); throw new LogicException('Symlink accepted'); }
+    catch (RuntimeException $e) {}
+    unlink("$dir/examples/Universal Guide.pdf");
+    check(getPublicationDownloadFiles($dir, $entry)['available_formats'] === ['docx'], 'Missing PDF clears its checkbox on reload');
+    file_put_contents("$dir/_publications.json", json_encode([
+        'template_id' => 'test', 'primary_publication' => 'guide',
+        'publications' => [['id' => 'guide', 'label' => 'Guide', 'entry_file' => $entry,
+            'yaml_file' => 'Universal-Guide_YAML.yaml', 'type' => 'publication']]
+    ]));
+    file_put_contents("$dir/Universal-Guide_YAML.yaml", "customized: false\\navailable_formats: [docx]");
+    check(getPublicationDeliverySettings($dir, $entry) === ['customized' => false, 'available_formats' => ['docx']],
+        'Delivery uses explicit manifest YAML filename, not a guessed underscore filename');
     echo "PASS delivery settings, actual published copies, failed republish preservation, readiness validation, and fixed/customized catalog rendering\\n";
 } finally {
     foreach (glob("$dir/examples/*") ?: [] as $file) unlink($file);
@@ -75,6 +119,64 @@ try {
 assert.equal(result.status, 0, result.stderr || result.stdout);
 process.stdout.write(result.stdout);
 
+const endpointSource = fs.readFileSync(path.join(root, 'docs_factory/utilities/file_functions.php'), 'utf8');
+const endpointStart = endpointSource.indexOf("    } elseif ($action === 'publicationDownloadFiles') {");
+const endpointEnd = endpointSource.indexOf("    } elseif ($action === 'publicationPreparationCache') {", endpointStart);
+assert.ok(endpointStart >= 0 && endpointEnd > endpointStart);
+const endpoint = endpointSource.slice(endpointSource.indexOf("        header('Content-Type: application/json');", endpointStart), endpointEnd);
+const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'publication-download-endpoint-'));
+const base = path.join(fixture, 'templates');
+fs.mkdirSync(path.join(base, 'Guide'), { recursive: true });
+fs.mkdirSync(path.join(fixture, 'templates-other'));
+fs.writeFileSync(path.join(base, 'Guide', 'Entry.md'), 'Entry');
+fs.writeFileSync(path.join(base, 'Source.pdf'), 'PDF source');
+fs.writeFileSync(path.join(base, 'Source.docx'), 'Word source');
+fs.writeFileSync(path.join(fixture, 'templates-other', 'Other.pdf'), 'Outside');
+fs.symlinkSync(path.join(fixture, 'templates-other'), path.join(base, 'Linked'));
+function requestDownload(overrides = {}, session = { login: true, is_author_mode: true, author_id: 1 }, retired = false) {
+    const setup = `
+require 'docs_factory/utilities/publications_manifest.php';
+$input = json_decode($argv[1], true, 512, JSON_THROW_ON_ERROR);
+$_POST = $input['post'];
+$_SESSION = $input['session'];
+$rel_pages_base_dir = $input['base'] . '/';
+$path_authorfiles = $input['base'];
+$GLOBALS['retired'] = $input['retired'];
+function validatePath($path) { return $path; }
+function guardCatalogWritePaths($paths, $root) {
+    if ($GLOBALS['retired']) throw new RuntimeException('Template is frozen for retirement.');
+}
+`;
+    const result = spawnSync(process.env.PHP_BIN || '/Applications/MAMP/bin/php/php8.4.17/bin/php',
+        ['-r', setup + endpoint, JSON.stringify({
+            post: { publicationEntryPath: 'Guide/Entry.md', operation: 'status', ...overrides },
+            session, base, retired
+        })], { cwd: root, encoding: 'utf8' });
+    assert.equal(result.status, 0, result.stderr || result.stdout);
+    return JSON.parse(result.stdout);
+}
+try {
+    assert.deepEqual(requestDownload(), { success: true, base_name: 'Entry', available_formats: [] });
+    assert.deepEqual(requestDownload({ operation: 'import', sourceFilePath: 'Source.pdf' }),
+        { success: true, base_name: 'Entry', available_formats: ['docx', 'pdf'] });
+    assert.equal(fs.readFileSync(path.join(base, 'Guide/examples/Entry.pdf'), 'utf8'), 'PDF source');
+    assert.equal(fs.readFileSync(path.join(base, 'Guide/examples/Entry.docx'), 'utf8'), 'Word source');
+    assert.equal(fs.readFileSync(path.join(base, 'Source.pdf'), 'utf8'), 'PDF source');
+    for (const session of [{}, { login: true }, { login: true, is_author_mode: true }]) {
+        assert.equal(requestDownload({}, session).success, false, 'author identity and login required');
+    }
+    for (const sourceFilePath of ['../templates-other/Other.pdf', '/etc/passwd', 'Linked/Other.pdf', 'missing.pdf']) {
+        assert.equal(requestDownload({ operation: 'import', sourceFilePath }).success, false, sourceFilePath);
+    }
+    assert.equal(requestDownload({ publicationEntryPath: '../templates-other/Entry.md' }).success, false);
+    assert.equal(requestDownload({ operation: 'bad' }).success, false);
+    assert.equal(requestDownload({}, { login: true, is_author_mode: true, author_id: 1 }, true).success, false,
+        'retirement freeze still blocks import route');
+    console.log('PASS actual download endpoint copies, authentication, confinement, symlinks, and retirement guard');
+} finally {
+    fs.rmSync(fixture, { recursive: true, force: true });
+}
+
 function section(source, start, end, from = 0) {
     const first = source.indexOf(start, from);
     const last = source.indexOf(end, first);
@@ -83,8 +185,10 @@ function section(source, start, end, from = 0) {
 }
 const checkbox = { checked: true, setAttribute(key, value) { this[key] = value; } };
 const panel = { hidden: false };
+const downloads = { hidden: true };
 const context = vm.createContext({
-    document: { getElementById: id => id === 'modal_customized' ? checkbox : panel }
+    document: { getElementById: id => id === 'modal_customized' ? checkbox :
+        id === 'modal_availableDownloads' ? downloads : panel }
 });
 const initialization = section(publish, "        const customized = document.getElementById('modal_customized');",
     '        const availableFormats =', publish.indexOf('function initializePublicationPropertiesForm('));
@@ -93,12 +197,14 @@ for (const value of [undefined, true, false]) {
     vm.runInContext(`{ ${initialization} }`, context);
     assert.equal(checkbox.checked, value !== false);
     assert.equal(panel.hidden, value === false);
+    assert.equal(downloads.hidden, value !== false);
 }
 const toggle = publish.match(/onchange="(document\.getElementById\('modal_customizationSettings'\)[^"]+)"/)[1];
 for (const checked of [true, false]) {
     checkbox.checked = checked;
     vm.runInContext(`(function(){${toggle}}).call(document.getElementById('modal_customized'))`, context);
     assert.equal(panel.hidden, !checked);
+    assert.equal(downloads.hidden, checked);
 }
 assert.ok(publish.indexOf('id="modal_customized"') < publish.indexOf('id="modal_yamlDate"'));
 assert.ok(!generate.includes('aiEnhanceCreateTop') && !generate.includes('aiEnhanceCreateBottom'));
@@ -110,6 +216,7 @@ assert.equal(context.isCreateAiEnhanceEnabled(), true);
 context.sel_pub_div = '';
 assert.equal(context.isCreateAiEnhanceEnabled(), false);
 context.canCreateDocument = true;
+context.isProfileComplete = true;
 context.genErrNum = 0;
 context.sel_pub_folder = '';
 context.sel_pub_filename = '';
@@ -118,24 +225,34 @@ context.showDialog = options => { context.dialog = options; };
 context.Event = class Event { constructor(type) { this.type = type; } };
 context.document.getElementById = () => ({ innerHTML: '' });
 vm.runInContext(section(generate, '    async function genDoc(', '    // Generate document'), context);
-const selected = {
-    checked: false, disabled: false,
-    dispatchEvent(event) {
-        assert.equal(event.type, 'change');
-        context.sel_pub_folder = '/templates/Test/';
-        context.sel_pub_filename = 'Universal Guide.md';
-        context.sel_pub_div = { classList: { contains: () => false } };
+const card = {
+    classList: { contains: () => false },
+    dataset: {
+        customized: 'true', pubId: '12', pubTitle: 'Universal Guide',
+        templateFolderPath: '/templates/Test/', templateFilename: 'Universal Guide.md',
+        generatedDocFolderBase: 'Universal_Guide', authorId: '7', templateFolderName: 'Test'
     }
 };
-const card = { querySelector: () => selected, dataset: { customized: 'true' } };
 context.genDoc(card);
-assert.equal(selected.checked, true, 'card action selects its own publication before creating');
+assert.equal(context.sel_pub_div, card, 'card action selects its own publication without a checkbox');
+assert.equal(context.sel_pub_ID, '12');
+assert.equal(context.sel_pub_folder, '/templates/Test/');
+assert.equal(context.sel_pub_filename, 'Universal Guide.md');
+assert.equal(context.sel_pub_generated_folder, 'Universal_Guide');
 assert.equal(context.dialog.title, 'NO WARRANTY OF ANY KIND', 'existing agreement flow retained');
 context.dialog = null;
-selected.disabled = true;
+context.isProfileComplete = false;
 context.genDoc(card);
 assert.equal(context.dialog, null, 'incomplete profile cannot start creation');
 assert.match(context.message, /complete your association profile/);
+context.isProfileComplete = true;
+context.genDoc({ ...card, dataset: { ...card.dataset, customized: 'false' } });
+assert.equal(context.dialog, null, 'fixed-download cards cannot start customized generation');
+context.canCreateDocument = false;
+context.genDoc(card);
+assert.equal(context.dialog, null, 'signed-out users cannot start generation');
+assert.ok(!generate.includes('.pub-checkbox'), 'generation no longer depends on removed checkboxes');
+assert.ok(generate.includes('const pubContainer = sel_pub_div;'), 'template copy uses the item selected by its Create & Edit action');
 assert.ok(publish.includes("if (templateRow.dataset.customized === 'false')"));
 assert.ok(publish.includes("if (currentMode === 'author' && customizedPublication)"));
 assert.ok(publish.includes("convertFormData.append('publicationEntryFile'"));

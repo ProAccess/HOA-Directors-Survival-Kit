@@ -40,18 +40,6 @@ sectionator:
   section_hdg_size: normal
   section_hdg_style: normal
 output:
-  pdf_document:
-    pandoc_args:
-      - '--lua-filter=../../../../gendocs/place-image.lua'
-      - '--lua-filter=../../../../gendocs/facelift.lua'
-      - '--lua-filter=../../../../gendocs/sectionator.lua'
-      - '--lua-filter=../../../../gendocs/index.lua'
-    toc: true
-    toc_depth: 3
-    keep_tex: false
-    template: ../../../../gendocs/templates/eisvogel.latex
-    includes:
-      in_header: css-md/pdf.tex
   html_document:
     pandoc_args:
       - '--lua-filter=../../../../gendocs/place-image.lua'
@@ -65,6 +53,18 @@ output:
     df_print: paged
     keep_md: false
     template: ../../../../gendocs/templates/default.html5
+  pdf_document:
+    pandoc_args:
+      - '--lua-filter=../../../../gendocs/place-image.lua'
+      - '--lua-filter=../../../../gendocs/facelift.lua'
+      - '--lua-filter=../../../../gendocs/sectionator.lua'
+      - '--lua-filter=../../../../gendocs/index.lua'
+    toc: true
+    toc_depth: 3
+    keep_tex: false
+    template: ../../../../gendocs/templates/eisvogel.latex
+    includes:
+      in_header: css-md/pdf.tex
   word_document:
     pandoc_args:
       - '--lua-filter=../../../../gendocs/place-image.lua'
@@ -132,19 +132,19 @@ special_author_overrides:
 cover:
   template: cover-example-1.svg
   template_source: author
-  photo_href: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/meadow.jpg
+  photo_href: https://proaccess:8890/docs_factory/utilities/file_functions.php?action=getFile&assn_ID=1&path=templates/Directors_Handbook/images-md/meadow.jpg
   photo_path: templates/Directors_Handbook/images-md/meadow.jpg
   export_format: jpeg-high
   export_quality: 0.9
   author_omit_byline_permission: true
-  photo_local_path: docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/meadow.jpg
+  photo_local_path: templates/Directors_Handbook/images-md/meadow.jpg
   photo_id: photo-1
   byline: George Markle, Author, HOA Directors Survival Kit
   output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.jpg
   output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.pdf
   output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.svg
-  output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.png
   output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.jpg
+  output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.png
 cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.svg
 customized: true
 available_formats:
@@ -298,9 +298,9 @@ Although Redwood Acres is a nonprofit mutual benefit *corporation*, the Legislat
 
 #### We're an unusual sort of business
 
-This makes us very different from most *businesses*. The Legislature reinforced that difference through Davis-Stirling and, for incorporated associations, the Nonprofit Mutual Benefit Corporation Law described above, which together govern how associations like ours must operate.
+This makes us very different from most *businesses*. The Legislature reinforced that difference through the Nonprofit Mutual Benefit Corporation Law and the Davis-Stirling Act described above, which together govern how associations like ours must operate.
 
-Here's a practical example. Many businesses tightly control information to protect the company's *image* with shareholders and the public. For a community like ours, that kind of secrecy can cross a legal line. A board that imposes such restrictions may improperly limit members' rights to speak freely on community issues. It may also run afoul of Davis-Stirling's openness and record-access requirements, including the member record inspection rules (Civil Code §5200 and following) and the annual disclosures the board must send to members each year (see Civil Code §§5300 and 5310).
+Here's a practical example. Many businesses tightly control information to protect the company's *image* with shareholders and the public. For a community like ours, that kind of secrecy can cross a legal line. A board that imposes such restrictions may improperly limit members' rights to speak freely on community issues. It may also run afoul of the openness and record-access requirements built into Davis-Stirling, including the member record inspection rules (Civil Code §5200 and following) and the annual disclosures the board must send to members each year (see Civil Code §§5300 and 5310).
 
 #### Most decisions must be made in an *open* meeting
 
@@ -318,7 +318,7 @@ If a rule or a provision of our Bylaws or CC&Rs is genuinely unfair, contrary to
 
 California Corporations Code section 7231 sets the standard of care for our directors: each director must act *in good faith, in a manner such director believes to be in the best interests of the corporation and with such care, including reasonable inquiry, as an ordinarily prudent person in a like position would use under similar circumstances.*
 
-The same statute protects a director who meets that standard. Acting in good faith and after reasonable inquiry, a director may rely on information, reports, and financial statements from officers or employees the director reasonably believes reliable and competent; from attorneys, accountants, or other professionals on matters within their competence; and from board committees on which the director does not serve, unless the director knows something that makes reliance unwarranted.
+The same statute protects a director who meets that standard. Acting in good faith and after reasonable inquiry, a director may rely on information, reports, and financial statements from officers or employees the director reasonably believes reliable and competent; from attorneys, accountants, or other professionals on matters within their competence; and from board committees on which the director does not serve. This protection does not apply if the director knows something that makes reliance unwarranted.
 
 So before voting on significant matters, we must consider the issue carefully, ask questions, obtain qualified advice when warranted, and document in the minutes the information we considered.
 
@@ -326,7 +326,7 @@ So before voting on significant matters, we must consider the issue carefully, a
 
 A fiduciary also owes a duty of *due diligence*. That means we cannot run the Association's business as casually as we might run our own personal affairs. We exercise the care a reasonable person would when protecting someone else's interests, and we apply the generally accepted standards and practices of prudent business management.
 
-Due diligence puts that standard into practice: before we act, we gather the facts. The reasonable inquiry section 7231 requires applies whenever circumstances indicate the need. The reliance protection described above also covers opinions and statements, not just reports, including those from engineers and reserve specialists, so long as the matter is within the source's competence.
+Due diligence puts that standard into practice: before we act, we gather the facts. Section 7231 calls for reasonable inquiry when circumstances indicate the need. We can satisfy that inquiry by relying on the sources described above, including opinions and statements from professionals such as engineers and reserve specialists. The matter must be within the source's competence, and we must reasonably believe the source reliable.
 
 Practical steps for our board: define the question, obtain a written proposal, bid, or professional opinion, ask follow-up questions about assumptions and alternatives, and record in the minutes what we reviewed and why we relied on it. Under *Lamden*, courts defer to reasoned board decisions, not guesses.
 
@@ -366,9 +366,9 @@ Under Civil Code §5800, a volunteer director or officer of a residential common
 
 *That protection depends on our carrying directors-and-officers liability coverage of at least the statutory minimum: with 150 separate interests, our threshold is $1,000,000. If coverage lapses or falls below that threshold, the shield can go with it.*
 
-Corporations Code §7231, discussed next, adds a companion protection for good-faith, reasonably informed decisions, so a director is not personally liable merely because a decision turns out badly. Exposure rarely arises from an honest judgment call. It arises from acting outside our authority, ignoring our CC&Rs or a statute, an undisclosed conflict of interest, failing to act on a known safety hazard, selective or retaliatory enforcement, mishandled member records, or letting insurance lapse.
+Corporations Code §7231, discussed next, adds a companion protection for good-faith, reasonably informed decisions. Exposure rarely arises from an honest judgment call. It arises from acting outside our authority, ignoring our CC&Rs or a statute, an undisclosed conflict of interest, failing to act on a known safety hazard, selective or retaliatory enforcement, mishandled member records, or letting insurance lapse.
 
-Each year, confirm our D&O policy is in force, meets the §5800 threshold, and note its exclusions. Review the indemnification provisions in our articles and bylaws. Follow the disclosure and recusal habits described above. Record the basis for consequential decisions in the minutes. Involve counsel before deciding matters involving litigation, employment, construction defects, or substantial financial commitments.
+Each year, confirm our D&O policy is in force, meets the §5800 threshold, and note its exclusions. Review the indemnification provisions in our articles and bylaws. Follow the disclosure and recusal habits above. Record the basis for consequential decisions in the minutes. Involve counsel before deciding matters involving litigation, employment, construction defects, or substantial financial commitments.
 
 California Corporations Code § 7231 sets the standard of conduct for our directors.
 
@@ -380,7 +380,7 @@ A director who performs these duties in that manner has no liability for any all
 
 *Lamden v. La Jolla Shores Clubdominium Homeowners Assn.* (1999) 21 Cal.4th 249 adds judicial deference: courts defer when a duly constituted board exercises discretion within its authority under the governing documents, in good faith, upon reasonable investigation, and in what it reasonably believes are the association's best interests — clearest for ordinary maintenance and repair.
 
-These protections don't shield undisclosed conflicts, decisions without reasonable inquiry, bad faith, or knowing violations of the Davis-Stirling Act, the Corporations Code, or our governing documents. Investigate first, document our reasoning, and act in the community's best interests.
+These protections don't shield undisclosed conflicts, decisions without reasonable inquiry, bad faith, or knowing violations of the Davis-Stirling Act, the Corporations Code, or our governing documents. Investigate first, document our inquiry and reasoning, and act in the community's best interests.
 
 ## The social environment
 
@@ -531,14 +531,14 @@ These limits must be reasonable and applied evenly. They exist to manage the flo
 A few practical points worth remembering:
 
 - The right to speak is a right to be heard, not a guarantee that the board will agree or take the action a member requests.
-- The sensitive subjects reserved for executive session, described above, are handled in closed session and are not part of the open forum.
+- The sensitive matters reserved for executive session, described above, are not part of the open forum.
 - Members who want a particular subject discussed and acted upon should ask, in advance, that it be placed on a future agenda.
 
 For us, the open forum is more than a legal formality. It is one of the best tools we have for surfacing concerns early, building trust, and making better-informed decisions together. Directors who listen carefully during member participation, even when time is short, tend to lead healthier, more cooperative communities.
 
 ### Minutes are required
 
-After each meeting, Civil Code §4950 requires that the minutes, a draft of the minutes, or a summary of the minutes of any board meeting—other than an executive session—be made available to members within 30 days. We can satisfy this by distributing those minutes or by making them available at a designated location and, if we so choose, posting them on our website, then noting that availability in a subsequent notice or newsletter.
+California Civil Code §4950 requires that the minutes, a draft of the minutes, or a summary of the minutes of any board meeting—other than an executive session—be made available to members within 30 days after the meeting. Ours can satisfy this by distributing those minutes or by making them available at a designated location and, if we so choose, posting them on our website, then noting that availability in a subsequent notice or newsletter.
 
 Separately, the annual policy statement under Civil Code §5310 must tell members how they may obtain minutes of open board meetings. Members also have the broader right to inspect and copy association records, including board meeting minutes, under the record inspection rules in Civil Code §5200 and following.
 
@@ -548,15 +548,15 @@ Keeping this routine predictable protects the board, keeps members informed, and
 
 ### Proper notice is required
 
-Members can only attend and participate if they know a meeting is coming. Civil Code §4920 requires Redwood Acres to give notice of the time and place of a board meeting at least four days before the meeting, except as otherwise provided by statute.
+None of these meetings can happen without proper notice. Civil Code §4920 requires Redwood Acres to give notice of the time and place of a board meeting at least four days before the meeting, except as otherwise provided by statute.
 
 For an emergency meeting under §4923, advance notice is not required.
 
-For a meeting held solely in executive session, at least two days' notice is required. And if a meeting will be held to consider or impose discipline on a member, or to impose monetary charges to reimburse costs of repairing damage caused by a member (or the member's guest or tenant), §5855 requires that we notify the affected member in writing—by individual delivery—at least 10 days before the meeting. Where our governing documents require longer notice than any of these statutory minimums, that longer period controls.
+For a meeting held solely in executive session, at least two days' notice is required. And if a meeting will be held to consider or impose discipline on a member, or to impose monetary charges to reimburse costs of repairing damage caused by a member (or the member's guest or tenant), §5855 requires that we notify the affected member in writing—by individual delivery under §4040—at least 10 days before the meeting. Where our governing documents require longer notice than any of these statutory minimums, that longer period controls.
 
 Notice of a board meeting must be given by "general delivery" (also called "general notice") under §4045, and it must include the meeting agenda.
 
-"Individual delivery" (or "individual notice") works differently. Under §4040, when the Act requires individual delivery, we must honor the delivery method each member has chosen—for example, email or postal mail—as specified under §4041. If a member has not provided a valid delivery method, §4040 directs how we deliver instead.
+Keep in mind that some communications the law instead calls "individual delivery" or "individual notice," and those work differently. Under §4040, when a provision of the Act requires individual delivery, we must honor the delivery method each member has chosen—for example, email or postal mail—as specified under §4041. If a member has not provided a valid delivery method, §4040 directs how we deliver instead.
 
 In practice, this means our secretary or manager should maintain an up-to-date record of each member's preferred delivery method so that both meeting notices and any required individual notices reach members reliably.
 
@@ -1284,13 +1284,13 @@ Reserve funding is not optional. Voices may argue against dues increases, and cu
 
 Were we to defer a required increase of funding to reserves, *we would be borrowing against our future, burdening future owners and eliciting dilapidation and lower property values — a deriliction of directors' duties. Reserve funding must not be compromised.*
 
-With the study in place, the next question is how much to contribute. Reserve contributions should keep our long-term replacement obligations on a defensible funding path and reduce reliance on deferred maintenance or sudden special assessments.
+With the study in hand, the next question is how much to contribute. Reserve contributions should keep our long-term replacement obligations on a defensible funding path and reduce reliance on deferred maintenance or sudden special assessments.
 
-The annual budget report described above (§5300) also asks us to disclose the estimated remaining useful life of major components, the methods we use to fund reserves, and whether special assessments may be needed to repair, replace, or restore major components or to provide adequate reserves. Setting contributions with those disclosures in mind keeps our funding decisions grounded in documented assumptions rather than guesswork.
+The annual budget report under §5300 shapes that decision. Beyond the items listed above, it also tells members the estimated remaining useful life of major components, the methods used to fund reserves, and whether special assessments may be needed to repair, replace, or restore major components or to provide adequate reserves. Setting contributions with those disclosures in mind keeps our funding decisions grounded in documented assumptions rather than guesswork.
 
 Tie annual contribution levels to the reserve study's component list, remaining-useful-life estimates, and funding plan, and record the board's reasoning in the minutes. Cutting reserves for short-term political convenience, such as holding assessments artificially low in an election year, shifts costs onto future owners. It also raises the risk of an underfunded system that later forces a large special assessment or a loan.
 
-The business judgment protection noted above applies to reserve decisions made in good faith, on reasonable inquiry, and in what directors believe to be our community's best interests. California courts likewise defer to board maintenance and repair decisions reached through a reasonable, good-faith process. That protection is strongest when the record shows the board actually consulted the reserve study and considered the relevant financial information. This is another reason to document the basis for each year's contribution.
+The business judgment protection described above applies to reserve decisions made in good faith, on reasonable inquiry, and in what directors believe to be our community's best interests. That protection is strongest when the record shows the board actually consulted the reserve study and considered the relevant financial information. This is another reason to document the basis for each year's contribution.
 
 A practical funding standard for our community:
 
@@ -1366,11 +1366,11 @@ As a best practice, Redwood Acres should also document its assessment decisions 
 
 ### Regular assessments
 
-Civil Code §5300 requires that our annual budget report be distributed to all members 30 to 90 days before the end of each fiscal year. Unless our governing documents impose more stringent standards, that report must include, among other things, a pro forma operating budget, a summary of our reserves based on the most recent reserve study, a statement about the reserve funding plan, and related reserve and funding disclosures.
+Our annual budget report must be distributed to all members 30 to 90 days before the end of each fiscal year (Civil Code §5300). Unless our governing documents impose more stringent standards, that report must include, among other things, a pro forma operating budget, a summary of our reserves based on the most recent reserve study, a statement about the reserve funding plan, and related reserve and funding disclosures.
 
-Section 5600 requires Redwood Acres to levy regular and special assessments sufficient to perform our obligations under the governing documents and the Davis-Stirling Act. The same section prohibits imposing or collecting an assessment or fee that exceeds the amount necessary to defray the costs for which it is levied.
+Civil Code §5600 requires Redwood Acres to levy regular and special assessments sufficient to perform our obligations under the governing documents and the Davis-Stirling Act. It also prohibits imposing or collecting an assessment or fee that exceeds the amount necessary to defray the costs for which it is levied.
 
-As for limits on raising regular dues, §5605(b) provides that, absent a member vote, the board may not increase regular assessments by more than 20% of the regular assessment for the immediately preceding fiscal year. Even that increase is permitted only if it is based on a budget that met the §5300 distribution requirement. In other words, if we did not properly distribute the annual budget report, we cannot rely on the 20% board-only increase at all. Our own governing documents may set a stricter cap or add procedural steps, and where they do, we follow whichever limit is more restrictive.
+As for raising regular dues, §5605(b) provides that, absent a member vote, the board may not increase regular assessments by more than 20% of the regular assessment for the immediately preceding fiscal year. Even that increase is permitted only if it is based on a budget that met the §5300 distribution requirement. In other words, if we did not properly distribute the annual budget report, we cannot rely on the 20% board-only increase at all. Our own governing documents may set a stricter cap or add procedural steps. Where they do, the more restrictive limit controls.
 
 In practice, the board should tie any dues decision to documented budget and reserve needs, confirm the increase stays within both the statutory cap and any governing-document limit, and record that basis in our minutes.
 
@@ -1378,15 +1378,15 @@ In practice, the board should tie any dues decision to documented budget and res
 
 When reserves are underfunded and a major repair cannot be deferred, the Board may be forced to levy a *special assessment* — a one-time charge against all members over and above regular assessments. Special assessments are among the most unpopular actions a Board can take and are almost always a consequence of years of inadequate reserve funding. Keeping reserves properly funded is the most effective way to ensure we never need one.
 
-Special assessments should be used only when necessary and should follow a documented process that includes a stated purpose, the basis for calculating the amount, the legal authority for the assessment, required notices (delivered individually, as described above), and member approval where our governing documents or applicable law require a vote.
+Special assessments should be used only when necessary. They should follow a documented process that includes a stated purpose, the basis for calculating the amount, the legal authority for the assessment, the required individual notices, and member approval where our governing documents or applicable law require a vote.
 
-Under the same §5605(b), the board generally may not impose a special assessment that, in any fiscal year, exceeds 5% of our budgeted gross expenses for that fiscal year *without* the approval of a majority of a quorum of members voting at a meeting or by written ballot. In other words, special assessments at or below that 5% threshold can usually be levied by board action alone, while those above it require member approval. There are limited emergency exceptions under §5610 (for example, an extraordinary expense required by court order, one necessary to repair or maintain the common area where a threat to personal safety is discovered, or one that could not reasonably have been foreseen when the budget was prepared), but those exceptions are narrow and should be relied upon only with care.
+Section 5605(b) also limits special assessments. The board generally may not impose a special assessment that, in any fiscal year, exceeds 5% of our budgeted gross expenses for that fiscal year *without* the approval of a majority of a quorum of members voting at a meeting or by written ballot. Special assessments at or below that 5% threshold can usually be levied by board action alone, while those above it require member approval. There are limited emergency exceptions under §5610, for example an extraordinary expense required by court order, one necessary to repair or maintain the common area where a threat to personal safety is discovered, or one that could not reasonably have been foreseen when the budget was prepared. Those exceptions are narrow and should be relied upon only with care.
 
 Keep in mind two important qualifications:
 
-- Any member vote on an assessment that legally requires one must be conducted by secret ballot under the election procedures of Civil Code §5100 and following, not by a show of hands or informal poll. Section 5100(a) expressly applies these secret-ballot procedures to "elections regarding assessments legally requiring a vote," so this is not merely best practice but a statutory requirement.
+- Any member vote on an assessment that legally requires one must be conducted by secret ballot under the election procedures of Civil Code §5100 and following, not by a show of hands or informal poll. Section 5100(a) expressly applies these secret-ballot procedures to "elections regarding assessments legally requiring a vote," so this is a statutory requirement, not merely best practice.
 
-- As with regular assessments, our CC&Rs and bylaws may impose *stricter* limits than state law, such as a lower dollar cap, a higher approval percentage, or additional notice requirements. The more restrictive rule controls, so we should always check both the statute and our governing documents before proceeding.
+- Just as with regular assessments, our CC&Rs and bylaws may impose *stricter* limits than state law, such as a lower dollar cap, a higher approval percentage, or additional notice requirements. The more restrictive rule controls, so always check both the statute and our governing documents before proceeding.
 
 Because the interplay between the statutory thresholds, the emergency exceptions, and our governing documents can be tricky, we should consult our attorney before levying any special assessment.
 
@@ -2006,7 +2006,7 @@ For the elections component, larger associations may want to engage a profession
 
 Quorum is the minimum member participation required before a member vote counts.
 
-*Votes that must be by secret ballot.* Election and removal of directors, assessments legally requiring a member vote, amendments to the governing documents, and grants of exclusive use of common area must be held by secret ballot under the statutory election procedures in §§ 5100–5145, regardless of anything contrary in our governing documents (Civ. Code § 5100).
+*Votes that must be by secret ballot.* Election and removal of directors, assessments legally requiring a member vote, amendments to the governing documents, and grants of exclusive use of common area must be held by secret ballot under the statutory election procedures (Civ. Code §§ 5100–5145), regardless of anything contrary in our governing documents.
 
 *How ballots count toward quorum.* Where our CC&Rs or Bylaws set a quorum for a member vote, each ballot received by the inspector of elections counts as a member present for quorum purposes (Civ. Code § 5115). The inspector determines and announces whether quorum has been achieved before ballots are opened and tallied.
 
@@ -2037,11 +2037,11 @@ Before each election cycle, we should refresh our election rules and our notice 
 
 Election administration should follow a written timeline that maps out each required step: notice of the election and of the procedure for nominating candidates, the nomination window, ballot preparation and distribution, the return deadline, tabulation by an independent inspector of elections at an open meeting, and prompt publication of the certified results.
 
-Several of these election documents require *individual delivery* or *individual notice*, which §4040 says we must send by the preferred method each member has specified under §4041. In plain terms, a member may tell us how they prefer to receive official communications—by mail or by email, for example—and we are obligated to honor that choice. If a member has not provided a valid delivery method, we deliver the document by mail or, for members who have consented to electronic delivery, by that method.
+Many of these election notices require *individual delivery* or *individual notice*. Under section 4040, we must deliver those documents using the preferred delivery method the member has specified under section 4041. In plain terms, a member may tell us how they prefer to receive official communications—by mail or by email, for example—and we are obligated to honor that choice. If a member has not provided a valid delivery method, section 4040 directs that we deliver the document by mail or, for members who have consented to electronic delivery, by that method.
 
 Building these individual-delivery requirements into our written election timeline is a best practice. It helps ensure that nomination notices, ballot packages, and results reach each member reliably and on schedule, and it protects the integrity of the process by creating a clear, documented record of how and when each notice went out.
 
-Because member contact information and delivery preferences change over time, we should confirm current preferences and update our records before each election cycle. Section 4041 requires members to provide their preferred delivery address annually, and it obligates us to solicit that information each year, so folding this task into our pre-election checklist keeps both requirements on track.
+Because member contact information and delivery preferences change over time, we should confirm current preferences before each election cycle and keep our records up to date. Section 4041 requires members to provide their preferred delivery address annually, and it obligates us to solicit that information each year, so folding this task into our pre-election checklist keeps both requirements on track.
 
 #### At least three months before the meeting
 
@@ -3095,13 +3095,11 @@ The AC evaluates applications against published architectural standards (in the 
 
 There should be no policy that deems an application approved if no action is taken within a certain time limit as that would indicate a procedural lapse and denial of due process.
 
-State law does not set a fixed deadline for architectural decisions; it requires our procedure to be fair, reasonable, and expeditious, and our governing documents supply the actual timeline, commonly 30 to 60 days after a complete application.
+State law does not set a fixed deadline for architectural decisions; it requires our procedure to be fair, reasonable, and expeditious, and our governing documents supply the actual timeline — commonly 30 to 60 days after a complete application.
 
 Confirm completeness at intake and request missing items promptly in writing; information requests should never be used to stall the clock.
 
-Decide in good faith and apply only our published standards. A decision may not be unreasonable, arbitrary, or capricious, and it must be consistent with governing law and our governing documents (Civil Code §4765(a)(2)–(3)).
-
-Deliver every decision in writing. A denial must explain why the change was disapproved and describe how the owner may request reconsideration by the board (§4765(a)(4)).
+Decide in good faith, apply only our published standards, and deliver every decision in writing. For a denial, that means stating the reasons and explaining how to request Board reconsideration, as covered below.
 
 Silence is not approval, but missed deadlines weaken enforcement. Log the completion date, decision date, and delivery method in the file.
 
@@ -3111,7 +3109,11 @@ When the AC approves an application, the approval should specify any conditions 
 
 A member whose application is denied may appeal to the Board.
 
-When we disapprove a change, the applicant is entitled to reconsideration by the Board at an open meeting. The exception is when the Board itself, or a body with the same membership as the Board, made the disapproval at a meeting held under the open meeting rules (§4765(a)(5)). The written denial must tell the owner how to request reconsideration. Reconsideration is not internal dispute resolution under §5905.
+Our decision on a proposed change must be made in good faith and may not be unreasonable, arbitrary, or capricious (Civil Code §4765(a)(2)), and it must be consistent with governing law and our governing documents (§4765(a)(3)).
+
+Every decision must be in writing. If we disapprove, the written decision must explain why and describe the procedure for reconsideration by the Board (§4765(a)(4)).
+
+A disapproved applicant is entitled to reconsideration by the Board at an open meeting, unless the disapproval was made by the Board, or by a body with the same membership as the Board, at a meeting held under the open meeting rules. Reconsideration is not internal dispute resolution under §5905 (§4765(a)(5)).
 
 Practically: document our reasons, deliver the written decision promptly, calendar any reconsideration request onto an open meeting agenda, and keep the record with the application file.
 
@@ -3192,7 +3194,7 @@ IDR applies to a dispute between our association and a member involving their ri
 
 *Annual disclosure (§5310).* Our annual policy statement must summarize the IDR procedure available to members under this article.
 
-*Relationship to other proceedings.* IDR does not replace the disciplinary process under §5855 that we must follow before imposing a fine or other discipline for a rule violation, though the parties may use IDR to try to resolve the underlying dispute. IDR is also distinct from the pre-litigation Alternative Dispute Resolution (ADR) required by §§5925–5965 as a prerequisite to filing certain civil actions, and from the separate ADR summary that §5965 requires in our annual policy statement.
+*Relationship to other proceedings.* IDR does not replace the disciplinary process under §5855 that we must follow before imposing a fine or other discipline for a rule violation, though the parties may use IDR to try to resolve the underlying dispute. IDR is also distinct from the pre-litigation Alternative Dispute Resolution (ADR) required by §§5925–5965 as a prerequisite to filing certain civil actions, discussed next.
 
 ## Alternative Dispute Resolution (ADR)
 
@@ -3201,11 +3203,11 @@ ADR engages a neutral third party. The two main forms are:
 * **Mediation.** A trained mediator helps the parties negotiate their own resolution. The mediator does not decide; the parties do. Mediated agreements that are reduced to writing become enforceable contracts.
 * **Arbitration.** A trained arbitrator hears evidence and renders a decision. Arbitration may be binding (the decision is final, with very limited appeal) or non-binding (either party may proceed to court if dissatisfied). Read your governing documents and any ADR clause carefully — "arbitration" means very different things in different contracts.
 
-Alternative dispute resolution ("ADR") at Redwood Acres is governed by Civil Code §§5925–5965, which impose a *pre-litigation ADR requirement* on certain civil actions between our association and a member. Where IDR keeps a disagreement in-house, ADR brings in a neutral before anyone goes to court.
+Where IDR keeps a disagreement in-house, ADR at Redwood Acres looks outward. Civil Code §§5925–5965 impose a *pre-litigation ADR requirement* on certain civil actions between our association and a member.
 
 *What "ADR" means (§5925).* ADR is mediation, arbitration, conciliation, or another nonjudicial procedure that involves a neutral party in the decision-making process. The form chosen may be binding or nonbinding, with the voluntary consent of the parties.
 
-*Covered claims (§§5925, 5930).* An "enforcement action" is a civil action or proceeding, other than a cross-complaint, for enforcement of the Davis-Stirling Act, the Nonprofit Mutual Benefit Corporation Law, or our governing documents. Neither our association nor a member may file such an action in superior court unless the parties have first endeavored to submit the dispute to ADR. The requirement reaches actions solely for declaratory, injunctive, or writ relief, or for that relief together with a claim for monetary damages not exceeding the small claims jurisdictional limits stated in Code of Civil Procedure §§116.220 and 116.221. It does not apply to a small claims action and, except as otherwise provided by law, does not apply to an assessment dispute.
+*Covered claims (§§5925, 5930).* An "enforcement action" is a civil action or proceeding — other than a cross-complaint — for enforcement of the Davis-Stirling Act, the Nonprofit Mutual Benefit Corporation Law, or our governing documents. Neither our association nor a member may file such an action in superior court unless the parties have first endeavored to submit the dispute to ADR. The requirement reaches actions solely for declaratory, injunctive, or writ relief, or for that relief together with a claim for monetary damages not exceeding the small claims jurisdictional limits stated in Code of Civil Procedure §§116.220 and 116.221. It does not apply to a small claims action and, except as otherwise provided by law, does not apply to an assessment dispute.
 
 *The Request for Resolution (§5935).* Before filing, the prospective plaintiff serves a written *Request for Resolution* on the other party. It must include a brief description of the dispute, a request for ADR, and a notice that the recipient has 30 days to respond or the request is deemed rejected. If the recipient is a member, a copy of this article (§§5925–5965) must be included. Silence for 30 days counts as rejection. If the request is accepted, ADR must be completed within 90 days after acceptance unless the parties extend that period by written stipulation. The parties select the format and the neutral, and they bear the costs of the ADR.
 
@@ -3213,7 +3215,7 @@ Alternative dispute resolution ("ADR") at Redwood Acres is governed by Civil Cod
 
 *After filing (§§5955, 5960).* The parties may stipulate to send a filed case to ADR, and the action is stayed while that occurs. Where attorney's fees may be awarded under §5975(c), the court may consider whether a party's refusal to participate in ADR before filing was reasonable.
 
-*Annual notice (§§5310(a)(6), 5965).* We must annually give members a summary of this article that specifically references it, in our annual policy statement, including this statutory language:
+*Annual notice (§§5310(a)(6), 5965).* Alongside the IDR summary, our annual policy statement must give members a summary of this article that specifically references it, including this statutory language:
 
 "Failure of a member of the association to comply with the alternative dispute resolution requirements of Section 5930 of the Civil Code may result in the loss of the member's right to sue the association or another member of the association regarding enforcement of the governing documents or the applicable law."
 

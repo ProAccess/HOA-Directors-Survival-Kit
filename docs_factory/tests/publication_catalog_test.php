@@ -47,8 +47,12 @@ $check(catalogPublicationNamingError($pub('Board-Guide v2.md', 'Board_Guide_v2_Y
 $check(str_contains((string)catalogPublicationNamingError($pub('sub/Guide.md')), 'Markdown file in the template folder'), 'paths rejected');
 $check(str_contains((string)catalogPublicationNamingError($pub('.hidden.md')), 'Markdown file in the template folder'), 'hidden files rejected');
 $check(str_contains((string)catalogPublicationNamingError($pub('Guide.txt')), 'Markdown file in the template folder'), 'non-Markdown entry rejected');
-$check(str_contains((string)catalogPublicationNamingError($pub('Board-Guide.md', 'Board-Guide_YAML.yaml')), 'Board_Guide_YAML.yaml'), 'YAML name must use the derived stem');
-$check(str_contains((string)catalogPublicationNamingError($pub('Authors Guide.md', 'HOA_Directors_Survival_Kit_Authors_Guide_YAML.yaml')), 'Authors_Guide_YAML.yaml'), 'YAML name must match entry file');
+$check(catalogPublicationNamingError($pub('Board-Guide.md', 'Board-Guide_YAML.yaml')) === null, 'explicit hyphenated YAML name accepted');
+$check(catalogPublicationNamingError($pub('Authors Guide.md', 'HOA_Directors_Survival_Kit_Authors_Guide_YAML.yaml')) === null, 'explicit legacy YAML name accepted');
+$check(catalogPublicationNamingError($pub('Parliamentary Procedure Cheat-Sheet.md', 'Parliamentary_Procedure_Cheat-Sheet_YAML.yaml')) === null, 'cheat sheet manifest mapping accepted');
+foreach (['../Guide_YAML.yaml', 'sub/Guide_YAML.yaml', 'sub\\Guide_YAML.yaml', '.hidden_YAML.yaml', 'Guide.yaml', "Guide\0_YAML.yaml"] as $invalidYaml) {
+    $check(catalogPublicationNamingError($pub('Guide.md', $invalidYaml)) !== null, 'unsafe or invalid YAML filename rejected');
+}
 $check(derivePublicationFolderStem('Directors Binder Cover Inserts.md') === 'Directors_Binder_Cover_Inserts', 'document folder named for entry file');
 $check(templateIdMismatchError(['template_id' => 'directors_handbook'], 'Directors_Handbook') === null, 'template_id matching its folder accepted');
 $check(str_contains((string)templateIdMismatchError(['template_id' => 'hoa_directors_survival_kit'], 'Directors_Handbook'), '"directors_handbook"'), 'template_id copied from another template rejected');
@@ -238,16 +242,38 @@ include "docs_factory/utilities/publish_to_catalog.php";
         $catalogRows[0]['pub_enable'] = 0;
         $result = $submit();
         $check(!empty($result['success']) && $result['published'] === false && $result['publications'][0]['pub_id'] === (int)$row['pub_id'], 'resubmission keeps pub_id and disabled setting');
+        $check(str_contains($result['message'], 'Ask a site administrator to enable')
+            && str_contains($result['message'], 'do not need to rebuild or submit')
+            && !str_contains($result['message'], 'Show in catalog'), 'disabled submission explains administrator action without irrelevant withdrawal instructions');
         $check(count($catalogRows) === 1, 'resubmission does not duplicate the entry');
+        $check(str_contains($result['message'], '"' . $row['pub_title'] . '" (catalog entry #' . $row['pub_id'] . ')')
+            && str_contains($result['message'], 'Site Administration > Template Catalog > check Shown')
+            && str_contains($result['message'], 'Authors cannot change')
+            && !str_contains($result['message'], 'one or more'), 'disabled submission identifies exact publication and administrator control');
+        $catalogRows[0]['pub_author_withdrawn'] = 1;
+        $result = $submit();
+        $check(str_contains($result['message'], 'click Unpublish')
+            && str_contains($result['message'], 'click Show in catalog')
+            && str_contains($result['message'], 'do not need to rebuild or submit'), 'author-hidden submission explains the actual show-in-catalog controls');
+        $check(str_contains($result['message'], '"' . $row['pub_title'] . '" (catalog entry #' . $row['pub_id'] . ')')
+            && str_contains($result['message'], 'because you previously hid it'), 'withdrawn submission identifies the specific hidden publication');
+        $catalogRows[0]['pub_author_withdrawn'] = 0;
 
-        $manifest['publications'][0]['yaml_file'] = 'Binder_YAML.yaml';
+        rename("$package/Cover_Inserts_YAML.yaml", "$package/Binder-Cover_YAML.yaml");
+        $manifest['publications'][0]['yaml_file'] = 'Binder-Cover_YAML.yaml';
+        file_put_contents("$package/_publications.json", json_encode($manifest));
+        $result = $submit();
+        $check(!empty($result['success']) && $result['validation']['valid'], 'explicit non-derived YAML mapping submits successfully');
+        $check($catalogRows[0]['pub_description'] === 'Binder art.', 'submission reads explicitly mapped metadata rather than decoy YAML');
+
+        $manifest['publications'][0]['yaml_file'] = 'Missing_YAML.yaml';
         file_put_contents("$package/_publications.json", json_encode($manifest));
         unlink($sandbox . '/publications/authors/1/templates/Binder/Cover Inserts.md');
         $result = $submit();
-        $check(empty($result['success']) && str_contains((string)$result['error'], 'Cover_Inserts_YAML.yaml'), 'mismatched YAML name rejected');
+        $check(empty($result['success']) && str_contains((string)$result['error'], 'Missing_YAML.yaml'), 'missing mapped YAML rejected');
         $check(!is_file($sandbox . '/publications/authors/1/templates/Binder/Cover Inserts.md'), 'rejected package does not replace the catalog folder');
 
-        $manifest['publications'][0]['yaml_file'] = 'Cover_Inserts_YAML.yaml';
+        $manifest['publications'][0]['yaml_file'] = 'Binder-Cover_YAML.yaml';
         $manifest['template_id'] = 'directors_handbook';
         file_put_contents("$package/_publications.json", json_encode($manifest));
         $result = $submit();
