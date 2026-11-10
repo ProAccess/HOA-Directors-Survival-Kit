@@ -86,7 +86,7 @@ subtitle: Governing Documents and Guidance for Operating {assn_name}
 author: George Markle
 author_id: '1'
 date: October 29, 2026
-description: ''
+description: Art for insertion into Director's Binder spine for a professional touch. In 'Publish,' select 'Publish > Enter Publication Info' to go to the publication information page and edit to your preference. Publish to 'PDF' format.
 author_prefix: ''
 author_suffix: ''
 author_position: Author
@@ -1085,15 +1085,15 @@ customized: true
 cover:
   template: Binder%20spine%20front.svg
   template_source: author
-  output_png: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/Binder%20spine%20front.png
   output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/Directors_Binder_Spine_Art_Inserts/cover/Binder spine front.jpg
-  output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/Binder%20spine%20front.pdf
+  output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Spine_Art_Inserts/cover/Binder%20spine%20front.pdf
   export_format: jpeg-high
   export_quality: 0.9
-  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/Binder%20spine%20front.svg
+  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Spine_Art_Inserts/cover/Binder%20spine%20front.svg
   author_omit_byline_permission: false
-  output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/Binder%20spine%20front.jpg
-cover_template: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/Binder%20spine%20front.svg
+  output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Spine_Art_Inserts/cover/Binder%20spine%20front.jpg
+  output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Spine_Art_Inserts/cover/Binder%20spine%20front.png
+cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Spine_Art_Inserts/cover/Binder%20spine%20front.svg
 allow_ai_enhancement: false
 
 ---

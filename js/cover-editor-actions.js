@@ -225,6 +225,46 @@
             return value === key || value === `${key}:` || value === `{${key}}` || value === `{${key}_complete}`;
         }
 
+        const coverPublicationFields = ['title', 'subtitle', 'date', 'byline'];
+
+        function coverTemplatePlaceholder(el) {
+            if (el.templatePlaceholder != null) return el.templatePlaceholder;
+            const field = el.field || coverFieldKey(el.displayId || el.id);
+            const firstLine = (el.text || '').split(/\r?\n/)[0].trim();
+            if (coverPublicationFields.includes(field)) {
+                if (coverFieldKey(firstLine) === field || coverPlaceholderMatch(firstLine, field)) return el.text;
+                return field[0].toUpperCase() + field.slice(1);
+            }
+            return coverPlaceholderMatch(firstLine, 'byline') ? el.text : null;
+        }
+
+        function restoreCoverGroupTemplateText(node) {
+            const source = node.getAttribute('data-cover-template-node');
+            if (!source) return;
+            const parsed = new DOMParser().parseFromString(source, 'image/svg+xml');
+            if (parsed.querySelector('parsererror') || parsed.documentElement.localName !== 'text') {
+                throw new Error('Invalid saved cover template text');
+            }
+            while (node.firstChild) node.removeChild(node.firstChild);
+            Array.from(parsed.documentElement.childNodes).forEach(child => node.appendChild(node.ownerDocument.importNode(child, true)));
+        }
+
+        function coverElementsForTemplate(elements) {
+            return elements.map(el => {
+                if (el?.type === 'text') {
+                    const placeholder = coverTemplatePlaceholder(el);
+                    return placeholder === null ? el : { ...el, text: placeholder, textOverride: false, templatePlaceholder: placeholder };
+                }
+                if (el?.type === 'group' && el.groupSvg) {
+                    const doc = new DOMParser().parseFromString(el.groupSvg, 'image/svg+xml');
+                    if (doc.querySelector('parsererror')) throw new Error(`Invalid SVG artwork for group ${el.id}`);
+                    doc.querySelectorAll('text[data-cover-template-node]').forEach(restoreCoverGroupTemplateText);
+                    return { ...el, groupSvg: new XMLSerializer().serializeToString(doc.documentElement), resolvedGroupSvg: null };
+                }
+                return el;
+            });
+        }
+
         // Controls with their own typing and native undo; sliders, color wells, checkboxes, and dropdowns have none.
         const COVER_TEXT_ENTRY = 'textarea, [contenteditable="true"], input:not([type="range"]):not([type="color"])' +
             ':not([type="checkbox"]):not([type="radio"]):not([type="button"])';
@@ -722,6 +762,7 @@
                         field: coverFieldKey(node.getAttribute('data-name') || idRaw),
                         text: textContent,
                         textOverride: node.getAttribute('data-text-override') === '1',
+                        templatePlaceholder: node.getAttribute('data-cover-template-placeholder'),
                         z: zVal,
                         locked,
                         visible
@@ -1020,11 +1061,15 @@
                     const doc = new DOMParser().parseFromString(el.groupSvg, 'image/svg+xml');
                     if (doc.querySelector('parsererror')) throw new Error(`Invalid SVG artwork for group ${el.id}`);
                     await Promise.all(Array.from(doc.querySelectorAll('text')).map(async node => {
+                        restoreCoverGroupTemplateText(node);
                         const raw = node.textContent || '';
                         const field = coverFieldKey(node.getAttribute('data-name') || node.getAttribute('id'));
                         const key = Object.keys(map).find(key => field === key || coverPlaceholderMatch(raw, key));
                         const text = key ? map[key] : await evaluateCoverExpression(raw);
                         if (!text || text === raw) return;
+                        if (!node.hasAttribute('data-cover-template-node')) {
+                            node.setAttribute('data-cover-template-node', new XMLSerializer().serializeToString(node));
+                        }
                         const spans = Array.from(node.querySelectorAll('tspan'));
                         if (spans.length) {
                             spans[0].textContent = text;
@@ -1039,7 +1084,12 @@
             groupUpdates.forEach(({ el, svg }) => { el.resolvedGroupSvg = svg; });
 
             publicationCoverEditor.state.elements.forEach(el => {
-                if (el?.type !== 'text' || el.textOverride) return;
+                if (el?.type !== 'text') return;
+                if (el.templatePlaceholder == null) {
+                    const placeholder = coverTemplatePlaceholder(el);
+                    if (placeholder !== null) el.templatePlaceholder = placeholder;
+                }
+                if (el.textOverride) return;
                 const key = el.field || coverFieldKey(el.displayId || el.id);
                 const mapped = map[key];
                 if (mapped) {
@@ -1518,7 +1568,8 @@
             positioned.appendChild(doc.importNode(parsed.documentElement, true));
             group.appendChild(positioned);
             writeCoverColorMetadata(group, el);
-            const colorDoc = new DOMParser().parseFromString(group.outerHTML, 'image/svg+xml');
+            const colorDoc = new DOMParser().parseFromString(new XMLSerializer().serializeToString(group), 'image/svg+xml');
+            if (colorDoc.querySelector('parsererror')) throw new Error(`Invalid SVG artwork for group ${el.id}`);
             applyCoverSvgColorRules(colorDoc, coverColorPalette());
             return doc.importNode(colorDoc.documentElement, true);
         }
@@ -5079,6 +5130,8 @@
             // The typed text, so manual line breaks reload without turning automatic wraps into hard breaks.
             attrs['data-text'] = (el.text || '').toString();
             if (el.textOverride) attrs['data-text-override'] = '1';
+            const placeholder = coverTemplatePlaceholder(el);
+            if (placeholder !== null) attrs['data-cover-template-placeholder'] = placeholder;
             if (el.container) {
                 attrs['data-container-x'] = el.container.x;
                 attrs['data-container-y'] = el.container.y;
@@ -5993,6 +6046,7 @@
             maybeApplyAccentPaletteToElements,
             evaluateCoverExpression,
             applyCoverTextFromDialog,
+            coverElementsForTemplate,
             renderCoverColorSwatches,
             selectCoverColorSwatch,
             handleCoverColorInputChange,

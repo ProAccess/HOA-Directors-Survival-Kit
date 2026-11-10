@@ -234,6 +234,20 @@ async function runCoverEditorInstanceTests() {
             check(resolved.querySelector('text').textContent === 'Second profile subtitle' &&
                 textGroup.groupSvg === groupedText,
                 'Repeated substitution uses the original placeholder without changing the source artwork');
+            const groupedDocument = front.actions.buildOverlaySvgString([textGroup]);
+            check(new DOMParser().parseFromString(groupedDocument, 'image/svg+xml').querySelector('text').textContent ===
+                'Second profile subtitle', 'Document output uses populated grouped text');
+            const savedGroupDoc = new DOMParser().parseFromString(
+                `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">${groupedDocument}</svg>`, 'image/svg+xml');
+            const savedGroup = front.actions.extractOverlayElements(savedGroupDoc, 'grouped-document-reload')[0];
+            const templateGroup = front.actions.coverElementsForTemplate([savedGroup])[0];
+            check(new DOMParser().parseFromString(templateGroup.groupSvg, 'image/svg+xml').querySelector('text').textContent ===
+                'Subtitle', 'Template output restores grouped placeholders after a document save and reload');
+            front.state.elements = [templateGroup];
+            subtitleInput.value = 'Another association';
+            await front.actions.applyCoverTextFromDialog();
+            check(new DOMParser().parseFromString(templateGroup.resolvedGroupSvg, 'image/svg+xml').querySelector('text').textContent ===
+                'Another association', 'Restored grouped placeholders follow the next publication');
             const illustratorDoc = new DOMParser().parseFromString(
                 '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612.5 792.2"><defs><style>' +
                 '.st0 { fill: none; } .st3 { fill: #fff; font-family: OpenSans-Bold, \'Open Sans\'; ' +
@@ -498,6 +512,20 @@ async function runCoverEditorInstanceTests() {
             check(subtitle().text === breakText, 'Publication field changes preserve manually overridden cover text');
             const overriddenSubtitle = front.actions.extractOverlayElements(breakDoc, 'text-override-round-trip')[0];
             check(overriddenSubtitle.textOverride === true, 'Saved SVG reloads the manual text override flag');
+            const restoredTemplate = front.actions.coverElementsForTemplate([overriddenSubtitle])[0];
+            check(restoredTemplate.text === 'Subtitle' && !restoredTemplate.textOverride &&
+                overriddenSubtitle.text === breakText && overriddenSubtitle.textOverride,
+                'Template save restores the original placeholder without changing the document override');
+            const templateDoc = new DOMParser().parseFromString('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612.5 792.2">' +
+                front.actions.buildOverlaySvgString([restoredTemplate]) + '</svg>', 'image/svg+xml');
+            const templateReloaded = front.actions.extractOverlayElements(templateDoc, 'template-round-trip')[0];
+            const originalElements = front.state.elements;
+            front.state.elements = [templateReloaded];
+            subtitleInput.value = 'A different association';
+            await front.actions.applyCoverTextFromDialog();
+            check(templateReloaded.text === 'A different association', 'The saved template follows a new publication field');
+            front.state.elements = originalElements;
+            subtitleInput.value = 'A New Subtitle';
             const beforeOverrideReload = front.state.elements;
             front.state.elements = [overriddenSubtitle];
             await front.actions.applyCoverTextFromDialog();

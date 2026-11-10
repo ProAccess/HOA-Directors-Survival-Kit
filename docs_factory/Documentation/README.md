@@ -115,6 +115,15 @@ Placeholders inside artwork groups are substituted into a separate resolved copy
 (`resolvedGroupSvg`), so a profile change re-evaluates the original placeholders
 without altering group transforms or the source template.
 
+Document SVGs retain linked editable-text placeholders as
+`data-cover-template-placeholder` and the original grouped text node as
+`data-cover-template-node`. Template saves for either side restore those sources
+on a separate element snapshot, including for fields with document-only text
+overrides; document saves and the editor retain the current text. Fixed text is
+left alone. Older document SVGs without this metadata can recover a canonical
+placeholder from a recognized field name, but cannot recover an unnamed grouped
+placeholder already replaced in the saved SVG.
+
 Field text pairs with its `-container` rectangle at import
 (`extractOverlayElements`). Container bounds become the text box, and
 `coverFieldKey()` maps numbered names such as `Subtitle-1`, or Illustrator's

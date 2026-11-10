@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg id="Elements" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 612.5 792.25">
+<!-- HOA-Kit cover edited 2026-11-10T21:19:47.242Z elements=11 -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="Elements" version="1.1" viewBox="0 0 612.5 792.25" xml:base="https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/">
   <!-- Generator: Adobe Illustrator 30.8.2, SVG Export Plug-In . SVG Version: 2.1.4 Build 7)  -->
   <defs>
     <style>
@@ -8,7 +8,7 @@
       }
 
       .st1 {
-        font-family: CormorantSC-SemiBold, 'Cormorant SC';
+        font-family:Cormorant SC;
         font-size: 77.45px;
         isolation: isolate;
       }
@@ -27,27 +27,48 @@
 
       .st2 {
         fill: #f5f8f9;
-        font-family: EncodeSansSemiCondensed-SemiBold, 'Encode Sans Semi Condensed';
+        font-family:Encode Sans Semi Condensed;
         font-size: 16px;
       }
     </style>
-  </defs>
-  <g id="hoakit-overlays">
-    <rect id="Base_R-accent-darker" class="st4" x="324.25" y="622.25" width="288" height="170" data-locked="0" data-z="1"/>
-    <rect id="Underline_R-R-accent-dark" class="st3" x="497.984" y="63.2578" width="4.032" height="486.273" data-locked="0" data-z="2"/>
-    <rect id="Underline_R-L-accent-dark" class="st3" x="427.749" y="63.2578" width="4.031" height="486.273" data-locked="0" data-z="3"/>
-    <g id="Spine_letters_R-accent-dark" data-align="left" data-glyph-scale-x="0.668" data-height="92.94" data-locked="0" data-rotation="90" data-text="DIRECTOR’S BINDER" data-width="543.9012908044272" data-x="200.76534702942706" data-y="259.5136463482585" data-z="4">
-      <text class="st1" transform="translate(441.7363 58) rotate(90) scale(.668 1)"><tspan x="0" y="0">DIRECTOR’S BINDER</tspan></text>
-    </g>
-    <rect id="Base_L-accent-darker" class="st4" x=".25" y="622.25" width="288" height="170" data-locked="0" data-z="5"/>
-    <rect id="Underline_L-R-accent-dark" class="st3" x="176.4515" y="63.2578" width="4.032" height="486.273" data-locked="0" data-z="6"/>
-    <rect id="Underline_L-L-accent-dark" class="st3" x="106.2165" y="63.2578" width="4.031" height="486.273" data-locked="0" data-z="7"/>
-    <g id="Spine_letters_L-accent-dark" data-align="left" data-glyph-scale-x="0.668" data-height="92.94" data-locked="0" data-rotation="90" data-text="DIRECTOR’S BINDER" data-width="543.9012908044272" data-x="-123.2346453411784" data-y="259.5136463482585" data-z="8">
-      <text class="st1" transform="translate(119.3679 58) rotate(90) scale(.668 1)"><tspan x="0" y="0">DIRECTOR’S BINDER</tspan></text>
-    </g>
-    <rect id="Subtitle-2-container" class="st0" x="371.25" y="675.5375" width="192" height="102.4625"/>
-    <text id="Subtitle-2" data-align="center" class="st2" transform="translate(433.1865 688.4648)"><tspan x="0" y="0">Subtitle-2</tspan></text>
-    <rect id="Subtitle-1-container" class="st0" x="49" y="675.5375" width="192" height="102.4625"/>
-    <text id="Subtitle-1" data-align="center" class="st2" transform="translate(111.9443 688.4648)"><tspan x="0" y="0">Subtitle-1</tspan></text>
-  </g>
-</svg>
+  <style id="hoakit-font-fallbacks">
+    @font-face { font-family:GaramondFallback; src: local('Garamond'), local('Apple Garamond'), local('EB Garamond'), local('Garamond Premr Pro'), local('GARA'), local('EBGaramond-Regular'), local('Times New Roman'), local('Georgia'); }
+    @font-face { font-family:Open Sans; src: local('Open Sans'), local('Open Sans'), local('Arial'), local('Helvetica'); }
+    @font-face { font-family:ArialFallback; src: local('Arial'), local('Helvetica'); }
+    @font-face { font-family:HelveticaFallback; src: local('Helvetica'), local('Arial'); }
+    @font-face { font-family:TimesFallback; src: local('Times New Roman'), local('Times'), local('Georgia'); }
+    @font-face { font-family:GeorgiaFallback; src: local('Georgia'), local('Times New Roman'), local('Times'); }
+    @font-face { font-family:CourierFallback; src: local('Courier New'), local('Courier'), local('Menlo'), local('Monaco'), local('Consolas'), local('Liberation Mono'); }
+    @font-face { font-family:VerdanaFallback; src: local('Verdana'), local('Arial'), local('Helvetica'); }
+
+    text[font-family*="Garamond"], tspan[font-family*="Garamond"] {
+        font-family:Garamond, GaramondFallback, Apple Garamond, EB Garamond, Times New Roman, Georgia, serif;
+    }
+    text[font-family*="Open Sans"], tspan[font-family*="Open Sans"] {
+        font-family:Open Sans;
+    }
+    text[font-family*="Arial"], tspan[font-family*="Arial"] {
+        font-family:Arial, ArialFallback, Helvetica, sans-serif;
+    }
+    text[font-family*="Helvetica"], tspan[font-family*="Helvetica"] {
+        font-family:Helvetica, HelveticaFallback, Arial, sans-serif;
+    }
+    text[font-family*="Times New Roman"], tspan[font-family*="Times New Roman"] {
+        font-family:Times New Roman, TimesFallback, Georgia, serif;
+    }
+    text[font-family*="Georgia"], tspan[font-family*="Georgia"] {
+        font-family:Georgia, GeorgiaFallback, Times New Roman, Times, serif;
+    }
+    text[font-family*="Courier"], tspan[font-family*="Courier"] {
+        font-family:Courier New, CourierFallback, Courier, Menlo, Monaco, Consolas, monospace;
+    }
+    text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
+        font-family:Verdana, VerdanaFallback, Arial, Helvetica, sans-serif;
+    }
+    </style></defs>
+  
+<g id="hoakit-overlays"><rect id="Base_R-accent-darker" data-z="0" data-locked="0" x="324.25" y="622.25" width="288" height="170" fill="#3d7322" fill-opacity="1" data-cover-fill-painted="1" style="fill: rgb(61, 115, 34);"/><rect id="Underline_R-R-accent-dark" data-z="1" data-locked="0" x="497.9840087890625" y="63.2578010559082" width="4.0320000648498535" height="486.27301025390625" fill="#52992e" fill-opacity="1" data-cover-fill-painted="1" style="fill: rgb(82, 153, 46);"/><rect id="Underline_R-L-accent-dark" data-z="2" data-locked="0" x="427.7489929199219" y="63.2578010559082" width="4.031000137329102" height="486.27301025390625" fill="#52992e" fill-opacity="1" data-cover-fill-painted="1" style="fill: rgb(82, 153, 46);"/><g xmlns="http://www.w3.org/2000/svg" id="Spine_letters_R-accent-dark" data-z="3" data-locked="0" opacity="1"><g transform="translate(466.40818786621094,305.22784423828125) rotate(0) scale(1,1) translate(-466.40818786621094,-305.22784423828125)"><g xmlns="http://www.w3.org/2000/svg" data-align="left" data-glyph-scale-x="0.668" data-height="92.94" data-locked="0" data-rotation="90" data-text="DIRECTOR’S BINDER" data-width="543.9012908044272" data-x="200.76534702942706" data-y="259.5136463482585" data-z="4">
+      <text class="st1" transform="translate(441.7363 58) rotate(90) scale(.668 1)" data-cover-fill-painted="1" fill="#52992e" style="fill: rgb(82, 153, 46); font-family: CormorantSC-SemiBold, &quot;Cormorant SC&quot;; font-size: 77.45px; isolation: isolate; font-weight: 600;"><tspan x="0" y="0" data-cover-fill-painted="1" fill="#52992e" style="fill: rgb(82, 153, 46);">DIRECTOR’S BINDER</tspan></text>
+    </g></g></g><rect id="Base_L-accent-darker" data-z="4" data-locked="0" x="0.25" y="622.25" width="288" height="170" fill="#3d7322" fill-opacity="1" data-cover-fill-painted="1" style="fill: rgb(61, 115, 34);"/><rect id="Underline_L-R-accent-dark" data-z="5" data-locked="0" x="176.45150756835938" y="63.2578010559082" width="4.0320000648498535" height="486.27301025390625" fill="#52992e" fill-opacity="1" data-cover-fill-painted="1" style="fill: rgb(82, 153, 46);"/><rect id="Underline_L-L-accent-dark" data-z="6" data-locked="0" x="106.21649932861328" y="63.2578010559082" width="4.031000137329102" height="486.27301025390625" fill="#52992e" fill-opacity="1" data-cover-fill-painted="1" style="fill: rgb(82, 153, 46);"/><g xmlns="http://www.w3.org/2000/svg" id="Spine_letters_L-accent-dark" data-z="7" data-locked="0" opacity="1"><g transform="translate(144.03977584838867,305.22784423828125) rotate(0) scale(1,1) translate(-144.03977584838867,-305.22784423828125)"><g xmlns="http://www.w3.org/2000/svg" data-align="left" data-glyph-scale-x="0.668" data-height="92.94" data-locked="0" data-rotation="90" data-text="DIRECTOR’S BINDER" data-width="543.9012908044272" data-x="-123.2346453411784" data-y="259.5136463482585" data-z="8">
+      <text class="st1" transform="translate(119.3679 58) rotate(90) scale(.668 1)" data-cover-fill-painted="1" fill="#52992e" style="fill: rgb(82, 153, 46); font-family: CormorantSC-SemiBold, &quot;Cormorant SC&quot;; font-size: 77.45px; isolation: isolate; font-weight: 600;"><tspan x="0" y="0" data-cover-fill-painted="1" fill="#52992e" style="fill: rgb(82, 153, 46);">DIRECTOR’S BINDER</tspan></text>
+    </g></g></g><text id="Subtitle-2" data-z="8" data-locked="0" data-x="371.25" data-y="672.4647827148438" data-width="192" data-height="105.53519439697266" data-align="center" fill="#f5f8f9" stroke="none" stroke-width="0" fill-opacity="1" font-size="16" font-weight="600" font-style="normal" font-family="Encode Sans Semi Condensed" text-anchor="middle" data-autofit="1" data-font-size="16" data-leading="22" data-text="Subtitle-2" data-cover-template-placeholder="Subtitle-2" data-container-x="371.25" data-container-y="675.5374755859375" data-container-width="192" data-container-height="102.4625015258789"><tspan x="433.286" letter-spacing="0" y="688.4647827148438" text-anchor="start">S</tspan><tspan x="441.638" letter-spacing="0" y="688.4647827148438" text-anchor="start">u</tspan><tspan x="450.422" letter-spacing="0" y="688.4647827148438" text-anchor="start">b</tspan><tspan x="459.046" letter-spacing="0" y="688.4647827148438" text-anchor="start">t</tspan><tspan x="465.126" letter-spacing="0" y="688.4647827148438" text-anchor="start">i</tspan><tspan x="469.054" letter-spacing="0" y="688.4647827148438" text-anchor="start">t</tspan><tspan x="475.134" letter-spacing="0" y="688.4647827148438" text-anchor="start">l</tspan><tspan x="479.054" letter-spacing="0" y="688.4647827148438" text-anchor="start">e</tspan><tspan x="487.142" letter-spacing="0" y="688.4647827148438" text-anchor="start">-</tspan><tspan x="493.438" letter-spacing="0" y="688.4647827148438" text-anchor="start">2</tspan></text><text id="Subtitle-1" data-z="9" data-locked="0" data-x="49" data-y="672.4647827148438" data-width="192" data-height="105.53519439697266" data-align="center" fill="#f5f8f9" stroke="none" stroke-width="0" fill-opacity="1" font-size="16" font-weight="600" font-style="normal" font-family="Encode Sans Semi Condensed" text-anchor="middle" data-autofit="1" data-font-size="16" data-leading="22" data-text="Subtitle-1" data-cover-template-placeholder="Subtitle-1" data-container-x="49" data-container-y="675.5374755859375" data-container-width="192" data-container-height="102.4625015258789"><tspan x="112.244" letter-spacing="0" y="688.4647827148438" text-anchor="start">S</tspan><tspan x="120.596" letter-spacing="0" y="688.4647827148438" text-anchor="start">u</tspan><tspan x="129.38" letter-spacing="0" y="688.4647827148438" text-anchor="start">b</tspan><tspan x="138.004" letter-spacing="0" y="688.4647827148438" text-anchor="start">t</tspan><tspan x="144.084" letter-spacing="0" y="688.4647827148438" text-anchor="start">i</tspan><tspan x="148.012" letter-spacing="0" y="688.4647827148438" text-anchor="start">t</tspan><tspan x="154.092" letter-spacing="0" y="688.4647827148438" text-anchor="start">l</tspan><tspan x="158.012" letter-spacing="0" y="688.4647827148438" text-anchor="start">e</tspan><tspan x="166.1" letter-spacing="0" y="688.4647827148438" text-anchor="start">-</tspan><tspan x="171.996" letter-spacing="0" y="688.4647827148438" text-anchor="start">1</tspan></text></g></svg>

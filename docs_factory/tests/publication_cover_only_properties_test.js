@@ -20,6 +20,38 @@ const context = vm.createContext({
 vm.runInContext(generate.slice(helperStart, helperEnd), context);
 const detect = () => vm.runInContext(`(async () => { ${source.slice(start, end)} })()`, context);
 
+{
+    const setupStart = source.indexOf("const body = dlgEl.querySelector('.modal-body');");
+    const setupEnd = source.indexOf('publicationCoverEditor.bind(dlgEl);', setupStart);
+    assert.ok(setupStart >= 0 && setupEnd > setupStart);
+    const content = {};
+    const body = {
+        firstChild: content,
+        children: [content],
+        insertBefore(node, before) { this.children.splice(this.children.indexOf(before), 0, node); },
+    };
+    const makeElement = () => ({
+        style: {},
+        addEventListener(_type, callback) { this.click = callback; },
+    });
+    let closed = false;
+    const setup = vm.createContext({
+        dlgEl: { querySelector: () => body },
+        document: { createElement: makeElement },
+        closeDialog: () => { closed = true; },
+    });
+    vm.runInContext(source.slice(setupStart, setupEnd), setup);
+    const [button, form] = body.children;
+    assert.equal(button.textContent, '← Return');
+    assert.equal(button.id, 'publicationPropertiesReturn');
+    assert.equal(button.style.padding, '10px 0 0 5px');
+    assert.equal(form, content, 'Return appears before the form, outside the header');
+    assert.ok(source.includes('.modal-header .close, #publicationPropertiesReturn'),
+        'Return is disabled while publication properties are saved');
+    button.click({});
+    assert.equal(closed, true, 'Return still closes the dialog');
+}
+
 async function run() {
     for (const body of ['', ' \r\n', '---\ntitle: Cover\n---\n']) {
         content = body;

@@ -8,6 +8,8 @@ Saving Your Design
 
 Each front or back design has two independent save destinations. **Save** saves the cover for this publication and updates its cover PDF. **Save as Template** saves reusable artwork to My Templates; it does not update the publication's cover PDF.
 
+When you save a reusable template, its publication-field placeholders are restored instead of saving the current publication's values. This also applies when you have edited a linked field's text for the current cover: **Save** keeps that edit for the publication, while **Save as Template** restores the placeholder so the field can fill in for another publication. Fixed text that was not linked to a publication field remains as you designed it.
+
 After a successful save, only that destination's button becomes disabled. Changing the design enables whichever buttons have changes to save. Saving to both destinations disables both buttons until you make another change. Undoing a change can also return the design to its saved state.
 
 ## How the Cover Builder Reads Your Artwork

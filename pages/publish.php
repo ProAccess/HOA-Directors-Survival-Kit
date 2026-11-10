@@ -1144,6 +1144,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         maybeApplyAccentPaletteToElements,
         evaluateCoverExpression,
         applyCoverTextFromDialog,
+        coverElementsForTemplate,
         renderCoverColorSwatches,
         selectCoverColorSwatch,
         handleCoverColorInputChange,
@@ -10318,14 +10319,16 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 // Prevent Enter/Return from closing the modal; users must click Save explicitly
                 const dlgEl = document.getElementById('modal_dialog');
                 if (dlgEl) {
-                    const header = dlgEl.querySelector('.modal-header');
+                    const body = dlgEl.querySelector('.modal-body');
                     const returnButton = document.createElement('button');
                     returnButton.type = 'button';
-                    returnButton.className = 'btn btn-link';
+                    returnButton.id = 'publicationPropertiesReturn';
+                    returnButton.className = 'btn btn-link mb-3';
+                    returnButton.style.padding = '10px 0 0 5px';
                     returnButton.textContent = '\u2190 Return';
                     returnButton.title = 'Return without saving Publication Properties';
                     returnButton.addEventListener('click', event => closeDialog(event));
-                    header.insertBefore(returnButton, header.firstChild);
+                    body.insertBefore(returnButton, body.firstChild);
                     publicationCoverEditor.bind(dlgEl);
                     pruneCoverBacksWhenDialogCloses(dlgEl, assn_ID, selectedMdFile);
                     publicationCoverEditor.listen(dlgEl, 'keydown', (evt) => {
@@ -10421,7 +10424,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         const dialog = document.getElementById('modal_dialog');
         const saveButton = dialog?.querySelector('button[onclick*="savePublicationPropertiesModal"]');
         const footer = saveButton?.parentElement || null;
-        const controls = dialog ? Array.from(dialog.querySelectorAll('.modal-footer button, .modal-header button, .modal-header .close'))
+        const controls = dialog ? Array.from(dialog.querySelectorAll('.modal-footer button, .modal-header button, .modal-header .close, #publicationPropertiesReturn'))
             .filter(control => !control.disabled) : [];
         const spinner = document.createElement('img');
         spinner.src = '<?php echo $url_path_kit_images; ?>processing.gif';
@@ -14177,7 +14180,9 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         try {
             const bg = publicationCoverEditor.state.background;
             if (!bg || !bg.svgDoc) return null; // only SVG templates can be persisted
-            const elements = Array.isArray(publicationCoverEditor.state.elements) ? publicationCoverEditor.state.elements : [];
+            const currentElements = Array.isArray(publicationCoverEditor.state.elements) ? publicationCoverEditor.state.elements : [];
+            const elements = options.saveMode === 'template' ?
+                publicationCoverEditor.actions.coverElementsForTemplate(currentElements) : currentElements;
             // If an explicit merged SVG was provided, allow save even if elements are empty (e.g., base-only edits)
             if (!elements.length && !mergedSvgOverride) return null;
 
@@ -14619,7 +14624,20 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         await applyCoverTextFromDialog();
         await maybeApplyAccentPaletteToElements();
 
-        const mergedSvg = await buildMergedSvg(publicationCoverEditor.state.background, publicationCoverEditor.state.elements, true);
+        let mergedSvg;
+        try {
+            mergedSvg = await buildMergedSvg(publicationCoverEditor.state.background,
+                publicationCoverEditor.actions.coverElementsForTemplate(publicationCoverEditor.state.elements), true);
+        } catch (error) {
+            setCoverComposeSpinner(false);
+            console.error('Preparing the cover template failed:', error);
+            showAlert && showAlert({
+                title: 'Cover Builder',
+                message: `The template could not be prepared: ${error.message}`,
+                type: 'danger'
+            });
+            return;
+        }
         const savedDesignSignature = publicationCoverEditor.designSignature();
         if (window?.HOA_CONFIG?.debug) {
             console.debug('composeCoverNow mergedSvg head', mergedSvg ? mergedSvg.slice(0, 200) : null);
@@ -14667,11 +14685,6 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 // Do NOT overwrite existing doc cover output_svg; keep doc cover visible in doc section
                 publicationCoverEditor.previewCleared = false;
                 updateCoverTemplateStatusLabel();
-                showAlert && showAlert({
-                    title: 'Cover Builder',
-                    message: 'Template saved. You can reuse it for other documents.',
-                    type: 'success'
-                });
             } else {
                 showAlert && showAlert({
                     title: 'Cover Builder',
@@ -15311,7 +15324,8 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             await withCoverSpinner(editor, async () => {
                 await editor.actions.applyCoverTextFromDialog();
                 const mergedSvg = sanitizeMergedSvgString(
-                    await editor.actions.buildMergedSvg(editor.state.background, editor.state.elements, true));
+                    await editor.actions.buildMergedSvg(editor.state.background,
+                        editor.actions.coverElementsForTemplate(editor.state.elements), true));
                 if (!mergedSvg) throw new Error('The back design could not be prepared. Reload its template and try again.');
                 const savedDesignSignature = editor.designSignature();
                 const stamp = `<!-- HOA-Kit cover edited ${new Date().toISOString()} elements=${editor.state.elements.length} -->\n`;
@@ -15331,11 +15345,6 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 const data = await resp.json().catch(() => null);
                 if (!resp.ok || !data?.success) throw new Error(data?.error || `HTTP ${resp.status}`);
                 editor.markDesignSaved('template', savedDesignSignature);
-            });
-            showAlert && showAlert({
-                title: 'Cover Builder',
-                message: `Template saved as ${nameResult.name}. You can reuse it for other documents.`,
-                type: 'success'
             });
         } catch (error) {
             console.error('Saving the back as a template failed:', error);

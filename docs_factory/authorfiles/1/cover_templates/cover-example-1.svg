@@ -1,5 +1,5 @@
-<!-- HOA-Kit cover edited 2026-11-08T05:27:33.149Z elements=9 -->
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="Elements" version="1.1" viewBox="0 0 612 792" xml:base="https://proaccess:8890/docs_factory/publications/cover_templates/">
+<!-- HOA-Kit cover edited 2026-11-10T22:15:08.051Z elements=8 -->
+<!-- HOA-Kit cover edited 2026-11-10T22:01:18.389Z elements=9 --><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="Elements" version="1.1" viewBox="0 0 612 792" xml:base="https://proaccess:8890/docs_factory/publications/cover_templates/">
   <!-- Generator: Adobe Illustrator 30.8.2, SVG Export Plug-In . SVG Version: 2.1.4 Build 7)  -->
   <defs>
     <style>
@@ -8,48 +8,43 @@
       }
 
       .st1 {
-        display: none;
-        fill: #edf4f9;
-      }
-
-      .st1, .st2 {
-        opacity: .5;
-      }
-
-      .st3 {
         font-size: 36px;
       }
 
-      .st3, .st4 {
-        fill: #37728c;
-      }
-
-      .st3, .st4, .st5 {
+      .st1, .st2, .st3 {
         font-family:Cormorant SC;
         font-weight: 600;
       }
 
-      .st6 {
+      .st1, .st2, .st3, .st4 {
+        fill: #3d7322;
+      }
+
+      .st2 {
+        font-size: 24px;
+      }
+
+      .st5 {
         fill: #fff;
         font-family:Cormorant SC;
         font-size: 12px;
         font-weight: 700;
       }
 
-      .st7, .st5 {
-        fill: #30637f;
+      .st6 {
+        fill: #d8ead0;
       }
 
-      .st2 {
-        fill: #76acd6;
+      .st6, .st7 {
+        opacity: .5;
       }
 
-      .st4 {
+      .st3 {
         font-size: 14px;
       }
 
-      .st5 {
-        font-size: 24px;
+      .st7 {
+        fill: #448026;
       }
 
       .st8 {
@@ -57,7 +52,7 @@
       }
     </style>
     <clipPath id="clippath">
-      <polygon id="clip_x5F_1" class="st0" points="611.337 36.749 67.217 791.698 312.391 791.684 611.337 791.684 611.337 36.749"/>
+      <polygon id="clip_x5F_1" class="st0" points="611.3373 36.7485 67.2168 791.6979 312.3913 791.6841 611.3373 791.6841 611.3373 36.7485"/>
     </clipPath>
   <style id="hoakit-font-fallbacks">
     @font-face { font-family:GaramondFallback; src: local('Garamond'), local('Apple Garamond'), local('EB Garamond'), local('Garamond Premr Pro'), local('GARA'), local('EBGaramond-Regular'), local('Times New Roman'), local('Georgia'); }
@@ -95,7 +90,7 @@
     }
     </style></defs>
   <g class="st8">
-    <image id="photo-1" width="612" height="792" xlink:href="https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/meadow.jpg" href="https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/meadow.jpg" preserveAspectRatio="xMidYMid meet" x="0" y="0"/>
+    <image id="photo-1" width="553.3920525312424" height="829.4400787353516" xlink:href="https://proaccess:8890/docs_factory/publications/cover_templates/meadow.jpg" href="https://proaccess:8890/docs_factory/publications/cover_templates/meadow.jpg" x="59.1421012878418" y="-36.608699798583984" preserveAspectRatio="xMidYMid meet"/>
   </g>
   
   
@@ -106,4 +101,4 @@
   
   
   
-<g id="hoakit-overlays"><polygon id="shader-accent-ligher" data-z="2" data-locked="0" points="611.337,36.749 67.217,791.698 611.517,791.698 611.337,36.749" fill="#edf4f9" fill-opacity="0.5" data-hidden="1" opacity="0"/><polygon id="shape-2-accent-darker" data-z="3" data-locked="0" points="0.29,556.619 0.29,791.698 67.217,791.698 157.304,666.706 0.29,556.619" fill="#3d7322" fill-opacity="1" data-cover-fill-painted="1" style="fill: rgb(61, 115, 34);"/><polygon id="shape-1-accent-light" data-z="4" data-locked="0" points="157.304,666.706 67.217,791.698 335.573,791.697 157.304,666.706" fill="#9fd982" fill-opacity="0.5" data-cover-fill-painted="1" style="fill: rgb(159, 217, 130);"/><text id="Date" data-z="5" data-locked="0" data-x="16.96442970822281" data-y="661.590958083427" data-width="489.6" data-height="14.399999999999999" data-align="left" fill="#fff" stroke="none" stroke-width="0" fill-opacity="1" font-size="12" font-weight="700" font-style="normal" font-family="Cormorant SC" text-anchor="start" data-text="Rev. November 1, 2026"><tspan x="16.96442970822281" y="673.590958083427">Rev. November 1, 2026</tspan></text><text id="Byline-accent-dark" data-z="6" data-locked="0" data-x="32.575" data-y="287.389" data-width="489.6" data-height="24" data-align="left" fill="#52992e" stroke="none" stroke-width="0" fill-opacity="1" font-size="14" font-weight="600" font-style="normal" font-family="Cormorant SC" text-anchor="start" data-text="George Markle, Author, HOA Directors Survival Kit" data-hidden="1" opacity="0" data-cover-fill-painted="1" style="fill: rgb(82, 153, 46);"><tspan x="32.575" y="301.389" data-cover-fill-painted="1" fill="#52992e" style="fill: rgb(82, 153, 46);">George Markle, Author, HOA Directors Survival Kit</tspan></text><text id="Subtitle-accent-dark" data-z="7" data-locked="0" data-x="31.375" data-y="164.1009979248047" data-width="435.6369934082031" data-height="58.092002868652344" data-align="left" fill="#52992e" stroke="none" stroke-width="0" fill-opacity="1" font-size="24" font-weight="600" font-style="normal" font-family="Cormorant SC" text-anchor="start" data-autofit="1" data-font-size="24" data-leading="24" data-text="An orientation and guide for operating Redwood Acres" data-container-x="31.375" data-container-y="176.8209991455078" data-container-width="435.6369934082031" data-container-height="45.37200164794922" data-cover-fill-painted="1" style="fill: rgb(82, 153, 46);"><tspan x="31.375" y="188.1009979248047" data-cover-fill-painted="1" fill="#52992e" style="fill: rgb(82, 153, 46);">An orientation and guide for operating</tspan><tspan x="31.375" y="212.1009979248047" data-cover-fill-painted="1" fill="#52992e" style="fill: rgb(82, 153, 46);">Redwood Acres</tspan></text><text id="Title-accent-dark" data-z="8" data-locked="0" data-x="29.375" data-y="69.177001953125" data-width="414.2390271125612" data-height="90.23017140772214" data-align="left" fill="#52992e" stroke="none" stroke-width="0" fill-opacity="1" font-size="36" font-weight="600" font-style="normal" font-family="Cormorant SC" text-anchor="start" data-autofit="1" data-font-size="36" data-leading="36" data-text="Redwood Acres Directors Handbook" data-container-x="29.375" data-container-y="88.25700378417969" data-container-width="485.2900085449219" data-container-height="67.93599700927734" data-cover-fill-painted="1" style="fill: rgb(82, 153, 46);"><tspan x="29.375" y="105.177001953125" data-cover-fill-painted="1" fill="#52992e" style="fill: rgb(82, 153, 46);">Redwood Acres</tspan><tspan x="29.375" y="141.177001953125" data-cover-fill-painted="1" fill="#52992e" style="fill: rgb(82, 153, 46);">Directors Handbook</tspan></text></g></svg>
+<g id="hoakit-overlays"><polygon id="shader-accent-ligher" data-z="0" data-locked="0" points="611.3373,36.7485 67.2168,791.6979 611.5173,791.6979 611.3373,36.7485" fill="#d8ead0" fill-opacity="0.5" data-hidden="1" opacity="0"/><polygon id="shape-2-accent-darker" data-z="1" data-locked="0" points="0.2904,556.6185 0.2904,791.6979 67.2168,791.6979 157.3036,666.7055 0.2904,556.6185" fill="#3d7322" fill-opacity="1" data-cover-fill-painted="1" style="fill: rgb(61, 115, 34);"/><polygon id="shape-1-accent-light" data-z="2" data-locked="0" points="157.3036,666.7055 67.2168,791.6979 335.5731,791.6969 157.3036,666.7055" fill="#9fd982" fill-opacity="0.5" data-cover-fill-painted="1" style="fill: rgb(159, 217, 130);"/><text id="Date" data-z="3" data-locked="0" data-x="16.7348" data-y="657.6878" data-width="489.6" data-height="14.399999999999999" data-align="left" fill="#ffffff" stroke="none" stroke-width="0" fill-opacity="1" font-size="12" font-weight="700" font-style="normal" font-family="Cormorant SC" text-anchor="start" data-text="Date" data-cover-template-placeholder="Date"><tspan x="16.7348" text-anchor="start" y="669.6878">Date</tspan></text><text id="Byline-accent-dark" data-z="4" data-locked="0" data-x="32.5751" data-y="287.3889" data-width="489.6" data-height="24" data-align="left" fill="#52992e" stroke="none" stroke-width="0" fill-opacity="1" font-size="14" font-weight="600" font-style="normal" font-family="Cormorant SC" text-anchor="start" data-text="Byline" data-cover-template-placeholder="Byline" data-hidden="1" opacity="0" data-cover-fill-painted="1" style="fill: rgb(82, 153, 46);"><tspan x="32.5751" text-anchor="start" y="301.3889" data-cover-fill-painted="1" fill="#52992e" style="fill: rgb(82, 153, 46);">Byline</tspan></text><text id="Subtitle-accent-dark" data-z="5" data-locked="0" data-x="31.375" data-y="164.1011962890625" data-width="435.6370849609375" data-height="58.09260559082031" data-align="left" fill="#52992e" stroke="none" stroke-width="0" fill-opacity="1" font-size="24" font-weight="600" font-style="normal" font-family="Cormorant SC" text-anchor="start" data-autofit="1" data-font-size="24" data-leading="24" data-text="Subtitle" data-cover-template-placeholder="Subtitle" data-container-x="31.375" data-container-y="176.82150268554688" data-container-width="435.6370849609375" data-container-height="45.37229919433594" data-cover-fill-painted="1" style="fill: rgb(82, 153, 46);"><tspan x="31.375" text-anchor="start" y="188.1011962890625" data-cover-fill-painted="1" fill="#52992e" style="fill: rgb(82, 153, 46);">Subtitle</tspan></text><text id="Title-accent-dark" data-z="6" data-locked="0" data-x="29.375" data-y="69.17669677734375" data-width="485.29010009765625" data-height="87.01640319824219" data-align="left" fill="#52992e" stroke="none" stroke-width="0" fill-opacity="1" font-size="36" font-weight="600" font-style="normal" font-family="Cormorant SC" text-anchor="start" data-autofit="1" data-font-size="36" data-leading="36" data-text="Title" data-cover-template-placeholder="Title" data-container-x="29.375" data-container-y="88.25740051269531" data-container-width="485.29010009765625" data-container-height="67.93569946289062" data-cover-fill-painted="1" style="fill: rgb(82, 153, 46);"><tspan x="29.375" text-anchor="start" y="105.17669677734375" data-cover-fill-painted="1" fill="#52992e" style="fill: rgb(82, 153, 46);">Title</tspan></text></g></svg>

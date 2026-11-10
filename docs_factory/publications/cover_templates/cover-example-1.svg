@@ -8,48 +8,47 @@
       }
 
       .st1 {
-        display: none;
-        fill: #edf4f9;
-      }
-
-      .st1, .st2 {
-        opacity: .5;
-      }
-
-      .st3 {
         font-size: 36px;
       }
 
-      .st3, .st4 {
-        fill: #37728c;
-      }
-
-      .st3, .st4, .st5 {
+      .st1, .st2, .st3 {
         font-family: CormorantSC-SemiBold, 'Cormorant SC';
         font-weight: 600;
       }
 
-      .st6 {
+      .st1, .st2, .st3, .st4 {
+        fill: #3d7322;
+      }
+
+      .st2 {
+        font-size: 24px;
+      }
+
+      .st5 {
         fill: #fff;
         font-family: CormorantSC-Bold, 'Cormorant SC';
         font-size: 12px;
         font-weight: 700;
       }
 
-      .st7, .st5 {
-        fill: #30637f;
-      }
-
-      .st2 {
-        fill: #76acd6;
-      }
-
-      .st4 {
+      .st3 {
         font-size: 14px;
       }
 
-      .st5 {
-        font-size: 24px;
+      .st3, .st6 {
+        display: none;
+      }
+
+      .st7 {
+        fill: #448026;
+      }
+
+      .st7, .st6 {
+        opacity: .5;
+      }
+
+      .st6 {
+        fill: #d8ead0;
       }
 
       .st8 {
@@ -57,19 +56,19 @@
       }
     </style>
     <clipPath id="clippath">
-      <polygon id="clip_x5F_1" class="st0" points="611.337 36.749 67.217 791.698 312.391 791.684 611.337 791.684 611.337 36.749"/>
+      <polygon id="clip_x5F_1" class="st0" points="611.3373 36.7485 67.2168 791.6979 312.3913 791.6841 611.3373 791.6841 611.3373 36.7485"/>
     </clipPath>
   </defs>
   <g class="st8">
-    <image id="photo-1" width="854" height="1280" transform="translate(59.142 -36.609) scale(.648)" xlink:href="meadow.jpg"/>
+    <image id="photo-1" width="854" height="1280" transform="translate(59.1421 -36.6087) scale(.648)" xlink:href="../../docs_factory/publications/cover_templates/meadow.jpg"/>
   </g>
-  <polygon id="shader-accent-ligher" class="st1" points="611.337 36.749 67.217 791.698 611.517 791.698 611.337 36.749"/>
-  <polygon id="shape-2-accent-darker" class="st7" points=".29 556.619 .29 791.698 67.217 791.698 157.304 666.706 .29 556.619"/>
-  <polygon id="shape-1-accent-light" class="st2" points="157.304 666.706 67.217 791.698 335.573 791.697 157.304 666.706"/>
-  <text class="st6" transform="translate(16.61 665.455)"><tspan x="0" y="0">Date</tspan></text>
-  <text id="Byline-accent-dark" class="st4" transform="translate(32.575 287.389)"><tspan x="0" y="0">Byline</tspan></text>
-  <rect id="Subtitle-container" class="st0" x="31.375" y="176.821" width="435.637" height="45.372"/>
-  <text id="Subtitle-accent-dark" class="st5" transform="translate(31.975 188.101)"><tspan x="0" y="0">Subtitle</tspan></text>
-  <rect id="Title-container" class="st0" x="29.375" y="88.257" width="485.29" height="67.936"/>
-  <text id="Title-accent-dark" class="st3" transform="translate(29.375 105.177)"><tspan x="0" y="0">Title</tspan></text>
+  <polygon id="shader-accent-ligher" class="st6" points="611.3373 36.7485 67.2168 791.6979 611.5173 791.6979 611.3373 36.7485"/>
+  <polygon id="shape-2-accent-darker" class="st4" points=".2904 556.6185 .2904 791.6979 67.2168 791.6979 157.3036 666.7055 .2904 556.6185"/>
+  <polygon id="shape-1-accent-light" class="st7" points="157.3036 666.7055 67.2168 791.6979 335.5731 791.6969 157.3036 666.7055"/>
+  <text class="st5" transform="translate(16.7348 669.6878)"><tspan x="0" y="0">Date</tspan></text>
+  <text id="Byline-accent-dark" class="st3" transform="translate(32.5751 287.3889)"><tspan x="0" y="0">Byline</tspan></text>
+  <rect id="Subtitle-container" class="st0" x="31.375" y="176.8215" width="435.6371" height="45.3723"/>
+  <text id="Subtitle-accent-dark" class="st2" transform="translate(31.9749 188.1012)"><tspan x="0" y="0">Subtitle</tspan></text>
+  <rect id="Title-container" class="st0" x="29.375" y="88.2574" width="485.2901" height="67.9357"/>
+  <text id="Title-accent-dark" class="st1" transform="translate(29.3749 105.1767)"><tspan x="0" y="0">Title</tspan></text>
 </svg>

@@ -1,0 +1,76 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Cover template binding tests</title>
+<pre id="results">Running...</pre>
+<script src="../../js/cover-editor.js"></script>
+<script src="../../js/cover-editor-actions.js"></script>
+<script>
+const fullYamlObjectForModal = {};
+const ACCENT_DEFAULT = '#44813d';
+const buildAccentPalette = () => ({ accent: ACCENT_DEFAULT });
+const getElementValue = id => id === 'modal_yamlSubtitle' ? subtitle : '';
+const canonicalizeFontFamilyForSvg = value => value;
+const normalizeFontFamilyName = value => value || '';
+const evalExpressions = async (_field, _item, text) => text.replace('{assn_name}', association);
+let subtitle = 'First association';
+let association = 'Redwood & Pines';
+
+async function runTests() {
+    const editor = new HOACoverEditor();
+    editor.actions = HOACreateCoverEditorActions(editor);
+    const parse = svg => new DOMParser().parseFromString(svg, 'image/svg+xml');
+    const svg = content => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 792">${content}</svg>`;
+    const check = (condition, message) => { if (!condition) throw new Error(message); };
+    const source = parse(svg('<g id="hoakit-overlays"><text id="Subtitle-1" x="10" y="40" font-size="16">' +
+        '<tspan>Subtitle</tspan></text><text id="Subtitle-2" x="10" y="60"><tspan>Subtitle-2</tspan></text>' +
+        '<text id="Fixed" x="10" y="80">Fixed text</text>' +
+        '<g id="Lettering"><text><tspan x="10" y="120">Subtitle</tspan></text>' +
+        '<text id="Association"><tspan x="10" y="140">{assn_name}</tspan></text></g></g>'));
+    editor.state.elements = editor.actions.extractOverlayElements(source, 'template-binding-test');
+    await editor.actions.applyCoverTextFromDialog();
+    const field = editor.state.elements.find(el => el.id === 'subtitle-1');
+    const group = editor.state.elements.find(el => el.type === 'group');
+    check(field.text === subtitle, 'Publication field must populate');
+    check(parse(group.resolvedGroupSvg).querySelector('text').textContent === subtitle, 'Grouped field must populate');
+    check(parse(group.resolvedGroupSvg).querySelector('#Association').textContent === association,
+        'Grouped profile expression must populate');
+    field.text = 'Custom cover subtitle';
+    field.textOverride = true;
+    const documentSvg = svg(editor.actions.buildOverlaySvgString(editor.state.elements));
+    const documentText = parse(documentSvg);
+    check(documentText.querySelector('#Subtitle-1').getAttribute('data-text') === 'Custom cover subtitle',
+        'Document saves must preserve overrides');
+    const saved = editor.actions.extractOverlayElements(documentText, 'document-reload');
+    const savedGroup = saved.find(el => el.type === 'group');
+    const groupError = parse(savedGroup.groupSvg).querySelector('parsererror');
+    check(!groupError, `Saved grouped SVG must be valid: ${groupError?.textContent} ${savedGroup.groupSvg}`);
+    const restored = editor.actions.coverElementsForTemplate(saved);
+    const restoredField = restored.find(el => el.id === 'subtitle-1');
+    const restoredGroup = restored.find(el => el.type === 'group');
+    check(restoredField.text === 'Subtitle' && !restoredField.textOverride, 'Template must restore original field');
+    check(restored.find(el => el.id === 'subtitle-2').text === 'Subtitle-2',
+        'Numbered placeholders must retain their original spelling');
+    check(saved.find(el => el.id === 'subtitle-1').text === 'Custom cover subtitle', 'Template preparation must not mutate document');
+    check(parse(restoredGroup.groupSvg).querySelector('text').textContent === 'Subtitle',
+        'Template must restore grouped placeholder after document reload');
+    check(parse(restoredGroup.groupSvg).querySelector('#Association').textContent === '{assn_name}',
+        'Template must restore grouped profile expressions');
+    check(restored.find(el => el.id === 'fixed').text === 'Fixed text', 'Fixed text must remain unchanged');
+    const templateSvg = svg(editor.actions.buildOverlaySvgString(restored));
+    editor.state.elements = editor.actions.extractOverlayElements(parse(templateSvg), 'template-reload');
+    subtitle = 'Second association';
+    association = 'Oak & Maple';
+    await editor.actions.applyCoverTextFromDialog();
+    check(editor.state.elements.filter(el => el.field === 'subtitle').every(el => el.text === subtitle),
+        'Reloaded template must populate with a new publication field');
+    check(parse(editor.state.elements.find(el => el.type === 'group').resolvedGroupSvg).querySelector('text').textContent === subtitle,
+        'Reloaded grouped field must populate with a new publication field');
+    check(parse(editor.state.elements.find(el => el.type === 'group').resolvedGroupSvg).querySelector('#Association').textContent === association,
+        'Reloaded grouped expression must use the new profile');
+    document.getElementById('results').textContent = 'PASS cover template binding round trips';
+}
+runTests().catch(error => {
+    document.getElementById('results').textContent = `FAIL: ${error.stack}`;
+    console.error(error);
+});
+</script>

@@ -214,6 +214,7 @@ const actionFunction = name => {
         },
         canonicalizeFontFamilyForSvg: value => value,
         coverDisplayText: element => element.text,
+        coverTemplatePlaceholder: () => null,
         writeCoverColorMetadata() {}, console
     });
     vm.runInContext(actionFunction('createCoverTextSvgElement'), textContext);
@@ -700,9 +701,11 @@ async function testTemplateSaveDestinations() {
             editor.state.dirty = true;
             editor.state.savedSvgUrl = 'document.svg';
             editor.savedDesigns.document = 'previous design';
+            let preparedTemplates = 0;
             editor.actions = { applyCoverTextFromDialog: async () => {},
+                coverElementsForTemplate: elements => { preparedTemplates++; return elements; },
                 buildMergedSvg: async () => '<svg/>' };
-            const errors = [];
+            const errors = [], alerts = [];
             const scope = vm.createContext({
                 publicationCoverEditor: front, publicationCoverBackEditor: back,
                 window: {}, console: { error: (...args) => errors.push(args) },
@@ -722,19 +725,22 @@ async function testTemplateSaveDestinations() {
                 getCoverRuntimeContext: () => ({ assnId: '1' }), COVER_SAVE_SVG_API: '/save',
                 fetch: async () => ({ ok: succeeds, status: succeeds ? 200 : 500,
                     json: async () => ({ success: succeeds, error: 'test failure' }) }),
-                updateCoverTemplateStatusLabel() {}, showAlert() {}
+                updateCoverTemplateStatusLabel() {}, showAlert: alert => alerts.push(alert)
             });
             for (const name of ['saveCoverAsTemplate', 'saveCoverBackAsTemplate']) {
                 const fn = publishFunction(name);
                 vm.runInContext(`async ${fn}`, scope);
             }
             await (side === 'front' ? scope.saveCoverAsTemplate() : scope.saveCoverBackAsTemplate());
+            assert.equal(preparedTemplates, 1, `${side} template save prepares template-specific elements`);
             assert.equal(editor.savedDesigns.template, succeeds ? editor.designSignature() : null,
                 `${side} template save records its baseline only on success`);
             assert.equal(editor.savedDesigns.document, 'previous design', `${side} template save leaves the document baseline alone`);
             assert.equal(editor.state.savedSvgUrl, 'document.svg', `${side} template save does not masquerade as a document save`);
             assert.equal(editor.state.dirty, true, `${side} template save does not clear document changes`);
             assert.equal(errors.length, succeeds ? 0 : 1, `${side} template save errors are reported`);
+            assert.equal(alerts.length, succeeds ? 0 : 1, `${side} template save alerts only on failure`);
+            if (!succeeds) assert.match(alerts[0].message, /Save failed/);
         }
     }
     console.log('PASS actual front/back template save success and failure paths preserve document save status');
@@ -1064,6 +1070,16 @@ console.log('PASS independent action closures, DOM ownership, zoom, history, asp
     for (const element of front.state.elements) {
         assert.equal(element.text, 'Custom ' + element.field, 'all manually edited text fields survive metadata refresh');
     }
+    const templateElements = front.actions.coverElementsForTemplate(front.state.elements);
+    for (const field of ['title', 'subtitle', 'date', 'byline']) {
+        const element = templateElements.find(item => item.field === field);
+        assert.equal(element.text, field[0].toUpperCase() + field.slice(1), 'template restores a linked field placeholder');
+        assert.equal(element.textOverride, false, 'template restores the field binding');
+        assert.equal(front.state.elements.find(item => item.field === field).text, 'Custom ' + field,
+            'template preparation does not alter the current cover');
+    }
+    assert.equal(templateElements.find(item => item.field === 'custom').text, 'Custom custom',
+        'unlinked manual text remains unchanged');
     front.state.elements = [linkedTitle];
     const staleUpdate = front.actions.applyCoverTextFromDialog();
     front.reset();
