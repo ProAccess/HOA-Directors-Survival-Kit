@@ -5,6 +5,7 @@ ini_set('display_errors', 0);
 include_once("../config.php"); // Include globals
 require_once __DIR__ . "/conversion_errors.php"; // Plain-language explanations for failed conversions
 require_once __DIR__ . '/../../vendor/autoload.php';
+require_once __DIR__ . '/publications_manifest.php';
 require_once __DIR__ . '/../src/LegalPackageResolver.php';
 require_once __DIR__ . '/../src/LegalZoneProcessor.php';
 
@@ -544,6 +545,60 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             cover_log('HTML SVG cover preparation failed; trying raster assets.');
             return null;
         }
+        // An SVG loaded through <img> cannot inherit fonts from the surrounding HTML.
+        $doc = new DOMDocument();
+        if (!$doc->loadXML($svgXml, LIBXML_NONET)) {
+            throw new RuntimeException('Cannot embed cover fonts: the prepared SVG is invalid.');
+        }
+        $fontRoot = APP_ROOT . '/docker/fonts/';
+        $families = [
+            'Cormorant SC' => 'CormorantSC',
+            'Encode Sans Semi Condensed' => 'EncodeSansSemiCondensed',
+            'Mea Culpa' => 'MeaCulpa',
+            'Oswald' => 'Oswald',
+            'Poppins' => 'Poppins',
+        ];
+        $weights = [100 => 'Thin', 200 => 'ExtraLight', 300 => 'Light', 400 => 'Regular',
+            500 => 'Medium', 600 => 'SemiBold', 700 => 'Bold', 800 => 'ExtraBold', 900 => 'Black'];
+        $faces = [];
+        foreach ($doc->getElementsByTagName('text') as $text) {
+            $family = trim($text->getAttribute('font-family'), " \t\n\r\"'");
+            if (!isset($families[$family])) continue;
+            $weight = $text->getAttribute('font-weight') ?: '400';
+            $weight = $weight === 'bold' ? 700 : ($weight === 'normal' ? 400 : (int)$weight);
+            $italic = $text->getAttribute('font-style') === 'italic';
+            $stem = $families[$family];
+            $suffix = $weights[$weight] ?? null;
+            if ($suffix === null) {
+                throw new RuntimeException('Cannot embed cover font ' . $family . ': unsupported weight ' . $weight . '.');
+            }
+            $face = $italic ? ($weight === 400 ? 'Italic' : $suffix . 'Italic') : $suffix;
+            $filename = $stem === 'Oswald' ? 'Oswald-VariableFont_wght.ttf' : $stem . '-' . $face . '.ttf';
+            $path = $fontRoot . $stem . '/' . $filename;
+            // Families without italic faces use browser-synthesized italics from the upright font.
+            if ($italic && !is_file($path)) {
+                $filename = $stem === 'Oswald' ? 'Oswald-VariableFont_wght.ttf' : $stem . '-' . $suffix . '.ttf';
+                $path = $fontRoot . $stem . '/' . $filename;
+                $italic = false;
+            }
+            $key = $family . ':' . $weight . ':' . ($italic ? 'italic' : 'normal');
+            if (isset($faces[$key])) continue;
+            $bytes = file_get_contents($path);
+            if ($bytes === false || $bytes === '') {
+                throw new RuntimeException('Cannot read the bundled cover font ' . $filename . '. Restore the font file and publish again.');
+            }
+            $faces[$key] = "@font-face{font-family:'" . $family . "';font-weight:"
+                . ($stem === 'Oswald' ? '100 900' : $weight)
+                . ';font-style:' . ($italic ? 'italic' : 'normal')
+                . ";src:url(data:font/ttf;base64," . base64_encode($bytes) . ") format('truetype');}";
+        }
+        if ($faces) {
+            $style = $doc->createElementNS('http://www.w3.org/2000/svg', 'style');
+            $style->setAttribute('id', 'hoakit-embedded-cover-fonts');
+            $style->appendChild($doc->createTextNode(implode("\n", $faces)));
+            $doc->documentElement->appendChild($style);
+            $svgXml = $doc->saveXML();
+        }
         return 'data:image/svg+xml;base64,' . base64_encode($svgXml);
     }
 
@@ -778,12 +833,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         return null;
     }
 
-    function markdown_body_is_empty(string $content): bool
-    {
-        $body = preg_replace('/\A(?:\xEF\xBB\xBF)?---[ \t]*\r?\n.*?\r?\n(?:---|\.\.\.)[ \t]*(?:\r?\n|\z)/s', '', $content, 1);
-        return trim($body) === '';
-    }
-
     function write_cover_only_pdf(array $coverMeta, string $docDir, string $outputPath): void
     {
         $cover = resolve_cover_pdf_for_prepend($coverMeta, $docDir);
@@ -831,6 +880,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $coverOnlyPdf = $outputFileExtension === 'pdf'
         && $coverMeta['enabled'] !== false
         && markdown_body_is_empty($markdownContent);
+
+    $coverOnlyHtml = $outputFileExtension === 'html'
+        && $coverMeta['enabled'] !== false
+        && markdown_body_is_empty($markdownContent);
+    $coverOnlyHtmlSvg = null;
+    if ($coverOnlyHtml) {
+        try {
+            $docDir = dirname($markdown_path_file);
+            $coverOnlyHtmlSvg = resolve_cover_svg_for_html($coverMeta, $docDir);
+            if (!$coverOnlyHtmlSvg
+                && !resolve_cover_path_for_html($coverMeta['output_jpg'], $docDir)
+                && !resolve_cover_path_for_html($coverMeta['output_png'], $docDir)) {
+                throw new RuntimeException('The enabled cover could not be loaded. Open Publication Properties, save the cover in Cover Builder, and try HTML publishing again.');
+            }
+        } catch (RuntimeException $error) {
+            $response['message'] = $error->getMessage();
+            cover_log('Cover-only HTML failed: ' . $response['message']);
+            echo json_encode($response);
+            exit;
+        }
+    }
 
     $coverPagesFinalPath = null;
     $coverPagesError = null;
@@ -2607,7 +2677,7 @@ LUA;
                             $coverChoice = null;
                             if ($coverEnabled) {
                                 $jpgPath = resolve_cover_path_for_html($coverMeta['output_jpg'], $docDir);
-                                $svgSource = resolve_cover_svg_for_html($coverMeta, $docDir);
+                                $svgSource = $coverOnlyHtml ? $coverOnlyHtmlSvg : resolve_cover_svg_for_html($coverMeta, $docDir);
                                 $pngPath = resolve_cover_path_for_html($coverMeta['output_png'], $docDir);
                                 if ($svgSource) {
                                     $coverChoice = 'svg';

@@ -1,10 +1,13 @@
 <?php
 
 // Load only the conversion helpers, without the authenticated HTTP entry point.
+define('APP_ROOT', dirname(__DIR__, 2));
+require_once dirname(__DIR__) . '/utilities/publications_manifest.php';
 $source = file_get_contents(dirname(__DIR__) . '/utilities/convert_md.php');
+$helperCode = '';
 foreach (['resolve_cover_path', 'resolve_cover_path_for_html', 'prepare_cover_svg', 'resolve_cover_svg', 'resolve_cover_svg_for_html', 'embed_cover_svg_in_docx',
     'rasterize_cover_svg_for_docx', 'convert_cover_asset_to_pdf', 'resolve_cover_pdf_for_prepend',
-    'markdown_body_is_empty', 'write_cover_only_pdf'] as $name) {
+    'write_cover_only_pdf'] as $name) {
     $start = strpos($source, 'function ' . $name . '(');
     if ($start === false) throw new RuntimeException('Missing helper: ' . $name);
     $tokens = token_get_all('<?php ' . substr($source, $start));
@@ -21,6 +24,7 @@ foreach (['resolve_cover_path', 'resolve_cover_path_for_html', 'prepare_cover_sv
         if (!is_array($token) && $token === '}' && --$depth === 0 && $opened) break;
     }
     eval($code);
+    $helperCode .= $code . "\n";
 }
 define('RSVG_BIN', 'rsvg-convert');
 $logs = [];
@@ -139,12 +143,62 @@ try {
     $htmlSvg = base64_decode(substr($htmlSource, strlen('data:image/svg+xml;base64,')), true);
     checkVector($htmlSvg === $prepared, 'HTML embeds vector artwork with its linked photo included');
     checkVector(resolve_cover_svg_for_html(['template' => 'saved.svg'], $dir) === $htmlSource, 'HTML supports template-local SVG');
+    $fontSvg = str_replace('<text x="30"', '<text font-family="Cormorant SC" font-weight="600" x="30"', $svg);
+    file_put_contents($dir . '/cover/fonts.svg', $fontSvg);
+    $fontHtmlSource = resolve_cover_svg_for_html(['output_svg' => 'cover/fonts.svg'], $dir);
+    $fontHtmlSvg = base64_decode(substr($fontHtmlSource, strlen('data:image/svg+xml;base64,')), true);
+    checkVector(str_contains($fontHtmlSvg, 'hoakit-embedded-cover-fonts')
+        && str_contains($fontHtmlSvg, "font-family:'Cormorant SC';font-weight:600"),
+        'HTML SVG embeds the requested cover font family and weight');
+    preg_match('/data:font\\/ttf;base64,([A-Za-z0-9+\\/=]+)/', $fontHtmlSvg, $fontMatch);
+    checkVector(base64_decode($fontMatch[1], true) === file_get_contents(APP_ROOT . '/docker/fonts/CormorantSC/CormorantSC-SemiBold.ttf'),
+        'HTML cover contains actual bundled font bytes, not an external font link');
+    checkVector(file_get_contents($dir . '/cover/fonts.svg') === $fontSvg, 'HTML font embedding does not modify saved cover artwork');
+    foreach ([
+        ['Poppins', '400', 'italic', 'Poppins/Poppins-Italic.ttf'],
+        ['Oswald', '600', 'normal', 'Oswald/Oswald-VariableFont_wght.ttf'],
+        ['Cormorant SC', '600', 'italic', 'CormorantSC/CormorantSC-SemiBold.ttf'],
+    ] as [$family, $weight, $style, $fontFile]) {
+        $variantSvg = str_replace('<text x="30"', '<text font-family="' . $family . '" font-weight="'
+            . $weight . '" font-style="' . $style . '" x="30"', $svg);
+        file_put_contents($dir . '/cover/fonts.svg', $variantSvg);
+        $variantSource = resolve_cover_svg_for_html(['output_svg' => 'cover/fonts.svg'], $dir);
+        $variantXml = base64_decode(substr($variantSource, strlen('data:image/svg+xml;base64,')), true);
+        checkVector(str_contains($variantXml, base64_encode(file_get_contents(APP_ROOT . '/docker/fonts/' . $fontFile))),
+            $family . ' HTML embeds the correct italic, variable, or synthesized-italic font source');
+    }
     $htmlStart = strpos($source, '// Prepend cover (HTML only)');
     $htmlEnd = strpos($source, '// Find where to insert content', $htmlStart);
     $injectHtmlCover = substr($source, $htmlStart, $htmlEnd - $htmlStart);
     $format = 'html_document';
     $markdown_path_file = $dir . '/body.md';
     $coverMeta = $meta + ['enabled' => true, 'output_jpg' => null];
+    $outputFileExtension = 'html';
+    $markdownContent = '';
+    $preflightStart = strpos($source, '$coverOnlyHtml =');
+    $preflightEnd = strpos($source, '$coverPagesFinalPath =', $preflightStart);
+    $htmlPreflight = substr($source, $preflightStart, $preflightEnd - $preflightStart);
+    eval($htmlPreflight);
+    checkVector($coverOnlyHtml && $coverOnlyHtmlSvg === $htmlSource, 'empty HTML body validates and reuses embedded cover artwork');
+    $childCode = 'define("APP_ROOT", ' . var_export(APP_ROOT, true) . ');'
+        . 'require_once ' . var_export(dirname(__DIR__) . '/utilities/publications_manifest.php', true) . ';'
+        . $helperCode . 'function cover_log($message) { fwrite(STDERR, $message); }'
+        . '$outputFileExtension = "html"; $markdownContent = ""; $response = ["success" => false];'
+        . '$coverMeta = ["enabled" => true, "output_svg" => "missing.svg", "output_jpg" => null, "output_png" => null];'
+        . '$markdown_path_file = ' . var_export($markdown_path_file, true) . ';' . $htmlPreflight;
+    $missingHtml = json_decode(runVectorCommand([PHP_BINARY, '-r', $childCode]), true, 512, JSON_THROW_ON_ERROR);
+    checkVector(!$missingHtml['success'] && str_contains($missingHtml['message'], 'save the cover in Cover Builder'),
+        'missing artwork returns an actionable HTML failure before rendering');
+    file_put_contents($markdown_path_file, '');
+    runVectorCommand(['R', '--vanilla', '--slave', '-e',
+        'Sys.setenv(RSTUDIO_PANDOC=dirname(Sys.which("pandoc"))); rmarkdown::render('
+        . json_encode($markdown_path_file, JSON_UNESCAPED_SLASHES) . ', output_format="html_document", quiet=TRUE)']);
+    $htmlContent = file_get_contents($dir . '/body.html');
+    eval($injectHtmlCover);
+    checkVector(str_contains($htmlContent, 'src="data:image/svg+xml;base64,')
+        && substr_count($htmlContent, 'id="cover-page"') === 1,
+        'real RMarkdown empty-body HTML receives exactly one saved cover');
+    $coverOnlyHtml = false;
     $htmlContent = '<html><body><p>Body text</p></body></html>';
     eval($injectHtmlCover);
     checkVector(str_contains($htmlContent, 'src="data:image/svg+xml;base64,'), 'actual HTML injection chooses SVG over PNG');
@@ -214,8 +268,8 @@ try {
     foreach ($temporaryAssets as $asset) {
         if (is_file($asset)) unlink($asset);
     }
-    foreach (['cover/saved.svg', 'cover/broken.svg', 'photo.png', 'photo.svg', 'body.md', 'body.docx',
-        'Cover only.pdf', 'palette_Cover only.pdf', 'Cover-only.pdf'] as $file) {
+    foreach (['cover/saved.svg', 'cover/fonts.svg', 'cover/broken.svg', 'photo.png', 'photo.svg', 'body.md', 'body.docx',
+        'body.html', 'Cover only.pdf', 'palette_Cover only.pdf', 'Cover-only.pdf'] as $file) {
         if (is_file($dir . '/' . $file)) unlink($dir . '/' . $file);
     }
     rmdir($dir . '/cover');

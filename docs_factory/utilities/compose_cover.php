@@ -1332,7 +1332,36 @@ try {
     }
 
     guardCatalogWritePaths([$outPath], $path_authorfiles);
-    $img->writeImage($outPath);
+    // Encode before replacing the saved cover so a failed write cannot truncate it.
+    $stagedCoverPath = tempnam(dirname($outPath), '.cover-image-');
+    if ($stagedCoverPath === false) {
+        throw new RuntimeException('Cannot create a temporary cover image. Check that the cover folder is writable.');
+    }
+    try {
+        try {
+            $encoded = $img->writeImage($stagedCoverPath);
+        } catch (ImagickException $writeError) {
+            error_log('[compose_cover] image encoding failed: format=' . $outExt
+                . ' dimensions=' . $imgWidth . 'x' . $imgHeight . ' destination=' . $outPath
+                . ' detail=' . $writeError->getMessage());
+            throw new RuntimeException('The cover image could not be encoded or written to temporary storage. '
+                . 'The previously saved image has not been replaced. Please try Save again. '
+                . 'Image writer: ' . $writeError->getMessage(), 0, $writeError);
+        }
+        clearstatcache(true, $stagedCoverPath);
+        if (!$encoded || !is_file($stagedCoverPath) || filesize($stagedCoverPath) === 0) {
+            throw new RuntimeException('The image writer produced no cover image. The previously saved image has not been replaced.');
+        }
+        $coverPermissions = is_file($outPath) ? fileperms($outPath) & 0777 : 0666 & ~umask();
+        if (!chmod($stagedCoverPath, $coverPermissions)) {
+            throw new RuntimeException('Cannot set permissions on the new cover image. The previously saved image has not been replaced.');
+        }
+        if (!rename($stagedCoverPath, $outPath)) {
+            throw new RuntimeException('Cannot replace the saved cover image. Check the cover folder permissions. The previously saved image has not been replaced.');
+        }
+    } finally {
+        if (is_file($stagedCoverPath)) unlink($stagedCoverPath);
+    }
 
     $siblingJpgPath = null;
 

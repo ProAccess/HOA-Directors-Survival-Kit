@@ -201,6 +201,44 @@ const actionFunction = name => {
     assert.ok(from > 0 && to > from);
     return actionSource.slice(from, to + indentation.length + 2);
 };
+{
+    const makeNode = () => ({
+        attributes: {}, children: [],
+        setAttribute(name, value) { this.attributes[name] = String(value); },
+        appendChild(node) { this.children.push(node); }
+    });
+    const textContext = vm.createContext({
+        document: {
+            createElement: () => ({ getContext: () => ({ measureText: text => ({ width: text.length * 10 }) }) }),
+            createElementNS: makeNode
+        },
+        canonicalizeFontFamilyForSvg: value => value,
+        coverDisplayText: element => element.text,
+        writeCoverColorMetadata() {}, console
+    });
+    vm.runInContext(actionFunction('createCoverTextSvgElement'), textContext);
+    for (const align of ['left', 'center', 'right']) {
+        const text = textContext.createCoverTextSvgElement({
+            id: 'title', x: 30, y: 100, width: 550, height: 100, align,
+            text: 'Redwood Acres\nShort', font: { size: 50, family: 'serif' }
+        });
+        const lines = new Map();
+        for (const span of text.children) {
+            const y = span.attributes.y;
+            if (!lines.has(y)) lines.set(y, []);
+            lines.get(y).push(span);
+        }
+        for (const [index, spans] of Array.from(lines.values()).entries()) {
+            const width = ['Redwood Acres', 'Short'][index].length * 10;
+            const expected = align === 'center' ? 305 - width / 2 : align === 'right' ? 580 - width : 30;
+            assert.equal(Number(spans[0].attributes.x), expected, 'every line has an explicit aligned start position');
+            assert.ok(spans.every(span => span.attributes['text-anchor'] === 'start'),
+                'PDF renderer does not recalculate line alignment');
+        }
+        assert.equal(text.attributes['data-align'], align, 'saved SVG preserves editor alignment for reload');
+    }
+    console.log('PASS explicit left, center, and right line positions preserve alignment metadata');
+}
 const assetUrlContext = vm.createContext({
     URL,
     global: { location: { href: 'https://proaccess:8890/pages/profiler_form.php' } }
@@ -1009,6 +1047,24 @@ console.log('PASS independent action closures, DOM ownership, zoom, history, asp
     await frontUpdate;
     assert.equal(front.state.elements[0].text, 'Front Association');
     assert.equal(back.state.elements[0].text, 'Back Association');
+    front.state.elements[0].text = 'My custom cover title';
+    front.state.elements[0].textOverride = true;
+    const overriddenUpdate = front.actions.applyCoverTextFromDialog();
+    pending.pop()('Publication title must not replace custom wording');
+    await overriddenUpdate;
+    assert.equal(front.state.elements[0].text, 'My custom cover title', 'manual cover override survives publication metadata refresh');
+    front.state.elements[0].textOverride = false;
+    const linkedTitle = front.state.elements[0];
+    front.state.elements = ['title', 'subtitle', 'date', 'byline', 'custom'].map(field => ({
+        id: field, field, type: 'text', text: 'Custom ' + field, textOverride: true
+    }));
+    const allOverridesUpdate = front.actions.applyCoverTextFromDialog();
+    pending.pop()('Default title');
+    await allOverridesUpdate;
+    for (const element of front.state.elements) {
+        assert.equal(element.text, 'Custom ' + element.field, 'all manually edited text fields survive metadata refresh');
+    }
+    front.state.elements = [linkedTitle];
     const staleUpdate = front.actions.applyCoverTextFromDialog();
     front.reset();
     front.state.elements = [{ id: 'title', type: 'text', text: 'New session' }];

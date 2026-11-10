@@ -2644,6 +2644,41 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         }
     }
 
+    async function selectPublicationVariant(radio) {
+        const templateName = radio.getAttribute('data-template-name') || '';
+        const entryFile = radio.getAttribute('data-entry-file') || '';
+        const fullEntryPath = radio.getAttribute('data-full-entry-path') || '';
+        const yamlFile = radio.getAttribute('data-yaml-file') || '';
+        const row = radio.closest('tr[data-pub-name]');
+        if (!templateName || !entryFile || !row) {
+            throw new Error('The publication variant is missing its template or entry file.');
+        }
+
+        radio.checked = true;
+        const selectedPath = fullEntryPath || `${templateName}/${entryFile}`;
+        row.setAttribute('data-selected-md-file', selectedPath);
+        row.setAttribute('data-selected-publication-id', radio.value || '');
+        row.setAttribute('data-pub-kind', radio.dataset.pubKind || 'publication');
+        row.setAttribute('data-selected-yaml-file', yamlFile ? `${templateName}/${yamlFile}` : '');
+
+        await refreshPublicationAvailableFormats(row, fields.assn_ID.value);
+        if (row.dataset.selectedMdFile !== selectedPath) {
+            throw new Error('The selected publication changed while loading its properties. Please try again.');
+        }
+
+        const fmt = row.querySelector('.publish-format-select')?.value || 'html';
+        savePublicationSelection(templateName, selectedPath, fmt);
+
+        const yamlContainer = document.getElementById('yamlEditorControlsContainer');
+        const currentPub = yamlContainer ? yamlContainer.dataset.currentPubName : '';
+        if (yamlContainer && yamlContainer.classList.contains('yaml-form-visible') && currentPub === templateName) {
+            const assn_ID = fields?.assn_ID?.value || '';
+            if (assn_ID) {
+                await loadYamlPropertiesToForm(assn_ID, templateName, selectedPath);
+            }
+        }
+    }
+
     function bindPublicationVariantSelectionHandlers() {
         const table = document.getElementById('publish_publications_table');
         if (!table || table.dataset.variantHandlersBound === '1') return;
@@ -2651,43 +2686,11 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         table.addEventListener('change', async (e) => {
             const radio = e.target.closest('.publish-variant-radio');
             if (!radio) return;
-
-            const templateName = radio.getAttribute('data-template-name') || '';
-            const entryFile = radio.getAttribute('data-entry-file') || '';
-            const fullEntryPath = radio.getAttribute('data-full-entry-path') || '';
-            const yamlFile = radio.getAttribute('data-yaml-file') || '';
-            const row = radio.closest('tr[data-pub-name]');
-            if (!templateName || !entryFile || !row) return;
-
-            const selectedPath = fullEntryPath || `${templateName}/${entryFile}`;
-            row.setAttribute('data-selected-md-file', selectedPath);
-            row.setAttribute('data-selected-publication-id', radio.value || '');
-            row.setAttribute('data-pub-kind', radio.dataset.pubKind || 'publication');
-            if (yamlFile) {
-                row.setAttribute('data-selected-yaml-file', `${templateName}/${yamlFile}`);
-            }
-
             try {
-                await refreshPublicationAvailableFormats(row, fields.assn_ID.value);
+                await selectPublicationVariant(radio);
             } catch (error) {
-                console.error('Could not load available publication formats:', error);
+                console.error('Could not select publication variant:', error);
                 showAlert('Publication formats', error.message);
-                return;
-            }
-            if (row.dataset.selectedMdFile !== selectedPath) return;
-
-            // Persist selection for this mode/template.
-            const fmt = row.querySelector('.publish-format-select')?.value || 'html';
-            savePublicationSelection(templateName, selectedPath, fmt);
-
-            // If YAML panel is visible for this template, reload YAML for the newly selected variant.
-            const yamlContainer = document.getElementById('yamlEditorControlsContainer');
-            const currentPub = yamlContainer ? yamlContainer.dataset.currentPubName : '';
-            if (yamlContainer && yamlContainer.classList.contains('yaml-form-visible') && currentPub === templateName) {
-                const assn_ID = fields?.assn_ID?.value || '';
-                if (assn_ID) {
-                    await loadYamlPropertiesToForm(assn_ID, templateName, selectedPath);
-                }
             }
         });
 
@@ -4718,10 +4721,21 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                     }
 
                     if (genResult.success) {
-                        if (typeof genResult.processedContent !== 'string' || genResult.processedContent.trim() === '') {
+                        if (typeof genResult.processedContent !== 'string') {
                             throw new Error('Template generation did not produce publishable content.');
                         }
-                        if (!assemblyCache.cacheHit) {
+                        const emptyBody = genResult.processedContent.trim() === '';
+                        if (emptyBody) {
+                            const coverSettings = ['pdf', 'html'].includes(selectedPublication.format)
+                                ? await loadYamlData(assn_ID, templateName, selectedPublication.markdownFile, true)
+                                : null;
+                            if (!coverSettings || coverSettings.cover_enabled === false ||
+                                !(coverSettings.cover_output_svg || coverSettings.cover_template)) {
+                                throw new Error('Template generation did not produce publishable content. For a cover-only publication, select PDF or HTML, enable the cover in Publication Properties, and save it in Cover Builder.');
+                            }
+                        }
+                        // Cover-only publications have no assembled body to cache; the converter validates the saved artwork.
+                        if (!assemblyCache.cacheHit && !emptyBody) {
                             await requestPublicationAssemblyCache(
                                 selectedPublication.markdownFile, legalOptimizationEnabledForGeneration,
                                 assemblyCache, genResult.processedContent
@@ -9862,7 +9876,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         console.log("Publish tab activated. Loading publications.");
         const errMsgEl = document.getElementById('publish_pubGenErrMsg');
         if (typeof fields !== 'undefined' && fields.assn_ID && fields.assn_ID.value) {
-            loadPublicationsForPublishing().then(() => {
+            return loadPublicationsForPublishing().then(() => {
                 // Initialize tooltips after publications are loaded
                 initializeFormTooltips();
 
@@ -10180,6 +10194,19 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         observer.observe(parent, { childList: true });
     }
 
+    async function resolvePublicationAiEnhancementAllowed(yamlData, selectedMdFile) {
+        if (yamlData.allow_ai_enhancement !== undefined && yamlData.allow_ai_enhancement !== null) {
+            if (typeof yamlData.allow_ai_enhancement !== 'boolean') {
+                throw new Error('Allow AI Enhancement must be checked or unchecked.');
+            }
+            return yamlData.allow_ai_enhancement;
+        }
+        if (yamlData.cover_enabled === false || !(yamlData.cover_output_svg || yamlData.cover_template)) return true;
+        const content = await loadTemplateContent(selectedMdFile);
+        if (typeof content !== 'string') throw new Error('Cannot read publication content to determine the AI enhancement default.');
+        return yamlData.customized === false || !markdownBodyIsEmpty(content);
+    }
+
     async function openPublicationInfoModal(templateName, rootMdFile) {
         console.log(`📝 Opening publication info modal for: ${templateName}/${rootMdFile}`);
 
@@ -10191,25 +10218,32 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         const templateRow = document.querySelector(`tr[data-pub-name="${templateName}"]`);
         if (!templateRow) {
             console.error('Template row not found:', templateName);
-            return;
+            alert('Publication not found in Publish. Refresh the publication list and try again.');
+            return false;
         }
 
-        const formatSelect = templateRow.querySelector('.publish-format-select');
-        const selectedFormat = formatSelect ? formatSelect.value : 'html';
         const selectedMdFile = `${templateName}/${rootMdFile}`;
-
-        // Save the current selection for reference
-        savePublicationSelection(templateName, selectedMdFile, selectedFormat);
-
         // Get association ID for form loading
         const assn_ID = fields.assn_ID.value;
 
         try {
+            const variant = Array.from(templateRow.querySelectorAll('.publish-variant-radio'))
+                .find(radio => radio.dataset.fullEntryPath === selectedMdFile);
+            if (variant) {
+                await selectPublicationVariant(variant);
+            } else {
+                templateRow.dataset.selectedMdFile = selectedMdFile;
+            }
+            const formatSelect = templateRow.querySelector('.publish-format-select');
+            const selectedFormat = formatSelect ? formatSelect.value : 'html';
+            savePublicationSelection(templateName, selectedMdFile, selectedFormat);
+
             publicationCoverEditor.reset();
             publicationCoverBackEditor.dispose();
 
             // Load existing YAML data for this template
             let yamlData = await loadYamlData(assn_ID, templateName, selectedMdFile);
+            yamlData.allow_ai_enhancement = await resolvePublicationAiEnhancementAllowed(yamlData, selectedMdFile);
             yamlData = await ensurePublicationPropertiesAuthorDefaults(yamlData);
 
             // Store extracted fields for form population
@@ -10271,6 +10305,14 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 // Prevent Enter/Return from closing the modal; users must click Save explicitly
                 const dlgEl = document.getElementById('modal_dialog');
                 if (dlgEl) {
+                    const header = dlgEl.querySelector('.modal-header');
+                    const returnButton = document.createElement('button');
+                    returnButton.type = 'button';
+                    returnButton.className = 'btn btn-link';
+                    returnButton.textContent = '\u2190 Return';
+                    returnButton.title = 'Return without saving Publication Properties';
+                    returnButton.addEventListener('click', event => closeDialog(event));
+                    header.insertBefore(returnButton, header.firstChild);
                     publicationCoverEditor.bind(dlgEl);
                     pruneCoverBacksWhenDialogCloses(dlgEl, assn_ID, selectedMdFile);
                     publicationCoverEditor.listen(dlgEl, 'keydown', (evt) => {
@@ -10336,13 +10378,16 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 }, 100);
 
                 console.log(`✅ Publication properties modal opened for template: ${templateName}`);
+                return true;
             } else {
                 console.error('showDialog function not available');
                 alert('Dialog system not available. Please try again.');
+                return false;
             }
         } catch (error) {
             console.error('Error opening publication properties modal:', error);
             alert(`Error opening publication form: ${error.message}`);
+            return false;
         }
     }
 
@@ -10430,6 +10475,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             // Deep clone to avoid modifying the original
             const yamlData = JSON.parse(JSON.stringify(fullYamlObjectForModal));
             yamlData.customized = getCheckboxValue('modal_customized');
+            yamlData.allow_ai_enhancement = getCheckboxValue('modal_allowAiEnhancement');
             const formatControls = document.querySelectorAll('[data-publication-available-format]');
             if (formatControls.length && yamlData.customized === false) {
                 yamlData.available_formats = getPublicationAvailableFormats({
@@ -11184,6 +11230,14 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 </div>
                 
                 <hr style="margin: 20px 0;">
+                <div style="margin-bottom:8px;">
+                    <label for="modal_allowAiEnhancement" style="font-size:0.85em; font-weight:600;"
+                           data-toggle="tooltip" data-placement="top"
+                           title="For documents containing jurisdiction-, CC&amp;Rs- and/or Bylaws-sensitive material, check this box so it can be customized for compliance with such requirements.">
+                        <input type="checkbox" id="modal_allowAiEnhancement">
+                        Allow AI Enhancement
+                    </label>
+                </div>
                 <label for="modal_customized" style="font-size:0.85em; font-weight:600;"
                        data-toggle="tooltip" data-placement="top"
                        title="Normally checked, this enables full customization of the publication. Unchecked means the unmodified document is already available for download. This may be appropriate for simple documents already usable universally.">
@@ -11606,7 +11660,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                                         <div style="display:flex; gap:6px; flex-wrap:wrap;"></div>
                                         <div>
                                             <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
-                                                <label for="coverInputText" style="font-weight:600; margin:0;">Text (read-only for defaults)</label>
+                                                <label for="coverInputText" style="font-weight:600; margin:0;">Text (edits override cover text only)</label>
                                                 <div style="display:flex; align-items:center; gap:8px;">
                                                     <div id="coverTextCase" role="group" aria-label="Text case" style="display:flex; gap:2px;">
                                                         <button type="button" class="btn btn-light btn-sm" data-text-case="capital" aria-pressed="false" style="padding:0 6px; font-weight:600; font-size:0.8em; line-height:1.6;" title="Capital Case: capitalize the first letter of each word (click again to turn off)" aria-label="Capital Case: capitalize the first letter of each word (click again to turn off)" onclick="HOACoverEditor.forElement(this).actions.setCoverTextCase('capital')">Aa</button>
@@ -12070,6 +12124,9 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         console.log('🔧 Initializing publication properties form with data:', yamlData);
 
         if (!yamlData) return;
+
+        const allowAiEnhancement = document.getElementById('modal_allowAiEnhancement');
+        if (allowAiEnhancement) allowAiEnhancement.checked = yamlData.allow_ai_enhancement !== false;
 
         const customized = document.getElementById('modal_customized');
         if (customized) {
@@ -15107,7 +15164,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             console.error('Compose cover failed:', err);
             showAlert && showAlert({
                 title: 'Cover Builder',
-                message: `Compose failed: ${err.message}`,
+                message: /^Compose failed:/i.test(err.message) ? err.message : `Compose failed: ${err.message}`,
                 type: 'danger'
             });
         } finally {
@@ -15901,14 +15958,16 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                         preferred_format: yamlObj.preferred_format || null,
                         available_formats: yamlObj.available_formats,
                         customized: yamlObj.customized,
+                        allow_ai_enhancement: yamlObj.allow_ai_enhancement,
                         sectionHdgStyle: getYamlValue(yamlObj, selectedFormatKey, 'sectionator.section_hdg_style', 'normal'),
-                        cover_template: yamlObj.cover_template || null,
+                        cover_template: yamlObj.cover_template || yamlObj.cover?.template || null,
+                        cover_enabled: yamlObj.cover_enabled,
                         cover_output_svg: (yamlObj.cover && yamlObj.cover.output_svg) || null,
                         cover_output_png: null
                     };
 
                     // Surface cover template in the extracted subset for easier reuse
-                    extractedData.cover_template = yamlObj.cover_template || null;
+                    extractedData.cover_template = yamlObj.cover_template || yamlObj.cover?.template || null;
 
                     // 🎯 SMART DEFAULTS: If title is empty, suggest a default based on template name
                     console.log(`🔍 Smart defaults check: title="${extractedData.title}", publicationName="${publicationName}"`);

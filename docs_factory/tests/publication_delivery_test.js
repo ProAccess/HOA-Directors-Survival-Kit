@@ -21,6 +21,37 @@ try {
     file_put_contents($yaml, "---\\ntitle: Guide\\ncustomized: false\\navailable_formats: [pdf, docx, html]\\n---");
     $settings = getPublicationDeliverySettings($dir, $entry);
     check($settings === ['customized' => false, 'available_formats' => ['docx', 'pdf']], 'Read saved settings; legacy HTML excluded');
+    file_put_contents($yaml, "customized: true\\ncover_enabled: true\\ncover:\\n  output_svg: cover/front.svg\\n");
+    check(!isCoverOnlyPublication($dir, $entry), 'Body content is not classified as cover-only');
+    check(getPublicationAiEnhancementAllowed($dir, $entry), 'Legacy body documents allow AI enhancement');
+    foreach (['', " \\r\\n\\t", "---\\ntitle: Insert\\n---\\n"] as $emptyBody) {
+        file_put_contents("$dir/$entry", $emptyBody);
+        check(isCoverOnlyPublication($dir, $entry), 'Empty or metadata-only entry with enabled cover is cover-only');
+        check(!getPublicationAiEnhancementAllowed($dir, $entry), 'Legacy cover-only documents default AI enhancement off');
+    }
+    foreach (["customized: false\\ncover_template: front.svg", "cover_enabled: false\\ncover_template: front.svg", "title: No cover"] as $notCoverOnly) {
+        file_put_contents($yaml, $notCoverOnly);
+        check(!isCoverOnlyPublication($dir, $entry), 'Fixed, disabled, or unconfigured cover is not cover-only');
+    }
+    file_put_contents("$dir/_publications.json", json_encode(['publications' => [
+        ['entry_file' => $entry, 'yaml_file' => 'Explicit_Cover_YAML.yaml']
+    ]]));
+    file_put_contents("$dir/Explicit_Cover_YAML.yaml", "cover_template: front.svg");
+    check(isCoverOnlyPublication($dir, $entry), 'Cover-only classification honors explicit manifest YAML mapping');
+    file_put_contents("$dir/Explicit_Cover_YAML.yaml", "cover_template: front.svg\\ncover:\\n  output_svg: ''");
+    check(isCoverOnlyPublication($dir, $entry), 'Empty output SVG does not hide a configured cover template');
+    foreach ([true, false] as $allowed) {
+        file_put_contents("$dir/Explicit_Cover_YAML.yaml", "cover_template: front.svg\\nallow_ai_enhancement: " . ($allowed ? 'true' : 'false'));
+        check(getPublicationAiEnhancementAllowed($dir, $entry) === $allowed,
+            'AI enhancement setting reloads from explicit manifest YAML');
+    }
+    file_put_contents("$dir/Explicit_Cover_YAML.yaml", "allow_ai_enhancement: 'yes'");
+    try { getPublicationAiEnhancementAllowed($dir, $entry); throw new LogicException('Invalid AI setting accepted'); }
+    catch (RuntimeException $e) { check(str_contains($e->getMessage(), 'Allow AI Enhancement'), 'Invalid AI setting reports its field'); }
+    unlink("$dir/Explicit_Cover_YAML.yaml");
+    unlink("$dir/_publications.json");
+    file_put_contents("$dir/$entry", 'Unmodified document');
+    file_put_contents($yaml, "customized: false\\navailable_formats: [pdf, docx]");
     try { validatePublicationDownloadFiles($dir, $manifest); throw new LogicException('Missing downloads accepted'); }
     catch (RuntimeException $e) { check(str_contains($e->getMessage(), 'Publish the required'), 'Missing file error explicit'); }
     file_put_contents("$dir/converted.pdf", 'PDF version one');
@@ -59,17 +90,37 @@ try {
     ob_start(); renderPublicationEntry($data, ''); $html = ob_get_clean();
     check(str_contains($html, 'Download:') && str_contains($html, 'Universal%20Guide.docx') &&
         str_contains($html, 'Universal%20Guide.pdf'), 'Fixed card links to both exact example filenames');
-    check(!str_contains($html, 'AI enhance') && !str_contains($html, 'Create &amp; Edit') &&
+    check(!str_contains($html, 'AI Enhance') && !str_contains($html, 'Create &amp; Edit') &&
         !str_contains($html, 'pub-checkbox'), 'Fixed card skips generation controls and selection');
     check(str_contains($html, "class='pub-examples'") && str_contains($html, "class='pub-examples-label'>EXAMPLE")
         && str_contains($html, 'pdf_icon.svg') && str_contains($html, "target='_blank'"),
         'Fixed card retains left-side PDF example preview alongside downloads');
     check(!str_contains($html, 'www-icon.svg'), 'Missing HTML example is not offered');
+    $data['available_formats'] = ['pdf'];
+    ob_start(); renderPublicationEntry($data, ''); $html = ob_get_clean();
+    check(str_contains($html, '>Download PDF</a>') && !str_contains($html, 'Download:')
+        && !str_contains($html, 'PDF (.pdf)'), 'PDF-only card uses a self-labeled Download PDF button');
+    check(str_contains($html, 'download href=') && str_contains($html, 'Universal%20Guide.pdf'),
+        'PDF-only button retains its direct download target');
     $data['customized'] = true;
     ob_start(); renderPublicationEntry($data, ''); $html = ob_get_clean();
-    check(str_contains($html, 'Create &amp; Edit') && str_contains($html, 'AI enhance'), 'Customized actions');
+    check(str_contains($html, 'Create &amp; Edit') && str_contains($html, 'AI Enhance'), 'Customized actions');
     check(!str_contains($html, 'pub-checkbox') && !str_contains($html, 'pub-select'), 'Customized card has no selection checkbox or column');
     check(!str_contains($html, 'Download:'), 'Customized cards do not download samples as final documents');
+    $data['cover_only'] = true;
+    ob_start(); renderPublicationEntry($data, ''); $html = ob_get_clean();
+    check(str_contains($html, "data-cover-only='true'") && str_contains($html, 'Create &amp; Customize Cover')
+        && !str_contains($html, 'AI Enhance'), 'Customized cover-only card offers cover editing without AI enhancement');
+    $data['cover_only'] = false;
+    $data['allow_ai_enhancement'] = false;
+    ob_start(); renderPublicationEntry($data, ''); $html = ob_get_clean();
+    check(!str_contains($html, 'ai-enhance-checkbox') && str_contains($html, 'Create &amp; Edit'),
+        'Author can disable AI for ordinary customized body documents');
+    $data['allow_ai_enhancement'] = true;
+    ob_start(); renderPublicationEntry($data, ''); $html = ob_get_clean();
+    check(str_contains($html, "id='aiEnhanceCreate_1' checked> AI Enhance") &&
+        strpos($html, 'ai-enhance-checkbox') < strpos($html, 'publication-create-button'),
+        'Allowed AI enhancement is checked by default before Create and Edit');
     file_put_contents("$dir/Imported Guide.PDF", 'Imported PDF');
     file_put_contents("$dir/Imported Guide.DOCX", 'Imported Word');
     file_put_contents("$dir/examples/Universal Guide.html", '<p>Existing instant preview</p>');
@@ -213,6 +264,10 @@ vm.runInContext(section(generate, '    function isCreateAiEnhanceEnabled()', '  
 assert.equal(context.isCreateAiEnhanceEnabled(), false);
 context.sel_pub_div = { querySelector: () => ({ checked: true }) };
 assert.equal(context.isCreateAiEnhanceEnabled(), true);
+context.sel_pub_div = { dataset: { coverOnly: 'true' }, querySelector: () => ({ checked: true }) };
+assert.equal(context.isCreateAiEnhanceEnabled(), false, 'cover-only creation cannot enable AI from a stale checkbox');
+context.sel_pub_div = { dataset: { allowAiEnhancement: 'false' }, querySelector: () => ({ checked: true }) };
+assert.equal(context.isCreateAiEnhanceEnabled(), false, 'author-disabled AI cannot be enabled by a stale checkbox');
 context.sel_pub_div = '';
 assert.equal(context.isCreateAiEnhanceEnabled(), false);
 context.canCreateDocument = true;

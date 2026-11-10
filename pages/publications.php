@@ -165,6 +165,8 @@ foreach ($publications as $row) {
     }
     try {
         $delivery = getPublicationDeliverySettings($template_folder_filesystem_path, $base_pub_filename);
+        $coverOnly = $delivery['customized'] && isCoverOnlyPublication($template_folder_filesystem_path, $base_pub_filename);
+        $allowAiEnhancement = getPublicationAiEnhancementAllowed($template_folder_filesystem_path, $base_pub_filename);
     } catch (Exception $e) {
         error_log("publications.php: delivery settings for {$pub_id}: " . $e->getMessage());
         continue;
@@ -203,6 +205,8 @@ foreach ($publications as $row) {
         'special_label' => $specialLabel,
         'special_description' => $specialDescription,
         'customized' => $delivery['customized'],
+        'cover_only' => $coverOnly,
+        'allow_ai_enhancement' => $allowAiEnhancement,
         'available_formats' => $delivery['available_formats'],
         'pin_order' => $row['pub_pin_order'] === null ? null : (int)$row['pub_pin_order'],
     ];
@@ -232,6 +236,8 @@ function renderPublicationEntry(array $entry, string $url_path_kit_images): void
 {
     extract($entry);
     $customized = $entry['customized'] ?? true;
+    $coverOnly = $customized && ($entry['cover_only'] ?? false);
+    $allowAiEnhancement = $entry['allow_ai_enhancement'] ?? !$coverOnly;
     $available_formats = $entry['available_formats'] ?? ['docx', 'pdf'];
     $attr = static fn($value): string => htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 
@@ -247,6 +253,8 @@ function renderPublicationEntry(array $entry, string $url_path_kit_images): void
     }
 
     echo "<div class='pub-container'
+                  data-cover-only='" . ($coverOnly ? 'true' : 'false') . "'
+                  data-allow-ai-enhancement='" . ($allowAiEnhancement ? 'true' : 'false') . "'
                   data-pub-id='" . $attr($pub_id) . "'
                   data-pub-title='" . $attr($pub_title) . "'
                   data-pub-subtitle='" . $attr($pub_subtitle) . "'
@@ -288,14 +296,18 @@ function renderPublicationEntry(array $entry, string $url_path_kit_images): void
     echo "<div class='pub-actions'>";
     if ($customized) {
         $tip = $attr('When checked, compares context topics with your CC&Rs and Bylaws and enhances customization using AI. AI output still requires review.');
-        echo "<label for='aiEnhanceCreate_$pub_id' data-toggle='tooltip' title='$tip'><input type='checkbox' class='ai-enhance-checkbox' id='aiEnhanceCreate_$pub_id' checked> AI enhance</label>";
+        if ($allowAiEnhancement) {
+            echo "<label for='aiEnhanceCreate_$pub_id' data-toggle='tooltip' title='$tip'><input type='checkbox' class='ai-enhance-checkbox' id='aiEnhanceCreate_$pub_id' checked> AI Enhance</label>";
+        }
         $disabled = empty($_SESSION['login']) ? ' disabled' : '';
-        echo "<div><button type='button' class='dialog-button button-default publication-create-button' onclick='genDoc(this.closest(\".pub-container\"))'$disabled>Create &amp; Edit</button></div>";
+        $createLabel = $coverOnly ? 'Create &amp; Customize Cover' : 'Create &amp; Edit';
+        echo "<div><button type='button' class='dialog-button button-default publication-create-button' onclick='genDoc(this.closest(\".pub-container\"))'$disabled>$createLabel</button></div>";
     } else {
-        echo "<div class='publication-downloads'>Download: ";
+        $pdfOnly = count($available_formats) === 1 && in_array('pdf', $available_formats, true);
+        echo "<div class='publication-downloads'>" . ($pdfOnly ? '' : 'Download: ');
         foreach ($available_formats as $format) {
             $file = pathinfo($base_pub_filename, PATHINFO_FILENAME) . '.' . $format;
-            $label = $format === 'docx' ? 'Word (.docx)' : 'PDF (.pdf)';
+            $label = $format === 'docx' ? 'Word (.docx)' : ($pdfOnly ? 'Download PDF' : 'PDF (.pdf)');
             if (is_file($pub_examples_folder_filesystem . $file) && filesize($pub_examples_folder_filesystem . $file) > 0) {
                 echo "<a class='btn btn-sm btn-light' download href='" . $attr($pub_examples_folder_url . rawurlencode($file)) . "'>" . $attr($label) . "</a> ";
             } else {
@@ -324,7 +336,7 @@ function renderPublicationEntry(array $entry, string $url_path_kit_images): void
     // Companion items (e.g. binder inserts) are not legal documents
     if ($kind !== 'companion') {
         echo "<div class='pub-legal'>Only an attorney specializing in HOA law can review and provide final approval for distribution and use.";
-        if ($customized) echo " A customized version of the document will be generated for the jurisdiction that optionally (using the AI Enhance checkbox) may be further optimized for association governing documents and corrected for document assembly deficiencies using artificial intelligence. But AI is subject to errors and document must not be distributed or used without such legal review.";
+        if ($customized && $allowAiEnhancement) echo " A customized version of the document will be generated for the jurisdiction that optionally (using the AI Enhance checkbox) may be further optimized for association governing documents and corrected for document assembly deficiencies using artificial intelligence. But AI is subject to errors and document must not be distributed or used without such legal review.";
         echo "</div>";
     }
     echo "</div>";

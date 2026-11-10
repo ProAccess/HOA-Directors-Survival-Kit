@@ -405,14 +405,36 @@ async function runCoverEditorInstanceTests() {
             const svgRoot = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
             svgRoot.innerHTML = front.actions.buildOverlaySvgString([left]);
             const leftText = svgRoot.querySelector('text');
+            const lineMeasure = document.createElement('canvas').getContext('2d');
+            const measuredLineWidth = (textNode, span) => {
+                lineMeasure.font = `${textNode.getAttribute('font-style')} ${textNode.getAttribute('font-weight')} ${textNode.getAttribute('font-size')}px "${textNode.getAttribute('font-family')}"`;
+                return lineMeasure.measureText(span.textContent).width;
+            };
+            const textLines = textNode => {
+                const lines = new Map();
+                textNode.querySelectorAll('tspan').forEach(span => {
+                    const y = Number(span.getAttribute('y'));
+                    if (!lines.has(y)) lines.set(y, []);
+                    lines.get(y).push(span);
+                });
+                return Array.from(lines.values());
+            };
+            const lineEdges = (textNode, spans) => ({
+                left: Number(spans[0].getAttribute('x')),
+                right: Number(spans.at(-1).getAttribute('x')) + measuredLineWidth(textNode, spans.at(-1))
+            });
             check(leftText.getAttribute('text-anchor') === 'middle' && leftText.querySelectorAll('tspan').length > 1 &&
-                Array.from(leftText.querySelectorAll('tspan')).every(span => Math.abs(Number(span.getAttribute('x')) - 144.9) < 0.01),
+                textLines(leftText).every(spans => {
+                    const edges = lineEdges(leftText, spans);
+                    return spans.every(span => span.getAttribute('text-anchor') === 'start') &&
+                        Math.abs((edges.left + edges.right) / 2 - 144.9) < 0.1;
+                }),
                 'Long values wrap into lines centered within the container');
             left.text = Array(30).fill('Governing Documents').join(' ');
             svgRoot.innerHTML = front.actions.buildOverlaySvgString([left]);
             const fitted = svgRoot.querySelector('text');
             const fittedSize = Number(fitted.getAttribute('font-size'));
-            check(fittedSize < 16 && fitted.querySelectorAll('tspan').length * fittedSize * 1.2 <= left.height &&
+            check(fittedSize < 16 && textLines(fitted).length * fittedSize * 1.2 <= left.height &&
                 fitted.getAttribute('data-font-size') === '16' && left.font.size === 16,
                 'Overlong values shrink to fit while the designed size is retained');
             left.text = subtitleInput.value;
@@ -450,9 +472,10 @@ async function runCoverEditorInstanceTests() {
             const ledSpans = Array.from(svgRoot.querySelectorAll('tspan'));
             // Auto-fit may shrink the text; leading shrinks in proportion to the designed size.
             const ledSize = Number(svgRoot.querySelector('text').getAttribute('font-size'));
-            check(ledSpans.length > 1 && Math.abs(ledSpans[1].getAttribute('y') - ledSpans[0].getAttribute('y') - 24 * ledSize / 16) < 0.01 &&
+            const ledLines = textLines(svgRoot.querySelector('text'));
+            check(ledLines.length > 1 && Math.abs(ledLines[1][0].getAttribute('y') - ledSpans[0].getAttribute('y') - 24 * ledSize / 16) < 0.01 &&
                 svgRoot.querySelector('text').getAttribute('text-anchor') === 'end' &&
-                Math.abs(Number(ledSpans[0].getAttribute('x')) - (58.1 + 100)) < 0.01,
+                Math.abs(lineEdges(svgRoot.querySelector('text'), ledLines[0]).right - (58.1 + 100)) < 0.1,
                 'Leading sets line spacing and Align positions lines within the box');
             front.actions.updateCoverElementField('leading', '');
             const breakText = 'Governing Documents\nand Guidance for Operating Redwood Acres';
@@ -463,7 +486,7 @@ async function runCoverEditorInstanceTests() {
             await front.actions.applyCoverTextFromDialog();
             check(subtitle().text === breakText, 'A typed line break survives while the wording matches the field value');
             svgRoot.innerHTML = front.actions.buildOverlaySvgString([subtitle()]);
-            check(svgRoot.querySelector('tspan').textContent === 'Governing Documents',
+            check(textLines(svgRoot.querySelector('text'))[0].map(span => span.textContent).join('') === 'GoverningDocuments',
                 'A typed line break ends the line where it was typed');
             const breakDoc = new DOMParser().parseFromString('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612.5 792.2">' +
                 front.actions.buildOverlaySvgString([subtitle()]) + '</svg>', 'image/svg+xml');
@@ -472,7 +495,17 @@ async function runCoverEditorInstanceTests() {
                 'Saved covers reload typed line breaks without turning automatic wraps into hard breaks');
             subtitleInput.value = 'A New Subtitle';
             await front.actions.applyCoverTextFromDialog();
-            check(subtitle().text === 'A New Subtitle', 'Changing the field value replaces the typed text');
+            check(subtitle().text === breakText, 'Publication field changes preserve manually overridden cover text');
+            const overriddenSubtitle = front.actions.extractOverlayElements(breakDoc, 'text-override-round-trip')[0];
+            check(overriddenSubtitle.textOverride === true, 'Saved SVG reloads the manual text override flag');
+            const beforeOverrideReload = front.state.elements;
+            front.state.elements = [overriddenSubtitle];
+            await front.actions.applyCoverTextFromDialog();
+            check(front.state.elements[0].text === breakText, 'Reloaded override survives publication metadata refresh');
+            front.state.elements = beforeOverrideReload;
+            subtitle().textOverride = false;
+            await front.actions.applyCoverTextFromDialog();
+            check(subtitle().text === 'A New Subtitle', 'Unedited linked text continues following publication fields');
             subtitleInput.value = 'the HOA board\u2019s guide to well-run meetings';
             await front.actions.applyCoverTextFromDialog();
             const caseButtons = front.element('coverTextCase');

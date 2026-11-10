@@ -6399,7 +6399,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             }
 
             if (activity === 'publish' && typeof onPublishTabActivated === 'function') {
-                onPublishTabActivated();
+                await onPublishTabActivated();
             }
             if (activity === 'create' && typeof loadPublications === 'function') {
                 await loadPublications();

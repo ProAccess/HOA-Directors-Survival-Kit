@@ -22,6 +22,8 @@ let generationCalls = 0;
 let validationCalls = 0;
 let failGeneration = false;
 let failCache = false;
+let coverSettings = {};
+let failConversion = false;
 let clock = 0;
 const rendered = [];
 const context = vm.createContext({
@@ -55,6 +57,11 @@ const context = vm.createContext({
     updatePackagePublishButtonState: async () => {},
     saveYamlChanges: async () => ({ success: true }),
     loadTemplateContent: async () => 'Source',
+    loadYamlData: async (assnId, name, markdownFile, requireSuccess) => {
+        assert.equal(requireSuccess, true, 'cover-only metadata must load successfully');
+        assert.equal(markdownFile, 'Test/variant.md');
+        return coverSettings;
+    },
     extractTemplateFolderPath: () => '/Test',
     resetIncludedFiles() {},
     genDoc2: async () => {
@@ -70,6 +77,7 @@ const context = vm.createContext({
         return { isValid: true, errors: [], processedContent: 'Validated source' };
     },
     convertProcessedTemplate: async (content, publication) => {
+        if (failConversion) return { success: false, message: 'Saved cover could not be loaded' };
         rendered.push({ content, format: publication.format, entry: publication.markdownFile });
         return { success: true, outputFile: publication.name + '.' + publication.format };
     },
@@ -148,7 +156,33 @@ async function run() {
     const generateNormally = context.genDoc2;
     context.genDoc2 = async () => ({ success: true, processedContent: '' });
     await assert.rejects(context.pubDoc('Test', 'variant.md', 'pdf', null, 'Test', false), /did not produce publishable content/);
+    await assert.rejects(context.pubDoc('Test', 'variant.md', 'html', null, 'Test', false), /did not produce publishable content/);
     assert.equal(JSON.stringify(Array.from(records)), recordsBeforeFailure, 'empty success results cannot enter cache');
+    coverSettings = { cover_enabled: true, cover_output_svg: 'cover/front.svg' };
+    const rendersBeforeCover = rendered.length;
+    await context.pubDoc('Test', 'variant.md', 'pdf', null, 'Test', false);
+    assert.equal(rendered.length, rendersBeforeCover + 1, 'cover-only PDF reaches conversion');
+    assert.equal(rendered.at(-1).content, '', 'empty body is preserved without placeholder content');
+    assert.equal(JSON.stringify(Array.from(records)), recordsBeforeFailure, 'cover-only body is not stored in assembly cache');
+    await context.pubDoc('Test', 'variant.md', 'html', null, 'Test', false);
+    assert.equal(rendered.length, rendersBeforeCover + 2, 'cover-only HTML reaches conversion');
+    assert.equal(rendered.at(-1).content, '', 'HTML preserves the empty body for cover injection');
+    assert.equal(JSON.stringify(Array.from(records)), recordsBeforeFailure, 'cover-only HTML is not stored in assembly cache');
+    coverSettings.cover_enabled = false;
+    await assert.rejects(context.pubDoc('Test', 'variant.md', 'pdf', null, 'Test', false), /enable the cover/);
+    await assert.rejects(context.pubDoc('Test', 'variant.md', 'html', null, 'Test', false), /enable the cover/);
+    coverSettings.cover_enabled = true;
+    await assert.rejects(context.pubDoc('Test', 'variant.md', 'docx', null, 'Test', false), /select PDF/);
+    coverSettings = { cover_template: 'cover/front.svg' };
+    await context.pubDoc('Test', 'variant.md', 'pdf', null, 'Test', false);
+    assert.equal(rendered.at(-1).content, '', 'legacy cover metadata retains cover-only behavior');
+    failConversion = true;
+    await assert.rejects(context.pubDoc('Test', 'variant.md', 'pdf', null, 'Test', false), /Saved cover could not be loaded/);
+    await assert.rejects(context.pubDoc('Test', 'variant.md', 'html', null, 'Test', false), /Saved cover could not be loaded/);
+    failConversion = false;
+    context.genDoc2 = async () => ({ success: true });
+    await assert.rejects(context.pubDoc('Test', 'variant.md', 'pdf', null, 'Test', false), /did not produce publishable content/);
+    await assert.rejects(context.pubDoc('Test', 'variant.md', 'html', null, 'Test', false), /did not produce publishable content/);
     context.genDoc2 = generateNormally;
     failCache = true;
     await assert.rejects(context.pubDoc('Test', 'variant.md', 'pdf', null, 'Test', false), /Cache unavailable/);

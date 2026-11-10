@@ -721,6 +721,7 @@
                         container,
                         field: coverFieldKey(node.getAttribute('data-name') || idRaw),
                         text: textContent,
+                        textOverride: node.getAttribute('data-text-override') === '1',
                         z: zVal,
                         locked,
                         visible
@@ -1038,7 +1039,7 @@
             groupUpdates.forEach(({ el, svg }) => { el.resolvedGroupSvg = svg; });
 
             publicationCoverEditor.state.elements.forEach(el => {
-                if (el?.type !== 'text') return;
+                if (el?.type !== 'text' || el.textOverride) return;
                 const key = el.field || coverFieldKey(el.displayId || el.id);
                 const mapped = map[key];
                 if (mapped) {
@@ -3062,6 +3063,7 @@
                     if (rng && rng.value != op) rng.value = op;
                 } else if (field === 'text') {
                     el.text = value;
+                    el.textOverride = true;
                 } else if (field === 'align') {
                     el.align = ['center', 'right'].includes(value) ? value : 'left';
                 } else if (field === 'leading') {
@@ -5076,6 +5078,7 @@
             if (transforms.length) attrs.transform = transforms.join(' ');
             // The typed text, so manual line breaks reload without turning automatic wraps into hard breaks.
             attrs['data-text'] = (el.text || '').toString();
+            if (el.textOverride) attrs['data-text-override'] = '1';
             if (el.container) {
                 attrs['data-container-x'] = el.container.x;
                 attrs['data-container-y'] = el.container.y;
@@ -5085,15 +5088,20 @@
             Object.entries(attrs).forEach(([name, value]) => text.setAttribute(name, value));
             writeCoverColorMetadata(text, el);
             // librsvg's PDF output squeezes the letters of horizontally scaled text but not the spacing between
-            // them, so such text runs far too long in published PDFs. Placing each letter separately avoids it.
-            const placeEachLetter = glyphScaleX !== 1 || designSpacing !== 0;
+            // them. Its font-run widths also differ from the browser during page resizing; explicit letter
+            // positions preserve centered/right alignment as well as tracked and horizontally scaled text.
+            const placeEachLetter = glyphScaleX !== 1 || designSpacing !== 0 || align !== 'left';
             if (placeEachLetter) ctx.font = `${fst} ${fw} ${fs}px ${fam}`;
             lines.forEach((line, index) => {
                 // Element coordinates are the text-box origin, not the first baseline.
                 const baseline = y + fs + index * lineHeightAt(fs);
                 if (!placeEachLetter) {
                     const span = doc.createElementNS(svgNS, 'tspan');
-                    span.setAttribute('x', anchorX);
+                    // Resolve alignment before export: librsvg can offset centered/ended text chunks incorrectly.
+                    const lineWidth = measureAt(line, fs);
+                    span.setAttribute('x', align === 'center' ? anchorX - lineWidth / 2 :
+                        align === 'right' ? anchorX - lineWidth : anchorX);
+                    span.setAttribute('text-anchor', 'start');
                     span.setAttribute('y', baseline);
                     span.textContent = line;
                     text.appendChild(span);

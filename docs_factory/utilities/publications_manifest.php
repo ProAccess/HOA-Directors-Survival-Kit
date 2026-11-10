@@ -260,11 +260,7 @@ function getPrimaryPublicationFromManifest(array $manifest): ?array
     return $publications[$primaryId] ?? null;
 }
 
-/**
- * Require a distributable manifest and all of its publication entry/YAML files.
- * Used before packaging and before replacing an existing catalog template.
- */
-function getPublicationDeliverySettings(string $templatePath, string $entryFile): array
+function readPublicationDeliveryYaml(string $templatePath, string $entryFile): ?array
 {
     require_once __DIR__ . '/../../vendor/autoload.php';
     $yamlFile = derivePublicationYamlFilename($entryFile);
@@ -279,11 +275,35 @@ function getPublicationDeliverySettings(string $templatePath, string $entryFile)
         throw new RuntimeException('Invalid publication YAML filename in manifest.');
     }
     $yamlPath = rtrim($templatePath, '/') . '/' . $yamlFile;
-    if (!is_file($yamlPath)) return ['customized' => true, 'available_formats' => ['docx', 'pdf']];
+    if (!is_file($yamlPath)) return null;
     $content = file_get_contents($yamlPath);
     if ($content === false) throw new RuntimeException('Cannot read publication delivery settings.');
     $yaml = \Symfony\Component\Yaml\Yaml::parse(trim(preg_replace('/^---\s*\R|\R---\s*$/', '', trim($content))));
     if (!is_array($yaml)) throw new RuntimeException('Publication YAML must contain properties.');
+    return $yaml;
+}
+
+function markdown_body_is_empty(string $content): bool
+{
+    $body = preg_replace('/\A(?:\xEF\xBB\xBF)?---[ \t]*\r?\n.*?\r?\n(?:---|\.\.\.)[ \t]*(?:\r?\n|\z)/s', '', $content, 1);
+    return trim($body) === '';
+}
+
+function isCoverOnlyPublication(string $templatePath, string $entryFile): bool
+{
+    $content = file_get_contents(rtrim($templatePath, '/') . '/' . $entryFile);
+    if ($content === false) throw new RuntimeException('Cannot read publication entry file.');
+    if (!markdown_body_is_empty($content)) return false;
+    $yaml = readPublicationDeliveryYaml($templatePath, $entryFile);
+    return $yaml !== null && ($yaml['customized'] ?? true) !== false
+        && ($yaml['cover_enabled'] ?? true) !== false
+        && (!empty($yaml['cover']['output_svg']) || !empty($yaml['cover_template']) || !empty($yaml['cover']['template']));
+}
+
+function getPublicationDeliverySettings(string $templatePath, string $entryFile): array
+{
+    $yaml = readPublicationDeliveryYaml($templatePath, $entryFile);
+    if ($yaml === null) return ['customized' => true, 'available_formats' => ['docx', 'pdf']];
     $customized = $yaml['customized'] ?? true;
     $formats = $yaml['available_formats'] ?? ['docx', 'pdf'];
     if (!is_bool($customized) || !is_array($formats) ||
@@ -293,6 +313,18 @@ function getPublicationDeliverySettings(string $templatePath, string $entryFile)
     $formats = array_values(array_intersect(['docx', 'pdf'], $formats));
     if (!$formats) throw new RuntimeException('Select at least one download format: Word or PDF.');
     return ['customized' => $customized, 'available_formats' => $formats];
+}
+
+function getPublicationAiEnhancementAllowed(string $templatePath, string $entryFile): bool
+{
+    $yaml = readPublicationDeliveryYaml($templatePath, $entryFile);
+    if (isset($yaml['allow_ai_enhancement'])) {
+        if (!is_bool($yaml['allow_ai_enhancement'])) {
+            throw new RuntimeException('Allow AI Enhancement must be checked or unchecked.');
+        }
+        return $yaml['allow_ai_enhancement'];
+    }
+    return !isCoverOnlyPublication($templatePath, $entryFile);
 }
 
 function validatePublicationDownloadFiles(string $templatePath, array $manifest): void

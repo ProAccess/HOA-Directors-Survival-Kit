@@ -22,6 +22,8 @@
     var genErrNum = 0; // Error number for document evaluation error messages
 
     function isCreateAiEnhanceEnabled() {
+        if (sel_pub_div?.dataset?.allowAiEnhancement === 'false' ||
+            (sel_pub_div?.dataset?.allowAiEnhancement === undefined && sel_pub_div?.dataset?.coverOnly === 'true')) return false;
         return !!sel_pub_div?.querySelector?.('.ai-enhance-checkbox')?.checked;
     }
 
@@ -431,7 +433,7 @@
 
         // Debug-only generation status window. In normal mode we keep all
         // processing in-page and skip this popup entirely.
-        const showGenerationWindow = (window?.HOA_CONFIG?.debug === true);
+        const showGenerationWindow = (window?.HOA_CONFIG?.debug === true) && sel_pub_div?.dataset?.coverOnly !== 'true';
         let newDocWindow = null;
 
         if (showGenerationWindow) {
@@ -888,6 +890,25 @@
         });
     }
 
+    function markdownBodyIsEmpty(content) {
+        return content.replace(/^(?:\uFEFF)?---[ \t]*\r?\n[\s\S]*?\r?\n(?:---|\.\.\.)[ \t]*(?:\r?\n|$)/, '').trim() === '';
+    }
+
+    async function handoffCoverOnlyPublication(folderName, entryFile) {
+        showEditorHandoffOverlay('Opening Publication Properties to customize your cover...');
+        try {
+            invalidateTemplateCache();
+            await activateCollapsible('publish');
+            const opened = await openPublicationInfoModal(folderName, entryFile);
+            if (!opened) {
+                throw new Error('The cover was copied, but Publication Properties could not be opened. Open Publish and choose Enter Publication Info for this document.');
+            }
+            await afterNextPaint();
+        } finally {
+            hideEditorHandoffOverlay();
+        }
+    }
+
     // Generate document
     async function genDoc1(sel_pub_folder_param, sel_pub_filename_param, newDocWindow_param) { // Use distinct parameter names
         if (newDocWindow_param && newDocWindow_param.closed) {
@@ -1141,19 +1162,22 @@
             // Fetch template file from USER'S copied directory
             const templateUrl = encodeURI(userTemplatePath + sel_pub_filename_param);
 
-            tryFetchTemplate(templateUrl, null)
+            await tryFetchTemplate(templateUrl, null)
                 .then(response => {
                     if (newDocWindow_param && newDocWindow_param.closed) throw new Error("Document window closed");
                     if (!response.ok) throw new Error(`HTTP error! status: ${response.status} for ${templateUrl}`);
                     return response.text();
                 })
-                .then(data => {
+                .then(async data => {
                     if (newDocWindow_param && newDocWindow_param.closed) throw new Error("Document window closed");
 
-                    if (data.length > 0) {
+                    if (pubContainer?.dataset.coverOnly === 'true' && markdownBodyIsEmpty(data)) {
+                        await handoffCoverOnlyPublication(templateFolderName, sel_pub_filename_param);
+                        clearProcessingState();
+                    } else if (data.length > 0) {
                         // Pass the USER'S template folder path (where files were copied)
                         // This ensures include() statements resolve from the user's directory
-                        genDoc2(userTemplatePath, data, newDocWindow_param);
+                        await genDoc2(userTemplatePath, data, newDocWindow_param);
                     } else {
                         throw new Error("Template file is empty: " + sel_pub_filename_param);
                     }
