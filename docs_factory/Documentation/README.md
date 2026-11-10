@@ -128,6 +128,11 @@ Illustrator exports no leading value; for Illustrator text (no `data-width`) wit
 two or more lines, leading is read from the baseline spacing of the first two
 lines, scaled by the text transform. One-line placeholders keep automatic
 leading (`null`).
+Illustrator may encode visual alignment as positioned text rather than an
+explicit anchor. Container-based alignment is inferred and can depend on font
+measurements, so authors should open each exported SVG in Cover Builder, verify
+each editable field's alignment, leading and other text settings, and save and
+reopen the corrected design as a reusable template before distributing it.
 Text rendering, wrapping, Align, Leading, and shrink-to-fit share one path,
 `createCoverTextSvgElement()`. Saved SVGs record the box, alignment,
 designed font size, leading, container bounds, and typed text (`data-text`) as
@@ -541,6 +546,14 @@ other guide — without renaming anything.
   For cover-only publications (such as binder inserts), leave the Markdown body empty and enable a saved cover in Publication Properties. PDF publishing uses that cover as the complete PDF, without rendering a blank body page. HTML publishing uses the normal HTML renderer and inserts the saved cover, including embedded SVG fonts. Author Test Publish accepts an empty generated body for PDF or HTML when a cover is enabled and configured; it skips the body assembly cache and lets the converter validate the saved artwork. Other empty generation results remain errors. YAML front matter and whitespace do not count as body content. A missing or unreadable cover produces an explicit error instead of reusing an old publication. Cover backs still require PDF. Documents with body content retain the normal rendering and cover-prepending workflow. Run `php docs_factory/tests/vector_cover_test.php` to validate cover-only output alongside the other vector-cover publishing checks, and `node docs_factory/tests/publication_preparation_cache_test.js` for Test Publish routing.
 
   Create Documents identifies customized cover-only entries from their empty Markdown body and enabled cover settings,   honoring the manifest's YAML mapping. These cards default to no AI enhancement and offer Create & Customize Cover. Creation copies the template, prepares the Publish table behind a loading screen, and opens Publication Properties directly; it does not send an empty document through the body editor or AI pipeline. Save closes back to Publish; the upper-left Return button and Cancel close without saving Publication Properties. Other customized documents retain Create & Edit. Run `node docs_factory/tests/cover_only_creation_test.js` and `node docs_factory/tests/publication_delivery_test.js` for classification, navigation ordering, and failure recovery.
+
+  In normal mode, Publication Properties displays only the customization section, starting at Date, regardless of the saved Customized setting. Catalog details, publication identity/author fields, AI permission, delivery settings, and download management remain hidden. Their values remain available to Cover Builder, but a normal-mode save preserves the original hidden metadata and delivery permissions. Author-mode visibility and editing are unchanged.
+
+  For normal-mode cover-only publications, the format note, table-of-contents/index controls, and section-numbering controls are hidden as a group. Date and Cover Builder remain available. Detection reads the selected Markdown body and enabled cover settings independently of AI permission; author mode and documents with body content retain these controls. Hidden controls remain initialized so their saved settings are retained. Run `node docs_factory/tests/publication_cover_only_properties_test.js` for detection regressions.
+
+  Opening Publication Properties marks that publication's entire Publish table section with the current mode's lightest theme color (`$color_lightest_norm` or `$color_lightest_dev`), independent of the publication accent. Opening another publication clears the previous highlight. Companion titles no longer have a separate colored band in Publish. Run `node docs_factory/tests/publication_row_highlight_test.js` for selection and theme wiring checks.
+
+  Special Author Overrides is visible only in author mode, for both body and cover-only publications. Normal-mode saves preserve the existing override configuration unchanged.
 
   Publication Properties includes Allow AI Enhancement above Customized. It saves the boolean `allow_ai_enhancement` in the publication's YAML. When enabled for a customized publication, Create Documents shows AI Enhance checked by default before its creation button; users can uncheck it for that run. When disabled, the checkbox and AI-specific catalog guidance are omitted. Existing templates without this property retain AI enhancement for body documents and default it off for enabled cover-only publications. Fixed downloads never show AI enhancement. Run `node docs_factory/tests/publication_ai_enhancement_test.js` and `node docs_factory/tests/publication_delivery_test.js` to validate settings, legacy defaults, and catalog behavior.
 

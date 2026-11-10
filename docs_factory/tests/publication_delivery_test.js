@@ -238,6 +238,7 @@ const checkbox = { checked: true, setAttribute(key, value) { this[key] = value; 
 const panel = { hidden: false };
 const downloads = { hidden: true };
 const context = vm.createContext({
+    getCurrentModeForStorage: () => 'author',
     document: { getElementById: id => id === 'modal_customized' ? checkbox :
         id === 'modal_availableDownloads' ? downloads : panel }
 });
@@ -250,6 +251,11 @@ for (const value of [undefined, true, false]) {
     assert.equal(panel.hidden, value === false);
     assert.equal(downloads.hidden, value !== false);
 }
+context.getCurrentModeForStorage = () => 'normal';
+context.yamlData = { customized: false };
+vm.runInContext(`{ ${initialization} }`, context);
+assert.equal(panel.hidden, false, 'normal mode always exposes customization controls');
+context.getCurrentModeForStorage = () => 'author';
 const toggle = publish.match(/onchange="(document\.getElementById\('modal_customizationSettings'\)[^"]+)"/)[1];
 for (const checked of [true, false]) {
     checkbox.checked = checked;

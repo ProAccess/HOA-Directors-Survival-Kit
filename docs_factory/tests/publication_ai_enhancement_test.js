@@ -41,7 +41,8 @@ async function run() {
     const input = {};
     context.document = { getElementById: () => input };
     const initialization = section(publish, "        const allowAiEnhancement = document.getElementById('modal_allowAiEnhancement');", "        const customized = document.getElementById('modal_customized');");
-    const save = section(publish, "            yamlData.allow_ai_enhancement = getCheckboxValue('modal_allowAiEnhancement');", '            const formatControls =');
+    const save = "yamlData.allow_ai_enhancement = getCheckboxValue('modal_allowAiEnhancement');";
+    assert.ok(publish.includes(save));
     for (const allowed of [true, false]) {
         context.yamlData = { allow_ai_enhancement: allowed };
         vm.runInContext(`{${initialization}}`, context);

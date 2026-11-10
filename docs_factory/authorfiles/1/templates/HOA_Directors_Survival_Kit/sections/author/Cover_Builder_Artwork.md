@@ -2,9 +2,9 @@
 
 The Cover section of Publication Properties includes the **Cover Builder**, an editor that turns an SVG design into a cover that fills itself in from the publication's Title, Subtitle, Date, and Byline. A well-prepared design adapts to every association's profile without anyone touching the artwork again.
 
-This section explains how to prepare that artwork. The rules are few, and they fit naturally into a vector design app. Most authors find it easiest to compose the cover in **Adobe Illustrator** (or a similar app), follow the layer and naming rules below, and export to SVG.
+This section explains how to prepare that artwork. **Adobe Illustrator** (or a similar vector design app) is a great place to compose the design and follow the layer and naming rules below. However, Illustrator may not include required text formatting information in its SVG exports. Therefore, after exporting to SVG, open the design SVG file in the Cover Builder, check each editable text field and adjust its attributes like alignment, leading, etc., and save it as a template before distributing it.
 
-### Saving Your Design
+Saving Your Design
 
 Each front or back design has two independent save destinations. **Save** saves the cover for this publication and updates its cover PDF. **Save as Template** saves reusable artwork to My Templates; it does not update the publication's cover PDF.
 
@@ -58,23 +58,23 @@ The Cover Builder identifies items by the names you give them in Illustrator's L
 
 These names have special meanings:
 
-| Name | Meaning |
-|---|---|
-| `hoakit-overlays` | The editable layer |
+| Name                                          | Meaning                                                                                   |
+| --------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `hoakit-overlays`                           | The editable layer                                                                        |
 | `Title`, `Subtitle`, `Date`, `Byline` | Text fields filled from Publication Properties. A number may follow, such as `Title-2`. |
-| *field name*`-container` | The text area for that field, such as `Subtitle-1-container` |
-| `photo-1` | The replaceable photo (see **Photos** below) |
+| *field name*`-container`                  | The text area for that field, such as `Subtitle-1-container`                            |
+| `photo-1`                                   | The replaceable photo (see **Photos** below)                                        |
 
 ## Text Fields and Variables
 
 Each text field's value comes from Publication Properties:
 
 | Field name | Value comes from |
-|---|---|
-| Title | Title |
-| Subtitle | Subtitle |
-| Date | Date |
-| Byline | Author byline |
+| ---------- | ---------------- |
+| Title      | Title            |
+| Subtitle   | Subtitle         |
+| Date       | Date             |
+| Byline     | Author byline    |
 
 The words you type into a field in your artwork are placeholders. They establish the font, size, color, and position; the Cover Builder replaces them with the publication's value. Every numbered copy of a field receives the same value.
 
@@ -100,12 +100,12 @@ Illustrator's area-type frames and guides are not included in an SVG export. To 
 2. Name it after its text field plus `-container`, for example `Subtitle-1-container`.
 3. Give it no fill and no stroke, and keep it directly inside `hoakit-overlays`. Lock it in Illustrator if that helps you avoid moving it.
 4. Position the placeholder text where the first line should begin.
-5. To carry your leading into the Cover Builder, type the placeholder as two lines (press Return between them) and set the leading you want. The SVG doesn't record leading for a single line, so the Cover Builder reads it from the spacing between the first two lines. The second line must contain at least one character, because Illustrator leaves empty lines out of the export. A single vertical bar (|) works well. The placeholder lines themselves are replaced.
+5. To give the Cover Builder a starting point for leading, type the placeholder as two lines (press Return between them) and set the leading you want. The SVG doesn't record leading for a single line, so the Cover Builder reads it from the spacing between the first two lines. The second line must contain at least one character, because Illustrator leaves empty lines out of the export. A single vertical bar (|) works well. The placeholder lines themselves are replaced. Check the Leading control after import.
 
 When the cover loads, the Cover Builder:
 
 * Keeps the first line where you placed it, wraps text to the container's width, and stops at the container's bottom edge.
-* Sets the alignment from your placement. Text placed flush against the container's left or right edge is left- or right-aligned; anything else is centered. To center a field, center its placeholder over the container in Illustrator.
+* Tries to infer alignment from your placement when the SVG has no explicit alignment. Text placed flush against the container's left or right edge is treated as left- or right-aligned; otherwise it is treated as centered. Font measurements can affect that inference, so check the **Align** control for every editable field.
 * Uses your leading from a two-line placeholder. A one-line placeholder uses automatic leading (1.2 × the font size), which you can change in the **Leading** field.
 * Shrinks text that doesn't fit, never below 4 points, reducing the leading in proportion. Shorter values return to the designed size.
 
@@ -123,14 +123,14 @@ Cover text falls into two kinds, and each has its own rule.
 
 **Cover fonts.** These six typefaces are installed on the publishing server, and the Cover Builder displays each of them in every browser. The published cover matches what you see in the editor. Readers see the same typeface on any computer: published PDFs carry their fonts with them, and Word and HTML covers are placed as pictures.
 
-| Font | Character | Weights | Italic |
-|---|---|---|---|
-| Open Sans | Friendly, highly readable sans serif; the default | Light, Regular, Semibold, Bold, Extra Bold | Yes |
-| Cormorant SC | Elegant serif in small capitals; lowercase letters appear as smaller capitals | Light through Bold | No |
-| Encode Sans Semi Condensed | Readable sans serif that fits more words on a line | Thin through Black | No |
-| Mea Culpa | Flowing calligraphic script; best for a short accent such as a name or a single word, set large | Regular only | No |
-| Oswald | Tall, condensed display sans serif for strong titles | Extra Light through Bold | No |
-| Poppins | Modern geometric sans serif | Thin through Black | Yes |
+| Font                       | Character                                                                                       | Weights                                    | Italic |
+| -------------------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------ | ------ |
+| Open Sans                  | Friendly, highly readable sans serif; the default                                               | Light, Regular, Semibold, Bold, Extra Bold | Yes    |
+| Cormorant SC               | Elegant serif in small capitals; lowercase letters appear as smaller capitals                   | Light through Bold                         | No     |
+| Encode Sans Semi Condensed | Readable sans serif that fits more words on a line                                              | Thin through Black                         | No     |
+| Mea Culpa                  | Flowing calligraphic script; best for a short accent such as a name or a single word, set large | Regular only                               | No     |
+| Oswald                     | Tall, condensed display sans serif for strong titles                                            | Extra Light through Bold                   | No     |
+| Poppins                    | Modern geometric sans serif                                                                     | Thin through Black                         | Yes    |
 
 To use one in Illustrator, install the same font on your computer from Google Fonts, then export as described below. The Cover Builder recognizes the font names Illustrator writes into the SVG.
 
@@ -138,7 +138,7 @@ To use one in Illustrator, install the same font on your computer from Google Fo
 
 **Use other fonts only after they are installed on the server.** The Cover Builder's font list also offers Arial, Courier New, Garamond, Georgia, Helvetica, Times New Roman, and Verdana. Many computers include these, but the standard publishing server does not. When a font is missing, the server substitutes another one, which changes the look and can change line widths enough that text no longer fits its container. Choosing a weight or italic that a cover font lacks has the same effect. If a design needs another font, ask the server administrator to install it first (the Administrators Guide's Server Deployment Guide explains how, under "Adding a new cover font"), then check the published PDF.
 
-The typeface, color, size, weight, style, and letter spacing you set in Illustrator are read automatically, including bold and italic. SVG text anchors preserve left, center, and right alignment. Without an anchor or a container, live text keeps its exported starting position; the Cover Builder does not infer center alignment from its position on the page.
+The Cover Builder reads typeface, color, size, weight, style, and letter spacing from the SVG where available, including bold and italic. An explicit SVG text anchor can identify left, center, or right alignment, but Illustrator may instead export only the placeholder's starting position. Without an anchor or a container, live text keeps that starting position; the Cover Builder does not infer center alignment from its position on the page. Check these settings in the editor before saving a reusable template.
 
 ## Colors and the Accent Color
 
@@ -146,13 +146,13 @@ The typeface, color, size, weight, style, and letter spacing you set in Illustra
 
 Append a color instruction to the object's name in Illustrator:
 
-| Example name | Color instruction |
-|---|---|
-| `Base_1` | Keep its stored colors |
-| `Base_1-accent` | Use the publication's selected Accent Color |
-| `Title-2-accent-dark` | Fill the numbered Title field and use the dark accent shade |
-| `Lettering-hex-44813d` | Use the fixed color #44813d |
-| `Panel-fill-accent-dark-stroke-hex-44813d` | Use a dark accent fill and a fixed-color stroke |
+| Example name                                 | Color instruction                                           |
+| -------------------------------------------- | ----------------------------------------------------------- |
+| `Base_1`                                   | Keep its stored colors                                      |
+| `Base_1-accent`                            | Use the publication's selected Accent Color                 |
+| `Title-2-accent-dark`                      | Fill the numbered Title field and use the dark accent shade |
+| `Lettering-hex-44813d`                     | Use the fixed color #44813d                                 |
+| `Panel-fill-accent-dark-stroke-hex-44813d` | Use a dark accent fill and a fixed-color stroke             |
 
 The eight palette instructions are `accent-darkest`, `accent-darker`, `accent-dark`, `accent-medium`, `accent`, `accent-light`, `accent-lighter`, and `accent-lightest`. Fixed colors use `hex-` followed by six hexadecimal digits, without a hash sign in the object name. Instructions are case-insensitive.
 
@@ -199,21 +199,24 @@ Change Photo swaps the image while keeping the frame. Embed images in the SVG (s
 1. Choose **File > Export > Export As**, select **SVG** as the format, and check **Use Artboards**.
 2. In the SVG Options dialog, use these settings:
 
-| Option | Setting | Why |
-|---|---|---|
-| Styling | Internal CSS | Fonts and colors are read from style classes, and Global Templates can adapt to the accent color |
-| Font | SVG | Keeps field text live. **Convert To Outlines** would outline the fields too, so outline fixed lettering with **Type > Create Outlines** before exporting instead. |
-| Images | Embed | Keeps the design self-contained |
-| Object IDs | Layer Names | Carries your layer names into the SVG; **required** |
-| Decimal | 4 | Preserves text and photo scaling. One decimal place can round a photo's scale from .648 to .6, making it too small to reach the clipping frame's edges. |
-| Minify | Off | Keeps the file readable |
+| Option     | Setting      | Why                                                                                                                                                                           |
+| ---------- | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Styling    | Internal CSS | Fonts and colors are read from style classes, and Global Templates can adapt to the accent color                                                                              |
+| Font       | SVG          | Keeps field text live. **Convert To Outlines** would outline the fields too, so outline fixed lettering with **Type > Create Outlines** before exporting instead. |
+| Images     | Embed        | Keeps the design self-contained                                                                                                                                               |
+| Object IDs | Layer Names  | Carries your layer names into the SVG; **required**                                                                                                                     |
+| Decimal    | 4            | Preserves text and photo scaling. One decimal place can round a photo's scale from .648 to .6, making it too small to reach the clipping frame's edges.                       |
+| Minify     | Off          | Keeps the file readable                                                                                                                                                       |
 
-3. Save the file to one of the cover template folders:
+3. Save the exported SVG in a cover template folder where you can select it, or use **Select Cover** and **Upload new template (SVG)** to add it to your templates.
+4. Open **Publication Properties**, enable **Include cover**, click **Select Cover**, and select the exported SVG. In the Cover Builder, select each editable text element and check its **Align**, **Leading**, font, size, weight, style, position, width, and height. Adjust any setting that did not import as intended. Check repeated fields individually and use representative short and long values to inspect wrapping.
+5. Click **Save as Template** to save the corrected, reusable SVG in My Templates. Reopen that saved template and check the text settings and layout. To use it for the current publication too, click **Save**, then **Save Publication Properties**; publish a PDF and check the result.
+6. Place the corrected SVG in the appropriate cover folder or folders for its intended use. The main locations are:
    * Global Templates: docs_factory/publications/cover_templates/
    * My Templates: docs_factory/authorfiles/[author_ID]/cover_templates/
-   * The template's own cover folder: docs_factory/authorfiles/[author_ID]/templates/[Template_Name]/cover/
+   * The publication template's own cover folder: docs_factory/authorfiles/[author_ID]/templates/[Template_Name]/cover/
 
-**After re-exporting a design**, the Cover Builder doesn't reload it automatically, even if Publication Properties is open. Publications that already saved a cover also continue to use their saved copy. To pick up your changes, click **Select Cover**, choose the updated file again, and click **Save Publication Properties**. Selecting a template always imports it fresh.
+**After re-exporting a design**, the Cover Builder doesn't reload it automatically, even if Publication Properties is open. Publications that already saved a cover also continue to use their saved copy. Click **Select Cover** and select the updated export, check the editable text settings again, and save the corrected template. To update a publication, select the corrected template and save the cover and Publication Properties.
 
 ## Using the Cover Builder
 
@@ -242,4 +245,5 @@ Change Photo swaps the image while keeping the frame. Embed images in the SVG (s
 * Variables and expressions are in Publication Properties, not in the artwork.
 * The artboard is 8.5 × 11 inches.
 * The SVG was exported with Object IDs set to Layer Names.
+* Every editable text field was checked in Cover Builder, including alignment, leading, and text-box dimensions; the corrected design was saved as a template and reopened for verification.
 * The published PDF shows the correct values, fonts, and colors.

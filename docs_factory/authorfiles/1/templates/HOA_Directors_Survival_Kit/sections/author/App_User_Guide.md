@@ -236,7 +236,7 @@ Authors have the same cover selection ability as normal users, plus the ability 
 
 > **Author tip:** After selecting or editing a cover, always confirm the status line before saving. This prevents accidentally publishing with an older cover design that was previously saved for the same template.
 
-To design your own cover artwork, including layer organization, text fields, fonts, and Illustrator export settings, see **Cover Builder: Designing Cover Artwork**.
+Illustrator is useful for designing cover artwork, but its SVG export may not retain every editable text setting, such as alignment or leading. Before distributing an exported SVG as a template, select it in Cover Builder, check each editable text field's settings, and use **Save as Template**. Reopen the saved template and check the layout; then place the corrected SVG in the appropriate cover folder or folders. For layer organization, text fields, fonts, export settings, and the complete workflow, see **Cover Builder: Designing Cover Artwork**.
 
 ---
 

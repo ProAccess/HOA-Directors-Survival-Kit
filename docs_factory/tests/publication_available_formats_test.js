@@ -61,6 +61,7 @@ for (const mode of ['normal', 'author']) {
 
 const controls = ['docx', 'pdf'].map(value => ({ value, checked: true }));
 context.document = { querySelectorAll: () => controls };
+context.authorProperties = true;
 context.initializePublicationDownloadPicker = () => {};
 const initialization = section('        const availableFormats =', '        const specialCheckbox =',
     source.indexOf('function initializePublicationPropertiesForm('));
@@ -72,6 +73,16 @@ const save = section('            const yamlData = JSON.parse', '            HOA
 context.fullYamlObjectForModal = { title: 'Keep', output: { pdf_document: {} }, preferred_format: 'docx' };
 context.getCheckboxValue = () => false;
 const saved = vm.runInContext(`(() => { ${save}; return yamlData; })()`, context);
+context.authorProperties = false;
+context.fullYamlObjectForModal = {
+    title: 'Keep', customized: false, allow_ai_enhancement: true, available_formats: ['docx']
+};
+const normalSaved = vm.runInContext(`(() => { ${save}; return yamlData; })()`, context);
+assert.equal(normalSaved.customized, false, 'normal save preserves the hidden delivery setting');
+assert.equal(normalSaved.allow_ai_enhancement, true, 'normal save preserves the hidden AI setting');
+assert.deepEqual(Array.from(normalSaved.available_formats), ['docx'], 'normal save preserves hidden downloads');
+context.authorProperties = true;
+context.fullYamlObjectForModal = { title: 'Keep', output: { pdf_document: {} }, preferred_format: 'docx' };
 assert.deepEqual(Array.from(saved.available_formats), ['pdf']);
 assert.equal(saved.preferred_format, 'docx');
 assert.equal(saved.customized, false);

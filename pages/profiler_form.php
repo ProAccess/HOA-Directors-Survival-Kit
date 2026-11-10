@@ -2574,8 +2574,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             color: <?php echo $color_text_light; ?>;
         }
 
-        .normal-mode .pub-container[data-pub-kind="companion"] .pub-header,
-        .normal-mode tr[data-pub-kind="companion"] .template-list-title {
+        .normal-mode .pub-container[data-pub-kind="companion"] .pub-header {
             background-color: <?php echo $color_medium_norm; ?>;
             color: <?php echo $color_text_light; ?>;
         }
@@ -2585,10 +2584,12 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             color: <?php echo $color_text_light; ?>;
         }
 
-        .normal-mode tr[data-pub-kind="companion"] .template-list-title {
-            display: block;
-            padding: 8px 10px;
-            border-radius: 5px;
+        .normal-mode #publish_publications_table tr.publication-properties-active > td {
+            background: <?php echo $color_lightest_norm; ?> !important;
+        }
+
+        .author-mode #publish_publications_table tr.publication-properties-active > td {
+            background: <?php echo $color_lightest_dev; ?> !important;
         }
 
         /* Publish Table Background (publish.php) - Dark frame around white table */

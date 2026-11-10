@@ -1077,22 +1077,23 @@ cover_pages:
     output_png: cover/Binder spine back.png
     output_path: cover/Binder spine back.png
     output_digest: e092cf1b90e839fa33e60d0e930adcd5dd886e81cbe0126b3eba4aeb0bd511a0
-    output_modified: Sat, 07 Nov 2026 23:06:54 GMT
+    output_modified: Tue, 10 Nov 2026 04:51:18 GMT
 cover_back_enabled: true
 available_formats:
   - pdf
+customized: true
 cover:
   template: Binder%20spine%20front.svg
   template_source: author
+  output_png: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/Binder%20spine%20front.png
   output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/Directors_Binder_Spine_Art_Inserts/cover/Binder spine front.jpg
-  output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Spine_Art_Inserts/cover/Binder%20spine%20front.pdf
+  output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/Binder%20spine%20front.pdf
   export_format: jpeg-high
   export_quality: 0.9
-  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Spine_Art_Inserts/cover/Binder%20spine%20front.svg
+  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/Binder%20spine%20front.svg
   author_omit_byline_permission: false
-  output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Spine_Art_Inserts/cover/Binder%20spine%20front.png
-  output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Spine_Art_Inserts/cover/Binder%20spine%20front.jpg
-cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Spine_Art_Inserts/cover/Binder%20spine%20front.svg
-customized: true
+  output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/Binder%20spine%20front.jpg
+cover_template: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/Binder%20spine%20front.svg
+allow_ai_enhancement: false
 
 ---

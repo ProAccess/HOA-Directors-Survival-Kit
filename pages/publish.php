@@ -10207,6 +10207,13 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         return yamlData.customized === false || !markdownBodyIsEmpty(content);
     }
 
+    function highlightPublicationRow(templateName) {
+        document.querySelectorAll('#publish_publications_table tr[data-pub-name]').forEach(row => {
+            const active = row.dataset.pubName === templateName;
+            row.classList.toggle('publication-properties-active', active);
+        });
+    }
+
     async function openPublicationInfoModal(templateName, rootMdFile) {
         console.log(`📝 Opening publication info modal for: ${templateName}/${rootMdFile}`);
 
@@ -10244,6 +10251,12 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             // Load existing YAML data for this template
             let yamlData = await loadYamlData(assn_ID, templateName, selectedMdFile);
             yamlData.allow_ai_enhancement = await resolvePublicationAiEnhancementAllowed(yamlData, selectedMdFile);
+            if (getCurrentModeForStorage() !== 'author' && yamlData.cover_enabled !== false &&
+                (yamlData.cover_output_svg || yamlData.cover_template)) {
+                const content = await loadTemplateContent(selectedMdFile);
+                if (typeof content !== 'string') throw new Error('Cannot read publication content to determine whether it contains only covers.');
+                yamlData.coverOnly = markdownBodyIsEmpty(content);
+            }
             yamlData = await ensurePublicationPropertiesAuthorDefaults(yamlData);
 
             // Store extracted fields for form population
@@ -10378,6 +10391,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 }, 100);
 
                 console.log(`✅ Publication properties modal opened for template: ${templateName}`);
+                highlightPublicationRow(templateName);
                 return true;
             } else {
                 console.error('showDialog function not available');
@@ -10463,7 +10477,8 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 throw new Error('No YAML data available - modal may not have loaded correctly');
             }
 
-            if (!getCheckboxValue('modal_customized')) {
+            const authorProperties = getCurrentModeForStorage() === 'author';
+            if (authorProperties && !getCheckboxValue('modal_customized')) {
                 const downloads = document.getElementById('modal_availableDownloads');
                 if (downloads?.downloadImportPending) {
                     throw new Error('Wait for the download files to finish copying before saving Publication Properties.');
@@ -10474,10 +10489,12 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             }
             // Deep clone to avoid modifying the original
             const yamlData = JSON.parse(JSON.stringify(fullYamlObjectForModal));
-            yamlData.customized = getCheckboxValue('modal_customized');
-            yamlData.allow_ai_enhancement = getCheckboxValue('modal_allowAiEnhancement');
+            if (authorProperties) {
+                yamlData.customized = getCheckboxValue('modal_customized');
+                yamlData.allow_ai_enhancement = getCheckboxValue('modal_allowAiEnhancement');
+            }
             const formatControls = document.querySelectorAll('[data-publication-available-format]');
-            if (formatControls.length && yamlData.customized === false) {
+            if (authorProperties && formatControls.length && yamlData.customized === false) {
                 yamlData.available_formats = getPublicationAvailableFormats({
                     available_formats: Array.from(formatControls).filter(input => input.checked)
                         .map(input => input.value)
@@ -10487,7 +10504,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 getCheckboxValue('modal_coverBackEnabled'));
 
             const specialCheckbox = document.getElementById('modal_specialTemplate');
-            const specialSettings = specialCheckbox ? {
+            const specialSettings = authorProperties && specialCheckbox ? {
                 enabled: specialCheckbox.checked,
                 label: getElementValue('modal_specialLabel').trim(),
                 description: getElementValue('modal_specialDescription').trim()
@@ -10500,39 +10517,42 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             const coverEnabled = getCheckboxValue('modal_coverEnabled');
 
             // Update all fields from the form
-            yamlData.title = getElementValue('modal_yamlTitle').trim();
-            yamlData.subtitle = getElementValue('modal_yamlSubtitle').trim();
-            yamlData.description = getElementValue('modal_yamlDescription').trim();
-            yamlData.author = getElementValue('modal_yamlAuthor').trim();
-            yamlData.author_prefix = getElementValue('modal_yamlAuthorPrefix').trim();
-            yamlData.author_suffix = getElementValue('modal_yamlAuthorSuffix').trim();
-            yamlData.author_position = getElementValue('modal_yamlAuthorPosition').trim();
-            yamlData.author_organization = getElementValue('modal_yamlAuthorOrganization').trim();
-            yamlData.author_byline = getElementValue('modal_yamlAuthorPreview').trim(); // Computed author display
-            yamlData.author_omit_byline_permission = getCheckboxValue('modal_authorOmitBylinePermission');
+            if (authorProperties) {
+                yamlData.title = getElementValue('modal_yamlTitle').trim();
+                yamlData.subtitle = getElementValue('modal_yamlSubtitle').trim();
+                yamlData.description = getElementValue('modal_yamlDescription').trim();
+                yamlData.author = getElementValue('modal_yamlAuthor').trim();
+                yamlData.author_prefix = getElementValue('modal_yamlAuthorPrefix').trim();
+                yamlData.author_suffix = getElementValue('modal_yamlAuthorSuffix').trim();
+                yamlData.author_position = getElementValue('modal_yamlAuthorPosition').trim();
+                yamlData.author_organization = getElementValue('modal_yamlAuthorOrganization').trim();
+                yamlData.author_byline = getElementValue('modal_yamlAuthorPreview').trim(); // Computed author display
+                yamlData.author_omit_byline_permission = getCheckboxValue('modal_authorOmitBylinePermission');
+                yamlData.byline = yamlData.author_byline;
+            }
             yamlData.cover_enabled = coverEnabled;
-            // Mirror byline so it can be written to YAML and reloaded into the cover builder
-            yamlData.byline = yamlData.author_byline;
             yamlData.date = getElementValue('modal_yamlDate').trim();
             yamlData.accent_color = getElementValue('modal_accentColor').trim();
             yamlData.accent_palette = buildAccentPalette(yamlData.accent_color || ACCENT_DEFAULT);
 
             // Special author overrides (optional, template-level)
-            yamlData.special_author_overrides = {
-                enabled: getCheckboxValue('modal_specialAuthorOverridesEnabled'),
-                budget: {
-                    operating_pct: parseFloat(getElementValue('modal_overrideBudgetOperatingPct', '67')) || 67,
-                    reserves_pct: parseFloat(getElementValue('modal_overrideBudgetReservesPct', '33')) || 33
-                },
-                utilities_pct_of_utilities: {
-                    electricity: parseFloat(getElementValue('modal_overrideUtilElectricityPct', '18')) || 18,
-                    water: parseFloat(getElementValue('modal_overrideUtilWaterPct', '29')) || 29,
-                    sewer: parseFloat(getElementValue('modal_overrideUtilSewerPct', '24')) || 24,
-                    garbage: parseFloat(getElementValue('modal_overrideUtilGarbagePct', '18')) || 18,
-                    gas: parseFloat(getElementValue('modal_overrideUtilGasPct', '9')) || 9,
-                    telecom: parseFloat(getElementValue('modal_overrideUtilTelecomPct', '3')) || 3
-                }
-            };
+            if (authorProperties) {
+                yamlData.special_author_overrides = {
+                    enabled: getCheckboxValue('modal_specialAuthorOverridesEnabled'),
+                    budget: {
+                        operating_pct: parseFloat(getElementValue('modal_overrideBudgetOperatingPct', '67')) || 67,
+                        reserves_pct: parseFloat(getElementValue('modal_overrideBudgetReservesPct', '33')) || 33
+                    },
+                    utilities_pct_of_utilities: {
+                        electricity: parseFloat(getElementValue('modal_overrideUtilElectricityPct', '18')) || 18,
+                        water: parseFloat(getElementValue('modal_overrideUtilWaterPct', '29')) || 29,
+                        sewer: parseFloat(getElementValue('modal_overrideUtilSewerPct', '24')) || 24,
+                        garbage: parseFloat(getElementValue('modal_overrideUtilGarbagePct', '18')) || 18,
+                        gas: parseFloat(getElementValue('modal_overrideUtilGasPct', '9')) || 9,
+                        telecom: parseFloat(getElementValue('modal_overrideUtilTelecomPct', '3')) || 3
+                    }
+                };
+            }
 
             savePublicationTocSetting(yamlData, getCheckboxValue('modal_yamlToc'), lastSelection.formatKey);
             yamlData.toc_separate = getCheckboxValue('modal_yamlTocSeparate');
@@ -10866,6 +10886,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
 
             // Keep in-memory YAML in sync so reopening the modal shows the saved cover/template
             fullYamlObjectForModal = yamlData;
+            highlightPublicationRow(lastSelection.publicationName);
             const savedRow = document.querySelector(`#publish_publications_table tr[data-pub-name="${lastSelection.publicationName}"]`);
             if (savedRow) {
                 applyPublicationAvailableFormats(savedRow, yamlData);
@@ -11056,6 +11077,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
 
         return `
             <div style="height: 100%; overflow-y: auto; padding: 10px;">
+                <div id="modal_authorPublicationSettings" ${getCurrentModeForStorage() === 'author' ? '' : 'hidden'}>
                 <div id="modal_catalogSyncPanel" style="font-size:0.78em; color:#444; background:#f6f7f9; border:1px solid #dfe3e8; border-radius:6px; padding:8px 10px; margin-bottom:10px;"
                      data-template-name="${templateName}" data-selected-md-file="${selectedMdFile}" data-pub-id="${catalogId}">
                     <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
@@ -11263,6 +11285,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                     <div style="font-size:0.85em; margin-top:8px;">Select both PDF (.pdf) and Word (.docx) versions of the document in the file chooser. If only one version is available, select that file.</div>
                     <div id="modal_downloadStatus" role="status" style="font-size:0.85em; margin-top:8px;"></div>
                 </fieldset>
+                </div>
                 <div id="modal_customizationSettings" style="padding-top:7px;">
                 <div style="display: grid; grid-template-columns: 1fr; gap: 15px; margin-bottom: 15px; max-width: 320px;">
                     <div>
@@ -11276,6 +11299,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                                >
                     </div>
                 </div>
+                <div id="modal_bodyDocumentSettings" ${getCurrentModeForStorage() !== 'author' && yamlData.coverOnly ? 'hidden' : ''}>
                 <hr style="margin: 20px 0;">
                 <p style="margin-top: 15px; margin-bottom: 10px;">
                     <strong>Note:</strong> Not all properties are available for certain formats. See tooltips.
@@ -11415,9 +11439,10 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                         </select>
                     </div>
                  </div>
+                </div>
                 <hr style="margin: 20px 0;">
                 <div style="display: flex; flex-direction: column; gap: 15px; margin-bottom: 15px;">
-                    <div style="border:1px solid #e3e3e3; border-radius:6px; padding:10px; background:#fafafa;">
+                    <div id="modal_authorOverridesSettings" ${getCurrentModeForStorage() === 'author' ? '' : 'hidden'} style="border:1px solid #e3e3e3; border-radius:6px; padding:10px; background:#fafafa;">
                         <label style="display:block; font-weight:bold; margin-bottom:6px; font-size:0.8em;">Special Author Overrides <span style="margin-left:10px; color:#888; font-weight:400;">(Advanced template-only financial tuning)</span></label>
                         <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
                             <input type="checkbox" id="modal_specialAuthorOverridesEnabled" style="transform: scale(1.1);" title="Enable author-level financial overrides for example budget and reserves outputs" onchange="handleSpecialAuthorOverridesToggle(this.checked)">
@@ -12132,7 +12157,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         if (customized) {
             customized.checked = yamlData.customized !== false;
             customized.setAttribute('aria-expanded', String(customized.checked));
-            document.getElementById('modal_customizationSettings').hidden = !customized.checked;
+            document.getElementById('modal_customizationSettings').hidden = getCurrentModeForStorage() === 'author' && !customized.checked;
             document.getElementById('modal_availableDownloads').hidden = customized.checked;
         }
 
