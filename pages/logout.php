@@ -25,6 +25,11 @@ $redirect_url = '/pages/login.php';
         // Note: assn_ID is stored in a cookie, so it persists automatically across logout/login
         localStorage.removeItem('isAuthorMode');
         localStorage.removeItem('authorModeTimestamp');
+        for (let index = sessionStorage.length - 1; index >= 0; index--) {
+            const key = sessionStorage.key(index);
+            if (key.startsWith('hoa.workspace.v1:') || key.startsWith('hoa.handoff:')) sessionStorage.removeItem(key);
+        }
+        localStorage.setItem('hoa.logout', String(Date.now()));
 
         // Always redirect to login page
         window.location.href = '/pages/login.php';

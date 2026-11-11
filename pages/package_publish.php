@@ -709,7 +709,7 @@ if (!defined('APP_ROOT')) {
                 templatePath
             });
 
-            const response = await fetch('/docs_factory/utilities/package_zip.php', {
+            const response = await hoaFetch('/docs_factory/utilities/package_zip.php', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded',
@@ -796,7 +796,7 @@ if (!defined('APP_ROOT')) {
             const authFormData = new FormData();
             authFormData.append('authorId', authorId);
 
-            const authResponse = await fetch('/docs_factory/utilities/check_author_privileges.php', {
+            const authResponse = await hoaFetch('/docs_factory/utilities/check_author_privileges.php', {
                 method: 'POST',
                 body: authFormData
             });
@@ -833,7 +833,7 @@ if (!defined('APP_ROOT')) {
             checkFormData.append('filename', expectedZipFile);
             checkFormData.append('authorId', authorId);
 
-            const checkResponse = await fetch('/docs_factory/utilities/package_zip.php', {
+            const checkResponse = await hoaFetch('/docs_factory/utilities/package_zip.php', {
                 method: 'POST',
                 body: checkFormData
             });
@@ -873,7 +873,7 @@ if (!defined('APP_ROOT')) {
             if (requiresAdminSubmission) {
                 console.log('📤 Step 4: Resolving sender email from profile...');
                 try {
-                    const userInfoResponse = await fetch('/docs_factory/utilities/file_functions.php', {
+                    const userInfoResponse = await hoaFetch('/docs_factory/utilities/file_functions.php', {
                         method: 'POST',
                         body: new URLSearchParams({
                             action: 'getUserInfo'
@@ -906,7 +906,7 @@ if (!defined('APP_ROOT')) {
                 adminFormData.append('zipPath', packageZipPath);
                 adminFormData.append('zipLabel', packageZipName);
 
-                const adminResponse = await fetch('/docs_factory/utilities/submit_package_to_admin.php', {
+                const adminResponse = await hoaFetch('/docs_factory/utilities/submit_package_to_admin.php', {
                     method: 'POST',
                     body: adminFormData
                 });
@@ -942,7 +942,7 @@ if (!defined('APP_ROOT')) {
             existingCheckFormData.append('authorId', authorId);
             existingCheckFormData.append('templateName', templateName);
 
-            const existingCheckResponse = await fetch('/docs_factory/utilities/publish_to_catalog.php', {
+            const existingCheckResponse = await hoaFetch('/docs_factory/utilities/publish_to_catalog.php', {
                 method: 'POST',
                 body: existingCheckFormData
             });
@@ -1045,7 +1045,7 @@ if (!defined('APP_ROOT')) {
                 console.log('📤 Sending publication request to backend...');
                 console.log('📤 Request URL: /docs_factory/utilities/publish_to_catalog.php');
 
-                const publishResponse = await fetch('/docs_factory/utilities/publish_to_catalog.php', {
+                const publishResponse = await hoaFetch('/docs_factory/utilities/publish_to_catalog.php', {
                     method: 'POST',
                     body: publishFormData
                 });
@@ -1084,7 +1084,7 @@ if (!defined('APP_ROOT')) {
                     selfPublishFormData.append('authorId', authorId);
                     selfPublishFormData.append('publicationName', templateName);
 
-                    const selfPublishResponse = await fetch('/docs_factory/utilities/submit_self_publish_to_admin.php', {
+                    const selfPublishResponse = await hoaFetch('/docs_factory/utilities/submit_self_publish_to_admin.php', {
                         method: 'POST',
                         body: selfPublishFormData
                     });
@@ -1123,7 +1123,7 @@ if (!defined('APP_ROOT')) {
 
             console.log('📤 Step 8: Sending email request to backend...');
             console.log('📤 Request URL: /docs_factory/utilities/submit_template.php');
-            const response = await fetch('/docs_factory/utilities/submit_template.php', {
+            const response = await hoaFetch('/docs_factory/utilities/submit_template.php', {
                 method: 'POST',
                 body: formData
             });
@@ -1221,7 +1221,7 @@ if (!defined('APP_ROOT')) {
             formData.append('htmlFile', htmlFile);
             formData.append('templatePath', templatePath);
 
-            const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+            const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                 method: 'POST',
                 body: formData
             });
@@ -1374,7 +1374,7 @@ if (!defined('APP_ROOT')) {
             formData.append('pathFile', templatePath);
 
             console.log('📤 Fetching file list...');
-            const response = await fetch('/docs_factory/utilities/file_functions.php', {
+            const response = await hoaFetch('/docs_factory/utilities/file_functions.php', {
                 method: 'POST',
                 body: formData
             });

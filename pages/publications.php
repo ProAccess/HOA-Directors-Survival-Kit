@@ -12,7 +12,7 @@ use HOAKit\Db;
 
 // Get theme information from URL parameters (passed from JavaScript body class check)
 $primaryColor = isset($_GET['primaryColor']) ? urldecode($_GET['primaryColor']) : '#1e3a5f';
-$isAuthorMode = isset($_GET['isAuthorMode']) ? ($_GET['isAuthorMode'] === 'true') : false;
+$isAuthorMode = hoaIsAuthorMode();
 
 // Build profile data for expression evaluation
 // First, try to get profile data from POST data (sent by JavaScript)

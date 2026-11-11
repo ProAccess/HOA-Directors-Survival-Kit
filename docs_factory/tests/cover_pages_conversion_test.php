@@ -4,6 +4,8 @@
 $root = dirname(__DIR__, 2);
 $name = 'cover_pages_validation_' . bin2hex(random_bytes(8));
 $dir = $root . '/docs_factory/authorfiles/1/templates/' . $name;
+$normalRoot = $root . '/docs_factory/userfiles/' . $name;
+$normalDir = $normalRoot . '/documents/' . $name;
 $sessionDir = sys_get_temp_dir() . '/' . $name;
 mkdir($dir);
 mkdir($dir . '/cover');
@@ -16,15 +18,15 @@ function checkConversion(bool $condition, string $message): void
     echo "PASS $message\n";
 }
 
-function convertFixture(string $format = 'pdf', ?string $rBinary = null): array
+function convertFixture(string $format = 'pdf', ?string $rBinary = null, bool $authorMode = true): array
 {
     global $root, $name, $sessionDir;
     $bootstrap = 'session_save_path(' . var_export($sessionDir, true) . ');'
         . 'session_id("fixture"); session_start();'
-        . '$_SESSION = ["login"=>true, "author_id"=>"1", "is_author_mode"=>true]; session_write_close();'
+        . '$_SESSION = ["login"=>true, "uid"=>1, "author_id"=>"1", "is_author"=>true, "is_author_mode"=>true]; session_write_close();'
         . '$_SERVER["REQUEST_METHOD"]="POST"; $_SERVER["HTTP_HOST"]="proaccess:8890";'
-        . '$_POST=' . var_export(['assn_ID' => '1', 'markdownFile' => "$name/Fixture.Rmd",
-            'format' => $format, 'isAuthorMode' => 'true', 'legal_optimization' => 'false'], true) . ';'
+        . '$_POST=' . var_export(['assn_ID' => $authorMode ? '1' : $name, 'markdownFile' => "$name/Fixture.Rmd",
+            'format' => $format, 'isAuthorMode' => $authorMode ? 'true' : 'false', 'legal_optimization' => 'false'], true) . ';'
         . 'chdir(' . var_export($root . '/docs_factory/utilities', true) . '); include "convert_md.php";';
     $stderr = tmpfile();
     $env = null;
@@ -74,6 +76,16 @@ try {
     checkConversion(count(glob("$dir/hoakit_graphics_*")) === 0 && count(glob("$dir/palette_hoakit_graphics_*")) === 0,
         'endpoint cleans all named staging files');
     $before = file_get_contents("$dir/Fixture.pdf");
+    mkdir("$normalDir/cover", 0700, true);
+    mkdir("$normalDir/css-md", 0700);
+    foreach (['front', 'back'] as $side) copy("$dir/cover/$side.svg", "$normalDir/cover/$side.svg");
+    file_put_contents("$normalDir/css-md/pdf.tex", '');
+    file_put_contents("$normalDir/Fixture.Rmd", fixtureYaml());
+    $normalResult = convertFixture('pdf', null, false);
+    checkConversion($normalResult['success'] && pdfPages("$normalDir/Fixture.pdf") === 2,
+        'explicit normal conversion publishes in userfiles despite legacy author session mode');
+    checkConversion(file_get_contents("$dir/Fixture.pdf") === $before,
+        'normal conversion cannot replace the author workspace output');
     $unsupported = convertFixture('docx');
     checkConversion(!$unsupported['success'] && str_contains($unsupported['message'], 'PDF publishing only'),
         'actual endpoint explicitly rejects unsupported back formats');
@@ -100,16 +112,24 @@ try {
     checkConversion(!$failed['success'], 'cover-only endpoint also reports mismatched page sizes');
     checkConversion(file_get_contents("$dir/Fixture.pdf") === $before, 'cover-only failure preserves the previous published PDF');
 } finally {
-    foreach (new DirectoryIterator($dir) as $entry) {
-        if ($entry->isFile()) unlink($entry->getPathname());
-    }
-    foreach (['cover', 'css-md'] as $folder) {
-        foreach (new DirectoryIterator("$dir/$folder") as $entry) {
+    foreach ([$dir, $normalDir] as $fixtureDir) {
+        if (!is_dir($fixtureDir)) continue;
+        foreach (new DirectoryIterator($fixtureDir) as $entry) {
             if ($entry->isFile()) unlink($entry->getPathname());
         }
-        rmdir("$dir/$folder");
+        foreach (['cover', 'css-md'] as $folder) {
+            foreach (new DirectoryIterator("$fixtureDir/$folder") as $entry) {
+                if ($entry->isFile()) unlink($entry->getPathname());
+            }
+            rmdir("$fixtureDir/$folder");
+        }
+        rmdir($fixtureDir);
     }
-    rmdir($dir);
+    foreach (["$normalRoot/documents", $normalRoot] as $folder) {
+        if (!is_dir($folder)) continue;
+        if (is_file("$folder/.DS_Store")) unlink("$folder/.DS_Store");
+        rmdir($folder);
+    }
     foreach (new DirectoryIterator($sessionDir) as $entry) {
         if ($entry->isFile()) unlink($entry->getPathname());
     }

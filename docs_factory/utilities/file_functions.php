@@ -135,36 +135,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $pathFile = $_POST['pathFile'] ?? 'untitled';   // Posted filename includes local path, (to be added to $rel_pages_base_dir)
     $targetPathFile = $_POST['targetPathFile'] ?? ''; // Target path for moving files
 
-    // Keep backend mode aligned with explicit client mode flags for this request.
-    // This prevents accidental fallback to userfiles/documents when Author mode UI is active.
-    $parsePostedBool = function ($value) {
-        if (is_bool($value)) {
-            return $value;
-        }
-        $normalized = strtolower(trim((string)$value));
-        if (in_array($normalized, ['1', 'true', 'yes', 'on'], true)) {
-            return true;
-        }
-        if (in_array($normalized, ['0', 'false', 'no', 'off'], true)) {
-            return false;
-        }
-        return null;
-    };
-
-    $requestedAuthorMode = null;
-    if (array_key_exists('forceAuthorMode', $_POST)) {
-        $requestedAuthorMode = $parsePostedBool($_POST['forceAuthorMode']);
-    } elseif (array_key_exists('isAuthorMode', $_POST)) {
-        $requestedAuthorMode = $parsePostedBool($_POST['isAuthorMode']);
-    }
-
-    if ($requestedAuthorMode !== null) {
-        $_SESSION['is_author_mode'] = $requestedAuthorMode;
-        error_log("file_functions.php: synced session is_author_mode from request flag to " . ($requestedAuthorMode ? 'TRUE' : 'FALSE'));
-    }
-
-
-
     if ($pathFile === 'undefined') {
         $pathFile = 'untitled'; // Default filename if not provided
     }
@@ -199,7 +169,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         };
         array_walk_recursive($_POST, $collectRetirementPaths);
-        guardCatalogWritePaths($retirementPaths, $path_authorfiles, !empty($_SESSION['is_author_mode']) ? (int)($_SESSION['author_id'] ?? $_SESSION['uid'] ?? 0) : 0);
+        guardCatalogWritePaths($retirementPaths, $path_authorfiles, hoaIsAuthorMode() ? (int)($_SESSION['author_id'] ?? $_SESSION['uid'] ?? 0) : 0);
     }
 
     if ($pathFile !== "") { // If a path is provided
@@ -3103,7 +3073,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $assn_ID = $_POST['assn_ID'] ?? null;
 
         // Check if we're in Author Mode (from session)
-        $isAuthorMode = isset($_SESSION['is_author_mode']) && $_SESSION['is_author_mode'] === true;
+        $isAuthorMode = hoaIsAuthorMode();
 
         // Debug logging
         error_log("🔍 getProfileList: assn_ID = " . ($assn_ID ?? 'NULL'));
@@ -3184,7 +3154,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $filename = $_POST['filename'] ?? null;
 
         // Check if we're in Author Mode (from session)
-        $isAuthorMode = isset($_SESSION['is_author_mode']) && $_SESSION['is_author_mode'] === true;
+        $isAuthorMode = hoaIsAuthorMode();
 
         header('Content-Type: application/json');
 
@@ -3264,7 +3234,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $profileData = $_POST['profileData'] ?? null;
 
         // Check if we're in Author Mode (from session)
-        $isAuthorMode = isset($_SESSION['is_author_mode']) && $_SESSION['is_author_mode'] === true;
+        $isAuthorMode = hoaIsAuthorMode();
 
         header('Content-Type: application/json');
 
@@ -3897,7 +3867,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         if (isset($_POST['specialPublicationSettings'])) {
-            if (empty($_SESSION['is_author_mode'])) {
+            if (!hoaIsAuthorMode()) {
                 echo json_encode(['success' => false, 'message' => 'Only authors can change Special template settings.']);
                 exit;
             }
@@ -3934,7 +3904,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif ($action === 'publicationDownloadFiles') {
         header('Content-Type: application/json');
         try {
-            if (empty($_SESSION['login']) || empty($_SESSION['is_author_mode']) || empty($_SESSION['author_id'])) {
+            if (empty($_SESSION['login']) || !hoaIsAuthorMode() || empty($_SESSION['author_id'])) {
                 throw new RuntimeException('Only signed-in authors can choose publication downloads.');
             }
             $base = realpath($rel_pages_base_dir);
@@ -4375,7 +4345,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         // Check for Author mode and use appropriate base directory
-        $isAuthorMode = isset($_SESSION['is_author_mode']) && $_SESSION['is_author_mode'] === true;
+        $isAuthorMode = hoaIsAuthorMode();
 
         if ($isAuthorMode) {
             // Author mode: use authorfiles directory
@@ -7464,7 +7434,7 @@ function getPublicationPreparationSnapshot(string $assn_ID, string $entry, array
     if (!preg_match('/^[A-Za-z0-9_-]+$/D', $profileId)) {
         throw new RuntimeException('Invalid association in publication preparation context.');
     }
-    $authorMode = !empty($_SESSION['is_author_mode']);
+    $authorMode = hoaIsAuthorMode();
     $authorId = $_SESSION['author_id'] ?? $assn_ID;
     $base = getFileOperationBasePath($assn_ID);
     $roots = [

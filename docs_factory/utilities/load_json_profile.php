@@ -1,4 +1,5 @@
 <?php
+session_start();
 include_once("../config.php"); // Include globals;
 header('Content-Type: application/json');
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {

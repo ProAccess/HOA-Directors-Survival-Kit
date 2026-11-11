@@ -349,7 +349,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") { // If form submitted
                 $_SESSION['author_id'] = $_SESSION['uid'] ?? null; // Author ID mirrors uid
             } else {
                 unset($_SESSION['author_id']);
-                $_SESSION['is_author_mode'] = false; // Force Author Mode off when capability is removed
+                unset($_SESSION['is_author_mode']); // Discard the obsolete shared working-mode flag.
             }
             $_SESSION['user_name_first'] = $name_first; // Update session
             if ($enable_author_mode && !empty($final_author_id)) {
@@ -493,11 +493,6 @@ error_log("Edit Account Form Debug - About to start HTML output at " . date('Y-m
                         return;
                     }
                 }
-
-                // Sync localStorage with the author mode checkbox state before submission
-                const enableAuthorMode = document.getElementById("enable_author_mode").checked;
-                localStorage.setItem('isAuthorMode', enableAuthorMode.toString());
-                console.log('Author mode localStorage synced:', enableAuthorMode);
 
                 // Add the button value to the form since we're using type="button"
                 const form = document.getElementById("userForm");

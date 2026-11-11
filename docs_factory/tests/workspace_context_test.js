@@ -1,0 +1,146 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const source = fs.readFileSync(path.join(__dirname, '../../js/workspace-context.js'), 'utf8');
+
+function storage() {
+    const data = new Map();
+    return {
+        get length() { return data.size; },
+        key: index => [...data.keys()][index],
+        getItem: key => data.get(key) ?? null,
+        setItem: (key, value) => data.set(key, String(value)),
+        removeItem: key => data.delete(key)
+    };
+}
+const shared = storage();
+function windowFor(mode, session = storage(), account = '1', explicit = true) {
+    const calls = [];
+    const navigations = [];
+    const events = {};
+    const context = {
+        URL, Request, Headers, Promise, Set,
+        HOA_WORKSPACE_BOOTSTRAP: {mode, account, association: 'association-A'},
+        localStorage: shared, sessionStorage: session,
+        location: {
+            href: `https://test.local/pages/profiler_form.php${explicit ? '?hoa_mode=' + mode : ''}`,
+            origin: 'https://test.local',
+            assign: url => navigations.push(url),
+            replace: url => navigations.push(url)
+        },
+        history: {replaceState(_state, _title, url) { context.location.href = url; }},
+        addEventListener: (name, callback) => { events[name] = callback; },
+        fetch: async (url, options) => {
+            calls.push({url, options});
+            return {ok: true, json: async () => ({success: true, isAuthorMode: options.headers.get('X-HOA-Mode') === 'author'})};
+        }
+    };
+    context.window = context;
+    vm.createContext(context);
+    vm.runInContext(source, context);
+    return {context, calls, navigations, events, session};
+}
+
+(async () => {
+    const normal = windowFor('normal');
+    const author = windowFor('author');
+    const anotherNormal = windowFor('normal');
+    for (const [fixture, value] of [[normal, 'normal.md'], [author, 'template.md'], [anotherNormal, 'other.md']]) {
+        fixture.context.HOAWorkspaceStorage.setItem('currentPathFile', value);
+    }
+    shared.setItem('isAuthorMode', 'true');
+    shared.setItem('currentPathFile', 'obsolete-shared.md');
+    assert.equal(normal.context.HOAWorkspaceStorage.getItem('isAuthorMode'), 'false');
+    assert.equal(author.context.HOAWorkspaceStorage.getItem('isAuthorMode'), 'true');
+    assert.equal(normal.context.HOAWorkspaceStorage.getItem('currentPathFile'), 'normal.md');
+    assert.equal(author.context.HOAWorkspaceStorage.getItem('currentPathFile'), 'template.md');
+    assert.equal(anotherNormal.context.HOAWorkspaceStorage.getItem('currentPathFile'), 'other.md');
+    const refresh = windowFor('normal', normal.session);
+    assert.equal(refresh.context.HOAWorkspaceStorage.getItem('currentPathFile'), 'normal.md');
+    const otherAccount = windowFor('normal', normal.session, '2');
+    assert.equal(otherAccount.context.HOAWorkspaceStorage.getItem('currentPathFile'), null);
+    const sameTabAuthor = windowFor('author', normal.session);
+    assert.equal(sameTabAuthor.context.HOAWorkspaceStorage.getItem('currentPathFile'), null);
+    assert.throws(() => normal.context.HOAWorkspaceStorage.setItem('isAuthorMode', 'true'), /confirmed workspace/);
+
+    await Promise.all([normal, author].map(({context}) =>
+        context.hoaFetch('/docs_factory/utilities/file_functions.php', {method: 'POST', body: 'action=getFileList'})));
+    for (const fixture of [normal, author]) {
+        const headers = fixture.calls[0].options.headers;
+        assert.equal(headers.get('X-HOA-Mode'), fixture.context.HOAWorkspace.mode);
+        assert.equal(headers.get('X-HOA-Context'), '1');
+        assert.equal(headers.get('X-HOA-Account'), '1');
+        assert.equal(headers.get('X-HOA-Association'), fixture === normal ? 'association-A' : null);
+        const image = new URL(fixture.context.hoaRequestUrl('/docs_factory/utilities/file_functions.php?action=getFile'));
+        assert.equal(image.searchParams.get('hoa_mode'), fixture.context.HOAWorkspace.mode);
+        assert.equal(image.searchParams.get('hoa_context'), '1');
+        assert.equal(image.searchParams.get('hoa_account'), '1');
+    }
+    author.context.fields = {assn_ID: {value: '(Not yet determined)'}};
+    assert.equal(author.context.hoaRequestHeaders()['x-hoa-association'], undefined, 'Uninitialized profile is not an association ID');
+    author.context.fields.assn_ID.value = 'test-profile-association';
+    assert.equal(author.context.hoaRequestHeaders()['x-hoa-association'], 'test-profile-association');
+    await normal.context.hoaFetch('https://external.invalid/image.svg');
+    assert.equal(normal.calls.at(-1).options.headers, undefined, 'No workspace headers are sent externally');
+    assert.equal(normal.context.hoaRequestUrl('/image.svg'), 'https://test.local/image.svg');
+    let xhrHeaders = {};
+    normal.context.hoaOpenRequest({
+        open() {},
+        setRequestHeader: (key, value) => { xhrHeaders[key] = value; }
+    }, 'POST', '/endpoint.php', false);
+    assert.equal(xhrHeaders['x-hoa-mode'], 'normal');
+
+    let finish;
+    normal.context.fetch = (_url, options) => {
+        if (String(_url).includes('sync_author_mode')) return Promise.resolve({
+            ok: true, json: async () => ({success: true, isAuthorMode: options.headers.get('X-HOA-Mode') === 'author'})
+        });
+        return new Promise(resolve => { finish = resolve; });
+    };
+    const inFlight = normal.context.hoaFetch('/docs_factory/utilities/file_functions.php');
+    const switching = normal.context.HOAWorkspace.switchMode(true);
+    await Promise.resolve();
+    assert.equal(normal.navigations.length, 0, 'Switch waits for in-flight requests');
+    await assert.rejects(normal.context.hoaFetch('/docs_factory/utilities/file_functions.php'), /changing/);
+    finish({ok: true});
+    await inFlight;
+    await switching;
+    assert.equal(new URL(normal.navigations[0]).searchParams.get('hoa_mode'), 'author');
+    assert.equal(author.context.HOAWorkspaceStorage.getItem('currentPathFile'), 'template.md');
+    const restoredMode = windowFor('normal', normal.session, '1', false);
+    assert.equal(new URL(restoredMode.navigations[0]).searchParams.get('hoa_mode'), 'author');
+
+    const failure = windowFor('normal');
+    failure.context.fetch = async () => ({ok: false, json: async () => ({error: 'Author access removed'})});
+    await assert.rejects(failure.context.HOAWorkspace.switchMode(true), /Author access removed/);
+    assert.equal(failure.context.HOAWorkspace.mode, 'normal');
+    assert.equal(failure.navigations.length, 0);
+
+    const profile = windowFor('normal');
+    profile.context.fields = {assn_ID: {value: 'association-A'}, assn_name: {value: 'Saved name'}};
+    profile.context.HOAWorkspace.markProfileBaseline();
+    profile.context.fields.pub_title = {value: 'Publication metadata is not a profile edit'};
+    assert.equal(profile.context.HOAWorkspace.hasProfileChanges(), false);
+    profile.context.fields.assn_name.value = 'Unsaved name';
+    assert.equal(profile.context.HOAWorkspace.hasProfileChanges(), true);
+    await assert.rejects(profile.context.HOAWorkspace.switchMode(true), /Save your profile changes/);
+    assert.equal(profile.navigations.length, 0, 'Unconfirmed profile edits cannot be lost to a reload');
+    await profile.context.HOAWorkspace.switchMode(true, {discardProfile: true});
+    assert.equal(profile.navigations.length, 1, 'Explicit discard allows the confirmed switch');
+
+    const failedSave = windowFor('normal');
+    let failSave;
+    failedSave.context.fetch = () => new Promise(resolve => { failSave = resolve; });
+    const saving = failedSave.context.hoaFetch('/docs_factory/utilities/file_functions.php', {method: 'POST'});
+    const blockedSwitch = failedSave.context.HOAWorkspace.switchMode(true);
+    failSave({ok: false, status: 500});
+    await saving;
+    await assert.rejects(blockedSwitch, /pending operation failed/);
+    assert.equal(failedSave.navigations.length, 0, 'A failed in-flight write cannot be hidden by navigation');
+
+    normal.events.storage({key: 'hoa.logout'});
+    assert.equal(normal.session.length, 0);
+    assert.equal(normal.navigations.at(-1), '/pages/login.php');
+    console.log('PASS window/account/mode storage isolation, refresh, request transports, safe switching, errors, and logout');
+})().catch(error => { console.error(error); process.exitCode = 1; });

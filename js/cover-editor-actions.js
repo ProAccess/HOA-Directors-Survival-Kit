@@ -1259,7 +1259,7 @@
             if (isSvg) {
                 try {
                     // Revalidate so a design re-exported while the dialog is open is never read from the HTTP cache.
-                    const resp = await fetch(url, {
+                    const resp = await hoaFetch(url, {
                         credentials: 'same-origin',
                         cache: 'no-cache'
                     });
@@ -1300,7 +1300,7 @@
                         const href = img.getAttribute('href') || img.getAttribute('xlink:href') || img.getAttributeNS('http://www.w3.org/1999/xlink', 'href');
                         if (href && !href.startsWith('data:')) {
                             try {
-                                const absBase = new URL(href, baseForSvg).toString();
+                                const absBase = hoaRequestUrl(new URL(href, baseForSvg).toString());
                                 const candidates = [absBase];
                                 // Some assets are stored with literal "%20" in filename; browser decodes %20 to spaces.
                                 // Try an escaped-percent variant to address files literally named with "%20".
@@ -1313,7 +1313,7 @@
                                 let resolved = absBase;
                                 for (const candidate of candidates) {
                                     try {
-                                        const testResp = await fetch(candidate, {
+                                        const testResp = await hoaFetch(candidate, {
                                             credentials: 'same-origin'
                                         });
                                         if (testResp.ok) {
@@ -1624,7 +1624,7 @@
                 return `<g cursor="move"><g${turned}>${outline}${hitbox}</g>${text.outerHTML}<g${turned}>${handles}</g></g>`;
             }
             if (el.type === 'image' && el.imagePath) {
-                const href = el.imagePath;
+                const href = hoaRequestUrl(el.imagePath);
                 return `<g ${drag} ${click} cursor="move">${outline}<image href="${href}" x="${x}" y="${y}" width="${w}" height="${h}" opacity="${opacity}" ${selStroke}></image>${handles}</g>`;
             }
             if (el.type === 'shape') {
@@ -1717,7 +1717,7 @@
             const multi = evt && (evt.metaKey || evt.ctrlKey || evt.shiftKey);
 
             async function toDataUrl(href) {
-                const resp = await fetch(href, {
+                const resp = await hoaFetch(href, {
                     credentials: 'same-origin'
                 });
                 if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
@@ -3319,7 +3319,7 @@
                 return;
             }
             // async fetch and tint
-            fetch(el.imagePath, {
+            hoaFetch(el.imagePath, {
                 credentials: 'same-origin'
             }).then(resp => resp.text()).then(txt => {
                 if (!isCurrent()) return;
@@ -4478,7 +4478,7 @@
 
             try {
                 const fileUtilsUrl = (window.HOA_CONFIG && window.HOA_CONFIG.url_path_file_utils) ? window.HOA_CONFIG.url_path_file_utils : FILE_UTILS_URL;
-                const isAuthorMode = (localStorage.getItem('isAuthorMode') || '').toLowerCase() === 'true';
+                const isAuthorMode = (HOAWorkspaceStorage.getItem('isAuthorMode') || '').toLowerCase() === 'true';
                 const selection = typeof getLastPublicationSelection === 'function' ? getLastPublicationSelection() : null;
                 const pubFolder = selection?.publicationName || null;
                 const authorId = window.HOA_CONFIG?.session?.authorId || window.HOA_CONFIG?.session?.uid || (typeof getAuthorID === 'function' ? getAuthorID() : null) || (typeof COVER_SESSION_USER_ID !== 'undefined' ? COVER_SESSION_USER_ID : null);
@@ -4496,7 +4496,7 @@
 
                 const items = imageFiles.map(f => {
                     const fullPath = imagesPath + f.name;
-                    const url = `${fileUtilsUrl}?action=getFile&assn_ID=${encodeURIComponent(userId || '')}&path=${encodeURIComponent(fullPath)}`;
+                    const url = hoaRequestUrl(`${fileUtilsUrl}?action=getFile&assn_ID=${encodeURIComponent(userId || '')}&path=${encodeURIComponent(fullPath)}`);
                     return {
                         name: f.name,
                         path: fullPath,
@@ -4742,7 +4742,7 @@
         async function convertSvgImageToShape(el, svgUrl) {
             if (!el || !svgUrl || !svgUrl.toLowerCase().endsWith('.svg')) return false;
             try {
-                const resp = await fetch(svgUrl, {
+                const resp = await hoaFetch(svgUrl, {
                     credentials: 'same-origin'
                 });
                 if (!resp.ok) return false;
@@ -5955,7 +5955,7 @@
             if ((publicationCoverEditor.state.photoHref || publicationCoverEditor.state.photoLocalPath) && publicationCoverEditor.state.background) {
                 const persistedHref = publicationCoverEditor.state.photoHref || publicationCoverEditor.state.photoLocalPath;
                 try {
-                    const resp = await fetch(persistedHref, {
+                    const resp = await hoaFetch(persistedHref, {
                         method: 'HEAD',
                         credentials: 'same-origin'
                     });

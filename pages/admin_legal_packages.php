@@ -16129,15 +16129,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 ts: Date.now()
             };
 
-            localStorage.setItem('isAuthorMode', 'true');
-            localStorage.setItem('editorOpenRequest', JSON.stringify(request));
+            sessionStorage.setItem('hoa.handoff:<?php echo (int)($_SESSION['uid'] ?? 0); ?>:editorOpenRequest', JSON.stringify(request));
 
             // Store return context so the editor can show a "Return to Legal Packages" button.
             _storeReturnContext(targetLine);
 
             // Navigate in-app so the editor can prompt save/discard/cancel when needed.
             _lpNavigatingAway = true; // suppress the back-nav guard for this intentional navigation
-            window.location.href = 'profiler_form.php';
+            window.location.href = 'profiler_form.php?hoa_mode=author';
         }
 
         // Store the context so the editor can show a "Return to Legal Packages" button.
@@ -16177,7 +16176,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     ctx.editorContext = editorContext;
                 }
             }
-            localStorage.setItem('legalPackagesReturnContext', JSON.stringify(ctx));
+            sessionStorage.setItem('hoa.handoff:<?php echo (int)($_SESSION['uid'] ?? 0); ?>:legalPackagesReturnContext', JSON.stringify(ctx));
         }
 
         function openReferenceInEditorAtLine(line) {
@@ -18817,7 +18816,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             const candidates = [];
             try {
-                const requestRaw = localStorage.getItem('editorOpenRequest');
+                const requestRaw = sessionStorage.getItem('hoa.handoff:<?php echo (int)($_SESSION['uid'] ?? 0); ?>:editorOpenRequest');
                 if (requestRaw) {
                     const request = JSON.parse(requestRaw);
                     if (request && request.pathFile) candidates.push(request.pathFile);
@@ -18825,7 +18824,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             } catch (e) {}
 
             try {
-                const returnRaw = localStorage.getItem('legalPackagesReturnContext');
+                const returnRaw = sessionStorage.getItem('hoa.handoff:<?php echo (int)($_SESSION['uid'] ?? 0); ?>:legalPackagesReturnContext');
                 if (returnRaw) {
                     const ctx = JSON.parse(returnRaw);
                     const preview = ctx && ctx.previewContext ? ctx.previewContext : null;
@@ -20020,11 +20019,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         // When the user clicks "Return to Legal Packages" in the editor, we stored
         // the active tab and link id before navigating.  Restore that state now.
         (function restoreReturnContext() {
-            const raw = localStorage.getItem('legalPackagesReturnContext');
+            const raw = sessionStorage.getItem('hoa.handoff:<?php echo (int)($_SESSION['uid'] ?? 0); ?>:legalPackagesReturnContext');
             if (!raw) return;
             try {
                 const ctx = JSON.parse(raw);
-                localStorage.removeItem('legalPackagesReturnContext');
+                sessionStorage.removeItem('hoa.handoff:<?php echo (int)($_SESSION['uid'] ?? 0); ?>:legalPackagesReturnContext');
                 if (!ctx || (ctx.tab !== 'deps' && ctx.tab !== 'edit-content')) return;
 
                 // Activate the recorded tab.

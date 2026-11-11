@@ -35,9 +35,9 @@ if (!in_array($ext, ['pdf', 'svg'], true)) {
     exit;
 }
 
-$isAuthorMode = !empty($_SESSION['is_author_mode']);
+$isAuthorMode = hoaIsAuthorMode();
 $authorId = $_SESSION['author_id'] ?? null;
-$userId = $_SESSION['assn_ID'] ?? ($payload['assn_id'] ?? null);
+$userId = $payload['assn_id'] ?? hoaAssociationID();
 $authorIdInt = $authorId !== null ? (int) $authorId : null;
 
 $baseDir = null;

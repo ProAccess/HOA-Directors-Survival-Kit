@@ -52,6 +52,7 @@ file_put_contents("$package/_publications.json", json_encode([
     ],
 ]));
 $session = ['login' => true, 'uid' => 1, 'is_author_mode' => true, 'author_catalog_csrf' => 'fixture-csrf'];
+$GLOBALS['hoa_request_context'] = ['mode' => 'author', 'explicit' => true];
 
 // Run the actual HTTP dispatcher in separate PHP processes, still entirely isolated.
 $case = getenv('AUTHOR_CATALOG_ENDPOINT_CASE');
@@ -61,7 +62,7 @@ if ($case !== false && $case !== '') {
     $_SERVER['REQUEST_METHOD'] = $case === 'method' ? 'GET' : 'POST';
     $_POST = ['action' => 'authorStatus', 'authorId' => 2, 'csrf' => 'fixture-csrf'];
     if ($case === 'anonymous') $_SESSION['login'] = false;
-    if ($case === 'normal-mode') $_SESSION['is_author_mode'] = false;
+    if ($case === 'normal-mode') $GLOBALS['hoa_request_context'] = ['mode' => 'normal', 'explicit' => true];
     if ($case === 'csrf') $_POST['csrf'] = 'wrong';
     if ($case === 'permission') Db::execute('UPDATE user_info SET enable_publishing = 0 WHERE uid = 1');
     if ($case === 'author-permission') Db::execute('UPDATE user_info SET enable_author_mode = 0 WHERE uid = 1');

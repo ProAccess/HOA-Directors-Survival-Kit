@@ -120,7 +120,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         data.append('publicationEntryPath', entryPath);
         data.append('assn_ID', fields.assn_ID.value);
         data.append('forceAuthorMode', 'true');
-        const response = await fetch('/docs_factory/utilities/file_functions.php', { method: 'POST', body: data });
+        const response = await hoaFetch('/docs_factory/utilities/file_functions.php', { method: 'POST', body: data });
         const result = await response.json();
         if (!response.ok || !result.success) throw new Error(result.message || 'Cannot verify fixed publication downloads.');
         return result;
@@ -348,7 +348,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 probeUrl
             });
             if (isFileUtils) {
-                const alt = await fetch(probeUrl, {
+                const alt = await hoaFetch(probeUrl, {
                     method: 'GET',
                     credentials: 'same-origin',
                     headers: {
@@ -363,7 +363,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                     ok = true;
                 }
                 if (!ok) {
-                    const resp = await fetch(probeUrl, {
+                    const resp = await hoaFetch(probeUrl, {
                         method: 'HEAD',
                         credentials: 'same-origin'
                     });
@@ -372,7 +372,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                     ok = !!resp?.ok && mimeMatches(resp);
                 }
             } else {
-                const resp = await fetch(probeUrl, {
+                const resp = await hoaFetch(probeUrl, {
                     method: 'HEAD',
                     credentials: 'same-origin'
                 });
@@ -380,7 +380,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 contentType = resp?.headers?.get('content-type') || '';
                 ok = !!resp?.ok && mimeMatches(resp);
                 if (!ok && resp?.status === 405) {
-                    const alt = await fetch(probeUrl, {
+                    const alt = await hoaFetch(probeUrl, {
                         method: 'GET',
                         credentials: 'same-origin',
                         headers: {
@@ -531,7 +531,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             fd.append('assn_ID', assnId);
             fd.append('pathFile', relCoverPath);
             appendExplicitModeFlags(fd, ctx.isAuthorMode);
-            const resp = await fetch(FILE_UTILS_URL, {
+            const resp = await hoaFetch(FILE_UTILS_URL, {
                 method: 'POST',
                 credentials: 'same-origin',
                 body: fd
@@ -749,7 +749,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         // Download a display-safe SVG copy with relative image hrefs resolved to absolute URLs.
         if (kind === 'svg') {
             try {
-                const resp = await fetch(downloadUrl, {
+                const resp = await hoaFetch(downloadUrl, {
                     method: 'GET',
                     credentials: 'same-origin'
                 });
@@ -1257,7 +1257,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
     const COVER_SESSION_AUTHOR_ID = <?php echo json_encode($_SESSION['author_id'] ?? null); ?>;
     const COVER_SESSION_USER_ID = <?php echo json_encode($_SESSION['uid'] ?? null); ?>;
     const COVER_SESSION_ASSN_ID = <?php echo json_encode($_SESSION['assn_ID'] ?? null); ?>;
-    const COVER_IS_AUTHOR_MODE = <?php echo json_encode(isset($_SESSION['is_author_mode']) && $_SESSION['is_author_mode']); ?>;
+    const COVER_IS_AUTHOR_MODE = <?php echo json_encode(hoaIsAuthorMode()); ?>;
     const CURRENT_USER_IS_ADMIN = <?php echo json_encode(isset($_SESSION['user_type']) && (int)$_SESSION['user_type'] === USER_TYPE_ADMIN); ?>;
     // Debug flag for cover merge logging; ties to PHP $debug (and HOA_CONFIG.debug) by default
     if (typeof window.COVER_MERGE_DEBUG === 'undefined') {
@@ -1276,7 +1276,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 const bodyNormal = document.body.classList.contains('normal-mode');
                 liveAuthor = bodyAuthor && !bodyNormal;
                 if (!liveAuthor) {
-                    liveAuthor = (localStorage.getItem('isAuthorMode') || '').toLowerCase() === 'true';
+                    liveAuthor = (HOAWorkspaceStorage.getItem('isAuthorMode') || '').toLowerCase() === 'true';
                 }
             }
         } catch (_e) {
@@ -1309,7 +1309,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                     coverContext: ctx
                 });
             }
-            return `${FILE_UTILS_URL}?action=getFile&assn_ID=${encodeURIComponent(ctx.fileUserId || '')}&path=${encodeURIComponent(cleanPath)}`;
+            return hoaRequestUrl(`${FILE_UTILS_URL}?action=getFile&assn_ID=${encodeURIComponent(ctx.fileUserId || '')}&path=${encodeURIComponent(cleanPath)}`);
         };
     }
 
@@ -1346,7 +1346,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         if (typeof window.isAuthorModeActive !== 'function') {
             const fallbackBool = (typeof window.isAuthorModeActive === 'boolean') ? window.isAuthorModeActive : false;
             window.isAuthorModeActive = function() {
-                const stored = (localStorage.getItem('isAuthorMode') || '').toLowerCase() === 'true';
+                const stored = (HOAWorkspaceStorage.getItem('isAuthorMode') || '').toLowerCase() === 'true';
                 return stored || fallbackBool;
             };
         }
@@ -1580,7 +1580,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             // Cache-bust to ensure the latest template content is always fetched
             formData.append('cacheBust', Date.now());
 
-            const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+            const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                 method: 'POST',
                 body: formData,
                 cache: 'no-store',
@@ -1947,7 +1947,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             timestamp: Date.now()
         };
         const storageKey = `selectedPublication_${currentMode}`;
-        sessionStorage.setItem(storageKey, JSON.stringify(selectionData));
+        HOAWorkspaceStorage.setItem(storageKey, JSON.stringify(selectionData));
         console.log(`Publication selection saved for ${currentMode} mode:`, selectionData);
 
         // Update Package & Publish tab state when template selection changes
@@ -1963,7 +1963,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         try {
             const currentMode = getCurrentModeForStorage();
             const storageKey = `selectedPublication_${currentMode}`;
-            const stored = sessionStorage.getItem(storageKey);
+            const stored = HOAWorkspaceStorage.getItem(storageKey);
             if (stored) {
                 const selectionData = JSON.parse(stored);
                 console.log(`Retrieved publication selection for ${currentMode} mode:`, selectionData);
@@ -1977,8 +1977,8 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
 
     function clearPublicationSelection() {
         // Clear selections for both modes
-        sessionStorage.removeItem('selectedPublication_normal');
-        sessionStorage.removeItem('selectedPublication_author');
+        HOAWorkspaceStorage.removeItem('selectedPublication_normal');
+        HOAWorkspaceStorage.removeItem('selectedPublication_author');
         console.log('Cleared publication selections for both modes');
     }
 
@@ -1987,7 +1987,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         // Use the same logic as generate.php for consistency
         const bodyIsAuthorMode = document.body.classList.contains('author-mode');
         const bodyIsNormalMode = document.body.classList.contains('normal-mode');
-        const localStorageAuthorMode = localStorage.getItem('isAuthorMode') === 'true';
+        const localStorageAuthorMode = HOAWorkspaceStorage.getItem('isAuthorMode') === 'true';
 
         // Use body class as the source of truth (controlled by the main toggle)
         // If neither class is present, default to normal mode
@@ -2097,7 +2097,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             if (typeof window.isAuthorMode === 'function') {
                 isAuthor = window.isAuthorMode();
             } else {
-                isAuthor = localStorage.getItem('isAuthorMode') === 'true';
+                isAuthor = HOAWorkspaceStorage.getItem('isAuthorMode') === 'true';
             }
 
             console.log(`🔄 Loading test profiles for ${context}...`);
@@ -2119,7 +2119,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 if (!authorId || authorId === '') {
                     console.warn('⚠️ Author ID missing from session, attempting refresh...');
                     try {
-                        const refreshResponse = await fetch('<?php echo $url_base; ?>docs_factory/utilities/refresh_author_session.php');
+                        const refreshResponse = await hoaFetch('<?php echo $url_base; ?>docs_factory/utilities/refresh_author_session.php');
                         const refreshResult = await refreshResponse.json();
 
                         if (refreshResult.success) {
@@ -2157,7 +2157,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             // Cache-bust to ensure the latest template content is always fetched (prevent stale Test Publish inputs)
             formData.append('cacheBust', Date.now());
 
-            const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+            const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                 method: 'POST',
                 body: formData,
                 cache: 'no-store',
@@ -2424,7 +2424,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             fd.append('templateName', templateName);
             appendExplicitModeFlags(fd);
 
-            const resp = await fetch(FILE_UTILS_URL, {
+            const resp = await hoaFetch(FILE_UTILS_URL, {
                 method: 'POST',
                 credentials: 'same-origin',
                 body: fd
@@ -2592,7 +2592,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         appendExplicitModeFlags(fd);
 
         try {
-            const resp = await fetch(FILE_UTILS_URL, {
+            const resp = await hoaFetch(FILE_UTILS_URL, {
                 method: 'POST',
                 credentials: 'same-origin',
                 body: fd,
@@ -2739,7 +2739,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         try {
             // Check actual theme state from body class as well as localStorage
             const bodyIsAuthorMode = document.body.classList.contains('author-mode');
-            const localStorageAuthorMode = localStorage.getItem('isAuthorMode') === 'true';
+            const localStorageAuthorMode = HOAWorkspaceStorage.getItem('isAuthorMode') === 'true';
 
             // Use body class as the source of truth (it's controlled by the main toggle)
             const isAuthorMode = bodyIsAuthorMode;
@@ -2748,7 +2748,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             const primaryColor = isAuthorMode ? '<?php echo $color_dark_dev; ?>' : '<?php echo $color_dark_norm; ?>';
 
             // Get publication metadata from the same source as generate.php
-            const publicationsResponse = await fetch('<?php echo $url_base; ?>pages/publications.php?primaryColor=' + encodeURIComponent(primaryColor) + '&isAuthorMode=' + isAuthorMode);
+            const publicationsResponse = await hoaFetch('<?php echo $url_base; ?>pages/publications.php?primaryColor=' + encodeURIComponent(primaryColor) + '&isAuthorMode=' + isAuthorMode);
             const publicationsHTML = await publicationsResponse.text();
 
             // Create a temporary DOM element to parse the publications HTML
@@ -3749,7 +3749,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             saveFormData.append('yamlContentString', yamlStringToSend);
             appendExplicitModeFlags(saveFormData);
 
-            const updateResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
+            const updateResponse = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                 method: 'POST',
                 body: saveFormData
             });
@@ -3798,7 +3798,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         formData.append('publicationAuthor', currentRow?.dataset.pubAuthor || '');
 
         try {
-            const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+            const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                 method: 'POST',
                 body: formData
             });
@@ -3879,7 +3879,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             fd.append('processedContent', processedContent);
         }
         appendExplicitModeFlags(fd, state.authorMode);
-        const response = await fetch(FILE_UTILS_URL, { method: 'POST', body: fd });
+        const response = await hoaFetch(FILE_UTILS_URL, { method: 'POST', body: fd });
         const result = await response.json();
         if (!response.ok || result.success !== true) {
             throw new Error(result.message || 'Could not verify prepared publication inputs.');
@@ -3902,7 +3902,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         metadataFormData.append('assn_ID', assn_ID);
         metadataFormData.append('yamlFileRelativePath', selectedYamlFileForMdSource);
         appendExplicitModeFlags(metadataFormData, authorModeActive);
-        const metadataResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
+        const metadataResponse = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
             method: 'POST',
             body: metadataFormData
         });
@@ -3942,7 +3942,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             noRefs: true
         }) + "\n---");
 
-        const prepareMdResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
+        const prepareMdResponse = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
             method: 'POST',
             body: prepareMdFormData
         });
@@ -4021,7 +4021,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 createFolderFormData.append('folderName', 'css-md');
                 appendExplicitModeFlags(createFolderFormData);
 
-                const createResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
+                const createResponse = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                     method: 'POST',
                     body: createFolderFormData
                 });
@@ -4042,7 +4042,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             copyFormData.append('targetFile', templateDirectory + '/css-md/mdstyles.css');
             appendExplicitModeFlags(copyFormData);
 
-            const copyResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
+            const copyResponse = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                 method: 'POST',
                 body: copyFormData
             });
@@ -4137,7 +4137,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             checkFormData.append('filePathRelative', rmdPath);
             appendExplicitModeFlags(checkFormData, isAuthorMode);
 
-            const checkResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
+            const checkResponse = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                 method: 'POST',
                 body: checkFormData
             });
@@ -4162,6 +4162,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
 
             // Add Author mode information for proper path resolution
             convertFormData.append('isAuthorMode', isAuthorMode ? 'true' : 'false');
+            convertFormData.append('state_abbr', fields.state_abbr?.value || '');
             if (isAuthorMode && publicationEntryFile) {
                 convertFormData.append('publicationEntryFile', publicationEntryFile);
             }
@@ -4189,7 +4190,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                         await new Promise(resolve => setTimeout(resolve, 500));
                     }
 
-                    const convertResponse = await fetch("<?php echo $convert_util ?>", {
+                    const convertResponse = await hoaFetch("<?php echo $convert_util ?>", {
                         method: 'POST',
                         body: convertFormData
                     });
@@ -4320,7 +4321,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             deleteTempData.append('pathFile', filePath);
 
             try {
-                const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                     method: 'POST',
                     body: formData
                 });
@@ -4911,18 +4912,18 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
     function initializeValidationTracking() {
         try {
             const modeKey = getValidationStorageKeyForCurrentMode();
-            const stored = localStorage.getItem(modeKey);
+            const stored = HOAWorkspaceStorage.getItem(modeKey);
 
             // One-time backward compatibility: migrate legacy shared key into
             // the current mode-scoped key, then stop using the shared key.
             if (!stored) {
-                const legacy = localStorage.getItem('hoakit_validated_templates');
+                const legacy = HOAWorkspaceStorage.getItem('hoakit_validated_templates');
                 if (legacy) {
-                    localStorage.setItem(modeKey, legacy);
+                    HOAWorkspaceStorage.setItem(modeKey, legacy);
                 }
             }
 
-            const modeStored = localStorage.getItem(modeKey);
+            const modeStored = HOAWorkspaceStorage.getItem(modeKey);
 
             if (modeStored) {
                 const data = JSON.parse(modeStored);
@@ -4940,7 +4941,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
     function saveValidationTracking() {
         try {
             const data = Object.fromEntries(window.validatedTemplates);
-            localStorage.setItem(getValidationStorageKeyForCurrentMode(), JSON.stringify(data));
+            HOAWorkspaceStorage.setItem(getValidationStorageKeyForCurrentMode(), JSON.stringify(data));
             console.log('💾 Saved validation tracking state:', data);
         } catch (error) {
             console.warn('Error saving validation tracking state:', error);
@@ -5144,7 +5145,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         console.log(`🔍 FILE MODIFICATION CHECK: Checking ${templatePath} against timestamp ${validationTimestamp}`);
 
         try {
-            const response = await fetch('/docs_factory/utilities/file_functions.php', {
+            const response = await hoaFetch('/docs_factory/utilities/file_functions.php', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded',
@@ -6475,7 +6476,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             const encodedPath = path.split('/').map(encodeURIComponent).join('/');
             const url = baseUrl + encodedPath;
             try {
-                const resp = await fetch(url, { method: 'HEAD', cache: 'no-store' });
+                const resp = await hoaFetch(url, { method: 'HEAD', cache: 'no-store' });
                 return { path, fullMatch, ok: resp.ok };
             } catch (e) {
                 return { path, fullMatch, ok: false };
@@ -7029,7 +7030,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 setTimeout(async () => {
                     try {
                         // Re-check current file after tab switch using correct method
-                        const currentFileAfterSwitch = sessionStorage.getItem("currentPathFile") || window.currentPathFile || null;
+                        const currentFileAfterSwitch = HOAWorkspaceStorage.getItem("currentPathFile") || window.currentPathFile || null;
 
                         if (currentFileAfterSwitch !== targetFile) {
                             console.log(`📄 Loading template file: ${targetFile}`);
@@ -7272,7 +7273,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             // Cache-bust to avoid stale template content during Test Publish
             formData.append('cacheBust', Date.now());
 
-            const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+            const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                 method: 'POST',
                 body: formData,
                 cache: 'no-store',
@@ -7387,7 +7388,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             formData.append('pathFile', tempFilePath);
             formData.append('content', processedContent);
 
-            const saveResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
+            const saveResponse = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                 method: 'POST',
                 body: formData
             });
@@ -7443,7 +7444,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                     deleteFormData.append('assn_ID', assn_ID);
                     deleteFormData.append('pathFile', tempFilePath);
 
-                    await fetch("<?php echo $url_path_file_utils; ?>", {
+                    await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                         method: 'POST',
                         body: deleteFormData
                     });
@@ -7543,7 +7544,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                     pathDir: targetDirPath
                 });
 
-                const checkResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
+                const checkResponse = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                     method: 'POST',
                     body: checkFormData
                 });
@@ -7568,7 +7569,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                         deleteFormData.append('pathFile', desiredFilePath);
                         appendExplicitModeFlags(deleteFormData, isAuthorMode);
 
-                        const deleteResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
+                        const deleteResponse = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                             method: 'POST',
                             body: deleteFormData
                         });
@@ -7586,7 +7587,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                             verifyFormData.append('pathFile', targetDirPath + '/');
                             appendExplicitModeFlags(verifyFormData, isAuthorMode);
 
-                            const verifyResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
+                            const verifyResponse = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                                 method: 'POST',
                                 body: verifyFormData
                             });
@@ -7623,7 +7624,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 appendExplicitModeFlags(proactiveDeleteFormData, isAuthorMode);
 
                 try {
-                    const proactiveDeleteResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
+                    const proactiveDeleteResponse = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                         method: 'POST',
                         body: proactiveDeleteFormData
                     });
@@ -7656,7 +7657,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 targetPathFile: desiredFilePath
             });
 
-            const moveResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
+            const moveResponse = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                 method: 'POST',
                 body: moveFormData
             });
@@ -7724,7 +7725,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                     checkFormData.append('assn_ID', assn_ID);
                     checkFormData.append('pathDir', dirName);
 
-                    const checkResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
+                    const checkResponse = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                         method: 'POST',
                         body: checkFormData
                     });
@@ -7742,7 +7743,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                         deleteFileData.append('assn_ID', assn_ID);
                         deleteFileData.append('pathFile', artifactPath);
 
-                        const deleteResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
+                        const deleteResponse = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                             method: 'POST',
                             body: deleteFileData
                         });
@@ -7821,7 +7822,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             // Cache-bust preview fetch to avoid stale HTML reads
             formData.append('cacheBust', Date.now());
 
-            const response = await fetch('/docs_factory/utilities/file_functions.php', {
+            const response = await hoaFetch('/docs_factory/utilities/file_functions.php', {
                 method: 'POST',
                 body: formData,
                 cache: 'no-store',
@@ -7967,7 +7968,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             };
 
             const storageKey = `templateFile_${templateName}_${format}`;
-            sessionStorage.setItem(storageKey, JSON.stringify(templateFileInfo));
+            HOAWorkspaceStorage.setItem(storageKey, JSON.stringify(templateFileInfo));
 
             console.log(`💾 Stored file info for ${templateName} (${format}):`, templateFileInfo);
             console.log(`🔍 Storage key: ${storageKey}`);
@@ -8221,7 +8222,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 formData.append('assn_ID', assnID);
                 formData.append('pathFile', relativePath);
 
-                const response = await fetch('/docs_factory/utilities/file_functions.php', {
+                const response = await hoaFetch('/docs_factory/utilities/file_functions.php', {
                     method: 'POST',
                     body: formData
                 });
@@ -8516,7 +8517,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             // Cache-bust preview fetch to avoid stale HTML reads
             formData.append('cacheBust', Date.now());
 
-            const response = await fetch('/docs_factory/utilities/file_functions.php', {
+            const response = await hoaFetch('/docs_factory/utilities/file_functions.php', {
                 method: 'POST',
                 body: formData,
                 cache: 'no-store',
@@ -8663,7 +8664,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 formData.append('filePathRelative', relativePath);
                 appendExplicitModeFlags(formData, currentMode === 'author');
 
-                const response = await fetch('/docs_factory/utilities/file_functions.php', {
+                const response = await hoaFetch('/docs_factory/utilities/file_functions.php', {
                     method: 'POST',
                     body: formData
                 });
@@ -8802,7 +8803,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             formData.append('output_name', fileName.replace('.html', ''));
             formData.append('author_mode', currentMode === 'author' ? 'true' : 'false'); // Add author mode flag
 
-            const response = await fetch('/docs_factory/utilities/file_functions.php', {
+            const response = await hoaFetch('/docs_factory/utilities/file_functions.php', {
                 method: 'POST',
                 body: formData
             });
@@ -8858,7 +8859,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
 
         for (let attempt = 1; attempt <= maxAttempts; attempt++) {
             try {
-                const response = await fetch('/docs_factory/utilities/file_functions.php', {
+                const response = await hoaFetch('/docs_factory/utilities/file_functions.php', {
                     method: 'POST',
                     body: new URLSearchParams({
                         action: 'checkFileSize',
@@ -9029,7 +9030,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         formData.append('assn_ID', assn_ID);
         formData.append('pathFile', pathFile); // Parameter must be 'pathFile' not 'path'
 
-        const response = await fetch('/docs_factory/utilities/file_functions.php', {
+        const response = await hoaFetch('/docs_factory/utilities/file_functions.php', {
             method: 'POST',
             body: formData
         });
@@ -9687,7 +9688,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             const formData = new FormData();
             formData.append('action', 'getUserInfo');
 
-            const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+            const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                 method: 'POST',
                 body: formData
             });
@@ -9930,7 +9931,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             }
 
             if (/file_functions\.php\?action=getFile/i.test(filePath || '')) {
-                const response = await fetch(filePath, {
+                const response = await hoaFetch(filePath, {
                     method: 'GET',
                     credentials: 'same-origin'
                 });
@@ -9999,7 +10000,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                     normalizedPath
                 });
 
-                const response = await fetch(fileUrl, {
+                const response = await hoaFetch(fileUrl, {
                     method: 'POST',
                     body: formData
                 });
@@ -10052,7 +10053,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 // file_functions.php expects 'pathFile' for downloadFile action
                 formData.append('pathFile', relativePath);
 
-                const response = await fetch('/docs_factory/utilities/file_functions.php', {
+                const response = await hoaFetch('/docs_factory/utilities/file_functions.php', {
                     method: 'POST',
                     body: formData
                 });
@@ -10140,7 +10141,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             formData.append('publicationSubtitle', currentRow?.dataset.pubSubtitle || '');
             formData.append('publicationAuthor', currentRow?.dataset.pubAuthor || '');
 
-            const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+            const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                 method: 'POST',
                 body: formData
             });
@@ -10189,7 +10190,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             form.append('assn_ID', assnId);
             form.append('yamlFileRelativePath', yamlPath);
             appendExplicitModeFlags(form);
-            fetch("<?php echo $url_path_file_utils; ?>", { method: 'POST', body: form, credentials: 'same-origin' })
+            hoaFetch("<?php echo $url_path_file_utils; ?>", { method: 'POST', body: form, credentials: 'same-origin' })
                 .catch(error => console.warn('Cover-back cleanup request failed:', error));
         });
         observer.observe(parent, { childList: true });
@@ -10785,7 +10786,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                     const sel = typeof getLastPublicationSelection === 'function' ? getLastPublicationSelection() : null;
                     const pub = sel?.publicationName || publicationName || '';
                     if (!pub || !base) return raw;
-                    const isAuthor = (localStorage.getItem('isAuthorMode') || '').toLowerCase() === 'true';
+                    const isAuthor = (HOAWorkspaceStorage.getItem('isAuthorMode') || '').toLowerCase() === 'true';
                     const rel = isAuthor ? `templates/${pub}/images-md/${base}` : `${pub}/images-md/${base}`;
                     return rel;
                 };
@@ -10864,7 +10865,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 saveFormData.append('publicationEntryFile', lastSelection.selectedMdFile.split('/').pop());
             }
 
-            const saveResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
+            const saveResponse = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                 method: 'POST',
                 body: saveFormData
             });
@@ -11886,7 +11887,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         if (page.output_digest === digest && savedName === outputName && page.output_modified &&
             page.output_svg && page.output_pdf && page.output_png) {
             const assets = await Promise.all([page.output_svg, page.output_pdf, page.output_png].map(url =>
-                fetch(resolveCoverBackAssetUrl(url, publicationName), { method: 'HEAD', credentials: 'same-origin', cache: 'no-store' })));
+                hoaFetch(resolveCoverBackAssetUrl(url, publicationName), { method: 'HEAD', credentials: 'same-origin', cache: 'no-store' })));
             if (!designIsCurrent()) throw new Error('The cover-back design changed during export. Please save again.');
             // A back saved and then abandoned with Cancel overwrites these files, so the files must still be the ones
             // this record describes; the server's modification time is compared, not the browser's clock.
@@ -11896,7 +11897,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         }
         const template = parseCoverTemplateLocation(page.template);
         setPublicationSaveStatus(`Writing ${outputName}.svg, .pdf, .png, and .jpg…`);
-        const response = await fetch(COVER_COMPOSE_API, {
+        const response = await hoaFetch(COVER_COMPOSE_API, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             credentials: 'same-origin',
@@ -11944,7 +11945,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         savedPage.output_path = savedPage.output_png;
         savedPage.output_digest = digest;
         // The server's time for the file just written, so a later reuse check can tell whether it was replaced.
-        const written = await fetch(resolveCoverBackAssetUrl(savedPage.output_svg, publicationName),
+        const written = await hoaFetch(resolveCoverBackAssetUrl(savedPage.output_svg, publicationName),
             { method: 'HEAD', credentials: 'same-origin', cache: 'no-store' }).catch(() => null);
         savedPage.output_modified = written?.ok ? (written.headers.get('last-modified') || '') : '';
     }
@@ -12072,7 +12073,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 if (Array.isArray(source)) source.forEach(file => data.append('downloadFiles[]', file, file.name));
                 else data.append('sourceFilePath', source);
             }
-            const response = await fetch(window.HOA_CONFIG?.url_path_file_utils || '../docs_factory/utilities/file_functions.php', {
+            const response = await hoaFetch(window.HOA_CONFIG?.url_path_file_utils || '../docs_factory/utilities/file_functions.php', {
                 method: 'POST', body: data
             });
             const result = await response.json();
@@ -12328,7 +12329,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             if (/^https?:/i.test(path) || path.startsWith('data:')) return path;
             const cleanPath = stripDocsFactoryPrefix(path);
             const ctx = getCoverRuntimeContext();
-            return `${fileUtilsUrl}?action=getFile&assn_ID=${encodeURIComponent(ctx.fileUserId || '')}&path=${encodeURIComponent(cleanPath)}`;
+            return hoaRequestUrl(`${fileUtilsUrl}?action=getFile&assn_ID=${encodeURIComponent(ctx.fileUserId || '')}&path=${encodeURIComponent(cleanPath)}`);
         };
 
         const coverEnabled = (typeof yamlData.cover_enabled === 'boolean') ? yamlData.cover_enabled : (typeof yamlData.cover === 'boolean' ? yamlData.cover : true);
@@ -12963,7 +12964,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
 
         try {
             const ctx = getCoverRuntimeContext();
-            const resp = await fetch(`${COVER_TEMPLATES_API}?assn_id=${encodeURIComponent(ctx.assnId || '')}`, {
+            const resp = await hoaFetch(`${COVER_TEMPLATES_API}?assn_id=${encodeURIComponent(ctx.assnId || '')}`, {
                 credentials: 'same-origin'
             });
             if (window?.HOA_CONFIG?.debug) {
@@ -13052,7 +13053,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                     fd.append('action', 'getFileList');
                     fd.append('assn_ID', assn);
                     fd.append('pathFile', normalizeDocCoverFolderPath(coverFolderPath));
-                    const listResp = await fetch('/docs_factory/utilities/file_functions.php', {
+                    const listResp = await hoaFetch('/docs_factory/utilities/file_functions.php', {
                         method: 'POST',
                         credentials: 'same-origin',
                         body: fd
@@ -13070,7 +13071,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                             const nm = (f.name || '').toLowerCase();
                             if (!nm || !nm.endsWith('.svg')) return; // only allow SVG as editable covers
                             const relPath = `${normalizeDocCoverFolderPath(coverFolderPath)}${f.name}`;
-                            const served = `${FILE_UTILS_URL}?action=getFile&assn_ID=${encodeURIComponent(assn)}&path=${encodeURIComponent(relPath)}`;
+                            const served = hoaRequestUrl(`${FILE_UTILS_URL}?action=getFile&assn_ID=${encodeURIComponent(assn)}&path=${encodeURIComponent(relPath)}`);
                             pushDocCover(served);
                         });
                     }
@@ -13138,7 +13139,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                     const isSvg = safeName.toLowerCase().endsWith('.svg');
                     const objType = isSvg ? 'image/svg+xml' : 'image/png';
                     try {
-                        const resp = await fetch(served, {
+                        const resp = await hoaFetch(served, {
                             method: 'GET',
                             cache: 'no-store'
                         });
@@ -13419,7 +13420,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             assn_id: ctx.assnId || undefined,
             template_path: relPath || undefined
         };
-        const resp = await fetch(COVER_DELETE_API, {
+        const resp = await hoaFetch(COVER_DELETE_API, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -13990,7 +13991,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
     }
 
     function isAuthorModeActive() {
-        return !!(window?.HOA_CONFIG?.session?.authorMode || window?.HOA_CONFIG?.session?.isAuthor || window?.HOA_CONFIG?.isAuthorMode || (typeof COVER_IS_AUTHOR_MODE !== 'undefined' && COVER_IS_AUTHOR_MODE));
+        return HOAWorkspace.mode === 'author';
     }
 
     function updateBylinePermissionVisibility() {
@@ -14015,7 +14016,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         const fileUtilsUrl = (window.HOA_CONFIG && window.HOA_CONFIG.url_path_file_utils) ? window.HOA_CONFIG.url_path_file_utils : '<?php echo $url_path_file_utils; ?>';
 
         // Mode-aware ids and picker path
-        const isAuthorMode = (localStorage.getItem('isAuthorMode') || '').toLowerCase() === 'true';
+        const isAuthorMode = (HOAWorkspaceStorage.getItem('isAuthorMode') || '').toLowerCase() === 'true';
         const selection = typeof getLastPublicationSelection === 'function' ? getLastPublicationSelection() : null;
         const pubFolder = selection?.publicationName || null;
         const authorId = window.HOA_CONFIG?.session?.authorId || window.HOA_CONFIG?.session?.uid || (typeof getAuthorID === 'function' ? getAuthorID() : null) || (typeof COVER_SESSION_USER_ID !== 'undefined' ? COVER_SESSION_USER_ID : null);
@@ -14028,25 +14029,25 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             window.coverPhotoPickerPath = `${pubFolder}/${imagesFolder}/`;
         } else if (userId) {
             // pubFolder not resolved: fall back to currentPath so the picker can still open.
-            const currentStoredPath = localStorage.getItem('currentPath') || '';
+            const currentStoredPath = HOAWorkspaceStorage.getItem('currentPath') || '';
             window.coverPhotoPickerPath = currentStoredPath || 'images-md/';
         }
 
         const desiredPath = window.coverPhotoPickerPath || null;
-        const prevPath = desiredPath ? localStorage.getItem('currentPath') : null;
-        const prevPathFile = desiredPath ? localStorage.getItem('currentPathFile') : null;
+        const prevPath = desiredPath ? HOAWorkspaceStorage.getItem('currentPath') : null;
+        const prevPathFile = desiredPath ? HOAWorkspaceStorage.getItem('currentPathFile') : null;
         if (desiredPath) {
-            localStorage.setItem('currentPath', desiredPath);
-            localStorage.setItem('currentPathFile', desiredPath);
+            HOAWorkspaceStorage.setItem('currentPath', desiredPath);
+            HOAWorkspaceStorage.setItem('currentPathFile', desiredPath);
         }
 
         const restorePickerState = () => {
             if (window.imagePickerOverride && window.imagePickerOverride !== onImageSelected) return;
             if (desiredPath) {
-                if (prevPath !== null) localStorage.setItem('currentPath', prevPath);
-                else localStorage.removeItem('currentPath');
-                if (prevPathFile !== null) localStorage.setItem('currentPathFile', prevPathFile);
-                else localStorage.removeItem('currentPathFile');
+                if (prevPath !== null) HOAWorkspaceStorage.setItem('currentPath', prevPath);
+                else HOAWorkspaceStorage.removeItem('currentPath');
+                if (prevPathFile !== null) HOAWorkspaceStorage.setItem('currentPathFile', prevPathFile);
+                else HOAWorkspaceStorage.removeItem('currentPathFile');
             }
             window.imagePickerOverride = null;
             window.coverPhotoPickerPath = null;
@@ -14062,7 +14063,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 return true;
             }
             const absPath = absolutePath || relativePath;
-            const href = `${fileUtilsUrl}?action=getFile&assn_ID=${encodeURIComponent(userId || '')}&path=${encodeURIComponent(absPath)}`;
+            const href = hoaRequestUrl(`${fileUtilsUrl}?action=getFile&assn_ID=${encodeURIComponent(userId || '')}&path=${encodeURIComponent(absPath)}`);
             const photoUrlForBg = href; // use served URL so author/userfile paths resolve correctly
             const lower = href.toLowerCase();
             if (lower.endsWith('.svg')) {
@@ -14130,7 +14131,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         };
         try {
             const ctx = getCoverRuntimeContext();
-            const resp = await fetch(`${COVER_TEMPLATES_API}?assn_id=${encodeURIComponent(ctx.assnId || '')}`, {
+            const resp = await hoaFetch(`${COVER_TEMPLATES_API}?assn_id=${encodeURIComponent(ctx.assnId || '')}`, {
                 credentials: 'same-origin'
             });
             if (!resp.ok) return {
@@ -14266,7 +14267,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 }
             }
 
-            const resp = await fetch(COVER_SAVE_SVG_API, {
+            const resp = await hoaFetch(COVER_SAVE_SVG_API, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -14326,7 +14327,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
     async function verifySavedSvgMatches(url, expectedSvg, outputName) {
         try {
             if (!url || !expectedSvg) return;
-            const resp = await fetch(url + (url.includes('?') ? '&' : '?') + 'cb=' + Date.now(), {
+            const resp = await hoaFetch(url + (url.includes('?') ? '&' : '?') + 'cb=' + Date.now(), {
                 credentials: 'same-origin'
             });
             if (!resp.ok) return;
@@ -14406,9 +14407,9 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 const jpgPath = swapExt(decodedPath, 'jpg');
                 const pdfPath = swapExt(decodedPath, 'pdf');
                 return {
-                    png: `${FILE_UTILS_URL}?action=getFile&assn_ID=${encodeURIComponent(currentUserId || '')}&path=${encodeURIComponent(pngPath)}`,
-                    jpg: `${FILE_UTILS_URL}?action=getFile&assn_ID=${encodeURIComponent(currentUserId || '')}&path=${encodeURIComponent(jpgPath)}`,
-                    pdf: `${FILE_UTILS_URL}?action=getFile&assn_ID=${encodeURIComponent(currentUserId || '')}&path=${encodeURIComponent(pdfPath)}`
+                    png: hoaRequestUrl(`${FILE_UTILS_URL}?action=getFile&assn_ID=${encodeURIComponent(currentUserId || '')}&path=${encodeURIComponent(pngPath)}`),
+                    jpg: hoaRequestUrl(`${FILE_UTILS_URL}?action=getFile&assn_ID=${encodeURIComponent(currentUserId || '')}&path=${encodeURIComponent(jpgPath)}`),
+                    pdf: hoaRequestUrl(`${FILE_UTILS_URL}?action=getFile&assn_ID=${encodeURIComponent(currentUserId || '')}&path=${encodeURIComponent(pdfPath)}`)
                 };
             }
         } catch (_e) {}
@@ -14460,14 +14461,14 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 const pathParam = u.searchParams.get('path');
                 if (pathParam) {
                     const rel = ensureTemplatesPrefixIfAuthor(decodeURIComponent(pathParam));
-                    return `${FILE_UTILS_URL}?action=getFile&assn_ID=${encodeURIComponent(currentUserId || '')}&path=${encodeURIComponent(rel)}`;
+                    return hoaRequestUrl(`${FILE_UTILS_URL}?action=getFile&assn_ID=${encodeURIComponent(currentUserId || '')}&path=${encodeURIComponent(rel)}`);
                 }
                 return rawUrl;
             }
             const pathParam = u.searchParams.get('path');
             if (pathParam) {
                 const rel = ensureTemplatesPrefixIfAuthor(decodeURIComponent(pathParam));
-                return `${FILE_UTILS_URL}?action=getFile&assn_ID=${encodeURIComponent(currentUserId || '')}&path=${encodeURIComponent(rel)}`;
+                return hoaRequestUrl(`${FILE_UTILS_URL}?action=getFile&assn_ID=${encodeURIComponent(currentUserId || '')}&path=${encodeURIComponent(rel)}`);
             }
             const path = (u.pathname || '').replace(/^\//, '');
             // Cover templates are already web-served; avoid proxying through file_utils to prevent mode/path issues
@@ -14478,14 +14479,14 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 // Preserve the userfiles/authorfiles prefix so file_utils can locate the file
                 const relRaw = decodeURIComponent(path.replace(/^docs_factory\//, ''));
                 const rel = ensureTemplatesPrefixIfAuthor(relRaw);
-                return `${FILE_UTILS_URL}?action=getFile&assn_ID=${encodeURIComponent(currentUserId || '')}&path=${encodeURIComponent(rel)}`;
+                return hoaRequestUrl(`${FILE_UTILS_URL}?action=getFile&assn_ID=${encodeURIComponent(currentUserId || '')}&path=${encodeURIComponent(rel)}`);
             }
         } catch (_e) {}
         // Relative author-mode cover assets (e.g., Directors_Handbook/cover/...) need templates/ prefix to resolve
         if (ctx.isAuthorMode && !/^https?:/i.test(rawUrl) && !rawUrl.startsWith('/')) {
             const rel = ensureTemplatesPrefixIfAuthor(rawUrl);
             if (rel && rel !== rawUrl) {
-                return `${FILE_UTILS_URL}?action=getFile&assn_ID=${encodeURIComponent(currentUserId || '')}&path=${encodeURIComponent(rel)}`;
+                return hoaRequestUrl(`${FILE_UTILS_URL}?action=getFile&assn_ID=${encodeURIComponent(currentUserId || '')}&path=${encodeURIComponent(rel)}`);
             }
         }
         return rawUrl;
@@ -14947,7 +14948,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                     coverContext: coverCtx
                 });
             }
-            const resp = await fetch(COVER_COMPOSE_API, {
+            const resp = await hoaFetch(COVER_COMPOSE_API, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -15330,7 +15331,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 if (!mergedSvg) throw new Error('The back design could not be prepared. Reload its template and try again.');
                 const savedDesignSignature = editor.designSignature();
                 const stamp = `<!-- HOA-Kit cover edited ${new Date().toISOString()} elements=${editor.state.elements.length} -->\n`;
-                const resp = await fetch(COVER_SAVE_SVG_API, {
+                const resp = await hoaFetch(COVER_SAVE_SVG_API, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json'
@@ -15398,7 +15399,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         if (button) button.disabled = true;
         if (spinner) spinner.style.display = 'inline-block';
         try {
-            const resp = await fetch(COVER_PDF_DOWNLOAD_API, {
+            const resp = await hoaFetch(COVER_PDF_DOWNLOAD_API, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -15481,7 +15482,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 try {
                     if (mode === 'template') {
                         const ctx = getCoverRuntimeContext();
-                        const resp = await fetch(`${COVER_TEMPLATES_API}?assn_id=${encodeURIComponent(ctx.assnId || '')}`, {
+                        const resp = await hoaFetch(`${COVER_TEMPLATES_API}?assn_id=${encodeURIComponent(ctx.assnId || '')}`, {
                             credentials: 'same-origin'
                         });
                         if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
@@ -15510,7 +15511,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                         fd.append('action', 'getFileList');
                         fd.append('assn_ID', assn);
                         fd.append('pathFile', `${pubName}/cover/`);
-                        const resp = await fetch('/docs_factory/utilities/file_functions.php', {
+                        const resp = await hoaFetch('/docs_factory/utilities/file_functions.php', {
                             method: 'POST',
                             credentials: 'same-origin',
                             body: fd
@@ -15612,7 +15613,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 if (saveToGlobal) {
                     fd.append('target', 'global');
                 }
-                const resp = await fetch(COVER_UPLOAD_API, {
+                const resp = await hoaFetch(COVER_UPLOAD_API, {
                     method: 'POST',
                     body: fd,
                     credentials: 'same-origin'
@@ -15785,7 +15786,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             formData.append('action', 'getUserInfo');
             formData.append('assn_ID', assn_ID);
 
-            const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+            const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                 method: 'POST',
                 body: formData
             });
@@ -15918,7 +15919,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             formData.append('publicationSubtitle', currentRow?.dataset.pubSubtitle || '');
             formData.append('publicationAuthor', currentRow?.dataset.pubAuthor || '');
 
-            const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+            const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                 method: 'POST',
                 body: formData
             });
@@ -16130,7 +16131,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             formData.append('publicationSubtitle', yamlData.subtitle || '');
             formData.append('publicationAuthor', yamlData.author || '');
 
-            const loadResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
+            const loadResponse = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                 method: 'POST',
                 body: formData
             });
@@ -16282,7 +16283,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             saveFormData.append('yamlFileRelativePath', yamlPathToFetch);
             saveFormData.append('yamlContentString', yamlString);
 
-            const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+            const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                 method: 'POST',
                 body: saveFormData
             });
@@ -16318,7 +16319,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             const formData = new FormData();
             formData.append('action', 'getUserInfo');
 
-            const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+            const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                 method: 'POST',
                 body: formData
             });
@@ -16372,7 +16373,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             formData.append('assn_ID', assn_ID);
             formData.append('pathFile', reportRelPath);
 
-            const response = await fetch(FILE_UTILS_URL, {
+            const response = await hoaFetch(FILE_UTILS_URL, {
                 method: 'POST',
                 body: formData
             });
@@ -16482,7 +16483,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 fd.append('selectedEntryFile', rootMdFile);
                 appendExplicitModeFlags(fd, isAuthorMode);
 
-                const response = await fetch(FILE_UTILS_URL, {
+                const response = await hoaFetch(FILE_UTILS_URL, {
                     method: 'POST',
                     credentials: 'same-origin',
                     body: fd
@@ -16826,7 +16827,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                     timestamp: Date.now()
                 };
 
-                sessionStorage.setItem(`templateFile_${templateName}_${selectedFormat}`, JSON.stringify(templateFileInfo));
+                HOAWorkspaceStorage.setItem(`templateFile_${templateName}_${selectedFormat}`, JSON.stringify(templateFileInfo));
                 console.log(`💾 Stored file info for ${templateName} (${selectedFormat}):`, templateFileInfo);
             }
         } catch (error) {
@@ -16851,7 +16852,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             console.log(`🔍 Looking for generated file: ${templateName} (${selectedFormat})`);
 
             // Check if we have stored file info for this template and format
-            let storedFileInfo = sessionStorage.getItem(`templateFile_${templateName}_${selectedFormat}`);
+            let storedFileInfo = HOAWorkspaceStorage.getItem(`templateFile_${templateName}_${selectedFormat}`);
             let fileInfo = null;
 
             if (storedFileInfo) {
@@ -16877,7 +16878,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 formData.append('filePathRelative', relativePath);
 
                 try {
-                    const response = await fetch('<?php echo $url_path_file_utils ?>', {
+                    const response = await hoaFetch('<?php echo $url_path_file_utils ?>', {
                         method: 'POST',
                         body: formData
                     });
@@ -16903,7 +16904,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                         };
 
                         const storageKey = `templateFile_${templateName}_${selectedFormat}`;
-                        sessionStorage.setItem(storageKey, JSON.stringify(fileInfo));
+                        HOAWorkspaceStorage.setItem(storageKey, JSON.stringify(fileInfo));
                         console.log(`💾 Populated sessionStorage with discovered file:`, fileInfo);
                     } else {
                         console.log(`❌ File not found on server: ${relativePath}`);
@@ -16968,7 +16969,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
 
             // Get current publication selection
             const currentMode = getCurrentModeForStorage();
-            const publicationData = JSON.parse(localStorage.getItem(`publication_selection_${currentMode}`) || '{}');
+            const publicationData = JSON.parse(HOAWorkspaceStorage.getItem(`publication_selection_${currentMode}`) || '{}');
 
             if (!publicationData.publicationName) {
                 console.error('❌ No current publication selected');
@@ -16980,7 +16981,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             const sessionKey = `templateFile_${publicationName}_${format}`;
             console.log(`🔑 Looking for sessionStorage key: ${sessionKey}`);
 
-            const storedFileInfo = sessionStorage.getItem(sessionKey);
+            const storedFileInfo = HOAWorkspaceStorage.getItem(sessionKey);
 
             if (!storedFileInfo) {
                 console.error(`❌ No generated file found for ${publicationName} (${format})`);
@@ -17022,7 +17023,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
 
             // Get current publication selection
             const currentMode = getCurrentModeForStorage();
-            const publicationData = JSON.parse(localStorage.getItem(`publication_selection_${currentMode}`) || '{}');
+            const publicationData = JSON.parse(HOAWorkspaceStorage.getItem(`publication_selection_${currentMode}`) || '{}');
 
             if (!publicationData.publicationName) {
                 console.error('❌ No current publication selected');
@@ -17032,7 +17033,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
 
             const publicationName = publicationData.publicationName;
             const sessionKey = `templateFile_${publicationName}_${format}`;
-            const storedFileInfo = sessionStorage.getItem(sessionKey);
+            const storedFileInfo = HOAWorkspaceStorage.getItem(sessionKey);
 
             if (!storedFileInfo) {
                 console.error(`❌ No generated file found for ${publicationName} (${format})`);
@@ -17136,7 +17137,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                     formData.append('assn_ID', authorId);
                     formData.append('pathFile', outputFile);
 
-                    const response = await fetch('/docs_factory/utilities/file_functions.php', {
+                    const response = await hoaFetch('/docs_factory/utilities/file_functions.php', {
                         method: 'POST',
                         body: formData
                     });
@@ -17212,7 +17213,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
 
             console.log(`📊 Recording ${origin} download: ${pubTitle} (${outputFormat})`);
 
-            const response = await fetch('<?php echo $url_path_file_utils; ?>', {
+            const response = await hoaFetch('<?php echo $url_path_file_utils; ?>', {
                 method: 'POST',
                 body: formData
             });
@@ -17258,7 +17259,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             console.log(`🔍 Looking for generated file: ${templateName} (${selectedFormat})`);
 
             // Check if we have stored file info for this template and format
-            let storedFileInfo = sessionStorage.getItem(`templateFile_${templateName}_${selectedFormat}`);
+            let storedFileInfo = HOAWorkspaceStorage.getItem(`templateFile_${templateName}_${selectedFormat}`);
             let fileInfo = null;
 
             if (storedFileInfo) {
@@ -17284,7 +17285,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 formData.append('filePathRelative', relativePath);
 
                 try {
-                    const response = await fetch('<?php echo $url_path_file_utils ?>', {
+                    const response = await hoaFetch('<?php echo $url_path_file_utils ?>', {
                         method: 'POST',
                         body: formData
                     });
@@ -17310,7 +17311,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                         };
 
                         const storageKey = `templateFile_${templateName}_${selectedFormat}`;
-                        sessionStorage.setItem(storageKey, JSON.stringify(fileInfo));
+                        HOAWorkspaceStorage.setItem(storageKey, JSON.stringify(fileInfo));
                         console.log(`💾 Populated sessionStorage with discovered file:`, fileInfo);
                     } else {
                         console.log(`❌ File not found on server: ${relativePath}`);
@@ -17501,7 +17502,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         formData.append('forceAuthorMode', forceAuthorMode ? 'true' : 'false');
 
         try {
-            const response = await fetch('/docs_factory/utilities/file_functions.php', {
+            const response = await hoaFetch('/docs_factory/utilities/file_functions.php', {
                 method: 'POST',
                 body: formData
             });

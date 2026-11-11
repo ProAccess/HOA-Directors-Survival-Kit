@@ -2,6 +2,59 @@
 
 This folder orginally was intended to contain all architectural, operational, and user-facing documentation for the Directors' Survival Kit application. Documentation was moved into docs_factory/author_files/1/templates/HOA_Directors_Survival_Kit/ directory, enabling convenient publishing using the app's own, powerful publishing capability.
 
+## Independent normal and author windows
+
+Normal and author workflows can run concurrently in ordinary tabs or windows
+sharing one login. Mode and mutable workflow selections are window-local;
+authentication, account permissions, logout, and actual filesystem changes remain
+shared. Editing the same file concurrently is not conflict-protected.
+
+`js/workspace-context.js` supplies `HOAWorkspace`, `HOAWorkspaceStorage`,
+`hoaFetch`, `hoaAjax`, `hoaOpenRequest`, and `hoaRequestUrl`. The main entry point
+loads it before the included activities. Working selections use account- and
+mode-namespaced sessionStorage; a small explicit list of editor preferences
+continues to use localStorage. Legal Packages editor handoffs use account-scoped
+sessionStorage so they stay in the originating tab. Do not introduce new direct
+localStorage reads for mode, current files, test profiles, or publication state.
+
+Mode-sensitive PHP endpoints resolve an immutable request context through
+`docs_factory/utilities/request_context.php`, loaded by configuration (or directly
+by endpoints that authorize before loading configuration). Use `hoaIsAuthorMode()`
+instead of the obsolete session mode. The shared session retains login and author
+identity, never active working mode. Explicit normal mode cannot fall back to
+author mode. Cover endpoints prefer the request's association over shared session
+restoration; conversion receives the active profile's state explicitly.
+
+Application fetch/AJAX/XHR requests carry `X-HOA-Mode`, `X-HOA-Context: 1`,
+`X-HOA-Account`, and the active association when available. URLs used by image
+elements carry equivalent query parameters via `hoaRequestUrl`. Static assets and
+external URLs are not decorated. Invalid or conflicting context, obsolete callers,
+and mismatched logins are rejected visibly. These context markers are not
+permissions: existing authorization and path/write guards still apply.
+
+Switching mode validates access, drains in-flight application requests, and
+reloads only that window with an explicit `hoa_mode` URL. New mode-sensitive
+requests are blocked during the transition. Full navigation discards the old
+callbacks and recreates PHP-rendered configuration consistently. Existing editor
+save/discard/cancel prompts remain; profile baselines provide an explicit
+unsaved-profile discard warning. A fresh entry defaults to normal; a tab can
+remember its own mode while navigating away and back. Logout notifies other
+application windows and clears their working state.
+
+Deploy these server and client changes together. Existing open pages must reload
+before mode-sensitive operations; they receive an explicit reload error rather
+than falling back to shared session mode. No database or document migration is
+required. See [the implementation plan](./multiwindow-mode-isolation-plan.md).
+
+Run `node docs_factory/tests/workspace_context_test.js` and
+`php docs_factory/tests/request_context_test.php`. The browser regression in
+`docs_factory/tests/workspace_browser_test.js` accepts two disposable Playwright
+Pages in the **same signed-in browser context**. It checks real chevron clicks,
+interleaved file saves/reads, separate cover-template destinations, rejected stale
+or conflicting requests, switching, and refresh. Its uniquely named file and
+cover fixtures are deleted in `finally`. Separate browser contexts would conceal
+the original bug.
+
 ## Fenced code blocks in PDF output
 
 `place-image.lua` leaves fenced code blocks to Pandoc's native writers, including

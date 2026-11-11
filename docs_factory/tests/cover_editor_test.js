@@ -7,6 +7,7 @@ const root = path.join(__dirname, '../..');
 const pendingTimers = new Map();
 let nextTimer = 0;
 const context = vm.createContext({
+    hoaRequestUrl: value => value,
     setTimeout(callback) {
         const id = ++nextTimer;
         pendingTimers.set(id, callback);
@@ -723,7 +724,7 @@ async function testTemplateSaveDestinations() {
                 },
                 withCoverSpinner: async (_editor, work) => work(),
                 getCoverRuntimeContext: () => ({ assnId: '1' }), COVER_SAVE_SVG_API: '/save',
-                fetch: async () => ({ ok: succeeds, status: succeeds ? 200 : 500,
+                hoaFetch: async () => ({ ok: succeeds, status: succeeds ? 200 : 500,
                     json: async () => ({ success: succeeds, error: 'test failure' }) }),
                 updateCoverTemplateStatusLabel() {}, showAlert: alert => alerts.push(alert)
             });
@@ -770,7 +771,7 @@ async function testSvgPersistenceDestinations() {
             getLastPublicationSelection: () => ({ publicationName: 'Fixture' }),
             getCoverRuntimeContext: () => ({ assnId: '1' }),
             COVER_SAVE_SVG_API: '/save',
-            fetch: async () => ({ ok: true, text: async () => JSON.stringify({
+            hoaFetch: async () => ({ ok: true, text: async () => JSON.stringify({
                 success: true, url: 'author/cover-example-1.svg', path: '/author/cover-example-1.svg'
             }) })
         });
@@ -820,7 +821,7 @@ testTemplateSaveDestinations().catch(error => {
         var refreshed = [];
         var updateCoverSaveButton = editor => refreshed.push(editor === publicationCoverBackEditor ? 'back' : 'front');
         var document = { getElementById: () => null };
-        var fetch = async (url, init) => { requests.push(JSON.parse(init.body)); return { ok: false, json: async () => ({ error: 'stop' }) }; };
+        var hoaFetch = async (url, init) => { requests.push(JSON.parse(init.body)); return { ok: false, json: async () => ({ error: 'stop' }) }; };
         var publicationCoverEditor = { currentTemplate: 'front.svg', state: { background: {}, dirty: false } };
         var publicationCoverBackEditor = { currentTemplate: 'https://proaccess:8890/docs_factory/authorfiles/1/templates/Binder/cover/back.svg', state: { background: {}, dirty: false } };
         var fullYamlObjectForModal = { cover: { output_pdf: 'https://proaccess:8890/docs_factory/authorfiles/1/templates/Binder/cover/Binder%20front.pdf' },
@@ -842,7 +843,7 @@ testTemplateSaveDestinations().catch(error => {
     assert.equal(downloads.requests[0].back_pdf, '', 'the back is left out when Include cover back is unchecked');
     assert.equal(downloads.refreshed.length, 0, 'an error that names no design enables no Save button');
     vm.runInContext(`backChecked = true; requests.length = 0; alerts.length = 0;
-        fetch = async (url, init) => { requests.push(JSON.parse(init.body));
+        hoaFetch = async (url, init) => { requests.push(JSON.parse(init.body));
             return { ok: false, json: async () => ({ error: 'The back cover PDF is missing. Click Save under the back cover first.', side: 'back' }) }; };`, downloads);
     await downloads.downloadCoverPdf();
     assert.ok(downloads.publicationCoverBackEditor.state.savedOutputsMissing && !downloads.publicationCoverEditor.state.savedOutputsMissing &&
@@ -1160,7 +1161,7 @@ console.log('PASS independent action closures, DOM ownership, zoom, history, asp
     const pickerEnd = publishing.indexOf('\n    }', pickerStart);
     vm.runInContext(publishing.slice(pickerStart, pickerEnd + 6), context);
     const storage = new Map([['isAuthorMode', 'true'], ['currentPath', 'previous/'], ['currentPathFile', 'previous/file']]);
-    context.localStorage = {
+    context.HOAWorkspaceStorage = {
         getItem: key => storage.get(key) ?? null,
         setItem: (key, value) => storage.set(key, value),
         removeItem: key => storage.delete(key)

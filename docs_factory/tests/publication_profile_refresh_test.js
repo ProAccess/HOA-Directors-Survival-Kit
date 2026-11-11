@@ -24,12 +24,12 @@ const context = vm.createContext({
         getElementById: () => catalog,
         querySelectorAll: selector => selector === '.pub-container' ? [card] : []
     },
-    localStorage: { getItem: () => 'false' },
+    HOAWorkspaceStorage: { getItem: () => 'false' },
     FormData, console, setTimeout: callback => callback(),
     $: () => ({ tooltip() {} }),
     updateTemplateAvailability: () => { availabilityUpdates++; },
     updateErrorMessage: message => { errorMessage = message; },
-    fetch: (url, options) => new Promise(resolve => {
+    hoaFetch: (url, options) => new Promise(resolve => {
         pending.push({ resolve, profile: JSON.parse(options.body.get('profileData')) });
     }),
     window: { hoaEdOrgCapture: { applyToFields() {} } }

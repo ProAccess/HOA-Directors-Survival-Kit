@@ -33,7 +33,7 @@ const frontBefore = JSON.stringify(yaml.cover);
 const calls = [];
 let mode = 'failure';
 let modified = 'Sun, 01 Nov 2026 19:00:00 GMT';
-context.fetch = async (url, options) => {
+context.hoaFetch = async (url, options) => {
     calls.push({ url, options });
     if (options.method === 'HEAD') return new Response(null, {
         status: mode === 'missing' ? 404 : 200,

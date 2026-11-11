@@ -57,6 +57,14 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
 <head>
     <meta charset="UTF-8">
+    <script>
+        window.HOA_WORKSPACE_BOOTSTRAP = <?php echo json_encode([
+            'mode' => hoaIsAuthorMode() ? 'author' : 'normal',
+            'account' => $_SESSION['uid'] ?? null,
+            'association' => $_SESSION['assn_ID'] ?? null,
+        ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>;
+    </script>
+    <script src="/js/workspace-context.js?v=<?php echo filemtime(__DIR__ . '/../js/workspace-context.js'); ?>"></script>
     <title>Directors' Survival Kit - Create Your HOA's Profile</title>
     <link rel="icon" href="/images/favicon_kit.ico" type="image/x-icon" />
     <title>HOA Directors' Survival Kit</title>
@@ -156,7 +164,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             session: {
                 isLoggedIn: <?php echo json_encode(isset($_SESSION['login']) && $_SESSION['login'] == true); ?>,
                 authorId: "<?php echo isset($_SESSION['author_id']) ? $_SESSION['author_id'] : ''; ?>",
-                isAuthorMode: <?php echo json_encode(isset($_SESSION['is_author_mode']) && $_SESSION['is_author_mode']); ?>,
+                isAuthorMode: <?php echo json_encode(hoaIsAuthorMode()); ?>,
                 isAdmin: <?php echo json_encode(isset($_SESSION['user_type']) && (int)$_SESSION['user_type'] === USER_TYPE_ADMIN); ?>,
                 userEmail: "<?php echo isset($_SESSION['user_email']) ? $_SESSION['user_email'] : ''; ?>"
             }
@@ -289,7 +297,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 const fileUtilsUrl = window.HOA_CONFIG?.url_path_file_utils || '../docs_factory/utilities/file_functions.php';
                 Logger.debug("Using fileUtilsUrl:", fileUtilsUrl);
 
-                const response = await fetch(fileUtilsUrl, {
+                const response = await hoaFetch(fileUtilsUrl, {
                     method: 'POST',
                     body: formData
                 });
@@ -542,7 +550,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 formData.append('assn_ID', assn_ID);
                 formData.append('pathFile', testFilePath);
 
-                const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                     method: 'POST',
                     body: formData
                 });
@@ -592,56 +600,13 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         }
 
         /**
-         * Get Association ID with automatic session restoration
-         * Checks session first, then restores from localStorage if needed
+         * Get the current window's association without changing the shared session.
          * @returns {Promise<string|null>} Association ID or null
          */
         async function getAssociationID() {
-            // Check if session has assn_ID
-            let assn_ID = '<?php echo isset($_SESSION["assn_ID"]) ? $_SESSION["assn_ID"] : ""; ?>';
-
-            if (assn_ID) {
-                return assn_ID; // Session has it, return immediately
-            }
-
-            // Session doesn't have it - try to restore from localStorage
-            const storedAssn_ID = localStorage.getItem('assn_ID');
-            if (!storedAssn_ID) {
-                console.log('ℹ️ No assn_ID found in session or localStorage');
-                return null; // Neither session nor localStorage has it
-            }
-
-            // Attempt to restore to PHP session
-            try {
-                const response = await fetch('/restore_assn_id_session.php', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: `assn_ID=${encodeURIComponent(storedAssn_ID)}`
-                });
-
-                const result = await response.json();
-
-                if (result.success) {
-                    console.log('✅ Association ID restored to session from localStorage:', result.assn_ID);
-                    return result.assn_ID;
-                } else if (result.clearLocalStorage) {
-                    // Security issue - clear localStorage
-                    console.warn('⚠️ Association ID mismatch - clearing localStorage');
-                    localStorage.removeItem('assn_ID');
-                    return null;
-                } else if (result.requiresLogin) {
-                    console.log('ℹ️ User not logged in - cannot restore session');
-                    return null;
-                } else {
-                    console.error('Failed to restore assn_ID to session:', result.error);
-                    return null;
-                }
-            } catch (error) {
-                console.error('Error restoring assn_ID to session:', error);
-                return null;
-            }
+            return (typeof fields !== 'undefined' && fields.assn_ID?.value) ||
+                HOAWorkspaceStorage.getItem('assn_ID') ||
+                window.HOA_WORKSPACE_BOOTSTRAP.association || null;
         }
 
         // Enhanced cleanup function that uses config-based patterns (for future expansion)
@@ -752,22 +717,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
          * @returns {boolean} True if in Author Mode
          */
         function isCurrentlyInAuthorMode() {
-            try {
-                // Check localStorage first (client-side author mode toggle)
-                const localAuthorMode = localStorage.getItem('isAuthorMode') === 'true';
-
-                // Check session state (server-side verification)
-                const sessionAuthorMode = window.HOA_CONFIG?.session?.isAuthorMode === true;
-
-                // Check if user has author_id (required for Author Mode)
-                const hasAuthorId = window.HOA_CONFIG?.session?.authorId && window.HOA_CONFIG.session.authorId !== '';
-
-                // Author mode requires both client-side toggle AND valid author_id
-                return localAuthorMode && hasAuthorId;
-            } catch (e) {
-                console.error('Error in isCurrentlyInAuthorMode():', e);
-                return false;
-            }
+            return isAuthorMode();
         }
 
         /**
@@ -941,8 +891,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 if (authorModeToggle.disabled) {
                     console.log('Author Mode disabled - user is not an author');
                     authorModeToggle.checked = false;
-                    localStorage.removeItem('isAuthorMode');
-                    localStorage.removeItem('authorModeTimestamp');
+                    HOAWorkspaceStorage.removeItem('isAuthorMode');
+                    HOAWorkspaceStorage.removeItem('authorModeTimestamp');
 
                     // Update visual state to normal mode
                     updateAuthorModeVisuals(false);
@@ -950,7 +900,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     await syncAuthorModeWithServer(false);
                 } else {
                     // User is an author, proceed with normal initialization
-                    const isAuthorMode = localStorage.getItem('isAuthorMode') === 'true';
+                    const isAuthorMode = HOAWorkspaceStorage.getItem('isAuthorMode') === 'true';
                     const isLoggedIn = <?php echo isset($_SESSION['login']) ? 'true' : 'false'; ?>;
 
                     // Check if user was in author mode but is no longer logged in
@@ -958,8 +908,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         console.log('Author mode restoration blocked - user not logged in');
 
                         // Clear the author mode preference
-                        localStorage.removeItem('isAuthorMode');
-                        localStorage.removeItem('authorModeTimestamp');
+                        HOAWorkspaceStorage.removeItem('isAuthorMode');
+                        HOAWorkspaceStorage.removeItem('authorModeTimestamp');
 
                         // Force checkbox off
                         authorModeToggle.checked = false;
@@ -1013,7 +963,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             const authorModeToggle = document.getElementById('authorModeToggle');
             if (authorModeToggle) {
                 const checkboxState = authorModeToggle.checked;
-                const storageState = localStorage.getItem('isAuthorMode') === 'true';
+                const storageState = HOAWorkspaceStorage.getItem('isAuthorMode') === 'true';
 
                 if (checkboxState !== storageState) {
                     console.log('Mode sync issue detected, correcting...');
@@ -1038,7 +988,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             }
 
             const isAuthorMode = checkbox.checked;
-            const wasAuthorMode = localStorage.getItem('isAuthorMode') === 'true';
+            const wasAuthorMode = HOAWorkspaceStorage.getItem('isAuthorMode') === 'true';
 
             // If switching modes, check for unsaved document first
             if (isAuthorMode !== wasAuthorMode) {
@@ -1169,6 +1119,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         // Separate function for mode confirmation dialog
         async function showModeConfirmationDialog(checkbox, isAuthorMode, wasAuthorMode) {
             const modeText = isAuthorMode ? 'Author' : 'Normal';
+            const profileChanges = HOAWorkspace.hasProfileChanges();
             const warningText = isAuthorMode ? "Author Mode enables experts on CID oversight to create specialized templates a user can select from the <em><b>Create Documents</b></em> menu, enabling HOA directors and owners to have HOA handbooks and documents customized for their specific homeowners association from its profile." : "You are returning from Author Mode to Normal Mode.";
 
             // Use showDialog instead of system confirm
@@ -1186,49 +1137,19 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             };
 
             window.confirmModeSwitch = async function() {
-                // User confirmed, proceed with mode switch
                 closeDialog();
-
-                // If switching to Author Mode, ensure templates folder exists
-                if (isAuthorMode) {
-                    createTemplatesFolder();
+                checkbox.disabled = true;
+                try {
+                    await HOAWorkspace.switchMode(isAuthorMode, {discardProfile: profileChanges});
+                } catch (error) {
+                    checkbox.checked = wasAuthorMode;
+                    checkbox.disabled = false;
+                    showAlert(error.message, 'Could not change mode', 'error');
+                } finally {
+                    delete window.cancelModeSwitch;
+                    delete window.confirmModeSwitch;
+                    delete window.closeModeDialog;
                 }
-
-                // Save state to localStorage
-                localStorage.setItem('isAuthorMode', isAuthorMode.toString());
-                localStorage.setItem('authorModeTimestamp', new Date().toISOString());
-
-                // Synchronize with server session (await to ensure completion)
-                await syncAuthorModeWithServer(isAuthorMode);
-
-                // Update visuals
-                updateAuthorModeVisuals(isAuthorMode);
-
-                // Apply theme styling based on new mode
-                applyThemeColors(isAuthorMode);
-
-                // Navigate to appropriate page based on new mode
-                if (isAuthorMode) {
-                    // Switching to Author mode - go to "Create Test Profiles"
-                    activateCollapsible("profile");
-                } else {
-                    // Switching to Normal mode - go to "Create Profile"
-                    activateCollapsible("profile");
-                }
-
-                // The other mode keeps its profiles elsewhere; its own load sets the time again
-                updateProfileLastSaved(null);
-
-                // Notify other components about the mode change
-                notifyAuthorModeChange(isAuthorMode);
-
-                // Validate synchronization
-                validateModeSync();
-
-                // Clean up temporary functions
-                delete window.cancelModeSwitch;
-                delete window.confirmModeSwitch;
-                delete window.closeModeDialog;
             };
 
             // Custom close handler that acts like cancel
@@ -1246,7 +1167,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
             showDialog({
                 title: `Switch to ${modeText} mode?`,
-                dialogMsg: `${warningText}<br><br>Continue?`,
+                dialogMsg: `${warningText}<br><br>Switching reloads only this window.` +
+                    (profileChanges ? '<br><br><strong>Your profile has unsaved changes.</strong> Cancel and save the profile first, or explicitly discard those changes to switch.' : '<br><br>Continue?'),
                 modal: true,
                 width: '<?php echo $dlg_width_normal; ?>',
                 buttons: [{
@@ -1255,7 +1177,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         onclick: 'cancelModeSwitch()'
                     },
                     {
-                        text: 'Continue',
+                        text: profileChanges ? 'Discard Profile Changes & Switch' : 'Continue',
                         class: 'btn-primary button-default',
                         onclick: 'confirmModeSwitch()'
                     }
@@ -1375,7 +1297,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
          * Global helper function to check author mode state
          */
         function isAuthorMode() {
-            return localStorage.getItem('isAuthorMode') === 'true';
+            return HOAWorkspaceStorage.getItem('isAuthorMode') === 'true';
         }
 
         /**
@@ -1384,7 +1306,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         function getAuthorModeState() {
             return {
                 isEnabled: isAuthorMode(),
-                timestamp: localStorage.getItem('authorModeTimestamp') || new Date().toISOString()
+                timestamp: HOAWorkspaceStorage.getItem('authorModeTimestamp') || new Date().toISOString()
             };
         }
 
@@ -1417,31 +1339,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 return false;
             }
 
-            // Persist state
-            localStorage.setItem('isAuthorMode', 'true');
-            localStorage.setItem('authorModeTimestamp', new Date().toISOString());
-
-            // Reflect UI
-            if (toggle) {
-                toggle.checked = true;
-            }
-            updateAuthorModeVisuals(true);
-            notifyAuthorModeChange(true);
-
-            // Sync with server session; non-blocking
-            if (typeof syncAuthorModeWithServer === 'function') {
-                try {
-                    await syncAuthorModeWithServer(true);
-                } catch (e) {
-                    console.warn('activateAuthorMode: syncAuthorModeWithServer failed:', e);
-                }
-            }
-
-            // Ensure author templates folder exists (optional safety)
-            if (typeof createTemplatesFolder === 'function') {
-                createTemplatesFolder();
-            }
-
+            if (!isAuthorMode()) await HOAWorkspace.switchMode(true);
             return true;
         }
 
@@ -1449,30 +1347,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
          * Synchronize Author Mode state with server session
          */
         async function syncAuthorModeWithServer(isAuthorMode) {
-            try {
-                const response = await fetch('/docs_factory/utilities/sync_author_mode.php', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify({
-                        isAuthorMode: isAuthorMode
-                    })
-                });
-
-                const data = await response.json();
-
-                if (data.success) {
-                    console.log('✅ Author Mode synchronized with server:', data.isAuthorMode);
-                    return true;
-                } else {
-                    console.error('❌ Failed to sync Author Mode with server:', data.error);
-                    return false;
-                }
-            } catch (error) {
-                console.error('❌ Error syncing Author Mode with server:', error);
-                return false;
-            }
+            return HOAWorkspace.validate(isAuthorMode);
         }
 
         /**
@@ -1489,7 +1364,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     return;
                 }
 
-                const response = await fetch('../docs_factory/utilities/file_functions.php', {
+                const response = await hoaFetch('../docs_factory/utilities/file_functions.php', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -2779,7 +2654,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
     </style>
 </head>
 
-<body class="normal-mode" style="z-index: 0">
+<body class="<?php echo getThemeClass(); ?>" style="z-index: 0">
     <!-- Masks the stacked/unstyled tab content that would otherwise be visible while the
          browser is still parsing scripts and Vue/JS decides which activity tab to show. -->
     <div id="initialLoadOverlay" style="position:fixed; top:0; left:0; width:100%; height:100%; background:#ffffff; z-index:100000; display:flex; align-items:center; justify-content:center;">
@@ -3128,9 +3003,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         // 🔄 Helper function to check if there's a document that can be restored
         function checkForDocumentRestore() {
             try {
-                const savedPath = sessionStorage.getItem("currentPath");
-                const savedFile = sessionStorage.getItem("currentFile");
-                const savedPathFile = localStorage.getItem("currentPathFile"); // edit.php stores in localStorage
+                const savedPath = HOAWorkspaceStorage.getItem("currentPath");
+                const savedFile = HOAWorkspaceStorage.getItem("currentFile");
+                const savedPathFile = HOAWorkspaceStorage.getItem("currentPathFile"); // edit.php stores in localStorage
 
                 console.log('🔍 Checking for document restoration:', {
                     savedPath: savedPath,
@@ -3612,10 +3487,11 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 }
                 window.hoaEdOrgCapture.applyToFields(fields);
                 numFieldEntries = Object.keys(fields).length; // Get number of field entries
+                HOAWorkspace.markProfileBaseline();
                 formsdata["setup"]["_section_errors"] = 0; // Mark as validated (no errors) so ignored on form validation
 
                 let assn_ID = loadCookie(); // Load association ID from cookie, if it exists
-                if (assn_ID) {
+                if (assn_ID && !isAuthorMode()) {
                     loadJsonProfile(assn_ID).then(success => { // Assuming loadJsonProfile is async or returns a Promise
                         if (success) {
                             checkSectionsVerified(false); // This will update isProfileComplete if forms are valid
@@ -4453,7 +4329,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             this.$set(this.fld, 'uploadStatus', 'Uploading...');
 
                             try {
-                                const response = await fetch(fileUtilsUrl, {
+                                const response = await hoaFetch(fileUtilsUrl, {
                                     method: 'POST',
                                     body: formData
                                 });
@@ -4500,7 +4376,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                                 false;
                             processForm.append('ai_enhance_enabled', aiEnhance ? '1' : '0');
 
-                            const processResponse = await fetch(fileUtilsUrl, {
+                            const processResponse = await hoaFetch(fileUtilsUrl, {
                                 method: 'POST',
                                 body: processForm
                             });
@@ -4852,7 +4728,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                                 formData.append('pathFile', 'governing_docs/');
 
                                 const fileUtilsUrl = window.HOA_CONFIG?.url_path_file_utils || '../docs_factory/utilities/file_functions.php';
-                                const response = await fetch(fileUtilsUrl, {
+                                const response = await hoaFetch(fileUtilsUrl, {
                                     method: 'POST',
                                     body: formData
                                 });
@@ -5220,7 +5096,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         function getInfoPanelContent(activity, isAuthorMode) {
             // Add Author mode detection if not passed as parameter
             if (isAuthorMode === undefined) {
-                isAuthorMode = document.body.classList.contains('author-mode') || localStorage.getItem('isAuthorMode') === 'true';
+                isAuthorMode = document.body.classList.contains('author-mode') || HOAWorkspaceStorage.getItem('isAuthorMode') === 'true';
             }
 
             // Map activities to content based mode
@@ -5408,11 +5284,11 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
             // 🔄 Load publication metadata if we have a template context
             // Check multiple sources for template/publication name
-            let templateName = sessionStorage.getItem('sel_pub_name'); // From edit.php template selection
+            let templateName = HOAWorkspaceStorage.getItem('sel_pub_name'); // From edit.php template selection
 
             // If not found, check currentPathFile (from Test & Debug workflow)
             if (!templateName || templateName.trim() === '') {
-                const currentPathFile = localStorage.getItem('currentPathFile'); // edit.php stores in localStorage
+                const currentPathFile = HOAWorkspaceStorage.getItem('currentPathFile'); // edit.php stores in localStorage
                 if (currentPathFile && currentPathFile.trim() !== '') {
                     const normalizedPath = String(currentPathFile).replace(/^\/+/, '').trim();
                     const pathParts = normalizedPath.split('/').filter(Boolean);
@@ -5476,7 +5352,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             }, 0);
 
             // Restore the last selected tab (default to 'variables' if none saved)
-            const lastTab = localStorage.getItem('templateHelperLastTab') || 'variables';
+            const lastTab = HOAWorkspaceStorage.getItem('templateHelperLastTab') || 'variables';
             // Use setTimeout to ensure DOM elements are ready
             setTimeout(() => {
                 showPanelTab(lastTab);
@@ -5709,7 +5585,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             }
 
             // Remember the selected tab in localStorage
-            localStorage.setItem('templateHelperLastTab', tabName);
+            HOAWorkspaceStorage.setItem('templateHelperLastTab', tabName);
         };
 
 
@@ -5816,7 +5692,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         // Helper function to get current template directory
         function getCurrentTemplateDirectory() {
             // Try to get from localStorage (set when file is opened in edit.php)
-            const currentPathFile = localStorage.getItem('currentPathFile');
+            const currentPathFile = HOAWorkspaceStorage.getItem('currentPathFile');
             console.log('getCurrentTemplateDirectory: currentPathFile =', currentPathFile);
 
             if (currentPathFile && currentPathFile.includes('/')) {
@@ -5835,7 +5711,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             console.log('Include file selected:', selectedFilePath);
 
             // Calculate relative path from current file to selected file
-            const currentFile = localStorage.getItem('currentPathFile') || ''; // Use localStorage, not sessionStorage
+            const currentFile = HOAWorkspaceStorage.getItem('currentPathFile') || ''; // Use localStorage, not sessionStorage
             let relativePath = selectedFilePath;
 
             console.log('Current file from localStorage:', currentFile);
@@ -7459,7 +7335,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     server_context_topic_trace: serverAdaptiveTopicTrace || null
                 }));
 
-                await fetch("<?php echo $url_path_file_utils ?>", {
+                await hoaFetch("<?php echo $url_path_file_utils ?>", {
                     method: 'POST',
                     body: traceData
                 });
@@ -7603,7 +7479,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         // Translate JavaScript error messages using PHP pattern translation system
         async function translateErrorMessage(rawError, expression) {
             try {
-                const response = await $.ajax({
+                const response = await hoaAjax({
                     url: '<?php echo $url_symfony_processor; ?>',
                     type: 'POST',
                     dataType: 'json',
@@ -7782,7 +7658,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     legal_optimization: legalOptEnabled
                 });
 
-                $.ajax({
+                hoaAjax({
                     url: symfonyUrl,
                     type: 'POST',
                     dataType: 'json',
@@ -8201,7 +8077,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     // {adaptiveTopic("topic/key")}
                     try {
                         const xhr = new XMLHttpRequest();
-                        xhr.open('POST', '<?php echo $url_symfony_processor; ?>', false); // false = synchronous
+                        hoaOpenRequest(xhr, 'POST', '<?php echo $url_symfony_processor; ?>', false);
                         xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
                         let expr = type + '("' + topicKey.replace(/"/g, '\\"') + '"';
                         if (arg1) {
@@ -9371,7 +9247,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     }
 
                     // Get current template directory for include() path resolution
-                    const currentPathFile = localStorage.getItem("currentPathFile") || "";
+                    const currentPathFile = HOAWorkspaceStorage.getItem("currentPathFile") || "";
                     let templateDir = currentPathFile ? currentPathFile.substring(0, currentPathFile.lastIndexOf('/')) : "";
                     const templatesIndex = templateDir.indexOf('templates/');
                     if (templatesIndex !== -1) {
@@ -9500,7 +9376,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             }
 
             // Resolved once per run rather than per expression; used for include() path resolution.
-            const currentPathFile = localStorage.getItem("currentPathFile") || ""; // edit.php stores in localStorage
+            const currentPathFile = HOAWorkspaceStorage.getItem("currentPathFile") || ""; // edit.php stores in localStorage
             let templateDir = currentPathFile ? currentPathFile.substring(0, currentPathFile.lastIndexOf('/')) : "";
             const templatesIndex = templateDir.indexOf('templates/');
             if (templatesIndex !== -1) {
@@ -12136,7 +12012,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 formData.append('publicationSubtitle', '');
                 formData.append('publicationAuthor', '');
 
-                const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                     method: 'POST',
                     body: formData
                 });
@@ -12802,7 +12678,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         // This is not currently used. It was intended to save the form fields back to the server, but it is not implemented.
         /*         function saveFormFields(formsdata) {
                     var request = new XMLHttpRequest();
-                    request.open('POST', '<?php echo ($path_utilities) ?>save_config_file.php', true);
+                    hoaOpenRequest(request, 'POST', '<?php echo ($path_utilities) ?>save_config_file.php');
                     request.setRequestHeader('Content-Type', 'application/json;charset=UTF-8');
                     request.onload = function() {
                         if (request.status >= 200 && request.status < 400) {
@@ -12916,7 +12792,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         // Helper function to get user info from server
         async function getUserInfo() {
             try {
-                const response = await fetch('../docs_factory/utilities/file_functions.php', {
+                const response = await hoaFetch('../docs_factory/utilities/file_functions.php', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -12939,6 +12815,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         // ================ Save the association ID into a cookie so can automatically reload on next visit
         function saveCookie() {
             const value = formsdata.setup.assn_ID.value; // Retrieve the value from formsdata.setup.assn_ID.value
+            HOAWorkspaceStorage.setItem('assn_ID', value);
+            if (isAuthorMode()) return;
             // Define the cookie name and expiration date
             const cookieName = "assn_ID";
             const expirationDays = 2 * 365; // Cookie will expire in 2 years
@@ -12949,7 +12827,12 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         }
 
         function loadCookie() {
-            // First try to load from cookie
+            const saved = HOAWorkspaceStorage.getItem('assn_ID');
+            if (saved) {
+                formsdata.setup.assn_ID.value = saved;
+                return saved;
+            }
+            if (isAuthorMode()) return null;
             const cookieName = "assn_ID="; // Indicate the cookie name
             const decodedCookie = decodeURIComponent(document.cookie);
             const cookieArray = decodedCookie.split(';'); // Split the cookie string into an array
@@ -12959,54 +12842,12 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     const value = cookie.substring(cookieName.length, cookie.length);
                     formsdata.setup.assn_ID.value = value;
                     console.log('loadCookie: Loaded assn_ID from cookie:', value);
-                    // Restore to PHP session in case it expired
-                    restoreAssnIdToSession(value);
+                    HOAWorkspaceStorage.setItem('assn_ID', value);
                     return value;
                 }
             }
 
-            // If cookie not found, try localStorage as fallback (more persistent)
-            const localStorageValue = localStorage.getItem('assn_ID');
-            if (localStorageValue) {
-                formsdata.setup.assn_ID.value = localStorageValue;
-                // Also restore the cookie for consistency
-                setCookie('assn_ID', localStorageValue, 3650);
-                console.log('loadCookie: Loaded assn_ID from localStorage (cookie was deleted):', localStorageValue);
-                // Restore to PHP session
-                restoreAssnIdToSession(localStorageValue);
-                return localStorageValue;
-            }
-
             return null; // Return null if neither cookie nor localStorage has the value
-        }
-
-        /**
-         * Restore assn_ID to PHP session
-         * Syncs client-side localStorage/cookie value back to server-side session
-         */
-        async function restoreAssnIdToSession(assn_ID) {
-            if (!assn_ID) return;
-
-            try {
-                const response = await fetch('/restore_assn_id_session.php', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: 'assn_ID=' + encodeURIComponent(assn_ID)
-                });
-
-                const result = await response.json();
-                if (result.success) {
-                    console.log('✅ Session restored: assn_ID synced to PHP session');
-                } else if (result.requiresLogin) {
-                    console.log('ℹ️ Session restoration skipped: User not logged in');
-                } else {
-                    console.warn('⚠️ Session restoration failed:', result.error);
-                }
-            } catch (error) {
-                console.log('ℹ️ Session restoration request failed (may be normal):', error.message);
-            }
         }
 
         // Shows when the profile on screen was last saved: the file's time on load, now on
@@ -13090,7 +12931,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 console.log('saveUserProfile: JsonData length:', JsonData.length);
 
                 let request = new XMLHttpRequest();
-                request.open('POST', '<?php echo $url_save_json_profile; ?>', true);
+                hoaOpenRequest(request, 'POST', '<?php echo $url_save_json_profile; ?>');
                 request.setRequestHeader('Content-Type', 'application/json;charset=UTF-8');
                 request.onload = function() {
                     console.log('saveUserProfile: Request completed with status:', request.status);
@@ -13104,10 +12945,11 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
                             // Store assn_ID in both cookie and localStorage for maximum persistence
                             setCookie('assn_ID', assn_ID, 3650); // Store for 10 years (effectively permanent)
-                            localStorage.setItem('assn_ID', assn_ID);
+                            HOAWorkspaceStorage.setItem('assn_ID', assn_ID);
                             console.log('saveUserProfile: Stored assn_ID in cookie and localStorage:', assn_ID);
 
                             showProfileSaveSuccess(errorDiv, 'Profile saved successfully!', 'green');
+                            HOAWorkspace.markProfileBaseline(JSON.parse(JsonData));
                         } catch (e) {
                             msg = "Error parsing server response.";
                             console.error('saveUserProfile: JSON parse error:', e);
@@ -13240,7 +13082,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 formData.append('filename', filename);
                 formData.append('profileData', JsonData);
 
-                const response = await fetch('<?php echo $url_path_file_utils; ?>', {
+                const response = await hoaFetch('<?php echo $url_path_file_utils; ?>', {
                     method: 'POST',
                     body: formData
                 });
@@ -13256,6 +13098,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     setCurrentTestProfile(filename, false);
 
                     showProfileSaveSuccess(errorDiv, 'Test profile saved successfully!', 'orange');
+                    HOAWorkspace.markProfileBaseline(JSON.parse(JsonData));
 
                     console.log('saveTestProfile: Test profile saved successfully:', filename);
 
@@ -13275,7 +13118,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             data.append("assn_ID", assn_ID);
 
             try {
-                const response = await fetch('<?php echo $url_load_json_profile ?>', {
+                const response = await hoaFetch('<?php echo $url_load_json_profile ?>', {
                     method: 'POST',
                     body: data,
                     headers: {
@@ -13323,7 +13166,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
                 // Store the loaded assn_ID in cookie and localStorage for persistence
                 setCookie('assn_ID', assn_ID, 3650); // Store for 10 years (effectively permanent)
-                localStorage.setItem('assn_ID', assn_ID);
+                HOAWorkspaceStorage.setItem('assn_ID', assn_ID);
                 console.log('loadJsonProfile: Stored assn_ID in cookie and localStorage:', assn_ID);
 
                 let loadInfoDiv = document.getElementById('lastLoadedSpan');
@@ -13340,6 +13183,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
 
                 console.log("Profile loaded successfully for " + assn_ID);
+                HOAWorkspace.markProfileBaseline();
                 return true; // Indicate success
 
             } catch (error) {
@@ -13496,7 +13340,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
             try {
                 console.log('getTestProfiles: Making fetch request to:', '<?php echo $url_path_file_utils; ?>');
-                const response = await fetch('<?php echo $url_path_file_utils; ?>', {
+                const response = await hoaFetch('<?php echo $url_path_file_utils; ?>', {
                     method: 'POST',
                     body: formData
                 });
@@ -13590,7 +13434,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 formData.append('assn_ID', assn_ID);
                 formData.append('filename', filename);
 
-                const response = await fetch('<?php echo $url_path_file_utils; ?>', {
+                const response = await hoaFetch('<?php echo $url_path_file_utils; ?>', {
                     method: 'POST',
                     body: formData
                 });
@@ -13635,6 +13479,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     updateProfileSelectorDisplay();
 
                     // Profile loaded successfully - label will show this
+                    HOAWorkspace.markProfileBaseline();
                     Logger.verbose('✅ Test profile loaded successfully:', filename);
 
                 } else {
@@ -13810,14 +13655,14 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             };
 
             // Store in localStorage for persistence across sessions
-            localStorage.setItem('currentTestProfile', JSON.stringify(window.currentTestProfile));
+            HOAWorkspaceStorage.setItem('currentTestProfile', JSON.stringify(window.currentTestProfile));
 
             console.log('Current test profile set:', window.currentTestProfile);
         }
 
         function getCurrentTestProfile() {
             // Try to get from localStorage first
-            const stored = localStorage.getItem('currentTestProfile');
+            const stored = HOAWorkspaceStorage.getItem('currentTestProfile');
             if (stored) {
                 try {
                     window.currentTestProfile = JSON.parse(stored);
@@ -13834,8 +13679,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 isNew: false,
                 isTestProfile: false
             };
-            sessionStorage.removeItem('currentTestProfile');
-            localStorage.removeItem('currentTestProfile'); // Clear from localStorage too
+            HOAWorkspaceStorage.removeItem('currentTestProfile');
+            HOAWorkspaceStorage.removeItem('currentTestProfile'); // Clear from localStorage too
         }
 
         //=============== Global Profile Selector Bar ===============
@@ -13895,7 +13740,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 if (e.target.value) {
                     console.log('Global selector: Loading profile:', e.target.value);
                     // Save to localStorage for persistence
-                    localStorage.setItem('lastSelectedTestProfile', e.target.value);
+                    HOAWorkspaceStorage.setItem('lastSelectedTestProfile', e.target.value);
                     console.log('💾 Saved test profile to localStorage:', e.target.value);
                     try {
                         // Don't show error alert - if there's a transient error, profile may still load
@@ -13906,7 +13751,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     }
                 } else {
                     // Clear localStorage when deselected
-                    localStorage.removeItem('lastSelectedTestProfile');
+                    HOAWorkspaceStorage.removeItem('lastSelectedTestProfile');
                     console.log('🗑️ Cleared test profile from localStorage');
                 }
             });
@@ -13937,7 +13782,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             // formsdata.setup.assn_ID and writes cookie/localStorage as a side effect.
             // In author mode, that can overwrite the user's normal-mode profile ID.
             const fromCookie = (typeof loadCookie === 'function') ? (loadCookie() || '') : '';
-            const fromLocalStorage = localStorage.getItem('assn_ID') || '';
+            const fromLocalStorage = HOAWorkspaceStorage.getItem('assn_ID') || '';
 
             // In author mode, backend uses author_id from session and only requires non-empty assn_ID.
             return fromFields || fromCookie || fromLocalStorage || '1';
@@ -13973,7 +13818,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     window._profileSelectorRetryCount = 0;
 
                     // Check for last selected profile from localStorage
-                    const lastSelectedProfile = localStorage.getItem('lastSelectedTestProfile');
+                    const lastSelectedProfile = HOAWorkspaceStorage.getItem('lastSelectedTestProfile');
 
                     profiles.forEach(profile => {
                         const option = document.createElement('option');
@@ -14985,12 +14830,13 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     await initializeAuthorMode();
 
                     // Initialize theme colors for global access
-                    const isAuthorMode = localStorage.getItem('isAuthorMode') === 'true';
+                    const isAuthorMode = HOAWorkspaceStorage.getItem('isAuthorMode') === 'true';
                     applyThemeColors(isAuthorMode);
 
                     console.log('initializeAuthorMode completed successfully');
                 } catch (error) {
                     console.error('Error in initializeAuthorMode:', error);
+                    showAlert(error.message, 'Workspace initialization failed', 'error');
                 }
             }, 100);
 
@@ -15062,7 +14908,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     toggleContainer.style.display = 'block';
 
                     // Set initial state from localStorage
-                    const useSymfony = localStorage.getItem('useSymfonyProcessing') === 'true';
+                    const useSymfony = HOAWorkspaceStorage.getItem('useSymfonyProcessing') === 'true';
                     const checkbox = document.getElementById('symfonyProcessingToggle');
                     if (checkbox) {
                         checkbox.checked = useSymfony;
@@ -15073,7 +14919,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
         // 🚀 Toggle Symfony processing mode
         function toggleSymfonyProcessing(enabled) {
-            localStorage.setItem('useSymfonyProcessing', enabled.toString());
+            HOAWorkspaceStorage.setItem('useSymfonyProcessing', enabled.toString());
 
             // Show notification
             const mode = enabled ? 'Symfony ExpressionLanguage' : 'JavaScript eval()';

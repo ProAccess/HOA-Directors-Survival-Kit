@@ -16,9 +16,9 @@ if (!isset($_SESSION['login']) || !$_SESSION['login']) {
 }
 
 // Session context
-$isAuthorMode = !empty($_SESSION['is_author_mode']);
+$isAuthorMode = hoaIsAuthorMode();
 $authorId = $_SESSION['author_id'] ?? null;
-$userId = $_SESSION['assn_ID'] ?? null;
+$userId = hoaAssociationID();
 $authorIdInt = $authorId !== null ? (int) $authorId : null;
 $canWriteGlobal = $isAuthorMode && $authorIdInt !== null && $authorIdInt > 0 && $authorIdInt < 10;
 

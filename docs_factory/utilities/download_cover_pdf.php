@@ -23,9 +23,9 @@ function cover_pdf_error(int $status, string $message, string $side = ''): void
 if (empty($_SESSION['login'])) {
     cover_pdf_error(401, 'Not authenticated.');
 }
-$isAuthorMode = !empty($_SESSION['is_author_mode']);
+$isAuthorMode = hoaIsAuthorMode();
 $authorId = $_SESSION['author_id'] ?? null;
-$userId = $_SESSION['assn_ID'] ?? null;
+$userId = hoaAssociationID();
 // PDF assembly can take a moment; don't hold this user's other requests behind the session lock.
 session_write_close();
 

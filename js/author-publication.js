@@ -19,7 +19,7 @@
     const status = (text) => { document.getElementById('authorWithdrawalMessage').textContent = text; };
 
     async function request(action, parameters = {}) {
-        const response = await fetch('/docs_factory/utilities/publish_to_catalog.php', {
+        const response = await hoaFetch('/docs_factory/utilities/publish_to_catalog.php', {
             method: 'POST',
             body: new URLSearchParams({action, csrf: window.HOA_AUTHOR_CATALOG_CSRF, ...parameters})
         });

@@ -41,9 +41,9 @@ if (strtolower(pathinfo($outputName, PATHINFO_EXTENSION)) !== 'svg') {
     $outputName .= '.svg';
 }
 
-$isAuthorMode = !empty($_SESSION['is_author_mode']);
+$isAuthorMode = hoaIsAuthorMode();
 $authorId = $_SESSION['author_id'] ?? null;
-$userId = $_SESSION['assn_ID'] ?? ($payload['assn_id'] ?? null);
+$userId = $payload['assn_id'] ?? hoaAssociationID();
 
 if ($isAuthorMode && !$authorId) {
     http_response_code(403);

@@ -8,6 +8,8 @@
  */
 
 session_start();
+require_once __DIR__ . '/request_context.php';
+initializeHoaRequestContext();
 
 header('Content-Type: application/json');
 
@@ -23,7 +25,7 @@ if (!isset($_SESSION['login']) || empty($_SESSION['login'])) {
 }
 
 // Require author mode in session
-if (!isset($_SESSION['is_author_mode']) || !$_SESSION['is_author_mode']) {
+if (!hoaIsAuthorMode()) {
     echo json_encode([
         'success' => true,
         'authorized' => false,

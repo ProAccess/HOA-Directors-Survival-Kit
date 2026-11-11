@@ -26,7 +26,7 @@ async function checkLoading(refresh) {
         document: { createElement: () => ({
             style: {}, setAttribute() {}, remove() { this.removed = true; }
         }) },
-        fetch: () => new Promise(resolve => { release = resolve; }),
+        hoaFetch: () => new Promise(resolve => { release = resolve; }),
         console: { error: (...args) => errors.push(args) }
     });
     vm.runInContext(source.slice(start, end), context);

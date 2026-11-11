@@ -65,7 +65,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $markdownFileRelativePath = $_POST['markdownFile'] ?? null;
     $outputFormatKey = $_POST['format'] ?? null; // e.g., "html5", "pdf", "docx"
     $isProof = isset($_POST['isProof']) && $_POST['isProof'] === 'true'; // Add this line
-    $isAuthorMode = isset($_POST['isAuthorMode']) && $_POST['isAuthorMode'] === 'true'; // Author mode flag
+    $isAuthorMode = hoaIsAuthorMode();
     // Legal optimization flag: default true for normal users; authors can disable via UI checkbox for faster Test Publish
     $legalOptimization = !isset($_POST['legal_optimization']) || $_POST['legal_optimization'] !== 'false';
     $pubRelativePath = pathinfo($markdownFileRelativePath, PATHINFO_DIRNAME) . "/"; // Relative path to the publication
@@ -109,18 +109,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $response['debug_output'][] = "Using engine: $engine, format: $format";
 
     // Validate input file exists - use mode-aware path resolution
-    // Use explicit Author mode parameter passed from client, with session fallback
+    // Both branches use this request's validated workspace, not another window's mode.
     if ($isAuthorMode) {
         $author_id = $_SESSION['author_id'] ?? $assn_ID;
         $baseUserFilesPath = getAuthorfilesTemplatesPath($author_id);
     } else {
-        $sessionAuthorMode = session_status() === PHP_SESSION_ACTIVE && isset($_SESSION['is_author_mode']) && $_SESSION['is_author_mode'];
-        if ($sessionAuthorMode) {
-            $author_id = $_SESSION['author_id'] ?? $assn_ID;
-            $baseUserFilesPath = getAuthorfilesTemplatesPath($author_id);
-        } else {
-            $baseUserFilesPath = $path_userfiles . $assn_ID . '/' . $documents_area_segment;
-        }
+        $baseUserFilesPath = $path_userfiles . $assn_ID . '/' . $documents_area_segment;
     }
     $markdown_path_file = $baseUserFilesPath . $markdownFileRelativePath;
     require_once __DIR__ . '/publication_retirement.php';
@@ -185,7 +179,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             );
             // Derive jurisdiction from profile state_abbr stored in session or request context.
             // Falls back to 'us/default' if not available — correct for most US associations.
-            $stateAbbr = $_SESSION['state_abbr'] ?? ($_POST['state_abbr'] ?? '');
+            $stateAbbr = $_POST['state_abbr'] ?? ($isAuthorMode ? '' : ($_SESSION['state_abbr'] ?? ''));
             $jKey      = LegalPackageResolver::jurisdictionKey($stateAbbr);
 
             $zoneProcessor = new LegalZoneProcessor(

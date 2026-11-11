@@ -212,6 +212,7 @@ HOAKit\Db::execute("INSERT INTO users (uid, login_email, pw_hash) VALUES (1, ?, 
 HOAKit\Db::execute("INSERT INTO user_info (uid, state, enable_author_mode, enable_publishing, enable_legal_maint, enable_system_legal_maint) VALUES (1, ?, 1, 1, 0, 0)", ["CA"]);
 session_start();
 $_SESSION = ["login" => true, "uid" => 1, "is_author_mode" => true, "author_catalog_csrf" => "test-author-csrf"];
+$GLOBALS["hoa_request_context"] = ["mode" => "author", "explicit" => true];
 $_POST = ["action" => "publishToCatalog", "authorId" => "1", "templateName" => "Binder", "csrf" => "test-author-csrf"];
 include "docs_factory/utilities/publish_to_catalog.php";
 ');

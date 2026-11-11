@@ -4,12 +4,13 @@ declare(strict_types=1);
 use HOAKit\Db;
 
 require_once __DIR__ . '/publication_retirement.php';
+require_once __DIR__ . '/request_context.php';
 
 /** Never accept the author identity or publishing permission from the browser. */
 function requireAuthorCatalogSession(array $session): int
 {
     $uid = (int)($session['uid'] ?? 0);
-    if (empty($session['login']) || empty($session['is_author_mode']) || $uid <= 0) {
+    if (empty($session['login']) || !hoaIsAuthorMode() || $uid <= 0) {
         throw new RuntimeException('Sign in and enable author mode to manage your catalog entries.');
     }
     $user = Db::fetchOne(

@@ -49,7 +49,7 @@ async function checkComposePhoto(background, proxy = false) {
         },
         sanitizeMergedSvgString: svg => svg,
         COVER_COMPOSE_API: '/compose_cover.php',
-        fetch: async (_url, options) => {
+        hoaFetch: async (_url, options) => {
             request = JSON.parse(options.body);
             return { ok: false, status: 500, text: async () => '{"success":false,"error":"test stop"}' };
         },

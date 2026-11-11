@@ -1146,7 +1146,7 @@ if (!isset($imageFormats)) {
                     if (!globalProfileDropdown.value) {
                         clearTestProfileSelection('global dropdown deselected');
                     } else {
-                        localStorage.setItem('lastSelectedTestProfile', globalProfileDropdown.value);
+                        HOAWorkspaceStorage.setItem('lastSelectedTestProfile', globalProfileDropdown.value);
                         syncTestProfileDropdowns(globalProfileDropdown.value);
                     }
                 });
@@ -1194,13 +1194,13 @@ if (!isset($imageFormats)) {
                 // Initialize author mode UI based on global author mode state
                 // Check global author mode state from profiler_form.php
                 if (typeof isAuthorMode === 'function' && isAuthorMode()) {
-                    isAuthorModeActive = true;
+                    editorAuthorModeActive = true;
                     updateUIForAuthorMode();
                 }
 
                 // Listen for author mode changes from profiler_form.php
                 document.addEventListener('authorModeChanged', function(event) {
-                    isAuthorModeActive = event.detail.isAuthorMode;
+                    editorAuthorModeActive = event.detail.isAuthorMode;
                     updateUIForAuthorMode();
                 });
 
@@ -1228,7 +1228,7 @@ if (!isset($imageFormats)) {
         var theEditor; // Declare theEditor variable
         var lastSavedTimestamp = null; // Track when the document was last saved
         var isInternalFileOperation = false; // Flag to prevent beforeunload warning during internal file operations
-        var isAuthorModeActive = false; // Flag to track author mode state
+        var editorAuthorModeActive = false;
 
         // Reliable helper to determine current Author Mode state across shared scope
         function isAuthorModeEnabled() {
@@ -1241,7 +1241,7 @@ if (!isset($imageFormats)) {
             if (typeof window.isAuthorModeActive === 'function') {
                 return !!window.isAuthorModeActive();
             }
-            return !!isAuthorModeActive;
+            return !!editorAuthorModeActive;
         }
 
         // Initialize display
@@ -1302,7 +1302,7 @@ if (!isset($imageFormats)) {
             }
             // Method 2: Check localStorage directly as fallback
             else {
-                isAuthor = localStorage.getItem('isAuthorMode') === 'true';
+                isAuthor = HOAWorkspaceStorage.getItem('isAuthorMode') === 'true';
             }
 
             return isAuthor ? "templates/" : "documents/";
@@ -1352,7 +1352,7 @@ if (!isset($imageFormats)) {
                     cursor,
                     scroll: { left: scrollInfo.left || 0, top: scrollInfo.top || 0 }
                 };
-                localStorage.setItem(getEditorViewStateKey(), JSON.stringify(payload));
+                HOAWorkspaceStorage.setItem(getEditorViewStateKey(), JSON.stringify(payload));
             } catch (e) {
                 Logger.debug('rememberEditorViewState failed:', e.message);
             }
@@ -1361,8 +1361,8 @@ if (!isset($imageFormats)) {
         function restoreEditorViewState() {
             try {
                 const now = Date.now();
-                const hasPendingLine = !!localStorage.getItem("pendingEditorLine");
-                const hasPendingOpenReq = !!localStorage.getItem("editorOpenRequest");
+                const hasPendingLine = !!HOAWorkspaceStorage.getItem("pendingEditorLine");
+                const hasPendingOpenReq = !!HOAWorkspaceStorage.getItem("editorOpenRequest");
                 const suppressed = now < (window.restoreViewStateSuppressUntil || 0);
 
                 if (suppressed || hasPendingLine || hasPendingOpenReq || window.handledExternalRequest || window.jumpedToPendingLine) {
@@ -1371,7 +1371,7 @@ if (!isset($imageFormats)) {
 
                 if (!window.theEditor || !window.theEditor.codemirror) return;
                 const cm = window.theEditor.codemirror;
-                const raw = localStorage.getItem(getEditorViewStateKey());
+                const raw = HOAWorkspaceStorage.getItem(getEditorViewStateKey());
                 if (!raw) return false;
                 const state = JSON.parse(raw);
                 if (state.cursor && typeof state.cursor.line === 'number' && typeof state.cursor.ch === 'number') {
@@ -1643,7 +1643,7 @@ if (!isset($imageFormats)) {
                                     const toolbar = document.querySelector('.editor-toolbar');
                                     isActive = toolbar && toolbar.classList.contains('side-by-side');
                                 }
-                                localStorage.setItem('editorSideBySide', isActive ? 'true' : 'false');
+                                HOAWorkspaceStorage.setItem('editorSideBySide', isActive ? 'true' : 'false');
                                 Logger.debug('Side-by-side toggled:', isActive ? 'ON' : 'OFF');
                             }, 50);
                         },
@@ -1837,7 +1837,7 @@ if (!isset($imageFormats)) {
                 liveSearchDebounceTimer: null,
                 loadSearchDialogPosition: function() {
                     try {
-                        const raw = localStorage.getItem('hoaSearchDialogPosition');
+                        const raw = HOAWorkspaceStorage.getItem('hoaSearchDialogPosition');
                         if (!raw) return null;
                         const pos = JSON.parse(raw);
                         if (typeof pos.left === 'number' && typeof pos.top === 'number') {
@@ -1851,7 +1851,7 @@ if (!isset($imageFormats)) {
 
                 saveSearchDialogPosition: function(pos) {
                     try {
-                        localStorage.setItem('hoaSearchDialogPosition', JSON.stringify(pos));
+                        HOAWorkspaceStorage.setItem('hoaSearchDialogPosition', JSON.stringify(pos));
                     } catch (e) {
                         console.warn('Failed to save search dialog position', e);
                     }
@@ -1978,11 +1978,11 @@ if (!isset($imageFormats)) {
                         isCurrentlyAuthorMode = window.isAuthorMode();
                     }
                     // Method 2: Check localStorage as fallback
-                    else if (localStorage.getItem('isAuthorMode') === 'true') {
+                    else if (HOAWorkspaceStorage.getItem('isAuthorMode') === 'true') {
                         isCurrentlyAuthorMode = true;
                     }
                     // Method 3: Check session storage as additional fallback
-                    else if (sessionStorage.getItem('isAuthorMode') === 'true') {
+                    else if (HOAWorkspaceStorage.getItem('isAuthorMode') === 'true') {
                         isCurrentlyAuthorMode = true;
                     }
 
@@ -3151,7 +3151,7 @@ codeMirror.on("change", editorChangeListener);
                 toolbar.appendChild(lineNumbersToggle);
 
                 const checkbox = lineNumbersToggle.querySelector('#lineNumbersToggleCheckbox');
-                checkbox.checked = localStorage.getItem('editorShowLineNumbers') === 'true';
+                checkbox.checked = HOAWorkspaceStorage.getItem('editorShowLineNumbers') === 'true';
                 checkbox.addEventListener('change', () => {
                     window.toggleEditorLineNumbers();
                 });
@@ -3161,19 +3161,19 @@ codeMirror.on("change", editorChangeListener);
             addEditorCompatibilityMethods();
 
             // Optional line numbers (persisted per browser via localStorage)
-            const lineNumbersEnabled = localStorage.getItem('editorShowLineNumbers') === 'true';
+            const lineNumbersEnabled = HOAWorkspaceStorage.getItem('editorShowLineNumbers') === 'true';
             if (theEditor && theEditor.codemirror) {
                 theEditor.codemirror.setOption('lineNumbers', lineNumbersEnabled);
             }
             window.setEditorLineNumbers = function(enabled) {
                 const on = !!enabled;
-                localStorage.setItem('editorShowLineNumbers', on ? 'true' : 'false');
+                HOAWorkspaceStorage.setItem('editorShowLineNumbers', on ? 'true' : 'false');
                 if (window.theEditor && window.theEditor.codemirror) {
                     window.theEditor.codemirror.setOption('lineNumbers', on);
                 }
             };
             window.toggleEditorLineNumbers = function() {
-                const next = localStorage.getItem('editorShowLineNumbers') !== 'true';
+                const next = HOAWorkspaceStorage.getItem('editorShowLineNumbers') !== 'true';
                 window.setEditorLineNumbers(next);
             };
 
@@ -3242,10 +3242,10 @@ setTimeout(() => {
     console.log('🔧 Side-by-side restoration: Starting...');
     if (theEditor && theEditor.toggleSideBySide) {
         // Check if we're restoring a file or starting fresh
-        const savedPathFile = localStorage.getItem("currentPathFile");
+        const savedPathFile = HOAWorkspaceStorage.getItem("currentPathFile");
         const isRestoringFile = savedPathFile && savedPathFile !== "documents/<?php echo $untitledName ?>";
         
-        const savedSideBySide = localStorage.getItem('editorSideBySide');
+        const savedSideBySide = HOAWorkspaceStorage.getItem('editorSideBySide');
         console.log('🔧 Side-by-side restoration: savedSideBySide =', savedSideBySide);
         console.log('🔧 Side-by-side restoration: isRestoringFile =', isRestoringFile);
         
@@ -3276,12 +3276,12 @@ setTimeout(() => {
         if (shouldBeActive && !isSideBySideActive) {
             console.log('🔧 Side-by-side restoration: Turning ON');
             theEditor.toggleSideBySide();
-            localStorage.setItem('editorSideBySide', 'true');
+            HOAWorkspaceStorage.setItem('editorSideBySide', 'true');
             Logger.debug('Side-by-side mode: ON');
         } else if (!shouldBeActive && isSideBySideActive) {
             console.log('🔧 Side-by-side restoration: Turning OFF');
             theEditor.toggleSideBySide();
-            localStorage.setItem('editorSideBySide', 'false');
+            HOAWorkspaceStorage.setItem('editorSideBySide', 'false');
             Logger.debug('Side-by-side mode: OFF');
         } else {
             console.log('🔧 Side-by-side restoration: Already in desired state:', shouldBeActive ? 'ON' : 'OFF');
@@ -3303,10 +3303,10 @@ setTimeout(() => {
         // Check for file restoration BEFORE initializing editor
         // This allows us to activate the edit tab if a file needs to be restored
         $(function() {
-            const savedPath = localStorage.getItem("currentPath");
-            const savedFile = localStorage.getItem("currentFile");
-            const savedPathFile = localStorage.getItem("currentPathFile");
-            const pendingOpenRequest = localStorage.getItem("editorOpenRequest");
+            const savedPath = HOAWorkspaceStorage.getItem("currentPath");
+            const savedFile = HOAWorkspaceStorage.getItem("currentFile");
+            const savedPathFile = HOAWorkspaceStorage.getItem("currentPathFile");
+            const pendingOpenRequest = HOAWorkspaceStorage.getItem("editorOpenRequest");
             
             if ((savedPath && savedFile && savedPathFile && savedFile !== "<?php echo $untitledName ?>") || pendingOpenRequest) {
                 // File restoration data or external open request found - activate edit tab.
@@ -3351,7 +3351,7 @@ setTimeout(() => {
         // Update UI elements when author mode changes
         function updateUIForAuthorMode() {
             const authorModeOn = isAuthorModeEnabled();
-            isAuthorModeActive = authorModeOn;
+            editorAuthorModeActive = authorModeOn;
 
             const publicationToggleContainer = document.getElementById('publicationToggleContainer');
             if (publicationToggleContainer) {
@@ -3425,9 +3425,9 @@ setTimeout(() => {
 
             // 📂 CHECK FOR DOCUMENT RESTORATION DATA BEFORE CLEARING
             // If document restoration data exists, preserve it during mode changes
-            const hasRestorationData = localStorage.getItem("currentFile") &&
-                localStorage.getItem("currentPathFile") &&
-                localStorage.getItem("currentPath");
+            const hasRestorationData = HOAWorkspaceStorage.getItem("currentFile") &&
+                HOAWorkspaceStorage.getItem("currentPathFile") &&
+                HOAWorkspaceStorage.getItem("currentPath");
 
             if (hasRestorationData) {
                 // Don't clear sessionStorage if restoration data is present
@@ -3436,13 +3436,13 @@ setTimeout(() => {
             }
 
             // Clear current session storage to force refresh with new paths
-            localStorage.removeItem("currentPath");
-            localStorage.removeItem("currentFile");
-            localStorage.removeItem("currentPathFile");
+            HOAWorkspaceStorage.removeItem("currentPath");
+            HOAWorkspaceStorage.removeItem("currentFile");
+            HOAWorkspaceStorage.removeItem("currentPathFile");
 
             // Reset to the base directory for the new mode
             const baseDirectory = newAreaSegment;
-            localStorage.setItem("currentPath", baseDirectory);
+            HOAWorkspaceStorage.setItem("currentPath", baseDirectory);
 
             // Clear editor content and file state
             if (typeof editor !== 'undefined' && editor) {
@@ -3647,7 +3647,7 @@ setTimeout(() => {
             syncTestProfileDropdowns('');
             selectedTemplateProfile = null;
             delete window.currentlyLoadedProfileFilename;
-            localStorage.removeItem('lastSelectedTestProfile');
+            HOAWorkspaceStorage.removeItem('lastSelectedTestProfile');
         }
 
         // Phase tracking for Test & Debug
@@ -3733,7 +3733,7 @@ setTimeout(() => {
             syncTestProfileDropdowns('');
             selectedTemplateProfile = null;
             delete window.currentlyLoadedProfileFilename;
-            localStorage.removeItem('lastSelectedTestProfile');
+            HOAWorkspaceStorage.removeItem('lastSelectedTestProfile');
         }
 
         // Add profile selector dropdown next to Test Template button
@@ -3823,15 +3823,15 @@ setTimeout(() => {
             }
 
             // Check for last selected profile from localStorage first
-            const lastSelectedProfile = localStorage.getItem('lastSelectedTestProfile');
+            const lastSelectedProfile = HOAWorkspaceStorage.getItem('lastSelectedTestProfile');
             if (lastSelectedProfile) {
                 console.log('🔄 Will restore last selected test profile from localStorage:', lastSelectedProfile);
                 // The profile will be selected when the dropdown is populated
             }
 
             // Check for saved profile first and restore immediately if available
-            const savedProfile = sessionStorage.getItem("savedProfile");
-            const savedProfileType = sessionStorage.getItem("savedProfileType");
+            const savedProfile = HOAWorkspaceStorage.getItem("savedProfile");
+            const savedProfileType = HOAWorkspaceStorage.getItem("savedProfileType");
 
             if (savedProfile && savedProfileType === "author_test") {
                 console.log("🎯 Immediately restoring saved profile:", savedProfile);
@@ -3850,8 +3850,8 @@ setTimeout(() => {
                         loadTestProfile(savedProfile, false).catch(error => {
                             console.warn("⚠️ Failed to restore saved profile, clearing sessionStorage:", error);
                             // Clear invalid saved profile
-                            sessionStorage.removeItem("savedProfile");
-                            sessionStorage.removeItem("savedProfileType");
+                            HOAWorkspaceStorage.removeItem("savedProfile");
+                            HOAWorkspaceStorage.removeItem("savedProfileType");
                             // Remove placeholder option
                             placeholderOption.remove();
                             // Reset dropdown
@@ -3861,8 +3861,8 @@ setTimeout(() => {
                     } catch (error) {
                         console.warn("⚠️ Failed to restore saved profile, clearing sessionStorage:", error);
                         // Clear invalid saved profile
-                        sessionStorage.removeItem("savedProfile");
-                        sessionStorage.removeItem("savedProfileType");
+                        HOAWorkspaceStorage.removeItem("savedProfile");
+                        HOAWorkspaceStorage.removeItem("savedProfileType");
                         // Remove placeholder option
                         placeholderOption.remove();
                         // Reset dropdown
@@ -3899,10 +3899,10 @@ setTimeout(() => {
 
             // Save to localStorage for persistence across sessions
             if (selectedValue && selectedValue !== '') {
-                localStorage.setItem('lastSelectedTestProfile', selectedValue);
+                HOAWorkspaceStorage.setItem('lastSelectedTestProfile', selectedValue);
                 console.log('💾 Saved test profile to localStorage:', selectedValue);
             } else {
-                localStorage.removeItem('lastSelectedTestProfile');
+                HOAWorkspaceStorage.removeItem('lastSelectedTestProfile');
                 console.log('🗑️ Cleared test profile from localStorage');
             }
 
@@ -3941,7 +3941,7 @@ setTimeout(() => {
                 if (typeof window.isAuthorMode === 'function') {
                     isAuthor = window.isAuthorMode();
                 } else {
-                    isAuthor = localStorage.getItem('isAuthorMode') === 'true';
+                    isAuthor = HOAWorkspaceStorage.getItem('isAuthorMode') === 'true';
                 }
 
                 const formData = new FormData();
@@ -3954,7 +3954,7 @@ setTimeout(() => {
                     formData.append('forceAuthorMode', 'true');
                 }
 
-                const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                     method: 'POST',
                     body: formData
                 });
@@ -3979,8 +3979,8 @@ setTimeout(() => {
                 populateProfileDropdown([]);
 
                 // Still try to restore saved profile if we have one
-                const savedProfile = sessionStorage.getItem("savedProfile");
-                const savedProfileType = sessionStorage.getItem("savedProfileType");
+                const savedProfile = HOAWorkspaceStorage.getItem("savedProfile");
+                const savedProfileType = HOAWorkspaceStorage.getItem("savedProfileType");
 
                 if (savedProfile && savedProfileType === "author_test") {
                     // Try to load the saved profile directly
@@ -3998,8 +3998,8 @@ setTimeout(() => {
 
             // Check if we already have a restored profile (from immediate restoration)
             const currentValue = dropdown.value;
-            const savedProfile = sessionStorage.getItem("savedProfile");
-            const savedProfileType = sessionStorage.getItem("savedProfileType");
+            const savedProfile = HOAWorkspaceStorage.getItem("savedProfile");
+            const savedProfileType = HOAWorkspaceStorage.getItem("savedProfileType");
             const hasRestoredProfile = currentValue && savedProfile && currentValue === savedProfile && savedProfileType === "author_test";
 
             if (hasRestoredProfile) {
@@ -4030,7 +4030,7 @@ setTimeout(() => {
                 dropdown.innerHTML = '';
 
                 // Add profile options
-                const lastSelectedProfile = localStorage.getItem('lastSelectedTestProfile');
+                const lastSelectedProfile = HOAWorkspaceStorage.getItem('lastSelectedTestProfile');
                 profiles.forEach(profile => {
                     const option = document.createElement('option');
                     option.value = profile.filename;
@@ -4213,7 +4213,7 @@ setTimeout(() => {
                 formData.append('filename', filename);
                 formData.append('isAuthorMode', 'true'); // Add context for better server handling
 
-                const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                     method: 'POST',
                     body: formData
                 });
@@ -4380,7 +4380,7 @@ setTimeout(() => {
                 formData.append('filename', filename);
                 formData.append('profileData', JSON.stringify(profileData));
 
-                const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                     method: 'POST',
                     body: formData
                 });
@@ -4410,7 +4410,7 @@ setTimeout(() => {
                 formData.append('action', 'getProfileList');
                 formData.append('assn_ID', assn_ID);
 
-                const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                     method: 'POST',
                     body: formData
                 });
@@ -4438,8 +4438,8 @@ setTimeout(() => {
         // Helper function to check if current directory is a project folder (user's publication subdirectory)
         function isInProjectFolder() {
             try {
-                const currentPath = localStorage.getItem("currentPath") || "";
-                const currentPathFile = localStorage.getItem("currentPathFile") || "";
+                const currentPath = HOAWorkspaceStorage.getItem("currentPath") || "";
+                const currentPathFile = HOAWorkspaceStorage.getItem("currentPathFile") || "";
                 const documentsSegment = getCurrentAreaSegment();
 
                 // If we have a currentPathFile, extract the directory path from it
@@ -4479,8 +4479,8 @@ setTimeout(() => {
         // Helper function to get project folder path from current directory  
         function getProjectFolderPath() {
             try {
-                const currentPath = localStorage.getItem("currentPath") || "";
-                const currentPathFile = localStorage.getItem("currentPathFile") || "";
+                const currentPath = HOAWorkspaceStorage.getItem("currentPath") || "";
+                const currentPathFile = HOAWorkspaceStorage.getItem("currentPathFile") || "";
                 const documentsSegment = getCurrentAreaSegment();
                 const isAuthorMode = documentsSegment === "templates/";
 
@@ -4584,7 +4584,7 @@ setTimeout(() => {
                     console.log("Save As dialog detected, targetPath:", targetPath);
                 } else {
                     // We're doing a regular save - check current file location
-                    targetPath = localStorage.getItem("currentPath") || currentPath;
+                    targetPath = HOAWorkspaceStorage.getItem("currentPath") || currentPath;
                     console.log("Regular save, targetPath from session/current:", targetPath);
 
                     // If saving an untitled file, it needs to be saved somewhere first
@@ -4890,7 +4890,7 @@ setTimeout(() => {
                     formData.append("pathFile", getCurrentAreaSegment() + untitledPath);
                     formData.append("content", preprocessImagesForPandoc(content));
 
-                    const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                    const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                         method: "POST",
                         body: formData
                     });
@@ -4923,7 +4923,7 @@ setTimeout(() => {
             try {
                 // Get current file name from multiple sources (most reliable first)
                 const currentFileName = currentFile ||
-                    localStorage.getItem("currentFile") ||
+                    HOAWorkspaceStorage.getItem("currentFile") ||
                     document.getElementById("showCurrentFile")?.innerHTML || "";
 
                 // Check if we have a valid filename (not empty)
@@ -4933,7 +4933,7 @@ setTimeout(() => {
 
                 // 🔧 ENHANCED: Don't reject files just because they're named "untitled.md"
                 // Instead, check if we have valid path information indicating the file is saved
-                const currentPathFile = localStorage.getItem("currentPathFile") || "";
+                const currentPathFile = HOAWorkspaceStorage.getItem("currentPathFile") || "";
                 const isUntitledName = currentFileName === "<?php echo $untitledName ?>";
                 
                 if (isUntitledName) {
@@ -4952,14 +4952,14 @@ setTimeout(() => {
 
                 // Check if we're in a valid project folder (not just documents root)
                 // Allow temp workspaces and untitled workspace for auto-saved documents
-                const pathFile = localStorage.getItem("currentPathFile") || "";
+                const pathFile = HOAWorkspaceStorage.getItem("currentPathFile") || "";
                 const isTempWorkspace = pathFile.includes('temp-workspace-') || pathFile.includes('untitled/');
                 if (!isInProjectFolder() && !isTempWorkspace) {
                     return false;
                 }
 
                 // Verify we have a valid current path that matches the file
-                const currentPathFromSession = localStorage.getItem("currentPath") || "";
+                const currentPathFromSession = HOAWorkspaceStorage.getItem("currentPath") || "";
                 const documentsSegment = getCurrentAreaSegment();
 
                 // 🔧 ENHANCED: Handle both absolute and relative paths for template-generated documents
@@ -4999,11 +4999,11 @@ setTimeout(() => {
          */
         function saveRestorationState() {
             try {
-                const currentMode = <?php echo json_encode(isset($_SESSION['is_author_mode']) && $_SESSION['is_author_mode']); ?>;
+                const currentMode = <?php echo json_encode(hoaIsAuthorMode()); ?>;
                 const isLoggedIn = <?php echo json_encode(isset($_SESSION['user_email'])); ?>;
 
                 // Mode information is already saved by existing localStorage system
-                // No need to duplicate - localStorage.setItem('isAuthorMode', ...) handles this
+                // No need to duplicate - HOAWorkspaceStorage.setItem('isAuthorMode', ...) handles this
 
                 // Save profile information by checking current application state
                 console.log("🔍 Checking current profile state...");
@@ -5016,22 +5016,22 @@ setTimeout(() => {
                         selectedTemplateProfile.name;
 
                     if (profileName && profileName !== 'current_test_profile') {
-                        sessionStorage.setItem("savedProfile", profileName);
-                        sessionStorage.setItem("savedProfileType", "author_test");
+                        HOAWorkspaceStorage.setItem("savedProfile", profileName);
+                        HOAWorkspaceStorage.setItem("savedProfileType", "author_test");
                         console.log("💾 Saved test profile:", profileName, window.currentlyLoadedProfileFilename ? "(using actual filename)" : "(using profile data)");
                     } else {
                         console.log("🔍 No valid test profile filename available - skipping profile save");
                         // Clear any stale profile data to prevent loading non-existent files
-                        sessionStorage.removeItem("savedProfile");
-                        sessionStorage.removeItem("savedProfileType");
+                        HOAWorkspaceStorage.removeItem("savedProfile");
+                        HOAWorkspaceStorage.removeItem("savedProfileType");
                     }
                 }
                 // Check for main association profile (Normal mode)
                 else if (!currentMode && typeof fields !== 'undefined' && fields && fields.assn_name && fields.assn_name.value) {
                     // Use association name as profile identifier
                     const profileName = fields.assn_name.value;
-                    sessionStorage.setItem("savedProfile", profileName);
-                    sessionStorage.setItem("savedProfileType", "association");
+                    HOAWorkspaceStorage.setItem("savedProfile", profileName);
+                    HOAWorkspaceStorage.setItem("savedProfileType", "association");
                     console.log("💾 Saved association profile:", profileName);
                 }
                 // Fallback: try to find dropdowns (even though they may not exist)
@@ -5040,8 +5040,8 @@ setTimeout(() => {
                     console.log("🎭 Test profile dropdown:", testProfileSelect ? `Found, value: "${testProfileSelect.value}"` : "Not found");
 
                     if (testProfileSelect && testProfileSelect.value) {
-                        sessionStorage.setItem("savedProfile", testProfileSelect.value);
-                        sessionStorage.setItem("savedProfileType", currentMode ? "author_test" : "association_test");
+                        HOAWorkspaceStorage.setItem("savedProfile", testProfileSelect.value);
+                        HOAWorkspaceStorage.setItem("savedProfileType", currentMode ? "author_test" : "association_test");
                         console.log("💾 Saved test profile from dropdown:", testProfileSelect.value);
                     }
                     // Otherwise check mode-specific selectors
@@ -5049,36 +5049,27 @@ setTimeout(() => {
                         // In Author mode - save author profile
                         const authorSelect = document.querySelector('select[name="author_id"]');
                         if (authorSelect && authorSelect.value) {
-                            sessionStorage.setItem("savedProfile", authorSelect.value);
-                            sessionStorage.setItem("savedProfileType", "author");
+                            HOAWorkspaceStorage.setItem("savedProfile", authorSelect.value);
+                            HOAWorkspaceStorage.setItem("savedProfileType", "author");
                             console.log("💾 Saved author profile:", authorSelect.value);
                         }
                     } else {
                         // In Normal mode - save association profile
                         const profileSelect = document.querySelector('select[name="selectedProfile"]');
                         if (profileSelect && profileSelect.value) {
-                            sessionStorage.setItem("savedProfile", profileSelect.value);
-                            sessionStorage.setItem("savedProfileType", "association");
+                            HOAWorkspaceStorage.setItem("savedProfile", profileSelect.value);
+                            HOAWorkspaceStorage.setItem("savedProfileType", "association");
                             console.log("💾 Saved association profile:", profileSelect.value);
                         }
                     }
                 }
 
-                // Persist a robust author-mode flag
-                let savedMode = localStorage.getItem('isAuthorMode');
-                if (savedMode === null) {
-                    savedMode = document.body.classList.contains('author-mode') ? 'true' : 'false';
-                }
-                // Fallback: infer author mode from current path
-                if (savedMode !== 'true' && typeof currentPathFile === 'string' && (currentPathFile.startsWith('templates/') || currentPathFile.includes('/authorfiles/'))) {
-                    savedMode = 'true';
-                }
-                localStorage.setItem('isAuthorMode', savedMode);
+                const savedMode = String(isAuthorMode());
 
                 console.log("💾 Restoration state saved:", {
                     mode: savedMode,
-                    profile: sessionStorage.getItem("savedProfile"),
-                    profileType: sessionStorage.getItem("savedProfileType"),
+                    profile: HOAWorkspaceStorage.getItem("savedProfile"),
+                    profileType: HOAWorkspaceStorage.getItem("savedProfileType"),
                     loggedIn: isLoggedIn
                 });
 
@@ -5089,7 +5080,7 @@ setTimeout(() => {
 
         function applyPendingEditorLineIfAny() {
             try {
-                const pendingRaw = localStorage.getItem("pendingEditorLine");
+                const pendingRaw = HOAWorkspaceStorage.getItem("pendingEditorLine");
                 const pending = parseInt(pendingRaw, 10);
                 if (!pending || !theEditor || !theEditor.codemirror) {
                     return false;
@@ -5125,7 +5116,7 @@ setTimeout(() => {
                     cm.focus();
                 }, 40);
 
-                localStorage.removeItem("pendingEditorLine");
+                HOAWorkspaceStorage.removeItem("pendingEditorLine");
                 console.log("📍 Applied pending editor line jump:", line);
                 return true;
             } catch (error) {
@@ -5176,7 +5167,7 @@ setTimeout(() => {
 
             if (getCurrentPathFileNormalized() === normalizedPath) {
                 if (targetLine) {
-                    localStorage.setItem("pendingEditorLine", String(targetLine));
+                    HOAWorkspaceStorage.setItem("pendingEditorLine", String(targetLine));
                     schedulePendingLineApplyForPath(normalizedPath);
                 }
                 return true;
@@ -5191,12 +5182,12 @@ setTimeout(() => {
 
             selectedFilePathForOpen = normalizedPath;
             if (targetLine) {
-                localStorage.setItem("pendingEditorLine", String(targetLine));
+                HOAWorkspaceStorage.setItem("pendingEditorLine", String(targetLine));
             }
             await proceedWithFileOpening(assn_ID);
 
             if (targetLine) {
-                localStorage.setItem("pendingEditorLine", String(targetLine));
+                HOAWorkspaceStorage.setItem("pendingEditorLine", String(targetLine));
                 schedulePendingLineApplyForPath(normalizedPath, 40, 150);
             }
 
@@ -5205,23 +5196,23 @@ setTimeout(() => {
 
         async function processPendingExternalOpenRequest() {
             try {
-                const raw = localStorage.getItem('editorOpenRequest');
+                const raw = HOAWorkspaceStorage.getItem('editorOpenRequest');
                 if (!raw) return false;
 
                 const req = JSON.parse(raw);
                 if (!req || !req.id || !req.pathFile) {
-                    localStorage.removeItem('editorOpenRequest');
+                    HOAWorkspaceStorage.removeItem('editorOpenRequest');
                     return false;
                 }
 
-                const lastHandled = sessionStorage.getItem('lastEditorOpenRequestId');
+                const lastHandled = HOAWorkspaceStorage.getItem('lastEditorOpenRequestId');
                 if (lastHandled === req.id) {
                     return false;
                 }
 
                 if (!String(req.pathFile).startsWith('templates/')) {
-                    localStorage.removeItem('editorOpenRequest');
-                    sessionStorage.setItem('lastEditorOpenRequestId', req.id);
+                    HOAWorkspaceStorage.removeItem('editorOpenRequest');
+                    HOAWorkspaceStorage.setItem('lastEditorOpenRequestId', req.id);
                     return false;
                 }
 
@@ -5230,8 +5221,8 @@ setTimeout(() => {
                     window.handledExternalRequest = true;
                     window.restoreViewStateSuppressUntil = Date.now() + 15000;
                     schedulePendingLineApplyForPath(req.pathFile, 50, 140);
-                    sessionStorage.setItem('lastEditorOpenRequestId', req.id);
-                    localStorage.removeItem('editorOpenRequest');
+                    HOAWorkspaceStorage.setItem('lastEditorOpenRequestId', req.id);
+                    HOAWorkspaceStorage.removeItem('editorOpenRequest');
                 }
                 return opened;
             } catch (error) {
@@ -5243,7 +5234,7 @@ setTimeout(() => {
         // -- Legal Packages return banner ------------------------------------------
 
         function showLpReturnBannerIfNeeded() {
-            const raw = localStorage.getItem('legalPackagesReturnContext');
+            const raw = HOAWorkspaceStorage.getItem('legalPackagesReturnContext');
             if (!raw) return;
             try {
                 const ctx = JSON.parse(raw);
@@ -5258,7 +5249,7 @@ setTimeout(() => {
         }
 
         function returnToLegalPackages() {
-            const raw = localStorage.getItem('legalPackagesReturnContext');
+            const raw = HOAWorkspaceStorage.getItem('legalPackagesReturnContext');
             if (!raw) { window.location.href = '/pages/admin_legal_packages.php'; return; }
             try {
                 const ctx = JSON.parse(raw);
@@ -5269,7 +5260,7 @@ setTimeout(() => {
         }
 
         function dismissLpReturnBanner() {
-            localStorage.removeItem('legalPackagesReturnContext');
+            HOAWorkspaceStorage.removeItem('legalPackagesReturnContext');
             const banner = document.getElementById('lpReturnBanner');
             if (banner) banner.style.display = 'none';
             queuePinnedEditorToolbarUpdate();
@@ -5278,17 +5269,17 @@ setTimeout(() => {
         async function restoreFileState() {
             console.log("🔄 Enhanced document restoration check starting...");
             try {
-                const savedPath = localStorage.getItem("currentPath");
-                const savedFile = localStorage.getItem("currentFile");
-                const savedPathFile = localStorage.getItem("currentPathFile");
+                const savedPath = HOAWorkspaceStorage.getItem("currentPath");
+                const savedFile = HOAWorkspaceStorage.getItem("currentFile");
+                const savedPathFile = HOAWorkspaceStorage.getItem("currentPathFile");
 
                 // 🆕 ENHANCED: Check for existing mode and profile restoration data
-                let savedMode = localStorage.getItem('isAuthorMode'); // Use existing system
+                let savedMode = HOAWorkspaceStorage.getItem('isAuthorMode'); // Use existing system
                 if (savedMode === null && savedPathFile && (savedPathFile.startsWith('templates/') || savedPathFile.includes('/authorfiles/'))) {
                     savedMode = 'true'; // Infer author mode from path if missing
                 }
-                const savedProfile = sessionStorage.getItem("savedProfile");
-                const savedProfileType = sessionStorage.getItem("savedProfileType"); // 'author' or 'association'
+                const savedProfile = HOAWorkspaceStorage.getItem("savedProfile");
+                const savedProfileType = HOAWorkspaceStorage.getItem("savedProfileType"); // 'author' or 'association'
 
                 console.log("📋 Enhanced session storage contents:", {
                     savedPath: savedPath,
@@ -5298,7 +5289,7 @@ setTimeout(() => {
                     savedProfile: savedProfile,
                     savedProfileType: savedProfileType,
                     currentLoginStatus: <?php echo json_encode(isset($_SESSION['user_email'])); ?>,
-                    currentAuthorMode: <?php echo json_encode(isset($_SESSION['is_author_mode']) && $_SESSION['is_author_mode']); ?>,
+                    currentAuthorMode: <?php echo json_encode(hoaIsAuthorMode()); ?>,
                     untitledName: "<?php echo $untitledName ?>"
                 });
 
@@ -5322,16 +5313,15 @@ setTimeout(() => {
                         console.log("🔄 Clearing Author mode restoration data and defaulting to Normal mode");
 
                         // Clear Author mode restoration data but preserve document if it's accessible in Normal mode
-                        // Note: Don't clear localStorage.isAuthorMode - that's managed by the existing system
-                        sessionStorage.removeItem("savedProfile");
-                        sessionStorage.removeItem("savedProfileType");
+                        HOAWorkspaceStorage.removeItem("savedProfile");
+                        HOAWorkspaceStorage.removeItem("savedProfileType");
 
                         // If document was in Author mode, it likely won't be accessible in Normal mode
                         if (savedPathFile.includes('/authorfiles/') || savedPathFile.includes('/templates/')) {
                             console.log("📝 Document was in Author workspace - clearing document restoration data");
-                            localStorage.removeItem("currentPath");
-                            localStorage.removeItem("currentFile");
-                            localStorage.removeItem("currentPathFile");
+                            HOAWorkspaceStorage.removeItem("currentPath");
+                            HOAWorkspaceStorage.removeItem("currentFile");
+                            HOAWorkspaceStorage.removeItem("currentPathFile");
                             console.log("✅ Restoration check completed - no valid restoration possible");
                             return;
                         }
@@ -5355,7 +5345,7 @@ setTimeout(() => {
                         formData.append("assn_ID", assn_ID);
                         formData.append("pathFile", savedPathFile);
 
-                        const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                        const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                             method: "POST",
                             body: formData,
                         });
@@ -5373,7 +5363,7 @@ setTimeout(() => {
                                     // Set up editor for the restored file - use the correct directory path
                                     const directoryPath = correctDirectoryPath;
                                     theEditor.settings.imagePath = directoryPath;
-                                    localStorage.setItem("userArea", "docs_factory/userfiles/" + assn_ID + "/"); // Persist user area
+                                    HOAWorkspaceStorage.setItem("userArea", "docs_factory/userfiles/" + assn_ID + "/"); // Persist user area
 
                                     // Apply base path for relative images
                                     setEditorBasePath(theEditor, directoryPath);
@@ -5400,7 +5390,7 @@ setTimeout(() => {
                                         console.log("🔄 Restoring Author mode and profile...");
 
                                         // Activate Author mode if not already active
-                                        if (!<?php echo json_encode(isset($_SESSION['is_author_mode']) && $_SESSION['is_author_mode']); ?>) {
+                                        if (!<?php echo json_encode(hoaIsAuthorMode()); ?>) {
                                             console.log("🔧 Activating Author mode...");
                                             // Trigger Author mode activation
                                             if (typeof window.activateAuthorMode === 'function') {
@@ -5417,10 +5407,10 @@ setTimeout(() => {
                                     if (savedProfile && savedProfileType) {
                                         console.log(`🎭 Restoring ${savedProfileType} profile:`, savedProfile);
                                         console.log('🔍 Current sessionStorage contents:', {
-                                            savedProfile: sessionStorage.getItem("savedProfile"),
-                                            savedProfileType: sessionStorage.getItem("savedProfileType"),
-                                            currentPath: localStorage.getItem("currentPath"),
-                                            currentFile: localStorage.getItem("currentFile")
+                                            savedProfile: HOAWorkspaceStorage.getItem("savedProfile"),
+                                            savedProfileType: HOAWorkspaceStorage.getItem("savedProfileType"),
+                                            currentPath: HOAWorkspaceStorage.getItem("currentPath"),
+                                            currentFile: HOAWorkspaceStorage.getItem("currentFile")
                                         });
 
                                         setTimeout(() => {
@@ -5437,14 +5427,14 @@ setTimeout(() => {
                                                         }).catch((error) => {
                                                             console.error("❌ Profile restoration failed:", error);
                                                             // Clear the invalid saved profile to prevent future errors
-                                                            sessionStorage.removeItem("savedProfile");
-                                                            sessionStorage.removeItem("savedProfileType");
+                                                            HOAWorkspaceStorage.removeItem("savedProfile");
+                                                            HOAWorkspaceStorage.removeItem("savedProfileType");
                                                         });
                                                     } else if (!savedProfile || savedProfile === 'current_test_profile') {
                                                         console.log("⚠️ Skipping invalid or generic profile restoration:", savedProfile);
                                                         // Clear invalid profile data
-                                                        sessionStorage.removeItem("savedProfile");
-                                                        sessionStorage.removeItem("savedProfileType");
+                                                        HOAWorkspaceStorage.removeItem("savedProfile");
+                                                        HOAWorkspaceStorage.removeItem("savedProfileType");
                                                     } else {
                                                         console.warn("❌ loadTestProfile function not available");
                                                     }
@@ -5547,9 +5537,9 @@ setTimeout(() => {
 
                     // File doesn't exist or couldn't be opened - clear the session
                     console.log("🧹 Clearing stale session storage...");
-                    localStorage.removeItem("currentPath");
-                    localStorage.removeItem("currentFile");
-                    localStorage.removeItem("currentPathFile");
+                    HOAWorkspaceStorage.removeItem("currentPath");
+                    HOAWorkspaceStorage.removeItem("currentFile");
+                    HOAWorkspaceStorage.removeItem("currentPathFile");
 
                     // Reset to documents directory
                     updateFileState(getCurrentAreaSegment(), "<?php echo $untitledName ?>", null);
@@ -5601,7 +5591,7 @@ setTimeout(() => {
                                     }
                                 } else if (savedProfileType === 'author') {
                                     // Only restore author profile if in Author mode
-                                    if (localStorage.getItem('isAuthorMode') === 'true') {
+                                    if (HOAWorkspaceStorage.getItem('isAuthorMode') === 'true') {
                                         const authorSelect = document.querySelector('select[name="author_id"]');
                                         if (authorSelect) {
                                             authorSelect.value = savedProfile;
@@ -5613,7 +5603,7 @@ setTimeout(() => {
                                     }
                                 } else if (savedProfileType === 'association') {
                                     // Only restore association profile if NOT in Author mode
-                                    if (localStorage.getItem('isAuthorMode') !== 'true') {
+                                    if (HOAWorkspaceStorage.getItem('isAuthorMode') !== 'true') {
                                         const profileSelect = document.querySelector('select[name="selectedProfile"]');
                                         if (profileSelect) {
                                             profileSelect.value = savedProfile;
@@ -5638,9 +5628,9 @@ setTimeout(() => {
                 console.error("❌ Error during document restoration:", e);
                 // Clear potentially corrupted session storage
                 console.log("🧹 Clearing potentially corrupted session storage...");
-                localStorage.removeItem("currentPath");
-                localStorage.removeItem("currentFile");
-                localStorage.removeItem("currentPathFile");
+                HOAWorkspaceStorage.removeItem("currentPath");
+                HOAWorkspaceStorage.removeItem("currentFile");
+                HOAWorkspaceStorage.removeItem("currentPathFile");
                 return false;
             } finally {
                 console.log("✅ Document restoration check completed.");
@@ -5713,19 +5703,19 @@ setTimeout(() => {
 
                 // Update sessionStorage
                 if (newPath) {
-                    localStorage.setItem("currentPath", newPath);
+                    HOAWorkspaceStorage.setItem("currentPath", newPath);
                 } else {
-                    localStorage.removeItem("currentPath");
+                    HOAWorkspaceStorage.removeItem("currentPath");
                 }
 
                 if (newFile && newFile !== "<?php echo $untitledName ?>") {
-                    localStorage.setItem("currentFile", newFile);
+                    HOAWorkspaceStorage.setItem("currentFile", newFile);
                 } else {
-                    localStorage.removeItem("currentFile");
+                    HOAWorkspaceStorage.removeItem("currentFile");
                 }
 
                 if (newPathFile) {
-                    localStorage.setItem("currentPathFile", newPathFile);
+                    HOAWorkspaceStorage.setItem("currentPathFile", newPathFile);
                     console.log("💾 Session storage updated - document can now be restored on reload:", newFile);
 
                     // 🆕 ENHANCED: Save restoration state including profile
@@ -5739,11 +5729,10 @@ setTimeout(() => {
                         }
                     }
                 } else {
-                    localStorage.removeItem("currentPathFile");
+                    HOAWorkspaceStorage.removeItem("currentPathFile");
                     // Clear restoration state when no file is open
-                    // Note: Don't clear localStorage.isAuthorMode - that's managed by the existing system
-                    sessionStorage.removeItem("savedProfile");
-                    sessionStorage.removeItem("savedProfileType");
+                    HOAWorkspaceStorage.removeItem("savedProfile");
+                    HOAWorkspaceStorage.removeItem("savedProfileType");
                 }
 
                 // Update the displayed file name
@@ -5778,7 +5767,7 @@ setTimeout(() => {
 
         function getCurrentPathFileForPublicationToggle() {
             const fromGlobal = String(currentPathFile || '').trim();
-            const fromStorage = String(localStorage.getItem('currentPathFile') || '').trim();
+            const fromStorage = String(HOAWorkspaceStorage.getItem('currentPathFile') || '').trim();
             const path = fromGlobal || fromStorage;
             return path.replace(/^\/+/, '');
         }
@@ -5832,7 +5821,7 @@ setTimeout(() => {
                 fd.append('assn_ID', assn_ID);
                 fd.append('pathFile', pathFile);
 
-                const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                     method: 'POST',
                     body: fd
                 });
@@ -5924,7 +5913,7 @@ setTimeout(() => {
                 fd.append('registered', targetState ? 'true' : 'false');
                 fd.append('label', entryLabel);
 
-                const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                     method: 'POST',
                     body: fd
                 });
@@ -5950,12 +5939,11 @@ setTimeout(() => {
          */
         function clearRestorationState() {
             console.log("🧹 Clearing all restoration data");
-            localStorage.removeItem("currentPath");
-            localStorage.removeItem("currentFile");
-            localStorage.removeItem("currentPathFile");
-            // Note: Don't clear localStorage.isAuthorMode - that's managed by the existing system
-            sessionStorage.removeItem("savedProfile");
-            sessionStorage.removeItem("savedProfileType");
+            HOAWorkspaceStorage.removeItem("currentPath");
+            HOAWorkspaceStorage.removeItem("currentFile");
+            HOAWorkspaceStorage.removeItem("currentPathFile");
+            HOAWorkspaceStorage.removeItem("savedProfile");
+            HOAWorkspaceStorage.removeItem("savedProfileType");
             console.log("✅ Restoration data cleared");
         }
 
@@ -5998,7 +5986,7 @@ setTimeout(() => {
             formData.append('parentDirectory', parentDirectory);
             formData.append('folderName', folderName);
 
-            const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+            const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                 method: 'POST',
                 body: formData
             });
@@ -6015,7 +6003,7 @@ setTimeout(() => {
             formData.append('resourceType', 'mdstyles.css');
             formData.append('targetFile', cssDestinationPath + 'mdstyles.css');
 
-            const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+            const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                 method: 'POST',
                 body: formData
             });
@@ -6036,7 +6024,7 @@ setTimeout(() => {
             formData.append('resourceType', 'pdf.tex');
             formData.append('targetFile', cssDestinationPath + 'pdf.tex');
 
-            const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+            const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                 method: 'POST',
                 body: formData
             });
@@ -6085,7 +6073,7 @@ setTimeout(() => {
         async function showImageSelectionDialog() {
             try {
                 // Check if this is a temp workspace or untitled workspace - if so, skip HOA_CONFIG dependency
-                const pathFile = localStorage.getItem("currentPathFile") || "";
+                const pathFile = HOAWorkspaceStorage.getItem("currentPathFile") || "";
                 const isTempWorkspace = pathFile.includes('temp-workspace-') || pathFile.includes('untitled/');
 
                 // Wait for HOA_CONFIG to be ready before proceeding (skip for temp workspaces)
@@ -6106,8 +6094,8 @@ setTimeout(() => {
                 }
 
                 // 🚀 NEW: Use reliable server-side API for path determination
-                const currentPath = localStorage.getItem("currentPath") || "";
-                const currentPathFile = localStorage.getItem("currentPathFile") || "";
+                const currentPath = HOAWorkspaceStorage.getItem("currentPath") || "";
+                const currentPathFile = HOAWorkspaceStorage.getItem("currentPathFile") || "";
 
                 // Determine current path for API call
                 let pathForAPI = currentPath;
@@ -6132,7 +6120,7 @@ setTimeout(() => {
                 const apiUrl = `${apiUrlBase}/docs_factory/utilities/get_image_path.php?current_path=${encodeURIComponent(pathForAPI)}&assn_ID=${encodeURIComponent(assn_ID)}`;
                 console.log("🔍 Calling image path API:", apiUrl);
 
-                const response = await fetch(apiUrl, {
+                const response = await hoaFetch(apiUrl, {
                     method: 'GET',
                     credentials: 'same-origin' // Include session cookies
                 });
@@ -6201,7 +6189,7 @@ setTimeout(() => {
                         const relativePath = 'images-md/' + file.name;
                         // Construct the proper URL for file_functions.php to serve the image
                         const assn_ID = getAssnID(); // Get assn_ID dynamically
-                        const imageUrl = `${window.HOA_CONFIG.url_path_file_utils}?action=getFile&assn_ID=${encodeURIComponent(assn_ID)}&path=${encodeURIComponent(imagePath)}`;
+                        const imageUrl = hoaRequestUrl(`${window.HOA_CONFIG.url_path_file_utils}?action=getFile&assn_ID=${encodeURIComponent(assn_ID)}&path=${encodeURIComponent(imagePath)}`);
 
                         dialogHTML += `
                             <div style="text-align: center; cursor: pointer; padding: 8px; border: 2px solid transparent; border-radius: 4px; transition: border-color 0.2s;" 
@@ -6632,7 +6620,7 @@ setTimeout(() => {
             closeDialog();
 
             // Check if this is a temp workspace or untitled workspace - if so, skip HOA_CONFIG dependency
-            const pathFile = localStorage.getItem("currentPathFile") || "";
+            const pathFile = HOAWorkspaceStorage.getItem("currentPathFile") || "";
             const isTempWorkspace = pathFile.includes('temp-workspace-') || pathFile.includes('untitled/');
 
             // Wait for HOA_CONFIG to be ready before proceeding (skip for temp workspaces)
@@ -6671,8 +6659,8 @@ setTimeout(() => {
                         const assn_ID = getAssnID();
 
                         // 🚀 NEW: Use reliable server-side API for path determination
-                        const currentPath = localStorage.getItem("currentPath") || "";
-                        const currentPathFile = localStorage.getItem("currentPathFile") || "";
+                        const currentPath = HOAWorkspaceStorage.getItem("currentPath") || "";
+                        const currentPathFile = HOAWorkspaceStorage.getItem("currentPathFile") || "";
 
                         // Determine current path for API call
                         let pathForAPI = currentPath;
@@ -6697,7 +6685,7 @@ setTimeout(() => {
                         const apiUrl = `${apiUrlBase}/docs_factory/utilities/get_image_path.php?current_path=${encodeURIComponent(pathForAPI)}&assn_ID=${encodeURIComponent(assn_ID_upload)}`;
                         console.log("🔍 Calling image path API for upload:", apiUrl);
 
-                        const response = await fetch(apiUrl, {
+                        const response = await hoaFetch(apiUrl, {
                             method: 'GET',
                             credentials: 'same-origin' // Include session cookies
                         });
@@ -7001,7 +6989,7 @@ setTimeout(() => {
                 if (!authorId) {
                     throw new Error('You must be a registered author to access Word document conversion features.');
                 }
-                const response = await fetch('<?php echo $url_base . $authorfiles_segment; ?>' + authorId + '/templates/dev_Directors_Handbook/field_mapping.csv');
+                const response = await hoaFetch('<?php echo $url_base . $authorfiles_segment; ?>' + authorId + '/templates/dev_Directors_Handbook/field_mapping.csv');
                 if (!response.ok) throw new Error('Failed to load field mapping');
                 fieldMappingData = await response.text();
             }                // Create converter instance
@@ -7055,7 +7043,7 @@ setTimeout(() => {
                 formData.append('xmlContent', input);
 
                 // Make AJAX request to server-side processor
-                fetch(window.HOA_CONFIG.url_path_file_utils, {
+                hoaFetch(window.HOA_CONFIG.url_path_file_utils, {
                         method: 'POST',
                         body: formData
                     })
@@ -7593,7 +7581,7 @@ setTimeout(() => {
 
                 try {
                     // Make AJAX request to server-side processor
-                    const response = await fetch(window.HOA_CONFIG.url_path_file_utils, {
+                    const response = await hoaFetch(window.HOA_CONFIG.url_path_file_utils, {
                         method: 'POST',
                         body: formData
                     });
@@ -9060,7 +9048,7 @@ setTimeout(() => {
                 dialogDiv.dataset.currentPath = newPath;
 
                 // Also update sessionStorage for use by other dialogs
-                localStorage.setItem("currentPath", newPath);
+                HOAWorkspaceStorage.setItem("currentPath", newPath);
 
                 // Reset selection state
                 selectedFilePathForOpen = null;
@@ -9287,7 +9275,7 @@ setTimeout(() => {
             if (dialogDiv && dialogDiv.dataset.currentPath) {
                 return dialogDiv.dataset.currentPath;
             }
-            return localStorage.getItem("currentPath") || window.currentPath || '';
+            return HOAWorkspaceStorage.getItem("currentPath") || window.currentPath || '';
         }
 
         // Helper function to get current browser mode
@@ -9677,7 +9665,7 @@ setTimeout(() => {
                 formData.append("assn_ID", assnID);
                 formData.append("pathFile", filePath);
 
-                const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                     method: "POST",
                     body: formData,
                 });
@@ -9954,7 +9942,7 @@ setTimeout(() => {
 
             try {
                 // Create the main publication folder
-                const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded'
@@ -10017,8 +10005,8 @@ setTimeout(() => {
                             const fullPublicationPath = getCurrentAreaSegment() + newPublicationPath;
 
                             // Update session storage to remember this as the current path
-                            localStorage.setItem("currentPath", fullPublicationPath);
-                            localStorage.setItem("currentPathFile", fullPublicationPath + markdownFileName);
+                            HOAWorkspaceStorage.setItem("currentPath", fullPublicationPath);
+                            HOAWorkspaceStorage.setItem("currentPathFile", fullPublicationPath + markdownFileName);
 
                             // Update global currentPath variable
                             currentPath = fullPublicationPath;
@@ -10055,7 +10043,7 @@ setTimeout(() => {
                 formData.append('action', 'getUserInfo');
                 formData.append('assn_ID', assnID);
 
-                const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                     method: 'POST',
                     body: formData
                 });
@@ -10106,7 +10094,7 @@ setTimeout(() => {
 
                 console.log('Calling initializeYamlData action...');
 
-                const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                     method: 'POST',
                     body: formData
                 });
@@ -10154,7 +10142,7 @@ setTimeout(() => {
                 formData.append('pathFile', blankFilePath);
                 formData.append('content', '');
 
-                const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                     method: 'POST',
                     body: formData
                 });
@@ -10213,7 +10201,7 @@ setTimeout(() => {
                 formData.append('pathFile', markdownFilePath);
                 formData.append('content', markdownContent);
 
-                const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                     method: 'POST',
                     body: formData
                 });
@@ -10284,7 +10272,7 @@ setTimeout(() => {
                 formData.append("assn_ID", assnID);
                 formData.append("pathFile", pathFile);
 
-                const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                     method: "POST",
                     body: formData,
                 });
@@ -10309,7 +10297,7 @@ setTimeout(() => {
                 if (theEditor) {
                     // Configure editor paths
                     theEditor.settings.imagePath = directoryPath;
-                    localStorage.setItem("userArea", "docs_factory/userfiles/" + assnID + "/"); // Persist user area
+                    HOAWorkspaceStorage.setItem("userArea", "docs_factory/userfiles/" + assnID + "/"); // Persist user area
 
                     // Apply base path for relative images
                     setEditorBasePath(theEditor, directoryPath);
@@ -10342,7 +10330,7 @@ setTimeout(() => {
                         }
 
                         // Persist preference off; user can re-enable manually
-                        localStorage.setItem('editorSideBySide', 'false');
+                        HOAWorkspaceStorage.setItem('editorSideBySide', 'false');
 
                         if (wasActive) {
                             if (typeof showAlert === 'function') {
@@ -10393,7 +10381,7 @@ setTimeout(() => {
             }
 
             // Determine current directory for saving the new document
-            let currentDirectory = getProjectFolderPath() || localStorage.getItem("currentPath") || getCurrentAreaSegment();
+            let currentDirectory = getProjectFolderPath() || HOAWorkspaceStorage.getItem("currentPath") || getCurrentAreaSegment();
 
             // Ensure it starts with current area segment and ends with /
             if (!currentDirectory.startsWith(getCurrentAreaSegment())) {
@@ -10465,7 +10453,7 @@ setTimeout(() => {
                 formData.append("pathFile", fullPath);
                 formData.append("content", ""); // Start with empty content
 
-                const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                     method: "POST",
                     body: formData,
                 });
@@ -10483,8 +10471,8 @@ setTimeout(() => {
                     currentPathFile = fullPath;
 
                     // Update session storage
-                    localStorage.setItem("currentPath", targetDirectory);
-                    localStorage.setItem("currentPathFile", fullPath);
+                    HOAWorkspaceStorage.setItem("currentPath", targetDirectory);
+                    HOAWorkspaceStorage.setItem("currentPathFile", fullPath);
 
                     // Update the displayed file name
                     document.getElementById("showCurrentFile").innerHTML = currentFile;
@@ -10930,7 +10918,7 @@ setTimeout(() => {
             const projectPath = getProjectFolderPath();
             const fullImagePath = projectPath + imagePath; // e.g., "documents/1_Directors_Handbook/images-md/filename.jpg"
             const assn_ID = getAssnID();
-            const imageUrl = `${window.HOA_CONFIG.url_path_file_utils}?action=getFile&assn_ID=${encodeURIComponent(assn_ID)}&path=${encodeURIComponent(fullImagePath)}`;
+            const imageUrl = hoaRequestUrl(`${window.HOA_CONFIG.url_path_file_utils}?action=getFile&assn_ID=${encodeURIComponent(assn_ID)}&path=${encodeURIComponent(fullImagePath)}`);
 
             return `
                 <div style="max-width: 600px; margin: 0 auto; padding: 20px; position: relative; overflow: hidden;">
@@ -11325,7 +11313,7 @@ setTimeout(() => {
                 formData.append('pathFile', finalTargetPath);
                 formData.append('fileToUpload', file);
 
-                const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                     method: 'POST',
                     body: formData
                 });
@@ -11366,7 +11354,7 @@ setTimeout(() => {
             formData.append('folderName', folderName);
 
             try {
-                const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                     method: 'POST',
                     body: formData
                 });
@@ -11385,7 +11373,7 @@ setTimeout(() => {
             try {
                 // Determine base path - use parameter, sessionStorage, or default
                 const currentPath = basePath ||
-                    localStorage.getItem("currentPath") ||
+                    HOAWorkspaceStorage.getItem("currentPath") ||
                     getCurrentAreaSegment();
 
                 // Ensure path ends with slash
@@ -11641,7 +11629,7 @@ setTimeout(() => {
             
             // If no file is open, use last browsed directory from localStorage
             if (!initialPath) {
-                initialPath = localStorage.getItem("currentPath") || areaSegment;
+                initialPath = HOAWorkspaceStorage.getItem("currentPath") || areaSegment;
                 if (initialPath && !initialPath.startsWith(areaSegment)) {
                     initialPath = areaSegment + (initialPath.startsWith('/') ? initialPath.substring(1) : initialPath);
                 }
@@ -11728,7 +11716,7 @@ setTimeout(() => {
                 formData.append("assn_ID", assn_ID);
                 formData.append("pathFile", currentPathFile);
                 
-                const response = await fetch('<?php echo $url_path_file_utils; ?>', {
+                const response = await hoaFetch('<?php echo $url_path_file_utils; ?>', {
                     method: 'POST',
                     body: formData
                 });
@@ -11894,7 +11882,7 @@ setTimeout(() => {
                     formData.append("assn_ID", assn_ID);
                     formData.append("pathFile", cleanedPathToFile);
 
-                    const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                    const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                         method: "POST",
                         body: formData,
                     });
@@ -11923,7 +11911,7 @@ setTimeout(() => {
                     formData.append("assn_ID", assn_ID);
                     formData.append("pathFile", cleanedPathToFile);
 
-                    const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                    const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                         method: "POST",
                         body: formData,
                     });
@@ -12256,7 +12244,7 @@ setTimeout(() => {
                         targetPathFile: targetPathFile // Updated parameter name
                     });
 
-                    const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                    const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                         method: 'POST',
                         body: formData
                     });
@@ -12295,7 +12283,7 @@ setTimeout(() => {
             formData.append('filesToMove', JSON.stringify(filesToMove));
             formData.append('targetPath', targetPath);
 
-            const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+            const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                 method: 'POST',
                 body: formData
             });
@@ -12444,7 +12432,7 @@ setTimeout(() => {
             formData.append("targetPathFile", targetPathFile);
 
             try {
-                const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                     method: "POST",
                     body: formData,
                 });
@@ -12581,7 +12569,7 @@ setTimeout(() => {
                         formData.append("pathFile", itemPath);
                         formData.append("targetPathFile", targetItemPath);
 
-                        const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                        const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                             method: "POST",
                             body: formData,
                         });
@@ -12903,7 +12891,7 @@ setTimeout(() => {
                 formData.append('sourceFile', filePath);
                 formData.append('targetFile', fileDirectory + newFileName);
 
-                const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                     method: 'POST',
                     body: formData
                 });
@@ -12928,7 +12916,7 @@ setTimeout(() => {
                 formData.append('assn_ID', assn_ID);
                 formData.append('pathFile', filePath);
 
-                const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                     method: 'POST',
                     body: formData
                 });
@@ -12954,7 +12942,7 @@ setTimeout(() => {
                 saveFormData.append('pathFile', fileDirectory + newFileName);
                 saveFormData.append('content', result.content);
 
-                const saveResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
+                const saveResponse = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                     method: 'POST',
                     body: saveFormData
                 });
@@ -13086,7 +13074,7 @@ setTimeout(() => {
             formData.append('sourcePath', dirPath);
             formData.append('newName', newDirName);
 
-            const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+            const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                 method: 'POST',
                 body: formData
             });
@@ -13110,7 +13098,7 @@ setTimeout(() => {
                 formData.append('assn_ID', assn_ID);
                 formData.append('dirPath', dirPath);
 
-                const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                     method: 'POST',
                     body: formData
                 });
@@ -13157,7 +13145,7 @@ setTimeout(() => {
                 formData.append('assn_ID', assn_ID);
                 formData.append('dirPath', dirPath);
 
-                const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                     method: 'POST',
                     body: formData
                 });
@@ -13270,7 +13258,7 @@ setTimeout(() => {
                 formData.append('newFileName', newFileName);
 
                 console.log("Sending rename request...");
-                const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                     method: 'POST',
                     body: formData
                 });
@@ -13370,7 +13358,7 @@ setTimeout(() => {
                     formData.append('forceDelete', 'true');
                 }
 
-                const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                     method: 'POST',
                     body: formData
                 });
@@ -14046,7 +14034,7 @@ setTimeout(() => {
 
         // Helper function to get current directory path using sessionStorage as primary source
         function getCurrentDirectoryPath() {
-            return localStorage.getItem("currentPath") || getCurrentAreaSegment();
+            return HOAWorkspaceStorage.getItem("currentPath") || getCurrentAreaSegment();
         }
 
         function clearFileSelection() {
@@ -14254,7 +14242,7 @@ setTimeout(() => {
                 formData.append("assn_ID", assn_ID);
                 formData.append("pathFile", fileToOpen);
 
-                const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                     method: "POST",
                     body: formData,
                 });
@@ -14295,7 +14283,7 @@ setTimeout(() => {
 
                     // Set the image path for relative image URLs
                     theEditor.settings.imagePath = directoryPath;
-                    localStorage.setItem("userArea", "docs_factory/userfiles/" + assn_ID + "/"); // Persist user area
+                    HOAWorkspaceStorage.setItem("userArea", "docs_factory/userfiles/" + assn_ID + "/"); // Persist user area
                     Logger.debug(`Set editor image path to: ${directoryPath}`);
 
                     // Apply base path to preview container
@@ -14321,7 +14309,7 @@ setTimeout(() => {
                         if (wasActive && typeof theEditor.toggleSideBySide === 'function') {
                             theEditor.toggleSideBySide();
                         }
-                        localStorage.setItem('editorSideBySide', 'false');
+                        HOAWorkspaceStorage.setItem('editorSideBySide', 'false');
                         if (wasActive) {
                             if (typeof showAlert === 'function') {
                                 showAlert({
@@ -14394,7 +14382,7 @@ setTimeout(() => {
 
                 // Update the global variable with cleaned path
                 currentPathFile = cleanPathFile;
-                localStorage.setItem("currentPathFile", cleanPathFile);
+                HOAWorkspaceStorage.setItem("currentPathFile", cleanPathFile);
             }
 
             // Get content and preprocess it for Pandoc
@@ -14411,7 +14399,7 @@ setTimeout(() => {
             const fetchUrl = "<?php echo $url_path_file_utils; ?>";
 
             try {
-                const response = await fetch(fetchUrl, {
+                const response = await hoaFetch(fetchUrl, {
                     method: "POST",
                     body: formData,
                     credentials: 'same-origin',
@@ -14522,7 +14510,7 @@ setTimeout(() => {
                 checkFormData.append("assn_ID", assn_ID);
                 checkFormData.append("filePathRelative", fullPathToSave);
 
-                const checkResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
+                const checkResponse = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                     method: "POST",
                     body: checkFormData,
                 });
@@ -14563,7 +14551,7 @@ setTimeout(() => {
             formData.append("content", processedContent);
 
             try {
-                const response = await fetch("<?php echo $url_path_file_utils; ?>", { // Use URL path
+                const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", { // Use URL path
                     method: "POST",
                     body: formData,
                 });
@@ -14835,7 +14823,7 @@ setTimeout(() => {
                         isDirectory: isDirectory
                     });
 
-                    const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                    const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                         method: "POST",
                         body: formData,
                     });
@@ -14998,7 +14986,7 @@ setTimeout(() => {
             formData.append("folderName", folderName);
 
             try {
-                const response = await fetch("<?php echo $url_path_file_utils; ?>", { // Use URL path
+                const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", { // Use URL path
                     method: "POST",
                     body: formData,
                 });
@@ -15045,7 +15033,7 @@ setTimeout(() => {
                 }
             } else {
                 // Normal mode: use userfiles path for documents
-                const userArea = localStorage.getItem("userArea") || "docs_factory/userfiles/" + fields.assn_ID.value + "/";
+                const userArea = HOAWorkspaceStorage.getItem("userArea") || "docs_factory/userfiles/" + fields.assn_ID.value + "/";
                 // Ensure basePath includes 'documents/' prefix if not already present
                 const normalizedBasePath = basePath.startsWith('documents/') ? basePath : 'documents/' + basePath;
                 baseUrl = window.location.origin + '/' + userArea + normalizedBasePath;
@@ -15139,7 +15127,7 @@ setTimeout(() => {
                 yamlFormData.append('yamlFileRelativePath', yamlFilePath);
                 yamlFormData.append('publicationTitle', baseName || pubDirectory);
 
-                const yamlResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
+                const yamlResponse = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                     method: 'POST',
                     body: yamlFormData
                 });
@@ -15166,7 +15154,7 @@ setTimeout(() => {
                 prepareFormData.append('yamlFileRelativePath', yamlFilePath);
                 prepareFormData.append('outputRmdFileRelativePath', tempRmdPath);
 
-                const prepareResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
+                const prepareResponse = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                     method: 'POST',
                     body: prepareFormData
                 });
@@ -15202,7 +15190,7 @@ setTimeout(() => {
                 while (attempts < maxAttempts) {
                     attempts++;
                     try {
-                        convertResponse = await fetch("<?php echo $convert_util; ?>", {
+                        convertResponse = await hoaFetch("<?php echo $convert_util; ?>", {
                             method: 'POST',
                             body: convertFormData
                         });
@@ -15511,7 +15499,7 @@ You can test various expressions:
 
             // Fallback: if no dropdown selection but we have a last saved profile, try to load it automatically
             if (!hasDropdownSelection && !hasLoadedProfile) {
-                const lastSavedProfile = localStorage.getItem('lastSelectedTestProfile');
+                const lastSavedProfile = HOAWorkspaceStorage.getItem('lastSelectedTestProfile');
                 if (lastSavedProfile) {
                     console.log('🔄 Attempting to auto-load last saved test profile:', lastSavedProfile);
                     try {
@@ -15664,7 +15652,7 @@ You can test various expressions:
                 // In snippet mode, skip this to avoid surfacing unrelated template-level issues.
                 if (!snippetMode) {
                     try {
-                        const pathForValidation = (localStorage.getItem("currentPathFile") || currentPathFile || '').replace(/^templates\//, '');
+                        const pathForValidation = (HOAWorkspaceStorage.getItem("currentPathFile") || currentPathFile || '').replace(/^templates\//, '');
                         if (pathForValidation && typeof validateSelectedTemplate === 'function') {
                         const publicationName = pathForValidation.split('/')[0] || '';
                         const serverValidation = await validateSelectedTemplate({
@@ -18050,7 +18038,7 @@ You can test various expressions:
                 console.log(`🔍 Validating included file using evalExpressions: ${filePath}`);
                 
                 // Clear any cached validation for this file to force fresh check
-                const currentPathFile = localStorage.getItem("currentPathFile") || '';
+                const currentPathFile = HOAWorkspaceStorage.getItem("currentPathFile") || '';
                 const includeFilePath = currentPathFile.substring(0, currentPathFile.lastIndexOf('/') + 1) + filePath;
                 if (typeof invalidateTemplate === 'function') {
                     await invalidateTemplate(includeFilePath);
@@ -18167,7 +18155,7 @@ You can test various expressions:
             // 🚨 CRITICAL FIX: Invalidate validation cache before testing
             // This ensures Test & Debug always performs fresh evaluation, not relying on cached results
             // Fixes race condition where cached "valid" result is returned before file modification check completes
-            const currentPathFile = localStorage.getItem("currentPathFile") || '';
+            const currentPathFile = HOAWorkspaceStorage.getItem("currentPathFile") || '';
             if (currentPathFile && typeof invalidateTemplate === 'function') {
                 await invalidateTemplate(currentPathFile);
                 console.log(`✅ Cache cleared for: ${currentPathFile}`);
@@ -18196,7 +18184,7 @@ You can test various expressions:
             // 📄 LOAD PUBLICATION METADATA for template expressions
             // Extract publication name from current file path and load YAML metadata
             try {
-                const currentPathFile = localStorage.getItem("currentPathFile") || '';
+                const currentPathFile = HOAWorkspaceStorage.getItem("currentPathFile") || '';
                 if (currentPathFile && currentPathFile.includes('/')) {
                     // Extract publication name from path and ignore area prefixes
                     // such as "templates/" or "documents/".
@@ -18254,7 +18242,7 @@ You can test various expressions:
 
                 // Construct the template folder path for include processing
                 let templateFolderPath = '';
-                const currentPathFile = localStorage.getItem("currentPathFile") || '';
+                const currentPathFile = HOAWorkspaceStorage.getItem("currentPathFile") || '';
 
                 if (currentPathFile) {
                     // Extract directory from currentPathFile and construct web-accessible URL
@@ -18393,7 +18381,7 @@ You can test various expressions:
                             window._erroredIncludeFile = {
                                 path: includeFilePath,
                                 filename: filePath,
-                                parentFile: localStorage.getItem("currentPathFile") || ''
+                                parentFile: HOAWorkspaceStorage.getItem("currentPathFile") || ''
                             };
                             
                             // Throw error to stop processing
@@ -22938,7 +22926,7 @@ You can test various expressions:
                     }
                     
                     // Check if this is an included file by looking at the validation context
-                    const currentPathFile = localStorage.getItem("currentPathFile") || '';
+                    const currentPathFile = HOAWorkspaceStorage.getItem("currentPathFile") || '';
                     const isIncludedFile = currentPathFile && (
                         currentPathFile.includes('calculated_values.md') ||
                         currentPathFile.includes('introduction.md') ||
@@ -23654,7 +23642,7 @@ You can test various expressions:
                 formData.append('pathFile', testFilePath);
                 formData.append('content', processedContent);
 
-                const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                     method: 'POST',
                     body: formData
                 });
@@ -24085,7 +24073,7 @@ You can test various expressions:
                 formData.append('assn_ID', assn_ID);
                 formData.append('pathFile', testFilePath);
 
-                const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                     method: 'POST',
                     body: formData
                 });
@@ -24163,7 +24151,7 @@ You can test various expressions:
             yamlFormData.append('yamlFileRelativePath', yamlFilePath);
             yamlFormData.append('publicationTitle', baseName || pubDirectory);
 
-            const yamlResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
+            const yamlResponse = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                 method: 'POST',
                 body: yamlFormData
             });
@@ -24185,7 +24173,7 @@ You can test various expressions:
             prepareFormData.append('yamlFileRelativePath', yamlFilePath);
             prepareFormData.append('outputRmdFileRelativePath', tempRmdPath);
 
-            const prepareResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
+            const prepareResponse = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                 method: 'POST',
                 body: prepareFormData
             });
@@ -24209,7 +24197,7 @@ You can test various expressions:
                 convertFormData.append('isTemplateTest', 'true');
             }
 
-            const convertResponse = await fetch("<?php echo $convert_util; ?>", {
+            const convertResponse = await hoaFetch("<?php echo $convert_util; ?>", {
                 method: 'POST',
                 body: convertFormData
             });
@@ -25204,7 +25192,7 @@ May span multiple paragraphs.
 
     const LEGAL_MAINT_ENDPOINT = '/docs_factory/utilities/legal_maint.php';
     const HAS_SYSTEM_LEGAL     = <?php echo $has_system_legal_maint ? 'true' : 'false'; ?>;
-    const HAS_AUTHOR_MODE      = <?php echo !empty($_SESSION['is_author_mode']) ? 'true' : 'false'; ?>;
+    const HAS_AUTHOR_MODE      = <?php echo hoaIsAuthorMode() ? 'true' : 'false'; ?>;
     const LEGAL_ALIAS_MODE     = '<?php echo htmlspecialchars((string)(getenv("LEGAL_ALIAS_MODE") ?: ($legal_alias_mode ?? "error")), ENT_QUOTES, "UTF-8"); ?>';
 
     let lpkgState = {
@@ -26165,7 +26153,7 @@ May span multiple paragraphs.
 
     async function lpkgFetch(params) {
         try {
-            const resp = await fetch(LEGAL_MAINT_ENDPOINT, {
+            const resp = await hoaFetch(LEGAL_MAINT_ENDPOINT, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(params),

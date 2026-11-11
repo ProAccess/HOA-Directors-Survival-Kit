@@ -31,6 +31,7 @@ HOAKit\Db::execute("INSERT INTO publication_retirements (author_id, template_fol
 $path_authorfiles = getenv('FIXTURE_ROOT') . '/authorfiles/';
 $path_userfiles = getenv('FIXTURE_ROOT') . '/userfiles/';
 $_SESSION = ['login' => true, 'uid' => 77, 'author_id' => 77, 'is_author_mode' => true, 'assn_ID' => 'fixture', 'author_catalog_csrf' => 'test-author-csrf'];
+$GLOBALS['hoa_request_context'] = ['mode' => 'author', 'explicit' => true];
 $_SERVER['REQUEST_METHOD'] = 'POST';
 $_POST = json_decode(getenv('FIXTURE_POST'), true);
 $_POST['csrf'] = 'test-author-csrf';

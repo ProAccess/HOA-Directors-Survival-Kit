@@ -75,6 +75,22 @@ Author mode enables advanced workflows such as template development, Adaptive To
 
 Author mode is not just a visual preference. It changes available actions and expectations. For example, users may have access to legal insert maintenance interfaces and advanced content workflows that are hidden in Normal mode.
 
+### Working In Two Windows
+
+You can keep Normal mode open in one browser window and Author mode in another.
+Each window keeps its own mode, document selection, and profile context. Changing
+mode in one does not change the other window's activity buttons or save location.
+Tabs work the same way.
+
+Switching mode reloads only the window you are using. Follow the prompts to save,
+discard, or cancel when a document is open. If the profile has unsaved changes,
+cancel and save it first, or explicitly choose to discard those changes.
+
+Both windows still share your login and account permissions. Signing out signs
+you out of the other windows too. Changes to a saved file are also shared: avoid
+editing the same document in both windows at once, because one save can overwrite
+the other.
+
 ### Permission Layers
 
 Even inside Author mode, specific actions remain permission-gated.

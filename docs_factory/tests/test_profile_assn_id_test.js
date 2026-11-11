@@ -37,8 +37,10 @@ const cpLakes = useProfile(profile('Profile_940437614505CPLAKE.json'));
 assert.equal(context.computeAssnIdFromFields(), '940437614505CPLAKE');
 assert.equal(cookieWrites, 0, 'computing an ID has no side effects');
 
-// Loading: the Redwood file stores C.P. Lakes's ID; its file name wins
-const redwood = useProfile(profile('Profile_940437866123REDWOO.json'));
+// Deliberately mismatch a copy; the author's real test profile need not remain incorrect.
+const mismatchedRedwood = profile('Profile_940437866123REDWOO.json');
+mismatchedRedwood.assn_ID.value = '940437614505CPLAKE';
+const redwood = useProfile(mismatchedRedwood);
 assert.equal(redwood.assn_ID.value, '940437614505CPLAKE', 'fixture still has the stored mismatch');
 context.applyTestProfileAssnId('Profile_940437866123REDWOO.json');
 assert.equal(redwood.assn_ID.value, '940437866123REDWOO');
@@ -46,7 +48,7 @@ assert.equal(context.formsdata.setup.assn_ID.value, '940437866123REDWOO', 'displ
 assert.equal(cookieWrites, 0, 'loading a test profile never touches the normal-mode cookie');
 
 // A name without an ID keeps the stored value when loading...
-const named = useProfile(profile('Profile_940437866123REDWOO.json'));
+const named = useProfile(mismatchedRedwood);
 context.applyTestProfileAssnId('Redwood test.json');
 assert.equal(named.assn_ID.value, '940437614505CPLAKE');
 // ...and saving it uses the ID computed from the profile's own address and name

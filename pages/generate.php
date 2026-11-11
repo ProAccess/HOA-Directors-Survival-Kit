@@ -108,10 +108,10 @@
             const sel = document.getElementById('topicTestSelect');
             const forceChk = document.getElementById('topicTestForceRefresh');
             if (sel) {
-                sessionStorage.setItem(topicTestStorageKeys.topicKey, String(sel.value || ''));
+                HOAWorkspaceStorage.setItem(topicTestStorageKeys.topicKey, String(sel.value || ''));
             }
             if (forceChk) {
-                sessionStorage.setItem(topicTestStorageKeys.forceRefresh, forceChk.checked ? '1' : '0');
+                HOAWorkspaceStorage.setItem(topicTestStorageKeys.forceRefresh, forceChk.checked ? '1' : '0');
             }
         } catch (_) {
             // Non-fatal: sessionStorage may be unavailable.
@@ -122,8 +122,8 @@
         let topicKey = '';
         let forceRefresh = true;
         try {
-            topicKey = String(sessionStorage.getItem(topicTestStorageKeys.topicKey) || '');
-            const storedForce = sessionStorage.getItem(topicTestStorageKeys.forceRefresh);
+            topicKey = String(HOAWorkspaceStorage.getItem(topicTestStorageKeys.topicKey) || '');
+            const storedForce = HOAWorkspaceStorage.getItem(topicTestStorageKeys.forceRefresh);
             forceRefresh = storedForce === null ? true : storedForce === '1';
         } catch (_) {
             // Keep defaults.
@@ -252,7 +252,7 @@
             data.append('action', 'listGovdocTopicsForTest');
             data.append('assn_ID', assnId);
 
-            const resp = await fetch("<?php echo $url_path_file_utils ?>", {
+            const resp = await hoaFetch("<?php echo $url_path_file_utils ?>", {
                 method: 'POST',
                 body: data
             });
@@ -329,7 +329,7 @@
             data.append('topic_key', topicKey);
             data.append('force_refresh', (forceChk && forceChk.checked) ? '1' : '0');
 
-            const resp = await fetch("<?php echo $url_path_file_utils ?>", {
+            const resp = await hoaFetch("<?php echo $url_path_file_utils ?>", {
                 method: 'POST',
                 body: data
             });
@@ -388,7 +388,7 @@
             data.append('assn_ID', assnId);
             data.append('topic_key', key);
 
-            const resp = await fetch("<?php echo $url_path_file_utils ?>", {
+            const resp = await hoaFetch("<?php echo $url_path_file_utils ?>", {
                 method: 'POST',
                 body: data
             });
@@ -590,7 +590,7 @@
             data.append('generated_doc_folder', String(docFolder));
             data.append('generation_run_id', String(runId || ''));
 
-            const resp = await fetch('<?php echo $url_symfony_processor; ?>', {
+            const resp = await hoaFetch('<?php echo $url_symfony_processor; ?>', {
                 method: 'POST',
                 body: data
             });
@@ -671,7 +671,7 @@
         if (wasActive && typeof theEditor.toggleSideBySide === 'function') {
             theEditor.toggleSideBySide();
         }
-        localStorage.setItem('editorSideBySide', 'false');
+        HOAWorkspaceStorage.setItem('editorSideBySide', 'false');
 
         if (wasActive && typeof showAlert === 'function') {
             showAlert({
@@ -734,7 +734,7 @@
         // Check actual theme state from body class as well as localStorage
         const bodyIsAuthorMode = document.body.classList.contains('author-mode');
         const bodyIsNormalMode = document.body.classList.contains('normal-mode');
-        const localStorageAuthorMode = localStorage.getItem('isAuthorMode') === 'true';
+        const localStorageAuthorMode = HOAWorkspaceStorage.getItem('isAuthorMode') === 'true';
 
         // Use body class as the source of truth (it's controlled by the main toggle)
         // If neither class is present, default to normal mode
@@ -774,7 +774,7 @@
             formData.append('profileData', JSON.stringify(profileData));
         }
 
-        return fetch('<?php echo $url_base; ?>pages/publications.php?primaryColor=' + encodeURIComponent(primaryColor) + '&isAuthorMode=' + isAuthorMode + '&t=' + Date.now(), {
+        return hoaFetch('<?php echo $url_base; ?>pages/publications.php?primaryColor=' + encodeURIComponent(primaryColor) + '&isAuthorMode=' + isAuthorMode + '&t=' + Date.now(), {
                 method: 'POST',
                 body: formData,
                 cache: 'no-cache'
@@ -946,7 +946,7 @@
                 }
 
                 const endpoint = '/docs_factory/utilities/file_functions.php';
-                const copyResponse = await fetch(endpoint, {
+                const copyResponse = await hoaFetch(endpoint, {
                     method: 'POST',
                     body: copyFormData
                 });
@@ -1116,14 +1116,14 @@
             const tryFetchTemplate = async (primaryUrl, fallbackUrl = null) => {
                 try {
                     console.log(`Attempting to fetch template from: ${primaryUrl}`);
-                    const response = await fetch(primaryUrl);
+                    const response = await hoaFetch(primaryUrl);
                     if (newDocWindow_param && newDocWindow_param.closed) throw new Error("Document window closed");
 
                     if (response.ok) {
                         return response;
                     } else if (fallbackUrl && response.status === 404) {
                         console.warn(`⚠ Primary URL failed (404), trying fallback: ${fallbackUrl}`);
-                        const fallbackResponse = await fetch(fallbackUrl);
+                        const fallbackResponse = await hoaFetch(fallbackUrl);
                         if (newDocWindow_param && newDocWindow_param.closed) throw new Error("Document window closed");
 
                         if (fallbackResponse.ok) {
@@ -1138,7 +1138,7 @@
                     if (fallbackUrl && !fetchError.message.includes('fallback')) {
                         console.warn(`⚠ Primary fetch failed, trying fallback: ${fallbackUrl}`);
                         try {
-                            const fallbackResponse = await fetch(fallbackUrl);
+                            const fallbackResponse = await hoaFetch(fallbackUrl);
                             if (newDocWindow_param && newDocWindow_param.closed) throw new Error("Document window closed");
 
                             if (fallbackResponse.ok) {
@@ -1360,7 +1360,7 @@
                     cancelData.append('action', 'cancelGovdocExtraction');
                     cancelData.append('assn_ID', assnIdForGeneration);
                     // Fire-and-forget cancellation request.
-                    fetch("<?php echo $url_path_file_utils ?>", {
+                    hoaFetch("<?php echo $url_path_file_utils ?>", {
                         method: 'POST',
                         body: cancelData
                     }).catch(() => {});
@@ -1376,7 +1376,7 @@
                 preflightData.append('action', 'checkAiProviderHealth');
                 preflightData.append('assn_ID', assnIdForGeneration);
 
-                const preflightResp = await fetch("<?php echo $url_path_file_utils ?>", {
+                const preflightResp = await hoaFetch("<?php echo $url_path_file_utils ?>", {
                     method: 'POST',
                     body: preflightData
                 });
@@ -1410,7 +1410,7 @@
                                 progressData.append('action', 'getGovdocExtractionProgress');
                                 progressData.append('assn_ID', assnIdForGeneration);
 
-                                const progressResp = await fetch("<?php echo $url_path_file_utils ?>", {
+                                const progressResp = await hoaFetch("<?php echo $url_path_file_utils ?>", {
                                     method: 'POST',
                                     body: progressData
                                 });
@@ -1478,7 +1478,7 @@
                     prepData.append('generation_run_id', generationRunId);
                     // Backend will derive jurisdiction from assn profile
 
-                    const prepResponse = await fetch("<?php echo $url_path_file_utils ?>", {
+                    const prepResponse = await hoaFetch("<?php echo $url_path_file_utils ?>", {
                         method: 'POST',
                         body: prepData,
                         signal: prepAbortController.signal
@@ -1555,7 +1555,7 @@
                 stubData.append('generation_run_id', generationRunId);
                 stubData.append('mode', 'normal_create_document');
 
-                const stubResponse = await fetch("<?php echo $url_path_file_utils ?>", {
+                const stubResponse = await hoaFetch("<?php echo $url_path_file_utils ?>", {
                     method: 'POST',
                     body: stubData
                 });
@@ -1585,7 +1585,7 @@
                         healthData.append('action', 'runGoverningDocumentHealthCheck');
                         healthData.append('assn_ID', assnIdForGeneration);
                         try {
-                            const healthResp = await fetch("<?php echo $url_path_file_utils ?>", {
+                            const healthResp = await hoaFetch("<?php echo $url_path_file_utils ?>", {
                                 method: 'POST',
                                 body: healthData
                             });
@@ -1599,7 +1599,7 @@
                                 summaryData.append('assn_ID', assnIdForGeneration);
 
                                 try {
-                                    const summaryResp = await fetch("<?php echo $url_path_file_utils ?>", {
+                                    const summaryResp = await hoaFetch("<?php echo $url_path_file_utils ?>", {
                                         method: 'POST',
                                         body: summaryData
                                     });
@@ -1656,7 +1656,7 @@
                         is_author_mode_test_publish: !!isAuthorModeTestPublish
                     }));
 
-                    const traceResp = await fetch("<?php echo $url_path_file_utils ?>", {
+                    const traceResp = await hoaFetch("<?php echo $url_path_file_utils ?>", {
                         method: 'POST',
                         body: traceData
                     });
@@ -1905,7 +1905,7 @@
                 finalizeData.append('pre_optimized_filename', `${debugBaseName}_pre-optimized.md`);
             }
 
-            const finalizeResp = await fetch('<?php echo $url_symfony_processor; ?>', {
+            const finalizeResp = await hoaFetch('<?php echo $url_symfony_processor; ?>', {
                 method: 'POST',
                 body: finalizeData
             });
@@ -2491,7 +2491,7 @@
                     final_markup_length: String(textMarkup || '').length
                 }));
 
-                fetch("<?php echo $url_path_file_utils ?>", {
+                hoaFetch("<?php echo $url_path_file_utils ?>", {
                     method: 'POST',
                     body: traceData
                 }).then(traceResp => {
@@ -2515,7 +2515,7 @@
                     summaryData.append('trace_payload', JSON.stringify({
                         insert_outcomes: summary
                     }));
-                    fetch("<?php echo $url_path_file_utils ?>", {
+                    hoaFetch("<?php echo $url_path_file_utils ?>", {
                         method: 'POST',
                         body: summaryData
                     }).catch(summaryErr => {
@@ -2761,16 +2761,16 @@
                 currentPath = gen_doc_folder;
                 currentFile = output_filename;
                 currentPathFile = fullGeneratedPath;
-                localStorage.setItem("currentPath", currentPath);
-                localStorage.setItem("currentFile", currentFile);
-                localStorage.setItem("currentPathFile", currentPathFile);
+                HOAWorkspaceStorage.setItem("currentPath", currentPath);
+                HOAWorkspaceStorage.setItem("currentFile", currentFile);
+                HOAWorkspaceStorage.setItem("currentPathFile", currentPathFile);
             }
             document.getElementById("showCurrentFile").innerHTML = output_filename;
 
             // Keep sessionStorage in sync for legacy consumers that still read it
-            sessionStorage.setItem("currentPath", gen_doc_folder);
-            sessionStorage.setItem("currentFile", output_filename);
-            sessionStorage.setItem("currentPathFile", fullGeneratedPath);
+            HOAWorkspaceStorage.setItem("currentPath", gen_doc_folder);
+            HOAWorkspaceStorage.setItem("currentFile", output_filename);
+            HOAWorkspaceStorage.setItem("currentPathFile", fullGeneratedPath);
 
             // Final status update
             if (genErrors.length === 0 && filesWithErrors.length === 0) {
@@ -2868,7 +2868,7 @@
         formData.append('content', content);
 
         try {
-            const response = await fetch("<?php echo $url_path_file_utils ?>", {
+            const response = await hoaFetch("<?php echo $url_path_file_utils ?>", {
                 method: 'POST',
                 body: formData
             });
@@ -2903,7 +2903,7 @@
             listFormData.append('assn_ID', assn_ID);
             listFormData.append('pathFile', folderPath);
 
-            const listResponse = await fetch("<?php echo $url_path_file_utils ?>", {
+            const listResponse = await hoaFetch("<?php echo $url_path_file_utils ?>", {
                 method: 'POST',
                 body: listFormData
             });
@@ -2930,7 +2930,7 @@
                 deleteFormData.append('assn_ID', assn_ID);
                 deleteFormData.append('pathFile', `${folderPath}${file.name}`);
 
-                const deleteResponse = await fetch("<?php echo $url_path_file_utils ?>", {
+                const deleteResponse = await hoaFetch("<?php echo $url_path_file_utils ?>", {
                     method: 'POST',
                     body: deleteFormData
                 });

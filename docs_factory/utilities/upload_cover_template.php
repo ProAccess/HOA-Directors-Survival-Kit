@@ -15,9 +15,9 @@ if (!isset($_SESSION['login']) || !$_SESSION['login']) {
 }
 
 // Determine mode and target folder
-$isAuthorMode = !empty($_SESSION['is_author_mode']);
+$isAuthorMode = hoaIsAuthorMode();
 $authorId = $_SESSION['author_id'] ?? null;
-$userId = $_SESSION['assn_ID'] ?? ($_POST['assn_id'] ?? null);
+$userId = $_POST['assn_id'] ?? hoaAssociationID();
 
 $baseDir = null;
 $baseUrl = null;

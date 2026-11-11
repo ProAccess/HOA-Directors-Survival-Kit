@@ -1,5 +1,8 @@
 <?php
 
+require_once __DIR__ . '/utilities/request_context.php';
+initializeHoaRequestContext();
+
 $site_name = "Directors' Survival Kit"; // Name of site
 define('OUR_AUTHOR_ID', '1');  // Our own author ID for published templates
 $service_email = "service@hoakit.com"; // Service email
@@ -1250,8 +1253,7 @@ function resolvePublicationPathFromDB($conn, $pub_id)
 
         // Check if we're in Author Mode and have a pub_author_ID
         if (
-            session_status() === PHP_SESSION_ACTIVE &&
-            isset($_SESSION['is_author_mode']) && $_SESSION['is_author_mode'] && !empty($row['pub_author_ID'])
+            hoaIsAuthorMode() && !empty($row['pub_author_ID'])
         ) {
             // Use authorfiles template structure when in Author Mode
             return getAuthorfilesTemplateBasePath($row['pub_author_ID'], $folder_name);
@@ -1573,7 +1575,7 @@ $color_primary_dev = $color_medium_dev;   // Primary color in dev mode
  */
 function getThemeClass()
 {
-    return (session_status() === PHP_SESSION_ACTIVE && isset($_SESSION['is_author_mode']) && $_SESSION['is_author_mode']) ? 'author-mode' : 'normal-mode';
+    return (hoaIsAuthorMode()) ? 'author-mode' : 'normal-mode';
 }
 
 /**
@@ -1588,7 +1590,7 @@ function getThemeColor($type)
         $color_lightest_norm, $color_lightest_dev;
 
     // Check for author mode using the same session checking as other parts of the system
-    $is_author = session_status() === PHP_SESSION_ACTIVE && isset($_SESSION['is_author_mode']) && $_SESSION['is_author_mode'];
+    $is_author = hoaIsAuthorMode();
 
     switch ($type) {
         case 'primary':
@@ -1614,7 +1616,7 @@ function getThemeColor($type)
 function generateThemeCSS()
 {
     // Check for author mode using the same session checking as other parts of the system
-    $is_author = session_status() === PHP_SESSION_ACTIVE && isset($_SESSION['is_author_mode']) && $_SESSION['is_author_mode'];
+    $is_author = hoaIsAuthorMode();
     return "
         :root {
             --theme-primary: " . getThemeColor('primary') . ";
@@ -1634,7 +1636,7 @@ function getAreaSegment()
     global $documents_area_segment, $templates_area_segment;
 
     // Check for author mode using the same session checking as other parts of the system
-    $is_author = session_status() === PHP_SESSION_ACTIVE && isset($_SESSION['is_author_mode']) && $_SESSION['is_author_mode'];
+    $is_author = hoaIsAuthorMode();
 
     return $is_author ? $templates_area_segment : $documents_area_segment;
 }
@@ -1649,7 +1651,7 @@ function getFileOperationBasePath($user_id)
     global $path_userfiles, $path_authorfiles;
 
     // Check for author mode using the same session checking as other parts of the system
-    $is_author = session_status() === PHP_SESSION_ACTIVE && isset($_SESSION['is_author_mode']) && $_SESSION['is_author_mode'];
+    $is_author = hoaIsAuthorMode();
 
     if ($is_author) {
         // For author mode, use authorfiles with the author_id
@@ -1706,8 +1708,7 @@ function getIncludeFileSearchPaths(): array
 
     // Check if we're in Author mode
     if (
-        session_status() === PHP_SESSION_ACTIVE &&
-        isset($_SESSION['is_author_mode']) && $_SESSION['is_author_mode']
+        hoaIsAuthorMode()
     ) {
 
         // Author mode: /authorfiles/[author_ID]/templates/[document_id]/

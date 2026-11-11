@@ -519,7 +519,7 @@ try {
         }
 
         if (empty($context['assn_id'])) {
-            $context['assn_id'] = (string)($_SESSION['assn_ID'] ?? $variables['assn_ID'] ?? '');
+            $context['assn_id'] = (string)($variables['assn_ID'] ?? hoaAssociationID() ?? '');
         }
         $handler->setGenerationContext($context);
 

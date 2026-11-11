@@ -10,6 +10,8 @@ ob_start();
 set_time_limit(180);
 
 session_start();
+require_once __DIR__ . '/request_context.php';
+initializeHoaRequestContext();
 
 header('Content-Type: application/json');
 
@@ -20,7 +22,7 @@ if (!isset($_SESSION['login']) || empty($_SESSION['login'])) {
     exit;
 }
 
-if (!isset($_SESSION['is_author_mode']) || !$_SESSION['is_author_mode']) {
+if (!hoaIsAuthorMode()) {
     ob_end_clean();
     http_response_code(403);
     echo json_encode(['success' => false, 'message' => 'Author mode required']);

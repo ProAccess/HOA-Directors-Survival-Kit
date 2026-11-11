@@ -51,7 +51,7 @@ const context = vm.createContext({
         assert.equal(body, content);
         events.push('generate-body');
     },
-    fetch: async (_url, options) => {
+    hoaFetch: async (_url, options) => {
         if (options) {
             assert.equal(options.body.get('action'), 'copyTemplateDirectory');
             assert.equal(options.body.get('destinationFolderName'), 'Cover_Inserts');
@@ -155,11 +155,11 @@ async function run() {
 
     let clicked;
     let inserted;
-    const button = { addEventListener: (_name, listener) => { clicked = listener; } };
+    const button = { style: {}, addEventListener: (_name, listener) => { clicked = listener; } };
     const header = { firstChild: {}, insertBefore: element => { inserted = element; } };
     const event = {};
     let closedWith;
-    const returnStart = publish.indexOf("const header = dlgEl.querySelector('.modal-header');");
+    const returnStart = publish.indexOf("const body = dlgEl.querySelector('.modal-body');");
     const returnEnd = publish.indexOf('publicationCoverEditor.bind(dlgEl);', returnStart);
     vm.runInNewContext(publish.slice(returnStart, returnEnd), {
         dlgEl: { querySelector: () => header },

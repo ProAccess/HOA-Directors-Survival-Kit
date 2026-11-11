@@ -14,7 +14,7 @@ require_once(__DIR__ . '/email.php'); // send_app_email() helper
 // Debug logging
 error_log("📧 Submit Template - Session data: " . json_encode([
     'login' => $_SESSION['login'] ?? 'not set',
-    'is_author_mode' => $_SESSION['is_author_mode'] ?? 'not set',
+    'is_author_mode' => hoaIsAuthorMode(),
     'author_id' => $_SESSION['author_id'] ?? 'not set',
     'uid' => $_SESSION['uid'] ?? 'not set'
 ]));
@@ -27,8 +27,8 @@ if (!isset($_SESSION['login']) || !$_SESSION['login']) {
     exit;
 }
 
-if (!isset($_SESSION['is_author_mode']) || !$_SESSION['is_author_mode']) {
-    error_log("❌ Submit Template - Auth failed: is_author_mode = " . ($_SESSION['is_author_mode'] ?? 'not set'));
+if (!hoaIsAuthorMode()) {
+    error_log("❌ Submit Template - Auth failed: is_author_mode = " . (hoaIsAuthorMode()));
     http_response_code(403);
     echo json_encode(['success' => false, 'message' => 'Author mode required']);
     exit;
