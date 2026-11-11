@@ -30,7 +30,8 @@ const context = vm.createContext({
     console: { log() {}, warn() {}, error() {} }, FormData,
     setFormatLabel: (row, format) => { row.label.textContent = format; },
     updatePreviewDownloadButtonStates: async () => {},
-    updatePackagePublishButtonState: async () => {}
+    updatePackagePublishButtonState: async () => {},
+    resolvePublicationAiEnhancementAllowed: async () => true
 });
 vm.runInContext(helpers, context);
 assert.deepEqual(Array.from(context.getPublicationAvailableFormats({})), ['docx', 'pdf']);
@@ -178,7 +179,7 @@ async function run() {
     context.PUBLISH_CONFIG = { supported_formats: {} };
     context.getYamlValue = (yaml, format, key, fallback) => yaml[key] ?? fallback;
     let response = { success: true, yamlObject: { title: 'Test', available_formats: ['pdf'] } };
-    context.fetch = async () => ({ ok: true, json: async () => response });
+    context.hoaFetch = async () => ({ ok: true, json: async () => response });
     vm.runInContext(load, context);
     const loaded = await context.loadYamlData('1', 'Test', 'Test/A.md', true);
     assert.deepEqual(Array.from(loaded.available_formats), ['pdf'], 'persisted YAML property is retrieved');

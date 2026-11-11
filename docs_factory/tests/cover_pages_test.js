@@ -88,7 +88,8 @@ assert.equal(dispatch(['cover_back_enabled: false'], true), 'CONTINUE');
 assert.equal(dispatch(['cover_back_enabled: true'], false), 'CONTINUE', 'disabling covers retains old publishing behavior');
 const savedBackSection = 'cover_back_enabled: true\ncover_pages:\n  - id: back\n    output_svg: cover/back.svg\n';
 assert.equal(dispatch([savedBackSection], true), 'CONTINUE', 'saved back can reach PDF conversion');
-assert.match(JSON.parse(dispatch([savedBackSection], true, 'docx')).message, /PDF publishing only/);
+assert.equal(dispatch([savedBackSection], true, 'html'), 'CONTINUE', 'saved back can reach HTML conversion');
+assert.match(JSON.parse(dispatch([savedBackSection], true, 'docx')).message, /PDF and HTML publishing only/);
 assert.match(JSON.parse(dispatch(['cover_back_enabled: true'], true)).message, /no saved artwork/);
 assert.equal(dispatch(['cover_back_enabled: false', 'cover_back_enabled: true'], true), 'CONTINUE',
     'front matter retains precedence over a stale companion value');
@@ -135,7 +136,7 @@ for (const mode of ['author', 'normal']) {
     const markup = markupContext.createPublicationPropertiesModalContent('Fixture', 'pdf', {});
     assert.match(markup, /id="modal_coverBackEnabled"/, `${mode} mode includes the back checkbox`);
     assert.match(markup, /id="publicationCoverBackPanel" hidden/, `${mode} mode starts with the back panel hidden`);
-    assert.match(markup, /PDF publishing includes Front, Back, then document content/);
+    assert.match(markup, /PDF and HTML publishing include Front, Back, then document content/);
     assert.match(markup, /Other publication formats and duplex alignment controls do not yet support the back/);
 }
 console.log('PASS shared normal/author back controls, collapsed defaults, and PDF-output notice');

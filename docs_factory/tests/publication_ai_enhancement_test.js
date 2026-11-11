@@ -19,6 +19,7 @@ const context = vm.createContext({
 });
 vm.runInContext(section(generate, '    function markdownBodyIsEmpty(', '    async function handoffCoverOnlyPublication('), context);
 vm.runInContext(section(publish, '    async function resolvePublicationAiEnhancementAllowed(', '    async function openPublicationInfoModal('), context);
+vm.runInContext(section(publish, '    function applyPublicationAvailableFormats(', '    async function requestFixedPublicationReadiness('), context);
 
 async function run() {
     const settings = { cover_enabled: true, cover_template: 'cover/front.svg' };
@@ -37,6 +38,52 @@ async function run() {
     await assert.rejects(context.resolvePublicationAiEnhancementAllowed({ allow_ai_enhancement: 'yes' }, 'Body.md'), /Allow AI Enhancement/);
     body = null;
     await assert.rejects(context.resolvePublicationAiEnhancementAllowed(settings, 'Cover.md'), /Cannot read publication/);
+
+    const optimization = {
+        checked: true,
+        disabled: false,
+        closest: () => ({ classList: { toggle: (name, hidden) => { optimization.hidden = hidden; } } })
+    };
+    const row = {
+        dataset: {},
+        querySelector: selector => selector === '.legal-optimization-checkbox' ? optimization : null,
+        querySelectorAll: () => []
+    };
+    for (const [yaml, disabled] of [
+        [{ allow_ai_enhancement: false }, true],
+        [{ allow_ai_enhancement: true }, false],
+        [{ customized: false, allow_ai_enhancement: true }, true],
+        [{ customized: true, allow_ai_enhancement: true }, false]
+    ]) {
+        context.applyPublicationAvailableFormats(row, yaml);
+        assert.equal(optimization.disabled, disabled);
+        assert.equal(optimization.hidden, disabled, 'Publish hides disallowed optimization after save or variant load');
+        if (disabled) assert.equal(optimization.checked, false);
+    }
+    const testPublishChoice = section(publish, '        const legalOptimizationEnabled =', "        console.log('🔧 Test Publish checkbox state:");
+    const generationChoice = section(publish, '                const legalOptimizationEnabledForGeneration =', "                console.log('🔧 Legal optimization handoff:");
+    const conversionChoice = section(publish, '            const legalOptEnabled =', "            convertFormData.append('legal_optimization'");
+    for (const disabled of [true, false]) {
+        optimization.disabled = disabled;
+        optimization.checked = true;
+        Object.assign(context, {
+            legalOptimizationCheckbox: optimization, legalOptimizationEnabledOverride: true,
+            legalOptCheckboxForGeneration: optimization, aiOptimizationEnabled: true,
+            legalOptCheckbox: optimization, fixedPublication: false, isAuthorMode: true
+        });
+        for (const [choice, result] of [
+            [testPublishChoice, 'legalOptimizationEnabled'],
+            [generationChoice, 'legalOptimizationEnabledForGeneration'],
+            [conversionChoice, 'legalOptEnabled']
+        ]) {
+            assert.equal(vm.runInContext(`(() => { ${choice}; return ${result}; })()`, context), !disabled,
+                `${result} cannot override a disallowed AI setting`);
+        }
+    }
+    assert.ok(publish.includes('yamlData.allow_ai_enhancement = await resolvePublicationAiEnhancementAllowed(yamlData, selectedPath)'),
+        'Publish resolves legacy cover-only defaults when loading a row');
+    assert.match(publish, /#publish_publications_table \.publication-fixed-optimization\s*\{\s*display:\s*none !important;/,
+        'publication visibility overrides the author-mode visibility rule');
 
     const input = {};
     context.document = { getElementById: () => input };
@@ -57,6 +104,6 @@ async function run() {
     }
     assert.ok(publish.indexOf('id="modal_allowAiEnhancement"') < publish.indexOf('id="modal_customized"'));
     assert.ok(publish.includes('For documents containing jurisdiction-, CC&amp;Rs- and/or Bylaws-sensitive material, check this box so it can be customized for compliance with such requirements.'));
-    console.log('PASS AI enhancement explicit settings, legacy defaults, Properties initialization/save, placement, tooltip, and invalid input');
+    console.log('PASS AI enhancement settings, legacy defaults, Properties save, Publish visibility, optimization guards, and invalid input');
 }
 run().catch(error => { console.error(error); process.exitCode = 1; });

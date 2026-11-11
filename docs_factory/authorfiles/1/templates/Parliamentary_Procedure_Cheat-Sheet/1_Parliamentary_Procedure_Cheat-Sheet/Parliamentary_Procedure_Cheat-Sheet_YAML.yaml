@@ -48,7 +48,7 @@ output:
       - '--lua-filter=../../../../gendocs/place-image.lua'
       - '--lua-filter=../../../../gendocs/facelift.lua'
       - '--lua-filter=../../../../gendocs/sectionator.lua'
-    toc: true
+    toc: false
     toc_depth: 3
     keep_tex: false
     template: ../../../../gendocs/templates/eisvogel.latex
@@ -81,23 +81,31 @@ header-includes:
 editor_options:
   markdown:
     wrap: 90
-title: Parliamentary Procedure Cheat-Sheet
-subtitle: A condensed reference to meeting rules of procedure for community associations
+title: Parliamentary Procedure cheat-sheet
+subtitle: ''
 author: George Markle
 author_id: '1'
-date: November 2, 2026
-cover: {}
-description: A quick-reference guide to parliamentary procedure for community association boards, covering motions, debate, voting, and orderly meeting practices.
+date: October 24, 2026
+cover:
+  byline: George Markle, Author, HOA Directors Survival Kit
+  template: Binder%20cover%20inserts.svg
+  template_source: author
+  author_omit_byline_permission: true
+  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Parliamentary_Procedure_Cheat-Sheet/cover/Binder%20cover%20inserts.svg
+  output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Parliamentary_Procedure_Cheat-Sheet/cover/Binder%20cover%20inserts.png
+  output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Parliamentary_Procedure_Cheat-Sheet/cover/Binder%20cover%20inserts.jpg
+  output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/Parliamentary_Procedure_Cheat-Sheet/cover/Binder%20cover%20inserts.pdf
+description: A quick reference to rules of parliamentary procedure, optimized for community associations
 author_prefix: ''
 author_suffix: ''
 author_position: Author
 author_organization: HOA Directors Survival Kit
 author_byline: George Markle, Author, HOA Directors Survival Kit
-author_omit_byline_permission: false
+author_omit_byline_permission: true
 toc_separate: false
 toc_float: true
 number_sections: false
-preferred_format: pdf
+preferred_format: html
 accent_color: '#5cac34'
 accent_palette:
   accent-darkest: '#294d17'
@@ -130,6 +138,7 @@ index:
   columns: 2
   headings: true
   heading_style: ''
-cover_template: ''
+cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Parliamentary_Procedure_Cheat-Sheet/cover/Binder%20cover%20inserts.svg
+allow_ai_enhancement: false
 
 ---

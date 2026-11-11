@@ -155,6 +155,24 @@ try {
         'HTML cover contains actual bundled font bytes, not an external font link');
     checkVector(file_get_contents($dir . '/cover/fonts.svg') === $fontSvg, 'HTML font embedding does not modify saved cover artwork');
     foreach ([
+        '<text style="font-family:CormorantSC-SemiBold, &quot;Cormorant SC&quot;;font-weight:600"><tspan>DIRECTOR’S BINDER</tspan></text>',
+        '<g style="font-family: &quot;Cormorant SC&quot;;font-weight:600"><text><tspan>DIRECTOR’S BINDER</tspan></text></g>',
+        '<text font-family="Poppins" font-weight="400" style="font-family:Cormorant SC;font-weight:600 !important"><tspan>DIRECTOR’S BINDER</tspan></text>',
+        '<text><tspan style="font-family:Cormorant SC;font-weight:600">DIRECTOR’S BINDER</tspan></text>',
+    ] as $styledText) {
+        $styledSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 792">' . $styledText . '</svg>';
+        file_put_contents($dir . '/cover/fonts.svg', $styledSvg);
+        $styledSource = resolve_cover_svg_for_html(['output_svg' => 'cover/fonts.svg'], $dir);
+        $styledXml = base64_decode(substr($styledSource, strlen('data:image/svg+xml;base64,')), true);
+        checkVector(str_contains($styledXml, "font-family:'Cormorant SC';font-weight:600")
+            && str_contains($styledXml, base64_encode(file_get_contents(APP_ROOT . '/docker/fonts/CormorantSC/CormorantSC-SemiBold.ttf'))),
+            'Illustrator font lists, inline precedence, inherited text, and tspan styles embed the actual semibold face');
+        checkVector(substr_count($styledXml, "font-family:'Cormorant SC';font-weight:600") === 1,
+            'inherited text runs reuse one embedded font face');
+        checkVector(file_get_contents($dir . '/cover/fonts.svg') === $styledSvg,
+            'styled artwork is unchanged by HTML publishing');
+    }
+    foreach ([
         ['Poppins', '400', 'italic', 'Poppins/Poppins-Italic.ttf'],
         ['Oswald', '600', 'normal', 'Oswald/Oswald-VariableFont_wght.ttf'],
         ['Cormorant SC', '600', 'italic', 'CormorantSC/CormorantSC-SemiBold.ttf'],
@@ -174,6 +192,7 @@ try {
     $markdown_path_file = $dir . '/body.md';
     $coverMeta = $meta + ['enabled' => true, 'output_jpg' => null];
     $outputFileExtension = 'html';
+    $coverBackHtmlSvg = null;
     $markdownContent = '';
     $preflightStart = strpos($source, '$coverOnlyHtml =');
     $preflightEnd = strpos($source, '$coverPagesFinalPath =', $preflightStart);
@@ -183,7 +202,7 @@ try {
     $childCode = 'define("APP_ROOT", ' . var_export(APP_ROOT, true) . ');'
         . 'require_once ' . var_export(dirname(__DIR__) . '/utilities/publications_manifest.php', true) . ';'
         . $helperCode . 'function cover_log($message) { fwrite(STDERR, $message); }'
-        . '$outputFileExtension = "html"; $markdownContent = ""; $response = ["success" => false];'
+        . '$outputFileExtension = "html"; $coverBackHtmlSvg = null; $markdownContent = ""; $response = ["success" => false];'
         . '$coverMeta = ["enabled" => true, "output_svg" => "missing.svg", "output_jpg" => null, "output_png" => null];'
         . '$markdown_path_file = ' . var_export($markdown_path_file, true) . ';' . $htmlPreflight;
     $missingHtml = json_decode(runVectorCommand([PHP_BINARY, '-r', $childCode]), true, 512, JSON_THROW_ON_ERROR);

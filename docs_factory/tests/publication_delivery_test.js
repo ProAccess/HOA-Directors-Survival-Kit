@@ -187,9 +187,11 @@ fs.symlinkSync(path.join(fixture, 'templates-other'), path.join(base, 'Linked'))
 function requestDownload(overrides = {}, session = { login: true, is_author_mode: true, author_id: 1 }, retired = false) {
     const setup = `
 require 'docs_factory/utilities/publications_manifest.php';
+require 'docs_factory/utilities/request_context.php';
 $input = json_decode($argv[1], true, 512, JSON_THROW_ON_ERROR);
 $_POST = $input['post'];
 $_SESSION = $input['session'];
+$GLOBALS['hoa_request_context'] = ['mode' => !empty($_SESSION['is_author_mode']) ? 'author' : 'normal', 'explicit' => true];
 $rel_pages_base_dir = $input['base'] . '/';
 $path_authorfiles = $input['base'];
 $GLOBALS['retired'] = $input['retired'];

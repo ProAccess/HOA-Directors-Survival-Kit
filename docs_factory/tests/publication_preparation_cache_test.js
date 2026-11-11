@@ -83,7 +83,7 @@ const context = vm.createContext({
     },
     addDocumentPreviewForAuthorMode: async () => {},
     PUBLISH_CONFIG: { supported_formats: { pdf: { display_name: 'PDF' }, docx: { display_name: 'Word' } } },
-    fetch: async (url, { body: fd }) => {
+    hoaFetch: async (url, { body: fd }) => {
         if (fd.get('action') === 'getPublicationsManifestStatus') {
             return { ok: true, json: async () => ({ success: true, hasManifest: false }) };
         }

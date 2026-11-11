@@ -87,11 +87,51 @@ try {
     checkConversion(file_get_contents("$dir/Fixture.pdf") === $before,
         'normal conversion cannot replace the author workspace output');
     $unsupported = convertFixture('docx');
-    checkConversion(!$unsupported['success'] && str_contains($unsupported['message'], 'PDF publishing only'),
+    checkConversion(!$unsupported['success'] && str_contains($unsupported['message'], 'PDF and HTML publishing only'),
         'actual endpoint explicitly rejects unsupported back formats');
     checkConversion(file_get_contents("$dir/Fixture.pdf") === $before, 'unsupported format leaves the existing PDF intact');
+    $htmlResult = convertFixture('html');
+    checkConversion($htmlResult['success'], 'actual cover-only HTML endpoint succeeds: ' . $htmlResult['message']);
+    $html = file_get_contents("$dir/Fixture.html");
+    checkConversion(substr_count($html, 'id="cover-page"') === 1 && substr_count($html, 'id="cover-back-page"') === 1,
+        'cover-only HTML contains exactly one front and one back');
+    checkConversion(str_contains($html, '@media screen { #cover-page + #cover-back-page { margin-top: 1em; } }'),
+        'HTML separates front and back with a screen-only gap without changing print spacing');
+    preg_match_all('/<img src="data:image\/svg\+xml;base64,([^"]+)" alt="(Cover|Cover back)"/', $html, $htmlCovers);
+    checkConversion(count($htmlCovers[1]) === 2
+        && str_contains(base64_decode($htmlCovers[1][0]), 'FRONT GRAPHIC')
+        && str_contains(base64_decode($htmlCovers[1][1]), 'BACK GRAPHIC'),
+        'HTML embeds portable front and back SVGs in exact order');
+    checkConversion(file_get_contents("$dir/Fixture.pdf") === $before,
+        'HTML publishing leaves the published PDF unchanged');
+    $beforeHtml = $html;
+    $backSvg = file_get_contents("$dir/cover/back.svg");
+    unlink("$dir/cover/back.svg");
+    $failedHtml = convertFixture('html');
+    checkConversion(!$failedHtml['success'] && str_contains($failedHtml['message'], 'cover-back artwork'),
+        'missing back artwork explicitly rejects HTML publishing');
+    checkConversion(file_get_contents("$dir/Fixture.html") === $beforeHtml,
+        'missing back preserves the previous HTML publication');
+    file_put_contents("$dir/cover/back.svg", str_replace('</svg>',
+        '<image href="missing-photo.png" width="50" height="50"/></svg>', $backSvg));
+    $failedHtml = convertFixture('html');
+    checkConversion(!$failedHtml['success'] && file_get_contents("$dir/Fixture.html") === $beforeHtml,
+        'unresolved back photos fail explicitly and preserve the previous HTML');
+    file_put_contents("$dir/cover/back.svg", $backSvg);
+    file_put_contents("$dir/Fixture.Rmd", fixtureYaml(false));
+    $frontHtml = convertFixture('html');
+    $html = file_get_contents("$dir/Fixture.html");
+    checkConversion($frontHtml['success'] && substr_count($html, 'id="cover-page"') === 1
+        && !str_contains($html, 'id="cover-back-page"'),
+        'disabled back retains front-only HTML publishing');
 
     file_put_contents("$dir/Fixture.Rmd", fixtureYaml() . "\n# Body heading\n\nBODY CONTENT.\n");
+    $bodyHtml = convertFixture('html');
+    checkConversion($bodyHtml['success'], 'actual HTML with body plus front and back succeeds');
+    $html = file_get_contents("$dir/Fixture.html");
+    checkConversion(strpos($html, 'id="cover-page"') < strpos($html, 'id="cover-back-page"')
+        && strpos($html, 'id="cover-back-page"') < strpos($html, 'BODY CONTENT'),
+        'HTML body follows both artwork pages');
     $failed = convertFixture('pdf', '/usr/bin/false');
     checkConversion(!$failed['success'], 'body render failure is reported rather than serving an old output');
     checkConversion(file_get_contents("$dir/Fixture.pdf") === $before, 'body render failure preserves the previous published PDF');

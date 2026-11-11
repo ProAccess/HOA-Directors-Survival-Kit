@@ -89,14 +89,16 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
 
     function applyPublicationAvailableFormats(row, yamlData) {
         row.dataset.customized = String(yamlData.customized !== false);
+        row.dataset.allowAiEnhancement = String(yamlData.allow_ai_enhancement !== false);
         row.querySelector('.publication-render-controls')?.toggleAttribute('hidden', yamlData.customized === false);
         row.querySelector('.publication-fixed-downloads')?.toggleAttribute('hidden', yamlData.customized !== false);
         row.querySelector('.publication-fixed-readiness')?.toggleAttribute('hidden', yamlData.customized !== false);
         const optimization = row.querySelector('.legal-optimization-checkbox');
         if (optimization) {
-            optimization.disabled = yamlData.customized === false;
+            optimization.disabled = yamlData.customized === false || yamlData.allow_ai_enhancement === false;
+            if (optimization.disabled) optimization.checked = false;
             optimization.closest('.author-mode-text').classList.toggle('publication-fixed-optimization',
-                yamlData.customized === false);
+                optimization.disabled);
         }
         const items = Array.from(row.querySelectorAll('.format-dropdown-menu [data-format]'));
         const formats = items.map(item => item.getAttribute('data-format'));
@@ -161,6 +163,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
     async function refreshPublicationAvailableFormats(row, assn_ID) {
         const selectedPath = row.dataset.selectedMdFile;
         const yamlData = await loadYamlData(assn_ID, row.dataset.pubName, selectedPath, true);
+        yamlData.allow_ai_enhancement = await resolvePublicationAiEnhancementAllowed(yamlData, selectedPath);
         if (row.dataset.selectedMdFile !== selectedPath) return;
         applyPublicationAvailableFormats(row, yamlData);
         await updatePreviewDownloadButtonStates(row.dataset.templateId);
@@ -804,7 +807,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
     <title>Publish Documents</title>
     <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
     <style>
-        .publication-fixed-optimization {
+        #publish_publications_table .publication-fixed-optimization {
             display: none !important;
         }
 
@@ -4172,7 +4175,8 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             const templateRowForLegal = document.querySelector(`tr[data-pub-name]`)?.closest('table')?.querySelector(`tr[data-pub-name] #legalOpt_${rmdPath.split('/')[0].replace(/[^a-zA-Z0-9]/g, '_')}`);
             const legalOptCheckbox = document.querySelector(`#legalOpt_${(rmdPath.split('/')[0] || '').replace(/[^a-zA-Z0-9]/g, '_')}`);
             const fixedPublication = legalOptCheckbox?.closest('tr')?.dataset.customized === 'false';
-            const legalOptEnabled = !fixedPublication && (!isAuthorMode || !legalOptCheckbox || legalOptCheckbox.checked);
+            const legalOptEnabled = !fixedPublication && !legalOptCheckbox?.disabled &&
+                (!isAuthorMode || !legalOptCheckbox || legalOptCheckbox.checked);
             convertFormData.append('legal_optimization', legalOptEnabled ? 'true' : 'false');
 
             // Enhanced retry logic with intelligent delay scaling
@@ -4640,9 +4644,9 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 console.log(`🆔 Extracted association ID for template processing: ${testProfileAssociationID}`);
                 const templateIdForLegal = String(templateRowId || templateName || '').replace(/[^a-zA-Z0-9]/g, '_');
                 const legalOptCheckboxForGeneration = document.getElementById(`legalOpt_${templateIdForLegal}`);
-                const legalOptimizationEnabledForGeneration = typeof aiOptimizationEnabled === 'boolean'
+                const legalOptimizationEnabledForGeneration = !legalOptCheckboxForGeneration?.disabled && (typeof aiOptimizationEnabled === 'boolean'
                     ? aiOptimizationEnabled
-                    : !!legalOptCheckboxForGeneration && legalOptCheckboxForGeneration.checked;
+                    : !!legalOptCheckboxForGeneration && legalOptCheckboxForGeneration.checked);
                 console.log('🔧 Legal optimization handoff:', {
                     templateName,
                     templateRowId,
@@ -11780,7 +11784,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                                 </label>
                                 <div style="font-size:0.8em; color:#555; margin-bottom:8px;">
                                     Design the back below and save it with its Save button or with Save Publication Properties. Unchecking keeps the design.
-                                    PDF publishing includes Front, Back, then document content. Both graphics must have the same page size.
+                                    PDF and HTML publishing include Front, Back, then document content. For PDF, both graphics must have the same page size.
                                     Other publication formats and duplex alignment controls do not yet support the back.
                                 </div>
                                 <div id="publicationCoverBackPanel" hidden>
@@ -16418,9 +16422,9 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
 
         const templateId = templateName.replace(/[^a-zA-Z0-9]/g, '_');
         const legalOptimizationCheckbox = document.getElementById(`legalOpt_${templateId}`);
-        const legalOptimizationEnabled = typeof legalOptimizationEnabledOverride === 'boolean'
+        const legalOptimizationEnabled = !legalOptimizationCheckbox?.disabled && (typeof legalOptimizationEnabledOverride === 'boolean'
             ? legalOptimizationEnabledOverride
-            : !!legalOptimizationCheckbox && legalOptimizationCheckbox.checked;
+            : !!legalOptimizationCheckbox && legalOptimizationCheckbox.checked);
         console.log('🔧 Test Publish checkbox state:', {
             templateName,
             templateId,

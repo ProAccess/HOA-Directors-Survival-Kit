@@ -306,8 +306,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $coverBack = null;
     try {
         $coverBack = CoverPages::readBack($paletteSections);
-        if ($coverBack && $outputFileExtension !== 'pdf') {
-            throw new RuntimeException('Cover backs currently support PDF publishing only. Choose PDF, or uncheck Include cover back and save Publication Properties to publish another format.');
+        if ($coverBack && !in_array($outputFileExtension, ['pdf', 'html'], true)) {
+            throw new RuntimeException('Cover backs support PDF and HTML publishing only. Choose PDF or HTML, or uncheck Include cover back and save Publication Properties to publish another format.');
         }
     } catch (RuntimeException $error) {
         $response['message'] = $error->getMessage();
@@ -555,12 +555,37 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $weights = [100 => 'Thin', 200 => 'ExtraLight', 300 => 'Light', 400 => 'Regular',
             500 => 'Medium', 600 => 'SemiBold', 700 => 'Bold', 800 => 'ExtraBold', 900 => 'Black'];
         $faces = [];
-        foreach ($doc->getElementsByTagName('text') as $text) {
-            $family = trim($text->getAttribute('font-family'), " \t\n\r\"'");
-            if (!isset($families[$family])) continue;
-            $weight = $text->getAttribute('font-weight') ?: '400';
+        $xpath = new DOMXPath($doc);
+        foreach ($xpath->query('//*[local-name()="text" or local-name()="tspan"]') as $text) {
+            $properties = [];
+            for ($node = $text; $node instanceof DOMElement; $node = $node->parentNode) {
+                $inline = [];
+                foreach (explode(';', $node->getAttribute('style')) as $declaration) {
+                    $parts = explode(':', $declaration, 2);
+                    if (count($parts) === 2) {
+                        $inline[strtolower(trim($parts[0]))] = trim(preg_replace('/\s*!important\s*$/i', '', $parts[1]));
+                    }
+                }
+                foreach (['font-family', 'font-weight', 'font-style'] as $property) {
+                    if (isset($properties[$property])) continue;
+                    $value = $inline[$property] ?? $node->getAttribute($property);
+                    if ($value !== '' && !in_array(strtolower($value), ['inherit', 'unset'], true)) {
+                        $properties[$property] = $value;
+                    }
+                }
+            }
+            $family = null;
+            foreach (explode(',', $properties['font-family'] ?? '') as $candidate) {
+                $candidate = trim($candidate, " \t\n\r\"'");
+                if (isset($families[$candidate])) {
+                    $family = $candidate;
+                    break;
+                }
+            }
+            if ($family === null) continue;
+            $weight = $properties['font-weight'] ?? '400';
             $weight = $weight === 'bold' ? 700 : ($weight === 'normal' ? 400 : (int)$weight);
-            $italic = $text->getAttribute('font-style') === 'italic';
+            $italic = ($properties['font-style'] ?? '') === 'italic';
             $stem = $families[$family];
             $suffix = $weights[$weight] ?? null;
             if ($suffix === null) {
@@ -871,6 +896,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
+    $coverBackHtmlSvg = null;
+    if ($coverBack && $outputFileExtension === 'html') {
+        try {
+            $coverBackHtmlSvg = resolve_cover_svg_for_html($coverBack, dirname($markdown_path_file));
+            if (!$coverBackHtmlSvg) {
+                throw new RuntimeException('The cover-back artwork could not be loaded. Check its linked images and save Publication Properties again.');
+            }
+        } catch (RuntimeException $error) {
+            $response['message'] = $error->getMessage();
+            cover_log('Cover-back HTML failed: ' . $response['message']);
+            echo json_encode($response);
+            exit;
+        }
+    }
+
     $coverOnlyPdf = $outputFileExtension === 'pdf'
         && $coverMeta['enabled'] !== false
         && markdown_body_is_empty($markdownContent);
@@ -879,7 +919,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         && $coverMeta['enabled'] !== false
         && markdown_body_is_empty($markdownContent);
     $coverOnlyHtmlSvg = null;
-    if ($coverOnlyHtml) {
+    if ($coverOnlyHtml || $coverBackHtmlSvg) {
         try {
             $docDir = dirname($markdown_path_file);
             $coverOnlyHtmlSvg = resolve_cover_svg_for_html($coverMeta, $docDir);
@@ -898,7 +938,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $coverPagesFinalPath = null;
     $coverPagesError = null;
-    if ($coverBack) {
+    if ($coverBack && $outputFileExtension === 'pdf') {
         // Render under a unique name so a failed body render/assembly cannot replace the last published PDF.
         $finalStem = pathinfo($originalInputPath, PATHINFO_FILENAME);
         if (!$coverOnlyPdf && str_starts_with($finalStem, 'Customized_')) $finalStem = substr($finalStem, 11);
@@ -2658,9 +2698,10 @@ LUA;
                         $styleTag = "<style>\n" . $cssVars . $cssContent . "\n" . $enhancedTocCss . "\n";
 
                         // Cover CSS (HTML only): full-bleed first page with page break after
-                        $coverCss = "#cover-page { margin: 0; padding: 0; }\n"
-                            . "#cover-page img, #cover-page object { display: block; width: 100%; height: auto; margin: 0; padding: 0; }\n"
-                            . "@media print { #cover-page { page-break-after: always; } body { margin: 0; } }\n";
+                        $coverCss = "#cover-page, #cover-back-page { margin: 0; padding: 0; }\n"
+                            . "#cover-page img, #cover-page object, #cover-back-page img { display: block; width: 100%; height: auto; margin: 0; padding: 0; }\n"
+                            . "@media screen { #cover-page + #cover-back-page { margin-top: 1em; } }\n"
+                            . "@media print { #cover-page, #cover-back-page { page-break-after: always; } body { margin: 0; } }\n";
                         $styleTag .= $coverCss . "</style>";
 
                         // Prepend cover (HTML only)
@@ -2691,6 +2732,9 @@ LUA;
                                         // Remove legacy markdown-included cover image paragraph to avoid duplicate covers in HTML.
                                         $htmlContent = preg_replace('/<p>\s*<img[^>]*(cover-example|cover[_\- ]?example|cover-example-\d+)[^>]*>\s*<\/p>/i', '', $htmlContent, 1);
                                         $coverHtml = '<div id="cover-page"><img src="' . htmlspecialchars($coverSrc, ENT_QUOTES) . '" alt="Cover" /></div>';
+                                        if ($coverBackHtmlSvg) {
+                                            $coverHtml .= '<div id="cover-back-page"><img src="' . htmlspecialchars($coverBackHtmlSvg, ENT_QUOTES) . '" alt="Cover back" /></div>';
+                                        }
                                         // Insert cover immediately after <body>
                                         $htmlContent = preg_replace('/(<body[^>]*>)/i', '$1' . $coverHtml, $htmlContent, 1);
                                         cover_log('HTML cover injected using ' . $coverChoice . ' asset: ' . ($coverChoice === 'svg' ? 'embedded SVG' : $coverSrc));
