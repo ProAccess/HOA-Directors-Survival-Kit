@@ -71,6 +71,7 @@ include_once("./docs_factory/config.php"); // Inlude globals;
             class="img-fluid d-block mx-auto my-3" alt="Website under construction">
         <hr>
         <div id="edu-org-welcome" hidden>
+            <p style="color:#777; font-size: smaller;">Welcome to members of...</p>
             <div class="d-flex align-items-center flex-wrap my-3">
                 <!-- <span class="mr-3">Welcome, members of </span> -->
                 <img id="edu-org-welcome-logo" width="250" style="max-width: 100%; height: auto;" alt="">
@@ -115,7 +116,7 @@ include_once("./docs_factory/config.php"); // Inlude globals;
                 <h5>You are about to create a $30,000-to-$50,000 set of manuals, forms and essential tools <em>customized for your Homeowners Association</em> — completely editable Word documents you can update any time.</h5>
                 <p>A for-profit corporation could easily spend tens of thousands of dollars for operations manuals and management tools of this caliber—and then only after committing hundreds of thousands accumulating the experience and knowledge embodied within them.</p>
                 <p>See for yourself.&nbsp;&nbsp;Enter your association's profile on the convenient profiler form on this web site to create documents customized for your association.</p>
-                <p>For a limited time, AI fees are being covered by a donor, allowing you to create your customized documents at no cost.</p>
+                <p style="color:#53A551; font-style: italic; font-weight: bold;">For a limited time for members, AI fees are being covered by a donor, allowing you to create your customized documents at no cost.</p>
                 <!--            <p align="center"><a class="btn btn-success btn-med" href="pages/profiler_form.php" role="button">Create Profile</a><br><br></p>
 -->
                 <p align="center"> <a class="btn btn-success btn-md" role="button" style="color:white" href="/pages/profiler_form.php">Create Profile</a><br>
@@ -124,7 +125,7 @@ include_once("./docs_factory/config.php"); // Inlude globals;
             </div>
             <div class="text-center col-md-7 col-lg-8">
                 <img src="images/Binder set 1000.jpg" class="img-fluid" alt="Product image">
-                <p class="product-photo-caption">We provide the Microsoft Word documents; you provide the binders, tabs and other materials.</p>
+                <p class="product-photo-caption">We provide the customized Microsoft Word documents; you provide the binders, tabs and other materials. Shown with optional cover art.</p>
             </div>
         </div>
     </div>

@@ -1,121 +1,93 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg id="Elements" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:x="http://ns.adobe.com/Extensibility/1.0/" version="1.1" viewBox="0 0 595.3 841.9">
+<!-- HOA-Kit cover edited 2026-11-11T00:34:51.221Z elements=10 -->
+<!-- HOA-Kit cover edited 2026-11-08T17:36:03.614Z elements=10 --><!-- HOA-Kit cover edited 2026-11-08T00:30:09.250Z elements=10 --><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:x="http://ns.adobe.com/Extensibility/1.0/" id="Elements" version="1.1" viewBox="0 0 595.3 841.9" xml:base="https://proaccess:8890/docs_factory/publications/cover_templates/">
   <!-- Generator: Adobe Illustrator 30.8.2, SVG Export Plug-In . SVG Version: 2.1.4 Build 7)  -->
   <defs>
     <style>
       .st0 {
-        font-size: 77.45px;
+        font-size: 36px;
       }
 
-      .st0, .st1, .st2, .st3, .st4 {
-        isolation: isolate;
+      .st0, .st1, .st2, .st3 {
+        fill: #367322;
       }
 
-      .st0, .st2, .st3 {
-        font-family: CormorantSC-SemiBold, 'Cormorant SC';
+      .st0, .st1, .st4 {
+        font-family:Cormorant SC;
         font-weight: 600;
       }
 
-      .st0, .st4, .st5 {
-        fill: #f5f8f9;
+      .st5 {
+        stroke-width: .5px;
       }
 
-      .st6, .st2, .st3 {
-        fill: #005d9c;
+      .st5, .st6 {
+        fill: none;
+        stroke: #005d9c;
+      }
+
+      .st6 {
+        stroke-width: .5px;
+      }
+
+      .st1 {
+        font-size: 24px;
       }
 
       .st2 {
-        font-size: 27px;
-      }
-
-      .st3 {
-        font-size: 71px;
-      }
-
-      .st4 {
-        font-family: CormorantSC-Medium, 'Cormorant SC';
-        font-size: 21px;
-        font-weight: 500;
+        stroke: #000020;
+        stroke-miterlimit: 10;
       }
 
       .st7 {
-        fill: #3d7322;
+        font-family:Cormorant SC;
+        font-size: 21px;
+        font-weight: 500;
+        letter-spacing: .094em;
+      }
+
+      .st7, .st8, .st4 {
+        fill: #f5f8f9;
+      }
+
+      .st4 {
+        font-size: 77.45px;
+        isolation: isolate;
       }
     </style>
-  </defs>
-  <g id="hoakit-overlays">
-    <image id="Photo" class="st1" width="2400" height="782" data-z="0" transform="translate(0 955.86) scale(.248)" xlink:href="gazebo on lake-2400.jpg"/>
-    <rect id="Base_2-fill-hex-005d9c-stroke-accent-darker" class="st6" y="422.93" width="595.3" height="55" data-cover-fill-painted="1" data-locked="0" data-z="1"/>
-    <rect id="Base_1-accent-darker" class="st7" y="671.9" width="595.3" height="170" data-cover-fill-painted="1" data-locked="0" data-z="2"/>
-    <rect id="Underline-2" class="st5" x="56.553" y="700.8692" width="486.2729" height="4.032" data-locked="0" data-z="3"/>
-    <rect id="Underline-1" class="st5" x="56.5525" y="771.1047" width="486.273" height="4.031" data-locked="0" data-z="4"/>
-    <g id="HOA-operations" class="st1" data-align="left" data-height="25.2" data-letter-spacing="1.974" data-locked="0" data-text="HOMEOWNERS ASSOCIATION OPERATIONS" data-width="540.2203125000001" data-x="53.85300064086914" data-y="783.7160034179688" data-z="5">
-      <text class="st4" transform="translate(53.853 804.716)"><tspan x="0" y="0">H</tspan></text>
-      <text class="st4" transform="translate(71.808 804.716)"><tspan x="0" y="0">O</tspan></text>
-      <text class="st4" transform="translate(89.868 804.716)"><tspan x="0" y="0">M</tspan></text>
-      <text class="st4" transform="translate(109.524 804.716)"><tspan x="0" y="0">E</tspan></text>
-      <text class="st4" transform="translate(122.88 804.716)"><tspan x="0" y="0">O</tspan></text>
-      <text class="st4" transform="translate(140.457 804.716)"><tspan x="0" y="0">W</tspan></text>
-      <text class="st4" transform="translate(161.856 804.716)"><tspan x="0" y="0">N</tspan></text>
-      <text class="st4" transform="translate(179.16 804.716)"><tspan x="0" y="0">E</tspan></text>
-      <text class="st4" transform="translate(192.516 804.716)"><tspan x="0" y="0">R</tspan></text>
-      <text class="st4" transform="translate(208.413 804.716)"><tspan x="0" y="0">S</tspan></text>
-      <text class="st4" transform="translate(227.754 804.716)"><tspan x="0" y="0">A</tspan></text>
-      <text class="st4" transform="translate(244.554 804.716)"><tspan x="0" y="0">S</tspan></text>
-      <text class="st4" transform="translate(257.007 804.716)"><tspan x="0" y="0">S</tspan></text>
-      <text class="st4" transform="translate(269.46 804.716)"><tspan x="0" y="0">O</tspan></text>
-      <text class="st4" transform="translate(287.52 804.716)"><tspan x="0" y="0">C</tspan></text>
-      <text class="st4" transform="translate(303.543 804.716)"><tspan x="0" y="0">I</tspan></text>
-      <text class="st4" transform="translate(312.552 804.716)"><tspan x="0" y="0">A</tspan></text>
-      <text class="st4" transform="translate(327.882 804.716)"><tspan x="0" y="0">T</tspan></text>
-      <text class="st4" transform="translate(343.233 804.716)"><tspan x="0" y="0">I</tspan></text>
-      <text class="st4" transform="translate(352.242 804.716)"><tspan x="0" y="0">O</tspan></text>
-      <text class="st4" transform="translate(370.302 804.716)"><tspan x="0" y="0">N</tspan></text>
-      <text class="st4" transform="translate(394.494 804.716)"><tspan x="0" y="0">O</tspan></text>
-      <text class="st4" transform="translate(412.554 804.716)"><tspan x="0" y="0">P</tspan></text>
-      <text class="st4" transform="translate(425.994 804.716)"><tspan x="0" y="0">E</tspan></text>
-      <text class="st4" transform="translate(439.35 804.716)"><tspan x="0" y="0">R</tspan></text>
-      <text class="st4" transform="translate(455.625 804.716)"><tspan x="0" y="0">A</tspan></text>
-      <text class="st4" transform="translate(470.955 804.716)"><tspan x="0" y="0">T</tspan></text>
-      <text class="st4" transform="translate(486.306 804.716)"><tspan x="0" y="0">I</tspan></text>
-      <text class="st4" transform="translate(495.315 804.716)"><tspan x="0" y="0">O</tspan></text>
-      <text class="st4" transform="translate(513.375 804.716)"><tspan x="0" y="0">N</tspan></text>
-      <text class="st4" transform="translate(530.679 804.716)"><tspan x="0" y="0">S</tspan></text>
-    </g>
-    <g id="Base-lettering" class="st1" data-align="left" data-glyph-scale-x="0.668" data-height="92.94" data-locked="0" data-text="DIRECTOR’S BINDER" data-width="543.9012908044272" data-x="52.46900177001953" data-y="684.5349853515625" data-z="6">
-      <text class="st0" transform="translate(52.4688 761.9854) scale(.668 1)"><tspan x="0" y="0">D</tspan></text>
-      <text class="st0" transform="translate(88.6846 761.9854) scale(.668 1)"><tspan x="0" y="0">I</tspan></text>
-      <text class="st0" transform="translate(106.2236 761.9854) scale(.668 1)"><tspan x="0" y="0">R</tspan></text>
-      <text class="st0" transform="translate(141.8701 761.9854) scale(.668 1)"><tspan x="0" y="0">E</tspan></text>
-      <text class="st0" transform="translate(170.1699 761.9854) scale(.668 1)"><tspan x="0" y="0">C</tspan></text>
-      <text class="st0" transform="translate(204.7812 761.9854) scale(.668 1)"><tspan x="0" y="0">T</tspan></text>
-      <text class="st0" transform="translate(237.0654 761.9854) scale(.668 1)"><tspan x="0" y="0">O</tspan></text>
-      <text class="st0" transform="translate(276.6953 761.9854) scale(.668 1)"><tspan x="0" y="0">R</tspan></text>
-      <text class="st0" transform="translate(309.3408 761.9854) scale(.668 1)"><tspan x="0" y="0">’</tspan></text>
-      <text class="st0" transform="translate(319.0674 761.9854) scale(.668 1)"><tspan x="0" y="0">S</tspan></text>
-      <text class="st0" transform="translate(357.4043 761.9854) scale(.668 1)"><tspan x="0" y="0">B</tspan></text>
-      <text class="st0" transform="translate(387.5146 761.9854) scale(.668 1)"><tspan x="0" y="0">I</tspan></text>
-      <text class="st0" transform="translate(405.0537 761.9854) scale(.668 1)"><tspan x="0" y="0">N</tspan></text>
-      <text class="st0" transform="translate(442.9248 761.9854) scale(.668 1)"><tspan x="0" y="0">D</tspan></text>
-      <text class="st0" transform="translate(479.1406 761.9854) scale(.668 1)"><tspan x="0" y="0">E</tspan></text>
-      <text class="st0" transform="translate(507.4404 761.9854) scale(.668 1)"><tspan x="0" y="0">R</tspan></text>
-    </g>
-    <g id="Subtitle-hex-005d9c" class="st1" data-align="center" data-autofit="1" data-container-height="82" data-container-width="545" data-container-x="31.5" data-container-y="198.19200134277344" data-cover-fill-painted="1" data-cover-template-placeholder="Subtitle" data-font-size="27" data-glyph-scale-x="1.128" data-height="96.34225261636482" data-locked="0" data-text="Subtitle" data-width="500.1346206100624" data-x="50.11835925415592" data-y="195.64220351925337" data-z="7">
-      <text class="st2" transform="translate(241.9541 222.6421) scale(1.128 1)"><tspan x="0" y="0">S</tspan></text>
-      <text class="st2" transform="translate(257.3955 222.6421) scale(1.128 1)"><tspan x="0" y="0">u</tspan></text>
-      <text class="st2" transform="translate(274.7861 222.6421) scale(1.128 1)"><tspan x="0" y="0">b</tspan></text>
-      <text class="st2" transform="translate(290.501 222.6421) scale(1.128 1)"><tspan x="0" y="0">t</tspan></text>
-      <text class="st2" transform="translate(305.7295 222.6421) scale(1.128 1)"><tspan x="0" y="0">i</tspan></text>
-      <text class="st2" transform="translate(314.8662 222.6421) scale(1.128 1)"><tspan x="0" y="0">t</tspan></text>
-      <text class="st2" transform="translate(330.0942 222.6421) scale(1.128 1)"><tspan x="0" y="0">l</tspan></text>
-      <text class="st2" transform="translate(344.2866 222.6421) scale(1.128 1)"><tspan x="0" y="0">e</tspan></text>
-    </g>
-    <g id="Title-hex-005d9c" class="st1" data-align="center" data-autofit="1" data-container-height="83.27100372314453" data-container-width="550" data-container-x="25" data-container-y="126.00700378417969" data-cover-fill-painted="1" data-cover-template-placeholder="Title" data-font-size="71" data-height="102.35201263427734" data-locked="0" data-text="Title" data-width="550" data-x="21.051367051327674" data-y="98.44107443206767" data-z="8">
-      <text class="st3" transform="translate(213.159 169.441)"><tspan x="0" y="0">T</tspan></text>
-      <text class="st3" transform="translate(256.114 169.441)"><tspan x="0" y="0">i</tspan></text>
-      <text class="st3" transform="translate(277.414 169.441)"><tspan x="0" y="0">t</tspan></text>
-      <text class="st3" transform="translate(312.914 169.441)"><tspan x="0" y="0">l</tspan></text>
-      <text class="st3" transform="translate(346 169.441)"><tspan x="0" y="0">e</tspan></text>
-    </g>
-  </g>
-</svg>
+  <style id="hoakit-font-fallbacks">
+    @font-face { font-family:GaramondFallback; src: local('Garamond'), local('Apple Garamond'), local('EB Garamond'), local('Garamond Premr Pro'), local('GARA'), local('EBGaramond-Regular'), local('Times New Roman'), local('Georgia'); }
+    @font-face { font-family:Open Sans; src: local('Open Sans'), local('Open Sans'), local('Arial'), local('Helvetica'); }
+    @font-face { font-family:ArialFallback; src: local('Arial'), local('Helvetica'); }
+    @font-face { font-family:HelveticaFallback; src: local('Helvetica'), local('Arial'); }
+    @font-face { font-family:TimesFallback; src: local('Times New Roman'), local('Times'), local('Georgia'); }
+    @font-face { font-family:GeorgiaFallback; src: local('Georgia'), local('Times New Roman'), local('Times'); }
+    @font-face { font-family:CourierFallback; src: local('Courier New'), local('Courier'), local('Menlo'), local('Monaco'), local('Consolas'), local('Liberation Mono'); }
+    @font-face { font-family:VerdanaFallback; src: local('Verdana'), local('Arial'), local('Helvetica'); }
+
+    text[font-family*="Garamond"], tspan[font-family*="Garamond"] {
+        font-family:Garamond, GaramondFallback, Apple Garamond, EB Garamond, Times New Roman, Georgia, serif;
+    }
+    text[font-family*="Open Sans"], tspan[font-family*="Open Sans"] {
+        font-family:Open Sans;
+    }
+    text[font-family*="Arial"], tspan[font-family*="Arial"] {
+        font-family:Arial, ArialFallback, Helvetica, sans-serif;
+    }
+    text[font-family*="Helvetica"], tspan[font-family*="Helvetica"] {
+        font-family:Helvetica, HelveticaFallback, Arial, sans-serif;
+    }
+    text[font-family*="Times New Roman"], tspan[font-family*="Times New Roman"] {
+        font-family:Times New Roman, TimesFallback, Georgia, serif;
+    }
+    text[font-family*="Georgia"], tspan[font-family*="Georgia"] {
+        font-family:Georgia, GeorgiaFallback, Times New Roman, Times, serif;
+    }
+    text[font-family*="Courier"], tspan[font-family*="Courier"] {
+        font-family:Courier New, CourierFallback, Courier, Menlo, Monaco, Consolas, monospace;
+    }
+    text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
+        font-family:Verdana, VerdanaFallback, Arial, Helvetica, sans-serif;
+    }
+    </style></defs>
+  
+<g id="hoakit-overlays"><defs/><image id="Photo" data-z="0" href="https://proaccess:8890/docs_factory/publications/cover_templates/gazebo%20on%20lake-2400.jpg" xlink:href="https://proaccess:8890/docs_factory/publications/cover_templates/gazebo%20on%20lake-2400.jpg" x="0" y="477.92999267578125" width="595.2000122070312" height="193.93603515625" opacity="1" preserveAspectRatio="xMidYMid meet"/><rect id="Base_2-fill-hex-005d9c-stroke-accent-darker" data-z="1" data-locked="0" x="0" y="422.92999267578125" width="595.2999877929688" height="55" fill="#005d9c" fill-opacity="1" data-cover-fill-painted="1" style="fill: rgb(0, 93, 156);"/><rect id="Base_1-accent-darker" data-z="2" data-locked="0" x="0" y="671.9000244140625" width="595.2999877929688" height="170" fill="#3d7322" fill-opacity="1" data-cover-fill-painted="1" style="fill: rgb(61, 115, 34);"/><rect id="Underline-2" data-z="3" data-locked="0" x="56.552978515625" y="700.8692016601562" width="486.27294921875" height="4.03204345703125" fill="#f5f8f9" fill-opacity="1"/><rect id="Underline-1" data-z="4" data-locked="0" x="56.552520751953125" y="771.1046752929688" width="486.2730407714844" height="4.031005859375" fill="#f5f8f9" fill-opacity="1"/><text id="HOA-operations" data-z="5" data-locked="0" data-x="53.85300064086914" data-y="783.7160034179688" data-width="540.2203125000001" data-height="25.2" data-align="left" fill="#f5f8f9" stroke="none" stroke-width="0" fill-opacity="1" font-size="21" font-weight="500" font-style="normal" font-family="Cormorant SC" text-anchor="start" data-letter-spacing="1.974" letter-spacing="1.974" data-text="HOMEOWNERS ASSOCIATION OPERATIONS"><tspan x="53.853" letter-spacing="0" y="804.7160034179688" text-anchor="start">H</tspan><tspan x="71.808" letter-spacing="0" y="804.7160034179688" text-anchor="start">O</tspan><tspan x="89.868" letter-spacing="0" y="804.7160034179688" text-anchor="start">M</tspan><tspan x="109.524" letter-spacing="0" y="804.7160034179688" text-anchor="start">E</tspan><tspan x="122.88" letter-spacing="0" y="804.7160034179688" text-anchor="start">O</tspan><tspan x="140.457" letter-spacing="0" y="804.7160034179688" text-anchor="start">W</tspan><tspan x="161.856" letter-spacing="0" y="804.7160034179688" text-anchor="start">N</tspan><tspan x="179.16" letter-spacing="0" y="804.7160034179688" text-anchor="start">E</tspan><tspan x="192.516" letter-spacing="0" y="804.7160034179688" text-anchor="start">R</tspan><tspan x="208.413" letter-spacing="0" y="804.7160034179688" text-anchor="start">S</tspan><tspan x="227.754" letter-spacing="0" y="804.7160034179688" text-anchor="start">A</tspan><tspan x="244.554" letter-spacing="0" y="804.7160034179688" text-anchor="start">S</tspan><tspan x="257.007" letter-spacing="0" y="804.7160034179688" text-anchor="start">S</tspan><tspan x="269.46" letter-spacing="0" y="804.7160034179688" text-anchor="start">O</tspan><tspan x="287.52" letter-spacing="0" y="804.7160034179688" text-anchor="start">C</tspan><tspan x="303.543" letter-spacing="0" y="804.7160034179688" text-anchor="start">I</tspan><tspan x="312.552" letter-spacing="0" y="804.7160034179688" text-anchor="start">A</tspan><tspan x="327.882" letter-spacing="0" y="804.7160034179688" text-anchor="start">T</tspan><tspan x="343.233" letter-spacing="0" y="804.7160034179688" text-anchor="start">I</tspan><tspan x="352.242" letter-spacing="0" y="804.7160034179688" text-anchor="start">O</tspan><tspan x="370.302" letter-spacing="0" y="804.7160034179688" text-anchor="start">N</tspan><tspan x="394.494" letter-spacing="0" y="804.7160034179688" text-anchor="start">O</tspan><tspan x="412.554" letter-spacing="0" y="804.7160034179688" text-anchor="start">P</tspan><tspan x="425.994" letter-spacing="0" y="804.7160034179688" text-anchor="start">E</tspan><tspan x="439.35" letter-spacing="0" y="804.7160034179688" text-anchor="start">R</tspan><tspan x="455.625" letter-spacing="0" y="804.7160034179688" text-anchor="start">A</tspan><tspan x="470.955" letter-spacing="0" y="804.7160034179688" text-anchor="start">T</tspan><tspan x="486.306" letter-spacing="0" y="804.7160034179688" text-anchor="start">I</tspan><tspan x="495.315" letter-spacing="0" y="804.7160034179688" text-anchor="start">O</tspan><tspan x="513.375" letter-spacing="0" y="804.7160034179688" text-anchor="start">N</tspan><tspan x="530.679" letter-spacing="0" y="804.7160034179688" text-anchor="start">S</tspan></text><text id="Base-lettering" data-z="6" data-locked="0" data-x="52.46900177001953" data-y="684.5349853515625" data-width="543.9012908044272" data-height="92.94" data-align="left" fill="#f5f8f9" stroke="none" stroke-width="0" fill-opacity="1" font-size="77.45" font-weight="600" font-style="normal" font-family="Cormorant SC" text-anchor="start" data-glyph-scale-x="0.668" transform="translate(52.46900177001953 0) scale(0.668 1) translate(-52.46900177001953 0)" data-text="DIRECTOR’S BINDER"><tspan x="52.469" letter-spacing="0" y="761.9849853515625" text-anchor="start">D</tspan><tspan x="106.684" letter-spacing="0" y="761.9849853515625" text-anchor="start">I</tspan><tspan x="132.94" letter-spacing="0" y="761.9849853515625" text-anchor="start">R</tspan><tspan x="186.303" letter-spacing="0" y="761.9849853515625" text-anchor="start">E</tspan><tspan x="228.668" letter-spacing="0" y="761.9849853515625" text-anchor="start">C</tspan><tspan x="280.482" letter-spacing="0" y="761.9849853515625" text-anchor="start">T</tspan><tspan x="328.811" letter-spacing="0" y="761.9849853515625" text-anchor="start">O</tspan><tspan x="388.137" letter-spacing="0" y="761.9849853515625" text-anchor="start">R</tspan><tspan x="437.008" letter-spacing="0" y="761.9849853515625" text-anchor="start">’</tspan><tspan x="451.569" letter-spacing="0" y="761.9849853515625" text-anchor="start">S</tspan><tspan x="508.959" letter-spacing="0" y="761.9849853515625" text-anchor="start">B</tspan><tspan x="554.035" letter-spacing="0" y="761.9849853515625" text-anchor="start">I</tspan><tspan x="580.291" letter-spacing="0" y="761.9849853515625" text-anchor="start">N</tspan><tspan x="636.984" letter-spacing="0" y="761.9849853515625" text-anchor="start">D</tspan><tspan x="691.199" letter-spacing="0" y="761.9849853515625" text-anchor="start">E</tspan><tspan x="733.564" letter-spacing="0" y="761.9849853515625" text-anchor="start">R</tspan></text><text id="Subtitle-hex-005d9c" data-z="7" data-locked="0" data-x="50.11835925415592" data-y="195.64220351925337" data-width="500.1346206100624" data-height="96.34225261636482" data-align="center" fill="#005d9c" stroke="none" stroke-width="0" fill-opacity="1" font-size="26" font-weight="600" font-style="normal" font-family="Cormorant SC" text-anchor="middle" data-autofit="1" data-font-size="26" data-leading="26" data-glyph-scale-x="1.128" transform="translate(300.18566955918715 0) scale(1.128 1) translate(-300.18566955918715 0)" data-text="Subtitle" data-cover-template-placeholder="Subtitle" data-container-x="31.5" data-container-y="198.19200134277344" data-container-width="545" data-container-height="82" data-cover-fill-painted="1" style="fill: rgb(0, 93, 156);"><tspan x="250.474" letter-spacing="0" y="221.64220351925337" text-anchor="start" data-cover-fill-painted="1" fill="#005d9c" style="fill: rgb(0, 93, 156);">S</tspan><tspan x="263.656" letter-spacing="0" y="221.64220351925337" text-anchor="start" data-cover-fill-painted="1" fill="#005d9c" style="fill: rgb(0, 93, 156);">u</tspan><tspan x="278.502" letter-spacing="0" y="221.64220351925337" text-anchor="start" data-cover-fill-painted="1" fill="#005d9c" style="fill: rgb(0, 93, 156);">b</tspan><tspan x="291.918" letter-spacing="0" y="221.64220351925337" text-anchor="start" data-cover-fill-painted="1" fill="#005d9c" style="fill: rgb(0, 93, 156);">t</tspan><tspan x="304.918" letter-spacing="0" y="221.64220351925337" text-anchor="start" data-cover-fill-painted="1" fill="#005d9c" style="fill: rgb(0, 93, 156);">i</tspan><tspan x="312.718" letter-spacing="0" y="221.64220351925337" text-anchor="start" data-cover-fill-painted="1" fill="#005d9c" style="fill: rgb(0, 93, 156);">t</tspan><tspan x="325.718" letter-spacing="0" y="221.64220351925337" text-anchor="start" data-cover-fill-painted="1" fill="#005d9c" style="fill: rgb(0, 93, 156);">l</tspan><tspan x="337.834" letter-spacing="0" y="221.64220351925337" text-anchor="start" data-cover-fill-painted="1" fill="#005d9c" style="fill: rgb(0, 93, 156);">e</tspan></text><text id="Title-hex-005d9c" data-z="8" data-locked="0" data-x="21.051367051327674" data-y="98.44107443206767" data-width="550" data-height="102.35201263427734" data-align="center" fill="#005d9c" stroke="none" stroke-width="0" fill-opacity="1" font-size="54" font-weight="600" font-style="normal" font-family="Cormorant SC" text-anchor="middle" data-autofit="1" data-font-size="54" data-leading="54" data-text="Title" data-cover-template-placeholder="Title" data-container-x="25" data-container-y="126.00700378417969" data-container-width="550" data-container-height="83.27100372314453" data-cover-fill-painted="1" style="fill: rgb(0, 93, 156);"><tspan x="233.006" letter-spacing="0" y="152.44107443206767" text-anchor="start" data-cover-fill-painted="1" fill="#005d9c" style="fill: rgb(0, 93, 156);">T</tspan><tspan x="265.676" letter-spacing="0" y="152.44107443206767" text-anchor="start" data-cover-fill-painted="1" fill="#005d9c" style="fill: rgb(0, 93, 156);">i</tspan><tspan x="281.876" letter-spacing="0" y="152.44107443206767" text-anchor="start" data-cover-fill-painted="1" fill="#005d9c" style="fill: rgb(0, 93, 156);">t</tspan><tspan x="308.876" letter-spacing="0" y="152.44107443206767" text-anchor="start" data-cover-fill-painted="1" fill="#005d9c" style="fill: rgb(0, 93, 156);">l</tspan><tspan x="334.04" letter-spacing="0" y="152.44107443206767" text-anchor="start" data-cover-fill-painted="1" fill="#005d9c" style="fill: rgb(0, 93, 156);">e</tspan></text></g></svg>

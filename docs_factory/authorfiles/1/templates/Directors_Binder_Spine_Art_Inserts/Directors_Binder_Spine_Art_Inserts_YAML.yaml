@@ -1082,6 +1082,7 @@ cover_back_enabled: true
 available_formats:
   - pdf
 customized: true
+allow_ai_enhancement: false
 cover:
   template: Binder%20spine%20front.svg
   template_source: author
@@ -1091,9 +1092,8 @@ cover:
   export_quality: 0.9
   output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Spine_Art_Inserts/cover/Binder%20spine%20front.svg
   author_omit_byline_permission: false
-  output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Spine_Art_Inserts/cover/Binder%20spine%20front.jpg
   output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Spine_Art_Inserts/cover/Binder%20spine%20front.png
+  output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Spine_Art_Inserts/cover/Binder%20spine%20front.jpg
 cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Spine_Art_Inserts/cover/Binder%20spine%20front.svg
-allow_ai_enhancement: false
 
 ---
