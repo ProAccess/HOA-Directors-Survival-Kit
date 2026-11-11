@@ -1,5 +1,8 @@
 <?php
 
+require_once dirname(__DIR__) . '/utilities/publication_retirement.php';
+$path_authorfiles = dirname(__DIR__) . '/authorfiles';
+
 // Exercise the actual composition block that writes the Cover Builder's downloadable PDF.
 $source = file_get_contents(dirname(__DIR__) . '/utilities/compose_cover.php');
 $start = strpos($source, '// Generate PDF from vector artwork before considering raster fallback.');
@@ -8,6 +11,12 @@ if ($start === false || $end === false) {
     throw new RuntimeException('Cannot locate cover PDF generation block');
 }
 $generatePdf = substr($source, $start, $end - $start);
+$rewriteStart = strpos($source, 'function rewrite_saved_svg_background_href(');
+$rewriteEnd = strpos($source, '// Helper: wrap text to width', $rewriteStart);
+if ($rewriteStart === false || $rewriteEnd === false) throw new RuntimeException('Cannot locate photo URL writer.');
+eval(substr($source, $rewriteStart, $rewriteEnd - $rewriteStart));
+$url_base = 'https://test.invalid/docs_factory/';
+$utilities_segment = 'utilities/';
 
 function find_ghostscript()
 {
@@ -81,14 +90,21 @@ try {
     $outputName = 'portable.png';
     $photoServedUrl = 'https://original-author.invalid/photo.png';
     $photoRelativePath = $photoLocalPath = $bgPhotoPathOrUrl = null;
-    $mergedSvg = '<svg xmlns="http://www.w3.org/2000/svg"><image href="https://original-author.invalid/photo.png"/></svg>';
+    $mergedSvg = '<svg xmlns="http://www.w3.org/2000/svg"><image id="photo-1" x="59.1421" y="-36.6087"'
+        . ' width="553.392" height="829.44" preserveAspectRatio="xMidYMid meet" href="https://original-author.invalid/photo.png"/></svg>';
     $mergedSvgForRaster = str_replace($photoServedUrl,
         'data:image/png;base64,' . base64_encode(file_get_contents($dir . '/photo.png')), $mergedSvg);
     eval($persistSvg);
     $portable = file_get_contents($dir . '/portable.svg');
     checkCoverPdf(str_contains($portable, 'data:image/png;base64,') && !str_contains($portable, 'original-author.invalid'),
         'portable SVG stores embedded artwork rather than original author URLs');
+    $portableDoc = new DOMDocument();
+    $portableDoc->loadXML($portable);
+    checkCoverPdf($portableDoc->getElementsByTagName('image')->item(0)->getAttribute('x') === '59.1421' &&
+        $portableDoc->getElementsByTagName('image')->item(0)->getAttribute('preserveAspectRatio') === 'xMidYMid meet',
+        'persisted portable cover preserves the photo offset and fitting mode');
     $mergedSvgForRaster = $mergedSvg;
+    $photoServedUrl = 'data:image/png;base64,' . base64_encode(file_get_contents($dir . '/photo.png'));
     $portableFailure = false;
     try {
         eval($persistSvg);
@@ -99,13 +115,34 @@ try {
     checkCoverPdf(file_get_contents($dir . '/portable.svg') === $portable,
         'invalid portable artwork cannot replace the last valid SVG');
 
+    $mergedSvg = '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="612" height="792" viewBox="0 0 612 792">'
+        . '<defs><clipPath id="frame"><path d="M0 792L612 0V792Z"/></clipPath></defs>'
+        . '<rect width="612" height="792" fill="white"/><g clip-path="url(#frame)">'
+        . '<image id="photo-1" x="59.1421" y="-36.6087" width="553.392" height="829.44"'
+        . ' preserveAspectRatio="xMidYMid meet" href="data:image/png;base64,'
+        . base64_encode(file_get_contents($dir . '/photo.png')) . '"/></g></svg>';
+    $mergedSvgForRaster = $mergedSvg;
+    file_put_contents($dir . '/cover.svg', $mergedSvg);
+    runCoverPdfCommand([$rsvgBin, '-f', 'png', '-o', $dir . '/cover.png', $dir . '/cover.svg']);
+    $before = new Imagick($dir . '/cover.png');
+    foreach ([false, true] as $portableMode) {
+        $payload['portable_svg'] = $portableMode;
+        eval($persistSvg);
+        runCoverPdfCommand([$rsvgBin, '-f', 'png', '-o', $dir . '/photo-check.png', $dir . '/portable.svg']);
+        $after = new Imagick($dir . '/photo-check.png');
+        checkCoverPdf($before->getImageSignature() === $after->getImageSignature(),
+            ($portableMode ? 'Portable' : 'Front') . ' saved SVG renders pixel-identically to the original photo layout');
+        $after->clear();
+    }
+    $before->clear();
+
     $pdfSourceForVector = null;
     $pdfPath = $pdfUrl = null;
     eval($generatePdf);
     checkCoverPdf(is_file($pdfPath), 'raster-only covers still generate a downloadable PDF');
     checkCoverPdf(trim(runCoverPdfCommand(['pdftotext', $pdfPath, '-']), " \t\r\n\f") === '', 'raster fallback replaces previous vector PDF');
 } finally {
-    foreach (['photo.png', 'cover.svg', 'cover.png', 'cover.jpg', 'cover.pdf', 'portable.svg'] as $name) {
+    foreach (['photo.png', 'cover.svg', 'cover.png', 'cover.jpg', 'cover.pdf', 'portable.svg', 'photo-check.png'] as $name) {
         if (is_file($dir . '/' . $name)) unlink($dir . '/' . $name);
     }
     rmdir($dir);

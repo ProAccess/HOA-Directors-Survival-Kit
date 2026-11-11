@@ -745,6 +745,62 @@ async function testTemplateSaveDestinations() {
     }
     console.log('PASS actual front/back template save success and failure paths preserve document save status');
 }
+async function testSvgPersistenceDestinations() {
+    for (const savedDocument of [false, true]) {
+        const editor = new Editor();
+        const save = { dataset: {}, title: 'Save' };
+        const template = { dataset: {}, title: 'Save as Template' };
+        editor.root = {};
+        editor.element = name => name === 'coverSaveDesignButton' ? save : template;
+        editor.currentTemplate = 'author/cover-example-1.svg';
+        editor.state.background = { svgDoc: {}, dataUrl: 'artwork' };
+        editor.state.elements = [{ id: 'Title', type: 'text', text: 'Publication title' }];
+        editor.actions = { coverElementsForTemplate: elements => elements };
+        if (savedDocument) {
+            editor.state.savedSvgUrl = 'cover/document.svg';
+            editor.state.savedSvgPath = '/publication/cover/document.svg';
+        }
+        const originalUrl = editor.state.savedSvgUrl;
+        const originalPath = editor.state.savedSvgPath;
+        const scope = vm.createContext({
+            publicationCoverEditor: editor, publicationCoverBackEditor: {},
+            fullYamlObjectForModal: {}, window: {}, console,
+            sanitizeMergedSvgString: svg => svg,
+            coverFileNameFromUrl: () => 'cover-example-1.svg',
+            getLastPublicationSelection: () => ({ publicationName: 'Fixture' }),
+            getCoverRuntimeContext: () => ({ assnId: '1' }),
+            COVER_SAVE_SVG_API: '/save',
+            fetch: async () => ({ ok: true, text: async () => JSON.stringify({
+                success: true, url: 'author/cover-example-1.svg', path: '/author/cover-example-1.svg'
+            }) })
+        });
+        vm.runInContext(`async ${publishFunction('persistCoverSvgIfNeeded')}`, scope);
+        vm.runInContext(publishFunction('updateCoverSaveButton'), scope);
+        scope.updateCoverSaveButton(editor);
+        const disabledBefore = save.disabled;
+        const baselineBefore = editor.savedDesigns.document;
+        const result = await scope.persistCoverSvgIfNeeded('<svg><g id="hoakit-overlays"/></svg>',
+            editor.currentTemplate, 'cover-example-1.svg', { saveMode: 'template', forceOverwrite: true });
+        assert.ok(result?.url, 'template persistence succeeds');
+        editor.markDesignSaved('template');
+        scope.updateCoverSaveButton(editor);
+        assert.equal(editor.state.savedSvgUrl, originalUrl, 'template persistence preserves document SVG URL');
+        assert.equal(editor.state.savedSvgPath, originalPath, 'template persistence preserves document SVG path');
+        assert.equal(editor.savedDesigns.document, baselineBefore, 'template persistence does not establish a document baseline');
+        assert.equal(save.disabled, disabledBefore, 'template persistence leaves publication Save availability unchanged');
+        assert.equal(template.disabled, true, 'template destination alone is marked saved');
+        if (!savedDocument) assert.equal(save.disabled, false, 'newly loaded cover remains available to save to publication');
+        await scope.persistCoverSvgIfNeeded('<svg><g id="hoakit-overlays"/></svg>',
+            editor.currentTemplate, 'cover-example-1.svg', { saveMode: 'document', forceOverwrite: true });
+        assert.equal(editor.state.savedSvgUrl, 'author/cover-example-1.svg', 'document persistence still records its SVG URL');
+        assert.equal(editor.state.savedSvgPath, '/author/cover-example-1.svg', 'document persistence still records its SVG path');
+    }
+    console.log('PASS real SVG persistence keeps template and document save state independent');
+}
+testSvgPersistenceDestinations().catch(error => {
+    console.error(error);
+    process.exitCode = 1;
+});
 testTemplateSaveDestinations().catch(error => {
     console.error(error);
     process.exitCode = 1;

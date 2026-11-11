@@ -129,26 +129,24 @@ special_author_overrides:
     garbage: 18
     gas: 9
     telecom: 3
-cover:
-  template: cover-example-1.svg
-  template_source: author
-  photo_href: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/meadow.jpg
-  photo_path: templates/Directors_Handbook/images-md/meadow.jpg
-  export_format: jpeg-high
-  export_quality: 0.9
-  author_omit_byline_permission: true
-  photo_local_path: docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/meadow.jpg
-  photo_id: photo-1
-  byline: George Markle, Author, HOA Directors Survival Kit
-  output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.jpg
-  output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.pdf
-  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.svg
-  output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.png
-  output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.jpg
-cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.svg
 customized: true
 available_formats:
   - docx
   - pdf
+cover:
+  template: cover-example-1.svg
+  template_source: author
+  output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.png
+  output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.jpg
+  output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.pdf
+  export_format: jpeg-high
+  export_quality: 0.9
+  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.svg
+  author_omit_byline_permission: true
+  photo_path: templates/Directors_Handbook/images-md/Z
+  photo_id: photo-1
+  output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.jpg
+cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.svg
+allow_ai_enhancement: true
 
 ---

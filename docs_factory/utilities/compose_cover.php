@@ -191,16 +191,6 @@ if ($mergedSvg) {
         $mergedSvgForRaster = (string) $mergedSvg;
     }
 
-    // Enforce right-aligned fill for primary cover photo in raster path.
-    $tmpRaster = preg_replace('/(<image[^>]*id="photo-1"[^>]*preserveAspectRatio=")([^"]*)(")/i', '$1xMaxYMid slice$3', $mergedSvgForRaster, 1);
-    if (is_string($tmpRaster) && $tmpRaster !== '') {
-        $mergedSvgForRaster = $tmpRaster;
-    }
-    $tmpRaster = preg_replace('/(<image[^>]*id="photo-1"[^>]*\sx=")([^"]*)(")/i', '${1}0${3}', $mergedSvgForRaster, 1);
-    if (is_string($tmpRaster) && $tmpRaster !== '') {
-        $mergedSvgForRaster = $tmpRaster;
-    }
-
     if (trim($mergedSvgForRaster) === '') {
         throw new Exception('Merged SVG raster content is empty after localization');
     }
@@ -577,20 +567,11 @@ function localize_svg_image_hrefs($svgString, callable $resolver)
     $images = $xpath->query('//svg:image');
 
     foreach ($images as $img) {
-        $imgId = (string)$img->getAttribute('id');
         $href = $img->getAttribute('href');
         if (!$href) {
             $href = $img->getAttribute('xlink:href');
         }
         if (!$href) continue;
-
-        // Keep the main cover photo anchored to the right and scaled to fill.
-        if (in_array($imgId, ['photo-1', 'photo_1', 'photo_x5F_1', 'photo_x5f_1', 'photo'], true)) {
-            $img->setAttribute('preserveAspectRatio', 'xMaxYMid slice');
-            if ($img->hasAttribute('x')) {
-                $img->setAttribute('x', '0');
-            }
-        }
 
         $localPath = $resolver($href);
         if (!$localPath) continue;
@@ -678,13 +659,6 @@ function rewrite_saved_svg_background_href($svgString, $replacementHref, $matchH
         if ($shouldReplace) {
             $img->setAttribute('href', $replacementHref);
             $img->setAttribute('xlink:href', $replacementHref);
-            // Keep the main cover photo anchored to the right and scaled to fill.
-            if (in_array((string)$img->getAttribute('id'), $idTargets, true)) {
-                $img->setAttribute('preserveAspectRatio', 'xMaxYMid slice');
-                if ($img->hasAttribute('x')) {
-                    $img->setAttribute('x', '0');
-                }
-            }
             $updated++;
         }
     }
@@ -1416,9 +1390,6 @@ try {
         $svgPathCandidate = rtrim($svgDir, '/\\') . '/' . $svgName;
         $portableSvg = !empty($payload['portable_svg']);
         $finalSvg = $portableSvg ? $mergedSvgForRaster : $mergedSvg;
-        // Enforce right-aligned fill for primary cover photo in saved SVG path.
-        $finalSvg = preg_replace('/(<image[^>]*id="photo-1"[^>]*preserveAspectRatio=")([^"]*)(")/i', '$1xMaxYMid slice$3', $finalSvg, 1);
-        $finalSvg = preg_replace('/(<image[^>]*id="photo-1"[^>]*\sx=")([^"]*)(")/i', '${1}0${3}', $finalSvg, 1);
         // Normalize background href in saved SVG to a stable served URL.
         // Relative paths break when SVG is loaded through file_functions.php (proxy URL base).
         $replacementHrefForSearch = $photoRelativePath ?: $photoLocalPath ?: $bgPhotoPathOrUrl;

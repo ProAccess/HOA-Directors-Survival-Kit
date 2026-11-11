@@ -14299,9 +14299,10 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 });
                 throw new Error((data && data.error) || `HTTP ${resp.status}`);
             }
-            // Update state so subsequent operations reference the saved SVG
-            publicationCoverEditor.state.savedSvgUrl = data.url;
-            publicationCoverEditor.state.savedSvgPath = data.path;
+            if (saveMode === 'document') {
+                publicationCoverEditor.state.savedSvgUrl = data.url;
+                publicationCoverEditor.state.savedSvgPath = data.path;
+            }
             return {
                 url: data.url,
                 path: data.path
