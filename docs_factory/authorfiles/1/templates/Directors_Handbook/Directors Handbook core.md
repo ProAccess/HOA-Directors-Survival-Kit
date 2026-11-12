@@ -1,4 +1,4 @@
-#{requireOnce("calculated_values.md")}
+{requireOnce("calculated_values.md")}
 
 # Welcome to our Board of Directors
 
@@ -32,11 +32,10 @@ At every Board meeting we take up the maintenance decisions in front of us — p
 
 ### Managing our living environment
 
+![Neighborhood events provide numerous benefits!](images-md/neighborhood-picnic.png){position=float-right width=50% close_frame=true}
 At the same meetings, we also tend to the everyday quality of life here: rules, architectural standards, and community events.
 
 We adopt and enforce rules to protect each member's interest in the quiet enjoyment of their property. Mutual respect for those rights is what keeps the community pleasant to live in, and a pleasant community is a meaningful part of what people pay for when they buy here.
-
-![Neighborhood events provide numerous benefits!](images-md/neighborhood-picnic.png){position=float-right width=50%}
 Architectural standards protect us from exterior changes that could erode property values. Our {arc_name} reviews homeowner improvement applications and grants routine approvals. The Board steps in only on appeals — granting a variance, denying one, or amending the standards themselves when the rules no longer fit the community they were written for.
 
 Community events — summer picnics, holiday gatherings, the small celebration after the Annual Meeting — pay real dividends. Homeowners who know their neighbors invest more in the community, generate fewer conflicts, and cooperate more readily when conflicts do arise. These gatherings are also a good oportunity to spot promising talent for drafting onto future boards and committees.
@@ -53,7 +52,7 @@ As a director you operate in a layered environment — business, legal, politica
 
 ## The business environment
 
-![Stepping into the role of 'Director' means a whole new way of decision-making.](images-md/crossing-fiduciary-bridge.jpg){width=50% position=float-left adjust_frame_ht=-2}
+![Stepping into the role of 'Director' means a whole new way of decision-making.](images-md/crossing-fiduciary-bridge.jpg){width=50% position=float-left adjust_frame_ht=-2 close_frame=true}
 Few new HOA directors arrive with formal business-management experience, and that's fine — but it does create a common trap. The natural instinct is to manage Association business the way one manages personal affairs: informally, by instinct, and in whatever order things come up. However, the complexity of the issues and the fiduciary duties attached to them call for a more disciplined approach.
 
 We have obligations imposed upon us by {state} law and our governing documents and must follow generally accepted standards and practices in our industry. Professionals in every field — doctors, accountants, engineers, public officials — stay current on such standards in their respective fields through journals, newsletters, and conferences. As HOA directors we do so primarily through {ifThen(valueExists(edu_org), edu_org, "HOA industry")} publications and events.
@@ -78,7 +77,7 @@ Strap in!
 
 ### We're a hybrid of both a *Government* and a *Corporation*{#hybrid keep_with_next=4}
 
-![We are a hybrid of a corporation and a government.](images-md/Law book collection.png){width=45%  position=float-right cap_text_style=italic adjust_frame_ht=-2}
+![We are a hybrid of a corporation and a government.](images-md/Law book collection.png){width=45%  position=float-right cap_text_style=italic close_frame=true adjust_frame_ht=-2}
 This hybrid character — part corporation, part mini-government — creates a genuinely complex legal environment. It is one of the strongest reasons every association should have an ongoing relationship with an attorney who specializes in common interest law.
 
 {adaptiveTopic("corp_structure/quasi_government")}
@@ -101,7 +100,7 @@ A fiduciary also owes a duty of *due diligence*. That means we cannot run the As
 
 ![](images-md/due-diligence.jpg){width=90% position=center cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain adjust_frame_ht=-2}
 
-#### We are obligated to inform ourselves of our governing documents and applicable law
+#### We must abide by our governing documents and applicable law
 
 Failing to meet our obligations can cause real trouble. Lawsuits against homeowners associations are not unusual, and they are markedly more common against associations that are poorly run or inattentive. We do carry D&O (directors' and officers') liability insurance, but a suit can still raise premiums and consume time, energy, and money in ways the policy won't reimburse — and there are exclusions.
 
@@ -355,8 +354,7 @@ Every director should know that this body of management assets exists — writte
 
 ## Why this handbook matters
 
-![](images-md/Kit case 750 transparent.png){width=40% position=float-right cap_text_style=italic}
-
+![Treat this handbook and its companion documents as your homeowners association *Directors' Survival Kit*.](images-md/Kit case 750 transparent.png){width=40% position=float-right cap_text_style=italic}
 Every successful organization runs on documented policies, guidelines, rules, and procedures. Without them comes confusion, then decline, then failure. Treat this handbook and its companion documents as your homeowners association *Directors' Survival Kit*.
 
 Running a community association draws on more disciplines than most directors expect — project management, accounting, construction, horticulture, pest control, government, and law — and a wide range of skills: planning, problem-solving, facilitating, organizing, delegating, motivating, diplomacy, human resources, and negotiating, among others. This handbook is not, and cannot be, a comprehensive *everything-you-need-to-know* source. What it *does* provide is a practical orientation for directors and a framework for applying those disciplines and skills as needs arise.
@@ -590,7 +588,7 @@ As a committee liaison, you are the committee's principal contact with the Board
 * energize and encourage the committee, and visibly demonstrate Board support for their work
 * make the Board, the Awards Committee, and the Newsletter & Website Committee aware of standout contributors who deserve recognition in the newsletter, on the website, and at the Annual Meeting
 
-\___
+___
 \newpage
 
 # Regular meeting agenda

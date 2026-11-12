@@ -48,6 +48,34 @@ permissions: existing authorization and path/write guards still apply.
 Image-picker and upload path requests normalize the trailing base-URL slash so
 their endpoint URLs receive the same window-context headers as other requests.
 
+The editor's image toolbar also edits existing images: place the cursor inside
+an inline Markdown image, or immediately before or after it. The settings dialog
+loads its caption and layout values; **Update Image** replaces only that image.
+Options not exposed by the dialog are preserved, and attributes stay attached
+on the same line. Cancel leaves the document unchanged. If the image changes
+while the dialog is open, the update is rejected with an explanation.
+Elsewhere, the button opens the usual new-image picker. This shortcut handles
+single-line inline images, not reference-style images or images in code blocks.
+Image filenames may contain spaces; an optional quoted title is kept separate
+from the filename so the preview requests the complete image path.
+Image-option blocks accept bare `close_frame` and `pdf_anchor_strict` flags
+without treating those blocks as template expressions. Author Publish failures
+retain the detailed validation panel and carry include/expression metadata through
+the error handlers. The row status includes up to three specific errors, with
+the expression and source location when supplied by validation.
+Run `node docs_factory/tests/publish_validation_details_test.js` and
+`php docs_factory/tests/image_boolean_expression_test.php` for these regressions.
+Run `node docs_factory/tests/markdown_image_edit_test.js` for syntax, cursor
+boundaries, attribute preservation, and replacement guards.
+
+The author Publish list follows the Create Documents catalog order, including
+the administrator's Template Catalog ordering and ordinary/Special grouping.
+Folders containing multiple publications use their earliest catalog position;
+their publication variants also follow catalog order. Uncataloged author folders
+remain available afterward alphabetically, and uncataloged variants retain their
+manifest order after cataloged variants. Normal-mode Publish ordering is unchanged.
+Run `node docs_factory/tests/publish_catalog_order_test.js` to check these rules.
+
 Author test profiles hydrate through `loadTestProfile` in the main entry point.
 The editor delegates to that loader; repeated requests for the same in-flight
 selection share a promise, and older responses cannot replace a newer selection.

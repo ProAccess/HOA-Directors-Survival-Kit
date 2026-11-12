@@ -1284,6 +1284,13 @@ class TemplateExpressionHandler
             return false;
         }
 
+        $optionToken = '(?:[a-zA-Z_][\w.-]*\s*=\s*[^\s]+|\.[a-zA-Z_][\w-]*|#[a-zA-Z_][\w-]*|close_frame|pdf_anchor_strict)';
+        if (str_contains($expr, '=') && preg_match('/(?:^|\s)(?:close_frame|pdf_anchor_strict)(?:\s|$)/', $expr)
+            && !preg_match('/[(){}]/', $expr)
+            && preg_match('/^' . $optionToken . '(?:\s+' . $optionToken . ')*$/', $expr)) {
+            return true;
+        }
+
         // Attribute blocks that start with # or . and include style keywords are display-only
         $first = $expr[0];
         if (($first === '#' || $first === '.') && stripos($expr, 'style') !== false) {

@@ -5919,7 +5919,7 @@ setTimeout(() => {
             }
 
             // Store the CodeMirror instance and cursor position for later use
-            if (cm && cursor && selection) {
+            if (cm && cursor) {
                 window.imageDialogCodeMirror = cm;
                 window.imageDialogCursor = cursor;
                 window.imageDialogSelection = selection;
@@ -5930,8 +5930,94 @@ setTimeout(() => {
                 window.imageDialogSelection = theEditor.cm.getSelection();
             }
 
+            const image = findEditableMarkdownImage(window.imageDialogCodeMirror.getDoc(), window.imageDialogCursor);
+            window.imageDialogExistingImage = image;
+            if (image) {
+                window.selectedImagePath = image.config.imagePath;
+                window.selectedImageName = image.config.imageName;
+                insertSelectedImage();
+                return;
+            }
+
             // Show image selection dialog
             showImageSelectionDialog();
+        }
+
+        function findEditableMarkdownImage(doc, cursor) {
+            const line = doc.getLine(cursor.line);
+            let fence = null;
+            for (let i = 0; i <= cursor.line; i++) {
+                const match = doc.getLine(i).match(/^\s{0,3}(`{3,}|~{3,})/);
+                if (match) {
+                    if (!fence) fence = match[1];
+                    else if (match[1][0] === fence[0] && match[1].length >= fence.length) fence = null;
+                }
+            }
+            if (fence || /^(?:\s{4}|\t)/.test(line)) return null;
+            function closing(start, open, close) {
+                let depth = 1;
+                let quote = null;
+                for (let i = start + 1; i < line.length; i++) {
+                    if (line[i] === '\\') { i++; continue; }
+                    if ((open === '{' || (open === '(' && (quote || /\s/.test(line[i - 1])))) &&
+                        (line[i] === '"' || line[i] === "'")) {
+                        if (quote === line[i]) quote = null;
+                        else if (!quote) quote = line[i];
+                    }
+                    if (quote) continue;
+                    if (line[i] === open) depth++;
+                    if (line[i] === close) {
+                        depth--;
+                        if (depth === 0) return i;
+                    }
+                }
+                return -1;
+            }
+            const inlineCode = /(`+)[\s\S]*?\1/g;
+            const codeRanges = Array.from(line.matchAll(inlineCode), match => [match.index, match.index + match[0].length]);
+            for (let start = line.indexOf('!['); start >= 0; start = line.indexOf('![', start + 2)) {
+                let escapes = 0;
+                for (let i = start - 1; i >= 0 && line[i] === '\\'; i--) escapes++;
+                if (escapes % 2 || codeRanges.some(([from, to]) => start >= from && start < to)) continue;
+                const captionEnd = closing(start + 1, '[', ']');
+                if (captionEnd < 0 || line[captionEnd + 1] !== '(') continue;
+                const pathEnd = closing(captionEnd + 1, '(', ')');
+                if (pathEnd < 0) continue;
+                const destination = line.slice(captionEnd + 2, pathEnd);
+                const pathMatch = destination.match(/^(<[^>]*>)(\s+(?:"(?:\\.|[^"])*"|'(?:\\.|[^'])*'))?$/) ||
+                    destination.match(/^(.+?)(\s+(?:"(?:\\.|[^"])*"|'(?:\\.|[^'])*'))$/) ||
+                    destination.match(/^(.+)()$/);
+                if (!pathMatch) continue;
+                let end = pathEnd + 1;
+                let attributes = '';
+                if (line[end] === '{') {
+                    const attrEnd = closing(end, '{', '}');
+                    if (attrEnd < 0) continue;
+                    attributes = line.slice(end + 1, attrEnd);
+                    end = attrEnd + 1;
+                }
+                if (cursor.ch < start || cursor.ch > end) continue;
+                const tokens = attributes.match(/(?:[^\s"']+|"(?:\\.|[^"])*"|'(?:\\.|[^'])*')+/g) || [];
+                const config = {
+                    imagePath: pathMatch[1],
+                    imageName: pathMatch[1].split('/').pop(),
+                    caption: line.slice(start + 2, captionEnd),
+                    markdownDestinationSuffix: pathMatch[2] || '',
+                    markdownAttributeTokens: tokens
+                };
+                tokens.forEach(token => {
+                    const match = token.match(/^([\w.-]+)=(.*)$/);
+                    if (match && !['imagePath', 'imageName', 'caption', 'markdownDestinationSuffix', 'markdownAttributeTokens', '__proto__'].includes(match[1])) {
+                        const quoted = match[2].match(/^(['"])([\s\S]*)\1$/);
+                        config[match[1]] = quoted
+                            ? quoted[2].replace(/\\([\\'"])/g, '$1')
+                            : match[2];
+                    }
+                });
+                return { from: {line: cursor.line, ch: start}, to: {line: cursor.line, ch: end},
+                    original: line.slice(start, end), config };
+            }
+            return null;
         }
 
         // Show the image selection dialog for project folders
@@ -6289,12 +6375,25 @@ setTimeout(() => {
                 closeDialog();
 
                 // Show image configuration dialog
-                showImageConfigDialog(window.selectedImagePath, window.selectedImageName)
+                const existingImage = window.imageDialogExistingImage;
+                const imageEditor = window.imageDialogCodeMirror;
+                const imageDoc = imageEditor.getDoc();
+                const bookmark = existingImage ? imageDoc.markText(existingImage.from, existingImage.to) : null;
+                showImageConfigDialog(window.selectedImagePath, window.selectedImageName, existingImage?.config)
                     .then(config => {
                         if (config) {
                             // User confirmed insertion with configuration
                             const imageMarkdown = buildImageMarkdown(config);
-                            insertImageWithProperPlacement(window.imageDialogCodeMirror, imageMarkdown);
+                            if (existingImage) {
+                                const range = bookmark.find();
+                                if (imageEditor.getDoc() !== imageDoc || !range ||
+                                    imageDoc.getRange(range.from, range.to) !== existingImage.original) {
+                                    throw new Error('The image Markdown changed while the dialog was open. Reopen its settings to avoid overwriting those changes.');
+                                }
+                                imageDoc.replaceRange(imageMarkdown, range.from, range.to, '+image-settings');
+                            } else {
+                                insertImageWithProperPlacement(window.imageDialogCodeMirror, imageMarkdown);
+                            }
 
                             // Clean up global variables to prevent retriggering
                             window.selectedImagePath = null;
@@ -6302,6 +6401,7 @@ setTimeout(() => {
                             window.imageDialogCodeMirror = null;
                             window.imageDialogCursor = null;
                             window.imageDialogSelection = null;
+                            window.imageDialogExistingImage = null;
 
                             // Reset the image dialog flag
                             imageDialogInProgress = false;
@@ -6324,6 +6424,10 @@ setTimeout(() => {
                         alert("Error configuring image: " + error.message);
                         // Reset flag on error
                         imageDialogInProgress = false;
+                    })
+                    .finally(() => {
+                        if (bookmark) bookmark.clear();
+                        window.imageDialogExistingImage = null;
                     });
 
             } catch (error) {
@@ -10665,7 +10769,7 @@ setTimeout(() => {
         }
 
         // Image configuration dialog
-        function showImageConfigDialog(imagePath, imageName) {
+        function showImageConfigDialog(imagePath, imageName, initialConfig = null) {
             return new Promise((resolve) => {
                 // Generate unique function names (simplified for debugging)
                 const uniqueId = Date.now();
@@ -10684,6 +10788,10 @@ setTimeout(() => {
                     try {
                         // Collect form data
                         const config = collectImageConfigData(imagePath, imageName);
+                        if (initialConfig) {
+                            config.markdownAttributeTokens = initialConfig.markdownAttributeTokens;
+                            config.markdownDestinationSuffix = initialConfig.markdownDestinationSuffix;
+                        }
 
                         closeDialog();
                         resolve(config);
@@ -10718,12 +10826,12 @@ setTimeout(() => {
                         onClick: `${cancelFuncName}()`
                     }, {
                         class: "dialog-button button-default",
-                        text: "Insert",
+                        text: initialConfig ? "Update Image" : "Insert",
                         onClick: `${insertFuncName}()`
                     }],
                     onOpen: () => {
                         // Initialize form after dialog opens
-                        initializeImageConfigForm();
+                        initializeImageConfigForm(initialConfig);
 
                         // Apply specific containment solution for image config dialog
                         const modal = document.querySelector('.modal:last-of-type');
@@ -10772,6 +10880,7 @@ setTimeout(() => {
                         }
                     }
                 });
+                initializeImageConfigForm(initialConfig);
             });
         }
 
@@ -10779,22 +10888,25 @@ setTimeout(() => {
         function createImageConfigForm(imagePath, imageName) {
             // Construct the proper URL for the image preview
             const projectPath = getProjectFolderPath();
-            const fullImagePath = projectPath + imagePath; // e.g., "documents/1_Directors_Handbook/images-md/filename.jpg"
+            const previewPath = imagePath.replace(/^<|>$/g, '').replace(/\\([\\() ])/g, '$1');
+            const fullImagePath = projectPath + previewPath; // e.g., "documents/1_Directors_Handbook/images-md/filename.jpg"
             const assn_ID = getAssnID();
             const imageUrl = hoaRequestUrl(`${window.HOA_CONFIG.url_path_file_utils}?action=getFile&assn_ID=${encodeURIComponent(assn_ID)}&path=${encodeURIComponent(fullImagePath)}`);
+            const safeImageName = String(imageName).replace(/[&<>"']/g, char =>
+                ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[char]));
 
             return `
                 <div style="max-width: 600px; margin: 0 auto; padding: 20px; position: relative; overflow: hidden;">
                     <div style="margin-bottom: 20px; text-align: center; padding: 10px; background: #f8f9fa; border-radius: 5px;">
                         <div style="margin-bottom: 10px;">
-                            <img src="${imageUrl}" alt="${imageName}" 
+                            <img src="${imageUrl}" alt="${safeImageName}"
                                  style="max-width: 150px; max-height: 150px; border: 1px solid #ddd; border-radius: 3px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);"
                                  onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
                             <div style="display: none; width: 100px; height: 60px; line-height: 60px; background: #f0f0f0; border: 1px solid #ddd; border-radius: 3px; color: #666; font-size: 12px; margin: 0 auto;">
                                 Preview unavailable
                             </div>
                         </div>
-                        <strong>Image:</strong> ${imageName}
+                        <strong>Image:</strong> ${safeImageName}
                     </div>
                     <div><p style="font-size:0.9em; color:#666"><em>Note, you likely won't see these specifications reflected in the editor display window, though you will in the pubished version. To see the effects, click the editor Proof button.</em></p></div>
                     
@@ -11043,13 +11155,33 @@ setTimeout(() => {
         }
 
         // Initialize the image configuration form
-        function initializeImageConfigForm() {
+        function initializeImageConfigForm(initialConfig = null) {
             // Set default values
             document.getElementById('img_cap_position').value = 'above';
             document.getElementById('img_cap_h_position').value = 'center';
             document.getElementById('img_cap_text_size').value = 'normal';
             document.getElementById('img_cap_text_style').value = 'plain';
             document.getElementById('img_cap_label_style').value = 'plain';
+            if (initialConfig) {
+                const controls = document.querySelectorAll('[id^="img_"]');
+                controls.forEach(control => {
+                    const key = control.id.slice(4);
+                    const configKey = key === 'caption' ? 'caption' : key;
+                    if (control.type === 'checkbox') {
+                        control.checked = initialConfig[configKey] === 'true';
+                    } else if ('value' in control) {
+                        const value = initialConfig[configKey] ?? '';
+                        if (control.tagName === 'SELECT' && value &&
+                            !Array.from(control.options).some(option => option.value === value)) {
+                            const option = document.createElement('option');
+                            option.value = value;
+                            option.textContent = value;
+                            control.appendChild(option);
+                        }
+                        control.value = value;
+                    }
+                });
+            }
         }
 
         // Collect image configuration data from form
@@ -11130,15 +11262,33 @@ setTimeout(() => {
 
         // Build markdown with image configuration
         function buildImageMarkdown(config) {
-            let markdown = `![${config.caption || ''}](${config.imagePath})`;
+            const caption = config.markdownAttributeTokens
+                ? (config.caption || '').replace(/(?<!\\)([\[\]])/g, '\\$1')
+                : config.caption || '';
+            let markdown = `![${caption}](${config.imagePath}${config.markdownDestinationSuffix || ''})`;
 
             // Build attributes if any are specified
             const attributes = [];
+            const keys = Object.keys(config).filter(key =>
+                !['imagePath', 'imageName', 'caption', 'markdownAttributeTokens', 'markdownDestinationSuffix'].includes(key));
+            const managedKeys = new Set([
+                'width', 'position', 'h_padding', 'v_padding', 'cap_width', 'cap_space', 'cap_position',
+                'cap_h_position', 'cap_text_align', 'cap_text_size', 'cap_text_font', 'cap_text_style',
+                'cap_label', 'cap_label_style', 'cap_label_sep', 'md_cap_ht_adj', 'adjust_frame_ht',
+                'close_frame', 'pdf_anchor_strict'
+            ]);
+            if (config.markdownAttributeTokens) {
+                config.markdownAttributeTokens.forEach(token => {
+                    const key = token.split('=')[0];
+                    if (!managedKeys.has(key)) attributes.push(token);
+                });
+            }
 
             // Add all non-caption, non-path attributes
-            Object.keys(config).forEach(key => {
-                if (key !== 'imagePath' && key !== 'imageName' && key !== 'caption' && config[key]) {
-                    attributes.push(`${key}=${config[key]}`);
+            keys.forEach(key => {
+                if (config[key]) {
+                    const value = String(config[key]);
+                    attributes.push(`${key}=${/\s|["']/.test(value) ? JSON.stringify(value) : value}`);
                 }
             });
 

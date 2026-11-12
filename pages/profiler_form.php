@@ -8574,7 +8574,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             const innerQuick = quickClose > startIndex ?
                                 text.substring(startIndex + 1, quickClose).trim() :
                                 '';
-                            const optionToken = '(?:[a-zA-Z_][\\w.-]*\\s*=\\s*[^\\s]+|\\.[a-zA-Z_][\\w-]*|#[a-zA-Z_][\\w-]*)';
+                            const optionToken = '(?:[a-zA-Z_][\\w.-]*\\s*=\\s*[^\\s]+|\\.[a-zA-Z_][\\w-]*|#[a-zA-Z_][\\w-]*|close_frame|pdf_anchor_strict)';
                             const looksLikeMarkdownOptions = innerQuick.length > 0 &&
                                 new RegExp(`^${optionToken}(\\s+${optionToken})*$`).test(innerQuick);
 
@@ -8716,8 +8716,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
                                 // Markdown/Pandoc option tokens can be key=value and/or class/id shorthand.
                                 // Examples: width=50px height=1px .inline-icon #my-id
-                                const optionToken = '(?:[a-zA-Z_][\\w.-]*\\s*=\\s*[^\\s]+|\\.[a-zA-Z_][\\w-]*|#[a-zA-Z_][\\w-]*)';
-                                return new RegExp(`^${optionToken}(\\s+${optionToken})*$`).test(expressionTrim);
+                                const optionToken = '(?:[a-zA-Z_][\\w.-]*\\s*=\\s*[^\\s]+|\\.[a-zA-Z_][\\w-]*|#[a-zA-Z_][\\w-]*|close_frame|pdf_anchor_strict)';
+                                return /[=.#]/.test(expressionTrim) &&
+                                    new RegExp(`^${optionToken}(\\s+${optionToken})*$`).test(expressionTrim);
                             })();
 
                             if (isStandaloneMarkdownOptions) {
@@ -9869,7 +9870,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             const expressions = [];
             let pos = 0;
 
-            const optionToken = '(?:[a-zA-Z_][\\w.-]*\\s*=\\s*[^\\s]+|\\.[a-zA-Z_][\\w-]*|#[a-zA-Z_][\\w-]*)';
+            const optionToken = '(?:[a-zA-Z_][\\w.-]*\\s*=\\s*[^\\s]+|\\.[a-zA-Z_][\\w-]*|#[a-zA-Z_][\\w-]*|close_frame|pdf_anchor_strict)';
             const markdownOptionsPattern = new RegExp(`^${optionToken}(\\s+${optionToken})*$`);
 
             while (pos < content.length) {
@@ -9922,7 +9923,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
                     // Skip markdown/pandoc attribute blocks so they remain literal text.
                     const prevChar = startPos > 0 ? content[startPos - 1] : '';
-                    const looksLikeMarkdownOptions = innerTrim.length > 0 && markdownOptionsPattern.test(innerTrim);
+                    const looksLikeMarkdownOptions = /[=.#]/.test(innerTrim) && markdownOptionsPattern.test(innerTrim);
                     const startsLikePandocAttribute = innerTrim.startsWith('#') || innerTrim.startsWith('.');
 
                     if (startsLikePandocAttribute || looksLikeMarkdownOptions ||

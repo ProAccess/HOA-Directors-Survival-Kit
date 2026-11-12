@@ -2752,6 +2752,9 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
 
             // Get publication metadata from the same source as generate.php
             const publicationsResponse = await hoaFetch('<?php echo $url_base; ?>pages/publications.php?primaryColor=' + encodeURIComponent(primaryColor) + '&isAuthorMode=' + isAuthorMode);
+            if (!publicationsResponse.ok) {
+                throw new Error(`Could not load the publication catalog (HTTP ${publicationsResponse.status}).`);
+            }
             const publicationsHTML = await publicationsResponse.text();
 
             // Create a temporary DOM element to parse the publications HTML
@@ -2761,8 +2764,18 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             // Extract publication metadata from the .pub-container elements
             const publicationMetadata = {};
             const pubContainers = tempDiv.querySelectorAll('.pub-container');
+            const catalogFolderOrder = new Map();
+            const catalogEntryOrder = new Map();
 
-            pubContainers.forEach(container => {
+            pubContainers.forEach((container, catalogIndex) => {
+                const folder = container.dataset.templateFolderName;
+                const entry = container.dataset.templateFilename;
+                if (folder && !catalogFolderOrder.has(folder)) {
+                    catalogFolderOrder.set(folder, catalogIndex);
+                }
+                if (folder && entry) {
+                    catalogEntryOrder.set(`${folder}/${entry}`, catalogIndex);
+                }
                 const pubId = container.dataset.pubId;
                 const pubTitle = container.dataset.pubTitle;
                 const generatedDocFolderBase = container.dataset.generatedDocFolderBase;
@@ -2796,7 +2809,14 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 item.name.search("<?php echo $customYAMLfileEnding ?>") === -1 &&
                 !item.name.toLowerCase().startsWith('untitled')
             );
-            publications.sort((a, b) => a.name.localeCompare(b.name));
+            publications.sort((a, b) => {
+                if (isAuthorMode) {
+                    const aOrder = catalogFolderOrder.get(a.name) ?? Infinity;
+                    const bOrder = catalogFolderOrder.get(b.name) ?? Infinity;
+                    if (aOrder !== bOrder) return aOrder - bOrder;
+                }
+                return a.name.localeCompare(b.name);
+            });
 
             if (publications.length === 0) {
                 publicationsDiv.innerHTML = '<p style="text-align:center; font-style:italic;">No publications available to publish.</p>';
@@ -2923,6 +2943,13 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                             return true;
                         })
                         : [];
+                    if (isAuthorMode) {
+                        manifestVariants.sort((a, b) => {
+                            const aOrder = catalogEntryOrder.get(`${pubName}/${a.entry_file}`) ?? Infinity;
+                            const bOrder = catalogEntryOrder.get(`${pubName}/${b.entry_file}`) ?? Infinity;
+                            return aOrder === bOrder ? 0 : aOrder - bOrder;
+                        });
+                    }
                     primaryPublicationId = manifestHasVariants
                         ? (manifestResult.manifest?.primary_publication || '')
                         : '';
@@ -4723,7 +4750,12 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                                 </button>
                             </div>
                         `;
-                        throw new Error(genResult.message || 'Template validation failed.');
+                        const validationError = new Error(genResult.message || 'Template validation failed.');
+                        validationError.errorType = genResult.errorType;
+                        validationError.includeErrors = genResult.includeErrors || [];
+                        validationError.expressionErrors = genResult.expressionErrors || [];
+                        validationError.detailsRendered = true;
+                        throw validationError;
                     }
 
                     if (genResult.success) {
@@ -4810,7 +4842,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                     stopTimedStatus();
                     console.error("Error in author mode template processing:", templateError);
 
-                    errMsgEl.innerHTML = `
+                    if (!templateError.detailsRendered) errMsgEl.innerHTML = `
                         <div class="alert alert-danger" style="background-color: #f8d7da; border: 1px solid #f5c6cb; padding: 15px; border-radius: 4px; margin: 10px 0;">
                             <strong>❌ Template Processing Error</strong><br>
                             ${templateError.message}
@@ -4891,7 +4923,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         } catch (error) {
             stopTimedStatus();
             console.error("Error in pubDoc:", error);
-            if (errMsgEl) {
+            if (errMsgEl && !error.detailsRendered) {
                 errMsgEl.innerHTML += `<b>Publishing failed: ${error.message}</b><br>`;
             }
             throw error;
@@ -16729,8 +16761,19 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
 
         } catch (error) {
             console.error('❌ Test Publish error:', error);
-            const rowErrorMsg = (error && error.message) ? error.message : 'Unknown error';
-            showProcessingStatusInTemplateRow(templateId, `❌ ${rowErrorMsg}`, '#dc3545');
+            const detailItems = [...(error?.includeErrors || []), ...(error?.expressionErrors || [])];
+            const detailSummary = detailItems.slice(0, 3).map(item => {
+                const location = item.filePath || item.location ||
+                    (item.lineNumber ? `line ${item.lineNumber}` : '');
+                const explanation = String(item.error || '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+                const expression = String(item.expression || '').trim();
+                return [location, explanation, expression ? `Expression: ${expression}` : ''].filter(Boolean).join(' — ');
+            }).join('; ');
+            const rowErrorMsg = [(error && error.message) ? error.message : 'Unknown error', detailSummary]
+                .filter(Boolean).join(' ');
+            const safeRowErrorMsg = rowErrorMsg.replace(/[&<>"']/g, char =>
+                ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[char]));
+            showProcessingStatusInTemplateRow(templateId, `❌ ${safeRowErrorMsg}`, '#dc3545');
 
             // If final pipeline failed, clear validation for the tested root file,
             // and only invalidate included files explicitly implicated by error metadata.
