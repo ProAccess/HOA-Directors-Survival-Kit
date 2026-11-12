@@ -174,7 +174,7 @@ foreach ($publications as $row) {
 
     $specialLabel = '';
     $specialDescription = '';
-    if (!$isAuthorMode && ($row['pub_kind'] ?? '') === 'companion') {
+    if (($row['pub_kind'] ?? '') === 'companion') {
         if (!array_key_exists($template_folder_filesystem_path, $specialManifests)) {
             $specialManifests[$template_folder_filesystem_path] = loadPublicationsManifest($template_folder_filesystem_path);
         }
@@ -241,16 +241,10 @@ function renderPublicationEntry(array $entry, string $url_path_kit_images): void
     $available_formats = $entry['available_formats'] ?? ['docx', 'pdf'];
     $attr = static fn($value): string => htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 
-    if ($kind === 'companion' && (($special_label ?? '') !== '' || ($special_description ?? '') !== '')) {
-        echo "<div class='pub-special-heading' style='margin:20px 0 8px; font-size:.9rem;'>";
-        if (($special_label ?? '') !== '') {
-            echo '<strong>' . $attr($special_label) . '</strong>';
-        }
-        if (($special_label ?? '') !== '' && ($special_description ?? '') !== '') {
-            echo ' &mdash; ';
-        }
-        echo $attr($special_description ?? '') . '</div>';
-    }
+    $catalogTitle = $kind === 'companion' && trim($special_label ?? '') !== ''
+        ? trim($special_label) : $pub_title;
+    $catalogSubtitle = $kind === 'companion' && trim($special_description ?? '') !== ''
+        ? trim($special_description) : $pub_subtitle;
 
     echo "<div class='pub-container'
                   data-cover-only='" . ($coverOnly ? 'true' : 'false') . "'
@@ -274,7 +268,7 @@ function renderPublicationEntry(array $entry, string $url_path_kit_images): void
     $featured = $pin_order !== null
         ? "<span class='pub-featured' style='margin-left: 10px; padding: 1px 6px; border-radius: 3px; background: #f5c542; color: #183F71; font-size: .7rem; font-weight: 600; vertical-align: middle;'>&#9733; Featured</span>"
         : '';
-    echo "<div class='pub-title'>" . htmlspecialchars($pub_title) . $featured . "</div><div class='pub-subtitle'>" . htmlspecialchars($pub_subtitle) . "</div>";
+    echo "<div class='pub-title'>" . $attr($catalogTitle) . $featured . "</div><div class='pub-subtitle'>" . $attr($catalogSubtitle) . "</div>";
 
     // Build complete author identification
     $author_display = $pub_author; // This already includes prefix and suffix
@@ -309,7 +303,7 @@ function renderPublicationEntry(array $entry, string $url_path_kit_images): void
             $file = pathinfo($base_pub_filename, PATHINFO_FILENAME) . '.' . $format;
             $label = $format === 'docx' ? 'Word (.docx)' : ($pdfOnly ? 'Download PDF' : 'PDF (.pdf)');
             if (is_file($pub_examples_folder_filesystem . $file) && filesize($pub_examples_folder_filesystem . $file) > 0) {
-                echo "<a class='btn btn-sm btn-light' download href='" . $attr($pub_examples_folder_url . rawurlencode($file)) . "'>" . $attr($label) . "</a> ";
+                echo "<a class='dialog-button publication-download-button' download href='" . $attr($pub_examples_folder_url . rawurlencode($file)) . "'>" . $attr($label) . "</a> ";
             } else {
                 error_log("publications.php: missing fixed download {$pub_id}: {$file}");
                 echo "<span class='publication-download-unavailable'>" . $attr($label) . " — not yet published</span> ";

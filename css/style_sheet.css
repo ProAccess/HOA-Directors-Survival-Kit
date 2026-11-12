@@ -727,10 +727,11 @@ button.button-default {
 	margin: 0px 0px 25px 0px;
 	padding-bottom: 0px;
 	display: grid;
+	grid-template-columns: 66px minmax(0, 1fr);
 	grid-template-areas:
-		'header header header header header header'
-		'left main main main main main'
-		'left legal legal legal legal legal';
+		'header header'
+		'left main'
+		'left legal';
 	/*gap: 10px;*/
 	background-color: white;
 	border-bottom: #183F71 solid 1px;
@@ -784,17 +785,25 @@ button.button-default {
 	white-space: nowrap;
 }
 
-.pub-actions .dialog-button.publication-create-button {
+.pub-actions .dialog-button.publication-create-button,
+.pub-actions .dialog-button.publication-download-button {
 	background: var(--btn-bg, #e8eef7) !important;
 	color: var(--btn-text, #183F71) !important;
 	border: 1px solid var(--btn-text, #183F71);
 	margin: 0;
-	padding: 5px 10px;
+	padding: 4px 8px;
+	font-size: .8rem;
+	font-weight: 600;
+	line-height: 1.25;
+	display: inline-block;
+	text-decoration: none;
 	white-space: nowrap;
 }
 
 .pub-actions .dialog-button.publication-create-button:hover:not(:disabled),
-.pub-actions .dialog-button.publication-create-button:focus-visible {
+.pub-actions .dialog-button.publication-create-button:focus-visible,
+.pub-actions .dialog-button.publication-download-button:hover,
+.pub-actions .dialog-button.publication-download-button:focus-visible {
 	background: var(--btn-hover-bg, #7fbbff) !important;
 	color: var(--btn-text, #183F71) !important;
 }
@@ -843,7 +852,7 @@ button.button-default {
 }
 
 .pub-examples {
-	float: left;
+	grid-area: left;
 	width: 55px;
 	height: 90%;
 	margin: 5px 5px 5px 0px;

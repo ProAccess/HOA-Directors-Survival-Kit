@@ -42,14 +42,13 @@ try {
     file_put_contents("$dir/Guide_YAML.yaml", 'internal YAML');
     savePublicationsManifest($dir, $manifest);
     foreach ([
-        ['enabled' => true, 'label' => 'One two three four', 'description' => 'Description'],
         ['enabled' => 'true', 'label' => 'One', 'description' => 'Description']
     ] as $invalid) {
         rejected(fn() => savePublicationPropertiesWithSpecial($dir, $entry, $yaml, 'BAD YAML', $invalid), 'Invalid settings accepted');
         check(file_get_contents("$dir/$yaml") === 'new YAML', 'Invalid save leaves YAML intact');
         check(loadPublicationsManifest($dir) === $manifest, 'Invalid save leaves manifest intact');
     }
-    foreach ([['', ''], ['Label', ''], ['', 'Description']] as [$label, $description]) {
+    foreach ([['', ''], ['Label', ''], ['', 'Description'], ['One two three four five', 'Description']] as [$label, $description]) {
         $saved = savePublicationPropertiesWithSpecial($dir, $entry, $yaml, 'optional YAML',
             ['enabled' => true, 'label' => $label, 'description' => $description]);
         check($saved['type'] === 'companion' && $saved['special_label'] === $label
@@ -95,27 +94,39 @@ try {
     eval(substr($source, $start, $end - $start));
     $entryData = [
         'kind' => 'companion', 'special_label' => '<Binder>', 'special_description' => 'Cover & spine.',
-        'pub_id' => 1, 'pub_title' => 'Test', 'pub_subtitle' => '', 'pub_author' => '',
+        'pub_id' => 1, 'pub_title' => 'Test', 'pub_subtitle' => 'Original subtitle', 'pub_author' => '',
         'position' => '', 'organization' => '', 'template_folder_url' => '', 'template_dir_name' => '',
         'base_pub_filename' => $entry, 'author_id' => 1, 'generated_doc_folder_base' => '',
         'pin_order' => null, 'link_example_pdf' => '', 'link_example_html' => '', 'pub_description' => ''
     ];
     ob_start(); renderPublicationEntry($entryData, ''); $html = ob_get_clean();
-    check(str_contains($html, '&lt;Binder&gt;</strong> &mdash; Cover &amp; spine.'), 'Catalog escapes per-item heading');
-    check(strpos($html, 'pub-special-heading') < strpos($html, 'pub-container'), 'Heading immediately precedes item');
+    check(str_contains($html, "<div class='pub-title'>&lt;Binder&gt;</div>")
+        && str_contains($html, "<div class='pub-subtitle'>Cover &amp; spine.</div>"), 'Catalog substitutes and escapes Special display text');
+    check(str_contains($html, "data-pub-title='Test'") && str_contains($html, "data-pub-subtitle='Original subtitle'"),
+        'Special display text does not replace document generation metadata');
+    check(!str_contains($html, 'pub-special-heading'), 'Special text is not duplicated above the card');
     check(!str_contains($html, 'Companion items') && !str_contains($html, 'border-bottom'), 'No shared heading or rule');
     foreach (['special_label', 'special_description'] as $field) {
         $empty = $entryData; $empty[$field] = '';
         ob_start(); renderPublicationEntry($empty, ''); $html = ob_get_clean();
-        $heading = substr($html, 0, strpos($html, '</div>'));
-        check(str_contains($heading, 'pub-special-heading') && !str_contains($heading, '&mdash;'), 'Single optional field renders without dangling separator');
+        check(str_contains($html, "<div class='pub-title'>" . ($field === 'special_label' ? 'Test' : '&lt;Binder&gt;') . "</div>")
+            && str_contains($html, "<div class='pub-subtitle'>" . ($field === 'special_description' ? 'Original subtitle' : 'Cover &amp; spine.') . "</div>"),
+            'Each empty Special field independently falls back to publication metadata');
     }
     $empty = $entryData; $empty['special_label'] = ''; $empty['special_description'] = '';
     ob_start(); renderPublicationEntry($empty, ''); $html = ob_get_clean();
-    check(!str_contains($html, 'pub-special-heading') && str_contains($html, "data-pub-kind='companion'"), 'Color-only Special retains classification without a heading');
+    check(str_contains($html, "<div class='pub-title'>Test</div>") && str_contains($html, "<div class='pub-subtitle'>Original subtitle</div>")
+        && str_contains($html, "data-pub-kind='companion'"), 'Empty Special text retains original display and classification');
     $entryData['kind'] = 'publication';
     ob_start(); renderPublicationEntry($entryData, ''); $html = ob_get_clean();
-    check(!str_contains($html, 'pub-special-heading'), 'Ordinary publication has no Special heading');
+    check(str_contains($html, "<div class='pub-title'>Test</div>") && str_contains($html, "<div class='pub-subtitle'>Original subtitle</div>"),
+        'Unchecking Special ignores retained Label and Brief description');
+    $entryData['kind'] = 'companion';
+    $entryData['special_label'] = '   ';
+    $entryData['special_description'] = " \\t ";
+    ob_start(); renderPublicationEntry($entryData, ''); $html = ob_get_clean();
+    check(str_contains($html, "<div class='pub-title'>Test</div>") && str_contains($html, "<div class='pub-subtitle'>Original subtitle</div>"),
+        'Whitespace-only Special fields use original display text');
     echo "PASS Special persistence, validation, packaging, variants, rollback, and catalog rendering\\n";
 } finally {
     foreach (scandir($dir) as $file) {
@@ -138,7 +149,7 @@ const elements = Object.fromEntries(ids.map(id => [id, {
 const start = publish.indexOf("const specialCheckbox = document.getElementById('modal_specialTemplate');",
     publish.indexOf('function initializePublicationPropertiesForm('));
 const end = publish.indexOf('// Populate text input fields', start);
-const context = vm.createContext({ document: { getElementById: id => elements[id] } });
+const context = vm.createContext({ authorProperties: true, document: { getElementById: id => elements[id] } });
 for (const special of [
     { enabled: false }, { enabled: true, label: 'Binder Art', description: 'Inserts' },
     { enabled: false, internal: true }
@@ -164,7 +175,9 @@ elements.modal_specialTemplate.checked = true;
 context.getElementValue = id => elements[id].value;
 elements.modal_specialLabel.value = 'One two three four';
 elements.modal_specialDescription.value = 'Description';
-assert.throws(() => vm.runInContext(`{${publish.slice(validationStart, validationEnd)}}`, context), /no more than 3 words/);
+assert.doesNotThrow(() => vm.runInContext(`{${publish.slice(validationStart, validationEnd)}}`, context));
+assert.ok(publish.includes('>Label (optional)</label>'));
+assert.ok(!publish.includes('up to 3 words'));
 elements.modal_specialLabel.value = 'Binder Art';
 assert.doesNotThrow(() => vm.runInContext(`{${publish.slice(validationStart, validationEnd)}}`, context));
 for (const [label, description] of [['', ''], ['Label', ''], ['', 'Description']]) {

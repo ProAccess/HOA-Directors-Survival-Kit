@@ -21,9 +21,9 @@ Art Inserts `companion`; HOA Directors Survival Kit (both guides) `internal`.
 
 In author mode, **Publication Properties** has a **Special** checkbox immediately
 above Title and Subtitle. It is unchecked for ordinary publications. Checking it
-opens a small panel with an optional **Label** (up to 3 whitespace-separated words)
-and optional **Brief description**. Leave both blank to use Special coloration
-without an additional heading.
+opens a small panel with an optional **Label** and optional **Brief description**.
+There is no word-count limit on Label. Nonempty values replace the displayed
+catalog title and subtitle respectively; blank values retain the original text.
 
 Saving properties sets the selected manifest entry's `type` to `companion` when
 checked, or `publication` when unchecked, and saves `special_label` and
@@ -426,8 +426,8 @@ their vector quality. Source cover files are not modified.
       "entry_file": "string (required, e.g., 'Authors_Guide_Master.md')",
       "yaml_file": "string (optional, derived from entry_file if omitted)",
       "type": "enum (publication|companion|internal) (optional; default publication)",
-      "special_label": "string (optional; 1-3 word Special catalog label)",
-      "special_description": "string (optional; Special catalog heading description)",
+      "special_label": "string (optional; Special catalog display title)",
+      "special_description": "string (optional; Special catalog display subtitle)",
       "intended_for": ["string (board_members|template_authors|system_admins|normal_mode|author_mode)"],
       "output_formats": ["string (html|pdf|docx|latex)"],
       "version": "string (semantic versioning, e.g., '2.1.0')",
@@ -474,8 +474,8 @@ Each publication variant entry:
 | `entry_file` | string | Markdown filename that serves as the master for this variant |
 | `yaml_file` | string | Optional YAML filename (auto-derived as `{entry_file_stem}_YAML.yaml` if omitted) |
 | `type` | enum | `publication` (default), `companion`, or `internal`; see "Publication types" |
-| `special_label` | string | Special catalog heading label; 1-3 words, required when saving checked Special properties |
-| `special_description` | string | Brief Special catalog heading description; required when saving checked Special properties |
+| `special_label` | string | Optional Special catalog display title; no word-count limit |
+| `special_description` | string | Optional Special catalog display subtitle |
 | `intended_for` | array | Audience tags for documentation/filtering |
 | `output_formats` | array | Supported output formats (controls which buttons appear on Publish page) |
 | `version` | string | Semantic version (e.g., `1.0.0`) — bumped on each publication |

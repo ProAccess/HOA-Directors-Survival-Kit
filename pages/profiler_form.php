@@ -1205,11 +1205,11 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
             if (authorModeLabel) {
                 if (isAuthorMode) {
-                    authorModeLabel.style.color = '<?php echo $color_dark_dev; ?>'; // Dev color when active
+                    authorModeLabel.style.color = authorModeToggle?.disabled ? '#ccc' : '<?php echo $color_dark_dev; ?>';
                     authorModeLabel.style.fontWeight = 'bold';
                     authorModeLabel.textContent = 'Author Mode';
                 } else {
-                    authorModeLabel.style.color = '<?php echo $color_dark_dev; ?>'; // Dev color when inactive
+                    authorModeLabel.style.color = authorModeToggle?.disabled ? '#ccc' : '<?php echo $color_dark_norm; ?>';
                     authorModeLabel.style.fontWeight = 'normal';
                     authorModeLabel.textContent = 'Author Mode';
                 }
@@ -1218,6 +1218,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             // Ensure checkbox is synchronized with actual mode state
             if (authorModeToggle) {
                 authorModeToggle.checked = isAuthorMode;
+                authorModeToggle.style.accentColor = isAuthorMode
+                    ? '<?php echo $color_medium_dev; ?>'
+                    : '<?php echo $color_medium_norm; ?>';
             }
 
             // Apply theme colors to the page
@@ -2703,7 +2706,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         if ($hasAuthorAccess) {
             $tooltipText = "Author Mode is for use by authors developing markdown document templates for use with this app. You are registered as an author.";
             $disabledAttr = "";
-            $labelStyle = "margin-right: 8px; color: " . $color_dark_dev . "; padding-top: 8px; font-size: 0.9em; cursor: pointer;";
+            $labelStyle = "margin-right: 8px; color: " . (hoaIsAuthorMode() ? $color_dark_dev : $color_dark_norm) . "; padding-top: 8px; font-size: 0.9em; cursor: pointer;";
             $checkboxStyle = "transform: scale(1.2); cursor: pointer;";
         } elseif ($isLoggedIn && $hasAuthorId) {
             $tooltipText = "Author Mode is available only to logged-in registered authors. You can register as an author by editing your account information and checking the 'Enable Author Mode' checkbox.";

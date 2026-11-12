@@ -145,9 +145,6 @@ function savePublicationPropertiesWithSpecial(string $templatePath, string $entr
     }
     $label = trim($settings['label']);
     $description = trim($settings['description']);
-    if ($settings['enabled'] && $label !== '' && count(preg_split('/\s+/u', $label)) > 3) {
-        throw new InvalidArgumentException('A Special template Label must contain no more than 3 words.');
-    }
 
     $manifestPath = $templatePath . '/_publications.json';
     $original = loadPublicationsManifest($templatePath);

@@ -10517,10 +10517,6 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 label: getElementValue('modal_specialLabel').trim(),
                 description: getElementValue('modal_specialDescription').trim()
             } : null;
-            if (specialSettings?.enabled && specialSettings.label &&
-                specialSettings.label.split(/\s+/u).length > 3) {
-                throw new Error('A Special template Label must contain no more than 3 words.');
-            }
 
             const coverEnabled = getCheckboxValue('modal_coverEnabled');
 
@@ -11154,7 +11150,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                     <div id="modal_specialPanel" hidden style="padding:10px; border:1px solid #ddd; border-radius:4px;">
                         <div style="display:grid; grid-template-columns:1fr 2fr; gap:15px;">
                             <div>
-                                <label for="modal_specialLabel" style="display:block; font-size:0.8em; font-weight:600;">Label (optional, up to 3 words)</label>
+                                <label for="modal_specialLabel" style="display:block; font-size:0.8em; font-weight:600;">Label (optional)</label>
                                 <input type="text" id="modal_specialLabel" style="width:100%; padding:8px; border:1px solid #ccc; border-radius:4px;">
                             </div>
                             <div>

@@ -2,6 +2,20 @@
 
 This folder orginally was intended to contain all architectural, operational, and user-facing documentation for the Directors' Survival Kit application. Documentation was moved into docs_factory/author_files/1/templates/HOA_Directors_Survival_Kit/ directory, enabling convenient publishing using the app's own, powerful publishing capability.
 
+## Special template catalog text
+
+When Publication Properties marks a publication as Special, its nonempty Label
+replaces the displayed title on Create Documents, and its nonempty Brief
+description replaces the displayed subtitle. Each blank field independently
+falls back to the publication's title or subtitle. These are display-only
+overrides: document generation retains the original metadata. Unchecking Special
+restores the original catalog text even if the optional text remains saved.
+Catalog cards use a fixed-width example-icon column and a flexible description
+column so descriptions align consistently regardless of their length.
+Create and download actions share compact button sizing, colors, and hover styling.
+Run `node docs_factory/tests/special_publication_test.js` for rendering and
+persistence coverage.
+
 ## Independent normal and author windows
 
 Normal and author workflows can run concurrently in ordinary tabs or windows
