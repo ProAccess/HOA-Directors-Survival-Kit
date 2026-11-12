@@ -78,6 +78,25 @@ function windowFor(mode, session = storage(), account = '1', explicit = true) {
         assert.equal(image.searchParams.get('hoa_account'), '1');
     }
     author.context.fields = {assn_ID: {value: '(Not yet determined)'}};
+    const editorSource = fs.readFileSync(path.join(__dirname, '../../pages/edit.php'), 'utf8');
+    const imageUrls = editorSource.match(/const apiUrl = `[^`]*get_image_path\.php[^`]*`;/g);
+    assert.equal(imageUrls.length, 2, 'picker and upload both resolve image paths');
+    for (const fixture of [normal, author]) {
+        Object.assign(fixture.context, {
+            pathForAPI: 'Example/', assn_ID: 'association-A', assn_ID_upload: 'association-A'
+        });
+        for (const base of ['https://test.local/', 'https://test.local']) {
+            fixture.context.apiUrlBase = base;
+            for (const declaration of imageUrls) {
+                const url = vm.runInContext(`(() => { ${declaration} return apiUrl; })()`, fixture.context);
+                assert.equal(new URL(url).pathname, '/docs_factory/utilities/get_image_path.php');
+                await fixture.context.hoaFetch(url);
+                const headers = fixture.calls.at(-1).options.headers;
+                assert.equal(headers.get('X-HOA-Mode'), fixture.context.HOAWorkspace.mode);
+                assert.equal(headers.get('X-HOA-Context'), '1', 'image request carries context even with a trailing base slash');
+            }
+        }
+    }
     assert.equal(author.context.hoaRequestHeaders()['x-hoa-association'], undefined, 'Uninitialized profile is not an association ID');
     author.context.fields.assn_ID.value = 'test-profile-association';
     assert.equal(author.context.hoaRequestHeaders()['x-hoa-association'], 'test-profile-association');

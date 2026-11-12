@@ -9874,7 +9874,15 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
     // Update download button state
 
 
-    function onPublishTabActivated() {
+    async function onPublishTabActivated() {
+        try {
+            if (isCurrentlyInAuthorMode()) await ensureAuthorProfileReady();
+        } catch (error) {
+            console.error('Cannot initialize Publish profile:', error);
+            const errorArea = document.getElementById('publish_pubGenErrMsg');
+            if (errorArea) errorArea.textContent = 'Cannot load test profile: ' + error.message;
+            throw error;
+        }
         if (HOAAuthorPublication.consumeReturn()) {
             HOAAuthorPublication.refreshStatuses();
             return;
@@ -9893,20 +9901,9 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 updatePackagePublishTemplateDisplay();
             });
         } else {
-            console.warn("onPublishTabActivated: fields.assn_ID.value not ready. Retrying in 1s.");
-            setTimeout(() => {
-                if (typeof fields !== 'undefined' && fields.assn_ID && fields.assn_ID.value) {
-                    loadPublicationsForPublishing().then(() => {
-                        initializeFormTooltips();
-                        updateConditionalFieldsVisibility();
-
-                        // Update Package & Publish template display
-                        updatePackagePublishTemplateDisplay();
-                    });
-                } else {
-                    console.error("fields.assn_ID.value still not available after retry.");
-                }
-            }, 1000);
+            const message = 'Select and load a profile before opening Publish.';
+            if (errMsgEl) errMsgEl.textContent = message;
+            throw new Error(message);
         }
     }
 

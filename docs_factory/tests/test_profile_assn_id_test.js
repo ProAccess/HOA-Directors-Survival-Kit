@@ -75,7 +75,7 @@ assert.equal(context.create_assn_ID(), '', 'incomplete fields give an empty ID')
 assert.equal(cookieWrites, 1, 'incomplete fields do not touch the cookie');
 
 // Wiring: loading and saving a test profile apply the file-name ID
-assert.match(extract('async function loadTestProfile(', 'function clearFormForNewTestProfile('),
+assert.match(extract('async function loadTestProfileIntoFields(', 'function clearFormForNewTestProfile('),
     /assignFields\(result\.profileData\);\s*applyTestProfileAssnId\(filename\);/);
 assert.match(extract('async function saveTestProfile(', 'const JsonData = JSON.stringify(fields)'),
     /applyTestProfileAssnId\(filename, true\);/);

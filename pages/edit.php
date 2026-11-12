@@ -3830,7 +3830,7 @@ setTimeout(() => {
             }
 
             // Check for saved profile first and restore immediately if available
-            const savedProfile = HOAWorkspaceStorage.getItem("savedProfile");
+            const savedProfile = HOAWorkspaceStorage.getItem("lastSelectedTestProfile") || HOAWorkspaceStorage.getItem("savedProfile");
             const savedProfileType = HOAWorkspaceStorage.getItem("savedProfileType");
 
             if (savedProfile && savedProfileType === "author_test") {
@@ -3847,22 +3847,20 @@ setTimeout(() => {
                 if (typeof loadTestProfile === 'function') {
                     try {
                         // Don't show error alert during automatic restoration (showError = false)
-                        loadTestProfile(savedProfile, false).catch(error => {
+                        loadTestProfile(savedProfile).then(data => {
+                            if (data) {
+                                selectedTemplateProfile = data;
+                                placeholderOption.textContent = savedProfile.replace(/\.(json|txt)$/i, '') + ' (restored)';
+                            }
+                        }).catch(error => {
                             console.warn("⚠️ Failed to restore saved profile, clearing sessionStorage:", error);
-                            // Clear invalid saved profile
-                            HOAWorkspaceStorage.removeItem("savedProfile");
-                            HOAWorkspaceStorage.removeItem("savedProfileType");
                             // Remove placeholder option
                             placeholderOption.remove();
                             // Reset dropdown
                             dropdown.value = "";
                         });
-                        console.log("✅ Immediately loaded saved profile");
                     } catch (error) {
                         console.warn("⚠️ Failed to restore saved profile, clearing sessionStorage:", error);
-                        // Clear invalid saved profile
-                        HOAWorkspaceStorage.removeItem("savedProfile");
-                        HOAWorkspaceStorage.removeItem("savedProfileType");
                         // Remove placeholder option
                         placeholderOption.remove();
                         // Reset dropdown
@@ -3870,13 +3868,6 @@ setTimeout(() => {
                     }
                 }
 
-                // Update internal state
-                if (typeof setCurrentTestProfile === 'function') {
-                    setCurrentTestProfile(savedProfile, false);
-                }
-
-                // Update the placeholder text to show it's loaded
-                placeholderOption.textContent = savedProfile.replace(/\.(json|txt)$/i, '') + ' (restored)';
             }
 
             // Load available profiles in background (don't wait for it)
@@ -3910,24 +3901,7 @@ setTimeout(() => {
                 selectedTemplateProfile = null;
                 console.log('❌ Profile cleared - selectedTemplateProfile set to null');
             } else {
-                // 🚫 Check if profile is already loaded/loading before calling
-                const isLoading = typeof isProfileDataLoading === 'function' ? isProfileDataLoading(selectedValue) : false;
-                const cachedData = typeof getCachedProfileData === 'function' ? getCachedProfileData(selectedValue) : null;
-                
-                if (cachedData) {
-                    console.log('� Using cached profile data for selection:', selectedValue);
-                    selectedTemplateProfile = cachedData;
-                    
-                    // Update global state if available
-                    if (typeof setCurrentTestProfile === 'function') {
-                        setCurrentTestProfile(selectedValue, false);
-                    }
-                } else if (!isLoading) {
-                    console.log('�📥 Loading profile data for selection:', selectedValue);
-                    loadProfileData(selectedValue);
-                } else {
-                    console.log('⏩ Profile selection already loading, waiting for completion:', selectedValue);
-                }
+                loadProfileData(selectedValue).catch(error => console.error('Profile selection failed:', error));
             }
         }
 
@@ -3998,9 +3972,9 @@ setTimeout(() => {
 
             // Check if we already have a restored profile (from immediate restoration)
             const currentValue = dropdown.value;
-            const savedProfile = HOAWorkspaceStorage.getItem("savedProfile");
+            const savedProfile = HOAWorkspaceStorage.getItem("lastSelectedTestProfile") || HOAWorkspaceStorage.getItem("savedProfile");
             const savedProfileType = HOAWorkspaceStorage.getItem("savedProfileType");
-            const hasRestoredProfile = currentValue && savedProfile && currentValue === savedProfile && savedProfileType === "author_test";
+            const hasRestoredProfile = currentValue && currentValue === hydratedTestProfileFilename && !activeTestProfileLoad;
 
             if (hasRestoredProfile) {
                 console.log("🎯 Profile already restored, updating dropdown with full profile list");
@@ -4064,21 +4038,8 @@ setTimeout(() => {
                         dropdown.value = savedProfile;
                         // Only load profile data if it wasn't already loaded during immediate restoration
                         if (!hasRestoredProfile) {
-                            // 🚫 Check if profile is already loaded/loading before calling
-                            const isLoading = typeof isProfileDataLoading === 'function' ? isProfileDataLoading(savedProfile) : false;
-                            const isCached = typeof getCachedProfileData === 'function' ? getCachedProfileData(savedProfile) !== null : false;
-                            
-                            if (!isLoading && !isCached) {
-                                loadProfileData(savedProfile);
-                                console.log("🎯 Restored saved profile during dropdown population:", savedProfile);
-                            } else {
-                                console.log("✅ Profile already loading/cached, skipping load:", savedProfile);
-                            }
+                            loadProfileData(savedProfile).catch(error => console.error('Profile restoration failed:', error));
 
-                            // Update internal state
-                            if (typeof setCurrentTestProfile === 'function') {
-                                setCurrentTestProfile(savedProfile, false);
-                            }
                         } else {
                             console.log("✅ Profile already restored, just updated dropdown options");
                         }
@@ -4092,7 +4053,7 @@ setTimeout(() => {
                         const isCached = typeof getCachedProfileData === 'function' ? getCachedProfileData(profiles[0].filename) !== null : false;
                         
                         if (!isLoading && !isCached) {
-                            loadProfileData(profiles[0].filename);
+                            loadProfileData(profiles[0].filename).catch(error => console.error('Profile restoration failed:', error));
                         } else {
                             console.log("✅ First profile already loading/cached, skipping load:", profiles[0].filename);
                         }
@@ -4107,7 +4068,7 @@ setTimeout(() => {
                         const isCached = typeof getCachedProfileData === 'function' ? getCachedProfileData(profiles[0].filename) !== null : false;
                         
                         if (!isLoading && !isCached) {
-                            loadProfileData(profiles[0].filename);
+                            loadProfileData(profiles[0].filename).catch(error => console.error('Profile restoration failed:', error));
                         } else {
                             console.log("✅ Default profile already loading/cached, skipping load:", profiles[0].filename);
                         }
@@ -4143,7 +4104,7 @@ setTimeout(() => {
                                 const isCached = typeof getCachedProfileData === 'function' ? getCachedProfileData(testProfile.filename) !== null : false;
                                 
                                 if (!isLoading && !isCached) {
-                                    loadProfileData(testProfile.filename);
+                                    loadProfileData(testProfile.filename).catch(error => console.error('Profile restoration failed:', error));
                                 } else {
                                     console.log("✅ Current test profile already loading/cached, skipping load:", testProfile.filename);
                                 }
@@ -4167,7 +4128,7 @@ setTimeout(() => {
                             const isCached = typeof getCachedProfileData === 'function' ? getCachedProfileData(options[i].value) !== null : false;
                             
                             if (!isLoading && !isCached) {
-                                loadProfileData(options[i].value);
+                                loadProfileData(options[i].value).catch(error => console.error('Profile restoration failed:', error));
                             } else {
                                 console.log("✅ Partial match profile already loading/cached, skipping load:", options[i].value);
                             }
@@ -4179,117 +4140,21 @@ setTimeout(() => {
         }
 
         // Load specific profile data with retry logic
-        async function loadProfileData(filename, retryCount = 0) {
-            const maxRetries = 3;
-
-            // 🚫 DEDUPLICATION: Check if already loading this profile
-            if (typeof isProfileDataLoading === 'function' && isProfileDataLoading(filename)) {
-                console.log(`⏩ Profile already loading, skipping duplicate request: ${filename}`);
-                return;
-            }
-
-            // 📦 CACHE CHECK: Return cached data if available
-            if (typeof getCachedProfileData === 'function') {
-                const cachedData = getCachedProfileData(filename);
-                if (cachedData) {
-                    console.log(`📦 Using cached profile data: ${filename}`);
-                    selectedTemplateProfile = cachedData;
-                    return cachedData;
+        async function loadProfileData(filename) {
+            const data = hydratedTestProfileFilename === filename && !activeTestProfileLoad
+                ? fields : await loadTestProfile(filename);
+            if (!data) return null;
+            selectedTemplateProfile = data;
+            setProfileDataLoaded(filename, data);
+            if (typeof saveRestorationState === 'function') {
+                window.currentlyLoadedProfileFilename = filename;
+                try {
+                    saveRestorationState();
+                } finally {
+                    delete window.currentlyLoadedProfileFilename;
                 }
             }
-
-            // 🔒 MARK AS LOADING: Prevent duplicate requests
-            if (typeof setProfileDataLoading === 'function') {
-                setProfileDataLoading(filename);
-            }
-
-            try {
-                console.log(`🔄 Loading profile data: ${filename} (attempt ${retryCount + 1}/${maxRetries + 1})`);
-
-                const assn_ID = fields.assn_ID.value;
-                const formData = new FormData();
-                formData.append('action', 'loadProfile');
-                formData.append('assn_ID', assn_ID);
-                formData.append('filename', filename);
-                formData.append('isAuthorMode', 'true'); // Add context for better server handling
-
-                const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
-                    method: 'POST',
-                    body: formData
-                });
-
-                if (!response.ok) {
-                    const errorText = await response.text();
-                    console.error(`❌ Profile load failed (attempt ${retryCount + 1}): ${response.status} - ${errorText.substring(0, 200)}`);
-
-                    // Retry logic for HTTP 400/500 errors
-                    if (retryCount < maxRetries && (response.status === 400 || response.status >= 500)) {
-                        console.log(`⏳ Retrying profile load in ${(retryCount + 1) * 500}ms...`);
-                        await new Promise(resolve => setTimeout(resolve, (retryCount + 1) * 500));
-                        return loadProfileData(filename, retryCount + 1);
-                    }
-
-                    throw new Error(`Failed to load profile: ${response.status} - ${errorText.substring(0, 100)}`);
-                }
-
-                const result = await response.json();
-                Logger.debug('📋 Profile load response keys:', Object.keys(result));
-
-                if (result.success && result.profileData) {
-                    selectedTemplateProfile = result.profileData;
-                    console.log(`✅ Profile loaded successfully: ${filename}`, selectedTemplateProfile);
-                    console.log(`🏢 Profile association name: ${selectedTemplateProfile.assn_name || 'Not available'}`);
-
-                    // 🔓 MARK AS LOADED: Cache the result and clear loading state
-                    if (typeof setProfileDataLoaded === 'function') {
-                        setProfileDataLoaded(filename, result.profileData);
-                    }
-
-                    // Update the global test profile state using profiler_form.php function
-                    if (typeof setCurrentTestProfile === 'function') {
-                        setCurrentTestProfile(filename, false);
-                        console.log(`🌐 Global test profile state updated: ${filename}`);
-                    } else {
-                        console.warn('❌ setCurrentTestProfile function not available');
-                    }
-
-                    // 🆕 ENHANCED: Save restoration state after profile loads successfully
-                    console.log('🔍 Profile loaded - calling saveRestorationState with filename:', filename);
-                    if (typeof saveRestorationState === 'function') {
-                        // Store the actual filename temporarily for saveRestorationState to access
-                        window.currentlyLoadedProfileFilename = filename;
-                        saveRestorationState();
-                        console.log('💾 Restoration state saved after profile load');
-                        // Clean up the temporary variable after a brief delay
-                        setTimeout(() => {
-                            delete window.currentlyLoadedProfileFilename;
-                        }, 100);
-                    } else {
-                        console.warn('❌ saveRestorationState function not available');
-                    }
-
-                    return result.profileData;
-                } else {
-                    throw new Error(result.message || 'Failed to load profile data');
-                }
-
-            } catch (error) {
-                console.error('Error loading profile data:', error);
-                
-                // 🔓 CLEAR LOADING STATE: Mark as completed even on error to prevent stuck state
-                if (typeof setProfileDataLoaded === 'function') {
-                    setProfileDataLoaded(filename, null);
-                }
-
-                showAlert(`Failed to load profile "${filename}": ${error.message}`, 'Profile Load Error', 'error');
-
-                // Reset to default
-                const dropdown = document.getElementById('templateProfileSelector');
-                if (dropdown) {
-                    dropdown.value = '';
-                }
-                selectedTemplateProfile = null;
-            }
+            return data;
         }
 
         // Ensure Dev-profiles directory exists and has at least one profile
@@ -6117,7 +5982,7 @@ setTimeout(() => {
                 }
 
                 const assn_ID = getAssnID();
-                const apiUrl = `${apiUrlBase}/docs_factory/utilities/get_image_path.php?current_path=${encodeURIComponent(pathForAPI)}&assn_ID=${encodeURIComponent(assn_ID)}`;
+                const apiUrl = `${apiUrlBase.replace(/\/+$/, '')}/docs_factory/utilities/get_image_path.php?current_path=${encodeURIComponent(pathForAPI)}&assn_ID=${encodeURIComponent(assn_ID)}`;
                 console.log("🔍 Calling image path API:", apiUrl);
 
                 const response = await hoaFetch(apiUrl, {
@@ -6125,11 +5990,10 @@ setTimeout(() => {
                     credentials: 'same-origin' // Include session cookies
                 });
 
-                if (!response.ok) {
-                    throw new Error(`Server error: ${response.status} ${response.statusText}`);
-                }
-
                 const pathData = await response.json();
+                if (!response.ok) {
+                    throw new Error(pathData.error || `Server error: ${response.status} ${response.statusText}`);
+                }
                 console.log("📁 Server path response:", pathData);
 
                 if (!pathData.success) {
@@ -6682,7 +6546,7 @@ setTimeout(() => {
                         }
 
                         const assn_ID_upload = getAssnID();
-                        const apiUrl = `${apiUrlBase}/docs_factory/utilities/get_image_path.php?current_path=${encodeURIComponent(pathForAPI)}&assn_ID=${encodeURIComponent(assn_ID_upload)}`;
+                        const apiUrl = `${apiUrlBase.replace(/\/+$/, '')}/docs_factory/utilities/get_image_path.php?current_path=${encodeURIComponent(pathForAPI)}&assn_ID=${encodeURIComponent(assn_ID_upload)}`;
                         console.log("🔍 Calling image path API for upload:", apiUrl);
 
                         const response = await hoaFetch(apiUrl, {
@@ -6690,11 +6554,10 @@ setTimeout(() => {
                             credentials: 'same-origin' // Include session cookies
                         });
 
-                        if (!response.ok) {
-                            throw new Error(`Server error: ${response.status} ${response.statusText}`);
-                        }
-
                         const pathData = await response.json();
+                        if (!response.ok) {
+                            throw new Error(pathData.error || `Server error: ${response.status} ${response.statusText}`);
+                        }
                         console.log("📁 Server path response for upload:", pathData);
 
                         if (!pathData.success) {

@@ -65,6 +65,7 @@ const context = vm.createContext({
 });
 vm.runInContext(section(generate, '    function markdownBodyIsEmpty(', '    async function genDoc2('), context);
 const publishContext = vm.createContext({
+    isCurrentlyInAuthorMode: () => false,
     HOAAuthorPublication: { consumeReturn: () => false },
     console: { log() {} },
     document: { getElementById: () => null },
@@ -75,7 +76,7 @@ const publishContext = vm.createContext({
     updatePackagePublishTemplateDisplay() {},
     setTimeout,
 });
-vm.runInContext(section(publish, '    function onPublishTabActivated()', '    /**\n     * Download a file securely'), publishContext);
+vm.runInContext(section(publish, '    async function onPublishTabActivated()', '    /**\n     * Download a file securely'), publishContext);
 
 async function run() {
     await publishContext.onPublishTabActivated();

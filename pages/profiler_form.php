@@ -2756,6 +2756,16 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         const TEMPLATE_HOAINFO_LONG = <?php echo json_encode($template_hoainfo); ?>;
 
         var formsdata = {}; // Global for profile data
+        let resolveProfileFieldsReady;
+        let rejectProfileFieldsReady;
+        const profileFieldsReady = new Promise((resolve, reject) => {
+            resolveProfileFieldsReady = resolve;
+            rejectProfileFieldsReady = reject;
+        });
+        profileFieldsReady.catch(error => console.error('Profile initialization failed:', error));
+        let activeTestProfileLoad = null;
+        let testProfileLoadVersion = 0;
+        let hydratedTestProfileFilename = null;
         document.addEventListener("DOMContentLoaded", function() {
             let attempts = 0;
             const maxAttempts = 10;
@@ -3390,6 +3400,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         let request = new XMLHttpRequest(); // Get json file with form fields setup info
         request.open('GET', '../docs_factory/formfields.json', true);
         request.onload = function() { // Load forms info
+            try {
             if (request.status >= 200 && request.status < 400) {
                 formsdata = JSON.parse(request.responseText); // Success			
                 // Initialize field values here
@@ -3491,6 +3502,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 window.hoaEdOrgCapture.applyToFields(fields);
                 numFieldEntries = Object.keys(fields).length; // Get number of field entries
                 HOAWorkspace.markProfileBaseline();
+                resolveProfileFieldsReady();
                 formsdata["setup"]["_section_errors"] = 0; // Mark as validated (no errors) so ignored on form validation
 
                 let assn_ID = loadCookie(); // Load association ID from cookie, if it exists
@@ -4790,12 +4802,17 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
             } else {
                 // Reached target server but returned  error
-                console.warn.log("Failed to detect form fields information file.")
+                rejectProfileFieldsReady(new Error('Cannot load profile field configuration (HTTP ' + request.status + '). Reload the application.'));
+            }
+            } catch (error) {
+                rejectProfileFieldsReady(error);
+                console.error('Cannot initialize profile fields:', error);
+                showAlert('Cannot initialize profile fields: ' + error.message);
             }
         }
         request.send(); // Send request to load formfields.json
         request.onerror = function() {
-            console.warn.log("Unable to read form fields information"); // Log error if unable to read form fields information
+            rejectProfileFieldsReady(new Error('Cannot read profile field configuration. Reload the application.'));
         }
 
 
@@ -13363,11 +13380,11 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     return result.profiles || [];
                 } else {
                     console.error('getTestProfiles: Error from server:', result.message);
-                    return [];
+                    throw new Error(result.message || 'Cannot load test profile list.');
                 }
             } catch (error) {
                 console.error('getTestProfiles: Fetch error:', error);
-                return [];
+                throw error;
             }
         }
 
@@ -13428,8 +13445,33 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             loadTestProfile(selectedProfile);
         }
 
-        async function loadTestProfile(filename, showError = true) {
+        function loadTestProfile(filename, showError = true) {
+            if (activeTestProfileLoad?.filename === filename) return activeTestProfileLoad.promise;
+            const version = ++testProfileLoadVersion;
+            const promise = loadTestProfileIntoFields(filename, showError, version);
+            activeTestProfileLoad = {filename, promise};
+            promise.then(() => {
+                if (activeTestProfileLoad?.promise === promise) activeTestProfileLoad = null;
+            }, () => {
+                if (activeTestProfileLoad?.promise === promise) activeTestProfileLoad = null;
+            });
+            return promise;
+        }
+
+        async function ensureAuthorProfileReady() {
+            await profileFieldsReady;
+            while (activeTestProfileLoad) await activeTestProfileLoad.promise;
+            if (getCurrentTestProfile()?.isNew) return;
+            const filename = HOAWorkspaceStorage.getItem('lastSelectedTestProfile') ||
+                getCurrentTestProfile()?.filename;
+            if (filename && hydratedTestProfileFilename !== filename) {
+                await loadTestProfile(filename);
+            }
+        }
+
+        async function loadTestProfileIntoFields(filename, showError, version) {
             try {
+                await profileFieldsReady;
                 const assn_ID = resolveProfileAssociationId();
 
                 const formData = new FormData();
@@ -13447,6 +13489,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 }
 
                 const result = await response.json();
+                if (version !== testProfileLoadVersion) return null;
+                if (result.success && (!result.profileData || typeof result.profileData !== 'object' || Array.isArray(result.profileData))) {
+                    throw new Error('The server returned invalid test profile data.');
+                }
 
                 if (result.success) {
                     // Close dialog first
@@ -13483,7 +13529,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
                     // Profile loaded successfully - label will show this
                     HOAWorkspace.markProfileBaseline();
+                    hydratedTestProfileFilename = filename;
+                    HOAWorkspaceStorage.setItem('lastSelectedTestProfile', filename);
                     Logger.verbose('✅ Test profile loaded successfully:', filename);
+                    return result.profileData;
 
                 } else {
                     throw new Error(result.message || 'Failed to load profile');
@@ -13502,6 +13551,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         }
 
         function clearFormForNewTestProfile() {
+            testProfileLoadVersion++;
+            activeTestProfileLoad = null;
+            hydratedTestProfileFilename = null;
+            HOAWorkspaceStorage.removeItem('lastSelectedTestProfile');
             // Clear all form fields except system fields
             for (const key in fields) {
                 if (fields.hasOwnProperty(key) && !key.startsWith('_') && key !== 'app_version') {
@@ -13746,11 +13799,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     HOAWorkspaceStorage.setItem('lastSelectedTestProfile', e.target.value);
                     console.log('💾 Saved test profile to localStorage:', e.target.value);
                     try {
-                        // Don't show error alert - if there's a transient error, profile may still load
-                        await loadTestProfile(e.target.value, false);
+                        await loadTestProfile(e.target.value);
                     } catch (error) {
-                        // Silently handle - error already logged
-                        Logger.debug('Profile selector: Load failed, but profile may recover:', error.message);
+                        console.error('Profile selector load failed:', error);
                     }
                 } else {
                     // Clear localStorage when deselected
@@ -13801,6 +13852,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             console.log('🔍 Populating global profile selector...');
 
             try {
+                await profileFieldsReady;
                 // In author mode, server uses author_id from session, not assn_ID
                 // We just need to pass a non-empty string to satisfy server validation
                 const assn_ID_from_fields = (typeof fields !== 'undefined' && fields && fields.assn_ID) ? fields.assn_ID.value : '';
@@ -13841,20 +13893,11 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     if (lastSelectedProfile && dropdown.value === lastSelectedProfile) {
                         console.log('📥 Auto-loading profile from localStorage:', lastSelectedProfile);
                         try {
-                            await loadTestProfile(lastSelectedProfile, false);
+                            await ensureAuthorProfileReady();
                             // DON'T call updateProfileSelectorDisplay() - it will override our selection
                             return; // Exit early to skip the updateProfileSelectorDisplay call below
                         } catch (autoLoadErr) {
-                            // Startup timing can race initial profile hydration; retry once shortly after init.
-                            console.warn('Auto-load profile failed on first attempt, retrying once:', autoLoadErr?.message || autoLoadErr);
-                            setTimeout(async () => {
-                                try {
-                                    await loadTestProfile(lastSelectedProfile, false);
-                                } catch (retryErr) {
-                                    console.warn('Auto-load profile retry failed:', retryErr?.message || retryErr);
-                                    updateProfileSelectorDisplay();
-                                }
-                            }, 450);
+                            console.error('Cannot restore selected test profile:', autoLoadErr);
                             return;
                         }
                     }
@@ -13868,17 +13911,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             } catch (error) {
                 console.error('Error populating global profile selector:', error);
 
-                // Startup/login can race field/session hydration. Retry briefly before showing hard failure.
-                const retryCount = window._profileSelectorRetryCount || 0;
-                if (isAuthorMode() && retryCount < 2) {
-                    window._profileSelectorRetryCount = retryCount + 1;
-                    console.warn(`Retrying global profile selector load (${window._profileSelectorRetryCount}/2)...`);
-                    setTimeout(() => populateGlobalProfileSelector(), 500);
-                    return;
-                }
-
-                window._profileSelectorRetryCount = 0;
                 dropdown.innerHTML = '<option value="">Error loading profiles</option>';
+                showAlert('Cannot load test profile list: ' + error.message);
             }
         }
 

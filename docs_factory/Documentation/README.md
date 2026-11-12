@@ -45,6 +45,18 @@ elements carry equivalent query parameters via `hoaRequestUrl`. Static assets an
 external URLs are not decorated. Invalid or conflicting context, obsolete callers,
 and mismatched logins are rejected visibly. These context markers are not
 permissions: existing authorization and path/write guards still apply.
+Image-picker and upload path requests normalize the trailing base-URL slash so
+their endpoint URLs receive the same window-context headers as other requests.
+
+Author test profiles hydrate through `loadTestProfile` in the main entry point.
+The editor delegates to that loader; repeated requests for the same in-flight
+selection share a promise, and older responses cannot replace a newer selection.
+Loading waits for profile field initialization. Publish awaits confirmed
+hydration rather than a nonempty association ID or a timed retry, and returning
+to Publish preserves edits to the already loaded profile. Failures are surfaced
+and remain retryable rather than leaving a stuck loading flag.
+Run `node docs_factory/tests/author_profile_readiness_test.js` for delayed loads,
+stale responses, failed hydration, editor synchronization, and unsaved edits.
 
 Switching mode validates access, drains in-flight application requests, and
 reloads only that window with an explicit `hoa_mode` URL. New mode-sensitive

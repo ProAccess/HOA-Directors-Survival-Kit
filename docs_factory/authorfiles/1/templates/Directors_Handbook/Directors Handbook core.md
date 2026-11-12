@@ -254,6 +254,8 @@ Except for *executive sessions* permitted by statute, meetings must be open and 
 
 ### Hybrid and virtual meetings{#virtual_meetings}
 
+![](images-md/zoom meeting.jpg){position=float-left cap_width=50% cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain}
+
 {adaptiveTopic("meetings/virtual_meetings")}
 
 ### Recording meetings
@@ -441,7 +443,7 @@ Someone has to be responsible for making sure the whole thing works. That's the 
 * Identify problem areas and coordinate the resources and processes to address them.
 * Look for ways to leave things better than we found them.
 * Promote the Association within the neighborhood. Help residents feel good about being part of it and contributing to it.
-* Enhance the Association's reputation outside the neighborhood — with the city, real-estate professionals, and others.
+* Enhance the Association's reputation outside the neighborhood — with the city, real-estate professionals, and others.Keeping up with industry developments
 * Build the team. Recruit talented people for the Board and committees. *Putting strong candidates in front of the membership before an election is among the most consequential things you'll do.* Identify future leaders and bring them into the work.
 * Set an example. How you lead shapes how future Presidents will lead.
 * Foster team spirit. Mutual support and encouragement build momentum, and momentum helps overcome obstacles.
@@ -912,7 +914,6 @@ The example below is just that — an example not suitable for actual use but us
 Reserves are set aside for components with a finite useful life and a replacement or restoration cost high enough to justify dedicated long-term saving: paving, concrete, and walkways; perimeter and common area fencing; exterior painting of common structures; irrigation systems and hardscape; exterior and pathway lighting; mailbox structures; {ifThen(valueExists(tennis_courts), "tennis courts and surfaces; ")}{ifThen(valueExists(laundry_rooms), "laundry rooms; ")}{ifThen(valueExists(pools), "pool/spa equipment, surfaces, and mechanical systems, ")}and any other major component our Association is responsible for maintaining.
 
 ![What Reserves Cover — The Reserves study is extremely important and will profoundly affect the future of your community.](images-md/foresee-reserves.jpg){width=100% position=center cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=italic cap_label_style=plain}
-
 ### The reserves study
 
 A reserves study is not something that should be attempted by lay directors as it involves extensive knowledge of engineering, construction, costing, accounting and law. A professional reserve report company is set up to efficiently conduct the study and produce the required report. It should engage qualified professionals to assess each major component's current condition, estimated remaining useful life, and projected replacement cost. From these inputs, the study calculates how much the Association should currently have in reserves — expressed as a *percent funded* — and how much should be contributed each year to remain on a fully funded trajectory.
