@@ -86,6 +86,15 @@ and remain retryable rather than leaving a stuck loading flag.
 Run `node docs_factory/tests/author_profile_readiness_test.js` for delayed loads,
 stale responses, failed hydration, editor synchronization, and unsaved edits.
 
+Financial example inputs, assumptions, provenance, and maintenance steps are
+documented in [Maintaining the handbook's financial examples](Handbook_Financial_Examples.md).
+Symfony processing retains prior runtime variables and returns actual `let()`
+assignments, including reassignments. The browser copies successful Symfony
+assignments rather than evaluating them again in JavaScript.
+Run `node docs_factory/tests/financial_runtime_values_test.js` and
+`php docs_factory/tests/financial_runtime_values_test.php` for runtime and reserve
+reconciliation regressions.
+
 Switching mode validates access, drains in-flight application requests, and
 reloads only that window with an explicit `hoa_mode` URL. New mode-sensitive
 requests are blocked during the transition. Full navigation discards the old

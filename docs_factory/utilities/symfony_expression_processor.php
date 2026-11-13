@@ -564,7 +564,7 @@ try {
         $symfonyContent = convertToSymfonySyntax($content);
 
         // Process template
-        $result = $handler->processTemplate($symfonyContent, $variables);
+        $result = $handler->processTemplate($symfonyContent, array_merge($variables, $runtimeVariables));
         $insertTraceBuffer = $handler->consumeInsertTraceBuffer();
 
         $hasLegalFunctionCall = preg_match('/\b(adaptiveTopic|legalExists|legalVersion)\s*\(/i', (string)$content) === 1;
@@ -600,9 +600,8 @@ try {
             }, (array)($result['errors'] ?? []))) : [],
         ]);
 
-        // Get ONLY NEW runtime variables created by let() (not the original variables)
-        $allVariables = $handler->getAllVariablesWithValues();
-        $newRuntimeVariables = array_diff_key($allVariables, $variables);
+        // Return actual let() assignments, including reassignment of existing variables.
+        $newRuntimeVariables = $handler->getAssignedRuntimeVariables();
 
         // Merge with existing runtime variables
         $updatedRuntimeVariables = array_merge($runtimeVariables, $newRuntimeVariables);

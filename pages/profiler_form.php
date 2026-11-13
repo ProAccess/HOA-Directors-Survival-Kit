@@ -7369,36 +7369,19 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 // First, try Symfony for superior author-friendly error messages
                 const symphonyResult = await callSymfonyProcessor(expression, templateData, context);
 
-                // 🔄 CRITICAL: For let() expressions, ALSO call JavaScript version to update fields object
-                // Symfony evaluation happens in separate PHP instance per AJAX call (no state persistence)
-                // JavaScript let() updates the global fields object which persists across expressions
+                // Persist Symfony's assignment without re-evaluating numeric strings in JavaScript.
                 if (expression.trim().startsWith('let(')) {
-                    try {
-                        evaluateWithJavaScript(expression, templateData);
-                        Logger.debug(`🔄 let() expression also executed in JavaScript to update fields object`);
-
-                        // 🔧 CRITICAL FIX: Update templateData with new variable from let()
-                        // Extract variable name from let("varName", value) expression
-                        const letMatch = expression.match(/let\s*\(\s*["']([^"']+)["']/);
-                        if (letMatch && letMatch[1]) {
-                            const varName = letMatch[1];
-                            // Check window.fields AFTER JavaScript evaluation created it
-                            if (window.fields && window.fields[varName] !== undefined) {
-                                const varValue = (window.fields[varName] && typeof window.fields[varName] === 'object' && 'value' in window.fields[varName]) ?
-                                    window.fields[varName].value :
-                                    window.fields[varName];
-                                templateData[varName] = varValue;
-                                // Also update the full template data cache
-                                if (window._fullTemplateData) {
-                                    window._fullTemplateData[varName] = varValue;
-                                }
-                                Logger.debug(`✅ Updated templateData with let() variable: ${varName} = ${varValue}`);
-                            } else {
-                                console.warn(`⚠️ let() variable ${varName} not found in window.fields after evaluation`);
-                            }
-                        }
-                    } catch (jsError) {
-                        console.warn(`⚠️ JavaScript let() failed, but Symfony succeeded:`, jsError);
+                    const letMatch = expression.match(/^let\s*\(\s*["']([^"']+)["']/);
+                    const varName = letMatch?.[1];
+                    if (!varName || !Object.prototype.hasOwnProperty.call(window._symphonyRuntimeVars || {}, varName)) {
+                        throw new Error('Symfony did not return the assigned runtime variable.');
+                    }
+                    const varValue = window._symphonyRuntimeVars[varName];
+                    window.fields = window.fields || {};
+                    window.fields[varName] = { value: varValue };
+                    templateData[varName] = varValue;
+                    if (window._fullTemplateData) {
+                        window._fullTemplateData[varName] = varValue;
                     }
                 }
 

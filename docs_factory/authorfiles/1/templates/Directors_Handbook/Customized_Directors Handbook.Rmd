@@ -1032,7 +1032,7 @@ ___
 | | | | | | ***Current*** |
 | 1 | 3 | 5/13/2026 | 6/15/2026 | Sarah | Have exterior light fixtures and electrical boxes painted |
 | 2 | 3 | 5/13/2026 | 6/15/2026 | Jim & Kevin | Locate source of replacement mailboxes to fit current mailbox standards. |
-| 4 | 4 | 5/13/2026 | 5/22/2026 | Sarah | Send "Final notice to correct condition" to 417 |
+| 4 | 4 | 5/13/2026 | 5/22/2026 | Sarah | Send "Final notice to correct condition" to 417 Windmill Lane |
 | 6 | 4 | 5/13/2026 | 7/8/2026 | Sarah | Establish budget expense account for CAI membership dues plus nominal amounts for educational events and publications. |
 | | | | | | |
 | | | | | | ***Standing*** |
@@ -1043,7 +1043,7 @@ ___
 | | | | | | ***Completed*** |
 | 22 | 5 | | | Sarah | Deck constructed without AC application. Get AC application from 340 Windmill Lane. |
 | 23 | 5 | | 3/10/2026 | Sarah | Lamps 28, 29, 34 out. Replace. |
-| 24 | 3 | | 5/1/2026 | Sarah | Dead plants at 147 still not removed or replaced. Send notice if not corrected by 5/31. |
+| 24 | 3 | | 5/1/2026 | Sarah | Dead plants at 147 Wildflower Lane still not removed or replaced. Send notice if not corrected by 5/31. |
 ___
 \newpage
 
@@ -1302,27 +1302,27 @@ ___
 
 | Component / Basis | Est. Life | Est. Remain. Life | Replacement Cost | % Funded | Annual Funding | % Transfer |
 | ----------- | -: | --: | ---: | --: | --: | --: |
-| **Roofs** - 19 residential building envelope(s) | 25 | 18 | 0 | 28% | 0 | 0% |
-| **Siding** - 19 residential building envelope(s) | 30 | 20 | 0 | 33.3% | 0 | 0% |
-| **Balconies** - 150 dwelling-facing balcony/deck structures | 25 | 16 | 0 | 36% | 0 | 0% |
-| **Asphalt** - Streets, drives, and parking | 20 | 12 | 0 | 40% | 0 | 0% |
-| **Sidewalks** - Sidewalks and paths | 35 | 25 | 0 | 28.6% | 0 | 0% |
-| **Underground Pipes** - Common-area underground water, sewer, and drainage lines | 40 | 30 | 0 | 25% | 0 | 0% |
-| **Pool Pump** - 1 pool circulation pump assembly(ies) | 15 | 10 | 0 | 33.3% | 0 | 0% |
-| **Pool Filter** - 1 pool filtration vessel(s) | 12 | 8 | 0 | 33.3% | 0 | 0% |
-| **Pool Furniture** - Pool deck furniture, shade fixtures, and accessories | 12 | 7 | 0 | 41.7% | 0 | 0% |
-| **Pool Replaster** - 1 pool shell finish/plaster cycle(s) | 15 | 12 | 0 | 20% | 0 | 0% |
-| **Tennis Court Resurfacing** - 2 tennis court(s) | 10 | 6 | 0 | 40% | 0 | 0% |
-| **Tennis Court Replacement** - 2 tennis court(s) | 30 | 20 | 0 | 33.3% | 0 | 0% |
-| **Clubhouse Roof** - 1 Clubhouse roof system(s) | 30 | 20 | 0 | 33.3% | 0 | 0% |
-| **Clubhouse Windows/Siding** - 1 Clubhouse window and siding assembly(ies) | 25 | 15 | 0 | 40% | 0 | 0% |
-| **Clubhouse Refurbishment** - 1 clubhouse facility(ies) | 20 | 15 | 0 | 25% | 0 | 0% |
-| **Fences & Gates** - Perimeter fencing, pedestrian gates, and vehicle gates | 25 | 18 | 0 | 28% | 0 | 0% |
-| **Elevator Systems** - 2 elevator system(s) | 30 | 20 | 0 | 33.3% | 0 | 0% |
-| **Laundry Equipment** - 3 laundry room(s) | 15 | 10 | 0 | 33.3% | 0 | 0% |
-| **Lighting** - Common-area poles, bollards, fixtures, and control components | 20 | 12 | 0 | 40% | 0 | 0% |
-| **Irrigation** - Controllers, valves, mains/laterals, and irrigation appurtenances | 25 | 15 | 0 | 40% | 0 | 0% |
-| **Signage** - Monument, directional, and regulatory sign assemblies | 20 | 12 | 0 | 40% | 0 | 0% |
+| **Roofs** - 19 residential building envelope(s) | 25 | 18 | 177,461 | 28% | 7,098 | 10.9% |
+| **Siding** - 19 residential building envelope(s) | 30 | 20 | 152,109 | 33.3% | 5,070 | 7.8% |
+| **Balconies** - 150 dwelling-facing balcony/deck structures | 25 | 16 | 76,055 | 36% | 3,042 | 4.7% |
+| **Asphalt** - Streets, drives, and parking | 20 | 12 | 101,406 | 40% | 5,070 | 7.8% |
+| **Sidewalks** - Sidewalks and paths | 35 | 25 | 141,969 | 28.6% | 4,056 | 6.3% |
+| **Underground Pipes** - Common-area underground water, sewer, and drainage lines | 40 | 30 | 162,250 | 25% | 4,056 | 6.3% |
+| **Pool Pump** - 1 pool circulation pump assembly(ies) | 15 | 10 | 30,422 | 33.3% | 2,028 | 3.1% |
+| **Pool Filter** - 1 pool filtration vessel(s) | 12 | 8 | 18,253 | 33.3% | 1,521 | 2.3% |
+| **Pool Furniture** - Pool deck furniture, shade fixtures, and accessories | 12 | 7 | 12,169 | 41.7% | 1,014 | 1.6% |
+| **Pool Replaster** - 1 pool shell finish/plaster cycle(s) | 15 | 12 | 45,633 | 20% | 3,042 | 4.7% |
+| **Tennis Court Resurfacing** - 2 tennis court(s) | 10 | 6 | 20,281 | 40% | 2,028 | 3.1% |
+| **Tennis Court Replacement** - 2 tennis court(s) | 30 | 20 | 45,633 | 33.3% | 1,521 | 2.3% |
+| **Clubhouse Roof** - 1 Clubhouse roof system(s) | 30 | 20 | 76,055 | 33.3% | 2,535 | 3.9% |
+| **Clubhouse Windows/Siding** - 1 Clubhouse window and siding assembly(ies) | 25 | 15 | 50,703 | 40% | 2,028 | 3.1% |
+| **Clubhouse Refurbishment** - 1 clubhouse facility(ies) | 20 | 15 | 60,844 | 25% | 3,042 | 4.7% |
+| **Fences & Gates** - Perimeter fencing, pedestrian gates, and vehicle gates | 25 | 18 | 88,730 | 28% | 3,549 | 5.5% |
+| **Elevator Systems** - 2 elevator system(s) | 30 | 20 | 91,266 | 33.3% | 3,042 | 4.7% |
+| **Laundry Equipment** - 3 laundry room(s) | 15 | 10 | 30,422 | 33.3% | 2,028 | 3.1% |
+| **Lighting** - Common-area poles, bollards, fixtures, and control components | 20 | 12 | 60,844 | 40% | 3,042 | 4.7% |
+| **Irrigation** - Controllers, valves, mains/laterals, and irrigation appurtenances | 25 | 15 | 101,406 | 40% | 4,056 | 6.3% |
+| **Signage** - Monument, directional, and regulatory sign assemblies | 20 | 12 | 40,563 | 40% | 2,028 | 3.1% |
 | **Total annual reserve contribution** |  |  |  |  | **64,900** | **100%** |
 
 This example is *not* a complete reserve study but rather a short example. A real study should include all major reserve components, current condition data, and current replacement pricing.
@@ -1415,11 +1415,11 @@ Example Monthly Income Statement for Redwood Acres{style align=center size=1.2em
 | ---: | ---- | ---: | ---: | ---: |
 | 4000 | Assessment income | 18,333 | 110,000 | 212,300 |
 | 4900 | Other income (interest, late fees, etc.) | 108 | 649 | 1,298 |
-|  | **Total income** | **18,442** | **110,649** | **2,123,001,298** |
+|  | **Total income** | **18,442** | **110,649** | **213,598** |
 | 5000-7999 | Operating expenses | (12,283) | (73,700) | (147,400) |
-|  | **Net operating surplus (deficit)** | **6,158** | **36,949** | **2,122,853,898** |
+|  | **Net operating surplus (deficit)** | **6,158** | **36,949** | **66,198** |
 | 9000 | Reserve transfer | (5,408) | (32,450) | (64,900) |
-|  | **Net after reserve transfer** | **750** | **4,499** | **2,122,788,998** |
+|  | **Net after reserve transfer** | **750** | **4,499** | **1,298** |
 
 <br>
 
@@ -1458,16 +1458,16 @@ Example Balance Sheet Snapshot for Redwood Acres{style align=center size=1.2em w
 | 1110 | Reserve cash | 142,780 |
 | 1200 | Accounts receivable | 1,467 |
 | 1300 | Prepaid expenses | 917 |
-|  | **Total assets** | **184,251,427,801,467** |
+|  | **Total assets** | **163,588** |
 |  | **Liabilities** |  |
 | 2100 | Accounts payable | 1,474 |
 | 2300 | Prepaid assessments | 3,300 |
-|  | **Total liabilities** | **14,743,300** |
+|  | **Total liabilities** | **4,774** |
 |  | **Equity / Fund balances** |  |
-| 3100 | Operating fund balance | 0 |
+| 3100 | Operating fund balance | 16,034 |
 | 3200 | Reserve fund balance | 142,780 |
-|  | **Total equity / fund balances** | **0** |
-|  | **Liabilities + equity** | **NaN** |
+|  | **Total equity / fund balances** | **158,814** |
+|  | **Liabilities + equity** | **163,588** |
 
 <br>
 
@@ -2203,7 +2203,7 @@ ___
 
 **Redwood Acres Homeowners Association**{style align=center size=1.2em}
 
-c/o Community Management Services, 505 Sixtyseventh St; Springfield, California 95008\
+c/o Community Management Services, 505 Sixth St.; Springfield, California 95008\
 
 <br>
 
@@ -2651,7 +2651,7 @@ ___
 
 ### Statement of Records Location
 
-Corporate books and records, including names and addresses of our current members, are located at Community Management Services, 505 Sixtyseventh St, Springfield, California 95008. They may be examined by members by appointment during normal business hours.
+Corporate books and records, including names and addresses of our current members, are located at Community Management Services, 505 Sixth St., Springfield, California 95008. They may be examined by members by appointment during normal business hours.
 
 ___
 \newpage
@@ -2792,7 +2792,7 @@ ___
 
 **Redwood Acres Homeowners Association**{style align=center color=accent size=1.2em}
 
-c/o Community Management Services; 505 Sixtyseventh St; Springfield, California 95008 ; margesimpson@communitymanagementsvcs.com{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
+c/o Community Management Services; 505 Sixth St.; Springfield, California 95008 ; margesimpson@bestmgt.com{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
 
 <br>
 
@@ -2858,7 +2858,7 @@ We send whichever one of these is appropriate should the previous *Request to co
 
 **Redwood Acres Homeowners Association**{style align=center color=accent size=1.2em}
 
-c/o Community Management Services; 505 Sixtyseventh St; Springfield, California 95008 ; margesimpson@communitymanagementsvcs.com{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
+c/o Community Management Services; 505 Sixth St.; Springfield, California 95008 ; margesimpson@bestmgt.com{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
 
 ***Final notice to correct condition*** 
 
@@ -2902,7 +2902,7 @@ ___
 
 **Redwood Acres Homeowners Association**{style align=center color=accent size=1.2em}
 
-c/o Community Management Services; 505 Sixtyseventh St; Springfield, California 95008 ; margesimpson@communitymanagementsvcs.com{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
+c/o Community Management Services; 505 Sixth St.; Springfield, California 95008 ; margesimpson@bestmgt.com{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
 
 ***Final notice to submit application***
 
@@ -2963,7 +2963,7 @@ Our Bylaws may have specific requirements for delivery of this notice. We must e
 
 **Redwood Acres Homeowners Association**{style align=center color=accent size=1.2em}
 
-c/o Community Management Services; 505 Sixtyseventh St; Springfield, California 95008 ; margesimpson@communitymanagementsvcs.com{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
+c/o Community Management Services; 505 Sixth St.; Springfield, California 95008 ; margesimpson@bestmgt.com{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
 
 ***Notice of hearing*** 
 Notice date: [date of notice]

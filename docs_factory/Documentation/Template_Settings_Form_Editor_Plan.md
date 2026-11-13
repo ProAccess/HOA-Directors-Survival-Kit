@@ -1,0 +1,181 @@
+# Template settings and shared form editor implementation plan
+
+## Goal and scope
+
+Replace handbook-specific financial controls with template-defined settings,
+then reuse the definition editor for the existing profile forms. Preserve the
+handbook's current allocation-based teaching model and existing saved values.
+Design reusable components without attempting a cross-industry conversion now.
+
+This is a plan, not an implemented schema or migration.
+
+## Architectural boundaries
+
+- `pages/profiler_form.php` remains the main entry point; included generation,
+  editor, and publishing scripts share JavaScript globals.
+- New form UI belongs in a namespaced module, using the existing dialog lifecycle.
+  Do not introduce duplicate global helpers or error-analysis functions.
+- Definitions describe fields, layout, defaults, calculations, and checks.
+  They contain no executable JavaScript/PHP or arbitrary rendering HTML.
+- Profile facts remain in profiles. Publication choices remain in publication
+  YAML. Derived results are evaluated, not persisted as competing inputs.
+- Shared components serve both forms; adapters preserve their different formats,
+  storage, permissions, and behavior.
+- Symfony-first evaluation remains authoritative. JavaScript fallback must not
+  create a second independently maintained calculation model.
+
+## Phase 1 — Inventory, baseline, and definition contract
+
+Trace existing financial overrides end to end: property dialog, YAML persistence,
+generation inputs, cache fingerprints, packaging, and installed document use.
+Inventory the profile definition's field types, dynamic options, appearance
+settings, help/proof expressions, validation, and dependencies.
+
+Capture baseline financial results for representative profiles, including missing
+optional values and absent amenities. Do not overwrite user outputs.
+
+Define a small, versioned JSON contract supporting:
+
+- Stable definition, field, group, and table-row identifiers.
+- Numeric, text, checkbox, and selection fields; groups and fixed-row tables.
+- Labels, units, help, defaults, limits, and conditional visibility.
+- Read-only calculated fields with explicit dependencies.
+- Reconciliation checks with author-friendly messages.
+- Explicit mappings to existing template variable names.
+
+Initially use a fixed component inventory with editable cells, not arbitrary
+row addition. Repeatable rows can follow once stable row references are designed.
+
+**Exit:** agreed example definition, baseline fixtures, documented precedence and
+validation rules. Unknown schema versions fail explicitly.
+
+## Phase 2 — Definition loader and shared calculation service
+
+Add validated, template-local definition loading through existing authenticated,
+workspace-aware file/path infrastructure. Declare the definition in publication
+metadata rather than hard-coding the handbook folder name.
+
+Resolve values in this order: definition defaults, migrated legacy values, explicit
+saved settings. Profile facts are read-only inputs, not silently overridden.
+Distinguish blank, zero, false, missing, and invalid values.
+
+Evaluate dependencies in order. Detect cycles, unknown references, name collisions,
+division by zero, and nonfinite results. Restrict formula capabilities to pure,
+approved functions: no includes, assignments, file access, or AI/network calls.
+Reuse the existing evaluator's parsing/error facilities rather than regex-based
+formula analysis or a separate language.
+
+**Exit:** deterministic results matching baseline; identical evaluation contract
+available to dialog preview, Test & Debug, and publishing.
+
+## Phase 3 — Handbook settings dialog
+
+Show **Template-Specific Settings** only when a definition exists. Provide
+**Configure Financial Examples…**, a summary, and **Restore Defaults**.
+No generic enable checkbox; legacy disabled overrides resolve to existing defaults.
+
+Provide budget/utility assumptions, a compact reserve-component table, and
+financial-statement assumptions. Calculated cells are read-only with a
+"How calculated" explanation. Show input origins and the current test profile.
+
+Edits remain a draft until confirmed. Cancel changes nothing; failed validation
+keeps the draft available for correction. Restore Defaults also requires Save.
+If settings are nested in Publication Properties, the outer Cancel must cancel
+their changes too.
+
+Preserve the current reserve-transfer formula and financial meaning. Explain
+that replacement costs are allocation-derived and "% Funded" is age-based.
+Do not silently make reserve funding follow a different override formula.
+
+**Exit:** accessible keyboard-operable dialog, correct zero handling, scoped reset,
+predictable Save/Cancel, and no UI on unrelated templates.
+
+## Phase 4 — Persistence, migration, and generation integration
+
+Store settings under a versioned publication-YAML namespace. Migrate
+`special_author_overrides` without discarding the original data. Preserve inactive
+legacy values for recovery, but do not activate them accidentally.
+
+Preserve per-publication isolation, even when variants share one definition.
+Missing settings use defaults; invalid settings stop processing with specifics.
+Validate on the server and use conflict detection plus atomic writes.
+
+Wire one resolved settings/calculation path into editor testing, author Publish,
+normal document creation, and publishing saved documents. Consolidate duplicate
+transfer formulas only after equivalence tests; preserve public template variables.
+Avoid evaluating profile-dependent defaults too early or freezing them into saved
+publication values.
+
+Include definitions and values in package validation, export/install, catalog
+delivery, preparation-cache fingerprints, and cache invalidation. Do not reuse
+prepared output after settings, formulas, definitions, or profile inputs change.
+
+**Exit:** legacy and migrated outputs agree; round-trip packaging works; edits
+persist across reloads; author and normal modes agree; stale output is rejected.
+
+## Phase 5 — Visual definition editor
+
+Reuse shared field/table/property controls to edit definitions. Start with section
+and field creation, ordering, labels, types, defaults, limits, and help.
+Add formula/reference selection, validation checks, and preview with sample data.
+JSON inspection/import/export is an advanced view of the same draft.
+
+Separate permission to edit values from permission to change definitions.
+Show validation and changes before applying; support revision recovery.
+Renaming/deleting identifiers requires impact checking and explicit confirmation.
+Do not promise complete dependency discovery for dynamically constructed references.
+
+**Exit:** author can create a second small template definition without application
+code changes, and invalid definitions cannot replace a working one.
+
+## Phase 6 — Profile-definition adapter
+
+Adapt `docs_factory/formfields.json` without rewriting its format or changing the
+profile renderer initially. Preserve unsupported/unknown properties losslessly,
+including appearance, option sources, help/proof expressions, and validation.
+Mark unsupported features read-only rather than dropping them.
+
+Profile-definition writes require administrator privileges. Protect identity,
+authentication, storage, and other system-required fields. Provide draft preview,
+impact warnings, backups, and reload guidance. Preserve values in older profiles
+when fields are removed from the visible form.
+
+**Exit:** no-op load/save is structurally equivalent; representative profile fields
+render and behave unchanged; older profiles still load; writes are authorized and
+recoverable.
+
+## Verification gates
+
+- Baseline comparison: default and migrated settings, multiple profiles, empty and
+  zero inputs, with/without applicable amenities.
+- Financial checks: component funding equals transfer; applicable transfer shares
+  total 100%; useful/remaining lives are valid; assets = liabilities + equity.
+  Define rounding tolerances; handle zero-transfer cases explicitly.
+- Failure checks: malformed JSON, unsupported versions, cycles, unknown fields,
+  invalid formulas, conflicting edits, missing definition/package assets.
+- Lifecycle checks: nested cancellation, restore defaults, reload, profile switch,
+  independent windows, and author/normal workspace isolation.
+- Integration checks: Test & Debug, generation, cache invalidation, package
+  installation, and representative actual HTML/PDF outputs.
+- Profile-adapter checks: unknown-property preservation and no-op round trips.
+
+## Decisions and non-goals
+
+Recommended defaults: author-facing template settings; administrator-only shared
+profile-definition changes; no generic enable checkbox; fixed reserve rows first;
+definition selection explicit per publication; values isolated per publication.
+
+Defer alternative reserve financial models, arbitrary layout designers, user-supplied
+scripts, unrestricted formula functions, wholesale profile-format migration, and
+cross-industry terminology/authentication/storage changes.
+
+After handbook and profile reuse are demonstrated, test one small non-HOA
+definition/template pair before generalizing the platform further.
+
+## First implementation milestone
+
+Deliver Phases 1–3 as a reviewable vertical slice using a handbook definition,
+server-calculated draft preview, and compact assumptions dialog. Keep current
+generation unchanged until Phase 4 connects and verifies the new data path.
+Clearly label draft-only behavior; do not imply preview edits affect publishing
+before persistence and generation integration are complete.

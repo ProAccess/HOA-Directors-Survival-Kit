@@ -40,6 +40,7 @@ class TemplateExpressionHandler
 {
     private $expressionLanguage;
     private $availableVariables = [];
+    private array $assignedRuntimeVariables = [];
     private $availableFunctions = [];
     private $currentTemplateDir = '';
     private $includedFiles = []; // Track files included with includeOnce/requireOnce
@@ -719,8 +720,14 @@ class TemplateExpressionHandler
     {
         // Store variable in availableVariables for use in subsequent expressions
         $this->availableVariables[$varName] = $value;
+        $this->assignedRuntimeVariables[$varName] = $value;
         error_log("📝 let(): Created Symfony variable '$varName' = " . (is_scalar($value) ? "'$value'" : gettype($value)));
         return ''; // Return empty string (variable assignment doesn't produce output)
+    }
+
+    public function getAssignedRuntimeVariables(): array
+    {
+        return $this->assignedRuntimeVariables;
     }
 
     /**
