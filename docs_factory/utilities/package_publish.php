@@ -65,7 +65,7 @@ function deleteDirectoryRecursive($dir)
  */
 function packagePublishShouldSkipEntry(string $name): bool
 {
-    if ($name === '.DS_Store' || $name === 'Thumbs.db') {
+    if ($name === '.DS_Store' || $name === 'Thumbs.db' || $name === '.template-settings.lock') {
         return true;
     }
 
@@ -215,7 +215,8 @@ function packageTemplateForPublication($author_id, $template_folder, $markdown_f
             ];
         }
 
-        $manifest = requirePackagedPublicationsManifest($template_path);
+        $settingsDefinitionFiles = [];
+        $manifest = requirePackagedPublicationsManifest($template_path, $settingsDefinitionFiles);
         validatePublicationDownloadFiles($template_path, $manifest);
         $templateIdError = templateIdMismatchError($manifest, (string)$template_folder);
         if ($templateIdError !== null) {
@@ -299,7 +300,7 @@ function packageTemplateForPublication($author_id, $template_folder, $markdown_f
                 $should_copy = false;
                 $destination = null;
 
-                if ($item === '_publications.json') {
+                if ($item === '_publications.json' || in_array($item, $settingsDefinitionFiles, true)) {
                     $should_copy = true;
                     $destination = $package_path . '/' . $item;
                 }

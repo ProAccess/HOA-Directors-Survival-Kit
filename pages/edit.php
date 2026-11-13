@@ -18210,7 +18210,9 @@ You can test various expressions:
                     console.log('📄 Loading publication metadata for template testing:', publicationName);
                     
                     if (typeof loadPublicationMetadata === 'function') {
-                        await loadPublicationMetadata(publicationName);
+                        if (!await loadPublicationMetadata(publicationName, currentPathFile)) {
+                            throw new Error('Cannot load publication metadata and template-specific settings.');
+                        }
                     } else {
                         console.warn('⚠️ loadPublicationMetadata function not available');
                         // Initialize with defaults
@@ -18225,11 +18227,8 @@ You can test various expressions:
                     }
                 }
             } catch (error) {
-                console.warn('⚠️ Error loading publication metadata for testing:', error);
-                // Initialize with defaults on error
-                if (typeof initializeDefaultPublicationMetadata === 'function') {
-                    initializeDefaultPublicationMetadata();
-                }
+                console.error('Error loading publication metadata and template settings for testing:', error);
+                throw error;
             }
 
             // 🆕 TWO-LEVEL EVALUATION: Process includes first, then evaluate expressions in the combined content

@@ -7,7 +7,8 @@ then reuse the definition editor for the existing profile forms. Preserve the
 handbook's current allocation-based teaching model and existing saved values.
 Design reusable components without attempting a cross-industry conversion now.
 
-This is a plan, not an implemented schema or migration.
+This plan describes the staged architecture. Implementation status is recorded
+at the end; the visual definition editor and profile adapter remain future work.
 
 ## Architectural boundaries
 
@@ -30,6 +31,11 @@ Trace existing financial overrides end to end: property dialog, YAML persistence
 generation inputs, cache fingerprints, packaging, and installed document use.
 Inventory the profile definition's field types, dynamic options, appearance
 settings, help/proof expressions, validation, and dependencies.
+
+The profile definition's `setup` section is partially implemented, not unused.
+Current consumers include association identity and shared appearance defaults
+(section colors/borders, label width, and alignment). Preserve these active
+behaviors and unfinished shared-form metadata through the future adapter.
 
 Capture baseline financial results for representative profiles, including missing
 optional values and absent amenities. Do not overwrite user outputs.
@@ -179,3 +185,67 @@ server-calculated draft preview, and compact assumptions dialog. Keep current
 generation unchanged until Phase 4 connects and verifies the new data path.
 Clearly label draft-only behavior; do not imply preview edits affect publishing
 before persistence and generation integration are complete.
+
+## Initial draft-preview slice (historical)
+
+The first slice used a preview-only `template-settings.preview.json` definition.
+Publication Properties discovers it within the authenticated author's template
+folder and offers a draft dialog. Server evaluation uses the existing Symfony
+handler with lexer-validated pure functions and dependency ordering. No settings,
+YAML, profile definitions, or generated documents are written.
+
+This slice deliberately leaves the legacy Special Author Overrides controls
+operational and does not import their values. It includes budget/utility weights,
+statement assumptions, and the 21-component reserve table. A separate native
+modal dialog preserves the enclosing shared Publication Properties dialog and
+avoids temporary global callbacks. This is a scoped exception to using the shared
+dialog creator: it provides a nested preview without replacing the parent.
+
+That slice intentionally deferred persistence, migration, package handling,
+and generation integration to Phase 4.
+
+The preview layout is now definition-driven through an optional ordered
+`sections` list. Sections reference fields or a fixed-row table; validation
+requires every field/table to appear exactly once. The handbook pairs utility
+weights with shares and balance-sheet assumptions with their results. Controls
+are consistently aligned, formula explanations are consolidated per section,
+and narrow screens stack fields while containing table scrolling. Layout changes
+do not change calculation results.
+
+## Saved-settings and generation slice
+
+The handbook now uses `template-settings.json`. Each publication saves
+`template_settings` with version, definition filename/identifier, and editable
+values in its own YAML. Definition discovery supplies defaults until the first
+save; the saved declaration makes the per-publication selection explicit.
+There is not yet a visual definition-file picker.
+
+The user selected author-only editing. A child Apply updates only the parent
+draft; parent Save commits it. Cancel in either dialog retains its intended scope.
+Restore Defaults does not write until Apply and Save. Active legacy overrides
+are imported without changing the original legacy block, disabled overrides stay
+inactive, and explicit zeros survive migration and round trips.
+
+`TemplateSettings` owns loading, migration, server validation, revision checks,
+and atomic YAML commits. `TemplateSettingsPreview` is the pure shared calculator.
+Runtime metadata loading resolves values into the `pub_setting_` namespace;
+handbook bindings preserve existing public variables without duplicating the
+financial calculations in JavaScript. The former two reserve-transfer formulas
+now consume one resolved result. Editor testing stops explicitly when settings
+cannot be loaded instead of continuing with stale or default financial inputs.
+
+Generation, editor testing, author Publish, normal document creation, and metadata
+preparation share the resolver. Normal-mode value changes are rejected by the
+settings save path. Packages carry validated definitions; manifest validation
+also checks them before catalog installation. Preparation fingerprints include
+definition contents, saved settings, and profile inputs.
+
+Verification covers all 21 component baselines, active/inactive legacy values,
+zero, profile changes, YAML round trips, variant isolation, stale-write rejection,
+definition changes, package ZIP inclusion, and cache invalidation. Disposable
+browser tests exercise real nested Apply/Cancel and parent Save/Cancel, reopen,
+the actual expression evaluator, matching normal-mode values, and rejected normal
+edits. This slice does not run R/Pandoc to regenerate the complete handbook.
+
+The visual form-definition editor and lossless `formfields.json` adapter are
+still Phases 5 and 6, not part of this implementation.

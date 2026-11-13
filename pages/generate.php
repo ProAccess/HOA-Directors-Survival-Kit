@@ -1177,7 +1177,12 @@
                     } else if (data.length > 0) {
                         // Pass the USER'S template folder path (where files were copied)
                         // This ensures include() statements resolve from the user's directory
-                        await genDoc2(userTemplatePath, data, newDocWindow_param);
+                        const generationResult = await genDoc2(userTemplatePath, data, newDocWindow_param, {
+                            publicationEntryPath: `${templateFolderName}/${sel_pub_filename_param}`
+                        });
+                        if (generationResult?.success === false) {
+                            throw new Error(generationResult.message || 'Document generation failed.');
+                        }
                     } else {
                         throw new Error("Template file is empty: " + sel_pub_filename_param);
                     }
@@ -1294,7 +1299,7 @@
                         isAuthorModeTestPublish ? authorTemplateFolderForRun : generatedFolderForRun
                     ).trim();
                     if (metadataKey !== '') {
-                        if (!await loadPublicationMetadata(metadataKey)) {
+                        if (!await loadPublicationMetadata(metadataKey, authorModeOptions?.publicationEntryPath || '')) {
                             throw new Error('Unable to resolve publication metadata for the active profile.');
                         }
                     }

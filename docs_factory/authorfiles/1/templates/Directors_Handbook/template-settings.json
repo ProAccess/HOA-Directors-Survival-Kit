@@ -1,0 +1,193 @@
+{
+  "version": 1,
+  "id": "handbook_financial_examples",
+  "title": "Financial Examples",
+  "description": "Illustrative financial assumptions for this publication. Replacement costs are derived from allocations; age-based funding percentages do not measure actual reserve adequacy.",
+  "legacy": {
+    "enabled_path": "special_author_overrides.enabled",
+    "fields": {
+      "operating_pct": "special_author_overrides.budget.operating_pct",
+      "reserves_pct": "special_author_overrides.budget.reserves_pct",
+      "electricity": "special_author_overrides.utilities_pct_of_utilities.electricity",
+      "water": "special_author_overrides.utilities_pct_of_utilities.water",
+      "sewer": "special_author_overrides.utilities_pct_of_utilities.sewer",
+      "garbage": "special_author_overrides.utilities_pct_of_utilities.garbage",
+      "gas": "special_author_overrides.utilities_pct_of_utilities.gas",
+      "telecom": "special_author_overrides.utilities_pct_of_utilities.telecom"
+    },
+    "fallback_groups": [
+      ["operating_pct", "reserves_pct"],
+      ["electricity", "water", "sewer", "garbage", "gas", "telecom"]
+    ]
+  },
+  "percentage_pairs": [["operating_pct", "reserves_pct"]],
+  "sections": [
+    {
+      "id": "budget",
+      "label": "1. Budget and operating allocation",
+      "description": "The example budget follows the profile. Operating and reserve allocations are percentages totaling 100%. Changing either updates the other immediately. They do not change the separate reserve-transfer formula below.",
+      "fields": ["budget_base", "operating_annual", "operating_pct", "operating_share_pct", "reserves_pct", "reserves_share_pct"]
+    },
+    {
+      "id": "transfer",
+      "label": "2. Reserve transfer",
+      "description": "The transfer starts with the base percentage and subtracts the existing adjustments for pools, courts, and pavement. This preserves the handbook's current teaching model.",
+      "fields": ["reserve_base_pct", "annual_transfer", "monthly_transfer"]
+    },
+    {
+      "id": "utilities",
+      "label": "3. Utility mix",
+      "description": "Set a relative weight on the left; read its calculated share on the right. The weights need not add to 100. A zero weight excludes that utility from the example.",
+      "fields": ["electricity", "electricity_share", "water", "water_share", "sewer", "sewer_share", "garbage", "garbage_share", "gas", "gas_share", "telecom", "telecom_share", "utility_total"]
+    },
+    {
+      "id": "statement_assumptions",
+      "label": "4. Financial-statement assumptions",
+      "description": "Choose the reporting period and the assumed relationship between other income and the annual reserve transfer.",
+      "fields": ["ytd_months", "other_income_rate"]
+    },
+    {
+      "id": "statement_results",
+      "label": "Statement results",
+      "description": "These results combine the profile budget, operating allocation, reserve transfer, and assumptions above.",
+      "fields": ["assessment_monthly", "other_income_monthly", "operating_monthly", "net_monthly", "net_ytd"]
+    },
+    {
+      "id": "balance_assumptions",
+      "label": "5. Balance-sheet assumptions and results",
+      "description": "Each assumption is followed by the amount it produces. Ratios are decimals: 0.08 means 8%, while 1.5 months means one and a half months of operating expense.",
+      "fields": ["operating_cash_months", "operating_cash", "reserve_cash_years", "reserve_cash", "receivable_ratio", "receivables", "prepaid_expense_ratio", "prepaid_expenses", "payable_ratio", "payables", "prepaid_assessment_ratio", "prepaid_assessments"]
+    },
+    {
+      "id": "balance_totals",
+      "label": "Balance-sheet totals",
+      "description": "The preview checks that assets equal liabilities plus equity.",
+      "fields": ["total_assets", "total_liabilities", "total_equity"]
+    },
+    {
+      "id": "reserve_components",
+      "label": "6. Reserve component assumptions",
+      "description": "Applicability follows the profile. Edit useful life, remaining life, and allocation weight. Replacement costs are derived from funding allocations, not independent cost estimates; age-based percentages are not a measure of reserve adequacy.",
+      "table": "components"
+    },
+    {
+      "id": "reserve_totals",
+      "label": "Reserve reconciliation",
+      "description": "Component funding must equal the annual transfer, and applicable component shares must total 100%.",
+      "fields": ["multi_unit", "total_weight", "total_annual", "total_pct"]
+    }
+  ],
+  "inputs": {
+    "budget_annual": {"type": "number", "default": 0, "min": 0},
+    "num_homes": {"type": "number", "default": 0, "min": 0},
+    "dues_monthly": {"type": "number", "default": 0, "min": 0},
+    "pools": {"type": "number", "default": 0, "min": 0},
+    "hot_tubs": {"type": "number", "default": 0, "min": 0},
+    "tennis_courts": {"type": "number", "default": 0, "min": 0},
+    "pickle_ball_courts": {"type": "number", "default": 0, "min": 0},
+    "streets": {"type": "number", "default": 0, "min": 0},
+    "driveways": {"type": "number", "default": 0, "min": 0},
+    "parking_lots": {"type": "number", "default": 0, "min": 0},
+    "clubhouses": {"type": "number", "default": 0, "min": 0},
+    "elevators": {"type": "number", "default": 0, "min": 0},
+    "laundry_rooms": {"type": "number", "default": 0, "min": 0},
+    "assn_type": {"type": "text", "default": ""}
+  },
+  "fields": [
+    {"id": "budget_base", "label": "Annual example budget (profile)", "type": "number", "expression": "ifThen(budget_annual > 0, budget_annual, num_homes * dues_monthly * 12)"},
+    {"id": "operating_pct", "label": "Operating allocation %", "type": "number", "default": 67, "min": 0, "max": 100},
+    {"id": "reserves_pct", "label": "Reserve allocation %", "type": "number", "default": 33, "min": 0, "max": 100},
+    {"id": "operating_share_pct", "label": "Operating share of annual budget %", "type": "number", "expression": "operating_pct / (operating_pct + reserves_pct) * 100"},
+    {"id": "reserves_share_pct", "label": "Reserve share of annual budget %", "type": "number", "expression": "reserves_pct / (operating_pct + reserves_pct) * 100"},
+    {"id": "operating_annual", "label": "Annual operating budget", "type": "number", "expression": "budget_base * operating_share_pct / 100"},
+    {"id": "reserve_base_pct", "label": "Reserve transfer base % (separate legacy formula)", "type": "number", "default": 33, "min": 0, "max": 100},
+    {"id": "annual_transfer", "label": "Annual reserve transfer", "type": "number", "min": 0, "expression": "budget_base * (reserve_base_pct / 100 - ifThen(pools + hot_tubs > 0, 0.02, 0) - ifThen(tennis_courts + pickle_ball_courts > 0, 0.005, 0) - ifThen(streets + driveways + parking_lots > 0, 0.01, 0))"},
+    {"id": "monthly_transfer", "label": "Monthly reserve transfer", "type": "number", "expression": "annual_transfer / 12"},
+    {"id": "electricity", "label": "Utility weight: Electricity", "type": "number", "default": 6, "min": 0},
+    {"id": "water", "label": "Utility weight: Water", "type": "number", "default": 10, "min": 0},
+    {"id": "sewer", "label": "Utility weight: Sewer", "type": "number", "default": 8, "min": 0},
+    {"id": "garbage", "label": "Utility weight: Garbage", "type": "number", "default": 6, "min": 0},
+    {"id": "gas", "label": "Utility weight: Gas", "type": "number", "default": 3, "min": 0},
+    {"id": "telecom", "label": "Utility weight: Telephone / Internet", "type": "number", "default": 1, "min": 0},
+    {"id": "ytd_months", "label": "Statement year-to-date months", "type": "number", "default": 6, "min": 1, "max": 12},
+    {"id": "other_income_rate", "label": "Other income / reserve transfer ratio", "type": "number", "default": 0.02, "min": 0},
+    {"id": "assessment_monthly", "label": "Monthly assessment income", "type": "number", "expression": "budget_base / 12"},
+    {"id": "other_income_monthly", "label": "Monthly other income", "type": "number", "expression": "annual_transfer * other_income_rate / 12"},
+    {"id": "operating_monthly", "label": "Monthly operating expense", "type": "number", "expression": "operating_annual / 12"},
+    {"id": "net_monthly", "label": "Monthly net after reserves", "type": "number", "expression": "assessment_monthly + other_income_monthly - operating_monthly - monthly_transfer"},
+    {"id": "net_ytd", "label": "Year-to-date net after reserves", "type": "number", "expression": "net_monthly * ytd_months"},
+    {"id": "operating_cash_months", "label": "Operating cash / monthly expense", "type": "number", "default": 1.5, "min": 0},
+    {"id": "reserve_cash_years", "label": "Reserve cash / annual transfer", "type": "number", "default": 2.2, "min": 0},
+    {"id": "receivable_ratio", "label": "Receivables / monthly assessment", "type": "number", "default": 0.08, "min": 0},
+    {"id": "prepaid_expense_ratio", "label": "Prepaid expenses / monthly budget", "type": "number", "default": 0.05, "min": 0},
+    {"id": "payable_ratio", "label": "Payables / monthly expense", "type": "number", "default": 0.12, "min": 0},
+    {"id": "prepaid_assessment_ratio", "label": "Prepaid assessments / monthly assessment", "type": "number", "default": 0.18, "min": 0},
+    {"id": "operating_cash", "label": "Operating cash", "type": "number", "expression": "operating_monthly * operating_cash_months"},
+    {"id": "reserve_cash", "label": "Reserve cash", "type": "number", "expression": "annual_transfer * reserve_cash_years"},
+    {"id": "receivables", "label": "Accounts receivable", "type": "number", "expression": "assessment_monthly * receivable_ratio"},
+    {"id": "prepaid_expenses", "label": "Prepaid expenses", "type": "number", "expression": "budget_base * prepaid_expense_ratio / 12"},
+    {"id": "payables", "label": "Accounts payable", "type": "number", "expression": "operating_monthly * payable_ratio"},
+    {"id": "prepaid_assessments", "label": "Prepaid assessments", "type": "number", "expression": "assessment_monthly * prepaid_assessment_ratio"},
+    {"id": "total_assets", "label": "Total assets", "type": "number", "expression": "operating_cash + reserve_cash + receivables + prepaid_expenses"},
+    {"id": "total_liabilities", "label": "Total liabilities", "type": "number", "expression": "payables + prepaid_assessments"},
+    {"id": "total_equity", "label": "Total equity", "type": "number", "expression": "operating_cash + receivables + prepaid_expenses - payables - prepaid_assessments + reserve_cash"},
+    {"id": "utility_total", "label": "Total utility weights", "type": "number", "expression": "electricity + water + sewer + garbage + gas + telecom"},
+    {"id": "electricity_share", "label": "Electricity % of utilities", "type": "number", "expression": "electricity / utility_total * 100"},
+    {"id": "water_share", "label": "Water % of utilities", "type": "number", "expression": "water / utility_total * 100"},
+    {"id": "sewer_share", "label": "Sewer % of utilities", "type": "number", "expression": "sewer / utility_total * 100"},
+    {"id": "garbage_share", "label": "Garbage % of utilities", "type": "number", "expression": "garbage / utility_total * 100"},
+    {"id": "gas_share", "label": "Gas % of utilities", "type": "number", "expression": "gas / utility_total * 100"},
+    {"id": "telecom_share", "label": "Telephone/Internet % of utilities", "type": "number", "expression": "telecom / utility_total * 100"},
+    {"id": "multi_unit", "label": "Multi-unit association", "type": "boolean", "expression": "hasText(assn_type, 'Condominium') or hasText(assn_type, 'Co-op') or hasText(assn_type, 'Coop') or hasText(assn_type, 'Mixed')"},
+    {"id": "total_weight", "label": "Total applicable component weight", "type": "number", "sum": {"table": "components", "column": "weight"}},
+    {"id": "total_annual", "label": "Total component annual funding", "type": "number", "sum": {"table": "components", "column": "annual"}},
+    {"id": "total_pct", "label": "Total transfer allocation %", "type": "number", "sum": {"table": "components", "column": "pct"}}
+  ],
+  "tables": [{
+    "id": "components",
+    "label": "Reserve component assumptions",
+    "checks": [
+      {"expression": "ROW_remaining <= ROW_life", "message": "Remaining life must not exceed useful life."}
+    ],
+    "columns": [
+      {"id": "included", "label": "Applicable", "type": "boolean", "row_expression": "applicable"},
+      {"id": "life", "label": "Useful life (years)", "type": "number", "min": 1},
+      {"id": "remaining", "label": "Remaining life", "type": "number", "min": 0},
+      {"id": "allocation", "label": "Allocation weight", "type": "number", "min": 0},
+      {"id": "weight", "label": "Applied weight", "type": "number", "expression": "ifThen(ROW_included, ROW_allocation, 0)"},
+      {"id": "annual", "label": "Annual funding", "type": "number", "expression": "annual_transfer * ROW_weight / total_weight"},
+      {"id": "cost", "label": "Replacement cost", "type": "number", "expression": "ROW_annual * ROW_life"},
+      {"id": "pct", "label": "% Transfer", "type": "number", "expression": "ROW_weight / total_weight * 100"},
+      {"id": "age_pct", "label": "Age-based % (not actual funding)", "type": "number", "expression": "(ROW_life - ROW_remaining) / ROW_life * 100"}
+    ],
+    "rows": [
+      {"id": "roofs", "label": "Roofs", "life": 25, "remaining": 18, "allocation": 14, "applicable": "multi_unit or clubhouses > 0"},
+      {"id": "siding", "label": "Siding", "life": 30, "remaining": 20, "allocation": 10, "applicable": "multi_unit or clubhouses > 0"},
+      {"id": "balconies", "label": "Balconies", "life": 25, "remaining": 16, "allocation": 6, "applicable": "multi_unit"},
+      {"id": "asphalt", "label": "Asphalt", "life": 20, "remaining": 12, "allocation": 10, "applicable": "streets + driveways + parking_lots > 0"},
+      {"id": "sidewalks", "label": "Sidewalks", "life": 35, "remaining": 25, "allocation": 8, "applicable": "streets + driveways + parking_lots > 0"},
+      {"id": "pipes", "label": "Underground pipes", "life": 40, "remaining": 30, "allocation": 8, "applicable": "true"},
+      {"id": "pool_pump", "label": "Pool pump", "life": 15, "remaining": 10, "allocation": 4, "applicable": "pools > 0"},
+      {"id": "pool_filter", "label": "Pool filter", "life": 12, "remaining": 8, "allocation": 3, "applicable": "pools > 0"},
+      {"id": "pool_furniture", "label": "Pool furniture", "life": 12, "remaining": 7, "allocation": 2, "applicable": "pools > 0"},
+      {"id": "pool_replaster", "label": "Pool replaster", "life": 15, "remaining": 12, "allocation": 6, "applicable": "pools > 0"},
+      {"id": "tennis_surface", "label": "Tennis resurfacing", "life": 10, "remaining": 6, "allocation": 4, "applicable": "tennis_courts > 0"},
+      {"id": "tennis_replace", "label": "Tennis replacement", "life": 30, "remaining": 20, "allocation": 3, "applicable": "tennis_courts > 0"},
+      {"id": "club_roof", "label": "Common building roof", "life": 30, "remaining": 20, "allocation": 5, "applicable": "clubhouses > 0"},
+      {"id": "club_siding", "label": "Common building windows/siding", "life": 25, "remaining": 15, "allocation": 4, "applicable": "clubhouses > 0"},
+      {"id": "club_refurbish", "label": "Common building refurbishment", "life": 20, "remaining": 15, "allocation": 6, "applicable": "clubhouses > 0"},
+      {"id": "fences", "label": "Fences and gates", "life": 25, "remaining": 18, "allocation": 7, "applicable": "true"},
+      {"id": "elevators", "label": "Elevators", "life": 30, "remaining": 20, "allocation": 6, "applicable": "elevators > 0"},
+      {"id": "laundry", "label": "Laundry", "life": 15, "remaining": 10, "allocation": 4, "applicable": "laundry_rooms > 0"},
+      {"id": "lighting", "label": "Lighting", "life": 20, "remaining": 12, "allocation": 6, "applicable": "true"},
+      {"id": "irrigation", "label": "Irrigation", "life": 25, "remaining": 15, "allocation": 8, "applicable": "true"},
+      {"id": "signage", "label": "Signage", "life": 20, "remaining": 12, "allocation": 4, "applicable": "true"}
+    ]
+  }],
+  "checks": [
+    {"expression": "round(total_annual - annual_transfer, 6) == 0", "message": "Component funding reconciles to the annual transfer."},
+    {"expression": "round(total_pct, 6) == 100", "message": "Applicable transfer shares total 100%."},
+    {"expression": "round(total_assets - total_liabilities - total_equity, 6) == 0", "message": "Assets equal liabilities plus equity."},
+    {"expression": "electricity + water + sewer + garbage + gas + telecom > 0", "message": "Utility weights must have a positive total."}
+  ]
+}

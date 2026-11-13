@@ -8,6 +8,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
 window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalog_csrf']); ?>;
 </script>
 <script src="<?php echo $url_base; ?>js/author-publication.js?v=<?php echo (int)@filemtime(__DIR__ . '/../js/author-publication.js'); ?>"></script>
+<script src="<?php echo $url_base; ?>js/template-settings-preview.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/template-settings-preview.js'); ?>"></script>
 <?php // The ?v= modification time makes browsers fetch these scripts again whenever they change. ?>
 <script src="<?php echo $url_base; ?>js/cover-editor.js?v=<?php echo (int)@filemtime(__DIR__ . '/../js/cover-editor.js'); ?>"></script>
 <script src="<?php echo $url_base; ?>js/cover-editor-actions.js?v=<?php echo (int)@filemtime(__DIR__ . '/../js/cover-editor-actions.js'); ?>"></script>
@@ -3948,7 +3949,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             throw new Error('Publication YAML must contain a metadata object.');
         }
         if (runtimeYaml.customized !== false) {
-            const resolvedMetadata = await evaluatePublicationMetadataFields(runtimeYaml);
+            const resolvedMetadata = await evaluatePublicationMetadataFields(runtimeYaml, selectedYamlFileForMdSource);
             for (const key of Object.keys(runtimeYaml)) {
                 if (Object.prototype.hasOwnProperty.call(resolvedMetadata, key)) {
                     runtimeYaml[key] = resolvedMetadata[key];
@@ -4725,6 +4726,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                         ? { success: true, processedContent: assemblyCache.processedContent }
                         : await genDoc2(templateFolderPath, templateContent, null, {
                         isAuthorMode: true,
+                        publicationEntryPath: selectedPublication.markdownFile,
                         selectedProfile: selectedProfile,
                         aiEnhanceEnabled: legalOptimizationEnabledForGeneration,
                         validationMode: true, // Always do validation first
@@ -9335,6 +9337,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             console.log('🔄 Running template validation using genDoc2()...');
             const validationResult = await genDoc2(templateFolderPath, templateContent, null, {
                 isAuthorMode: true,
+                publicationEntryPath: selectedTemplate.markdownFile,
                 selectedProfile: selectedProfile,
                 validationMode: true,
                 skipProcessing: false // We want full validation including content processing
@@ -10501,7 +10504,12 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         const assn_ID = fields.assn_ID.value;
 
         // Get the current publication selection
-        const lastSelection = getLastPublicationSelection();
+        const modalContext = window._publicationModalContext;
+        const lastSelection = modalContext ? {
+            ...getLastPublicationSelection(),
+            publicationName: modalContext.templateName,
+            selectedMdFile: modalContext.selectedMdFile
+        } : getLastPublicationSelection();
         if (!lastSelection || !lastSelection.publicationName) {
             console.log('⚠️ No publication selected, closing without save');
             closeDialog();
@@ -10526,6 +10534,9 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             }
             // Deep clone to avoid modifying the original
             const yamlData = JSON.parse(JSON.stringify(fullYamlObjectForModal));
+            const templateSettingsSave = authorProperties
+                ? HOATemplateSettingsPreview.collect(document.getElementById('modal_templateSettingsPreview'), yamlData)
+                : null;
             if (authorProperties) {
                 yamlData.customized = getCheckboxValue('modal_customized');
                 yamlData.allow_ai_enhancement = getCheckboxValue('modal_allowAiEnhancement');
@@ -10569,20 +10580,28 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             yamlData.accent_palette = buildAccentPalette(yamlData.accent_color || ACCENT_DEFAULT);
 
             // Special author overrides (optional, template-level)
-            if (authorProperties) {
+            if (authorProperties && !templateSettingsSave) {
+                const overrideNumber = (id, fallback) => {
+                    const raw = getElementValue(id, String(fallback));
+                    const value = Number(raw);
+                    if (String(raw).trim() === '' || !Number.isFinite(value) || value < 0 || value > 100) {
+                        throw new Error(`Financial override ${id}: enter a number from 0 to 100.`);
+                    }
+                    return value;
+                };
                 yamlData.special_author_overrides = {
                     enabled: getCheckboxValue('modal_specialAuthorOverridesEnabled'),
                     budget: {
-                        operating_pct: parseFloat(getElementValue('modal_overrideBudgetOperatingPct', '67')) || 67,
-                        reserves_pct: parseFloat(getElementValue('modal_overrideBudgetReservesPct', '33')) || 33
+                        operating_pct: overrideNumber('modal_overrideBudgetOperatingPct', 67),
+                        reserves_pct: overrideNumber('modal_overrideBudgetReservesPct', 33)
                     },
                     utilities_pct_of_utilities: {
-                        electricity: parseFloat(getElementValue('modal_overrideUtilElectricityPct', '18')) || 18,
-                        water: parseFloat(getElementValue('modal_overrideUtilWaterPct', '29')) || 29,
-                        sewer: parseFloat(getElementValue('modal_overrideUtilSewerPct', '24')) || 24,
-                        garbage: parseFloat(getElementValue('modal_overrideUtilGarbagePct', '18')) || 18,
-                        gas: parseFloat(getElementValue('modal_overrideUtilGasPct', '9')) || 9,
-                        telecom: parseFloat(getElementValue('modal_overrideUtilTelecomPct', '3')) || 3
+                        electricity: overrideNumber('modal_overrideUtilElectricityPct', 18),
+                        water: overrideNumber('modal_overrideUtilWaterPct', 29),
+                        sewer: overrideNumber('modal_overrideUtilSewerPct', 24),
+                        garbage: overrideNumber('modal_overrideUtilGarbagePct', 18),
+                        gas: overrideNumber('modal_overrideUtilGasPct', 9),
+                        telecom: overrideNumber('modal_overrideUtilTelecomPct', 3)
                     }
                 };
             }
@@ -10809,18 +10828,9 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 if (svgPersistResult && svgPersistResult.url) {
                     yamlData.cover.output_svg = svgPersistResult.url;
                 }
-                const ensureDocLocalPhotoPath = (raw) => {
-                    if (!raw) return '';
-                    const base = raw.split('/').pop();
-                    const sel = typeof getLastPublicationSelection === 'function' ? getLastPublicationSelection() : null;
-                    const pub = sel?.publicationName || publicationName || '';
-                    if (!pub || !base) return raw;
-                    const isAuthor = (HOAWorkspaceStorage.getItem('isAuthorMode') || '').toLowerCase() === 'true';
-                    const rel = isAuthor ? `templates/${pub}/images-md/${base}` : `${pub}/images-md/${base}`;
-                    return rel;
-                };
-                const photoPathRaw = normalizePossiblyEncodedPath(publicationCoverEditor.state.photoLocalPath || publicationCoverEditor.state.photoHref || '');
-                const photoPathRel = stripDataImageUrl(normalizePossiblyEncodedPath(relativizePhotoPath(ensureDocLocalPhotoPath(photoPathRaw))));
+                // Embedded photos stay in the SVG; only actual asset paths belong in YAML.
+                const photoPathRaw = stripDataImageUrl(normalizePossiblyEncodedPath(publicationCoverEditor.state.photoLocalPath || publicationCoverEditor.state.photoHref || ''));
+                const photoPathRel = normalizePossiblyEncodedPath(relativizePhotoPath(photoPathRaw));
                 if (photoPathRel) {
                     yamlData.cover.photo_path = photoPathRel;
                 }
@@ -10887,6 +10897,11 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             saveFormData.append('assn_ID', assn_ID);
             saveFormData.append('yamlFileRelativePath', yamlPathToSave);
             saveFormData.append('yamlContentString', yamlString);
+            if (templateSettingsSave) {
+                saveFormData.append('templateSettingsYamlRevision', templateSettingsSave.yamlRevision);
+                saveFormData.append('templateSettingsDefinitionRevision', templateSettingsSave.definitionRevision);
+                saveFormData.append('templateSettingsProfile', JSON.stringify(templateSettingsSave.profile));
+            }
             appendExplicitModeFlags(saveFormData);
             setPublicationSaveStatus(`Writing ${String(yamlPathToSave).split('/').pop()}…`);
             if (specialSettings) {
@@ -10940,7 +10955,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
 
             // Keep global publication metadata fields in sync for expression evaluation contexts
             if (typeof window.syncPublicationMetadataFieldsFromYaml === 'function') {
-                await evaluatePublicationMetadataFields(yamlData);
+                await evaluatePublicationMetadataFields(yamlData, yamlPathToSave);
             }
 
             // Refresh saved-cover label in the dialog to reflect the just-saved template
@@ -11475,6 +11490,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 </div>
                 <hr style="margin: 20px 0;">
                 <div style="display: flex; flex-direction: column; gap: 15px; margin-bottom: 15px;">
+                    <div id="modal_templateSettingsPreview"></div>
                     <div id="modal_authorOverridesSettings" ${getCurrentModeForStorage() === 'author' ? '' : 'hidden'} style="border:1px solid #e3e3e3; border-radius:6px; padding:10px; background:#fafafa;">
                         <label style="display:block; font-weight:bold; margin-bottom:6px; font-size:0.8em;">Special Author Overrides <span style="margin-left:10px; color:#888; font-weight:400;">(Advanced template-only financial tuning)</span></label>
                         <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
@@ -11506,6 +11522,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                         </div>
                     </div>
                     <div>
+                        <hr style="margin: 0 0 15px;">
                         <label for="modal_accentColor" style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">Accent Color <span style="margin-left:10px; color:#888; font-weight:400;">(For title, headings and cover accents)</span></label>
                         <div style="display:flex; align-items:center; gap:12px; margin-bottom:6px;">
                             <input type="color" id="modal_accentColor"
@@ -12307,6 +12324,11 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         }
 
         // Special author overrides (template-level advanced controls)
+        HOATemplateSettingsPreview.initialize(
+            document.getElementById('modal_templateSettingsPreview'),
+            window._publicationModalContext?.templateName,
+            resolveYamlPathForMarkdown(window._publicationModalContext?.selectedMdFile || '')
+        );
         const sao = (yamlData.special_author_overrides || (fullYamlObjectForModal && fullYamlObjectForModal.special_author_overrides) || {});
         const saoEnabled = !!sao.enabled;
         setCheckboxValue('modal_specialAuthorOverridesEnabled', saoEnabled);
@@ -16329,7 +16351,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
 
             // Refresh global publication metadata fields so expression checks see latest YAML values
             if (typeof window.syncPublicationMetadataFieldsFromYaml === 'function') {
-                await evaluatePublicationMetadataFields(fullYamlObj);
+                await evaluatePublicationMetadataFields(fullYamlObj, yamlPathToFetch);
             }
 
             console.log(`✅ YAML saved successfully - structure preserved`);

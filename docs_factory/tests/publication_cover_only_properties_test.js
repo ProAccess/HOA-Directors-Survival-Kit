@@ -90,6 +90,7 @@ async function run() {
     const saveContext = vm.createContext({
         authorProperties: false,
         yamlData: { special_author_overrides: original },
+        templateSettingsSave: null,
         getCheckboxValue: () => false,
         getElementValue: (_id, fallback) => fallback,
     });

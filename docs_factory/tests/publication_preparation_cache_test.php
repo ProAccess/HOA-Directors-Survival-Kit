@@ -42,6 +42,7 @@ try {
     file_put_contents($testDir . 'sources/Test/include.md', 'Included guidance');
     file_put_contents($testDir . 'sources/Test/Test_YAML.yaml', "title: Guide\npreferred_format: pdf\navailable_formats: [pdf]\n");
     file_put_contents($testDir . 'sources/Test/images-md/figure.svg', '<svg/>');
+    file_put_contents($testDir . 'sources/Test/template-settings.json', '{"version":1,"id":"example"}');
     file_put_contents($testDir . 'legal/authority.json', '{"version":1}');
     file_put_contents($testDir . 'code/engine.php', '<?php // version 1');
     $roots = [
@@ -61,10 +62,18 @@ try {
     checkPreparation((new PublicationPreparationCache($testDir . 'cache'))->read('entry', $fingerprint) === 'Resolved guide',
         'assembly survives a new cache instance');
     checkPreparation($cache->read('other entry', $fingerprint) === null, 'publication slots are isolated');
+    $settingsYamlPath = $testDir . 'sources/Test/Test_YAML.yaml';
+    $withoutSettings = file_get_contents($settingsYamlPath);
+    file_put_contents($settingsYamlPath, $withoutSettings . "template_settings:\n  version: 1\n  values: {amount: 0}\n");
+    $settingsFingerprint = PublicationPreparationCache::fingerprint($roots, $context);
+    checkPreparation($settingsFingerprint !== $fingerprint && $cache->read('entry', $settingsFingerprint) === null,
+        'saved settings, including explicit zero, invalidate prepared content');
+    file_put_contents($settingsYamlPath, $withoutSettings);
     foreach ([
         'sources/Test/include.md' => 'Changed include',
         'sources/Test/Test_YAML.yaml' => "title: Changed\n",
         'sources/Test/images-md/figure.svg' => '<svg>changed</svg>',
+        'sources/Test/template-settings.json' => '{"version":1,"id":"changed"}',
         'legal/authority.json' => '{"version":2}',
         'code/engine.php' => '<?php // version 2',
     ] as $file => $changed) {

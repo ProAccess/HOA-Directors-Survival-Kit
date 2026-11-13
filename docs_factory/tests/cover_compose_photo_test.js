@@ -69,6 +69,31 @@ async function checkComposePhoto(background, proxy = false) {
 }
 
 (async () => {
+    const helpersStart = source.indexOf('const relativizePhotoPath =');
+    const helpersEnd = source.indexOf('const coverAssetStem =', helpersStart);
+    const photoStart = source.indexOf('const photoPathRaw =', helpersEnd);
+    const photoEnd = source.indexOf('if (publicationCoverEditor.state.photoId)', photoStart);
+    assert.ok(helpersStart > 0 && helpersEnd > helpersStart && photoStart > helpersEnd && photoEnd > photoStart);
+    for (const [photoHref, photoLocalPath, expected] of [
+        ['data:image/jpeg;base64,/some/embedded/Z', '', undefined],
+        ['https://test.local/file_functions.php?action=getFile&path=templates%2FHandbook%2Fimages-md%2FPool%20photo.jpg&hoa_mode=author', '',
+            'templates/Handbook/images-md/Pool photo.jpg'],
+        ['', 'templates/Handbook/images-md/Pool photo.jpg', 'templates/Handbook/images-md/Pool photo.jpg'],
+        ['', 'docs_factory/authorfiles/1/cover_photos/Pool photo.jpg', 'docs_factory/authorfiles/1/cover_photos/Pool photo.jpg']
+    ]) {
+        const context = vm.createContext({
+            URL, window: {location: {origin: 'https://test.local'}},
+            publicationCoverEditor: {state: {photoHref, photoLocalPath}},
+            yamlData: {cover: {}},
+            normalizePossiblyEncodedPath: value => decodeURIComponent(value || '')
+        });
+        vm.runInContext(source.slice(helpersStart, helpersEnd) + source.slice(photoStart, photoEnd), context);
+        assert.equal(context.yamlData.cover.photo_path, expected,
+            'Properties save must exclude embedded data and retain real photo paths without inventing a filename');
+        if (photoHref.startsWith('data:')) {
+            assert.equal(context.yamlData.cover.photo_href, undefined, 'Embedded photo data must not be stored in YAML');
+        }
+    }
     await checkComposePhoto(false);
     await checkComposePhoto(true);
     await checkComposePhoto(false, true);

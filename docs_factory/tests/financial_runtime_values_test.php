@@ -37,6 +37,10 @@ foreach (['pools', 'hot_tubs', 'tennis_courts', 'pickle_ball_courts', 'streets',
 $handler = new TemplateExpressionHandler();
 $source = file_get_contents(dirname(__DIR__) . '/authorfiles/1/templates/Directors_Handbook/reserve_example_values.md');
 $variables['budget_base_example'] = 220000;
+$settingsProfile = array_filter($variables, static fn($value) => $value !== '' && $value !== null);
+$settingsProfile['budget_annual'] = 220000;
+$resolved = (new \HOAKit\TemplateSettings())->resolve(dirname(__DIR__) . '/authorfiles/1/templates/Directors_Handbook', [], $settingsProfile);
+foreach ($resolved['values'] as $id => $value) $variables['pub_setting_' . $id] = $value;
 foreach (explode("\n", $source) as $line) {
     $line = trim($line);
     if ($line === '') continue;

@@ -18,17 +18,17 @@
 {let("amount_insur_inc", budget_annual)}
 {let("amount_util_red", budget_annual)}
 {let("amount_asphalt", budget_annual)}
-{let("budget_base_example", ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12))}
-{let("override_total_pct", ifThen(pub_override_enabled, pub_override_budget_operating_pct + pub_override_budget_reserves_pct, 100))}
-{let("operating_share", ifThen(pub_override_enabled, ifThen(override_total_pct > 0, pub_override_budget_operating_pct / override_total_pct, 0.67), 0.67))}
-{let("reserves_share", ifThen(pub_override_enabled, ifThen(override_total_pct > 0, pub_override_budget_reserves_pct / override_total_pct, 0.33), 0.33))}
-{let("util_mix_total", ifThen(pub_override_enabled, pub_override_util_electricity_pct + pub_override_util_water_pct + pub_override_util_sewer_pct + pub_override_util_garbage_pct + pub_override_util_gas_pct + pub_override_util_telecom_pct, 100))}
-{let("util_electricity_share", ifThen(pub_override_enabled, ifThen(util_mix_total > 0, pub_override_util_electricity_pct / util_mix_total, (6 / 34)), (6 / 34)))}
-{let("util_water_share", ifThen(pub_override_enabled, ifThen(util_mix_total > 0, pub_override_util_water_pct / util_mix_total, (10 / 34)), (10 / 34)))}
-{let("util_sewer_share", ifThen(pub_override_enabled, ifThen(util_mix_total > 0, pub_override_util_sewer_pct / util_mix_total, (8 / 34)), (8 / 34)))}
-{let("util_garbage_share", ifThen(pub_override_enabled, ifThen(util_mix_total > 0, pub_override_util_garbage_pct / util_mix_total, (6 / 34)), (6 / 34)))}
-{let("util_gas_share", ifThen(pub_override_enabled, ifThen(util_mix_total > 0, pub_override_util_gas_pct / util_mix_total, (3 / 34)), (3 / 34)))}
-{let("util_telecom_share", ifThen(pub_override_enabled, ifThen(util_mix_total > 0, pub_override_util_telecom_pct / util_mix_total, (1 / 34)), (1 / 34)))}
+{let("budget_base_example", pub_setting_budget_base)}
+{let("override_total_pct", pub_setting_operating_pct + pub_setting_reserves_pct)}
+{let("operating_share", pub_setting_operating_share_pct / 100)}
+{let("reserves_share", pub_setting_reserves_share_pct / 100)}
+{let("util_mix_total", pub_setting_utility_total)}
+{let("util_electricity_share", pub_setting_electricity_share / 100)}
+{let("util_water_share", pub_setting_water_share / 100)}
+{let("util_sewer_share", pub_setting_sewer_share / 100)}
+{let("util_garbage_share", pub_setting_garbage_share / 100)}
+{let("util_gas_share", pub_setting_gas_share / 100)}
+{let("util_telecom_share", pub_setting_telecom_share / 100)}
 {let("fixed_maint_denom", 0.135 + ifThen((pools + hot_tubs) > 0, 0.02, 0) + ifThen((tennis_courts + pickle_ball_courts) > 0, 0.005, 0))}
 {let("repairs_denom", 0.065 + ifThen((streets + driveways + parking_lots) > 0, 0.025, 0.015))}
 {let("operating_pct_display", operating_share * 100)}
@@ -55,38 +55,38 @@
 {let("pct_repairs_general", pct_repairs * (ifThen((streets + driveways + parking_lots) > 0, 0.025, 0.015) / repairs_denom))}
 {let("pct_repairs_recreation", pct_repairs * (0.002 / repairs_denom))}
 {requireOnce("reserve_example_values.md")}
-{let("stmt_reserve_transfer_annual_example", budget_base_example * (0.33 - ifThen((pools + hot_tubs) > 0, 0.02, 0) - ifThen((tennis_courts + pickle_ball_courts) > 0, 0.005, 0) - ifThen((streets + driveways + parking_lots) > 0, 0.01, 0)))}
-{let("stmt_reserve_transfer_monthly_example", stmt_reserve_transfer_annual_example / 12)}
-{let("stmt_assessment_income_monthly_example", budget_base_example / 12)}
-{let("stmt_other_income_monthly_example", stmt_reserve_transfer_annual_example * 0.02 / 12)}
+{let("stmt_reserve_transfer_annual_example", pub_setting_annual_transfer)}
+{let("stmt_reserve_transfer_monthly_example", pub_setting_monthly_transfer)}
+{let("stmt_assessment_income_monthly_example", pub_setting_assessment_monthly)}
+{let("stmt_other_income_monthly_example", pub_setting_other_income_monthly)}
 {let("stmt_total_income_monthly_example", stmt_assessment_income_monthly_example + stmt_other_income_monthly_example)}
-{let("stmt_operating_expense_monthly_example", budget_base_example * operating_share / 12)}
+{let("stmt_operating_expense_monthly_example", pub_setting_operating_monthly)}
 {let("stmt_net_operating_monthly_example", stmt_total_income_monthly_example - stmt_operating_expense_monthly_example)}
-{let("stmt_net_after_reserves_monthly_example", stmt_net_operating_monthly_example - stmt_reserve_transfer_monthly_example)}
-{let("stmt_ytd_months_example", 6)}
+{let("stmt_net_after_reserves_monthly_example", pub_setting_net_monthly)}
+{let("stmt_ytd_months_example", pub_setting_ytd_months)}
 {let("stmt_assessment_income_ytd_example", stmt_assessment_income_monthly_example * stmt_ytd_months_example)}
 {let("stmt_other_income_ytd_example", stmt_other_income_monthly_example * stmt_ytd_months_example)}
 {let("stmt_total_income_ytd_example", stmt_total_income_monthly_example * stmt_ytd_months_example)}
 {let("stmt_operating_expense_ytd_example", stmt_operating_expense_monthly_example * stmt_ytd_months_example)}
 {let("stmt_reserve_transfer_ytd_example", stmt_reserve_transfer_monthly_example * stmt_ytd_months_example)}
 {let("stmt_net_operating_ytd_example", stmt_net_operating_monthly_example * stmt_ytd_months_example)}
-{let("stmt_net_after_reserves_ytd_example", stmt_net_after_reserves_monthly_example * stmt_ytd_months_example)}
-{let("stmt_operating_expense_annual_budget", budget_base_example * operating_share)}
+{let("stmt_net_after_reserves_ytd_example", pub_setting_net_ytd)}
+{let("stmt_operating_expense_annual_budget", pub_setting_operating_annual)}
 {let("stmt_assessment_income_annual_budget", stmt_operating_expense_annual_budget + stmt_reserve_transfer_annual_example)}
-{let("stmt_other_income_annual_budget", stmt_reserve_transfer_annual_example * 0.02)}
+{let("stmt_other_income_annual_budget", stmt_reserve_transfer_annual_example * pub_setting_other_income_rate)}
 {let("stmt_total_income_annual_budget", stmt_assessment_income_annual_budget + stmt_other_income_annual_budget)}
 {let("stmt_net_operating_annual_budget", stmt_total_income_annual_budget - stmt_operating_expense_annual_budget)}
 {let("stmt_net_after_reserves_annual_budget", stmt_net_operating_annual_budget - stmt_reserve_transfer_annual_example)}
-{let("bs_operating_cash_example", stmt_operating_expense_monthly_example * 1.5)}
-{let("bs_reserve_cash_example", stmt_reserve_transfer_annual_example * 2.2)}
-{let("bs_accounts_receivable_example", stmt_assessment_income_monthly_example * 0.08)}
-{let("bs_prepaid_expenses_example", budget_base_example * 0.05 / 12)}
-{let("bs_total_assets_example", bs_operating_cash_example + bs_reserve_cash_example + bs_accounts_receivable_example + bs_prepaid_expenses_example)}
-{let("bs_accounts_payable_example", stmt_operating_expense_monthly_example * 0.12)}
-{let("bs_prepaid_assessments_example", stmt_assessment_income_monthly_example * 0.18)}
-{let("bs_total_liabilities_example", bs_accounts_payable_example + bs_prepaid_assessments_example)}
+{let("bs_operating_cash_example", pub_setting_operating_cash)}
+{let("bs_reserve_cash_example", pub_setting_reserve_cash)}
+{let("bs_accounts_receivable_example", pub_setting_receivables)}
+{let("bs_prepaid_expenses_example", pub_setting_prepaid_expenses)}
+{let("bs_total_assets_example", pub_setting_total_assets)}
+{let("bs_accounts_payable_example", pub_setting_payables)}
+{let("bs_prepaid_assessments_example", pub_setting_prepaid_assessments)}
+{let("bs_total_liabilities_example", pub_setting_total_liabilities)}
 {let("bs_operating_fund_balance_example", bs_operating_cash_example + bs_accounts_receivable_example + bs_prepaid_expenses_example - bs_accounts_payable_example - bs_prepaid_assessments_example)}
 {let("bs_reserve_fund_balance_example", bs_reserve_cash_example)}
-{let("bs_total_equity_example", bs_operating_fund_balance_example + bs_reserve_fund_balance_example)}
+{let("bs_total_equity_example", pub_setting_total_equity)}
 {let("acting_secretary", ifThen(!hasText(mg_type, "self"), mg_reference, "Secretary"))}
 {let("edu_org_logo_path", ifThen(valueExists(edu_org_logo), "images-md/" + edu_org_logo, ""))}

@@ -68,6 +68,9 @@ final class PublicationPreparationCache
     private static function isDependency(string $relative, string $kind): bool
     {
         $name = basename($relative);
+        if ($name === '.template-settings.lock' || str_starts_with($name, '.settings-')) {
+            return false;
+        }
         if ($kind === 'templates' && preg_match('/^(?:Customized_|palette_|html_dependencies_|docx_(?:cover|svg)_|cover_pages_)/i', $name)) {
             return false;
         }

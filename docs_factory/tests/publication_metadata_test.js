@@ -13,6 +13,8 @@ const fields = { assn_name: { value: 'RedWood Acres' } };
 let yamlSource;
 let preparedRequest;
 let expressionCalls = 0;
+let settingsCalls = 0;
+let rejectSettings = false;
 const context = vm.createContext({
     fields,
     console,
@@ -25,6 +27,14 @@ const context = vm.createContext({
     resolveYamlPathForMarkdown: () => 'Handbook/Handbook_YAML.yaml',
     PUBLISH_CONFIG: { temp_suffixes: { generated: '.Rmd' } },
     appendExplicitModeFlags: (form, author) => form.append('isAuthorMode', String(author)),
+    HOATemplateSettingsPreview: {
+        async resolveRuntime(yamlPath) {
+            assert.equal(yamlPath, 'Handbook/Handbook_YAML.yaml');
+            settingsCalls++;
+            if (rejectSettings) throw new Error('Invalid template settings.');
+        },
+        clearRuntime() {},
+    },
     evaluateExpression: async (expression, data) => {
         expressionCalls++;
         const result = spawnSync(php, ['-r', `
@@ -37,7 +47,7 @@ const context = vm.createContext({
         const evaluated = JSON.parse(result.stdout);
         return { success: evaluated.success, value: evaluated.result, error: evaluated.error };
     },
-    fetch: async (url, options) => {
+    hoaFetch: async (url, options) => {
         const form = options.body;
         if (form.get('action') === 'getYamlData') {
             assert.equal(form.get('yamlFileRelativePath'), 'Handbook/Handbook_YAML.yaml');
@@ -119,6 +129,11 @@ async function run() {
     preparedRequest = null;
     await assert.rejects(prepare(), /Publication title:/);
     assert.equal(preparedRequest, null, 'invalid metadata never reaches Rmd generation');
+    assert.ok(settingsCalls >= 4, 'publication preparation resolves the selected settings');
+    rejectSettings = true;
+    yamlSource = 'title: Valid metadata\n';
+    await assert.rejects(prepare(), /Invalid template settings/);
+    assert.equal(preparedRequest, null, 'invalid settings never reach Rmd generation');
     console.log('PASS publication fields, profile switching, YAML preservation, math, escaping, and error propagation');
 }
 

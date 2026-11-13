@@ -21,7 +21,9 @@ persistence coverage.
 Normal and author workflows can run concurrently in ordinary tabs or windows
 sharing one login. Mode and mutable workflow selections are window-local;
 authentication, account permissions, logout, and actual filesystem changes remain
-shared. Editing the same file concurrently is not conflict-protected.
+shared. General editor file saves are not conflict-protected. Publication
+Properties for templates with template-specific settings now check YAML and
+definition revisions before committing settings.
 
 `js/workspace-context.js` supplies `HOAWorkspace`, `HOAWorkspaceStorage`,
 `hoaFetch`, `hoaAjax`, `hoaOpenRequest`, and `hoaRequestUrl`. The main entry point
@@ -88,12 +90,26 @@ stale responses, failed hydration, editor synchronization, and unsaved edits.
 
 Financial example inputs, assumptions, provenance, and maintenance steps are
 documented in [Maintaining the handbook's financial examples](Handbook_Financial_Examples.md).
+
+The handbook's **Template-Specific Settings** dialog is now live, with author-only
+editing. Child Apply updates the parent draft; parent Save validates and commits
+per-publication YAML values. The shared server calculator supplies both previews
+and generation, preserving existing financial variable names and inactive legacy
+data. Definitions travel in packages and invalidate preparation caches when
+changed. Run `php docs_factory/tests/template_settings_persistence_test.php` and
+`php docs_factory/tests/template_settings_preview_test.php`; the maintenance guide
+also documents isolated author/normal browser tests.
 Symfony processing retains prior runtime variables and returns actual `let()`
 assignments, including reassignments. The browser copies successful Symfony
 assignments rather than evaluating them again in JavaScript.
 Run `node docs_factory/tests/financial_runtime_values_test.js` and
 `php docs_factory/tests/financial_runtime_values_test.php` for runtime and reserve
 reconciliation regressions.
+See the financial examples guide for usage and
+[the shared form editor plan](Template_Settings_Form_Editor_Plan.md) for staging
+the future visual definition editor and profile adapter.
+The profile definition's partially implemented `setup` section remains active for
+association identity and common appearance defaults; the settings form does not edit it.
 
 Switching mode validates access, drains in-flight application requests, and
 reloads only that window with an explicit `hoa_mode` URL. New mode-sensitive

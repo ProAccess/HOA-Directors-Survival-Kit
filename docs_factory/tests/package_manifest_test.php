@@ -32,6 +32,10 @@ file_put_contents($root . '/Binder/Spine.md', "# Spine\n");
 file_put_contents($root . '/Binder/Cover_Inserts_YAML.yaml', $yaml);
 file_put_contents($root . '/Binder/Spine_YAML.yaml', "title: Spine\n");
 file_put_contents($root . '/Binder/Binder_YAML.yaml', "title: Wrong metadata\ndescription: ''\n");
+$settingsDefinition = json_encode(['version' => 1, 'id' => 'example', 'title' => 'Example', 'description' => '',
+    'inputs' => [], 'fields' => [['id' => 'amount', 'label' => 'Amount', 'type' => 'number', 'default' => 1]],
+    'tables' => [], 'checks' => []]);
+file_put_contents($root . '/Binder/template-settings.json', $settingsDefinition);
 
 // Catalog metadata functions (no database or HTTP dispatcher is involved)
 require_once dirname(__DIR__) . '/utilities/catalog_submission.php';
@@ -56,6 +60,7 @@ try {
     checkPackage($zip->getFromName('_publications.json') === json_encode($manifest), 'ZIP includes manifest without modification');
     checkPackage($zip->getFromName('Cover_Inserts_YAML.yaml') === $yaml, 'ZIP preserves complete source YAML');
     checkPackage($zip->getFromName('Spine_YAML.yaml') !== false, 'ZIP includes secondary publication YAML');
+    checkPackage($zip->getFromName('template-settings.json') === $settingsDefinition, 'ZIP includes the validated settings definition without modification');
     $zip->close();
 
     mkdir($root . '/Binder/examples');

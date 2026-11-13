@@ -178,6 +178,12 @@ not an empty bounding box from a detached SVG. Run
 `docs_factory/tests/cover_template_preview_test.js` in an application-origin
 browser page for repeated save/reopen geometry and right-margin pixel checks.
 
+Publication Properties leaves embedded background photos in the SVG rather than
+turning their data URLs into filenames. Linked photos retain their actual asset
+paths, including the `path` parameter of served image URLs; saving properties
+does not relocate image files. Run
+`node docs_factory/tests/cover_compose_photo_test.js` for these save checks.
+
 ### Reusing publication preparation across formats
 
 Publishing always renders the selected output format anew. It no longer needs

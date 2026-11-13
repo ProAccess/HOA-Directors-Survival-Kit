@@ -416,7 +416,7 @@ function savePublicationExampleOutput(string $templatePath, string $entryFile, s
     }
 }
 
-function requirePackagedPublicationsManifest(string $templatePath): array
+function requirePackagedPublicationsManifest(string $templatePath, ?array &$settingsDefinitionFiles = null): array
 {
     $manifest = loadPublicationsManifest($templatePath);
     if ($manifest === null) {
@@ -436,6 +436,8 @@ function requirePackagedPublicationsManifest(string $templatePath): array
             }
         }
     }
+    require_once dirname(__DIR__, 2) . '/vendor/autoload.php';
+    $settingsDefinitionFiles = (new \HOAKit\TemplateSettings())->packageDefinitions($templatePath, $manifest);
     return $manifest;
 }
 

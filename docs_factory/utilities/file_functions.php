@@ -3685,6 +3685,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     } elseif ($action === 'getYamlData' || $action === 'initializeYamlData') {
         $yamlFileRelativePath = $_POST['yamlFileRelativePath'] ?? '';
+        if (!empty($_POST['publicationEntryPath'])) {
+            $entryRelative = preg_replace('#^(?:templates|documents)/#', '', (string)$_POST['publicationEntryPath']);
+            $entryPath = realpath($rel_pages_base_dir . validatePath($entryRelative));
+            $workspaceRoot = realpath($rel_pages_base_dir);
+            if (!$workspaceRoot || !$entryPath || !str_starts_with($entryPath, $workspaceRoot . '/') || !is_file($entryPath)) {
+                echo json_encode(['success' => false, 'message' => 'Publication entry is outside the current workspace or unavailable.']);
+                exit;
+            }
+            $manifest = loadPublicationsManifest(dirname($entryPath));
+            if (($manifest === null && is_file(dirname($entryPath) . '/_publications.json')) ||
+                ($manifest !== null && !validatePublicationsManifest($manifest)['ok'])) {
+                error_log('getYamlData: invalid publication manifest for ' . $entryRelative);
+                echo json_encode(['success' => false, 'message' => 'The publication manifest is invalid. Repair it before testing or generating this publication.']);
+                exit;
+            }
+            if ($manifest) {
+                $publications = getPublicationsFromManifest($manifest);
+                $chosen = $publications[$manifest['primary_publication'] ?? ''] ?? null;
+                foreach ($publications as $publication) {
+                    if (($publication['entry_file'] ?? '') === basename($entryPath)) $chosen = $publication;
+                }
+                if ($chosen && isset($chosen['yaml_file'])) {
+                    $yamlFileRelativePath = dirname($entryRelative) . '/' . $chosen['yaml_file'];
+                }
+            }
+        }
         $publicationTitle = $_POST['publicationTitle'] ?? 'Default Title';
         $publicationSubtitle = $_POST['publicationSubtitle'] ?? '';
         $publicationAuthor = $_POST['publicationAuthor'] ?? '';
@@ -3774,9 +3800,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'data' => $yamlContent,
             'is_template' => $is_template,
             'persisted' => !$is_template || $action === 'initializeYamlData',
+            'yaml_relative_path' => $yamlFileRelativePath,
             'yaml_content' => $yamlContent, // For compatibility with some client-side logic
             'author_hint' => $authorHint ?? ''
         ]);
+        exit;
+    } elseif ($action === 'resolveTemplateSettings') {
+        header('Content-Type: application/json');
+        header('Cache-Control: no-store');
+        try {
+            if (empty($_SESSION['login'])) throw new RuntimeException('Sign in to resolve publication settings.');
+            $yamlPath = \HOAKit\TemplateSettings::workspaceYaml(
+                $rel_pages_base_dir, (string)($_POST['yamlFileRelativePath'] ?? ''), false
+            );
+            $profile = json_decode((string)($_POST['profile'] ?? '{}'), true, 32, JSON_THROW_ON_ERROR);
+            if (!is_array($profile)) throw new InvalidArgumentException('Invalid settings profile inputs.');
+            $resolved = (new \HOAKit\TemplateSettings())->resolve(
+                dirname($yamlPath), is_file($yamlPath) ? \HOAKit\TemplateSettings::readYaml($yamlPath) : [], $profile
+            );
+            echo json_encode(['success' => true, 'available' => $resolved !== null,
+                'values' => $resolved['values'] ?? []], JSON_THROW_ON_ERROR);
+        } catch (Throwable $e) {
+            error_log('resolveTemplateSettings: ' . $e->getMessage());
+            http_response_code(422);
+            echo json_encode(['success' => false, 'message' => $e->getMessage()]);
+        }
         exit;
     } elseif ($action === 'saveYamlData') {
         $yamlPathFileRelative = $_POST['yamlPathFile'] ?? '';
@@ -3809,6 +3857,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (strpos(realpath($yamlDir), realpath($rel_pages_base_dir)) !== 0) {
             http_response_code(403);
             echo json_encode(['success' => false, 'message' => 'Access Denied: YAML path outside allowed directory.']);
+            exit;
+        }
+        try {
+            $settingsService = new \HOAKit\TemplateSettings();
+            if (\HOAKit\TemplateSettings::usesSettings($fullYamlPath, $yamlContent)) {
+                $fullYamlPath = \HOAKit\TemplateSettings::workspaceYaml($rel_pages_base_dir, $yamlPathFileRelative);
+                $settingsService->saveValidated($fullYamlPath, $yamlContent, [], hoaIsAuthorMode(),
+                    $_POST['templateSettingsYamlRevision'] ?? null, $_POST['templateSettingsDefinitionRevision'] ?? null,
+                    static fn() => \HOAKit\TemplateSettings::atomicWrite($fullYamlPath, $yamlContent));
+                echo json_encode(['success' => true, 'message' => 'YAML data saved.']);
+                exit;
+            }
+        } catch (Throwable $e) {
+            error_log('saveYamlData template settings: ' . $e->getMessage());
+            echo json_encode(['success' => false, 'message' => $e->getMessage()]);
             exit;
         }
         if (file_put_contents($fullYamlPath, $yamlContent) !== false) {
@@ -3863,6 +3926,39 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // Security check to ensure we are writing inside the user's directory
         if (strpos(realpath(dirname($fullYamlPath)), realpath($rel_pages_base_dir)) !== 0) {
             echo json_encode(['success' => false, 'message' => 'Access Denied: YAML file path is outside the allowed directory.']);
+            exit;
+        }
+
+        try {
+            $settingsService = new \HOAKit\TemplateSettings();
+            if (\HOAKit\TemplateSettings::usesSettings($fullYamlPath, $yamlContentString)) {
+                $fullYamlPath = \HOAKit\TemplateSettings::workspaceYaml($rel_pages_base_dir, $yamlFileRelativePath);
+                $isSettingsAuthor = hoaIsAuthorMode();
+                $expectedYaml = $_POST['templateSettingsYamlRevision'] ?? null;
+                $expectedDefinition = $_POST['templateSettingsDefinitionRevision'] ?? null;
+                $profile = json_decode((string)($_POST['templateSettingsProfile'] ?? '{}'), true, 32, JSON_THROW_ON_ERROR);
+                if (!is_array($profile)) throw new InvalidArgumentException('Invalid settings profile inputs.');
+                $result = $settingsService->saveValidated($fullYamlPath, $yamlContentString, $profile, $isSettingsAuthor,
+                    $expectedYaml, $expectedDefinition,
+                    function () use ($fullYamlPath, $isSettingsAuthor, $yamlContentString) {
+                        if (isset($_POST['specialPublicationSettings'])) {
+                            if (!$isSettingsAuthor) throw new RuntimeException('Only authors can change Special template settings.');
+                            $special = json_decode($_POST['specialPublicationSettings'], true, 32, JSON_THROW_ON_ERROR);
+                            if (!is_array($special)) throw new InvalidArgumentException('Invalid Special template settings.');
+                            $publication = savePublicationPropertiesWithSpecial(dirname($fullYamlPath),
+                                (string)($_POST['publicationEntryFile'] ?? ''), basename($fullYamlPath), $yamlContentString, $special);
+                            return ['publication' => $publication];
+                        }
+                        \HOAKit\TemplateSettings::atomicWrite($fullYamlPath, $yamlContentString);
+                        return [];
+                    });
+                pruneSupersededCoverBacks(dirname($fullYamlPath));
+                echo json_encode(['success' => true, 'message' => 'Publication properties saved.'] + $result);
+                exit;
+            }
+        } catch (Throwable $e) {
+            error_log('saveYamlString template settings: ' . $e->getMessage());
+            echo json_encode(['success' => false, 'message' => $e->getMessage()]);
             exit;
         }
 

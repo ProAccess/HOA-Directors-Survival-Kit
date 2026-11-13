@@ -11965,7 +11965,14 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             return true;
         }
 
-        async function evaluatePublicationMetadataFields(yamlObj) {
+        async function evaluatePublicationMetadataFields(yamlObj, yamlPath = '') {
+            if (yamlPath) {
+                await HOATemplateSettingsPreview.resolveRuntime(yamlPath);
+            } else if (yamlObj?.template_settings) {
+                throw new Error('A publication YAML path is required to resolve template settings.');
+            } else {
+                HOATemplateSettingsPreview.clearRuntime();
+            }
             if (!syncPublicationMetadataFieldsFromYaml(yamlObj)) {
                 throw new Error('Profile fields are not available for publication metadata evaluation.');
             }
@@ -11999,19 +12006,22 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         }
 
         // Load publication metadata from YAML file and merge into fields object
-        async function loadPublicationMetadata(publicationName) {
+        async function loadPublicationMetadata(publicationName, entryPath = '') {
             console.log('📄 Loading publication metadata for:', publicationName);
 
             try {
                 const assn_ID = fields.assn_ID.value;
                 const yamlFileName = `${publicationName}_YAML.yaml`;
-                const yamlPathToFetch = `${publicationName}/${yamlFileName}`;
+                const yamlPathToFetch = entryPath && typeof resolveYamlPathForMarkdown === 'function'
+                    ? resolveYamlPathForMarkdown(entryPath.replace(/^(?:templates|documents)\//, ''))
+                    : `${publicationName}/${yamlFileName}`;
 
                 // Fetch YAML data from server
                 const formData = new FormData();
                 formData.append('assn_ID', assn_ID);
                 formData.append('action', 'getYamlData');
                 formData.append('yamlFileRelativePath', yamlPathToFetch);
+                if (entryPath) formData.append('publicationEntryPath', entryPath);
                 formData.append('publicationTitle', publicationName);
                 formData.append('publicationSubtitle', '');
                 formData.append('publicationAuthor', '');
@@ -12054,7 +12064,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
                 // Merge publication metadata into fields object with pub_ prefix
                 if (parsedYaml && typeof parsedYaml === 'object' && !Array.isArray(parsedYaml)) {
-                    await evaluatePublicationMetadataFields(parsedYaml);
+                    await evaluatePublicationMetadataFields(parsedYaml, result.yaml_relative_path || yamlPathToFetch);
 
                     console.log('✅ Publication metadata loaded:', {
                         title: fields.pub_title.value,
@@ -12077,6 +12087,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
         // Initialize default publication metadata (for when no YAML file exists yet)
         function initializeDefaultPublicationMetadata() {
+            window.HOATemplateSettingsPreview?.clearRuntime();
             syncPublicationMetadataFieldsFromYaml({});
 
             console.log('📋 Default publication metadata initialized');
