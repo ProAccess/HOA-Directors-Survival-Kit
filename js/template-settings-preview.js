@@ -43,7 +43,7 @@
 
     function open(folder, definition, state) {
         const previousFocus = document.activeElement;
-        const profile = profileSnapshot(definition);
+        const profile = state.profile || profileSnapshot(definition);
         const dialog = element('dialog', null);
         dialog.className = 'hoa-settings-preview';
         dialog.style.cssText = 'box-sizing:border-box;width:95vw;max-width:1400px;max-height:90vh;overflow:auto;padding:20px;border:2px solid #875000;border-radius:8px;';
@@ -78,7 +78,9 @@
         title.id = 'hoa-settings-preview-title';
         dialog.setAttribute('aria-labelledby', title.id);
         element('p', definition.description, dialog);
-        element('p', 'Uses a snapshot of the current profile. Apply returns your changes to Publication Properties; its Save commits them. Cancel in either dialog discards its pending changes.', dialog);
+        element('p', state.previewOnly
+            ? 'Isolated form-definition preview using sample profile values. No values or definitions are saved here.'
+            : 'Uses a snapshot of the current profile. Apply returns your changes to Publication Properties; its Save commits them. Cancel in either dialog discards its pending changes.', dialog);
         const controls = element('div', null, dialog);
         controls.style.cssText = 'display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px;';
         const calculate = element('button', 'Calculate Preview', controls);
@@ -90,6 +92,7 @@
             button.className = 'dialog-button';
         }
         apply.classList.add('button-default');
+        apply.hidden = !!state.previewOnly;
         const status = element('p', 'Enter assumptions, then calculate.', dialog);
         status.setAttribute('role', 'status');
         const form = element('div', null, dialog);
@@ -235,7 +238,9 @@
             const version = revision;
             status.textContent = 'Calculating on the server…';
             try {
-                const result = await request(folder, {profile, draft, yaml_file: state.yamlFile});
+                const result = state.previewOnly
+                    ? await HOAFormDefinitionEditor.previewValues(folder, state.yamlFile, definition, profile, draft)
+                    : await request(folder, {profile, draft, yaml_file: state.yamlFile});
                 if (!dialog.isConnected || version !== revision) return;
                 for (const [id, output] of outputs) {
                     const value = result.values[id];
@@ -293,6 +298,9 @@
 
     window.HOATemplateSettingsPreview = Object.freeze({
         clearRuntime,
+        previewDefinition(folder, yamlFile, definition, profile) {
+            open(folder, definition, {previewOnly: true, profile, yamlFile, draft: {}});
+        },
         async initialize(container, folder, yamlPath = '') {
             if (!container) return;
             const version = (initializationVersions.get(container) || 0) + 1;
@@ -309,7 +317,31 @@
                 if (!container.isConnected || initializationVersions.get(container) !== version) return;
                 container.replaceChildren();
                 Object.assign(state, result, {ready: true});
-                if (!result.available) return;
+                const addDefinitionEditor = () => {
+                    const edit = element('button', result.available ? 'Edit form definition…' : 'Create template settings form…', container);
+                    edit.type = 'button';
+                    edit.className = 'dialog-button';
+                    edit.addEventListener('click', async () => {
+                        edit.disabled = true;
+                        try {
+                            await HOAFormDefinitionEditor.openTemplate(folder, yamlFile, () => {
+                                state.ready = false;
+                                state.error = 'The form definition was saved. Cancel and reopen Publication Properties before saving values.';
+                                container.replaceChildren();
+                                element('p', state.error, container);
+                            });
+                        } catch (error) {
+                            window.alert(`Cannot open the definition editor: ${error.message}`);
+                            console.error('Form definition editor:', error);
+                        } finally {
+                            edit.disabled = false;
+                        }
+                    });
+                };
+                if (!result.available) {
+                    addDefinitionEditor();
+                    return;
+                }
                 const legacyControls = document.getElementById('modal_authorOverridesSettings');
                 if (legacyControls) legacyControls.hidden = true;
                 element('h4', 'Template-Specific Settings', container);
@@ -318,6 +350,7 @@
                 button.type = 'button';
                 button.className = 'dialog-button';
                 button.addEventListener('click', () => open(folder, result.definition, state));
+                addDefinitionEditor();
             } catch (error) {
                 state.error = error.message;
                 if (container.isConnected && initializationVersions.get(container) === version) {

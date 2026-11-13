@@ -106,8 +106,11 @@ Run `node docs_factory/tests/financial_runtime_values_test.js` and
 `php docs_factory/tests/financial_runtime_values_test.php` for runtime and reserve
 reconciliation regressions.
 See the financial examples guide for usage and
-[the shared form editor plan](Template_Settings_Form_Editor_Plan.md) for staging
-the future visual definition editor and profile adapter.
+[the shared form editor plan](Template_Settings_Form_Editor_Plan.md) for the visual
+definition editor, author-workspace permissions, backup recovery, and
+administrator-only profile inspection/local preview. Live profile-definition
+saving remains disabled. Run `php docs_factory/tests/form_definition_editor_test.php`
+and `node docs_factory/tests/profile_definition_adapter_test.js`.
 The profile definition's partially implemented `setup` section remains active for
 association identity and common appearance defaults; the settings form does not edit it.
 

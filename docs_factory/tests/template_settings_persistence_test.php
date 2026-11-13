@@ -47,7 +47,7 @@ if (in_array($argv[1] ?? '', ['--cleanup-browser', '--cleanup-normal'], true)) {
     if (!preg_match('/^TemplateSettingsTest_[a-f0-9]{12}$/D', $folder)) throw new RuntimeException('Invalid fixture name.');
     $directory = $workspace . '/' . $folder;
     settingsCheck(file_get_contents($directory . '/.settings-test-fixture') === $folder, 'Not an owned settings fixture.');
-    foreach (['.template-settings.lock', 'template-settings.json', $folder . '_YAML.yaml', 'Variant_YAML.yaml',
+    foreach (['.template-settings.lock', 'template-settings.json', 'template-settings.json.previous', $folder . '_YAML.yaml', 'Variant_YAML.yaml',
         '_publications.json', 'Example.md', 'Variant.md', '.settings-test-fixture'] as $file) {
         if (is_file($directory . '/' . $file)) unlink($directory . '/' . $file);
     }

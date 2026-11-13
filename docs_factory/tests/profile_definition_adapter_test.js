@@ -1,0 +1,30 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const context = vm.createContext({window: {}});
+vm.runInContext(fs.readFileSync(path.join(__dirname, '../../js/form-definition-editor.js'), 'utf8'), context);
+const source = JSON.parse(fs.readFileSync(path.join(__dirname, '../formfields.json'), 'utf8'));
+const snapshot = JSON.stringify(source);
+const adapter = context.window.HOAFormDefinitionEditor.profileAdapter(source);
+assert.equal(JSON.stringify(adapter.export()), snapshot, 'No-op load/export must be structurally identical');
+const sections = adapter.sections();
+assert.ok(sections.some(section => section.id === 'setup'), 'Active setup section must remain available');
+assert.equal(sections.reduce((count, section) => count + section.fields.length, 0), 76, 'Expected every current typed profile field');
+const field = sections.flatMap(section => section.fields).find(field => field.properties.hlpMsg && field.properties.label);
+assert.ok(field);
+const original = field.properties.label;
+field.properties.label = 'Local draft label';
+field.properties.hlpMsg = 'Local draft help';
+const exported = adapter.export();
+assert.equal(JSON.stringify(source), snapshot, 'Local edits must not mutate the source definition');
+assert.ok(JSON.stringify(exported).includes('Local draft label'));
+field.properties.label = original;
+exported.setup.setup = {};
+assert.notEqual(JSON.stringify(adapter.export().setup.setup), '{}', 'Export must not expose mutable adapter internals');
+const special = {setup: {setup: {future: {}, list: []}, field: {
+    type: 'future-control', default_value: {nested: {}}, options: {}, errCheck: '{unknownExpression()}', unknown: {future: []}
+}}};
+const specialAdapter = context.window.HOAFormDefinitionEditor.profileAdapter(special);
+assert.equal(JSON.stringify(specialAdapter.export()), JSON.stringify(special), 'Unknown properties, objects, arrays and expressions must survive unchanged');
+console.log('PASS real profile no-op round trip, setup, isolated edits, independent exports and unknown feature preservation');

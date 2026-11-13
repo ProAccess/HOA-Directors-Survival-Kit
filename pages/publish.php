@@ -8,6 +8,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
 window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalog_csrf']); ?>;
 </script>
 <script src="<?php echo $url_base; ?>js/author-publication.js?v=<?php echo (int)@filemtime(__DIR__ . '/../js/author-publication.js'); ?>"></script>
+<script src="<?php echo $url_base; ?>js/form-definition-editor.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/form-definition-editor.js'); ?>"></script>
 <script src="<?php echo $url_base; ?>js/template-settings-preview.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/template-settings-preview.js'); ?>"></script>
 <?php // The ?v= modification time makes browsers fetch these scripts again whenever they change. ?>
 <script src="<?php echo $url_base; ?>js/cover-editor.js?v=<?php echo (int)@filemtime(__DIR__ . '/../js/cover-editor.js'); ?>"></script>

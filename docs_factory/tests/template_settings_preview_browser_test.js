@@ -114,7 +114,8 @@ async function runTemplateSettingsPreviewTests() {
         dialog().close();
         await wait(() => !dialog());
         await HOATemplateSettingsPreview.initialize(host, 'Directors_Binder_Cover_Art_Inserts');
-        check(!host.querySelector('button'), 'Unrelated template should not show settings.');
+        check(host.querySelector('button')?.textContent === 'Create template settings form…',
+            'A template without settings should offer definition creation, not value controls.');
         check(!document.getElementById('modal_dialog'), 'Keyboard test requires no existing parent dialog.');
         showDialog({
             modal: true, title: 'Settings keyboard test', dialogMsg: '',

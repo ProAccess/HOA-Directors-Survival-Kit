@@ -8,7 +8,8 @@ handbook's current allocation-based teaching model and existing saved values.
 Design reusable components without attempting a cross-industry conversion now.
 
 This plan describes the staged architecture. Implementation status is recorded
-at the end; the visual definition editor and profile adapter remain future work.
+at the end. A first visual template-definition editor and a lossless,
+inspection-only profile adapter are implemented; live profile saving remains disabled.
 
 ## Architectural boundaries
 
@@ -247,5 +248,84 @@ browser tests exercise real nested Apply/Cancel and parent Save/Cancel, reopen,
 the actual expression evaluator, matching normal-mode values, and rejected normal
 edits. This slice does not run R/Pandoc to regenerate the complete handbook.
 
-The visual form-definition editor and lossless `formfields.json` adapter are
-still Phases 5 and 6, not part of this implementation.
+## Visual definition editor and profile-inspection slice
+
+In author-mode Publication Properties, use **Edit form definition…** beside
+the settings Configure button. A template without settings offers
+**Create template settings form…** instead. This creates a draft, not a file.
+Authors can edit definitions only in their own template workspace; ownership and
+author-mode permission are checked on the server for every request.
+
+The visual editor supports:
+
+- Definition title/description and new definition identifiers.
+- Section creation, titles/descriptions, ordering, and field placement.
+- Field creation (number, text, boolean), labels, help, defaults, numeric limits,
+  calculations, and ordering. The reference picker inserts identifiers at the
+  most recently focused expression cursor.
+- Existing table labels, column calculations, row labels, editable assumptions,
+  and profile-applicability expressions.
+- Check messages/expressions and adding validation checks.
+- Sample profile inputs, server calculation results, and **Open form preview**,
+  which uses the real settings form renderer with the unsaved definition.
+- Advanced JSON draft inspection, explicit refresh/import, and JSON download.
+  Complex structural edits, such as adding tables or removing draft sections,
+  currently use this advanced view.
+
+The renderer and server calculator are shared with the value editor. Preview
+values never apply to Publication Properties. Allowed functions remain the pure
+settings-calculator functions; there is no expression execution in the profile
+inspector.
+
+**Save definition** is a separate, immediate write, not part of Publication
+Properties Save/Cancel. The confirmation explains that it affects all
+publications using the definition. After saving, cancel and reopen Publication
+Properties to load the new definition and revisions. The old Properties draft
+cannot save stale settings. No publication YAML values are rewritten by a
+definition save.
+
+Before writing, the server validates defaults, sample inputs, stable identifiers,
+and existing values in same-folder publication YAML files using that definition.
+It rejects cycles, missing references, incompatible values, disallowed functions,
+and stale revisions. Existing field/input/table/row/column identifiers cannot be
+removed or renamed; existing field, profile-input, and table-column types cannot change. This conservative policy
+protects template references without claiming complete dependency discovery.
+Full profile coverage still requires the author's representative test profiles.
+
+Writes use the same folder lock as settings saves and an atomic replacement.
+The prior definition is retained byte-for-byte as `definition-filename.previous`.
+**Load previous saved definition into draft** does not restore automatically:
+review, validate, and explicitly save it. A recovery draft must still retain any
+identifiers introduced after that backup; destructive identifier migration is
+not implemented.
+
+Administrators see **Inspect profile definition** in the definition editor.
+The server refreshes administrator permission from the database. The adapter
+retains the complete original structure, including active/unfinished `setup`
+properties, appearance, options, expressions, and unknown features. Its section
+view exposes all 76 currently typed profile fields. Side labels, input
+labels/placeholders, help, and simple defaults can be explored in a local draft.
+The simplified disabled-control preview is deliberately not the live Vue profile
+renderer: it does not evaluate expressions, dynamic options, or file controls.
+The complete draft JSON is available for inspection.
+
+There is **no profile-definition save endpoint**. Local inspection does not
+alter the loaded application profile, its field registry, or `formfields.json`.
+No-op adapter load/export is structurally identical, including empty objects and
+arrays. Administrator-only live writes, backups/recovery for profile definitions,
+system-field protections, and live-renderer fidelity remain future work.
+
+Verification:
+
+```bash
+php docs_factory/tests/form_definition_editor_test.php
+node docs_factory/tests/profile_definition_adapter_test.js
+```
+
+In a disposable, signed-in author page, load
+`docs_factory/tests/form_definition_editor_browser_test.js` and run
+`runFormDefinitionEditorTests(folder)` using only a fixture created by
+`template_settings_persistence_test.php --browser-fixture`. This saves only the
+owned fixture and tests field/section creation, validation failures, rendered
+preview, profile draft isolation, backup recovery, stale writes, CSRF, and path
+rejection. Clean up with the fixture's guarded `--cleanup-browser` command.
