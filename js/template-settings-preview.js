@@ -159,8 +159,8 @@
                 const label = element('label', field.label, wrapper);
                 label.htmlFor = `hoa-settings-field-${field.id}`;
                 fieldControl(field, field.id, wrapper, field.label);
-                if (field.help) {
-                    const help = element('p', field.help, wrapper);
+                if (field.hlpMsg) {
+                    const help = element('p', field.hlpMsg, wrapper);
                     help.className = 'settings-help';
                     help.id = `hoa-settings-help-${field.id}`;
                     wrapper.querySelector('input,output').setAttribute('aria-describedby', help.id);
@@ -210,12 +210,12 @@
             }
         }
         for (const field of definition.fields) {
-            if (!field.expression && !field.sum) defaults[field.id] = field.default;
+            if (!field.expression && !field.sum) defaults[field.id] = field.default_value;
         }
         const profileDetails = element('details', null, form);
         element('summary', 'Profile inputs and their origins', profileDetails);
         for (const [id, input] of Object.entries(definition.inputs)) {
-            element('p', `${id}: ${profile[id] ?? input.default} (${id in profile ? 'Profile' : 'Definition default'})`, profileDetails);
+            element('p', `${id}: ${profile[id] ?? input.default_value} (${id in profile ? 'Profile' : 'Definition default'})`, profileDetails);
         }
         function restore(values = {}) {
             for (const [id, input] of inputs) {

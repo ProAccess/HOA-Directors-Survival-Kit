@@ -11,7 +11,7 @@ final class TemplateDefinitionEditor
         $definition = $loaded['definition'] ?? [
             'version' => 1, 'id' => 'publication_settings', 'title' => 'Publication settings',
             'description' => 'Assumptions for this publication.', 'inputs' => [],
-            'fields' => [['id' => 'example_amount', 'label' => 'Example amount', 'type' => 'number', 'default' => 100]],
+            'fields' => [['id' => 'example_amount', 'label' => 'Example amount', 'type' => 'number', 'default_value' => 100]],
             'tables' => [], 'checks' => [],
             'sections' => [['id' => 'assumptions', 'label' => 'Assumptions', 'fields' => ['example_amount']]],
         ];

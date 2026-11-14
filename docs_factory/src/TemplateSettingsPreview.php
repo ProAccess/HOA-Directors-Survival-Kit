@@ -19,7 +19,7 @@ final class TemplateSettingsPreview
         $origins = [];
         foreach ($definition['inputs'] ?? [] as $id => $input) {
             $this->identifier($id);
-            $values[$id] = $this->value(array_key_exists($id, $profile) ? $profile[$id] : $input['default'], $input, $id);
+            $values[$id] = $this->value(array_key_exists($id, $profile) ? $profile[$id] : $input['default_value'], $input, $id);
             $origins[$id] = array_key_exists($id, $profile) ? 'Profile' : 'Default';
         }
         foreach ($definition['fields'] ?? [] as $field) {
@@ -36,7 +36,7 @@ final class TemplateSettingsPreview
                     } elseif (isset($column['row_expression'])) {
                         $field['expression'] = $row[$column['row_expression']];
                     } else {
-                        $field['default'] = $row[$column['id']];
+                        $field['default_value'] = $row[$column['id']];
                     }
                     $this->addField($fields, $field);
                 }
@@ -66,7 +66,7 @@ final class TemplateSettingsPreview
             $progress = false;
             foreach ($pending as $id => $field) {
                 if (!isset($field['expression'])) {
-                    $values[$id] = $this->value(array_key_exists($id, $draft) ? $draft[$id] : $field['default'], $field, $id);
+                    $values[$id] = $this->value(array_key_exists($id, $draft) ? $draft[$id] : $field['default_value'], $field, $id);
                     $origins[$id] = array_key_exists($id, $draft) ? 'Draft' : 'Default';
                 } else {
                     $dependencies = $this->dependencies($field['expression']);
@@ -136,16 +136,23 @@ final class TemplateSettingsPreview
         }
         foreach ($definition['inputs'] as $id => $input) {
             $this->identifier($id);
-            if (!is_array($input) || !array_key_exists('default', $input)) {
+            if (!is_array($input)) {
                 throw new \InvalidArgumentException("Input requires a default: $id.");
             }
-            $this->value($input['default'], $input, $id);
+            $this->validateFieldProperties($input, $id);
+            if (!array_key_exists('default_value', $input)) {
+                throw new \InvalidArgumentException("Input requires a default: $id.");
+            }
+            $this->value($input['default_value'], $input, $id);
         }
         foreach ($definition['tables'] as $table) {
             $this->identifier($table['id']);
             if (!is_string($table['label'] ?? null) || !is_array($table['rows'] ?? null) ||
                 !is_array($table['columns'] ?? null) || count($table['rows']) > 100 || count($table['columns']) > 20) {
                 throw new \InvalidArgumentException('Invalid or oversized table definition.');
+            }
+            foreach ($table['columns'] as $column) {
+                $this->validateFieldProperties($column, $column['id']);
             }
             foreach ($table['rows'] as $row) {
                 $this->identifier($row['id']);
@@ -174,7 +181,7 @@ final class TemplateSettingsPreview
             }
             foreach ($pair as $id) {
                 $field = is_string($id) ? ($validatedFields[$id] ?? []) : [];
-                if (($field['type'] ?? null) !== 'number' || !isset($field['default']) ||
+                if (($field['type'] ?? null) !== 'number' || !isset($field['default_value']) ||
                     isset($field['expression']) || isset($field['sum']) || isset($paired[$id]) ||
                     !isset($field['min'], $field['max']) || $field['min'] != 0 || $field['max'] != 100) {
                     throw new \InvalidArgumentException('Invalid or repeated percentage pair field.');
@@ -189,7 +196,7 @@ final class TemplateSettingsPreview
                 throw new \InvalidArgumentException('Invalid legacy settings mapping.');
             }
             foreach ($legacy['fields'] as $id => $path) {
-                if (!isset($validatedFields[$id]['default']) || !is_string($path)) {
+                if (!isset($validatedFields[$id]['default_value']) || !is_string($path)) {
                     throw new \InvalidArgumentException('Legacy mapping requires an editable field and a text path.');
                 }
             }
@@ -265,11 +272,28 @@ final class TemplateSettingsPreview
             throw new \InvalidArgumentException("Unsupported field type: $id.");
         }
         if (!is_string($field['label'] ?? null) ||
-            (!isset($field['expression']) && !isset($field['sum']) && !array_key_exists('default', $field))) {
+            (!isset($field['expression']) && !isset($field['sum']) && !array_key_exists('default_value', $field))) {
             throw new \InvalidArgumentException("Field requires a label and a default or calculation: $id.");
         }
+        $this->validateFieldProperties($field, $id);
         if (count($fields) >= 500) throw new \InvalidArgumentException('Too many settings fields.');
         $fields[$id] = $field;
+    }
+
+    private function validateFieldProperties(array $field, string $id): void
+    {
+        if (array_key_exists('default', $field) || array_key_exists('help', $field)) {
+            throw new \InvalidArgumentException("$id uses obsolete default/help properties; use default_value and hlpMsg.");
+        }
+        if (array_key_exists('errCheck', $field)) {
+            throw new \InvalidArgumentException("$id errCheck validation is not yet supported in template settings; use checks.");
+        }
+        if (array_key_exists('hlpMsg', $field)) {
+            if (!is_string($field['hlpMsg'])) throw new \InvalidArgumentException("$id help must be text.");
+            if (preg_match('/\{[^{}]*\}/', $field['hlpMsg'])) {
+                throw new \InvalidArgumentException("$id help expressions are not yet supported in template settings.");
+            }
+        }
     }
 
     private function identifier(string $id): void

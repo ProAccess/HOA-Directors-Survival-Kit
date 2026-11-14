@@ -33,7 +33,7 @@ file_put_contents($root . '/Binder/Cover_Inserts_YAML.yaml', $yaml);
 file_put_contents($root . '/Binder/Spine_YAML.yaml', "title: Spine\n");
 file_put_contents($root . '/Binder/Binder_YAML.yaml', "title: Wrong metadata\ndescription: ''\n");
 $settingsDefinition = json_encode(['version' => 1, 'id' => 'example', 'title' => 'Example', 'description' => '',
-    'inputs' => [], 'fields' => [['id' => 'amount', 'label' => 'Amount', 'type' => 'number', 'default' => 1]],
+    'inputs' => [], 'fields' => [['id' => 'amount', 'label' => 'Amount', 'type' => 'number', 'default_value' => 1]],
     'tables' => [], 'checks' => []]);
 file_put_contents($root . '/Binder/template-settings.json', $settingsDefinition);
 

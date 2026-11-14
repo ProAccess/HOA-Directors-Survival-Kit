@@ -111,6 +111,13 @@
         return element;
     }
 
+    function helpControl(parent, field, changed, label) {
+        return control(parent, label, field.hlpMsg || '', value => {
+            field.hlpMsg = value;
+            changed();
+        }, 'textarea');
+    }
+
     function profileAdapter(source) {
         const draft = clone(source);
         function sections() {
@@ -146,7 +153,7 @@
                 const fields = grid(box);
                 control(fields, 'Side label', field.label || '', value => {field.label = value;});
                 control(fields, 'Input label / placeholder', field.placeholder || '', value => {field.placeholder = value;});
-                control(fields, 'Help text (not evaluated)', field.hlpMsg || '', value => {field.hlpMsg = value;}, 'textarea');
+                helpControl(fields, field, () => {}, 'Help text (not evaluated)');
                 if (['string', 'number', 'boolean'].includes(typeof field.default_value)) {
                     const kind = typeof field.default_value;
                     control(fields, 'Default value', String(field.default_value), value => {
@@ -205,8 +212,8 @@
         ui.dialog.addEventListener('cancel', event => {if (saving) event.preventDefault();});
         const profile = {};
         for (const [id, input] of Object.entries(draft.inputs)) {
-            profile[id] = window.fields?.[id]?.value ?? input.default;
-            if (profile[id] === '') profile[id] = input.default;
+            profile[id] = window.fields?.[id]?.value ?? input.default_value;
+            if (profile[id] === '') profile[id] = input.default_value;
         }
         node('p', 'Authors edit definitions only in their own workspace. Saving changes the definition immediately for every publication using it—not just this Properties draft. Existing identifiers and field types are protected because templates may reference them. Cancel discards unsaved definition edits.', ui.body);
         const preview = node('div', null, ui.body);
@@ -251,7 +258,7 @@
                 button.disabled = index + offset < 0 || index + offset >= list.length;
             }
         }
-        function defaultControl(parent, field, key = 'default') {
+        function defaultControl(parent, field, key = 'default_value') {
             control(parent, 'Default value', JSON.stringify(field[key]), value => {
                 try {
                     field[key] = field.type === 'text' ? value : JSON.parse(value);
@@ -316,7 +323,7 @@
                 node('summary', `${field.label} (${field.id})`, details);
                 const fields = grid(details);
                 edit(fields, 'Field label', field, 'label');
-                edit(fields, 'Help', field, 'help', 'textarea');
+                helpControl(fields, field, changed, 'Help (plain text; expressions not supported)');
                 node('p', `Identifier: ${field.id}; type: ${field.type}`, details);
                 if (!field.sum) {
                     defaultControl(fields, field);
@@ -331,7 +338,7 @@
                         if (value.trim()) field.expression = value;
                         else {
                             delete field.expression;
-                            if (!Object.hasOwn(field, 'default')) field.default = field.type === 'number' ? 0 : field.type === 'boolean' ? false : '';
+                            if (!Object.hasOwn(field, 'default_value')) field.default_value = field.type === 'number' ? 0 : field.type === 'boolean' ? false : '';
                         }
                         changed();
                     }, 'textarea');
@@ -354,7 +361,7 @@
                 const section = draft.sections.find(item => item.fields);
                 if (!section) throw new Error('Add a field section first.');
                 draft.fields.push({id: fieldId.value, label: fieldLabel.value || fieldId.value, type: fieldType.value,
-                    default: fieldType.value === 'number' ? 0 : fieldType.value === 'boolean' ? false : ''});
+                    default_value: fieldType.value === 'number' ? 0 : fieldType.value === 'boolean' ? false : ''});
                 section.fields.push(fieldId.value);
                 changed();
                 render();
@@ -362,7 +369,7 @@
             const facts = group(editor, 'Profile inputs and sample data');
             node('p', 'Sample values affect only this preview. Input identifiers and declarations remain preserved in the advanced JSON draft.', facts);
             for (const [id, input] of Object.entries(draft.inputs)) {
-                control(facts, id, String(profile[id] ?? input.default), value => {
+                control(facts, id, String(profile[id] ?? input.default_value), value => {
                     profile[id] = input.type === 'number' ? Number(value) : input.type === 'boolean' ? value === 'true' : value;
                     changed();
                 }, 'text', input.type === 'boolean' ? ['true', 'false'] : null);

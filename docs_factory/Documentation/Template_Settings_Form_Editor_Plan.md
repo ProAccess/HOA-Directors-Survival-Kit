@@ -250,6 +250,16 @@ edits. This slice does not run R/Pandoc to regenerate the complete handbook.
 
 ## Visual definition editor and profile-inspection slice
 
+The shared field vocabulary uses `default_value` and `hlpMsg`, matching the
+profile definition. Template-special `hlpMsg` is currently plain text only:
+expression-bearing help is rejected until the shared evaluation behavior is
+implemented. Profile help evaluation and the live profile renderer are unchanged.
+Template calculations, numeric bounds, checks, sections and tables remain
+template-specific extensions. Profile `errCheck`, dynamic options and other
+control types are not yet supported in the settings form; do not silently treat
+them as equivalent. The help editor control is shared; the rest of the two
+editor workflows and their renderers are not yet unified.
+
 In author-mode Publication Properties, use **Edit form definition…** beside
 the settings Configure button. A template without settings offers
 **Create template settings form…** instead. This creates a draft, not a file.

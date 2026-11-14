@@ -119,6 +119,9 @@ fields, fixed-row tables, sums, and validation checks. Table formulas use the
 `ROW_` prefix to reference that row's fields. An input may be numeric, boolean,
 or text; this handbook's editable assumptions are numeric. Zero is retained;
 blank numeric assumptions are rejected rather than silently defaulted.
+Definitions use `default_value` and `hlpMsg`, consistent with the profile field
+vocabulary. Template settings currently accept plain-text help only; help
+expressions are not yet supported in this renderer.
 
 An optional `sections` list controls the presentation without changing formulas.
 Each section has an `id`, `label`, optional `description`, and either an ordered

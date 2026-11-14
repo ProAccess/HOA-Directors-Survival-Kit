@@ -52,13 +52,16 @@ async function runFormDefinitionEditorTests(folder) {
             node.querySelector(':scope > summary')?.textContent.includes('(test_assumption)'));
         field.open = true;
         change('Default value', '12', field);
+        change('Help (plain text; expressions not supported)', 'Enter a training amount.', field);
         change('Field section', 'added_section', field);
         button('Refresh JSON from visual draft').click();
         const draft = JSON.parse(input('Definition JSON draft').value);
         check(draft.sections.find(section => section.id === 'added_section').fields.includes('test_assumption'),
             'Field assignment did not update layout.');
         check(draft.sections[draft.sections.length - 2].id === 'added_section', 'Section ordering did not update.');
-        check(draft.fields.find(field => field.id === 'test_assumption').default === 12, 'Default editor discarded a number.');
+        check(draft.fields.find(field => field.id === 'test_assumption').default_value === 12, 'Default editor discarded a number.');
+        check(draft.fields.find(field => field.id === 'test_assumption').hlpMsg === 'Enter a training amount.',
+            'Help editor did not use the shared field property.');
         const expression = input('Calculation expression (blank for editable)', field);
         expression.focus();
         expression.setSelectionRange(0, 0);
@@ -78,6 +81,7 @@ async function runFormDefinitionEditorTests(folder) {
         const formPreview = document.querySelector('dialog.hoa-settings-preview');
         check(formPreview.querySelector('input[aria-label="Test assumption"]').value === '12',
             'Rendered form preview did not use the unsaved definition.');
+        check(formPreview.textContent.includes('Enter a training amount.'), 'Rendered form preview lost help text.');
         check(Array.from(formPreview.querySelectorAll('button')).find(node => node.textContent === 'Apply to Publication Properties').hidden,
             'Definition preview must not apply publication values.');
         Array.from(formPreview.querySelectorAll('button')).find(node => node.textContent === 'Cancel').click();
@@ -103,8 +107,10 @@ async function runFormDefinitionEditorTests(folder) {
         await wait(() => !editor());
         const persisted = await api({action: 'describe'});
         check(persisted.definition.title === 'Fixture definition revised', 'Definition save did not persist.');
-        check(persisted.definition.fields.some(field => field.id === 'test_assumption' && field.default === 12),
+        check(persisted.definition.fields.some(field => field.id === 'test_assumption' && field.default_value === 12),
             'Saved definition lost its new field.');
+        check(persisted.definition.fields.some(field => field.id === 'test_assumption' && field.hlpMsg === 'Enter a training amount.'),
+            'Saved definition lost its help text.');
         const conflict = await api({action: 'save', definition: initial.definition, revision: initial.revision, definition_file: initial.file, profile: {}});
         check(!conflict.success && conflict.error.includes('another window'), 'Stale definition save was accepted.');
         const previous = await api({action: 'previous'});

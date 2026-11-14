@@ -79,6 +79,10 @@ In the definition editor you can:
 - Edit supported labels, values, and expressions in an existing table.
 - Enter sample profile inputs and preview the result.
 
+In template-special forms, help is currently plain text; expressions in help
+are not supported. Profile-form help can use expressions, but the two forms do
+not yet share that behavior.
+
 Choose identifiers carefully. An identifier is the stable name a calculation or
 template uses; a label is the wording a person sees. After a definition is saved,
 existing field, input, table, row, and column identifiers cannot be renamed or
@@ -159,7 +163,7 @@ To declare that profile input:
    inputs. Include a comma between members when needed:
 
    ```text
-   "num_homes": {"type": "number", "default": 0}
+   "num_homes": {"type": "number", "default_value": 0}
    ```
 
 3. Choose **Import JSON into visual draft**. Add a numeric calculated field, for

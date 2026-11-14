@@ -41,7 +41,7 @@ try {
         'Unknown template properties survive saving');
     definitionCheck(str_contains(file_get_contents($path), '"inputs": {}'), 'An empty profile-input map stays a JSON object');
     $updated = $definition;
-    $updated['fields'][0]['default'] = 250;
+    $updated['fields'][0]['default_value'] = 250;
     $editor->save($directory, $yamlPath, $updated, $saved['revision'], []);
     definitionCheck($editor->previous($directory, []) === $definition, 'Previous definition can be recovered losslessly into a draft');
     definitionFails(fn() => $editor->save($directory, $yamlPath, $definition, $saved['revision'], []), 'another window');

@@ -101,7 +101,7 @@ final class TemplateSettings
                 $value = $read($yaml, $path);
                 $values[$id] = $value ?? 0;
             }
-            $defaults = array_column($definition['fields'], 'default', 'id');
+            $defaults = array_column($definition['fields'], 'default_value', 'id');
             foreach ($legacy['fallback_groups'] ?? [] as $group) {
                 $total = 0;
                 foreach ($group as $id) {
@@ -122,7 +122,7 @@ final class TemplateSettings
             $values = array_replace($values, $saved['values']);
         }
         // Preserve the effective split of older relative-weight settings.
-        $defaults = array_column($definition['fields'], 'default', 'id');
+        $defaults = array_column($definition['fields'], 'default_value', 'id');
         foreach ($definition['percentage_pairs'] ?? [] as [$first, $second]) {
             $a = $values[$first] ?? $defaults[$first];
             $b = $values[$second] ?? $defaults[$second];
