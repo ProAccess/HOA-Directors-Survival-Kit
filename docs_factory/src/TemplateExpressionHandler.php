@@ -359,12 +359,14 @@ class TemplateExpressionHandler
         // Returns empty string if valid, error message if invalid
         $this->expressionLanguage->register(
             'requireFieldMin',
-            function ($value, $minValue, $errorMessage) {
-                return sprintf('requireFieldMin(%s, %s, %s)', $value, $minValue, $errorMessage);
+            function ($value, $minValue, $errorMessage = null) {
+                return $errorMessage === null
+                    ? sprintf('\\HOAKit\\TemplateExpressionHandler::requireFieldMin(%s, %s)', $value, $minValue)
+                    : sprintf('\\HOAKit\\TemplateExpressionHandler::requireFieldMin(%s, %s, %s)', $value, $minValue, $errorMessage);
             },
-            function ($arguments, $value, $minValue, $errorMessage = "Value is below the minimum.") {
-                $numValue = is_numeric($value) ? (float)$value : 0;
-                return $numValue >= $minValue ? '' : $errorMessage;
+            function ($arguments, $value, $minValue, $errorMessage = null) {
+                return func_num_args() === 3 ? self::requireFieldMin($value, $minValue) :
+                    self::requireFieldMin($value, $minValue, $errorMessage);
             }
         );
         $this->availableFunctions[] = 'requireFieldMin';
@@ -375,12 +377,14 @@ class TemplateExpressionHandler
         // Returns empty string if valid, error message if invalid
         $this->expressionLanguage->register(
             'requireFieldRange',
-            function ($value, $minValue, $maxValue, $errorMessage) {
-                return sprintf('requireFieldRange(%s, %s, %s, %s)', $value, $minValue, $maxValue, $errorMessage);
+            function ($value, $minValue, $maxValue, $errorMessage = null) {
+                return $errorMessage === null
+                    ? sprintf('\\HOAKit\\TemplateExpressionHandler::requireFieldRange(%s, %s, %s)', $value, $minValue, $maxValue)
+                    : sprintf('\\HOAKit\\TemplateExpressionHandler::requireFieldRange(%s, %s, %s, %s)', $value, $minValue, $maxValue, $errorMessage);
             },
-            function ($arguments, $value, $minValue, $maxValue, $errorMessage = "Value is out of range.") {
-                $numValue = is_numeric($value) ? (float)$value : 0;
-                return ($numValue >= $minValue && $numValue <= $maxValue) ? '' : $errorMessage;
+            function ($arguments, $value, $minValue, $maxValue, $errorMessage = null) {
+                return func_num_args() === 4 ? self::requireFieldRange($value, $minValue, $maxValue) :
+                    self::requireFieldRange($value, $minValue, $maxValue, $errorMessage);
             }
         );
         $this->availableFunctions[] = 'requireFieldRange';
@@ -1208,6 +1212,32 @@ class TemplateExpressionHandler
             throw new \InvalidArgumentException('digitCount requires a scalar value.');
         }
         return preg_match_all('/[0-9]/', (string) $value);
+    }
+
+    private static function parseRequiredNumericValue($value): ?float
+    {
+        if (is_string($value)) {
+            $value = trim($value);
+            if (!preg_match('/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/D', $value)) return null;
+        } elseif (!is_int($value) && !is_float($value)) {
+            return null;
+        }
+        $number = (float)$value;
+        return is_finite($number) ? $number : null;
+    }
+
+    public static function requireFieldMin($value, $minimum, $errorMessage = null)
+    {
+        $number = self::parseRequiredNumericValue($value);
+        if (func_num_args() < 3) $errorMessage = "This value must be at least $minimum.";
+        return $number !== null && $number >= $minimum ? '' : $errorMessage;
+    }
+
+    public static function requireFieldRange($value, $minimum, $maximum, $errorMessage = null)
+    {
+        $number = self::parseRequiredNumericValue($value);
+        if (func_num_args() < 4) $errorMessage = "This value must be between $minimum and $maximum.";
+        return $number !== null && $number >= $minimum && $number <= $maximum ? '' : $errorMessage;
     }
 
     public static function textCharacterCount($value): int

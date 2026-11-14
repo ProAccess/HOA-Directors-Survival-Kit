@@ -22,7 +22,8 @@ function load(start, end) {
 load('        function makeQuoteTolerant(', '        // Helper function to call Symfony processor');
 load('        function evaluateWithJavaScript(', '        // Helper function to get profile data for expression evaluation');
 load('        function valueExists(', '        function valueOf(');
-load('        function lengthOf(', '        function requireFieldMin(');
+load('        function lengthOf(', '        function parseRequiredNumericValue(');
+load('        function parseRequiredNumericValue(', '        function objJoined(');
 load('        function hasText(', '        function insertFile(');
 load('        function evalExpressionsSync(', '        async function resolveExpressions(');
 
@@ -118,8 +119,8 @@ for (const name of ['mg_co', 'mg_reference', 'mg_ref', 'mg_email', 'mg_address1'
     }
 }
 for (const [expression, values] of [
-    ['requireFieldMin(num_directors, 0, "Invalid")', ['', '0', 0, 'not-a-number']],
-    ['requireFieldRange(num_directors, 0, 10, "Invalid")', ['', '0', 0, 'not-a-number']],
+    ['requireFieldMin(num_directors, 0, "Invalid")', ['', '  ', '0', 0, null, 'not-a-number']],
+    ['requireFieldRange(num_directors, 0, 10, "Invalid")', ['', '  ', '0', 0, null, 'not-a-number']],
     ['requireFieldLength(num_directors, 2, "Invalid")', ['é', '😀', 'AB']],
 ]) {
     for (const value of values) {
@@ -192,8 +193,7 @@ for (const [index, test] of cases.entries()) {
 for (const item of failures) {
     assert.fail(`${item.test.check.name} (${item.test.scenario}): valid profile expression failed evaluation`);
 }
-assert.deepEqual(differences.filter(item => item.test.check.name !== 'synthetic'), [],
-    'All tested current profile checks must agree across both evaluators.');
+assert.deepEqual(differences, [], 'All profile and synthetic validation cases must agree across both evaluators.');
 const findOutcome = (name, scenario) => {
     const matches = [...outcomes.entries()].filter(([key]) => key.startsWith(`${name}:${scenario}:`));
     assert.equal(matches.length, 1, `Expected one ${name} / ${scenario} outcome`);
@@ -254,15 +254,17 @@ for (const expression of [
     'requireFieldMin(num_directors, 0, "Invalid")',
     'requireFieldRange(num_directors, 0, 10, "Invalid")',
 ]) {
-    for (const [scenario, jsResult, phpResult] of [
-        ['synthetic ""', 'Invalid', ''],
-        ['synthetic 0', 'Invalid', ''],
-        ['synthetic "0"', '', ''],
-        ['synthetic "not-a-number"', 'Invalid', ''],
+    for (const [scenario, expected] of [
+        ['synthetic ""', 'Invalid'],
+        ['synthetic "  "', 'Invalid'],
+        ['synthetic null', 'Invalid'],
+        ['synthetic 0', ''],
+        ['synthetic "0"', ''],
+        ['synthetic "not-a-number"', 'Invalid'],
     ]) {
         const result = outcomes.get(`synthetic:${scenario}:${expression}`);
-        assert.equal(result.js.result, jsResult);
-        assert.equal(result.php.result, phpResult);
+        assert.equal(result.js.result, expected);
+        assert.equal(result.php.result, expected);
     }
 }
 for (const scenario of ['unicode', 'emoji']) {

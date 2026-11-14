@@ -460,12 +460,14 @@ Findings and migration blockers:
   two-character minimum. Code points are not necessarily visible characters:
   a decomposed accent or a multi-code-point emoji can count as more than one.
   The separate `lengthOf` helper retains its existing byte-count semantics.
-- Synthetic zero-minimum checks expose a safety difference: Symfony's numeric
-  validation helpers treat blank and nonnumeric input as zero, while the
-  JavaScript helpers reject them; JavaScript also rejects numeric zero but
-  accepts the text `"0"` at a zero minimum. The existing profile minimums
-  tested are positive. Do not copy the synthetic Symfony behavior into a new
-  validator without an explicit decision about blank, invalid and zero values.
+- `requireFieldMin` and `requireFieldRange` reject blank, nonnumeric, boolean,
+  and non-finite values in both engines. Numeric zero and the text `"0"` are
+  valid when allowed by the bounds; the current profile minimums are positive.
+  The change intentionally makes numeric zero valid in zero-minimum custom
+  checks, where JavaScript formerly rejected it, and prevents Symfony from
+  accepting blank or nonnumeric values as zero. Decimal and scientific
+  notation are supported; hexadecimal notation is not. Declared numeric fields
+  retain the existing typed snapshot normalization for formatted numbers.
 - The author confirmed corrections to cross-field references: homes per
   building is required for condominium, cooperative and mixed-use associations;
   monthly dues must be at least $10 and annual budget at least $100. A

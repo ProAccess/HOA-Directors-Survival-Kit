@@ -8265,19 +8265,6 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     return index !== -1 ? index + 1 : null;
                 }
                 
-                // Validation functions for form errCheck
-                function requireFieldMin(fieldValue, minval, emsg = "This value must be at least " + minval + ".") {
-                    const value = fieldValue || "";
-                    const numValue = Number(value);
-                    return (value && !isNaN(numValue) && numValue >= minval) ? "" : emsg;
-                }
-                
-                function requireFieldRange(fieldValue, minval, maxval, emsg = "This value must be between " + minval + " and " + maxval + ".") {
-                    const value = fieldValue || "";
-                    const numValue = Number(value);
-                    return (value && !isNaN(numValue) && numValue >= minval && numValue <= maxval) ? "" : emsg;
-                }
-                
                 return ${unwrappedExpression};
             `);
 
@@ -11846,8 +11833,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             ['{adaptiveTopic("topic/subtopic")}', 'Inserts a legal Adaptive Topic resolved by topic/subtopic. Single parameter only. E.g., {adaptiveTopic("disclosures/annual_disclosure")}.'],
             ['{let("variable_name", value)}', 'Creates a runtime variable for use in subsequent expressions. Returns empty string (no inline output). E.g., {let("total_dues_income", num_homes * dues_monthly * 12)} creates variable for use as {total_dues_income}.'],
             ['{requireFieldLength(fieldname, minimum_length, "error message")}', 'Validation function that counts Unicode code points, including whitespace, and returns an error message if the field value is shorter than the minimum. Returns empty string if valid. Pass the field value directly (no quotes). E.g., {requireFieldLength(city, 2, "Please enter the city name.")}'],
-            ['{requireFieldMin(fieldname, minimum_value, "error message")}', 'Validation function that returns an error message if the numeric field value is below the minimum. Returns empty string if valid. Used in errCheck field. Pass the field value directly (no quotes). E.g., {requireFieldMin(num_directors, 3, "A minimum of 3 directors is required.")}'],
-            ['{requireFieldRange(fieldname, min_value, max_value, "error message")}', 'Validation function that returns an error message if the numeric field value is outside the range. Returns empty string if valid. Used in errCheck field. Pass the field value directly (no quotes). E.g., {requireFieldRange(num_homes, 2, 10000, "Not within required range.")}'],
+            ['{requireFieldMin(fieldname, minimum_value, "error message")}', 'Returns an error for a blank, invalid, non-finite, or below-minimum number; zero is valid when the minimum permits it. Pass the field value directly (no quotes). E.g., {requireFieldMin(num_directors, 3, "A minimum of 3 directors is required.")}'],
+            ['{requireFieldRange(fieldname, min_value, max_value, "error message")}', 'Returns an error for a blank, invalid, non-finite, or out-of-range number; zero is valid when the range permits it. Pass the field value directly (no quotes). E.g., {requireFieldRange(num_homes, 2, 10000, "Not within required range.")}'],
             ['{commafy(number)}', 'Formats a number with thousand separators. E.g., {commafy(1170000)} displays as "1,170,000". Useful for financial values.'],
             ['{upperCase(text)}', 'Converts text to uppercase. E.g., {upperCase(assn_name)}'],
             ['{lowerCase(text)}', 'Converts text to lowercase. E.g., {lowerCase(assn_name)}'],
@@ -12147,32 +12134,23 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             return countUnicodeCodePoints(String(fieldValue || "")) >= minsize ? "" : emsg;
         }
 
-        function requireFieldMin(fieldValue, minval, emsg) { // Check if numeric field value is at least this value
-            if (emsg === undefined) {
-                emsg = "This value must be at least " + minval + ".";
+        function parseRequiredNumericValue(value) {
+            if (typeof value === 'string') {
+                value = value.replace(/^[ \t\n\r\0\x0b]+|[ \t\n\r\0\x0b]+$/g, '');
+                if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(value)) return null;
+                value = Number(value);
             }
-            // Field value is passed directly (not field name)
-            const value = fieldValue || "";
-            const numValue = Number(value);
-            if (value && !isNaN(numValue) && numValue >= minval) { // If value exists and is of minimum size
-                return ""; // Return no error message
-            } else {
-                return emsg; // Return error message
-            }
+            return typeof value === 'number' && Number.isFinite(value) ? value : null;
         }
 
-        function requireFieldRange(fieldValue, minval, maxval, emsg) { // Check if numeric field value is within limits
-            if (emsg === undefined) {
-                emsg = "This value must be between " + minval + " and " + maxval + ".";
-            }
-            // Field value is passed directly (not field name)
-            const value = fieldValue || "";
-            const numValue = Number(value);
-            if (value && !isNaN(numValue) && numValue >= minval && numValue <= maxval) { // If value exists and is within range
-                return ""; // Return no error message
-            } else {
-                return emsg; // Return error message
-            }
+        function requireFieldMin(fieldValue, minval, emsg = "This value must be at least " + minval + ".") {
+            const value = parseRequiredNumericValue(fieldValue);
+            return value !== null && value >= minval ? "" : emsg;
+        }
+
+        function requireFieldRange(fieldValue, minval, maxval, emsg = "This value must be between " + minval + " and " + maxval + ".") {
+            const value = parseRequiredNumericValue(fieldValue);
+            return value !== null && value >= minval && value <= maxval ? "" : emsg;
         }
 
         function objJoined(fieldNameOrObj, divider = ', ') {

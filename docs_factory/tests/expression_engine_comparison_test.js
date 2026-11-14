@@ -24,7 +24,8 @@ function load(start, end) {
 load('        function makeQuoteTolerant(', '        // Helper function to call Symfony processor');
 load('        function evaluateWithJavaScript(', '        // Helper function to get profile data for expression evaluation');
 load('        function valueExists(', '        function valueOf(');
-load('        function lengthOf(', '        function requireFieldMin(');
+load('        function lengthOf(', '        function parseRequiredNumericValue(');
+load('        function parseRequiredNumericValue(', '        function objJoined(');
 load('        function hasText(', '        function insertFile(');
 load('        function evalExpressionsSync(', '        async function resolveExpressions(');
 load('        async function evaluateExpression(', '        // Translate JavaScript error messages');
@@ -136,9 +137,27 @@ const cases = [
     {name: 'required length true', expression: 'requireFieldLength(value, 4, "short")', values: {value: true}, expected: ''},
     {name: 'required length object', expression: 'requireFieldLength(value, 2, "short")', values: {value: {name: 'Jane'}}, error: true},
     {name: 'required minimum valid', expression: 'requireFieldMin(value, 3)', values: {value: '4'}, expected: ''},
-    {name: 'required range invalid', expression: 'requireFieldRange(value, 2, 4)', values: {value: '5'}, expected: 'Value is out of range.'},
+    {name: 'required minimum default invalid', expression: 'requireFieldMin(value, 3)', values: {value: '2'}, expected: 'This value must be at least 3.'},
+    {name: 'required range invalid', expression: 'requireFieldRange(value, 2, 4)', values: {value: '5'}, expected: 'This value must be between 2 and 4.'},
+    {name: 'required minimum null error', expression: 'requireFieldMin(value, 3, null)', values: {value: '2'}, expected: null},
+    {name: 'required range null error', expression: 'requireFieldRange(value, 2, 4, null)', values: {value: '5'}, expected: null},
 ];
 
+for (const [label, value, valid] of [
+    ['blank', '', false], ['whitespace', '  ', false], ['null', null, false],
+    ['nonnumeric', 'not-a-number', false], ['boolean', true, false], ['object', {n: 1}, false],
+    ['zero number', 0, true], ['zero text', '0', true], ['negative zero', '-0', true],
+    ['decimal', '.5', true], ['scientific', '1e1', true], ['negative', -1, false],
+    ['infinity', 'Infinity', false], ['overflow', '1e999', false], ['hexadecimal', '0x10', false],
+    ['range maximum', 10, true], ['range high', 11, false],
+]) {
+    for (const [kind, expression, expectedValid] of [
+        ['minimum', 'requireFieldMin(value, 0, "invalid")', label === 'range high' ? true : valid],
+        ['range', 'requireFieldRange(value, 0, 10, "invalid")', valid],
+    ]) {
+        cases.push({name: `numeric ${kind} ${label}`, expression, values: {value}, expected: expectedValid ? '' : 'invalid'});
+    }
+}
 const profile = JSON.parse(fs.readFileSync(path.join(root, 'docs_factory/formfields.json'), 'utf8'));
 const profileValues = {};
 const profileHelp = [];
@@ -215,6 +234,8 @@ const matched = new Set(['empty text', 'zero text', 'zero number', 'false', 'fal
     'required length valid', 'required length invalid', 'required length accent short', 'required length emoji short',
     'required length two characters', 'required length decomposed', 'required length spaces', 'required length null',
     'required length zero number', 'required length zero text', 'required length true', 'required length object',
+    'required minimum valid', 'required minimum default invalid', 'required range invalid',
+    'required minimum null error', 'required range null error',
     'conditional true', 'conditional zero text', 'conditional numeric zero text', 'conditional untyped zero text', 'conditional literal zero text', 'conditional null',
     'conditional empty array', 'conditional populated array', 'conditional nonempty text',
     'chained conditional zero', 'chained conditional fallback', 'chained conditional no fallback', 'nested conditionals',
@@ -244,7 +265,7 @@ for (const [index, test] of cases.entries()) {
     }
     const differs = symfony.success !== js.success ||
         (symfony.success && !Object.is(symfony.result, js.result));
-    if (matched.has(test.name) || test.name.startsWith('profile ')) {
+    if (matched.has(test.name) || test.name.startsWith('profile ') || test.name.startsWith('numeric ')) {
         assert.equal(differs, false, `${test.name}: JavaScript must match Symfony`);
     }
     if (differs) {
@@ -258,6 +279,10 @@ for (const [index, test] of cases.entries()) {
 context.fields = {amount: {type: 'number'}};
 assert.throws(() => context.evaluateWithJavaScript('requireFieldLength(value, 1, "short")', {value: '\ud800'}),
     /valid Unicode text/, 'Unpaired surrogates must not be counted as valid characters.');
+for (const value of [Infinity, -Infinity, NaN]) {
+    assert.equal(context.requireFieldMin(value, 0, 'invalid'), 'invalid');
+    assert.equal(context.requireFieldRange(value, 0, 10, 'invalid'), 'invalid');
+}
 const originalValues = {amount: ' $1,200.50% '};
 assert.equal(context.evaluateWithJavaScript('amount + 1', originalValues), 1201.5);
 assert.equal(originalValues.amount, ' $1,200.50% ', 'Evaluation must not mutate the input snapshot.');
