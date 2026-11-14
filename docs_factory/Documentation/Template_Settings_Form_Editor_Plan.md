@@ -454,7 +454,30 @@ and non-text results are errors. Invalid snapshots and invalid field identifiers
 raise exceptions instead of returning a success-shaped response. Messages are
 unescaped text; a future UI must render them safely. Evaluation uses the pure
 guard, explicit allowed functions, and independent handler instances. The
-service has no HTTP endpoint and is not connected to the live form.
+service is not connected to the live form. The POST endpoint
+`docs_factory/utilities/profile_validation.php` accepts only a values snapshot,
+uses server-side profile definitions for checks and types, and returns all
+field results for signed-in and unsigned-in users. It rejects unknown fields,
+malformed requests, and oversized payloads; it does not save the profile. This
+endpoint is a preparatory boundary, not yet a replacement for live validation.
+
+The future client integration should maintain one validation state per profile
+snapshot: `pending`, `ready`, or `error`, with field results only in `ready`.
+Set `pending` and block generation before sending a request. Apply a response
+only when its request generation and profile snapshot still match the active
+profile; profile edits and profile switches invalidate earlier responses.
+Treat HTTP, timeout, malformed-response and field-evaluation failures as errors,
+not valid fields. Show a clear retry action, log technical details without
+profile values, and keep generation blocked until the current snapshot has a
+successful result with no invalid or error fields. Recheck the snapshot at the
+generation boundary. Preserve section proof dialogs and field-specific messages,
+and render server messages as text rather than HTML.
+
+Profile help separately requires a signed-in session. When enabling validation,
+do not silently fall back to a success-shaped response. Verify signed-in and
+unsigned-in use, mode changes, selected test profiles, loading, saving, checkbox
+changes, out-of-order responses, timeout, retry, and both field and generation
+UI boundaries.
 
 Findings and migration blockers:
 
