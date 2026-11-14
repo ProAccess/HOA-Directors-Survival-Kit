@@ -102,12 +102,12 @@ for (const mode of ['self-managed', 'professionally-managed']) {
             scenario: `phone ${mode} ${value || 'blank'}`,
             values: {...base, ...populated, mg_type: mode, mg_phone: value}});
     }
-    for (const mode of ['self-managed', 'professionally-managed']) {
-        for (const value of ['', '    ', 'Jane', ' José ', 'Janet', ' José L ']) {
-            cases.push({check: checks.find(item => item.name === 'mg_name'),
-                scenario: `manager name ${mode} ${value || 'blank'}`,
-                values: {...base, ...populated, mg_type: mode, mg_name: value}});
-        }
+}
+for (const mode of ['self-managed', 'professionally-managed']) {
+    for (const value of ['', '    ', 'Jane', ' José ', 'Janet', ' José L ']) {
+        cases.push({check: checks.find(item => item.name === 'mg_name'),
+            scenario: `manager name ${mode} ${value || 'blank'}`,
+            values: {...base, ...populated, mg_type: mode, mg_name: value}});
     }
 }
 for (const name of ['mg_co', 'mg_reference', 'mg_ref', 'mg_email', 'mg_address1', 'mg_city', 'mg_state_abbr', 'mg_state', 'mg_zip']) {
@@ -143,10 +143,17 @@ const backend = spawnSync(process.env.PHP_BIN || '/Applications/MAMP/bin/php/php
     require 'docs_factory/config.php';
     $input = json_decode(stream_get_contents(STDIN), true, 512, JSON_THROW_ON_ERROR);
     $results = [];
+    $service = new HOAKit\\ProfileValidationEvaluator();
+    $serviceResults = [];
     foreach ($input['cases'] as $case) {
         $handler = new HOAKit\\TemplateExpressionHandler();
         $handler->setVariableTypes($input['types']);
         $results[] = $handler->evaluate($case['check']['expression'], $case['values']);
+        $values = $case['values'];
+        if (!array_key_exists($case['check']['name'], $values)) $values[$case['check']['name']] = '';
+        $serviceResults[] = $service->evaluate(
+            [$case['check']['name'] => '{' . $case['check']['expression'] . '}'], $values, $input['types']
+        )[$case['check']['name']];
     }
     $guard = [];
     foreach ($input['checks'] as $check) {
@@ -164,11 +171,11 @@ const backend = spawnSync(process.env.PHP_BIN || '/Applications/MAMP/bin/php/php
         $handler = new HOAKit\\TemplateExpressionHandler();
         $failureCases[] = $handler->evaluate($expression, []);
     }
-    echo json_encode(['results' => $results, 'guard' => $guard, 'failureCases' => $failureCases],
+    echo json_encode(['results' => $results, 'serviceResults' => $serviceResults, 'guard' => $guard, 'failureCases' => $failureCases],
         JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE);
 `], {cwd: root, input: JSON.stringify({types, cases, checks}), encoding: 'utf8', maxBuffer: 8 * 1024 * 1024});
 assert.equal(backend.status, 0, `Symfony comparison failed: ${backend.error || backend.stderr}`);
-const {results: server, guard, failureCases} = JSON.parse(backend.stdout);
+const {results: server, serviceResults, guard, failureCases} = JSON.parse(backend.stdout);
 assert.equal(server.length, cases.length);
 const differences = [];
 const failures = [];
@@ -182,11 +189,14 @@ for (const [index, test] of cases.entries()) {
         js = {success: false, error: error.message};
     }
     const php = server[index];
+    const service = serviceResults[index];
     outcomes.set(`${test.check.name}:${test.scenario}:${test.check.expression}`, {js, php});
     if (!js.success || !php.success) failures.push({test, js, php});
     else {
         assert.equal(typeof js.result, 'string', `${test.check.name}: validation must return text in JavaScript`);
         assert.equal(typeof php.result, 'string', `${test.check.name}: validation must return text in Symfony`);
+        assert.deepEqual(service, {status: js.result === '' ? 'valid' : 'invalid', message: js.result},
+            `${test.check.name} (${test.scenario}): isolated service disagrees with live validation`);
         if (js.result !== php.result) differences.push({test, js, php});
     }
 }

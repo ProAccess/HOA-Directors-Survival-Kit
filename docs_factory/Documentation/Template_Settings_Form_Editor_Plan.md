@@ -443,17 +443,26 @@ The test compares every current expression with an independently constructed
 Symfony handler over blank, populated, null, zero, Unicode, conditional and
 boundary snapshots. It also exercises selected cross-field dependencies, unknown
 variables and malformed/null expressions. The comparison evaluates the actual
-expressions directly, not the live form UI, and cannot prove equivalence for
-all values or profile interactions.
+expressions directly and through the isolated validation service, not the live
+form UI, and cannot prove equivalence for all values or profile interactions.
+
+`ProfileValidationEvaluator` accepts field-keyed complete `errCheck` strings,
+an explicit value snapshot, and field types. It returns one field-keyed result
+with `status` (`valid`, `invalid`, or `error`) and `message`. An empty check is
+valid; missing values, malformed or unsafe expressions, evaluation failures,
+and non-text results are errors. Invalid snapshots and invalid field identifiers
+raise exceptions instead of returning a success-shaped response. Messages are
+unescaped text; a future UI must render them safely. Evaluation uses the pure
+guard, explicit allowed functions, and independent handler instances. The
+service has no HTTP endpoint and is not connected to the live form.
 
 Findings and migration blockers:
 
 - The isolated pure-expression guard provides an explicit opt-in for `&&` and
   `||`, used by current profile checks. Its default remains unchanged for help
   and settings. The comparison tests every current check with this opt-in and
-  an explicit validation-function list; it does not establish a validation
-  endpoint or change live profile validation. Any migration must use and test
-  this policy at the validation boundary, including unknown values and errors.
+  the isolated service's explicit validation-function list. This does not
+  establish a validation endpoint or change live profile validation.
 - `requireFieldLength` counts Unicode code points in both evaluators, including
   surrounding whitespace as before. This intentionally changes live JavaScript
   validation for supplementary characters: one emoji no longer satisfies a
