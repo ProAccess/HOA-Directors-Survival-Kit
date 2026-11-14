@@ -567,6 +567,15 @@ retains the complete original structure, including active/unfinished `setup`
 properties, appearance, options, expressions, and unknown features. Its section
 view exposes all 76 currently typed profile fields. Side labels, input
 labels/placeholders, help, and simple defaults can be explored in a local draft.
+**Validate and review changes** checks locally and then sends the draft to the
+administrator-only, CSRF-protected `profile_validate` action. The server reads
+the current definition, rejects stale revisions, checks edits independently,
+and returns original and draft values for supported text properties and existing
+scalar defaults. It rejects changes to all other properties and preserves JSON
+objects and arrays. The action does not write any files. Invalid numeric input stays
+visible when switching sections and blocks preview and validation until corrected.
+This is a local edit-scope/type check, not validation of expressions, dynamic
+options, or live-form behavior.
 The simplified disabled-control preview is deliberately not the live Vue profile
 renderer: it does not evaluate expressions, dynamic options, or file controls.
 The complete draft JSON is available for inspection.
@@ -581,6 +590,7 @@ Verification:
 
 ```bash
 php docs_factory/tests/form_definition_editor_test.php
+php docs_factory/tests/profile_definition_draft_test.php
 node docs_factory/tests/profile_definition_adapter_test.js
 ```
 

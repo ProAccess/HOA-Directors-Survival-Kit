@@ -94,14 +94,59 @@ async function runFormDefinitionEditorTests(folder) {
         await wait(() => !document.querySelector('dialog.hoa-settings-preview'));
         if (initial.is_admin) {
             const profileBefore = await api({action: 'profile'});
+            const validProfile = await api({action: 'profile_validate', revision: profileBefore.revision, definition: profileBefore.source});
+            check(validProfile.success && validProfile.read_only && validProfile.changes.length === 0,
+                'Server must accept an unchanged profile draft.');
+            const staleProfile = await api({action: 'profile_validate', revision: 'stale', definition: profileBefore.source});
+            check(!staleProfile.success && staleProfile.status === 422, 'Stale profile revisions must be rejected.');
+            const forged = JSON.parse(JSON.stringify(profileBefore.source));
+            forged.ar_ID_fields.name_first.errCheck = '';
+            const forgedResult = await api({action: 'profile_validate', revision: profileBefore.revision, definition: forged});
+            check(!forgedResult.success && forgedResult.status === 422, 'Unsupported profile edits must be rejected on the server.');
+            const badCsrf = await api({action: 'profile_validate', revision: profileBefore.revision, definition: profileBefore.source, csrf: 'invalid'});
+            check(!badCsrf.success && badCsrf.status === 403, 'Profile validation must reject invalid CSRF.');
             button('Inspect profile definition').click();
             await wait(() => document.querySelectorAll('dialog.hoa-definition-editor').length === 2);
             const inspector = Array.from(document.querySelectorAll('dialog.hoa-definition-editor')).at(-1);
+            const reviewButtons = () => Array.from(inspector.querySelectorAll('button'))
+                .filter(node => node.textContent === 'Validate and review changes').length;
+            check(reviewButtons() === 1, 'Profile inspector must have one review action.');
+            change('Profile section', 'ar_ID_fields', inspector);
+            check(reviewButtons() === 1, 'Switching sections must not duplicate review actions.');
             check(!Array.from(inspector.querySelectorAll('button')).some(node => node.textContent === 'Save definition'),
                 'Profile inspector exposed saving.');
             change('Input label / placeholder', 'Local-only identity label', inspector);
+            button('Validate and review changes', inspector).click();
+            await wait(() => inspector.querySelector('[role="status"]').textContent.includes('Supported edits validated: 1'));
+            check(inspector.querySelector('.definition-preview').textContent.includes('Local-only identity label'),
+                'Draft review must show the edited value.');
+            check(inspector.querySelector('.definition-preview').textContent.includes('Before:'),
+                'Draft review must show the original value.');
+            const originalFetch = hoaFetch;
+            let releaseValidation;
+            try {
+                hoaFetch = async (url, options) => {
+                    if (String(url).includes('form_definition_editor.php') && JSON.parse(options.body).action === 'profile_validate') {
+                        const response = await originalFetch(url, options);
+                        await new Promise(resolve => {releaseValidation = resolve;});
+                        return response;
+                    }
+                    return originalFetch(url, options);
+                };
+                button('Validate and review changes', inspector).click();
+                await wait(() => !!releaseValidation);
+                change('Input label / placeholder', 'Changed during validation', inspector);
+                releaseValidation();
+                await wait(() => !button('Validate and review changes', inspector).disabled);
+                check(inspector.querySelector('[role="status"]').textContent.includes('Local draft changed'),
+                    'An old server response must not validate newer edits.');
+                check(!inspector.querySelector('.definition-preview').textContent.includes('Local-only identity label'),
+                    'A stale review must not be shown.');
+            } finally {
+                hoaFetch = originalFetch;
+            }
             button('Preview local draft', inspector).click();
-            await wait(() => inspector.querySelector('.definition-preview')?.textContent.includes('Local-only identity label'));
+            await wait(() => inspector.querySelector('.definition-preview')?.textContent.includes('Changed during validation'));
             const profileAfter = await api({action: 'profile'});
             check(profileAfter.revision === profileBefore.revision, 'Profile draft modified the live file.');
             button('Close without saving', inspector).click();

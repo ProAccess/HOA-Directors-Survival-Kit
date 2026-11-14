@@ -1,0 +1,55 @@
+<?php
+declare(strict_types=1);
+require_once dirname(__DIR__, 2) . '/vendor/autoload.php';
+
+use HOAKit\ProfileDefinitionDraft;
+
+function checkDraft(bool $condition, string $message): void
+{
+    if (!$condition) throw new RuntimeException($message);
+}
+function rejectedDraft(callable $run, string $expected): void
+{
+    try {
+        $run();
+    } catch (InvalidArgumentException $error) {
+        checkDraft(str_contains($error->getMessage(), $expected), $error->getMessage());
+        return;
+    }
+    throw new RuntimeException("Expected rejection: $expected");
+}
+
+$json = file_get_contents(dirname(__DIR__) . '/formfields.json');
+$revision = hash('sha256', $json);
+$validator = new ProfileDefinitionDraft();
+$draft = json_decode($json, false, 64, JSON_THROW_ON_ERROR);
+checkDraft($validator->validate($json, $draft, $revision)['changes'] === [], 'Real no-op draft must pass.');
+$draft->ar_ID_fields->name_first->placeholder = 'Draft first name';
+$changes = $validator->validate($json, $draft, $revision)['changes'];
+checkDraft(count($changes) === 1 && $changes[0]['field'] === 'name_first' && $changes[0]['after'] === 'Draft first name', 'Changed label must be reviewed.');
+rejectedDraft(fn() => $validator->validate($json, $draft, str_repeat('0', 64)), 'changed');
+$draft->ar_ID_fields->name_first->errCheck = '';
+rejectedDraft(fn() => $validator->validate($json, $draft, $revision), 'errCheck');
+
+$fixture = '{"setup":{"config":{"unknown":{},"list":[]},"field":{"type":"number","default_value":1,"options":{},"unknown":{"x":[]}}}}';
+$rev = hash('sha256', $fixture);
+$copy = fn() => json_decode($fixture, false, 64, JSON_THROW_ON_ERROR);
+$d = $copy();
+$d->setup->field->default_value = 1.5;
+$d->setup->field->label = 'New';
+$review = $validator->validate($fixture, $d, $rev);
+checkDraft(count($review['changes']) === 2 && $review['changes'][1]['beforePresent'] === false, 'Numeric changes and newly added text must pass.');
+$d = $copy(); $d->setup->field->default_value = '1';
+rejectedDraft(fn() => $validator->validate($fixture, $d, $rev), 'default_value');
+$d = $copy(); $d->setup->field->options = [];
+rejectedDraft(fn() => $validator->validate($fixture, $d, $rev), 'options');
+$d = $copy(); $d->setup->field->unknown->x[] = 1;
+rejectedDraft(fn() => $validator->validate($fixture, $d, $rev), 'unknown');
+$d = $copy(); unset($d->setup->field->type);
+rejectedDraft(fn() => $validator->validate($fixture, $d, $rev), 'type');
+$d = $copy(); unset($d->setup->field);
+rejectedDraft(fn() => $validator->validate($fixture, $d, $rev), 'field');
+$d = $copy(); $d->extra = new stdClass();
+rejectedDraft(fn() => $validator->validate($fixture, $d, $rev), 'extra');
+rejectedDraft(fn() => $validator->validate($fixture, [], $rev), 'JSON objects');
+echo "PASS server profile draft review, revision, types and structure preservation\n";

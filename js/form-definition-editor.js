@@ -119,7 +119,11 @@
     }
 
     function profileAdapter(source) {
+        const original = clone(source);
         const draft = clone(source);
+        const editableText = new Set(['label', 'placeholder', 'hlpMsg']);
+        const own = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
+        const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
         function sections() {
             return Object.entries(draft).filter(([, value]) => value && typeof value === 'object' && !Array.isArray(value))
                 .map(([id, value]) => ({
@@ -128,7 +132,47 @@
                         .map(([fieldId, field]) => ({id: fieldId, properties: field}))
                 }));
         }
-        return Object.freeze({sections, export: () => clone(draft)});
+        function review() {
+            const changes = [];
+            const errors = [];
+            for (const sectionId of new Set([...Object.keys(original), ...Object.keys(draft)])) {
+                const before = original[sectionId];
+                const after = draft[sectionId];
+                if (!before || !after || typeof before !== 'object' || typeof after !== 'object' ||
+                    Array.isArray(before) || Array.isArray(after)) {
+                    if (!same(before, after)) errors.push(`${sectionId}: section structure cannot be edited.`);
+                    continue;
+                }
+                for (const fieldId of new Set([...Object.keys(before), ...Object.keys(after)])) {
+                    const oldField = before[fieldId];
+                    const newField = after[fieldId];
+                    if (!oldField || !newField || typeof oldField !== 'object' || typeof newField !== 'object' ||
+                        Array.isArray(oldField) || Array.isArray(newField) || typeof oldField.type !== 'string') {
+                        if (!same(oldField, newField)) errors.push(`${sectionId}.${fieldId}: this property cannot be edited.`);
+                        continue;
+                    }
+                    for (const key of new Set([...Object.keys(oldField), ...Object.keys(newField)])) {
+                        if (own(oldField, key) === own(newField, key) && same(oldField[key], newField[key])) continue;
+                        const textEditable = editableText.has(key) &&
+                            (!own(oldField, key) || typeof oldField[key] === 'string') &&
+                            own(newField, key) && typeof newField[key] === 'string';
+                        const defaultEditable = key === 'default_value' && own(oldField, key) && own(newField, key) &&
+                            ['string', 'number', 'boolean'].includes(typeof oldField[key]) &&
+                            typeof newField[key] === typeof oldField[key] &&
+                            (typeof newField[key] !== 'number' || Number.isFinite(newField[key]));
+                        if (!textEditable && !defaultEditable) {
+                            errors.push(`${sectionId}.${fieldId}.${key}: this property cannot be edited.`);
+                        } else {
+                            changes.push({section: sectionId, field: fieldId, property: key,
+                                before: own(oldField, key) ? clone(oldField[key]) : null,
+                                beforePresent: own(oldField, key), after: clone(newField[key])});
+                        }
+                    }
+                }
+            }
+            return {valid: errors.length === 0, errors, changes};
+        }
+        return Object.freeze({sections, review, export: () => clone(draft)});
     }
 
     async function openProfile() {
@@ -137,10 +181,17 @@
         const result = await request({action: 'profile'});
         const adapter = profileAdapter(result.source);
         const ui = shell('Profile definition — inspection and local draft preview');
-        node('p', 'Administrator inspection only. Labels, help, and simple defaults can be explored in this isolated draft. There is no profile-definition Save action. Setup, appearance, options, expressions, and unknown properties are preserved; expressions and dynamic option sources are not executed here.', ui.body);
+        node('p', 'Administrator local draft only. Edit supported labels, help, and simple defaults, then validate and review changes. There is no profile-definition Save action. Setup, appearance, options, expressions, and unknown properties are preserved. Validation checks supported edits and value types only; it does not evaluate expressions, dynamic options, or the live form.', ui.body);
         const preview = node('div', null, ui.body);
         const editor = node('div', null, ui.body);
         const sections = adapter.sections();
+        const invalidDefaults = new Map();
+        let draftRevision = 0;
+        function changed() {
+            draftRevision++;
+            ui.status.textContent = 'Local draft changed. Validate and review before relying on it.';
+            preview.replaceChildren();
+        }
         const picker = control(editor, 'Profile section', sections[0]?.id, render, 'text', sections.map(section => section.id));
         const properties = node('div', null, editor);
         function render() {
@@ -151,19 +202,29 @@
             for (const {id, properties: field} of section.fields) {
                 const box = group(properties, id);
                 const fields = grid(box);
-                control(fields, 'Side label', field.label || '', value => {field.label = value;});
-                control(fields, 'Input label / placeholder', field.placeholder || '', value => {field.placeholder = value;});
-                helpControl(fields, field, () => {}, 'Help text (not evaluated)');
+                for (const [key, label] of [['label', 'Side label'], ['placeholder', 'Input label / placeholder'], ['hlpMsg', 'Help text (not evaluated)']]) {
+                    if (field[key] !== undefined && typeof field[key] !== 'string') {
+                        node('p', `${label}: preserved read-only (not text).`, fields);
+                        continue;
+                    }
+                    control(fields, label, field[key] ?? '', value => {field[key] = value; changed();},
+                        key === 'hlpMsg' ? 'textarea' : 'text');
+                }
                 if (['string', 'number', 'boolean'].includes(typeof field.default_value)) {
                     const kind = typeof field.default_value;
-                    control(fields, 'Default value', String(field.default_value), value => {
+                    const key = `${section.id}.${id}`;
+                    control(fields, 'Default value', invalidDefaults.get(key) ?? String(field.default_value), value => {
                         if (kind === 'number') {
                             if (value.trim() === '' || !Number.isFinite(Number(value))) {
+                                invalidDefaults.set(key, value);
+                                changed();
                                 ui.status.textContent = 'Enter a finite default number.';
                                 return;
                             }
+                            invalidDefaults.delete(key);
                             field.default_value = Number(value);
                         } else field.default_value = kind === 'boolean' ? value === 'true' : value;
+                        changed();
                     }, 'text', kind === 'boolean' ? ['true', 'false'] : null);
                 }
                 const details = node('details', null, box);
@@ -171,7 +232,44 @@
                 node('pre', JSON.stringify(field, null, 2), details);
             }
         }
+        ui.button('Validate and review changes', async () => {
+            const review = adapter.review();
+            const errors = [...review.errors, ...Array.from(invalidDefaults.keys(), key => `${key}.default_value: enter a finite number.`)];
+            preview.replaceChildren();
+            preview.className = 'definition-preview';
+            node('h3', 'Local draft review', preview);
+            if (errors.length) {
+                const list = node('ul', null, preview);
+                for (const error of errors) node('li', error, list);
+                ui.status.textContent = 'Draft validation failed. Correct the listed issues.';
+                return;
+            }
+            const submittedRevision = draftRevision;
+            ui.status.textContent = 'Checking the draft against the current profile definition…';
+            let checked;
+            try {
+                checked = await request({action: 'profile_validate', revision: result.revision, definition: adapter.export()});
+            } catch (error) {
+                if (submittedRevision !== draftRevision || !ui.dialog.isConnected) return;
+                throw error;
+            }
+            if (submittedRevision !== draftRevision || !ui.dialog.isConnected) return;
+            if (!Array.isArray(checked.changes)) throw new Error('Invalid profile draft validation response.');
+            preview.replaceChildren();
+            node('h3', 'Server-checked draft review', preview);
+            if (!checked.changes.length) node('p', 'No changes to supported properties.', preview);
+            for (const change of checked.changes) {
+                const box = group(preview, `${change.section} / ${change.field} / ${change.property}`);
+                node('p', `Before: ${change.beforePresent ? JSON.stringify(change.before) : '(not present)'}`, box);
+                node('p', `After: ${JSON.stringify(change.after)}`, box);
+            }
+            ui.status.textContent = `Supported edits validated: ${checked.changes.length} change(s). Expressions and live-form behavior were not validated.`;
+        });
         ui.button('Preview local draft', () => {
+            if (invalidDefaults.size) {
+                ui.status.textContent = 'Correct invalid default numbers before previewing.';
+                return;
+            }
             preview.replaceChildren();
             preview.className = 'definition-preview';
             node('h3', 'Simplified draft preview — not the live profile renderer', preview);

@@ -26,7 +26,8 @@ try {
         throw new RuntimeException('Your account cannot access form definitions.');
     }
     if ((int)($_SERVER['CONTENT_LENGTH'] ?? 0) > 250000) throw new InvalidArgumentException('Definition request is too large.');
-    $request = json_decode(file_get_contents('php://input'), true, 32, JSON_THROW_ON_ERROR);
+    $raw = file_get_contents('php://input');
+    $request = json_decode($raw, true, 64, JSON_THROW_ON_ERROR);
     if (!is_array($request)) throw new InvalidArgumentException('A JSON request object is required.');
     if (empty($_SESSION['author_catalog_csrf']) ||
         !hash_equals($_SESSION['author_catalog_csrf'], (string)($request['csrf'] ?? ''))) {
@@ -35,7 +36,7 @@ try {
     }
     $admin = (int)$user['user_type'] === USER_TYPE_ADMIN;
     $action = $request['action'] ?? '';
-    if ($action === 'profile') {
+    if ($action === 'profile' || $action === 'profile_validate') {
         // Profile-form inspection and draft editing are admin-only, unlike author-owned template editing.
         // Deferred: live profile writes must retain this DB-verified admin gate and add
         // system-field protections, validation, revision checks, backups, and tested recovery.
@@ -45,6 +46,16 @@ try {
         }
         $text = file_get_contents(dirname(__DIR__) . '/formfields.json');
         if ($text === false) throw new RuntimeException('Cannot read the profile definition.');
+        if ($action === 'profile_validate') {
+            $objectRequest = json_decode($raw, false, 64, JSON_THROW_ON_ERROR);
+            if (!$objectRequest instanceof stdClass || !isset($objectRequest->revision) ||
+                !is_string($objectRequest->revision) || !property_exists($objectRequest, 'definition')) {
+                throw new InvalidArgumentException('A profile draft and revision are required.');
+            }
+            $review = (new \HOAKit\ProfileDefinitionDraft())->validate($text, $objectRequest->definition, $objectRequest->revision);
+            echo json_encode(['success' => true, 'read_only' => true] + $review, JSON_THROW_ON_ERROR);
+            exit;
+        }
         // Decode as objects: empty objects must not become arrays in the adapter round trip.
         echo json_encode(['success' => true, 'source' => json_decode($text, false, 64, JSON_THROW_ON_ERROR),
             'revision' => hash('sha256', $text), 'read_only' => true], JSON_THROW_ON_ERROR);
