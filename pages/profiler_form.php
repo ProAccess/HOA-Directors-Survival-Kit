@@ -3804,12 +3804,12 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                                 element.classList.remove("fld_err_icon_status");
                             }
                             element = document.getElementById("errMsgID_" + fldname);
-                            if (useAnim && okToError) {
-                                element.innerHTML = iconErrorArray[2];
+                            if (iconErrorArray[2].length > 0) {
+                                element.textContent = iconErrorArray[2];
                                 element.classList.add("errMsg_status");
-                            } else if (useAnim && errorToOk) {
+                            } else {
                                 element.classList.remove("errMsg_status");
-                                element.innerHTML = "";
+                                element.textContent = "";
                             }
                             return iconError;
                         },

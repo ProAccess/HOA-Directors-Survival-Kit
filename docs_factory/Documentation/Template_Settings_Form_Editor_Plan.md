@@ -461,6 +461,16 @@ field results for signed-in and unsigned-in users. It rejects unknown fields,
 malformed requests, and oversized payloads; it does not save the profile. This
 endpoint is a preparatory boundary, not yet a replacement for live validation.
 
+`js/profile-validation.js` provides an isolated request coordinator for the
+future client integration. It tracks snapshots and caller-supplied profile/mode
+context, validates complete response shapes, rejects evaluation errors, applies
+timeouts, and discards stale responses. Its `idle`, `pending`, `ready`, and
+`error` states are covered by `node docs_factory/tests/profile_validation_client_test.js`.
+It is not yet loaded by the profile form or used to gate document creation.
+The existing field-message renderer now inserts messages as text and refreshes
+the message even when the field remains invalid. Live field and section checks
+still use the synchronous JavaScript evaluator.
+
 The future client integration should maintain one validation state per profile
 snapshot: `pending`, `ready`, or `error`, with field results only in `ready`.
 Set `pending` and block generation before sending a request. Apply a response
