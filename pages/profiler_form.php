@@ -79,6 +79,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
     <!-- Load Vue followed by BootstrapVue -->
     <script src="/js/vue.js"></script>
     <script src="/js/profile-help.js?v=<?php echo filemtime(__DIR__ . '/../js/profile-help.js'); ?>"></script>
+    <script src="/js/profile-validation.js?v=<?php echo filemtime(__DIR__ . '/../js/profile-validation.js'); ?>"></script>
     <script src="/js/bootstrap-vue.min.js"></script>
     <script>
         Vue.use(BootstrapVue);
@@ -1758,6 +1759,17 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             border-color: <?php echo $color_primary_dev; ?>;
         }
 
+        .profile-validation-status {
+            clear: both;
+            min-height: 2.25em;
+        }
+
+        @media (max-width: 640px) {
+            .profile-validation-status {
+                min-height: 4em;
+            }
+        }
+
         /* Hide Create Document button in Author Mode */
         .author-mode #genDocsButton {
             display: none !important;
@@ -2767,6 +2779,22 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         let activeTestProfileLoad = null;
         let testProfileLoadVersion = 0;
         let hydratedTestProfileFilename = null;
+        let normalProfileLoadActive = false;
+        let normalProfileLoadVersion = 0;
+        const profileValidation = HOAProfileValidation.create({
+            snapshot: () => HOAProfileHelp.snapshot(fields, formsdata).values,
+            context: () => [isAuthorMode(), testProfileLoadVersion, normalProfileLoadVersion, normalProfileLoadActive,
+                getCurrentTestProfile()?.filename ?? null, activeTestProfileLoad !== null],
+            fetch: (...args) => hoaFetch(...args),
+            onChange: state => {
+                const status = document.getElementById('profileValidationStatus');
+                const retry = document.getElementById('profileValidationRetry');
+                if (status) status.textContent = state.status === 'pending' ? 'Checking profile entries…' : state.message;
+                if (retry) retry.hidden = state.status !== 'error';
+                if (state.status !== 'ready') disableGenDocsButton();
+            },
+            onError: error => console.error('Profile validation failed:', error),
+        });
         HOAProfileHelp.configure({
             fieldValue: field => expressionFieldValue(field),
             parse: text => findBalancedExpressions(text),
@@ -2894,9 +2922,13 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     </div>
 
                     <div class="btn_profile">
-                        <div id="genDocSpan" class="btn_profile_sup">&nbsp;</div><button id="genDocsButton" class="dialog-button btn_profile" onclick="event.preventDefault(); saveJsonProfile(fields); document.getElementById('progress_create_img').click()" disabled data-toggle="tooltip" data-placement="bottom" title="Click to go to the Document Generation page.">Create Document...</button>
+                        <div id="genDocSpan" class="btn_profile_sup">&nbsp;</div><button id="genDocsButton" class="dialog-button btn_profile" onclick="event.preventDefault(); if (profileValidationIsCurrent()) { saveJsonProfile(fields); document.getElementById('progress_create_img').click(); } else { checkSectionsVerified(false); }" disabled data-toggle="tooltip" data-placement="bottom" title="Click to go to the Document Generation page.">Create Document...</button>
                     </div>
 
+                </div>
+                <div class="profile-validation-status" role="status" aria-live="polite">
+                    <span id="profileValidationStatus"></span>
+                    <button id="profileValidationRetry" type="button" class="btn_small" hidden onclick="checkSectionsVerified(false)">Retry validation</button>
                 </div>
 
                 <!-- Error messages positioned below buttons to avoid layout interference -->
@@ -3191,7 +3223,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     if (success) {
                         checkSectionsVerified(false);
                         await genVerify(assn_ID);
-                    } else {
+                    } else if (success === false) {
                         isProfileComplete = false;
                         isDocGenerated = false;
                         updateButtonStates(currentActiveActivity || "profile");
@@ -3531,7 +3563,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         if (success) {
                             checkSectionsVerified(false); // This will update isProfileComplete if forms are valid
                             genVerify(assn_ID); // This will update isDocGenerated
-                        } else {
+                        } else if (success === false) {
                             // If profile load failed, ensure states reflect this
                             isProfileComplete = false; // Or re-evaluate based on empty form
                             isDocGenerated = false;
@@ -3582,14 +3614,22 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         },
                     },
                     methods: {
-                        validateSec(silent) { // Validate each field section
+                        async validateSec(silent) {
                             this.$root.$emit('bv::hide::tooltip'); // Doesn't seem to work
+                            const state = await getCurrentProfileValidation();
+                            if (state.status !== 'ready' || profileValidation.current() !== state) return null;
+                            const count = this.applySectionValidation(state.results, silent);
+                            checkSectionsVerified(false);
+                            return count;
+                        },
+
+                        applySectionValidation(results, silent) {
                             let counter = 0 // Initialize counter;
                             for (const row of this.$refs.theRow ?? []) {
                                 const inputs = row.$refs.theInput ?? [];
                                 this.fi = 0; // Reset field index
                                 while (this.fi < inputs.length) { // For each row reference
-                                    let result = inputs[this.fi].validate(silent); // Trigger validation of field
+                                    let result = inputs[this.fi].applyValidationResult(results[inputs[this.fi].fldname]);
                                     if (result[1].length > 0) { // If error message exists
                                         counter += 1; // Increment error counter
                                     }
@@ -3944,12 +3984,23 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             this.validate(false); // Validate field and display any error status and message
                         },
 
-                        validate: function(silent) {
+                        async validate(silent) {
+                            if (this.fld.type === "checkbox" && Object.keys(this.fld.options).length === 1) {
+                                this.fld.value = Object.values(this.fld.options)[0];
+                            }
+                            this.applyDisableRules();
+                            const state = await getCurrentProfileValidation();
+                            if (state.status !== 'ready' || profileValidation.current() !== state) return null;
+                            const result = this.applyValidationResult(state.results[this.fldname]);
+                            if (formVerifiedAtLeastOnce) checkSectionsVerified(false);
+                            return result;
+                        },
+
+                        applyValidationResult: function(result) {
                             // Note:  'errMsg' is previous error message.  'emsg' is new error message.
-                            let emsg = ""; // Initialize new error message
+                            let emsg = result.message;
                             let newState = "ok"; // Initialize new state
                             let lastFldState = ""; // Initialize last field state
-                            let errorCheck = ""; // Initialize error check
 
                             this.iconError = ""; // Initialize icon error
                             if (this.fld.errMsg == undefined) { // Ensure error message exists
@@ -3963,8 +4014,6 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
                             this.fld.errCheck = this.fld.errCheck ?? ""; // See if error check exists
                             if (this.fld.errCheck !== "") { // If error check exists
-                                errorCheck = this.fld.errCheck;
-                                emsg = evalExpressionsSync(this.fld, "'errCheck' field error check string in the form configuration file 'formfields.json'", errorCheck); // No. Validate w/complex expression
                                 newState = (emsg === "" ? "ok" : "error");
                                 if (newState == "ok" && lastFldState == "error") {
                                     this.iconError = "errorToOk";
@@ -3980,28 +4029,6 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                                     this.$emit('triggerremoveSecStatus'); // Trigger display of section status
                                 }
                             }
-                            if (newState !== "ok") { // If field has error
-                                disableGenDocsButton(); // Disable button to generate documents until all errors are corrected
-                            } else { // If field valid, is form now completely valid?
-                                if (formVerifiedAtLeastOnce) { // If form has been verified at least once
-                                    let allVerified = true; // Init flag
-                                    for (i = 1; i < sectionNames.length; i++) {
-                                        if (formsdata[sectionNames[i]]._section_errors !== 0) {
-                                            allVerified = false; // Whoops - form still not valid
-                                            break;
-                                        }
-                                    }
-                                    if (allVerified) {
-                                        enableGenDocsButton(); // Renable GenDocs button
-                                    }
-                                }
-                            }
-                            if (newState == "ok" && this.fld.type === "checkbox") { // If only one checkbox
-                                //if (newState == "ok" && (this.fld.type === "checkbox" || this.fld.type === "radio")) { // If only one checkbox
-                                this.fld.value = Object.values(this.fld.options)[0]; // then make value available here
-                            }
-                            // Value validated; as value has changed, see if it enables/disables other fields
-                            this.applyDisableRules();
                             return [this.iconError, emsg]; // Return error message
                         },
 
@@ -4035,7 +4062,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             }
                         },
 
-                        process_smart_select: function() { // Process smart select field entry
+                        process_smart_select: async function() { // Process smart select field entry
                             const val_selected = this.fld.value; // Get selected value
                             let validation_result;
                             let selectionValid = true;
@@ -4063,7 +4090,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                                 selectionValid = false;
                                 //console.warn("The 'select_smart' dropdown input for the '" + this.fldname + "' field is not correctly configured for use with 'autofill' or 'column-select' feature). Check to ensure 'option_labels' and 'auto_fills' are correct. — " + e);
                             }
-                            validation_result = this.validate(false); // Validate this field
+                            validation_result = await this.validate(false); // Validate this field
+                            if (!validation_result) return null;
                             if (validation_result[1].length > 0) { // If error message exists
                                 return validation_result; // Return and reject validation result
                             }
@@ -4801,8 +4829,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             () => JSON.stringify(Object.entries(this.fields).map(([name, field]) => [
                                 name, field.value,
                                 field.type === 'checkbox' || field.type === 'checkbox_h' ? field.options : null
-                            ])),
+                            ]).concat([['authorMode', this.authorModeActive]])),
                             () => {
+                                profileValidation.current();
                                 if (formVerifiedAtLeastOnce) checkSectionsVerified(false);
                             }
                         );
@@ -6358,8 +6387,23 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
         // ================ Determine status of Profile, Document Generation, Document Editing and Document Publishing/Download
 
-        function checkSectionsVerified(celebrate) { // Check if all sections have been verified
-            if (sectionsVerify(true)) { // Check silently to see if all sections have been verified
+        async function getCurrentProfileValidation() {
+            await profileFieldsReady;
+            if (normalProfileLoadActive || activeTestProfileLoad) return {status: 'stale'};
+            const state = profileValidation.current();
+            return state.status === 'ready' ? state : profileValidation.validate();
+        }
+
+        function profileValidationIsCurrent() {
+            if (normalProfileLoadActive || activeTestProfileLoad || !window.app?.$refs?.theSection?.length) return false;
+            const state = profileValidation.current();
+            return state.status === 'ready' && sectionsVerify(true, state.results);
+        }
+
+        async function checkSectionsVerified(celebrate) { // Check if all sections have been verified
+            const state = await getCurrentProfileValidation();
+            if (state.status !== 'ready' || profileValidation.current() !== state) return false;
+            if (sectionsVerify(true, state.results)) { // Check silently to see if all sections have been verified
                 enableGenDocsButton(); // Enable button to generate documents
                 if (!!celebrate) {
                     confetti({ // All verified. Celebrate!
@@ -6374,13 +6418,20 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             } else {
                 disableGenDocsButton(); // Disable button to generate documents
             }
+            return isProfileComplete;
         }
 
-        function sectionsVerify(silent) { // Check if all sections are verified
+        function sectionsVerify(silent, results) { // Check if all sections are verified
+            const sections = window.app?.$refs?.theSection;
+            if (!Array.isArray(sections) || sections.length !== sectionNames.length ||
+                sections.some((section, index) => section.section_key !== sectionNames[index])) {
+                console.error('Profile validation cannot verify the rendered sections.');
+                return false;
+            }
             let allVerified = true; // Assume all sections have been verified
-            for (let i = 1; i < window.app.$refs["theSection"].length; i++) { // For each section (except setup)
-                let sec = window.app.$refs["theSection"][i]; // Get section
-                if (sec.validateSec(silent)) { // If section has errors
+            for (let i = 1; i < sections.length; i++) { // For each section (except setup)
+                let sec = sections[i]; // Get section
+                if (sec.applySectionValidation(results, silent)) { // If section has errors
                     allVerified = false; // Set flag
                 }
             }
@@ -6412,6 +6463,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         }
 
         function enableGenDocsButton() {
+            if (!profileValidationIsCurrent()) {
+                disableGenDocsButton();
+                return;
+            }
             isProfileComplete = true;
             formVerifiedAtLeastOnce = true; // Indicates form has been verified at least once
 
@@ -13084,6 +13139,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
         //=============== Code to load user-entered form fields from saved json file
         async function loadJsonProfile(assn_ID) {
+            normalProfileLoadActive = true;
+            const version = ++normalProfileLoadVersion;
+            let loaded = false;
+            profileValidation.invalidate();
             const data = new URLSearchParams();
             data.append("assn_ID", assn_ID);
 
@@ -13096,6 +13155,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     }
                 });
 
+                if (version !== normalProfileLoadVersion) return null;
                 if (!response.ok) {
                     // Show error in the dialog's error message area
                     const errorDisplay = document.getElementById('loadMsg_red');
@@ -13107,6 +13167,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 }
 
                 const profileData = await response.json();
+                if (version !== normalProfileLoadVersion) return null;
                 const savedAt = Number(response.headers.get('X-Profile-Saved-At'));
 
                 // Profile loaded successfully - NOW close the dialog
@@ -13145,8 +13206,6 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 }
                 updateProfileLastSaved(savedAt > 0 ? new Date(savedAt * 1000) : null);
 
-                checkSectionsVerified(false); // Check if all sections verified
-
                 // --- Clear any previous error messages ---
                 const errorDisplay = document.getElementById('loadMsg_red');
                 if (errorDisplay) errorDisplay.innerHTML = "";
@@ -13154,15 +13213,22 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
                 console.log("Profile loaded successfully for " + assn_ID);
                 HOAWorkspace.markProfileBaseline();
+                loaded = true;
                 return true; // Indicate success
 
             } catch (error) {
+                if (version !== normalProfileLoadVersion) return null;
                 console.error('Could not load Profile:', error);
 
                 // Error message already displayed in dialog's loadMsg_red element
                 // Dialog remains open so user can try again or cancel
 
                 return false; // Indicate failure
+            } finally {
+                if (version === normalProfileLoadVersion) {
+                    normalProfileLoadActive = false;
+                    if (loaded) checkSectionsVerified(false);
+                }
             }
         }
 
@@ -13407,10 +13473,14 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         function loadTestProfile(filename, showError = true) {
             if (activeTestProfileLoad?.filename === filename) return activeTestProfileLoad.promise;
             const version = ++testProfileLoadVersion;
+            profileValidation.invalidate();
             const promise = loadTestProfileIntoFields(filename, showError, version);
             activeTestProfileLoad = {filename, promise};
             promise.then(() => {
-                if (activeTestProfileLoad?.promise === promise) activeTestProfileLoad = null;
+                if (activeTestProfileLoad?.promise === promise) {
+                    activeTestProfileLoad = null;
+                    checkSectionsVerified(false);
+                }
             }, () => {
                 if (activeTestProfileLoad?.promise === promise) activeTestProfileLoad = null;
             });
@@ -13513,6 +13583,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             testProfileLoadVersion++;
             activeTestProfileLoad = null;
             hydratedTestProfileFilename = null;
+            profileValidation.invalidate();
             HOAWorkspaceStorage.removeItem('lastSelectedTestProfile');
             // Clear all form fields except system fields
             for (const key in fields) {

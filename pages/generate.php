@@ -415,6 +415,13 @@
 
     // --- Define the action to take when "Agree" is clicked ---
     const agreeAction = () => {
+        if (!canCreateDocument || !profileValidationIsCurrent()) {
+            closeDialog();
+            disableGenDocsButton();
+            checkSectionsVerified(false);
+            updateErrorMessage('Please verify your current association profile before creating a document.');
+            return;
+        }
         // Use closeDialog() so body scroll, key handlers, and backdrops are all cleaned up.
         // Manual dialog.remove() was previously used here but left the background dimmed.
         closeDialog();
@@ -843,10 +850,11 @@
 
     async function genDoc(publication = null) { // Prepare to generate document
         if (publication) {
-            if (typeof isProfileComplete !== 'undefined' && isProfileComplete) {
+            const profileComplete = profileValidationIsCurrent();
+            if (!profileComplete) {
+                disableGenDocsButton();
                 checkSectionsVerified(false);
             }
-            const profileComplete = typeof isProfileComplete !== 'undefined' ? isProfileComplete : false;
             if (!canCreateDocument || !profileComplete || publication.dataset.customized === 'false') {
                 updateErrorMessage('Sign in and complete your association profile before creating a customized document.');
                 return;
@@ -914,6 +922,13 @@
 
     // Generate document
     async function genDoc1(sel_pub_folder_param, sel_pub_filename_param, newDocWindow_param) { // Use distinct parameter names
+        if (!canCreateDocument || !profileValidationIsCurrent()) {
+            if (newDocWindow_param && !newDocWindow_param.closed) newDocWindow_param.close();
+            disableGenDocsButton();
+            checkSectionsVerified(false);
+            updateErrorMessage('Please verify your current association profile before creating a document.');
+            return;
+        }
         if (newDocWindow_param && newDocWindow_param.closed) {
             console.warn("genDoc1: Document window is closed or invalid.");
             return;
@@ -935,6 +950,9 @@
             console.log(`Step 1: Copying template directory ${sourceTemplateFolder} to ${templateFolderName} from author: ${authorId}`);
 
             const copyTemplateDirectory = async (overwrite = false) => {
+                if (!canCreateDocument || !profileValidationIsCurrent()) {
+                    throw new Error('Your association profile changed. Please verify it before creating a document.');
+                }
                 if (!sourceTemplateFolder) {
                     throw new Error('The selected publication does not identify its template folder.');
                 }

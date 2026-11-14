@@ -1,0 +1,172 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+const root = path.join(__dirname, '../..');
+const source = fs.readFileSync(path.join(root, 'pages/profiler_form.php'), 'utf8');
+const generate = fs.readFileSync(path.join(root, 'pages/generate.php'), 'utf8');
+const clientSource = fs.readFileSync(path.join(root, 'js/profile-validation.js'), 'utf8');
+const requests = [];
+const errors = [];
+let authorMode = false;
+const elements = new Map();
+for (const id of ['profileValidationStatus', 'profileValidationRetry', 'genDocsButton']) {
+    elements.set(id, {
+        textContent: '', hidden: false, disabled: true,
+        classList: {add() {}, remove() {}},
+        setAttribute(name) { if (name === 'disabled') this.disabled = true; },
+        removeAttribute(name) { if (name === 'disabled') this.disabled = false; },
+    });
+}
+const context = vm.createContext({
+    AbortController, setTimeout, clearTimeout,
+    console: {error: (...args) => errors.push(args)},
+    document: {getElementById: id => elements.get(id) || null},
+    fields: {name: {value: 'Alice'}},
+    formsdata: {},
+    sectionNames: ['setup', 'profile'],
+    HOAProfileHelp: {snapshot: fields => ({values: {name: fields.name.value}})},
+    isAuthorMode: () => authorMode,
+    getCurrentTestProfile: () => null,
+    hoaFetch: (_url, options) => new Promise((resolve, reject) => {
+        requests.push({resolve, reject, options});
+        options.signal.addEventListener('abort', () => reject(new Error('aborted')), {once: true});
+    }),
+    profileFieldsReady: Promise.resolve(),
+    isProfileComplete: false,
+    formVerifiedAtLeastOnce: false,
+    currentActiveActivity: 'profile',
+    updateButtonStates() {},
+    confetti() {},
+});
+context.window = context;
+vm.runInContext(clientSource, context);
+const configStart = source.indexOf('        let activeTestProfileLoad = null;');
+const configEnd = source.indexOf('        HOAProfileHelp.configure(', configStart);
+assert.ok(configStart >= 0 && configEnd > configStart);
+vm.runInContext(source.slice(configStart, configEnd), context);
+const helpersStart = source.indexOf('        async function getCurrentProfileValidation()');
+const helpersEnd = source.indexOf('        /*         function goBack()', helpersStart);
+assert.ok(helpersStart >= 0 && helpersEnd > helpersStart);
+vm.runInContext(source.slice(helpersStart, helpersEnd), context);
+let latestMessage = '';
+context.app = {$refs: {theSection: [{section_key: 'setup'}, {
+    section_key: 'profile',
+    applySectionValidation(results) {
+        latestMessage = results.name.message;
+        return results.name.status === 'valid' ? 0 : 1;
+    },
+}]}};
+const reply = (index, status, message) => requests[index].resolve({
+    ok: true, json: async () => ({success: true, results: {name: {status, message}}}),
+});
+const flush = () => new Promise(resolve => setImmediate(resolve));
+
+async function run() {
+    const first = context.checkSectionsVerified(false);
+    await flush();
+    assert.equal(requests.length, 1);
+    assert.equal(context.profileValidationIsCurrent(), false);
+    assert.equal(elements.get('genDocsButton').disabled, true);
+    assert.match(elements.get('profileValidationStatus').textContent, /Checking/);
+    reply(0, 'valid', '');
+    assert.equal(await first, true);
+    assert.equal(context.isProfileComplete, true);
+    assert.equal(elements.get('genDocsButton').disabled, false);
+    const section = context.app.$refs.theSection.pop();
+    assert.equal(context.profileValidationIsCurrent(), false, 'A partially rendered form cannot be treated as complete.');
+    context.app.$refs.theSection.push(section);
+    errors.length = 0;
+
+    context.fields.name.value = 'Changed';
+    assert.equal(context.profileValidationIsCurrent(), false, 'A change blocks creation before the Vue watcher runs.');
+    const old = context.checkSectionsVerified(false);
+    await flush();
+    context.fields.name.value = 'New';
+    const current = context.checkSectionsVerified(false);
+    await flush();
+    assert.equal(await old, false);
+    reply(2, 'invalid', 'Required.');
+    assert.equal(await current, false);
+    assert.equal(latestMessage, 'Required.');
+    assert.equal(context.isProfileComplete, false);
+
+    context.fields.name.value = 'Valid again';
+    const failing = context.checkSectionsVerified(false);
+    await flush();
+    requests[3].reject(new Error('network'));
+    assert.equal(await failing, false);
+    assert.equal(errors.length, 1, 'Transport failures must be logged.');
+    assert.equal(elements.get('profileValidationRetry').hidden, false);
+    assert.match(elements.get('profileValidationStatus').textContent, /try again/i);
+    assert.equal(context.profileValidationIsCurrent(), false);
+    const retry = context.checkSectionsVerified(false);
+    await flush();
+    reply(4, 'valid', '');
+    assert.equal(await retry, true);
+    assert.equal(elements.get('profileValidationRetry').hidden, true);
+    assert.equal(context.isProfileComplete, true);
+
+    authorMode = true;
+    assert.equal(context.profileValidationIsCurrent(), false, 'Changing mode invalidates identical values.');
+    authorMode = false;
+    const restored = context.checkSectionsVerified(false);
+    await flush();
+    reply(5, 'valid', '');
+    assert.equal(await restored, true);
+    vm.runInContext('testProfileLoadVersion++', context);
+    assert.equal(context.profileValidationIsCurrent(), false, 'Switching profiles invalidates identical values.');
+    const loading = vm.runInContext('activeTestProfileLoad = {filename: "next"}; checkSectionsVerified(false)', context);
+    assert.equal(await loading, false);
+    assert.equal(requests.length, 6, 'Validation must wait for profile hydration.');
+
+    const agreementStart = generate.indexOf('    const agreeAction = () => {');
+    const agreementEnd = generate.indexOf('    function registerAgree(', agreementStart);
+    assert.ok(agreementStart >= 0 && agreementEnd > agreementStart);
+    const agreementEvents = [];
+    const agreement = vm.createContext({
+        canCreateDocument: true,
+        profileValidationIsCurrent: () => false,
+        closeDialog: () => agreementEvents.push('close'),
+        disableGenDocsButton: () => agreementEvents.push('disable'),
+        checkSectionsVerified: () => agreementEvents.push('recheck'),
+        updateErrorMessage: message => agreementEvents.push(message),
+    });
+    vm.runInContext(generate.slice(agreementStart, agreementEnd) + '\nthis.agreeAction = agreeAction;', agreement);
+    agreement.agreeAction();
+    assert.deepEqual(agreementEvents.slice(0, 3), ['close', 'disable', 'recheck']);
+    assert.match(agreementEvents[3], /verify your current association profile/i);
+
+    const loadStart = source.indexOf('        async function loadJsonProfile(assn_ID)');
+    const loadEnd = source.indexOf('        //=============== Load profile from association ID', loadStart);
+    assert.ok(loadStart >= 0 && loadEnd > loadStart);
+    const loads = [];
+    const assigned = [];
+    let loadRechecks = 0;
+    const loadContext = vm.createContext({
+        URLSearchParams, Date, Number,
+        console: {log() {}, error() {}},
+        normalProfileLoadActive: false, normalProfileLoadVersion: 0,
+        profileValidation: {invalidate() {}},
+        hoaFetch: () => new Promise(resolve => loads.push(resolve)),
+        document: {getElementById: () => null},
+        assignFields: data => assigned.push(data.name),
+        refreshAllDependentSelectFields() {}, refreshAllFieldDisableStates() {},
+        fields: {}, setCookie() {}, HOAWorkspaceStorage: {setItem() {}},
+        updateProfileLastSaved() {}, HOAWorkspace: {markProfileBaseline() {}},
+        checkSectionsVerified: () => loadRechecks++,
+    });
+    vm.runInContext(source.slice(loadStart, loadEnd), loadContext);
+    const earlier = loadContext.loadJsonProfile('earlier');
+    const later = loadContext.loadJsonProfile('later');
+    loads[1]({ok: true, json: async () => ({name: 'later'}), headers: {get: () => null}});
+    assert.equal(await later, true);
+    assert.equal(loadRechecks, 1, 'The latest profile does not wait for an obsolete request.');
+    loads[0]({ok: true, json: async () => ({name: 'earlier'}), headers: {get: () => null}});
+    assert.equal(await earlier, null);
+    assert.deepEqual(assigned, ['later'], 'An older profile response cannot overwrite a newer profile.');
+    assert.equal(loadRechecks, 1, 'An obsolete response does not trigger another validation.');
+    console.log('PASS profile validation UI state, stale snapshots, retry, and profile-switch gating');
+}
+run().catch(error => {console.error(error); process.exitCode = 1;});

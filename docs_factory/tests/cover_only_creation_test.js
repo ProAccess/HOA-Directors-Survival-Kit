@@ -25,6 +25,8 @@ const context = vm.createContext({
     console: { log() {}, warn() {}, error() {} },
     Logger: { verbose() {}, debug() {} },
     fields: { assn_ID: { value: 'association' } },
+    canCreateDocument: true,
+    profileValidationIsCurrent: () => true,
     sel_pub_generated_folder: 'Cover_Inserts',
     sel_pub_div: { dataset: { coverOnly: 'true', authorId: '1', templateFolderName: 'Cover_Template' } },
     updateErrorMessage: text => { message = text; },
@@ -79,6 +81,17 @@ const publishContext = vm.createContext({
 vm.runInContext(section(publish, '    async function onPublishTabActivated()', '    /**\n     * Download a file securely'), publishContext);
 
 async function run() {
+    let validationCurrent = false;
+    context.profileValidationIsCurrent = () => validationCurrent;
+    context.disableGenDocsButton = () => events.push('disabled');
+    context.checkSectionsVerified = () => events.push('recheck');
+    let closed = false;
+    await context.genDoc1('/templates/', 'Cover Inserts.md', {closed: false, close: () => {closed = true;}});
+    assert.equal(closed, true, 'An obsolete generation window must be closed.');
+    assert.deepEqual(events, ['disabled', 'recheck'], 'A stale profile cannot copy the template.');
+    assert.match(message, /verify your current association profile/i);
+    validationCurrent = true;
+    events.length = 0;
     await publishContext.onPublishTabActivated();
     assert.deepEqual(events, ['table-ready'], 'Publish activation resolves after the publication table loads');
     for (const body of ['', ' \r\n\t', '---\ntitle: Cover\n---\n']) {

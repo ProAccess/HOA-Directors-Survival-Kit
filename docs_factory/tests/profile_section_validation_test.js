@@ -30,7 +30,7 @@ iconContext.methods.getIconError.call(row, ['name', 'errorToOk', '']);
 assert.equal(elements.get('errMsgID_name').textContent, '');
 assert.ok(!elements.get('errMsgID_name').classes.has('errMsg_status'));
 
-const start = source.indexOf('                        validateSec(silent)');
+const start = source.indexOf('                        async validateSec(silent)');
 const end = source.indexOf('                        removeSecStatus()', start);
 assert.ok(start >= 0 && end > start);
 const dialogs = [];
@@ -47,35 +47,38 @@ const section = {
     $root: {$emit() {}},
     $refs: {theRow: [
         {$refs: {}},
-        {$refs: {theInput: [{validate: silent => {calls.push(silent); return ['', ''];}}]}},
+        {$refs: {theInput: [{fldname: 'name', applyValidationResult: result => {calls.push(result); return ['', result.message];}}]}},
     ]},
     $children: [],
     section: {section_descrip: 'Governing Documents', section_proof: 'Proof text.'},
     section_key: 'ar_GovDocs_fields',
     lastSecState: '',
 };
-assert.equal(context.methods.validateSec.call(section, false), 0);
+const validResults = {name: {status: 'valid', message: ''}};
+assert.equal(context.methods.applySectionValidation.call(section, validResults, false), 0);
 assert.equal(dialogs.length, 1, 'Hidden upload rows must not prevent the verification dialog.');
 assert.match(dialogs[0].dialogMsg, /Proof text\./);
 assert.equal(section.section._section_errors, 0);
-assert.equal(context.methods.validateSec.call(section, true), 0);
+assert.equal(context.methods.applySectionValidation.call(section, validResults, true), 0);
 assert.equal(dialogs.length, 1, 'Silent validation must not show a dialog.');
-section.$refs.theRow.push({$refs: {theInput: [{validate: () => ['', 'Required field.']}]}});
-assert.equal(context.methods.validateSec.call(section, false), 1);
+section.$refs.theRow.push({$refs: {theInput: [{fldname: 'other', applyValidationResult: result => ['', result.message]}]}});
+const invalidResults = {...validResults, other: {status: 'invalid', message: 'Required field.'}};
+assert.equal(context.methods.applySectionValidation.call(section, invalidResults, false), 1);
 assert.equal(section.section.section_errMsg, '1 issue ');
 assert.equal(dialogs.length, 1, 'Invalid entries must not receive a verification dialog.');
-assert.deepEqual(calls, [false, true, false], 'Visible inputs must still be validated.');
-const verifyStart = source.indexOf('        function sectionsVerify(silent)');
+assert.deepEqual(calls, [validResults.name, validResults.name, validResults.name], 'Visible inputs must still be validated.');
+const verifyStart = source.indexOf('        function sectionsVerify(silent, results)');
 const verifyEnd = source.indexOf('        async function genVerify(', verifyStart);
 assert.ok(verifyStart >= 0 && verifyEnd > verifyStart);
 const checked = [];
 context.window = {app: {$refs: {theSection: [
-    {},
-    {validateSec: silent => {checked.push(['first', silent]); return 1;}},
-    {validateSec: silent => {checked.push(['second', silent]); return 0;}},
+    {section_key: 'setup'},
+    {section_key: 'first', applySectionValidation: (_results, silent) => {checked.push(['first', silent]); return 1;}},
+    {section_key: 'second', applySectionValidation: (_results, silent) => {checked.push(['second', silent]); return 0;}},
 ]}}};
+context.sectionNames = ['setup', 'first', 'second'];
 vm.runInContext(source.slice(verifyStart, verifyEnd), context);
-assert.equal(context.sectionsVerify(true), false);
+assert.equal(context.sectionsVerify(true, invalidResults), false);
 assert.deepEqual(checked, [['first', true], ['second', true]], 'All sections must be rechecked even after an error.');
 
 const watchStart = source.indexOf('                        this.$watch(\n', source.indexOf('window.app = new Vue'));
@@ -90,6 +93,7 @@ const root = {
 };
 context.formVerifiedAtLeastOnce = false;
 context.checkSectionsVerified = () => rechecks++;
+context.profileValidation = {current() {}};
 vm.runInContext('(function () {' + source.slice(watchStart, watchEnd) + '}).call(root);',
     Object.assign(context, {root}));
 const before = watchGetter();
@@ -100,4 +104,15 @@ assert.equal(rechecks, 0, 'Unverified forms do not receive automatic full rechec
 context.formVerifiedAtLeastOnce = true;
 watchCallback();
 assert.equal(rechecks, 1, 'Verified profiles recheck when a value changes.');
-console.log('PASS section validation with hidden upload rows, visible errors and silent checks');
+async function checkStaleSection() {
+    let resolve;
+    const pending = new Promise(done => {resolve = done;});
+    context.getCurrentProfileValidation = () => pending;
+    context.profileValidation = {current: () => ({status: 'idle'})};
+    const validation = context.methods.validateSec.call(section, false);
+    resolve({status: 'stale'});
+    assert.equal(await validation, null);
+    assert.equal(dialogs.length, 1, 'A stale response must not open a proof dialog.');
+    console.log('PASS section validation with hidden upload rows, visible errors, silent checks and stale responses');
+}
+checkStaleSection().catch(error => {console.error(error); process.exitCode = 1;});

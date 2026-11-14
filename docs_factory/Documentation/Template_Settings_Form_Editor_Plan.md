@@ -452,50 +452,37 @@ with `status` (`valid`, `invalid`, or `error`) and `message`. An empty check is
 valid; missing values, malformed or unsafe expressions, evaluation failures,
 and non-text results are errors. Invalid snapshots and invalid field identifiers
 raise exceptions instead of returning a success-shaped response. Messages are
-unescaped text; a future UI must render them safely. Evaluation uses the pure
+unescaped text; the UI renders them safely. Evaluation uses the pure
 guard, explicit allowed functions, and independent handler instances. The
-service is not connected to the live form. The POST endpoint
+service is used by the live form through the POST endpoint
 `docs_factory/utilities/profile_validation.php` accepts only a values snapshot,
 uses server-side profile definitions for checks and types, and returns all
 field results for signed-in and unsigned-in users. It rejects unknown fields,
-malformed requests, and oversized payloads; it does not save the profile. This
-endpoint is a preparatory boundary, not yet a replacement for live validation.
+malformed requests, and oversized payloads; it does not save the profile.
 
-`js/profile-validation.js` provides an isolated request coordinator for the
-future client integration. It tracks snapshots and caller-supplied profile/mode
+`js/profile-validation.js` provides the form's request coordinator. It tracks
+snapshots and profile/mode
 context, validates complete response shapes, rejects evaluation errors, applies
 timeouts, and discards stale responses. Its `idle`, `pending`, `ready`, and
 `error` states are covered by `node docs_factory/tests/profile_validation_client_test.js`.
-It is not yet loaded by the profile form or used to gate document creation.
-The existing field-message renderer now inserts messages as text and refreshes
-the message even when the field remains invalid. Live field and section checks
-still use the synchronous JavaScript evaluator.
+Field and section checks use its results, while section proof text retains its
+existing evaluator. Field messages are inserted as text and refreshed even when
+the field remains invalid. Pending and failed checks block document creation;
+the profile shows a retry action on failure. Profile edits, mode changes and
+profile switches invalidate earlier results. Creation and agreement recheck the
+current snapshot, including before copying a template. Visible-section behavior
+for hidden rows remains unchanged. Integration tests exercise status, retries,
+stale snapshots, profile switches and creation gates.
 
-The future client integration should maintain one validation state per profile
-snapshot: `pending`, `ready`, or `error`, with field results only in `ready`.
-Set `pending` and block generation before sending a request. Apply a response
-only when its request generation and profile snapshot still match the active
-profile; profile edits and profile switches invalidate earlier responses.
-Treat HTTP, timeout, malformed-response and field-evaluation failures as errors,
-not valid fields. Show a clear retry action, log technical details without
-profile values, and keep generation blocked until the current snapshot has a
-successful result with no invalid or error fields. Recheck the snapshot at the
-generation boundary. Preserve section proof dialogs and field-specific messages,
-and render server messages as text rather than HTML.
-
-Profile help separately requires a signed-in session. When enabling validation,
-do not silently fall back to a success-shaped response. Verify signed-in and
-unsigned-in use, mode changes, selected test profiles, loading, saving, checkbox
-changes, out-of-order responses, timeout, retry, and both field and generation
-UI boundaries.
+Profile help separately requires a signed-in session; profile validation itself
+supports both signed-in and unsigned-in users.
 
 Findings and migration blockers:
 
 - The isolated pure-expression guard provides an explicit opt-in for `&&` and
   `||`, used by current profile checks. Its default remains unchanged for help
   and settings. The comparison tests every current check with this opt-in and
-  the isolated service's explicit validation-function list. This does not
-  establish a validation endpoint or change live profile validation.
+  the isolated service's explicit validation-function list.
 - `requireFieldLength` counts Unicode code points in both evaluators, including
   surrounding whitespace as before. This intentionally changes live JavaScript
   validation for supplementary characters: one emoji no longer satisfies a
@@ -522,10 +509,8 @@ Findings and migration blockers:
   cross-field conditions cannot leave generation availability stale. Generation
   also rechecks a completed profile before opening publication properties.
 - Unknown identifiers, malformed expressions, null results, transport errors
-  and stale asynchronous responses must never be treated as valid. A migrated
-  validator needs explicit pending/error states, mode-appropriate diagnostics,
-  and coordinated field/section/generation gating. Its failure behavior must be
-  tested at the UI boundary, not inferred from expression comparisons.
+  and stale asynchronous responses are treated as validation failures rather
+  than valid entries.
 
 In author-mode Publication Properties, use **Edit form definition…** beside
 the settings Configure button. A template without settings offers
