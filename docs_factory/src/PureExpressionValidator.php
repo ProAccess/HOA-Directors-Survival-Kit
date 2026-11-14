@@ -8,7 +8,12 @@ use Symfony\Component\ExpressionLanguage\Token;
 
 final class PureExpressionValidator
 {
-    public static function dependencies(string $expression, array $functions, string $context): array
+    public static function dependencies(
+        string $expression,
+        array $functions,
+        string $context,
+        bool $allowSymbolicLogicalOperators = false
+    ): array
     {
         if (strlen($expression) > 4000) throw new \InvalidArgumentException('Calculation is too long.');
         $stream = (new Lexer())->tokenize($expression);
@@ -27,10 +32,11 @@ final class PureExpressionValidator
             } elseif ($token->type === Token::PUNCTUATION_TYPE && !in_array($token->value, ['(', ')', ','], true)) {
                 throw new \InvalidArgumentException("Object and collection access is not permitted in $context.");
             } elseif ($token->type === Token::OPERATOR_TYPE &&
-                !in_array($token->value, ['+', '-', '*', '/', '%', '==', '!=', '>', '<', '>=', '<=', 'and', 'or', 'not'], true)) {
+                !in_array($token->value, ['+', '-', '*', '/', '%', '==', '!=', '>', '<', '>=', '<=', 'and', 'or', 'not'], true) &&
+                !($allowSymbolicLogicalOperators && in_array($token->value, ['&&', '||'], true))) {
                 throw new \InvalidArgumentException("Operator not permitted in $context: " . $token->value);
             }
         }
-        return array_unique($dependencies);
+        return array_values(array_unique($dependencies));
     }
 }

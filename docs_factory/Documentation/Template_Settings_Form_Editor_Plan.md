@@ -448,11 +448,12 @@ all values or profile interactions.
 
 Findings and migration blockers:
 
-- The current isolated pure-expression guard rejects `&&` in contact and
-  management checks and `||` in the homes-per-building check. The comparison tests the guard with the
-  validation functions added to its allowed-function list; it does not modify
-  the guard or establish a validation endpoint. A migration needs a safe,
-  explicit compatibility rule for the existing operators and functions.
+- The isolated pure-expression guard provides an explicit opt-in for `&&` and
+  `||`, used by current profile checks. Its default remains unchanged for help
+  and settings. The comparison tests every current check with this opt-in and
+  an explicit validation-function list; it does not establish a validation
+  endpoint or change live profile validation. Any migration must use and test
+  this policy at the validation boundary, including unknown values and errors.
 - JavaScript's `requireFieldLength` counts UTF-16 code units; the Symfony helper
   uses UTF-8 bytes. Consequently Symfony can accept a one-character accented
   value or an emoji that the current JavaScript minimum-length check rejects.

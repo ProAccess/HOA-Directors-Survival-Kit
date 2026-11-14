@@ -75,7 +75,8 @@ $blank = $engine->evaluate([$expressions[0]], ['assn_name' => '']);
 helpCheck($blank[0]['success'] && $blank[0]['result'] === 'your association', 'Blank profile fallback changed.');
 $second = $engine->evaluate(['amount'], ['amount' => 7]);
 helpCheck($second[0]['result'] === 7, 'Values leaked between batches.');
-$bad = $engine->evaluate(['include("private.md")', 'assn_name.value', 'assn_name[0]'], $snapshot);
+$bad = $engine->evaluate(['include("private.md")', 'assn_name.value', 'assn_name[0]',
+    'true && false', 'true || false'], $snapshot);
 foreach ($bad as $result) helpCheck(!$result['success'], 'Unsafe help expression was accepted.');
 foreach ([['not_a_list' => 'amount'], array_fill(0, 201, 'amount'), [123]] as $invalid) {
     try {

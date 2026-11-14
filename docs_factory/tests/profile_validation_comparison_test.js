@@ -153,7 +153,7 @@ const backend = spawnSync(process.env.PHP_BIN || '/Applications/MAMP/bin/php/php
             $guard[$check['name']] = ['success' => true, 'dependencies' =>
                 HOAKit\\PureExpressionValidator::dependencies($check['expression'],
                     ['requireFieldLength', 'requireFieldMin', 'requireFieldRange',
-                        'ifThen', 'valueExists', 'hasText', 'lengthOf', 'digitCount', 'textCharacterCount'], 'validation')];
+                        'ifThen', 'valueExists', 'hasText', 'lengthOf', 'digitCount', 'textCharacterCount'], 'validation', true)];
         } catch (Throwable $error) {
             $guard[$check['name']] = ['success' => false, 'error' => $error->getMessage()];
         }
@@ -290,6 +290,14 @@ console.log(`Inventory: ${checks.length} profile checks, ${cases.length} express
 const guardFailures = Object.entries(guard).filter(([, result]) => !result.success);
 console.log(`Isolated pure-expression guard rejections: ${guardFailures.length}`);
 for (const [name, result] of guardFailures) console.log(`${name}: ${result.error}`);
+assert.deepEqual(guardFailures, [], 'Every current profile check must pass the opt-in validation guard.');
+for (const [name, expected] of Object.entries({
+    mg_phone: ['mg_type', 'mg_phone'],
+    mg_name: ['mg_type', 'mg_name'],
+    num_homes_bldg: ['assn_type', 'num_homes_bldg'],
+})) {
+    assert.deepEqual([...guard[name].dependencies].sort(), expected.sort(), `${name}: incorrect guard dependencies`);
+}
 console.log(`Evaluation failures: ${failures.length}`);
 summarise(failures);
 console.log(`Result differences: ${differences.length}`);
