@@ -4797,6 +4797,15 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         // Setup panel should start hidden; authorized users can toggle it with Ctrl-Shift-P.
                         showAccordionTab("setup", false);
                         this.fetchGoverningDocsRetentionStatus();
+                        this.$watch(
+                            () => JSON.stringify(Object.entries(this.fields).map(([name, field]) => [
+                                name, field.value,
+                                field.type === 'checkbox' || field.type === 'checkbox_h' ? field.options : null
+                            ])),
+                            () => {
+                                if (formVerifiedAtLeastOnce) checkSectionsVerified(false);
+                            }
+                        );
                         // Cover the default/no-profile-loaded case; profile loads refresh this separately.
                         this.$nextTick(() => refreshAllFieldDisableStates());
                     }
@@ -6370,10 +6379,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         function sectionsVerify(silent) { // Check if all sections are verified
             let allVerified = true; // Assume all sections have been verified
             for (let i = 1; i < window.app.$refs["theSection"].length; i++) { // For each section (except setup)
-                sec = window.app.$refs["theSection"][i]; // Get section
+                let sec = window.app.$refs["theSection"][i]; // Get section
                 if (sec.validateSec(silent)) { // If section has errors
                     allVerified = false; // Set flag
-                    break; // Exit loop
                 }
             }
             return allVerified;
@@ -11862,6 +11870,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             ['{valueExists(variable_name)}', "Returns true if a field has a legitimate value. Pass the field value directly (no quotes)."],
             ['{lengthOf(variable_name)}', 'Returns the length of a field\'s value. Pass the field value directly (no quotes).'],
             ['{hasText(address1, "Cherry Lane")}', "Returns true if a field contains a specific string. Pass the field value directly as first parameter."],
+            ['{digitCount(mg_phone)}', 'Counts ASCII digits in a value, ignoring spaces and punctuation. Useful for validating formatted phone numbers.'],
+            ['{textCharacterCount(mg_name)}', 'Counts Unicode characters after removing surrounding whitespace.'],
             ['{objJoined(fieldname, ", ")}', 'Joins selected options from a multi-option checkbox field with an optional divider (defaults to ", "). For example, {objJoined(restricted_commons, ", ")} can return "patios, garages". Single-option checkbox fields are true or false.'],
             ['{pluralize(number, "any word")}', 'If number is 1, returns "word". If not, returns "words". E.g., if we have 2 tennis courts, the expression \'We have {pluralize(tennis_courts, "tennis court")\' would yield, \'We have tennis courts\''],
             ['{conditionalPlural(fieldname, format, "any word", "post")}', 'If number of items in field is greater than 1, adds "s" to string. If "format" number is not 0, includes number of items before string. If "format" number is 2, the number of items is spelled out. Adds "post" string if it exists. E.g., \'We have {conditionalPlural("num_homes", 2, "home", ". ")}\' If the number of homes is 21, the result would be \"We have twenty-one homes. \")'],
@@ -12193,6 +12203,22 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 typeof value === 'object' ? 'Array' : String(value);
             const asciiLower = value => phpText(value).replace(/[A-Z]/g, char => char.toLowerCase());
             return asciiLower(haystack).includes(asciiLower(needle));
+        }
+
+        function digitCount(value) {
+            if (value !== null && !['string', 'number', 'boolean'].includes(typeof value)) {
+                throw new TypeError('digitCount requires a scalar value.');
+            }
+            const text = value == null || value === false ? '' : value === true ? '1' : String(value);
+            return (text.match(/[0-9]/g) || []).length;
+        }
+
+        function textCharacterCount(value) {
+            if (value !== null && !['string', 'number', 'boolean'].includes(typeof value)) {
+                throw new TypeError('textCharacterCount requires a scalar value.');
+            }
+            const text = value == null || value === false ? '' : value === true ? '1' : String(value);
+            return Array.from(text.trim()).length;
         }
 
         function insertFile(file) { // Insert template file into document

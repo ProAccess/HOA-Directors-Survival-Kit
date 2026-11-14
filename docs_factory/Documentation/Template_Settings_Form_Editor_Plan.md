@@ -425,6 +425,62 @@ mode; visible fields retain their checks, and successful sections retain their
 proof dialog. Run `node docs_factory/tests/profile_section_validation_test.js`
 for hidden-row, invalid-entry and silent-validation regressions.
 
+### Profile validation compatibility inventory
+
+The current profile definition has 41 nonempty `errCheck` expressions. Field
+validation calls the synchronous JavaScript evaluator and treats an empty result
+as valid; an unresolved or null expression remains nonempty and therefore
+blocks validation. Section validation aggregates those field results. Profile
+validation has not been migrated to Symfony.
+
+Run the characterization suite with the installed PHP executable, for example:
+
+```bash
+PHP_BIN=/Applications/MAMP/bin/php/php8.4.27/bin/php node docs_factory/tests/profile_validation_comparison_test.js
+```
+
+The test compares every current expression with an independently constructed
+Symfony handler over blank, populated, null, zero, Unicode, conditional and
+boundary snapshots. It also exercises selected cross-field dependencies, unknown
+variables and malformed/null expressions. The comparison evaluates the actual
+expressions directly, not the live form UI, and cannot prove equivalence for
+all values or profile interactions.
+
+Findings and migration blockers:
+
+- The current isolated pure-expression guard rejects `&&` in contact and
+  management checks and `||` in the homes-per-building check. The comparison tests the guard with the
+  validation functions added to its allowed-function list; it does not modify
+  the guard or establish a validation endpoint. A migration needs a safe,
+  explicit compatibility rule for the existing operators and functions.
+- JavaScript's `requireFieldLength` counts UTF-16 code units; the Symfony helper
+  uses UTF-8 bytes. Consequently Symfony can accept a one-character accented
+  value or an emoji that the current JavaScript minimum-length check rejects.
+  Choose and test the desired length semantics before changing live validation;
+  neither byte nor UTF-16 length is necessarily a count of visible characters.
+- Synthetic zero-minimum checks expose a safety difference: Symfony's numeric
+  validation helpers treat blank and nonnumeric input as zero, while the
+  JavaScript helpers reject them; JavaScript also rejects numeric zero but
+  accepts the text `"0"` at a zero minimum. The existing profile minimums
+  tested are positive. Do not copy the synthetic Symfony behavior into a new
+  validator without an explicit decision about blank, invalid and zero values.
+- The author confirmed corrections to cross-field references: homes per
+  building is required for condominium, cooperative and mixed-use associations;
+  monthly dues must be at least $10 and annual budget at least $100. A
+  professional manager's name must contain at least five Unicode code points
+  after surrounding whitespace is removed; management
+  contact fields remain conditional on the management type. A professional manager's phone must contain at least
+  seven digits, ignoring punctuation and spaces. `digitCount` is implemented in
+  both Symfony and the JavaScript fallback. Once the profile has been verified,
+  changes to profile values or checkbox selections recheck all sections, so
+  cross-field conditions cannot leave generation availability stale. Generation
+  also rechecks a completed profile before opening publication properties.
+- Unknown identifiers, malformed expressions, null results, transport errors
+  and stale asynchronous responses must never be treated as valid. A migrated
+  validator needs explicit pending/error states, mode-appropriate diagnostics,
+  and coordinated field/section/generation gating. Its failure behavior must be
+  tested at the UI boundary, not inferred from expression comparisons.
+
 In author-mode Publication Properties, use **Edit form definition…** beside
 the settings Configure button. A template without settings offers
 **Create template settings form…** instead. This creates a draft, not a file.

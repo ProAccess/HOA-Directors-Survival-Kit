@@ -187,6 +187,20 @@ class TemplateExpressionHandler
         );
         $this->availableFunctions[] = 'hasText';
 
+        $this->expressionLanguage->register(
+            'digitCount',
+            fn($value) => sprintf('\\HOAKit\\TemplateExpressionHandler::digitCount(%s)', $value),
+            fn($arguments, $value) => self::digitCount($value)
+        );
+        $this->availableFunctions[] = 'digitCount';
+
+        $this->expressionLanguage->register(
+            'textCharacterCount',
+            fn($value) => sprintf('\\HOAKit\\TemplateExpressionHandler::textCharacterCount(%s)', $value),
+            fn($arguments, $value) => self::textCharacterCount($value)
+        );
+        $this->availableFunctions[] = 'textCharacterCount';
+
         // DEPRECATED: 'contains' alias for backward compatibility
         // NOTE: 'contains' may conflict with Symfony ExpressionLanguage internals  
         // Use 'hasText' instead in new templates
@@ -1187,6 +1201,27 @@ class TemplateExpressionHandler
     public function setVariableTypes(array $types): void
     {
         $this->variableTypes = $types;
+    }
+
+    public static function digitCount($value): int
+    {
+        if ($value !== null && !is_scalar($value)) {
+            throw new \InvalidArgumentException('digitCount requires a scalar value.');
+        }
+        return preg_match_all('/[0-9]/', (string) $value);
+    }
+
+    public static function textCharacterCount($value): int
+    {
+        if ($value !== null && !is_scalar($value)) {
+            throw new \InvalidArgumentException('textCharacterCount requires a scalar value.');
+        }
+        $whitespace = '[\x{0009}-\x{000D}\x{0020}\x{00A0}\x{1680}\x{2000}-\x{200A}\x{2028}\x{2029}\x{202F}\x{205F}\x{3000}\x{FEFF}]';
+        $text = preg_replace("/^$whitespace+|$whitespace+$/u", '', (string) $value);
+        if ($text === null || ($count = preg_match_all('/./us', $text)) === false) {
+            throw new \InvalidArgumentException('textCharacterCount requires valid UTF-8 text.');
+        }
+        return $count;
     }
 
     /**

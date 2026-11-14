@@ -843,6 +843,9 @@
 
     async function genDoc(publication = null) { // Prepare to generate document
         if (publication) {
+            if (typeof isProfileComplete !== 'undefined' && isProfileComplete) {
+                checkSectionsVerified(false);
+            }
             const profileComplete = typeof isProfileComplete !== 'undefined' ? isProfileComplete : false;
             if (!canCreateDocument || !profileComplete || publication.dataset.customized === 'false') {
                 updateErrorMessage('Sign in and complete your association profile before creating a customized document.');

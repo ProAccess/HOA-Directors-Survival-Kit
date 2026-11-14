@@ -122,6 +122,20 @@
     }
   },
   "error_patterns": {
+    "text_character_count_value": {
+      "pattern": "textCharacterCount requires",
+      "message": "textCharacterCount needs a valid text, numeric, boolean, or empty value, not a list or object.",
+      "category": "general",
+      "severity": "error",
+      "type": "evaluation_error"
+    },
+    "digit_count_value": {
+      "pattern": "digitCount requires a scalar value",
+      "message": "digitCount needs a text, numeric, boolean, or empty value. Pass the field value, not a list or object.",
+      "category": "general",
+      "severity": "error",
+      "type": "evaluation_error"
+    },
     "parameter_pattern": {
       "pattern": "Expected a parameter pattern",
       "message": "❌ Function call has incorrect format\n💡 Check parentheses and quotes in function parameters\n🔍 Functions need proper syntax: functionName(\"parameter\")",

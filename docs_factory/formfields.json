@@ -3212,8 +3212,9 @@
       "placeholder": "#Homes/bldg",
       "type": "text",
       "width": "cf_size_small",
-      "hlpMsg": "Approximate number of homes per building. (For condos, coops and mixed-use HOAs, this figure is used in determining maintenance and reserves requirements for example reports. Otherwise, this figure is ignored.)",
-      "errCheck": "{requireFieldRange(num_homes, 1, 50000, \"This is not within the required range.\")}",
+      "hlpMsg": "Approximate number of homes per building. Required for condominiums, cooperatives, and mixed-use associations to prepare example maintenance and reserve reports. Otherwise, this figure is ignored.",
+      "optional": true,
+      "errCheck": "{ifThen(hasText(assn_type, 'condo') || hasText(assn_type, 'cooperativ') || hasText(assn_type, 'co-op') || hasText(assn_type, 'mixed'), requireFieldRange(num_homes_bldg, 1, 50000, 'Enter the approximate number of homes per building, from 1 to 50,000.'), '')}",
       "errMsg": ""
     },
     "dues_monthly": {
@@ -3221,14 +3222,14 @@
       "type": "number",
       "width": "cf_size_smaller",
       "hlpMsg": "The approximate monthly dues per household, rounded to the nearest dollar. If dues vary from home-to-home, use an average figure. Accuracy is not critical as this value will be used simply for generating example budget data. (Omit the dollar sign.)",
-      "errCheck": "{requireFieldLength(avg_home_value, 2, \"Please enter a rough approximation of the average monthly dues, for use in example budget data.\")}"
+      "errCheck": "{requireFieldMin(dues_monthly, 10, \"Please enter average monthly dues of at least $10 for the example budget data.\")}"
     },
     "budget_annual": {
       "placeholder": "Annual Budget",
       "type": "number",
       "width": "cf_size_small",
       "hlpMsg": "The approximate current annual budget, rounded to the nearest dollar. Accuracy is not critical as this value will be used simply for generating example budget data. (Omit the dollar sign.)",
-      "errCheck": "{requireFieldLength(avg_home_value, 2, \"Please enter a rough approximation of the current annual expenses, for use in example budget data.\")}"
+      "errCheck": "{requireFieldMin(budget_annual, 100, \"Please enter an annual budget of at least $100 for the example budget data.\")}"
     },
     "clubhouses": {
       "starts_new_group": true,
@@ -3362,7 +3363,7 @@
       "type": "text",
       "width": "cf_size_large",
       "hlpMsg": "The name of the Association's management company, if one has or will be engaged, for example, Smith Community Management.",
-      "errCheck": "{ifThen(hasText(mg_type, 'self') != true && lengthOf(mg_reference) < 2, 'Please provide this information as you have indicated you are professionally managed.', '')}"
+      "errCheck": "{ifThen(hasText(mg_type, 'self') != true && lengthOf(mg_co) < 2, 'Please provide this information as you have indicated you are professionally managed.', '')}"
     },
     "mg_web": {
       "type": "url",
@@ -3421,22 +3422,22 @@
       "placeholder": "Manager's name",
       "type": "text",
       "width": "cf_size_medium",
-      "hlpMsg": "The name of the manager, for example, \"Mary Smith.\" If you do not know the name, you may leave this blank.",
-      "errCheck": "{ifThen(hasText(mg_type, 'self') != true && lengthOf(mg_name) < 2, 'Please provide this information as you have indicated you are professionally managed.', '')}"
+      "hlpMsg": "The name of the manager, for example, \"Mary Smith.\" Enter at least five characters if your association is professionally managed.",
+      "errCheck": "{ifThen(hasText(mg_type, 'self') != true && textCharacterCount(mg_name) < 5, 'Enter the manager’s name using at least five characters.', '')}"
     },
     "mg_email": {
       "placeholder": "E-mail",
       "type": "email",
       "width": "cf_size_large",
       "hlpMsg": "The manager's e-mail address.",
-      "errCheck": "{ifThen(hasText(mg_type, 'self') != true && lengthOf(mg_name) < 2, 'Please provide this information as you have indicated you are professionally managed.', '')}"
+      "errCheck": "{ifThen(hasText(mg_type, 'self') != true && lengthOf(mg_email) < 2, 'Please provide this information as you have indicated you are professionally managed.', '')}"
     },
     "mg_phone": {
       "type": "tel",
       "width": "cf_size_medium",
       "placeholder": "Phone",
-      "hlpMsg": "The telephone number residents should use to contact the management company.",
-      "errCheck": "{ifThen(hasText(mg_type, 'self') != true && lengthOf(mg_reference) < 7, 'Please provide this information as you have indicated you are professionally managed.', '')}"
+      "hlpMsg": "The telephone number residents should use to contact the management company. Enter at least seven digits if your association is professionally managed.",
+      "errCheck": "{ifThen(hasText(mg_type, 'self') != true && digitCount(mg_phone) < 7, 'Enter a management phone number containing at least seven digits.', '')}"
     },
     "mg_address1": {
       "starts_new_group": true,
@@ -3444,7 +3445,7 @@
       "type": "text",
       "width": "cf_size_large",
       "hlpMsg": "The management company's street address",
-      "errCheck": "{ifThen(hasText(mg_type, 'self') != true && lengthOf(mg_reference) < 2, 'Please provide this information as you have indicated you are professionally managed.', '')}"
+      "errCheck": "{ifThen(hasText(mg_type, 'self') != true && lengthOf(mg_address1) < 2, 'Please provide this information as you have indicated you are professionally managed.', '')}"
     },
     "mg_address2": {
       "placeholder": "Street address 2",
@@ -3458,7 +3459,7 @@
       "type": "text",
       "width": "cf_size_small",
       "hlpMsg": "The name of the City from the management company's mailing address.",
-      "errCheck": "{ifThen(hasText(mg_type, 'self') != true && lengthOf(mg_reference) < 2, 'Please provide this information as you have indicated you are professionally managed.', '')}"
+      "errCheck": "{ifThen(hasText(mg_type, 'self') != true && lengthOf(mg_city) < 2, 'Please provide this information as you have indicated you are professionally managed.', '')}"
     },
     "mg_state_abbr": {
       "type": "select_smart",
@@ -4887,7 +4888,7 @@
         }
       },
       "hlpMsg": "The State abbreviation from the management company's mailing address.",
-      "errCheck": "{ifThen(hasText(mg_type, 'self') != true && lengthOf(mg_reference) < 2, 'Please provide this information as you have indicated you are professionally managed.', '')}",
+      "errCheck": "{ifThen(hasText(mg_type, 'self') != true && lengthOf(mg_state_abbr) < 2, 'Please provide this information as you have indicated you are professionally managed.', '')}",
       "depends_on": "mg_country",
       "default_value": ""
     },
@@ -4896,14 +4897,14 @@
       "type": "text",
       "width": "cf_size_medium",
       "hlpMsg": "The name of the State from the management company's mailing address. (This should not be an abbreviation.)",
-      "errCheck": "{ifThen(hasText(mg_type, 'self') != true && lengthOf(mg_reference) < 2, 'Please provide this information as you have indicated you are professionally managed.', '')}"
+      "errCheck": "{ifThen(hasText(mg_type, 'self') != true && lengthOf(mg_state) < 2, 'Please provide this information as you have indicated you are professionally managed.', '')}"
     },
     "mg_zip": {
       "placeholder": "Zip/Postal code",
       "type": "text",
       "width": "cf_size_small",
       "hlpMsg": "The Zip or postal code from the management company's mailing address.",
-      "errCheck": "{ifThen(hasText(mg_type, 'self') != true && lengthOf(mg_reference) < 2, 'Please provide this information as you have indicated you are professionally managed.', '')}"
+      "errCheck": "{ifThen(hasText(mg_type, 'self') != true && lengthOf(mg_zip) < 2, 'Please provide this information as you have indicated you are professionally managed.', '')}"
     },
     "mg_country": {
       "placeholder": "Country",
