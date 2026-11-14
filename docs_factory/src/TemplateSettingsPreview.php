@@ -3,23 +3,22 @@ declare(strict_types=1);
 
 namespace HOAKit;
 
-use Symfony\Component\ExpressionLanguage\Lexer;
-use Symfony\Component\ExpressionLanguage\Token;
-
 /** Pure definition validation and calculation shared by forms and generation. */
 final class TemplateSettingsPreview
 {
     private const FUNCTIONS = ['ifThen', 'hasText', 'min', 'max', 'round', 'ceil'];
 
-    public function evaluate(array $definition, array $profile, array $draft): array
+    public function evaluate(array $definition, array $profile, array $draft, bool $evaluateHelp = false): array
     {
         $this->validateDefinition($definition);
         $fields = [];
         $values = [];
         $origins = [];
+        $types = [];
         foreach ($definition['inputs'] ?? [] as $id => $input) {
             $this->identifier($id);
             $values[$id] = $this->value(array_key_exists($id, $profile) ? $profile[$id] : $input['default_value'], $input, $id);
+            $types[$id] = $input['type'];
             $origins[$id] = array_key_exists($id, $profile) ? 'Profile' : 'Default';
         }
         foreach ($definition['fields'] ?? [] as $field) {
@@ -55,6 +54,7 @@ final class TemplateSettingsPreview
             if (array_key_exists($id, $values)) throw new \InvalidArgumentException("Input/field collision: $id.");
         }
         unset($field);
+        foreach ($fields as $id => $field) $types[$id] = $field['type'];
         foreach ($draft as $id => $value) {
             if (!isset($fields[$id]) || isset($fields[$id]['expression'])) {
                 throw new \InvalidArgumentException("Unknown or calculated draft field: $id.");
@@ -62,6 +62,7 @@ final class TemplateSettingsPreview
         }
         $pending = $fields;
         $handler = new TemplateExpressionHandler();
+        $handler->setVariableTypes($types);
         while ($pending) {
             $progress = false;
             foreach ($pending as $id => $field) {
@@ -115,7 +116,15 @@ final class TemplateSettingsPreview
             }
             $checks[] = $check['message'];
         }
-        return ['definition' => $definition, 'values' => $values, 'origins' => $origins, 'checks' => $checks];
+        $result = ['definition' => $definition, 'values' => $values, 'origins' => $origins, 'checks' => $checks];
+        if ($evaluateHelp) {
+            $messages = [];
+            foreach ($definition['fields'] as $field) {
+                if (isset($field['hlpMsg'])) $messages[$field['id']] = $field['hlpMsg'];
+            }
+            $result['help'] = (new FormHelpExpressionEvaluator())->render($messages, $values, $types);
+        }
+        return $result;
     }
 
     public function validateDefinition(array $definition): void
@@ -139,7 +148,7 @@ final class TemplateSettingsPreview
             if (!is_array($input)) {
                 throw new \InvalidArgumentException("Input requires a default: $id.");
             }
-            $this->validateFieldProperties($input, $id);
+            $this->validateFieldProperties($input, $id, false);
             if (!array_key_exists('default_value', $input)) {
                 throw new \InvalidArgumentException("Input requires a default: $id.");
             }
@@ -152,7 +161,7 @@ final class TemplateSettingsPreview
                 throw new \InvalidArgumentException('Invalid or oversized table definition.');
             }
             foreach ($table['columns'] as $column) {
-                $this->validateFieldProperties($column, $column['id']);
+                $this->validateFieldProperties($column, $column['id'], false);
             }
             foreach ($table['rows'] as $row) {
                 $this->identifier($row['id']);
@@ -280,7 +289,7 @@ final class TemplateSettingsPreview
         $fields[$id] = $field;
     }
 
-    private function validateFieldProperties(array $field, string $id): void
+    private function validateFieldProperties(array $field, string $id, bool $allowHelpExpressions = true): void
     {
         if (array_key_exists('default', $field) || array_key_exists('help', $field)) {
             throw new \InvalidArgumentException("$id uses obsolete default/help properties; use default_value and hlpMsg.");
@@ -290,8 +299,8 @@ final class TemplateSettingsPreview
         }
         if (array_key_exists('hlpMsg', $field)) {
             if (!is_string($field['hlpMsg'])) throw new \InvalidArgumentException("$id help must be text.");
-            if (preg_match('/\{[^{}]*\}/', $field['hlpMsg'])) {
-                throw new \InvalidArgumentException("$id help expressions are not yet supported in template settings.");
+            if (!$allowHelpExpressions && str_contains($field['hlpMsg'], '{')) {
+                throw new \InvalidArgumentException("$id help expressions are only supported on top-level fields.");
             }
         }
     }
@@ -327,27 +336,6 @@ final class TemplateSettingsPreview
 
     private function dependencies(string $expression): array
     {
-        if (strlen($expression) > 4000) throw new \InvalidArgumentException('Calculation is too long.');
-        $stream = (new Lexer())->tokenize($expression);
-        $dependencies = [];
-        while (!$stream->isEOF()) {
-            $token = $stream->current;
-            $stream->next();
-            if ($token->type === Token::NAME_TYPE) {
-                if ($stream->current->value === '(') {
-                    if (!in_array($token->value, self::FUNCTIONS, true)) {
-                        throw new \InvalidArgumentException("Function not permitted in settings: {$token->value}.");
-                    }
-                } elseif (!in_array($token->value, ['true', 'false', 'null'], true)) {
-                    $dependencies[] = $token->value;
-                }
-            } elseif ($token->type === Token::PUNCTUATION_TYPE && !in_array($token->value, ['(', ')', ','], true)) {
-                throw new \InvalidArgumentException('Object and collection access is not permitted in settings.');
-            } elseif ($token->type === Token::OPERATOR_TYPE &&
-                !in_array($token->value, ['+', '-', '*', '/', '%', '==', '!=', '>', '<', '>=', '<=', 'and', 'or', 'not'], true)) {
-                throw new \InvalidArgumentException('Operator not permitted in settings: ' . $token->value);
-            }
-        }
-        return array_unique($dependencies);
+        return PureExpressionValidator::dependencies($expression, self::FUNCTIONS, 'settings');
     }
 }

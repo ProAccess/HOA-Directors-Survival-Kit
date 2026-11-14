@@ -35,6 +35,7 @@ const context = vm.createContext({
     window: { hoaEdOrgCapture: { applyToFields() {} } }
 });
 vm.runInContext(section(generate, '    function loadPublications()', '    // Use existing isProfileComplete'), context);
+vm.runInContext(section(profiler, '        function expressionFieldValue(', '        // Helper function to call Symfony processor'), context);
 vm.runInContext(section(profiler, '        function assignFields(data)', '        //=============== Test Profile Management'), context);
 async function main() {
     const initial = context.loadPublications();

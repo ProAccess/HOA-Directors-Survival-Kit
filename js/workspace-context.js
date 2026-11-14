@@ -25,7 +25,8 @@
     function profileFingerprint(data = typeof fields !== 'undefined' ? fields : {}) {
         return JSON.stringify(Object.entries(data)
             .filter(([key, field]) => !key.startsWith('pub_') && field && typeof field === 'object' && 'value' in field)
-            .map(([key, field]) => [key, field.value, field.type === 'checkbox' ? field.options : null]));
+            .map(([key, field]) => [key, field.value,
+                (field.type === 'checkbox' || field.type === 'checkbox_h') ? field.options : null]));
     }
 
     const entry = new URL(window.location.href);

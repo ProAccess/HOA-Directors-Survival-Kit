@@ -323,7 +323,7 @@
                 node('summary', `${field.label} (${field.id})`, details);
                 const fields = grid(details);
                 edit(fields, 'Field label', field, 'label');
-                helpControl(fields, field, changed, 'Help (plain text; expressions not supported)');
+                helpControl(fields, field, changed, 'Help');
                 node('p', `Identifier: ${field.id}; type: ${field.type}`, details);
                 if (!field.sum) {
                     defaultControl(fields, field);

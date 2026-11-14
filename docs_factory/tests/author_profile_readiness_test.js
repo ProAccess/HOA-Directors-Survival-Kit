@@ -18,6 +18,7 @@ const alerts = [];
 let publicationLoads = 0;
 const context = vm.createContext({
     console: { log() {}, error() {} },
+    HOAProfileHelp: {refresh() {}},
     FormData,
     fields: { assn_ID: { value: 'test' }, assn_name: { value: '' } },
     HOAWorkspaceStorage: {

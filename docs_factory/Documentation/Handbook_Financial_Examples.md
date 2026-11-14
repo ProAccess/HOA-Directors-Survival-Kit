@@ -120,8 +120,9 @@ fields, fixed-row tables, sums, and validation checks. Table formulas use the
 or text; this handbook's editable assumptions are numeric. Zero is retained;
 blank numeric assumptions are rejected rather than silently defaulted.
 Definitions use `default_value` and `hlpMsg`, consistent with the profile field
-vocabulary. Template settings currently accept plain-text help only; help
-expressions are not yet supported in this renderer.
+vocabulary. Top-level field help can include expressions evaluated against the
+calculated settings and declared profile inputs. Table-column help is not yet
+displayed.
 
 An optional `sections` list controls the presentation without changing formulas.
 Each section has an `id`, `label`, optional `description`, and either an ordered

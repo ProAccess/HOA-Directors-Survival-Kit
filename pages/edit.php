@@ -3646,6 +3646,7 @@ setTimeout(() => {
             logDebug('🔁 Clearing test profile selection', { reason });
             syncTestProfileDropdowns('');
             selectedTemplateProfile = null;
+            HOAProfileHelp.refresh();
             delete window.currentlyLoadedProfileFilename;
             HOAWorkspaceStorage.removeItem('lastSelectedTestProfile');
         }
@@ -3732,6 +3733,7 @@ setTimeout(() => {
             console.log('🔁 Clearing test profile selection', { reason });
             syncTestProfileDropdowns('');
             selectedTemplateProfile = null;
+            HOAProfileHelp.refresh();
             delete window.currentlyLoadedProfileFilename;
             HOAWorkspaceStorage.removeItem('lastSelectedTestProfile');
         }
@@ -3850,6 +3852,7 @@ setTimeout(() => {
                         loadTestProfile(savedProfile).then(data => {
                             if (data) {
                                 selectedTemplateProfile = data;
+                                HOAProfileHelp.refresh();
                                 placeholderOption.textContent = savedProfile.replace(/\.(json|txt)$/i, '') + ' (restored)';
                             }
                         }).catch(error => {
@@ -3881,6 +3884,7 @@ setTimeout(() => {
                 container.remove();
             }
             selectedTemplateProfile = null;
+            HOAProfileHelp.refresh();
         }
 
         // Handle profile selection change
@@ -3899,6 +3903,7 @@ setTimeout(() => {
 
             if (selectedValue === '' || !selectedValue) {
                 selectedTemplateProfile = null;
+                HOAProfileHelp.refresh();
                 console.log('❌ Profile cleared - selectedTemplateProfile set to null');
             } else {
                 loadProfileData(selectedValue).catch(error => console.error('Profile selection failed:', error));
@@ -3995,6 +4000,7 @@ setTimeout(() => {
                     noProfilesOption.disabled = true;
                     dropdown.appendChild(noProfilesOption);
                     selectedTemplateProfile = null;
+                    HOAProfileHelp.refresh();
                 } else {
                     // Keep the restored profile as the only option
                     console.log("✅ Keeping restored profile as only option");
@@ -4145,6 +4151,7 @@ setTimeout(() => {
                 ? fields : await loadTestProfile(filename);
             if (!data) return null;
             selectedTemplateProfile = data;
+            HOAProfileHelp.refresh();
             setProfileDataLoaded(filename, data);
             if (typeof saveRestorationState === 'function') {
                 window.currentlyLoadedProfileFilename = filename;

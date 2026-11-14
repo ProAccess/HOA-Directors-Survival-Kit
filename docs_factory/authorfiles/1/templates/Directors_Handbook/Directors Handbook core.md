@@ -1,4 +1,10 @@
+The legal form {assn_name} takes is that of a {assn_type}{ifThen(incorporated, " — a " + state +" corporation")}. Our residents live in their {dwelling_type}s here {ifThen(hasText(assn_type, "condo"), ", have exclusive use of their " + objJoined(fields.restricted_commons.options, ""))} and enjoy our beautiful common areas. Our residents park {parking_residents_permitted} while guests are requested to park {parking_visitors_permitted}.
+
+{objJoined(restricted_commons, "")}
+{restricted_commons.options}
+
 {requireOnce("calculated_values.md")}
+{restricted_commons}
 
 # Welcome to our Board of Directors
 
@@ -1671,7 +1677,6 @@ At least 30 days before mailing this announcement, send members a notice — via
 {ifThen(state === "California", "California Civil Code 5115 requires that — for an association that conducts elections at its annual meeting — we must mail our Annual Meeting and ballot announcement at least 30 days before the elections.", "Our Bylaws list specific requirements for mailing the meeting notice. In any event, to give our members sufficient notice to attend, we should try to mail it at least 30 days before the meeting.")}
 
 ### Annual Meeting and ballot announcement mailer{#elections_mailer_illus}
-
 
 ![Annual Meeting and ballot announcement mailer](images-md/Election materials.jpg){#elections_packet width=60% position=float-right cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain close_frame=true adjust_frame_ht=-1}
 Our Annual Meeting and ballot announcement mailer should include

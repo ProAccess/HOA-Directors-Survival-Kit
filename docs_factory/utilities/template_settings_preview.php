@@ -70,7 +70,7 @@ try {
     $draft = $request['draft'] ?? [];
     if (!is_array($profile) || !is_array($draft)) throw new InvalidArgumentException('Invalid profile or draft values.');
     session_write_close();
-    $result = $engine->evaluate($definition, $profile, $draft);
+    $result = $engine->evaluate($definition, $profile, $draft, true);
     $normalized = [];
     foreach ($draft as $id => $value) $normalized[$id] = $result['values'][$id];
     echo json_encode(['success' => true, 'available' => true, 'draft' => $normalized] + $result, JSON_THROW_ON_ERROR);

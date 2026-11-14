@@ -137,8 +137,12 @@ function windowFor(mode, session = storage(), account = '1', explicit = true) {
     assert.equal(failure.navigations.length, 0);
 
     const profile = windowFor('normal');
-    profile.context.fields = {assn_ID: {value: 'association-A'}, assn_name: {value: 'Saved name'}};
+    profile.context.fields = {assn_ID: {value: 'association-A'}, assn_name: {value: 'Saved name'},
+        restricted_commons: {type: 'checkbox_h', value: '', options: {patios: false}}};
     profile.context.HOAWorkspace.markProfileBaseline();
+    profile.context.fields.restricted_commons.options.patios = true;
+    assert.equal(profile.context.HOAWorkspace.hasProfileChanges(), true, 'Horizontal checkbox changes are unsaved profile changes');
+    profile.context.fields.restricted_commons.options.patios = false;
     profile.context.fields.pub_title = {value: 'Publication metadata is not a profile edit'};
     assert.equal(profile.context.HOAWorkspace.hasProfileChanges(), false);
     profile.context.fields.assn_name.value = 'Unsaved name';

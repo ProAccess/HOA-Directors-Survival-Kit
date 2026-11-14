@@ -82,7 +82,7 @@ async function runTemplateSettingsPersistenceTests(folder) {
     };
     try {
         await openParent();
-        check(document.getElementById('modal_authorOverridesSettings').hidden, 'Both old and new controls are visible.');
+        check(!document.getElementById('modal_authorOverridesSettings'), 'Legacy financial controls should not be present.');
         await openChild();
         changeRoof('0');
         await apply();

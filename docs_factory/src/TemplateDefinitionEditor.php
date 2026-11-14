@@ -68,8 +68,8 @@ final class TemplateDefinitionEditor
             }
         }
         $engine = new TemplateSettingsPreview();
-        $engine->evaluate($definition, [], []);
-        return $engine->evaluate($definition, $profile, []);
+        $engine->evaluate($definition, [], [], true);
+        return $engine->evaluate($definition, $profile, [], true);
     }
 
     public function validatePublications(string $directory, string $file, array $definition, array $profile): void
@@ -83,7 +83,7 @@ final class TemplateDefinitionEditor
             }
             try {
                 $draft = (new TemplateSettings())->values($definition, $yaml);
-                (new TemplateSettingsPreview())->evaluate($definition, $profile, $draft);
+                (new TemplateSettingsPreview())->evaluate($definition, $profile, $draft, true);
             } catch (\Throwable $error) {
                 throw new \InvalidArgumentException(basename($yamlPath) . ': ' . $error->getMessage(), 0, $error);
             }

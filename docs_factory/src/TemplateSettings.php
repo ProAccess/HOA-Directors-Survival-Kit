@@ -154,7 +154,7 @@ final class TemplateSettings
         if (($before['template_settings'] ?? null) !== ($after['template_settings'] ?? null) &&
             isset($after['template_settings'])) {
             $loaded = $this->load($directory, $after);
-            (new TemplateSettingsPreview())->evaluate($loaded['definition'], $profile, $after['template_settings']['values'] ?? []);
+            (new TemplateSettingsPreview())->evaluate($loaded['definition'], $profile, $after['template_settings']['values'] ?? [], true);
         }
         return $this->resolve($directory, $after, $profile);
     }

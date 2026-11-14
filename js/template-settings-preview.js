@@ -98,6 +98,7 @@
         const form = element('div', null, dialog);
         const inputs = new Map();
         const outputs = new Map();
+        const helpNodes = new Map();
         let revision = 0;
         let busy = false;
         let defaults = {};
@@ -132,6 +133,9 @@
                 }
                 revision++;
                 for (const output of outputs.values()) output.textContent = 'Needs recalculation';
+                for (const help of helpNodes.values()) {
+                    if (help.dynamic) help.node.textContent = 'Help needs recalculation.';
+                }
                 status.textContent = 'Draft changed. Calculate Preview to refresh results.';
             });
             inputs.set(id, input);
@@ -160,10 +164,11 @@
                 label.htmlFor = `hoa-settings-field-${field.id}`;
                 fieldControl(field, field.id, wrapper, field.label);
                 if (field.hlpMsg) {
-                    const help = element('p', field.hlpMsg, wrapper);
+                    const help = element('p', field.hlpMsg.includes('{') ? 'Calculating help…' : field.hlpMsg, wrapper);
                     help.className = 'settings-help';
                     help.id = `hoa-settings-help-${field.id}`;
                     wrapper.querySelector('input,output').setAttribute('aria-describedby', help.id);
+                    helpNodes.set(field.id, {node: help, dynamic: field.hlpMsg.includes('{')});
                 }
             }
             explanations(fields, parent);
@@ -247,12 +252,16 @@
                     output.textContent = typeof value === 'number'
                         ? value.toLocaleString(undefined, {maximumFractionDigits: 2}) : String(value);
                 }
+                for (const [id, help] of helpNodes) help.node.textContent = result.help[id];
                 status.textContent = `Not saved yet. ${result.checks.length} checks passed.`;
                 return result;
             } catch (error) {
                 if (dialog.isConnected && version === revision) {
                     status.textContent = `Preview failed: ${error.message}`;
                     for (const output of outputs.values()) output.textContent = 'Invalid preview';
+                    for (const help of helpNodes.values()) {
+                        if (help.dynamic) help.node.textContent = 'Help unavailable: preview failed.';
+                    }
                 }
                 console.error('Template settings preview:', error);
             } finally {
@@ -347,8 +356,6 @@
                     addDefinitionEditor();
                     return;
                 }
-                const legacyControls = document.getElementById('modal_authorOverridesSettings');
-                if (legacyControls) legacyControls.hidden = true;
                 state.note = element('p', '', container);
                 state.note.setAttribute('role', 'status');
                 const button = element('button', `Configure ${result.definition.title}…`, container);

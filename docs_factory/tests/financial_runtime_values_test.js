@@ -14,7 +14,7 @@ const context = vm.createContext({
     recordExpressionEvalStat() {},
     appendClientAdaptiveTopicTrace() {},
     callSymfonyProcessor: async (expression) => {
-        if (rejectSymfony) throw new Error('Symfony unavailable');
+        if (rejectSymfony) throw {error: 'Symfony unavailable', serviceUnavailable: true};
         const name = expression.match(/let\("([^"]+)"/)[1];
         const values = {a: 14, b: 10, total: 24, caption: 'Example'};
         context.window._symphonyRuntimeVars[name] = values[name];

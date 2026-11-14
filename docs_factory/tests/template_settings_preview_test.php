@@ -133,8 +133,16 @@ $bad = $definition;
 $bad['fields'][1]['hlpMsg'] = 'Use the author-selected percentage.';
 expect($engine->evaluate($bad, $profile, [])['definition']['fields'][1]['hlpMsg'] === 'Use the author-selected percentage.',
     'Plain help text must survive evaluation.');
-$bad['fields'][1]['hlpMsg'] = 'Percentage for {assn_name}';
-fails(fn() => $engine->evaluate($bad, $profile, []), 'help expressions are not yet supported');
+$bad['fields'][1]['hlpMsg'] = 'For {num_homes} homes: {operating_pct}%.';
+expect($engine->evaluate($bad, $profile, [], true)['help']['operating_pct'] === 'For 150 homes: 67%.',
+    'Help must use the profile and resolved setting snapshot.');
+expect($engine->evaluate($bad, $profile, ['operating_pct' => 68, 'reserves_pct' => 32], true)['help']['operating_pct'] === 'For 150 homes: 68%.',
+    'Help must use recalculated draft values.');
+$bad['fields'][1]['hlpMsg'] = 'Unknown {not_a_setting}';
+fails(fn() => $engine->evaluate($bad, $profile, [], true), 'operating_pct help');
+expect(!isset($engine->evaluate($bad, $profile, [])['help']), 'Document calculation must not evaluate form help.');
+$bad['fields'][1]['hlpMsg'] = 'Incomplete {num_homes';
+fails(fn() => $engine->evaluate($bad, $profile, [], true), 'incomplete expression');
 $bad['fields'][1]['hlpMsg'] = 42;
 fails(fn() => $engine->evaluate($bad, $profile, []), 'help must be text');
 $bad = $definition;
@@ -149,6 +157,9 @@ fails(fn() => $engine->validateDefinition($bad), 'obsolete default/help');
 $bad = $definition;
 $bad['tables'][0]['columns'][0]['help'] = 'Legacy table help';
 fails(fn() => $engine->validateDefinition($bad), 'obsolete default/help');
+$bad = $definition;
+$bad['tables'][0]['columns'][0]['hlpMsg'] = 'Value: {ROW_cost}';
+fails(fn() => $engine->validateDefinition($bad), 'only supported on top-level fields');
 $bad = $definition;
 $bad['fields'][1]['errCheck'] = '{requireFieldMin(operating_pct, 0)}';
 fails(fn() => $engine->validateDefinition($bad), 'errCheck validation is not yet supported');

@@ -79,9 +79,11 @@ In the definition editor you can:
 - Edit supported labels, values, and expressions in an existing table.
 - Enter sample profile inputs and preview the result.
 
-In template-special forms, help is currently plain text; expressions in help
-are not supported. Profile-form help can use expressions, but the two forms do
-not yet share that behavior.
+Help for a top-level field can include expressions using the field and declared
+profile input identifiers. Results update when you calculate the preview.
+Use the supported pure functions: `ifThen`, `hasText`, `lengthOf`,
+`valueExists`, `min`, `max`, `round`, and `ceil`. Test the help with
+representative profiles and inputs. Table-column help is not yet displayed.
 
 Choose identifiers carefully. An identifier is the stable name a calculation or
 template uses; a label is the wording a person sees. After a definition is saved,

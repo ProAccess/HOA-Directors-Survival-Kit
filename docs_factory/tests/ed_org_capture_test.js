@@ -299,6 +299,9 @@ test('organization values reach the existing template evaluation data and Symfon
         const fields = {};
         api.applyToFields(fields);
         context.window.fields = fields;
+        const helperStart = page.indexOf('function expressionFieldValue(');
+        const helperEnd = page.indexOf('// Helper function to call Symfony processor', helperStart);
+        vm.runInContext(page.slice(helperStart, helperEnd), context);
         vm.runInContext(page.slice(start, end), context);
         const data = context.buildCurrentEvaluationData({});
         assert.deepEqual(JSON.parse(JSON.stringify(data)), expected(id));

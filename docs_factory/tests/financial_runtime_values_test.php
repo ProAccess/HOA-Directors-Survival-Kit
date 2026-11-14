@@ -8,7 +8,7 @@ function checkValue(bool $condition, string $message): void
     if (!$condition) throw new RuntimeException($message);
 }
 
-// Model separate HTTP evaluations, where form transport turns prior numbers into strings.
+// Model separate HTTP evaluations with type-preserving JSON transport.
 $runtime = [];
 foreach ([
     'let("roof_weight", 14)',
@@ -16,15 +16,24 @@ foreach ([
     'let("total_weight", roof_weight + siding_weight)',
     'let("roof_annual", 64900 * roof_weight / total_weight)',
     'let("total_weight", total_weight + 6)',
+    'let("postal_label", "00123")',
+    'let("num_homes", "00123")',
+    'let("runtime_label", num_homes)',
 ] as $expression) {
     $handler = new TemplateExpressionHandler();
     $handler->setAvailableVariables($runtime);
     $result = $handler->processTemplate('{' . $expression . '}', array_merge([], $runtime));
     checkValue(!$result['hasErrors'], 'Runtime dependency failed: ' . $expression);
     $runtime = array_merge($runtime, $handler->getAssignedRuntimeVariables());
-    $runtime = array_map(static fn($value) => (string)$value, $runtime);
+    $runtime = json_decode(json_encode($runtime, JSON_THROW_ON_ERROR), true, 512, JSON_THROW_ON_ERROR);
 }
 checkValue((float)$runtime['total_weight'] === 30.0, 'Weights must add, not concatenate.');
+checkValue($runtime['postal_label'] === '00123', 'Runtime text must retain leading zeroes.');
+checkValue($runtime['runtime_label'] === '00123', 'Runtime text must override a profile numeric type.');
+checkValue($handler->evaluate('num_homes', [])['result'] === '00123', 'Runtime text must stay text within one handler.');
+$sameHandler = new TemplateExpressionHandler();
+checkValue($sameHandler->evaluate('let("num_homes", "00123")', [])['success'], 'Runtime assignment failed.');
+checkValue($sameHandler->evaluate('num_homes', [])['result'] === '00123', 'Same-handler runtime assignment must override profile type.');
 checkValue(abs((float)$runtime['roof_annual'] - 64900 * 14 / 24) < 0.001, 'Annual allocation mismatch.');
 
 $profile = json_decode(file_get_contents(dirname(__DIR__) . '/authorfiles/1/test_profiles/Profile_940437866123REDWOO.json'), true, 512, JSON_THROW_ON_ERROR);
@@ -69,4 +78,6 @@ checkValue(str_contains($processor, 'processTemplate($symfonyContent, array_merg
     'HTTP processing must retain runtime dependencies.');
 checkValue(str_contains($processor, '$handler->getAssignedRuntimeVariables()'),
     'Reassignments must be returned to the client.');
+checkValue(str_contains($processor, "'runtimeVariables_json'"),
+    'HTTP processing must accept type-preserving runtime variables.');
 echo "PASS sequential HTTP-style runtime values, reassignment, complete reserve model and financial reconciliation\n";

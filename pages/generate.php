@@ -767,7 +767,7 @@
 
             fieldNames.forEach(key => {
                 if (fields[key] && typeof fields[key] === 'object' && 'value' in fields[key]) {
-                    profileData[key] = fields[key].value;
+                    profileData[key] = expressionFieldValue(fields[key]);
                 }
             });
 

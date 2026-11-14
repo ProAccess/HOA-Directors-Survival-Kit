@@ -52,7 +52,7 @@ async function runFormDefinitionEditorTests(folder) {
             node.querySelector(':scope > summary')?.textContent.includes('(test_assumption)'));
         field.open = true;
         change('Default value', '12', field);
-        change('Help (plain text; expressions not supported)', 'Enter a training amount.', field);
+        change('Help', 'Amount: {test_assumption}; homes: {num_homes}.', field);
         change('Field section', 'added_section', field);
         button('Refresh JSON from visual draft').click();
         const draft = JSON.parse(input('Definition JSON draft').value);
@@ -60,7 +60,7 @@ async function runFormDefinitionEditorTests(folder) {
             'Field assignment did not update layout.');
         check(draft.sections[draft.sections.length - 2].id === 'added_section', 'Section ordering did not update.');
         check(draft.fields.find(field => field.id === 'test_assumption').default_value === 12, 'Default editor discarded a number.');
-        check(draft.fields.find(field => field.id === 'test_assumption').hlpMsg === 'Enter a training amount.',
+        check(draft.fields.find(field => field.id === 'test_assumption').hlpMsg === 'Amount: {test_assumption}; homes: {num_homes}.',
             'Help editor did not use the shared field property.');
         const expression = input('Calculation expression (blank for editable)', field);
         expression.focus();
@@ -81,7 +81,13 @@ async function runFormDefinitionEditorTests(folder) {
         const formPreview = document.querySelector('dialog.hoa-settings-preview');
         check(formPreview.querySelector('input[aria-label="Test assumption"]').value === '12',
             'Rendered form preview did not use the unsaved definition.');
-        check(formPreview.textContent.includes('Enter a training amount.'), 'Rendered form preview lost help text.');
+        check(formPreview.textContent.includes('Amount: 12; homes:'), 'Rendered form preview did not evaluate help text.');
+        const previewInput = formPreview.querySelector('input[aria-label="Test assumption"]');
+        previewInput.value = '15';
+        previewInput.dispatchEvent(new Event('input', {bubbles: true}));
+        check(formPreview.textContent.includes('Help needs recalculation.'), 'Changed help was not marked stale.');
+        button('Calculate Preview', formPreview).click();
+        await wait(() => formPreview.textContent.includes('Amount: 15; homes:'));
         check(Array.from(formPreview.querySelectorAll('button')).find(node => node.textContent === 'Apply to Publication Properties').hidden,
             'Definition preview must not apply publication values.');
         Array.from(formPreview.querySelectorAll('button')).find(node => node.textContent === 'Cancel').click();
@@ -109,7 +115,7 @@ async function runFormDefinitionEditorTests(folder) {
         check(persisted.definition.title === 'Fixture definition revised', 'Definition save did not persist.');
         check(persisted.definition.fields.some(field => field.id === 'test_assumption' && field.default_value === 12),
             'Saved definition lost its new field.');
-        check(persisted.definition.fields.some(field => field.id === 'test_assumption' && field.hlpMsg === 'Enter a training amount.'),
+        check(persisted.definition.fields.some(field => field.id === 'test_assumption' && field.hlpMsg === 'Amount: {test_assumption}; homes: {num_homes}.'),
             'Saved definition lost its help text.');
         const conflict = await api({action: 'save', definition: initial.definition, revision: initial.revision, definition_file: initial.file, profile: {}});
         check(!conflict.success && conflict.error.includes('another window'), 'Stale definition save was accepted.');

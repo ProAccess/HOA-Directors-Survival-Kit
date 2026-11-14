@@ -721,6 +721,7 @@ class TemplateExpressionHandler
         // Store variable in availableVariables for use in subsequent expressions
         $this->availableVariables[$varName] = $value;
         $this->assignedRuntimeVariables[$varName] = $value;
+        $this->runtimeVariableNames[$varName] = true;
         error_log("📝 let(): Created Symfony variable '$varName' = " . (is_scalar($value) ? "'$value'" : gettype($value)));
         return ''; // Return empty string (variable assignment doesn't produce output)
     }
@@ -1156,23 +1157,36 @@ class TemplateExpressionHandler
      */
     public static function withBlankProfileFields(array $variables): array
     {
-        static $names = null;
-        if ($names === null) {
-            $names = [];
+        foreach (array_keys(self::profileFieldTypes()) as $name) {
+            if (!array_key_exists($name, $variables)) $variables[$name] = '';
+        }
+        return $variables;
+    }
+
+    private static function profileFieldTypes(): array
+    {
+        static $types = null;
+        if ($types === null) {
+            $types = [];
             $data = json_decode((string)@file_get_contents(dirname(__DIR__) . '/formfields.json'), true);
             foreach ((array)$data as $section => $fields) {
                 if (!is_array($fields) || in_array($section, ['setup', 'appearance'], true)) continue;
                 foreach ($fields as $name => $definition) {
                     if (!is_string($name) || !is_array($definition) || !isset($definition['type'])) continue;
                     if (str_starts_with($name, 'section') || str_starts_with($name, '_')) continue;
-                    $names[] = $name;
+                    $types[$name] = $definition['type'];
                 }
             }
         }
-        foreach ($names as $name) {
-            if (!array_key_exists($name, $variables)) $variables[$name] = '';
-        }
-        return $variables;
+        return $types;
+    }
+
+    private array $variableTypes = [];
+    private array $runtimeVariableNames = [];
+
+    public function setVariableTypes(array $types): void
+    {
+        $this->variableTypes = $types;
     }
 
     /**
@@ -1184,7 +1198,7 @@ class TemplateExpressionHandler
         // Runtime variables (from let()) take precedence over incoming variables
         $this->availableVariables = array_merge($variables, $this->availableVariables);
         $this->availableVariables = self::withBlankProfileFields($this->availableVariables);
-        $normalizedVariables = $this->normalizeVariablesForEvaluation($this->availableVariables);
+        $normalizedVariables = $this->availableVariables;
 
         // 🔧 SMART OPERATOR CONVERSION: Convert + to ~ for string concatenation
         // This allows JavaScript-style string concatenation to work in Symfony
@@ -1210,6 +1224,7 @@ class TemplateExpressionHandler
         }
 
         try {
+            $normalizedVariables = $this->normalizeVariablesForEvaluation($this->availableVariables);
             $result = $this->expressionLanguage->evaluate($expression, $normalizedVariables);
             if ($debug) {
                 error_log("✅ SUCCESS: $expressionPreview → " . (is_string($result) ? substr($result, 0, 50) : json_encode($result)));
@@ -1255,12 +1270,16 @@ class TemplateExpressionHandler
     {
         $normalized = [];
         foreach ($variables as $key => $value) {
-            $normalized[$key] = $this->normalizeScalarForMath($value);
+            $type = array_key_exists($key, $this->variableTypes)
+                ? $this->variableTypes[$key]
+                : (self::profileFieldTypes()[$key] ?? null);
+            $normalized[$key] = !isset($this->runtimeVariableNames[$key]) && $type === 'number'
+                ? $this->normalizeScalarForMath($value, (string)$key) : $value;
         }
         return $normalized;
     }
 
-    private function normalizeScalarForMath($value)
+    private function normalizeScalarForMath($value, string $key)
     {
         if (!is_string($value)) {
             return $value;
@@ -1278,7 +1297,11 @@ class TemplateExpressionHandler
             return $value;
         }
 
-        return str_contains($candidate, '.') ? (float)$candidate : (int)$candidate;
+        $number = (float)$candidate;
+        if (!is_finite($number) || abs($number) > 9007199254740991) {
+            throw new \InvalidArgumentException("Numeric value for $key cannot be represented safely.");
+        }
+        return str_contains($candidate, '.') ? $number : (int)$candidate;
     }
 
     /**
@@ -1866,41 +1889,24 @@ class TemplateExpressionHandler
      * Implementation of objJoined function
      * Join selected checkbox options with a divider
      */
-    private function objJoined(string $fieldname, string $divider = ', '): string
+    private function objJoined($fieldname, string $divider = ', '): string
     {
-        try {
-            // Get the field's options (checkbox values)
-            if (!isset($this->availableVariables[$fieldname])) {
-                error_log("objJoined: Field '$fieldname' not found");
-                return '[No items selected]';
-            }
-
+        if (!is_string($fieldname) && !is_array($fieldname)) {
+            throw new \InvalidArgumentException('objJoined requires a checkbox options map or field name.');
+        }
+        if (is_string($fieldname)) {
+            if (!isset($this->availableVariables[$fieldname])) return '[No items selected]';
             $fieldValue = $this->availableVariables[$fieldname];
-
-            // If the field value is an array, it should contain the selected options
-            // Check if it's a checkbox field with options structure
             if (!is_array($fieldValue)) {
                 error_log("objJoined: Field '$fieldname' is not a checkbox field (not an array)");
                 return '[No items selected]';
             }
-
-            // Collect selected items (those with value === true)
-            $selected = [];
-            foreach ($fieldValue as $key => $value) {
-                if ($value === true) {
-                    $selected[] = $key;
-                }
-            }
-
-            if (empty($selected)) {
-                return '[Nothing selected from list of items]';
-            }
-
-            return implode($divider, $selected);
-        } catch (\Exception $e) {
-            error_log("objJoined error for field '$fieldname': " . $e->getMessage());
-            return '[Error accessing field]';
+        } else $fieldValue = $fieldname;
+        $selected = [];
+        foreach ($fieldValue as $key => $value) {
+            if ($value === true) $selected[] = $key;
         }
+        return $selected ? implode($divider, $selected) : '[Nothing selected from list of items]';
     }
 
     /**
@@ -2150,6 +2156,7 @@ class TemplateExpressionHandler
     public function setAvailableVariables(array $variables): void
     {
         $this->availableVariables = array_merge($this->availableVariables, $variables);
+        foreach ($variables as $name => $_) $this->runtimeVariableNames[$name] = true;
     }
 
     /**

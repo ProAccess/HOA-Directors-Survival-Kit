@@ -205,6 +205,11 @@ dialog creator: it provides a nested preview without replacing the parent.
 That slice intentionally deferred persistence, migration, package handling,
 and generation integration to Phase 4.
 
+The legacy Special Author Overrides controls were subsequently removed from
+Publication Properties. The Handbook uses its definition-driven settings form;
+unrelated publications no longer display or create financial overrides. Existing
+legacy data remains untouched and active values remain available to migration.
+
 The preview layout is now definition-driven through an optional ordered
 `sections` list. Sections reference fields or a fixed-row table; validation
 requires every field/table to appear exactly once. The handbook pairs utility
@@ -250,15 +255,175 @@ edits. This slice does not run R/Pandoc to regenerate the complete handbook.
 
 ## Visual definition editor and profile-inspection slice
 
+An isolated server-side help-expression batch evaluator is available as
+`FormHelpExpressionEvaluator`. It accepts already-extracted expressions and an
+explicit scalar value snapshot (plus declared boolean checkbox option maps), uses the Symfony template handler independently
+for each expression, and permits only a limited set of pure functions. The
+settings calculator shares its lexical safety guard. Top-level template-field
+help is interpolated after settings calculation and refreshed on preview; invalid
+help is reported with the field identifier. Profile-validation migration remains
+follow-up work. Profile help now uses
+the same isolated Symfony evaluator through a read-only authenticated endpoint.
+
 The shared field vocabulary uses `default_value` and `hlpMsg`, matching the
-profile definition. Template-special `hlpMsg` is currently plain text only:
-expression-bearing help is rejected until the shared evaluation behavior is
-implemented. Profile help evaluation and the live profile renderer are unchanged.
+profile definition. Template-special `hlpMsg` supports the isolated evaluator's
+pure functions and declared settings/profile input values. Table-column help is
+not yet displayed. The profile field layout remains unchanged; help evaluation
+now runs through Symfony.
 Template calculations, numeric bounds, checks, sections and tables remain
 template-specific extensions. Profile `errCheck`, dynamic options and other
 control types are not yet supported in the settings form; do not silently treat
 them as equivalent. The help editor control is shared; the rest of the two
 editor workflows and their renderers are not yet unified.
+
+### Expression-engine comparison before profile-help migration
+
+The Symfony handler is the reference for the comparison, not a guarantee that
+every existing Symfony behavior is desirable. Do not silently change its
+semantics or assume the JavaScript fallback is equivalent.
+
+Current call sites:
+
+- Profile tooltips, variable descriptions and printable profile reports use
+  `HOAProfileHelp` and the authenticated `profile_help.php` endpoint, which calls
+  `FormHelpExpressionEvaluator`. There is no JavaScript evaluation fallback.
+- Profile `errCheck` validation, section proof text, and some cover and package
+  dialogs still use `evalExpressionsSync`.
+- `evalExpressionsSync` calls `evaluateWithJavaScript` directly. Its remaining
+  non-help callers leave failed expressions in the text while logging a warning.
+- Document expressions and publication metadata use `evaluateExpression` and
+  the Symfony processor first. Network failures and gateway unavailability may
+  fall back to `evaluateWithJavaScript`; Symfony expression errors, application
+  errors, malformed responses, cancellations and workspace transitions do not.
+  Editor expression testing also calls this path.
+- Settings form help uses `FormHelpExpressionEvaluator` directly with a scalar
+  settings snapshot. It does not use either JavaScript evaluator.
+
+Run the characterization and comparison suite from the repository root:
+
+```bash
+node docs_factory/tests/expression_engine_comparison_test.js
+```
+
+Set `PHP_BIN` when the MAMP PHP path is unavailable. The test exercises the
+production JavaScript functions and PHP handler, including real profile help
+expressions with blank, populated and edge-case values. It asserts selected
+Symfony outcomes and reports differences; a passing test does **not** mean the
+engines agree. It does not cover every function, operator, context or profile.
+
+The comparison now asserts matching results for the current profile help
+expressions across blank, populated and selected edge-case profiles, as well
+as selected `valueExists`, `lengthOf` and `hasText` cases. JavaScript uses
+Symfony's current `"0"` existence behavior, UTF-8 byte length, and ASCII-only
+case matching in those helpers. It also retains explicit null variables. These
+are compatibility choices, not a claim that byte length or treating `"0"` as
+empty is ideal for all uses.
+
+The comparison also asserts PHP-style truthiness for the `ifThen` and
+`ifThenElse` functions and half-away-from-zero rounding for selected finite
+numeric inputs, including negative values and decimal ties. Other expression
+operators and unusual rounding inputs have not been comprehensively aligned.
+
+Declared numeric profile fields are normalized for evaluation; text and unknown
+fields retain their original strings, including leading zeroes in postal codes
+and association identifiers. Settings calculations and help use their declared
+field types, which take precedence over profile types. Runtime `let()` values
+keep their assigned types even when their names match profile fields. The
+processor transports values as JSON objects to preserve numbers, booleans,
+nulls and nested checkbox maps; older form-encoded requests remain supported.
+Numeric strings outside JavaScript's safe integer magnitude, or which convert
+to non-finite numbers, produce an evaluation error rather than being silently
+clamped. This check covers the evaluation snapshot, including numeric fields
+not referenced by a particular expression.
+The disposable-page `docs_factory/tests/numeric_expression_transport_browser_test.js`
+exercises the actual endpoint, sequential assignments, batch requests, legacy
+form requests and malformed JSON.
+
+Profile checkbox snapshots use a boolean for a single-option `checkbox` and a
+boolean option map for multi-option `checkbox` and `checkbox_h` fields. The
+option state, not the potentially stale field value, is authoritative. Both
+engines support `objJoined` with an option map or a legacy quoted field name;
+only options whose value is boolean true are included. Empty selections retain
+the existing placeholder. Nonempty maps remain truthy even when all options are
+false, so a multi-option map should not be used directly as an "any selected"
+condition. The isolated help evaluator accepts maps only when explicitly
+declared as checkbox types, rejects nested or non-boolean values, and does not
+permit object access in expressions. The existing profile section proof now
+passes the field directly instead of accessing global `fields` internals.
+The comparison and checkbox snapshot tests exercise both engines and profile
+switching; `docs_factory/tests/checkbox_expression_browser_test.js` checks the
+real profile proof and Symfony endpoint in a disposable page.
+
+Open differences include arithmetic on *untyped* numeric strings: PHP may
+coerce them for addition while JavaScript concatenates them. Use declared
+numeric fields or numeric runtime values for arithmetic. Other differences
+include logical syntax and default validation messages.
+The printable report captures profile values and definitions before awaiting
+help, without storing results on profile fields; repeated reports reflect the
+latest values. Tooltip, variable-description and printable-report
+help show `[Help unavailable]` when an expression fails or returns null;
+author mode also displays the failed expression. Surrounding text and other
+expressions remain visible, and the warning includes the technical error.
+Validation, section proofs and cover-dialog text retain their previous
+synchronous error behavior. Variable-list descriptions and report help are
+escaped as text.
+
+`js/profile-help.js` owns a bounded, window-local cache keyed by the explicit
+value/type snapshot, help messages and operating mode. Requests are debounced
+for 120 ms, deduplicated and split into batches of at most 200 expressions, with
+a 15-second timeout per batch. Vue observes completion state and watches profile
+values, checkbox options and help definitions. Selected test-profile changes
+explicitly refresh the variable panel; their help uses the selected snapshot,
+not live form values. Superseded responses cannot replace the current cache or
+refresh the UI. Plain help is immediate; expressions show `[Loading help...]`
+until evaluation completes. Service, malformed-response and expression failures
+are logged and shown as unavailable, never evaluated by JavaScript. A changed
+snapshot or page reload retries failed help.
+
+Reports open their window synchronously to retain popup permission, then await
+help for one captured snapshot before rendering and printing. Closing the window
+during loading cancels presentation. The expression parser and checkbox snapshot
+helper remain in `profiler_form.php`; no duplicate global evaluator or error
+analysis was added.
+
+The separate test-profile selector description evaluator now binds the existing
+`hasText` helper rather than the obsolete JavaScript `contains` reference.
+Its corporation-description conditional and `hasText` binding are covered by
+`docs_factory/tests/profile_selector_expression_test.js`; this evaluator remains
+JavaScript-based.
+
+The current profile-help inventory has 75 help messages on 76 fields: 13
+expression occurrences in 12 fields, with seven distinct expressions. They use
+`ifThen`, `valueExists`, `lengthOf`, `hasText`, string addition and a length
+comparison; none uses the remaining incompatible logical syntax or untyped
+numeric addition. The comparison suite checks these expressions against both
+the general Symfony handler and the isolated help evaluator with declared field
+types and checkbox snapshots. Blank, populated, zero/edge, null, Unicode,
+quoted-name and short-name scenarios pass. The isolated evaluator test also
+renders all current help messages and checks that plain help remains unchanged.
+This is regression coverage of the current definition, not a claim of parity
+for arbitrary future expressions.
+
+The three live help surfaces are now migrated together. Regression commands:
+
+```bash
+node docs_factory/tests/profile_help_cache_test.js
+node docs_factory/tests/profile_help_errors_test.js
+node docs_factory/tests/profile_report_help_test.js
+```
+
+Run `runProfileHelpBrowserTests()` from
+`docs_factory/tests/profile_help_browser_test.js` in disposable normal and author
+pages to verify the real endpoint, reactive tooltips, unavailable messages,
+selected-profile descriptions and captured report help. These checks restore
+in-memory values and do not save profiles. Profile `errCheck` migration remains
+a separate validation-safety task.
+
+Section validation uses named row/input references and skips rows without
+rendered inputs. This covers the governing-document upload row hidden in author
+mode; visible fields retain their checks, and successful sections retain their
+proof dialog. Run `node docs_factory/tests/profile_section_validation_test.js`
+for hidden-row, invalid-entry and silent-validation regressions.
 
 In author-mode Publication Properties, use **Edit form definition…** beside
 the settings Configure button. A template without settings offers

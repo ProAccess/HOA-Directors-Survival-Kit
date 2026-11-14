@@ -452,6 +452,15 @@ try {
         $content = $_POST['content'] ?? '';
         $variables = $_POST['variables'] ?? [];
         $runtimeVariables = $_POST['runtimeVariables'] ?? []; // Variables created by let()
+        foreach (['variables_json' => 'variables', 'runtimeVariables_json' => 'runtimeVariables'] as $jsonKey => $target) {
+            if (!array_key_exists($jsonKey, $_POST)) continue;
+            if (!is_string($_POST[$jsonKey])) throw new InvalidArgumentException("$jsonKey must be a JSON object.");
+            $decoded = json_decode($_POST[$jsonKey], false, 64, JSON_THROW_ON_ERROR);
+            if (!is_object($decoded)) throw new InvalidArgumentException("$jsonKey must be a JSON object.");
+            $decoded = json_decode($_POST[$jsonKey], true, 64, JSON_THROW_ON_ERROR);
+            if ($target === 'variables') $variables = $decoded;
+            else $runtimeVariables = $decoded;
+        }
         $context = $_POST['context'] ?? [];
 
         $toBool = static function ($v): bool {
@@ -655,7 +664,7 @@ try {
             'errors' => $formattedErrors,
             'expressionErrors' => $formattedErrors, // mirror for consumers expecting expressionErrors
             'hasErrors' => $result['hasErrors'],
-            'runtimeVariables' => $updatedRuntimeVariables, // Return updated runtime variables
+            'runtimeVariables' => (object)$updatedRuntimeVariables, // Return updated runtime variables as a JSON object
             'occurrenceCacheStats' => $result['occurrenceCacheStats'] ?? ['hits' => 0, 'misses' => 0],
             'insertTraceBuffer' => $insertTraceBuffer,
             'usingSymfony' => true

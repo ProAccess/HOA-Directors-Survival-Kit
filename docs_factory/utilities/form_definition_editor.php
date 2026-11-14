@@ -86,7 +86,7 @@ try {
             $editor->validatePublications($directory, $current['file'], $definition, $profile);
             if (isset($request['draft'])) {
                 if (!is_array($request['draft'])) throw new InvalidArgumentException('Invalid preview values.');
-                $result = (new \HOAKit\TemplateSettingsPreview())->evaluate($definition, $profile, $request['draft']);
+                $result = (new \HOAKit\TemplateSettingsPreview())->evaluate($definition, $profile, $request['draft'], true);
                 $normalized = [];
                 foreach ($request['draft'] as $id => $value) $normalized[$id] = $result['values'][$id];
                 $result['draft'] = $normalized;

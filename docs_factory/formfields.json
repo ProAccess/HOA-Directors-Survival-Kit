@@ -2946,7 +2946,7 @@
   },
   "ar_Ownership_fields": {
     "section_descrip": "Ownership",
-    "section_proof": "The legal form {assn_name} takes is that of a {assn_type} association{ifThen(incorporated, \" — a \" + state + \" corporation\")}. Our residents live in their {dwelling_type}s here and have exclusive use of their {objJoined(fields.restricted_commons.options, ', ')} and enjoy our beautiful common areas. Our residents park {parking_residents_permitted} while guests are requested to park {parking_visitors_permitted}.",
+    "section_proof": "The legal form {assn_name} takes is that of a {assn_type} association{ifThen(incorporated, \" — a \" + state + \" corporation\")}. Our residents live in their {dwelling_type}s here and have exclusive use of their {objJoined(restricted_commons, ', ')} and enjoy our beautiful common areas. Our residents park {parking_residents_permitted} while guests are requested to park {parking_visitors_permitted}.",
     "section_hue": 95,
     "section_appearance": {
       "section_background_img": "linear-gradient(hsl({section_hue}, 80% , 94% ), hsl({section_hue}, 80%, 98% ), hsl({section_hue}, 80%, 94% ), hsl({section_hue}, 80% , 87% )",
@@ -3120,7 +3120,7 @@
       "options": {
         "Incorporated": false
       },
-      "hlpMsg": "This box should be checked if {ifThen(valueExists(\"assn_name\"), assn_name, \"your association\")} is incorporated."
+      "hlpMsg": "This box should be checked if {ifThen(valueExists(assn_name), assn_name, \"your association\")} is incorporated."
     },
     "dwelling_type": {
       "type": "select_smart",

@@ -67,6 +67,7 @@ function loadSection(source, start, end) {
     vm.runInContext(source.slice(from, to), context);
 }
 loadSection(profiler, 'function findBalancedExpressions(', '// Build fix queue');
+loadSection(profiler, 'function expressionFieldValue(', '// Helper function to call Symfony processor');
 loadSection(profiler, 'function syncPublicationMetadataFieldsFromYaml(', '// Load publication metadata from YAML');
 loadSection(publish, 'async function prepareFileForConversion(', '// Race condition detection');
 

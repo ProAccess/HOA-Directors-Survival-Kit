@@ -75,30 +75,18 @@ async function run() {
     content = null;
     await assert.rejects(detect(), /Cannot read publication content/);
     const wrapper = source.indexOf('<div id="modal_bodyDocumentSettings"');
-    const sectionEnd = source.indexOf('Special Author Overrides', wrapper);
+    const sectionEnd = source.indexOf('id="modal_templateSettingsPreview"', wrapper);
     assert.ok(wrapper > source.indexOf('id="modal_yamlDate"'));
     for (const id of ['tocControls', 'indexControls', 'sectionControls']) {
         const index = source.indexOf(`id="${id}"`, wrapper);
         assert.ok(index > wrapper && index < sectionEnd);
     }
     assert.ok(source.includes("getCurrentModeForStorage() !== 'author' && yamlData.coverOnly ? 'hidden' : ''"));
-    assert.ok(source.includes('id="modal_authorOverridesSettings" ${getCurrentModeForStorage() === \'author\' ? \'\' : \'hidden\'}'));
-    const saveStart = source.indexOf('// Special author overrides (optional, template-level)');
-    const saveEnd = source.indexOf('            savePublicationTocSetting(', saveStart);
-    const saveOverrides = source.slice(saveStart, saveEnd);
-    const original = { enabled: true, budget: { operating_pct: 75, reserves_pct: 25 }, extra: 'preserve' };
-    const saveContext = vm.createContext({
-        authorProperties: false,
-        yamlData: { special_author_overrides: original },
-        templateSettingsSave: null,
-        getCheckboxValue: () => false,
-        getElementValue: (_id, fallback) => fallback,
-    });
-    vm.runInContext(saveOverrides, saveContext);
-    assert.equal(saveContext.yamlData.special_author_overrides, original, 'normal save leaves hidden author overrides untouched');
-    saveContext.authorProperties = true;
-    vm.runInContext(saveOverrides, saveContext);
-    assert.equal(saveContext.yamlData.special_author_overrides.enabled, false, 'author save still updates overrides');
-    console.log('PASS normal-mode cover-only Properties detection, body/author preservation, and explicit failures');
+    assert.ok(!source.includes('modal_authorOverridesSettings'), 'No publication should show the legacy financial controls.');
+    assert.doesNotMatch(source, /\byamlData\.special_author_overrides\s*=(?!=)/,
+        'Saving must not create or overwrite legacy data.');
+    assert.ok(source.includes('JSON.parse(JSON.stringify(fullYamlObjectForModal))'),
+        'Publication save retains the original YAML data.');
+    console.log('PASS cover-only Properties detection and legacy override preservation');
 }
 run().catch(error => { console.error(error); process.exitCode = 1; });

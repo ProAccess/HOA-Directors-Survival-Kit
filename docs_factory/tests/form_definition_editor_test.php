@@ -62,6 +62,11 @@ try {
     definitionFails(fn() => $editor->validate($bad, $updated, []), 'unknown field');
     $bad['fields'][1]['expression'] = 'requireOnce("private.md")';
     definitionFails(fn() => $editor->validate($bad, $updated, []), 'not permitted');
+    $bad = $updated;
+    $bad['fields'][0]['hlpMsg'] = 'Unknown {not_a_setting}';
+    $currentRevision = hash_file('sha256', $path);
+    definitionFails(fn() => $editor->save($directory, $yamlPath, $bad, $currentRevision, []), 'example_amount help');
+    definitionCheck(hash_file('sha256', $path) === $currentRevision, 'Invalid help cannot be saved');
     $yaml = ['title' => 'Example', 'template_settings' => ['version' => 1, 'definition' => 'template-settings.json',
         'definition_id' => $updated['id'], 'values' => ['example_amount' => 90]]];
     file_put_contents($yamlPath, Yaml::dump($yaml, 8));
