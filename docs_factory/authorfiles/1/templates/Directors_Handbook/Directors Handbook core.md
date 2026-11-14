@@ -96,9 +96,10 @@ If a rule or a provision of our Bylaws or {docs_abbrev} is genuinely unfair, con
 
 A fiduciary also owes a duty of *due diligence*. That means we cannot run the Association's business as casually as we might run our own personal affairs. We exercise the care a reasonable person would when protecting someone else's interests, and we apply the generally accepted standards and practices of prudent business management.
 
-{adaptiveTopic("fiduciary/due_diligence")}
 
-![](images-md/due-diligence.jpg){width=90% position=center cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain adjust_frame_ht=-2}
+![](images-md/due-diligence.jpg){width=70% position=float-right cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain adjust_frame_ht=-1}
+
+{adaptiveTopic("fiduciary/due_diligence")}
 
 #### We must abide by our governing documents and applicable law
 
@@ -122,7 +123,7 @@ Directors making good-faith decisions to protect the Association are generally p
 
 {adaptiveTopic("fiduciary/business_judgment")}
 
-## The social environment
+## The social environment{keep_with_next=8}
 
 ### The mini-government dilemma
 
@@ -1671,6 +1672,8 @@ At least 30 days before mailing this announcement, send members a notice — via
 
 ### Annual Meeting and ballot announcement mailer{#elections_mailer_illus}
 
+
+![Annual Meeting and ballot announcement mailer](images-md/Election materials.jpg){#elections_packet width=60% position=float-right cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain close_frame=true adjust_frame_ht=-1}
 Our Annual Meeting and ballot announcement mailer should include
 
 * Envelope for mailing the materials to members.
@@ -1683,8 +1686,6 @@ Our Annual Meeting and ballot announcement mailer should include
   + It must not contain any marks that would enable the voter to be identified.
   + A separate [ballot envelope](#elections_mailer_illus) must be included for the voter to enclose and seal the ballot. Such envelope must not contain any information that would allow identification of the voter.
   + A [return envelope](#elections_mailer_illus) must be provided for mailing the sealed ballot envelope back to the designated Election Inspector(s).
-
-![Annual Meeting and ballot announcement mailer](images-md/Election materials.jpg){#elections_packet width=75% cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain}
 ___
 \newpage
 
@@ -1694,7 +1695,7 @@ ___
 
 **{formal_name}**{style align=center size=1.2em}
 
-{ifThen(!hasText(mg_type, "self"), "c/o " + mg_co + ", " + mg_address1 + ifThen(valueExists(mg_address2), ", " + mg_address2) + "; " + mg_city + ", " + mg_state + " " + mg_zip, address1 + " " + ifThen(valueExists(address2), ", " + address2) + "; " + city + ", " + state + " " + zip)}\
+{ifThen(!hasText(mg_type, "self"), "c/o " + mg_co + ", " + mg_address1 + ifThen(valueExists(mg_address2), ", " + mg_address2) + "; " + mg_city + ", " + mg_state + " " + mg_zip, address1 + " " + ifThen(valueExists(address2), ", " + address2) + "; " + city + ", " + state + " " + zip)}{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
 
 <br>
 

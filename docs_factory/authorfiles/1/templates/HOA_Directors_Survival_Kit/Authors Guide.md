@@ -1,6 +1,7 @@
 # HOA Directors Survival Kit — Author's Guide
 
 {requireOnce("sections/author/App_User_Guide.md")}
+{requireOnce("sections/author/Template_Special_Settings.md")}
 {requireOnce("sections/author/Cover_Normal_Mode.md")}
 {requireOnce("sections/author/Cover_Author_Mode.md")}
 {requireOnce("sections/author/Cover_Builder_Artwork.md")}

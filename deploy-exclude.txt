@@ -54,6 +54,7 @@ docs_factory/authorfiles/
 # Misc transient backups/temp
 *.bak
 *.backup
+*.bkp
 *.tmp
 * nocopy*.*
 *~

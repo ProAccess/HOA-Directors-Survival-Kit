@@ -91,7 +91,7 @@ stale responses, failed hydration, editor synchronization, and unsaved edits.
 Financial example inputs, assumptions, provenance, and maintenance steps are
 documented in [Maintaining the handbook's financial examples](Handbook_Financial_Examples.md).
 
-The handbook's **Template-Specific Settings** dialog is now live, with author-only
+The handbook's **Template-Special Settings** dialog is now live, with author-only
 editing. Child Apply updates the parent draft; parent Save validates and commits
 per-publication YAML values. The shared server calculator supplies both previews
 and generation, preserving existing financial variable names and inactive legacy

@@ -857,7 +857,7 @@ $else$
   \ifoot*{$if(footer-left)$$footer-left$$endif$}
   \cfoot*{$if(footer-center)$$footer-center$$else$$endif$}
   \ofoot*{$if(footer-right)$$footer-right$$else$\thepage$endif$}
-  \addtokomafont{pageheadfoot}{\upshape}
+  \addtokomafont{pageheadfoot}{\itshape} % Use italic text for running headers and footers.
 }
 \pagestyle{eisvogel-header-footer}
 

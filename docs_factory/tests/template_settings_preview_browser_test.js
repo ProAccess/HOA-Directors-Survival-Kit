@@ -36,6 +36,9 @@ async function runTemplateSettingsPreviewTests() {
             window.fields[id] = {...window.fields[id], value: String(value)};
         }
         await HOATemplateSettingsPreview.initialize(host, 'Directors_Handbook');
+        check(host.textContent.includes('Template-Special Settings') &&
+            host.textContent.includes('Author may create additional form(s) for more information specific to this template.'),
+            'Template-Special Settings label or explanation is missing.');
         check(!!host.querySelector('button'), 'Handbook draft preview missing.');
         check(host.querySelector('button').classList.contains('dialog-button'), 'Configure must use the shared button style.');
         host.querySelector('button').click();
@@ -114,6 +117,9 @@ async function runTemplateSettingsPreviewTests() {
         dialog().close();
         await wait(() => !dialog());
         await HOATemplateSettingsPreview.initialize(host, 'Directors_Binder_Cover_Art_Inserts');
+        check(host.textContent.includes('Template-Special Settings') &&
+            host.textContent.includes('Author may create additional form(s) for more information specific to this template.'),
+            'Definition creation must show the settings label and explanation.');
         check(host.querySelector('button')?.textContent === 'Create template settings form…',
             'A template without settings should offer definition creation, not value controls.');
         check(!document.getElementById('modal_dialog'), 'Keyboard test requires no existing parent dialog.');

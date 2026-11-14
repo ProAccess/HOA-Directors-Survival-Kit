@@ -3,7 +3,7 @@ titlepage: 'no'
 titlepage-background: ../../../../publications/images-common/title-page.pdf
 titlepage-rule-color: 1b75bb
 titlepage-rule-height: '3'
-toc: false
+toc: true
 toc_depth: 3
 toc-own-page: 'no'
 book: 'no'
@@ -35,7 +35,7 @@ output:
       - '--lua-filter=../../../../gendocs/place-image.lua'
       - '--lua-filter=../../../../gendocs/facelift.lua'
       - '--lua-filter=../../../../gendocs/sectionator.lua'
-    toc: false
+    toc: true
     toc_depth: 3
     toc_float: true
     css: css-md/mdstyles.css
@@ -81,12 +81,12 @@ header-includes:
 editor_options:
   markdown:
     wrap: 90
-title: '{assn_name} Director’s Binder'
-subtitle: Governing Documents and Guidance for Operating {assn_name}
+title: '{assn_name} Director’s Handbook'
+subtitle: An orientation and guide for operating {assn_name}
 author: George Markle
 author_id: '1'
-date: October 24, 2026
-description: Cover art for insertion into front binder sleeve for a professional touch. Substitute your own for the placeholder photo to further customize for your association.
+date: Rev. November 1, 2026
+description: As a new director, where do you start? The Directors' Handbook explores key concepts as well as practical &ldquo;how to&rdquo; information in a well-organized orientation. Existing material can easily be integrated to provide a customized reference for future directors. This will become key document infrastructure, that you can edit and augment as your compendium of invaluable <em>institutional knowledge essential for a successful business.</em>
 author_prefix: ''
 author_suffix: ''
 author_position: Author
@@ -96,7 +96,7 @@ author_omit_byline_permission: true
 toc_separate: false
 toc_float: true
 number_sections: false
-preferred_format: html
+preferred_format: pdf
 accent_color: '#5cac34'
 accent_palette:
   accent-darkest: '#294d17'
@@ -108,7 +108,7 @@ accent_palette:
   accent-lighter: '#daf2ce'
   accent-lightest: '#eeffe6'
 index:
-  enabled: false
+  enabled: true
   columns: 2
   headings: true
   heading_style: ''
@@ -138,7 +138,7 @@ cover:
   output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Cover_Art_Inserts/cover/Binder%20cover%20inserts.pdf
   output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Cover_Art_Inserts/cover/Binder%20cover%20inserts.svg
   output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Cover_Art_Inserts/cover/Binder%20cover%20inserts.jpg
-cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Cover_Art_Inserts/cover/Binder%20cover%20inserts.svg
+cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.svg
 available_formats:
   - pdf
 customized: true

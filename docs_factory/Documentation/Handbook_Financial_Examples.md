@@ -27,15 +27,15 @@ replacement costs, annual funding, and transfer percentages.
 | Assumption | Where to adjust | Current approach |
 |---|---|---|
 | Example annual budget | Association profile | Annual budget; if absent, homes × monthly dues × 12 |
-| Operating/reserve shares | Template-Specific Settings | Defaults: 67% operating, 33% reserves; editing either immediately sets the other to total 100% |
-| Utility mix | Template-Specific Settings | Electricity/water/sewer/garbage/gas/telecom weights: 6/10/8/6/3/1 |
+| Operating/reserve shares | Template-Special Settings | Defaults: 67% operating, 33% reserves; editing either immediately sets the other to total 100% |
+| Utility mix | Template-Special Settings | Electricity/water/sewer/garbage/gas/telecom weights: 6/10/8/6/3/1 |
 | Operating category mix | `pct_corporate`, `pct_utilities`, `pct_fixed_maintenance`, `pct_repairs` formulas | Relative weights: 12/34/15/6 |
-| Reserve contribution | Template-Specific Settings; definition's `annual_transfer` formula | Budget × (base percentage less amenity adjustments) |
+| Reserve contribution | Template-Special Settings; definition's `annual_transfer` formula | Budget × (base percentage less amenity adjustments) |
 | Component applicability | Profile and definition's row applicability expressions | Inapplicable components receive zero weight |
-| Component allocation | Reserve component table in Template-Specific Settings | Relative weights, normalized across applicable components |
-| Useful and remaining lives | Reserve component table in Template-Specific Settings | Explicit illustrative years |
-| Statement period | Template-Specific Settings | Six months by default |
-| Example cash, receivables, prepayments, and payables | Template-Specific Settings | Multiples or percentages of example budget/income/expenses |
+| Component allocation | Reserve component table in Template-Special Settings | Relative weights, normalized across applicable components |
+| Useful and remaining lives | Reserve component table in Template-Special Settings | Explicit illustrative years |
+| Statement period | Template-Special Settings | Six months by default |
+| Example cash, receivables, prepayments, and payables | Template-Special Settings | Multiples or percentages of example budget/income/expenses |
 
 The reserve contribution currently uses its own 33%-based formula; it does **not**
 automatically follow the publication's reserve-share allocation. The definition
@@ -81,10 +81,10 @@ Run `php docs_factory/tests/financial_runtime_values_test.php` to check numeric
 runtime dependencies, reassignment, and reserve reconciliation. This test does
 not replace reviewing the published financial tables.
 
-## Template-Specific Settings
+## Template-Special Settings
 
 In author mode, open the handbook's **Publication Properties**. Under
-**Template-Specific Settings**, choose **Configure Financial Examples…**.
+**Template-Special Settings**, choose **Configure Financial Examples…**.
 The dialog includes budget and utility assumptions, statement
 assumptions, calculated balance-sheet totals, and all 21 reserve components.
 The form follows the financial workflow: budget allocation, reserve transfer,

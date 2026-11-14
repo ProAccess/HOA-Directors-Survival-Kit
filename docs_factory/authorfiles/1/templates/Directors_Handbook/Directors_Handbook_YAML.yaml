@@ -1,9 +1,9 @@
 ---
-title: '{assn_name} Directors Handbook'
+title: '{assn_name} Director’s Handbook'
 subtitle: An orientation and guide for operating {assn_name}
 author: George Markle
 author_id: '1'
-date: Rev. November 1, 2026
+date: November 13, 2026
 titlepage: false
 titlepage-background: ../../../../publications/images-common/title-page.pdf
 titlepage-rule-color: 1b75bb
@@ -136,19 +136,19 @@ available_formats:
 cover:
   template: cover-example-1.svg
   template_source: author
+  export_format: jpeg-high
+  export_quality: 0.9
+  author_omit_byline_permission: true
+  photo_path: docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/meadow.jpg
+  photo_id: photo-1
+  byline: George Markle, Author, HOA Directors Survival Kit
+  photo_href: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/meadow.jpg
+  photo_local_path: docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/meadow.jpg
   output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.png
   output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.jpg
   output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.pdf
-  export_format: jpeg-high
-  export_quality: 0.9
   output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.svg
-  author_omit_byline_permission: true
-  photo_path: Directors_Handbook/images-md/meadow.jpg
-  photo_id: photo-1
   output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.jpg
-  byline: George Markle, Author, HOA Directors Survival Kit
-  photo_href: https://proaccess:8890/docs_factory/utilities/file_functions.php?action=getFile&assn_ID=1&path=Directors_Handbook/images-md/meadow.jpg&hoa_mode=author&hoa_context=1&hoa_account=1&hoa_assn=940437866123REDWOO
-  photo_local_path: Directors_Handbook/images-md/meadow.jpg
 cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.svg
 allow_ai_enhancement: true
 template_settings:

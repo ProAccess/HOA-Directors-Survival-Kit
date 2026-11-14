@@ -317,6 +317,11 @@
                 if (!container.isConnected || initializationVersions.get(container) !== version) return;
                 container.replaceChildren();
                 Object.assign(state, result, {ready: true});
+                const heading = element('div', null, container);
+                heading.style.cssText = 'display:block;font-weight:bold;margin-bottom:5px;font-size:0.8em;';
+                element('span', 'Template-Special Settings', heading);
+                const explanation = element('span', 'Author may create additional form(s) for more information specific to this template.', heading);
+                explanation.style.cssText = 'margin-left:10px;color:#888;font-weight:400;';
                 const addDefinitionEditor = () => {
                     const edit = element('button', result.available ? 'Edit form definition…' : 'Create template settings form…', container);
                     edit.type = 'button';
@@ -344,8 +349,8 @@
                 }
                 const legacyControls = document.getElementById('modal_authorOverridesSettings');
                 if (legacyControls) legacyControls.hidden = true;
-                element('h4', 'Template-Specific Settings', container);
-                state.note = element('p', 'Uses saved settings, active legacy overrides, or definition defaults. Changes take effect only after Save Publication Properties.', container);
+                state.note = element('p', '', container);
+                state.note.setAttribute('role', 'status');
                 const button = element('button', `Configure ${result.definition.title}…`, container);
                 button.type = 'button';
                 button.className = 'dialog-button';

@@ -20,47 +20,52 @@ $dir = sys_get_temp_dir() . '/special-publication-' . bin2hex(random_bytes(8));
 mkdir($dir);
 $entry = 'Test Cover.md';
 $yaml = 'Test_Cover_YAML.yaml';
+$originalYaml = 'title: Original';
+$newYaml = 'title: New';
 $settings = ['enabled' => true, 'label' => 'Binder Art', 'description' => 'Cover and spine inserts.'];
 try {
     file_put_contents("$dir/$entry", '');
-    file_put_contents("$dir/$yaml", 'original YAML');
+    file_put_contents("$dir/$yaml", $originalYaml);
     chmod("$dir/$yaml", 0644);
-    $saved = savePublicationPropertiesWithSpecial($dir, $entry, $yaml, 'new YAML', $settings);
+    $saved = savePublicationPropertiesWithSpecial($dir, $entry, $yaml, $newYaml, $settings);
     check($saved['type'] === 'companion', 'Special maps to Companion');
     check($saved['label'] === 'Test Cover', 'Special label does not overwrite publication label');
     check($saved['special_label'] === 'Binder Art', 'Label persists');
     check($saved['special_description'] === $settings['description'], 'Description persists');
-    check(file_get_contents("$dir/$yaml") === 'new YAML', 'YAML saves with settings');
+    check(file_get_contents("$dir/$yaml") === $newYaml, 'YAML saves with settings');
     check((fileperms("$dir/$yaml") & 0777) === 0644, 'YAML permissions preserved');
     $manifest = requirePackagedPublicationsManifest($dir);
     check($manifest['publications'][0]['special_label'] === 'Binder Art', 'Packaged manifest retains label');
+    file_put_contents("$dir/$yaml", 'new YAML');
+    rejected(fn() => requirePackagedPublicationsManifest($dir), 'Scalar YAML cannot serve as publication metadata');
+    file_put_contents("$dir/$yaml", $newYaml);
     $manifest['publications'][] = [
         'id' => 'guide', 'label' => 'Guide', 'entry_file' => 'Guide.md',
         'yaml_file' => 'Guide_YAML.yaml', 'type' => 'internal', 'custom_field' => 'keep'
     ];
     file_put_contents("$dir/Guide.md", '');
-    file_put_contents("$dir/Guide_YAML.yaml", 'internal YAML');
+    file_put_contents("$dir/Guide_YAML.yaml", 'title: Internal');
     savePublicationsManifest($dir, $manifest);
     foreach ([
         ['enabled' => 'true', 'label' => 'One', 'description' => 'Description']
     ] as $invalid) {
-        rejected(fn() => savePublicationPropertiesWithSpecial($dir, $entry, $yaml, 'BAD YAML', $invalid), 'Invalid settings accepted');
-        check(file_get_contents("$dir/$yaml") === 'new YAML', 'Invalid save leaves YAML intact');
+        rejected(fn() => savePublicationPropertiesWithSpecial($dir, $entry, $yaml, 'title: Bad', $invalid), 'Invalid settings accepted');
+        check(file_get_contents("$dir/$yaml") === $newYaml, 'Invalid save leaves YAML intact');
         check(loadPublicationsManifest($dir) === $manifest, 'Invalid save leaves manifest intact');
     }
     foreach ([['', ''], ['Label', ''], ['', 'Description'], ['One two three four five', 'Description']] as [$label, $description]) {
-        $saved = savePublicationPropertiesWithSpecial($dir, $entry, $yaml, 'optional YAML',
+        $saved = savePublicationPropertiesWithSpecial($dir, $entry, $yaml, 'title: Optional',
             ['enabled' => true, 'label' => $label, 'description' => $description]);
         check($saved['type'] === 'companion' && $saved['special_label'] === $label
             && $saved['special_description'] === $description, 'Optional Special text persists without changing classification');
     }
     $off = $settings;
     $off['enabled'] = false;
-    $saved = savePublicationPropertiesWithSpecial($dir, $entry, $yaml, 'ordinary YAML', $off);
+    $saved = savePublicationPropertiesWithSpecial($dir, $entry, $yaml, 'title: Ordinary', $off);
     check($saved['type'] === 'publication' && $saved['special_label'] === 'Binder Art', 'Unchecking restores Publication and retains text');
     check(loadPublicationsManifest($dir)['publications'][1] === $manifest['publications'][1], 'Other variants preserved');
     rejected(fn() => savePublicationPropertiesWithSpecial($dir, 'Guide.md', 'Guide_YAML.yaml', 'BAD', $settings), 'Internal cannot become Special');
-    $saved = savePublicationPropertiesWithSpecial($dir, 'Guide.md', 'Guide_YAML.yaml', 'updated internal', $off);
+    $saved = savePublicationPropertiesWithSpecial($dir, 'Guide.md', 'Guide_YAML.yaml', 'title: Updated internal', $off);
     check($saved['type'] === 'internal' && $saved['custom_field'] === 'keep', 'Internal stays internal');
     rejected(fn() => savePublicationPropertiesWithSpecial($dir, $entry, 'Wrong_YAML.yaml', 'BAD', $settings), 'YAML mapping must match');
     rejected(fn() => savePublicationPropertiesWithSpecial($dir, '../Test Cover.md', $yaml, 'BAD', $settings), 'Entry path rejected');

@@ -77,7 +77,7 @@ available to dialog preview, Test & Debug, and publishing.
 
 ## Phase 3 — Handbook settings dialog
 
-Show **Template-Specific Settings** only when a definition exists. Provide
+Show **Template-Special Settings** in author mode. Provide
 **Configure Financial Examples…**, a summary, and **Restore Defaults**.
 No generic enable checkbox; legacy disabled overrides resolve to existing defaults.
 

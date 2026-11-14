@@ -1,5 +1,5 @@
 ---
-title: Redwood Acres Directors Handbook
+title: Redwood Acres Director’s Handbook
 subtitle: An orientation and guide for operating Redwood Acres
 author: George Markle
 author_id: '1'
@@ -136,19 +136,19 @@ available_formats:
 cover:
   template: cover-example-1.svg
   template_source: author
+  export_format: jpeg-high
+  export_quality: 0.9
+  author_omit_byline_permission: true
+  photo_path: docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/meadow.jpg
+  photo_id: photo-1
+  byline: George Markle, Author, HOA Directors Survival Kit
+  photo_href: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/meadow.jpg
+  photo_local_path: docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/meadow.jpg
   output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.png
   output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.jpg
   output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.pdf
-  export_format: jpeg-high
-  export_quality: 0.9
   output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.svg
-  author_omit_byline_permission: true
-  photo_path: templates/Directors_Handbook/images-md/Z
-  photo_id: photo-1
   output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.jpg
-  byline: George Markle, Author, HOA Directors Survival Kit
-  photo_href: https://proaccess:8890/docs_factory/utilities/file_functions.php?action=getFile&assn_ID=1&path=templates/Directors_Handbook/images-md/Z&hoa_mode=author&hoa_context=1&hoa_account=1&hoa_assn=940437866123REDWOO
-  photo_local_path: templates/Directors_Handbook/images-md/Z
 cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.svg
 allow_ai_enhancement: true
 template_settings:
@@ -156,8 +156,8 @@ template_settings:
   definition: template-settings.json
   definition_id: handbook_financial_examples
   values:
-    operating_pct: 67
-    reserves_pct: 33
+    operating_pct: 65
+    reserves_pct: 35
     reserve_base_pct: 33
     electricity: 6
     water: 10
@@ -263,7 +263,7 @@ template_settings:
 ___
 \newpage
 
-### This is a customized draft of Redwood Acres Directors Handbook
+### This is a customized draft of Redwood Acres Director’s Handbook
 
 Because each community is unique, it is impossible to anticipate every highly specific requirement when developing an intelligent automated document generation system. Although information provided about Redwood Acres enabled substantial customization during the generation process, this material should not be regarded as complete or final. Rather, this is a ***starter*** draft—ready for your volunteer association members to review and then further refine for your association. Your Board may wish to designate an editor to make such changes.
 
@@ -409,13 +409,12 @@ So before voting on significant matters, we must consider the issue caredfully, 
 
 A fiduciary also owes a duty of *due diligence*. That means we cannot run the Association's business as casually as we might run our own personal affairs. We exercise the care a reasonable person would when protecting someone else's interests, and we apply the generally accepted standards and practices of prudent business management.
 
+![](images-md/due-diligence.jpg){width=70% position=float-right cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain adjust_frame_ht=-1}
 Before we act, we gather the facts. Corporations Code section 7231 requires each director to act in good faith, in a manner the director believes best for the corporation, and with the care an ordinarily prudent person would use in similar circumstances — including reasonable inquiry when circumstances indicate the need.
 
 That sections allows directors to satisfy the requirement for reasonable inquiry by relying on information, opinions, reports, or statements from officers, employees, board committees, or professionals such as legal counsel, accountants, engineers, and reserve specialists, when the matter is within that person's competence and the director reasonably believes the source reliable. That protection disappears if a director knows something making the reliance unwarranted.
 
 Practical steps for our board: define the question, obtain a written proposal, bid, or professional opinion, ask follow-up questions about assumptions and alternatives, and record in the minutes what we reviewed and why we relied on it. Under *Lamden*, courts defer to reasoned board decisions, not guesses.
-
-![](images-md/due-diligence.jpg){width=90% position=center cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain adjust_frame_ht=-2}
 
 #### We must abide by our governing documents and applicable law
 
@@ -467,7 +466,7 @@ A director who performs these duties in that manner has no liability for any all
 
 These protections don't shield undisclosed conflicts, decisions without reasonable inquiry, bad faith, or knowing violations of the Davis-Stirling Act, the Corporations Code, or our governing documents. Investigate first, document our inquiry and reasoning, disclose conflicts, and act in the community's best interests.
 
-## The social environment
+## The social environment{keep_with_next=8}
 
 ### The mini-government dilemma
 
@@ -1510,13 +1509,13 @@ Example Monthly Income Statement for Redwood Acres{style align=center size=1.2em
 
 | Acct # | Income Statement Line | Monthly Actual | YTD Actual (6 mos) | Annual Budget |
 | ---: | ---- | ---: | ---: | ---: |
-| 4000 | Assessment income | 18,333 | 110,000 | 212,300 |
+| 4000 | Assessment income | 18,333 | 110,000 | 207,900 |
 | 4900 | Other income (interest, late fees, etc.) | 108 | 649 | 1,298 |
-|  | **Total income** | **18,442** | **110,649** | **213,598** |
-| 5000-7999 | Operating expenses | (12,283) | (73,700) | (147,400) |
-|  | **Net operating surplus (deficit)** | **6,158** | **36,949** | **66,198** |
+|  | **Total income** | **18,442** | **110,649** | **209,198** |
+| 5000-7999 | Operating expenses | (11,917) | (71,500) | (143,000) |
+|  | **Net operating surplus (deficit)** | **6,525** | **39,149** | **66,198** |
 | 9000 | Reserve transfer | (5,408) | (32,450) | (64,900) |
-|  | **Net after reserve transfer** | **750** | **4,499** | **1,298** |
+|  | **Net after reserve transfer** | **1,117** | **6,699** | **1,298** |
 
 <br>
 
@@ -1551,20 +1550,20 @@ Example Balance Sheet Snapshot for Redwood Acres{style align=center size=1.2em w
 | Acct # | Balance Sheet Line | Amount |
 | ---: | ---- | ---: |
 |  | **Assets** |  |
-| 1010 | Operating cash | 18,425 |
+| 1010 | Operating cash | 17,875 |
 | 1110 | Reserve cash | 142,780 |
 | 1200 | Accounts receivable | 1,467 |
 | 1300 | Prepaid expenses | 917 |
-|  | **Total assets** | **163,588** |
+|  | **Total assets** | **163,038** |
 |  | **Liabilities** |  |
-| 2100 | Accounts payable | 1,474 |
+| 2100 | Accounts payable | 1,430 |
 | 2300 | Prepaid assessments | 3,300 |
-|  | **Total liabilities** | **4,774** |
+|  | **Total liabilities** | **4,730** |
 |  | **Equity / Fund balances** |  |
-| 3100 | Operating fund balance | 16,034 |
+| 3100 | Operating fund balance | 15,528 |
 | 3200 | Reserve fund balance | 142,780 |
-|  | **Total equity / fund balances** | **158,814** |
-|  | **Liabilities + equity** | **163,588** |
+|  | **Total equity / fund balances** | **158,308** |
+|  | **Liabilities + equity** | **163,038** |
 
 <br>
 
@@ -2276,6 +2275,7 @@ California Civil Code 5115 requires that — for an association that conducts el
 
 ### Annual Meeting and ballot announcement mailer{#elections_mailer_illus}
 
+![Annual Meeting and ballot announcement mailer](images-md/Election materials.jpg){#elections_packet width=60% position=float-right cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain close_frame=true}
 Our Annual Meeting and ballot announcement mailer should include
 
 * Envelope for mailing the materials to members.
@@ -2288,9 +2288,6 @@ Our Annual Meeting and ballot announcement mailer should include
   + It must not contain any marks that would enable the voter to be identified.
   + A separate [ballot envelope](#elections_mailer_illus) must be included for the voter to enclose and seal the ballot. Such envelope must not contain any information that would allow identification of the voter.
   + A [return envelope](#elections_mailer_illus) must be provided for mailing the sealed ballot envelope back to the designated Election Inspector(s).
-
-![Annual Meeting and ballot announcement mailer](images-md/Election materials.jpg){#elections_packet width=75% cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain}
-
 ___
 \newpage
 
@@ -2300,7 +2297,7 @@ ___
 
 **Redwood Acres Homeowners Association**{style align=center size=1.2em}
 
-c/o Community Management Services, 505 Sixth St.; Springfield, California 95008\
+c/o Community Management Services, 505 Sixth St.; Springfield, California 95008{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
 
 <br>
 

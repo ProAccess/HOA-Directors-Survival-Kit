@@ -76,6 +76,7 @@ Debug log.txt
 Debug*.txt
 .vscode/
 _notes/
+*.bkp
 
 # All .DS_Store files recursively
 **/.DS_Store

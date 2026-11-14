@@ -11186,7 +11186,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                            title="A Special template serves a purpose other than a normal article, manual, or guide, such as a graphic, binder cover, chart, or cheat-sheet. Enter a 1-3 word label and a brief description to appear above it in the publications catalog.">
                         <input type="checkbox" id="modal_specialTemplate" aria-controls="modal_specialPanel" aria-expanded="false"
                                onchange="document.getElementById('modal_specialPanel').hidden = !this.checked; this.setAttribute('aria-expanded', String(this.checked));">
-                        Special
+                        Special type
                     </label>
                     ` : ''}
                     </div>
