@@ -344,12 +344,11 @@ class TemplateExpressionHandler
         // Returns empty string if valid, error message if invalid
         $this->expressionLanguage->register(
             'requireFieldLength',
-            function ($value, $minLength, $errorMessage) {
-                return sprintf('requireFieldLength(%s, %s, %s)', $value, $minLength, $errorMessage);
+            function ($value, $minLength, $errorMessage = '"This field is required."') {
+                return sprintf('\\HOAKit\\TemplateExpressionHandler::requireFieldLength(%s, %s, %s)', $value, $minLength, $errorMessage);
             },
             function ($arguments, $value, $minLength, $errorMessage = "This field is required.") {
-                $strValue = (string)$value;
-                return strlen($strValue) >= $minLength ? '' : $errorMessage;
+                return self::requireFieldLength($value, $minLength, $errorMessage);
             }
         );
         $this->availableFunctions[] = 'requireFieldLength';
@@ -1218,10 +1217,29 @@ class TemplateExpressionHandler
         }
         $whitespace = '[\x{0009}-\x{000D}\x{0020}\x{00A0}\x{1680}\x{2000}-\x{200A}\x{2028}\x{2029}\x{202F}\x{205F}\x{3000}\x{FEFF}]';
         $text = preg_replace("/^$whitespace+|$whitespace+$/u", '', (string) $value);
-        if ($text === null || ($count = preg_match_all('/./us', $text)) === false) {
+        if ($text === null) {
             throw new \InvalidArgumentException('textCharacterCount requires valid UTF-8 text.');
         }
+        return self::countUnicodeCodePoints($text);
+    }
+
+    private static function countUnicodeCodePoints(string $text): int
+    {
+        $count = preg_match_all('/./us', $text);
+        if ($count === false) {
+            throw new \InvalidArgumentException('Character counting requires valid UTF-8 text.');
+        }
         return $count;
+    }
+
+    public static function requireFieldLength($value, $minLength, $errorMessage = "This field is required.")
+    {
+        if ($value !== null && !is_scalar($value)) {
+            throw new \InvalidArgumentException('requireFieldLength requires a scalar value.');
+        }
+        $text = $value === true ? 'true' :
+            ($value === null || $value === false || $value === 0 || $value === 0.0 ? '' : (string)$value);
+        return self::countUnicodeCodePoints($text) >= $minLength ? '' : $errorMessage;
     }
 
     /**

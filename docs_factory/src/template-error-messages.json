@@ -122,6 +122,20 @@
     }
   },
   "error_patterns": {
+    "character_count_invalid_text": {
+      "pattern": "Character counting requires valid UTF-8 text",
+      "message": "The value contains invalid text. Correct or replace the affected characters before validating.",
+      "category": "general",
+      "severity": "error",
+      "type": "evaluation_error"
+    },
+    "require_field_length_value": {
+      "pattern": "requireFieldLength requires a scalar value",
+      "message": "requireFieldLength needs a text, numeric, boolean, or empty value, not a list or object.",
+      "category": "general",
+      "severity": "error",
+      "type": "evaluation_error"
+    },
     "text_character_count_value": {
       "pattern": "textCharacterCount requires",
       "message": "textCharacterCount needs a valid text, numeric, boolean, or empty value, not a list or object.",

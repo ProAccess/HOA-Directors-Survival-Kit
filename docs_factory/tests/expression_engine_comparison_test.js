@@ -24,7 +24,7 @@ function load(start, end) {
 load('        function makeQuoteTolerant(', '        // Helper function to call Symfony processor');
 load('        function evaluateWithJavaScript(', '        // Helper function to get profile data for expression evaluation');
 load('        function valueExists(', '        function valueOf(');
-load('        function lengthOf(', '        function requireFieldLength(');
+load('        function lengthOf(', '        function requireFieldMin(');
 load('        function hasText(', '        function insertFile(');
 load('        function evalExpressionsSync(', '        async function resolveExpressions(');
 load('        async function evaluateExpression(', '        // Translate JavaScript error messages');
@@ -125,6 +125,16 @@ const cases = [
     {name: 'single checkbox unchecked', expression: 'ifThen(incorporated, "yes", "no")', values: {incorporated: false}, expected: 'no'},
     {name: 'required length valid', expression: 'requireFieldLength(value, 3)', values: {value: 'abcd'}, expected: ''},
     {name: 'required length invalid', expression: 'requireFieldLength(value, 3)', values: {value: 'a'}, expected: 'This field is required.'},
+    {name: 'required length accent short', expression: 'requireFieldLength(value, 2, "short")', values: {value: 'é'}, expected: 'short'},
+    {name: 'required length emoji short', expression: 'requireFieldLength(value, 2, "short")', values: {value: '😀'}, expected: 'short'},
+    {name: 'required length two characters', expression: 'requireFieldLength(value, 2, "short")', values: {value: 'é😀'}, expected: ''},
+    {name: 'required length decomposed', expression: 'requireFieldLength(value, 2, "short")', values: {value: 'e\u0301'}, expected: ''},
+    {name: 'required length spaces', expression: 'requireFieldLength(value, 2, "short")', values: {value: '  '}, expected: ''},
+    {name: 'required length null', expression: 'requireFieldLength(value, 1, "short")', values: {value: null}, expected: 'short'},
+    {name: 'required length zero number', expression: 'requireFieldLength(value, 1, "short")', values: {value: 0}, expected: 'short'},
+    {name: 'required length zero text', expression: 'requireFieldLength(value, 1, "short")', values: {value: '0'}, expected: ''},
+    {name: 'required length true', expression: 'requireFieldLength(value, 4, "short")', values: {value: true}, expected: ''},
+    {name: 'required length object', expression: 'requireFieldLength(value, 2, "short")', values: {value: {name: 'Jane'}}, error: true},
     {name: 'required minimum valid', expression: 'requireFieldMin(value, 3)', values: {value: '4'}, expected: ''},
     {name: 'required range invalid', expression: 'requireFieldRange(value, 2, 4)', values: {value: '5'}, expected: 'Value is out of range.'},
 ];
@@ -202,6 +212,9 @@ const matched = new Set(['empty text', 'zero text', 'zero number', 'false', 'fal
     'case-insensitive search', 'Unicode search',
     'digit count phone', 'digit count punctuation', 'digit count zeroes', 'digit count null', 'digit count true', 'digit count false', 'digit count invalid object',
     'character count accented', 'character count emoji', 'character count whitespace', 'character count invalid object',
+    'required length valid', 'required length invalid', 'required length accent short', 'required length emoji short',
+    'required length two characters', 'required length decomposed', 'required length spaces', 'required length null',
+    'required length zero number', 'required length zero text', 'required length true', 'required length object',
     'conditional true', 'conditional zero text', 'conditional numeric zero text', 'conditional untyped zero text', 'conditional literal zero text', 'conditional null',
     'conditional empty array', 'conditional populated array', 'conditional nonempty text',
     'chained conditional zero', 'chained conditional fallback', 'chained conditional no fallback', 'nested conditionals',
@@ -243,6 +256,8 @@ for (const [index, test] of cases.entries()) {
     }
 }
 context.fields = {amount: {type: 'number'}};
+assert.throws(() => context.evaluateWithJavaScript('requireFieldLength(value, 1, "short")', {value: '\ud800'}),
+    /valid Unicode text/, 'Unpaired surrogates must not be counted as valid characters.');
 const originalValues = {amount: ' $1,200.50% '};
 assert.equal(context.evaluateWithJavaScript('amount + 1', originalValues), 1201.5);
 assert.equal(originalValues.amount, ' $1,200.50% ', 'Evaluation must not mutate the input snapshot.');

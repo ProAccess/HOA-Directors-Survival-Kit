@@ -22,7 +22,7 @@ function load(start, end) {
 load('        function makeQuoteTolerant(', '        // Helper function to call Symfony processor');
 load('        function evaluateWithJavaScript(', '        // Helper function to get profile data for expression evaluation');
 load('        function valueExists(', '        function valueOf(');
-load('        function lengthOf(', '        function requireFieldLength(');
+load('        function lengthOf(', '        function requireFieldMin(');
 load('        function hasText(', '        function insertFile(');
 load('        function evalExpressionsSync(', '        async function resolveExpressions(');
 
@@ -192,6 +192,8 @@ for (const [index, test] of cases.entries()) {
 for (const item of failures) {
     assert.fail(`${item.test.check.name} (${item.test.scenario}): valid profile expression failed evaluation`);
 }
+assert.deepEqual(differences.filter(item => item.test.check.name !== 'synthetic'), [],
+    'All tested current profile checks must agree across both evaluators.');
 const findOutcome = (name, scenario) => {
     const matches = [...outcomes.entries()].filter(([key]) => key.startsWith(`${name}:${scenario}:`));
     assert.equal(matches.length, 1, `Expected one ${name} / ${scenario} outcome`);
@@ -263,9 +265,16 @@ for (const expression of [
         assert.equal(result.php.result, phpResult);
     }
 }
-const unicode = findOutcome('name_first', 'unicode');
-assert.notEqual(unicode.js.result, '');
-assert.equal(unicode.php.result, '');
+for (const scenario of ['unicode', 'emoji']) {
+    const result = findOutcome('name_first', scenario);
+    assert.notEqual(result.js.result, '', `One ${scenario} character must not satisfy a two-character minimum.`);
+    assert.equal(result.php.result, result.js.result, `Both engines must agree for ${scenario}.`);
+}
+for (const [scenario, expected] of [['synthetic "é"', 'Invalid'], ['synthetic "😀"', 'Invalid'], ['synthetic "AB"', '']]) {
+    const result = outcomes.get(`synthetic:${scenario}:requireFieldLength(num_directors, 2, "Invalid")`);
+    assert.equal(result.js.result, expected);
+    assert.equal(result.php.result, expected);
+}
 
 context.fields = Object.fromEntries(Object.entries(base).map(([name, value]) => [name, {type: types[name], value}]));
 for (const expression of ['{missing_validation_xyz}', '{1 +}', '{ifThen(true, null, "")}', '{unfinished']) {

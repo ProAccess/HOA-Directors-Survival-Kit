@@ -454,11 +454,12 @@ Findings and migration blockers:
   an explicit validation-function list; it does not establish a validation
   endpoint or change live profile validation. Any migration must use and test
   this policy at the validation boundary, including unknown values and errors.
-- JavaScript's `requireFieldLength` counts UTF-16 code units; the Symfony helper
-  uses UTF-8 bytes. Consequently Symfony can accept a one-character accented
-  value or an emoji that the current JavaScript minimum-length check rejects.
-  Choose and test the desired length semantics before changing live validation;
-  neither byte nor UTF-16 length is necessarily a count of visible characters.
+- `requireFieldLength` counts Unicode code points in both evaluators, including
+  surrounding whitespace as before. This intentionally changes live JavaScript
+  validation for supplementary characters: one emoji no longer satisfies a
+  two-character minimum. Code points are not necessarily visible characters:
+  a decomposed accent or a multi-code-point emoji can count as more than one.
+  The separate `lengthOf` helper retains its existing byte-count semantics.
 - Synthetic zero-minimum checks expose a safety difference: Symfony's numeric
   validation helpers treat blank and nonnumeric input as zero, while the
   JavaScript helpers reject them; JavaScript also rejects numeric zero but

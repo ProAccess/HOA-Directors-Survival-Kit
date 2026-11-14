@@ -8266,11 +8266,6 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 }
                 
                 // Validation functions for form errCheck
-                function requireFieldLength(fieldValue, minsize, emsg = "This field is required.") {
-                    const value = fieldValue || "";
-                    return String(value).length >= minsize ? "" : emsg;
-                }
-                
                 function requireFieldMin(fieldValue, minval, emsg = "This value must be at least " + minval + ".") {
                     const value = fieldValue || "";
                     const numValue = Number(value);
@@ -11850,7 +11845,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             ['{requireOnce("filename")}', 'Includes the contents of a file only once per evaluation. If already included, skips silently. Shows ERROR if file not found. Best for critical dependencies. E.g., requireOnce("essential_values.md")'],
             ['{adaptiveTopic("topic/subtopic")}', 'Inserts a legal Adaptive Topic resolved by topic/subtopic. Single parameter only. E.g., {adaptiveTopic("disclosures/annual_disclosure")}.'],
             ['{let("variable_name", value)}', 'Creates a runtime variable for use in subsequent expressions. Returns empty string (no inline output). E.g., {let("total_dues_income", num_homes * dues_monthly * 12)} creates variable for use as {total_dues_income}.'],
-            ['{requireFieldLength(fieldname, minimum_length, "error message")}', 'Validation function that returns an error message if the field value is shorter than the minimum length. Returns empty string if valid. Used in errCheck field. Pass the field value directly (no quotes). E.g., {requireFieldLength(city, 2, "Please enter the city name.")}'],
+            ['{requireFieldLength(fieldname, minimum_length, "error message")}', 'Validation function that counts Unicode code points, including whitespace, and returns an error message if the field value is shorter than the minimum. Returns empty string if valid. Pass the field value directly (no quotes). E.g., {requireFieldLength(city, 2, "Please enter the city name.")}'],
             ['{requireFieldMin(fieldname, minimum_value, "error message")}', 'Validation function that returns an error message if the numeric field value is below the minimum. Returns empty string if valid. Used in errCheck field. Pass the field value directly (no quotes). E.g., {requireFieldMin(num_directors, 3, "A minimum of 3 directors is required.")}'],
             ['{requireFieldRange(fieldname, min_value, max_value, "error message")}', 'Validation function that returns an error message if the numeric field value is outside the range. Returns empty string if valid. Used in errCheck field. Pass the field value directly (no quotes). E.g., {requireFieldRange(num_homes, 2, 10000, "Not within required range.")}'],
             ['{commafy(number)}', 'Formats a number with thousand separators. E.g., {commafy(1170000)} displays as "1,170,000". Useful for financial values.'],
@@ -12145,17 +12140,11 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             return new TextEncoder().encode(text).length;
         }
 
-        function requireFieldLength(fieldValue, minsize, emsg) { // Check if field value is at least this long
-            if (emsg === undefined) {
-                emsg = "This field is required.";
+        function requireFieldLength(fieldValue, minsize, emsg = "This field is required.") {
+            if (fieldValue !== null && !['string', 'number', 'boolean'].includes(typeof fieldValue)) {
+                throw new TypeError('requireFieldLength requires a scalar value.');
             }
-            // Field value is passed directly (not field name)
-            const value = fieldValue || "";
-            if (value.length >= minsize) { // If value exists and is of minimum size
-                return ""; // Return no error message
-            } else {
-                return emsg; // Return error message
-            }
+            return countUnicodeCodePoints(String(fieldValue || "")) >= minsize ? "" : emsg;
         }
 
         function requireFieldMin(fieldValue, minval, emsg) { // Check if numeric field value is at least this value
@@ -12213,12 +12202,23 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             return (text.match(/[0-9]/g) || []).length;
         }
 
+        function countUnicodeCodePoints(text) {
+            const characters = Array.from(text);
+            if (characters.some(character => {
+                const code = character.codePointAt(0);
+                return code >= 0xD800 && code <= 0xDFFF;
+            })) {
+                throw new TypeError('Character counting requires valid Unicode text.');
+            }
+            return characters.length;
+        }
+
         function textCharacterCount(value) {
             if (value !== null && !['string', 'number', 'boolean'].includes(typeof value)) {
                 throw new TypeError('textCharacterCount requires a scalar value.');
             }
             const text = value == null || value === false ? '' : value === true ? '1' : String(value);
-            return Array.from(text.trim()).length;
+            return countUnicodeCodePoints(text.trim());
         }
 
         function insertFile(file) { // Insert template file into document
