@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const loadExpressionValues = require('./profile_expression_values_fixture');
 
 const source = fs.readFileSync(path.join(__dirname, '../../pages/profiler_form.php'), 'utf8');
 function load(context, start, end) {
@@ -20,6 +21,7 @@ const context = vm.createContext({
     fields, window: {fields, hoaEdOrgCapture: {applyToFields() {}}},
     console: {log() {}, warn() {}}, Logger: {debug() {}, truncate: value => value},
 });
+loadExpressionValues(context);
 load(context, '        function expressionFieldValue(', '        // Helper function to call Symfony processor');
 load(context, '        function makeQuoteTolerant(', '        function expressionFieldValue(');
 load(context, '        function evaluateWithJavaScript(', '        // Helper function to get profile data for expression evaluation');

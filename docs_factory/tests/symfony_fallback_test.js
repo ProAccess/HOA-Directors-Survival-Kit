@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const loadExpressionValues = require('./profile_expression_values_fixture');
 
 const source = fs.readFileSync(path.join(__dirname, '../../pages/profiler_form.php'), 'utf8');
 const start = source.indexOf('        async function evaluateExpression(');
@@ -30,6 +31,7 @@ const context = vm.createContext({
         return Promise.resolve();
     },
 });
+loadExpressionValues(context);
 vm.runInContext(source.slice(start, end), context);
 vm.runInContext(source.slice(source.indexOf('        function expressionFieldValue('),
     source.indexOf('        // Helper function to call Symfony processor')), context);

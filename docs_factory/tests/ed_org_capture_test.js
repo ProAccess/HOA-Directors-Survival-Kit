@@ -2,6 +2,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const loadExpressionValues = require('./profile_expression_values_fixture');
+const loadProfileInput = require('./profile_input_component_fixture');
 const { execFileSync } = require('node:child_process');
 
 const root = path.resolve(__dirname, '../..');
@@ -210,10 +212,8 @@ test('edits matching the registry, unrelated fields, or unlinked profiles change
 
 test('profile form change handler routes edits through the unlink helper', () => {
     const page = fs.readFileSync(path.join(root, 'pages/profiler_form.php'), 'utf8');
-    const start = page.indexOf('reformatInput() {');
-    const end = page.indexOf('async validate(silent)', start);
-    assert.ok(start >= 0 && end > start);
-    assert.match(page.slice(start, end), /this\.\$root\.handleProfileFieldEdit\(this\.fldname\)/);
+    const component = loadProfileInput(vm.createContext({window: {}}));
+    assert.match(component.methods.reformatInput.toString(), /this\.\$root\.handleProfileFieldEdit\(this\.fldname\)/);
     assert.match(page, /hoaEdOrgCapture\?\.handleFieldEdit\(fields, fieldName\)/);
 });
 
@@ -298,6 +298,7 @@ test('organization values reach the existing template evaluation data and Symfon
     const end = page.indexOf('function expressionBatchKey(', start);
     for (const id of ['cai', 'echo']) {
         const { api, context } = setup('?edu_id=' + id);
+        loadExpressionValues(context);
         const fields = {};
         api.applyToFields(fields);
         context.window.fields = fields;

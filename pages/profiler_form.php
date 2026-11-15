@@ -83,6 +83,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
     <script src="/js/profile-disable-rules.js?v=<?php echo filemtime(__DIR__ . '/../js/profile-disable-rules.js'); ?>"></script>
     <script src="/js/profile-smart-select.js?v=<?php echo filemtime(__DIR__ . '/../js/profile-smart-select.js'); ?>"></script>
     <script src="/js/profile-form-initializer.js?v=<?php echo filemtime(__DIR__ . '/../js/profile-form-initializer.js'); ?>"></script>
+    <script src="/js/profile-expression-values.js?v=<?php echo filemtime(__DIR__ . '/../js/profile-expression-values.js'); ?>"></script>
     <script src="/js/profile-help.js?v=<?php echo filemtime(__DIR__ . '/../js/profile-help.js'); ?>"></script>
     <script src="/js/profile-validation.js?v=<?php echo filemtime(__DIR__ . '/../js/profile-validation.js'); ?>"></script>
     <script src="/js/bootstrap-vue.min.js"></script>
@@ -6645,14 +6646,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         }
 
         function expressionFieldValue(field) {
-            if (!field || typeof field !== 'object') return field;
-            if (field && (field.type === 'checkbox' || field.type === 'checkbox_h') &&
-                field.options && typeof field.options === 'object' && !Array.isArray(field.options)) {
-                const options = Object.keys(field.options);
-                if (options.length === 1) return field.options[options[0]] === true;
-                return {...field.options};
-            }
-            return 'value' in field ? field.value : field;
+            return window.HOAProfileExpressionValues.fieldValue(field);
         }
 
         // Helper function to call Symfony processor

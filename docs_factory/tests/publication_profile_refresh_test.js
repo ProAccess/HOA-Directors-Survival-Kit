@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const loadExpressionValues = require('./profile_expression_values_fixture');
 const root = path.join(__dirname, '../..');
 const generate = fs.readFileSync(path.join(root, 'pages/generate.php'), 'utf8');
 const profiler = fs.readFileSync(path.join(root, 'pages/profiler_form.php'), 'utf8');
@@ -34,6 +35,7 @@ const context = vm.createContext({
     }),
     window: { hoaEdOrgCapture: { applyToFields() {} } }
 });
+loadExpressionValues(context);
 vm.runInContext(section(generate, '    function loadPublications()', '    // Use existing isProfileComplete'), context);
 vm.runInContext(section(profiler, '        function expressionFieldValue(', '        // Helper function to call Symfony processor'), context);
 vm.runInContext(section(profiler, '        function assignFields(data)', '        //=============== Test Profile Management'), context);

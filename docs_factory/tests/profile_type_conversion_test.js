@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const loadExpressionValues = require('./profile_expression_values_fixture');
 
 const source = fs.readFileSync(path.join(__dirname, '../../pages/profiler_form.php'), 'utf8');
 const help = fs.readFileSync(path.join(__dirname, '../../js/profile-help.js'), 'utf8');
@@ -19,6 +20,7 @@ function fixture(type, options) {
         window: {fields, hoaEdOrgCapture: {applyToFields() {}}},
         console: {log() {}, warn() {}}
     });
+    loadExpressionValues(context);
     load(context, '        function expressionFieldValue(', '        // Helper function to call Symfony processor');
     load(context, '        function assignFields(data)', '        //=============== Test Profile Management');
     vm.runInContext(help, context);
