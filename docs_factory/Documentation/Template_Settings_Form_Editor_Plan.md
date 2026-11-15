@@ -661,10 +661,12 @@ They still render a portal under the document body, but remove it and cancel
 pending blur processing when the component is destroyed; refocusing cancels a
 pending blur as well. A preview must still account for body-level portal behavior.
 Row-level validation markers are scoped to their row component, not the document.
-Section status markers are likewise scoped to their section component.
+Section status markers are likewise scoped to their section component. Field
+and section marker IDs and their lookups use a root-supplied policy; the live
+root keeps existing IDs, while a preview must provide unique IDs.
 Section collapse targets use root-supplied IDs, retaining the existing live
 collapse IDs while allowing a preview to supply distinct ones. The section card
-no longer declares the same ID as its collapse panel. Other section and marker
+no longer declares the same ID as its collapse panel. Other section and wrapper
 IDs still need isolation review.
 Disable-rule target lookups and evaluation are routed through the form root.
 The live root retains JavaScript evaluation with the field component as its

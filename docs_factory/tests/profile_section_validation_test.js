@@ -23,8 +23,10 @@ const elements = createElements();
 const otherElements = createElements();
 const iconContext = vm.createContext({CSS: {escape: value => value}});
 vm.runInContext('var methods = {' + source.slice(iconStart, iconEnd) + '};', iconContext);
-const row = {section: {name: {}}, $el: {querySelector: selector => elements.get(selector.slice(1))}};
-const otherRow = {section: {name: {}}, $el: {querySelector: selector => otherElements.get(selector.slice(1))}};
+const markerId = (prefix, key) => prefix + key;
+const row = {section: {name: {}}, $root: {profileMarkerId: markerId}, $el: {querySelector: selector => elements.get(selector.slice(1))}};
+const otherRow = {section: {name: {}}, $root: {profileMarkerId: (prefix, key) => 'draft_' + markerId(prefix, key)},
+    $el: {querySelector: selector => otherElements.get(selector.slice('#draft_'.length))}};
 const maliciousMessage = '<img src=x onerror=alert(1)>';
 iconContext.methods.getIconError.call(row, ['name', 'okToError', maliciousMessage]);
 assert.equal(elements.get('errMsgID_name').textContent, maliciousMessage);
@@ -74,7 +76,7 @@ const markers = sectionMarkers();
 const otherMarkers = sectionMarkers();
 const section = {
     $el: {querySelector: selector => markers.get(selector.slice(1))},
-    $root: {$emit() {}, showProfileSectionVerified: context.proofMethods.showProfileSectionVerified},
+    $root: {$emit() {}, profileMarkerId: markerId, showProfileSectionVerified: context.proofMethods.showProfileSectionVerified},
     $refs: {theRow: [
         {$refs: {}},
         {$refs: {theInput: [{fldname: 'name', applyValidationResult: result => {calls.push(result); return ['', result.message];}}]}},
@@ -105,7 +107,7 @@ assert.deepEqual(calls, [validResults.name, validResults.name, validResults.name
 const localProofs = [];
 const separate = {...section, $refs: {theRow: [section.$refs.theRow[1]]},
     section: {section_descrip: 'Draft'}, lastSecState: '',
-    $root: {showProfileSectionVerified: value => localProofs.push(value)}};
+    $root: {profileMarkerId: markerId, showProfileSectionVerified: value => localProofs.push(value)}};
 assert.equal(context.methods.applySectionValidation.call(separate, validResults, false), 0);
 assert.equal(localProofs[0], separate.section);
 assert.equal(dialogs.length, 1, 'A separate root must not open the live proof dialog.');

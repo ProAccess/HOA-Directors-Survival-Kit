@@ -39,7 +39,7 @@ function fixture(parentValue, key, label, fill) {
         destination: {value: ''},
         dependent: {type: 'select_smart', depends_on: 'choice', value: 'stale', options: {_record_column: 0}}
     };
-    const markers = new Map(['icon_destination', 'errMsgID_destination'].map(id => [id, {
+    const markers = new Map(['draft_icon_destination', 'draft_errMsgID_destination'].map(id => [id, {
         classList: {removed: [], remove(name) {this.removed.push(name);}},
         textContent: 'error'
     }]));
@@ -48,6 +48,7 @@ function fixture(parentValue, key, label, fill) {
         component: {
             $root: {
                 fields,
+                profileMarkerId: (prefix, key) => 'draft_' + prefix + key,
                 $el: {querySelector: selector => markers.get(selector.slice(1)) || null},
                 buildProfileSmartSelectOptions(field, value) {
                     rebuilt.push([field, value, parentValue]);
@@ -81,9 +82,9 @@ async function run() {
     assert.equal(globalFields.destination.value, 'live');
     assert.equal(globalFields.dependent.value, 'live');
     for (const fixture of [first, second]) {
-        assert.deepEqual(fixture.markers.get('icon_destination').classList.removed, ['fld_err_icon_status']);
-        assert.deepEqual(fixture.markers.get('errMsgID_destination').classList.removed, ['errMsg_status']);
-        assert.equal(fixture.markers.get('errMsgID_destination').textContent, '');
+        assert.deepEqual(fixture.markers.get('draft_icon_destination').classList.removed, ['fld_err_icon_status']);
+        assert.deepEqual(fixture.markers.get('draft_errMsgID_destination').classList.removed, ['errMsg_status']);
+        assert.equal(fixture.markers.get('draft_errMsgID_destination').textContent, '');
     }
 
     const missingMarkers = fixture('us', 'A', 'First', 'first fill');

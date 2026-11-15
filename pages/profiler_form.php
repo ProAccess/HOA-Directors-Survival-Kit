@@ -3502,8 +3502,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             okToError = (iconError === "okToError" ? true : false);
                             errorToOk = (iconError === "errorToOk" ? true : false);
                             let useAnim = (iconError === "errorToOk" || iconError === "okToError" ? true : false);
-                            let err_element = this.$el.querySelector("#" + CSS.escape("sec_err_icon_" + this.section_key));
-                            let ok_element = this.$el.querySelector("#" + CSS.escape("sec_ok_icon_" + this.section_key));
+                            let err_element = this.$el.querySelector("#" + CSS.escape(this.$root.profileMarkerId("sec_err_icon_", this.section_key)));
+                            let ok_element = this.$el.querySelector("#" + CSS.escape(this.$root.profileMarkerId("sec_ok_icon_", this.section_key)));
                             if (useAnim && okToError) {
                                 err_element.classList.add("sec_err_icon_status"); // Show error icon
                                 ok_element.classList.remove("sec_ok_icon_status");
@@ -3511,7 +3511,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                                 err_element.classList.remove("sec_err_icon_status"); // Remove error icon
                                 ok_element.classList.add("sec_ok_icon_status");
                             }
-                            err_element = this.$el.querySelector("#" + CSS.escape("sec_err_msg_" + this.section_key));
+                            err_element = this.$el.querySelector("#" + CSS.escape(this.$root.profileMarkerId("sec_err_msg_", this.section_key)));
                             if (useAnim && okToError) {
                                 err_element.classList.add("sec_errMsg_status"); // Show error message
                             } else if (useAnim && errorToOk || this.newState === "ok") {
@@ -3524,11 +3524,11 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         },
 
                         removeSecStatus() {
-                            let ok_element = this.$el.querySelector("#" + CSS.escape("sec_ok_icon_" + this.section_key));
-                            let err_element = this.$el.querySelector("#" + CSS.escape("sec_err_icon_" + this.section_key));
+                            let ok_element = this.$el.querySelector("#" + CSS.escape(this.$root.profileMarkerId("sec_ok_icon_", this.section_key)));
+                            let err_element = this.$el.querySelector("#" + CSS.escape(this.$root.profileMarkerId("sec_err_icon_", this.section_key)));
                             ok_element.classList.remove("sec_ok_icon_status"); // Remove any error or ok icon
                             err_element.classList.remove("sec_err_icon_status");
-                            err_element = this.$el.querySelector("#" + CSS.escape("sec_err_msg_" + this.section_key));
+                            err_element = this.$el.querySelector("#" + CSS.escape(this.$root.profileMarkerId("sec_err_msg_", this.section_key)));
                             err_element.classList.remove("sec_errMsg_status"); // Remove any error message
                         },
 
@@ -3546,11 +3546,11 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                          <div v-if="section_key !== \'setup\'" :style="{float:\'right\', position: \'relative\', \'z-index\': \'2\', top: \'-4px\'}"><button class="btn_small" :style="{color: section_color}" @click.prevent.stop="validateSec(false)" v-b-tooltip="{delay: {show: 1000, hide: 100}}" title="Click to verify this section information has been correctly entered. Once ALL sections have been checked and verified, you may begin creating documents.">CHECK ENTRIES</button></div>  
 
                          <span v-if="section_key.substr(0, 3) === \'ar_\'">  
-                         <div :id="\'sec_err_icon_\' + this.section_key" class="sec_err_icon" style="float:right"><img src="/images/symbol_caution.svg" :style="{width: \'100%\'}"></div>  
+                         <div :id="$root.profileMarkerId(\'sec_err_icon_\', section_key)" class="sec_err_icon" style="float:right"><img src="/images/symbol_caution.svg" :style="{width: \'100%\'}"></div>
 
-                         <div :id="\'sec_ok_icon_\' + this.section_key" class="sec_ok_icon" style="float:right"><img src="/images/symbol_checkmark.svg" :style="{width: \'100%\'}"></div>  
+                         <div :id="$root.profileMarkerId(\'sec_ok_icon_\', section_key)" class="sec_ok_icon" style="float:right"><img src="/images/symbol_checkmark.svg" :style="{width: \'100%\'}"></div>
 
-                         <div :id="\'sec_err_msg_\' + this.section_key" class="sec_errMsg">{{this.secErrMsgToDisplay}}</div>  
+                         <div :id="$root.profileMarkerId(\'sec_err_msg_\', section_key)" class="sec_errMsg">{{this.secErrMsgToDisplay}}</div>
                          </span>  
                          </div>  
 
@@ -3655,13 +3655,13 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             let errorToOk = (iconError === "errorToOk" ? true : false);
                             let useAnim = (iconError === "errorToOk" || iconError === "okToError" ? true : false);
                             //err_status = ((useAnim && okToError) ? "fld_err_icon_status" : "");
-                            let element = this.$el.querySelector("#" + CSS.escape("icon_" + fldname));
+                            let element = this.$el.querySelector("#" + CSS.escape(this.$root.profileMarkerId("icon_", fldname)));
                             if (useAnim && okToError) {
                                 element.classList.add("fld_err_icon_status");
                             } else if (useAnim && errorToOk) {
                                 element.classList.remove("fld_err_icon_status");
                             }
-                            element = this.$el.querySelector("#" + CSS.escape("errMsgID_" + fldname));
+                            element = this.$el.querySelector("#" + CSS.escape(this.$root.profileMarkerId("errMsgID_", fldname)));
                             if (iconErrorArray[2].length > 0) {
                                 element.textContent = iconErrorArray[2];
                                 element.classList.add("errMsg_status");
@@ -3687,10 +3687,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
                         <div class="input_field relative" :style="{\'z-index\': \'1\'}"><input-item ref="theInput" @iconAnim="getIconError" @triggerValidateSec="$emit(\'triggerValidateSec\')" @triggerremoveSecStatus="$emit(\'triggerremoveSecStatus\')" :section=\'section\' :fldname=\'item.fldname\' :fld=\'item.fld\' :type=\'item.fld.type\' :section_color=\'section_color\' :fldLabel=\'item.fld.placeholder\'></input-item></div><div v-if="item.fld.errCheck && !item.fld.optional && item.fld.type != \'checkbox\' && item.fld.type != \'checkbox_h\' && item.fld.type != \'radio\'" class="required_astrsk">*</div>
 
-                        <div :id="\'icon_\' + item.fldname" v-if="item.fld.errCheck" class="fld_err_icon"><img src="/images/symbol_caution.svg" :style="{width: \'100%\', \'z-index\': \'0\', \'padding-bottom\': \'5px\'}"></div>  
+                        <div :id="$root.profileMarkerId(\'icon_\', item.fldname)" v-if="item.fld.errCheck" class="fld_err_icon"><img src="/images/symbol_caution.svg" :style="{width: \'100%\', \'z-index\': \'0\', \'padding-bottom\': \'5px\'}"></div>
                         </div>  
 
-                        <div :id="\'errMsgID_\'+ item.fldname" v-if="item.fld.errCheck" class="errMsg"></div>  
+                        <div :id="$root.profileMarkerId(\'errMsgID_\', item.fldname)" v-if="item.fld.errCheck" class="errMsg"></div>
 
                         </div></div></div></div>`
                 })
@@ -3956,8 +3956,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                                                     }
                                                 }
                                             }
-                                            const icon = this.$root.$el.querySelector("#" + CSS.escape("icon_" + dest));
-                                            const message = this.$root.$el.querySelector("#" + CSS.escape("errMsgID_" + dest));
+                                            const icon = this.$root.$el.querySelector("#" + CSS.escape(this.$root.profileMarkerId("icon_", dest)));
+                                            const message = this.$root.$el.querySelector("#" + CSS.escape(this.$root.profileMarkerId("errMsgID_", dest)));
                                             if (icon) icon.classList.remove("fld_err_icon_status");
                                             if (message) {
                                                 message.classList.remove("errMsg_status");
@@ -4446,6 +4446,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         },
                         profileSectionCollapseId(sectionKey) {
                             return 'accordion-' + sectionKey;
+                        },
+                        profileMarkerId(prefix, key) {
+                            return prefix + key;
                         },
                         showProfileSectionVerified(section) {
                             let proofText = evalExpressionsSync("", "Section '" + section.section_descrip + "' Proof text in the form configuration file 'formfields.json'", section.section_proof ?? "Warning: No proof text has been provided for this section.");
