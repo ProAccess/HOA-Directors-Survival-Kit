@@ -635,9 +635,13 @@ renderer: it does not evaluate expressions, dynamic options, or file controls.
 The complete draft JSON is available for inspection.
 Profile definition initialization is shared through `js/profile-form-initializer.js`
 and accepts an explicit definition, field map, section list and smart-select builder.
-It mutates the definition and maps passed to it, so a future preview must supply
-its own cloned definition and state. Vue components, expression/help services,
-validation and uploads still use live application state. Smart-select option
+The live initializer mutates the definition and maps passed to it. Its isolated
+entry point clones a JSON draft, creates a separate field map and section list,
+and uses only the restricted smart-select builder. A future preview must use
+that entry point, report initialization errors, and own its resulting state.
+The Forms Editor loads these helpers but does not yet mount a live-renderer
+preview. Expression/help services, validation and uploads still require separate
+preview policies. Smart-select option
 building is shared in `js/profile-smart-select.js`: the live form retains its
 legacy JavaScript label evaluation, while the isolated entry point permits only
 literal text, numeric literals, and indexed column references and rejects

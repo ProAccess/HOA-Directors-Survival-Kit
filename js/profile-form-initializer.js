@@ -64,5 +64,19 @@
         }
     }
 
-    root.HOAProfileFormInitializer = Object.freeze({initialize});
+    function initializeIsolated(definition) {
+        if (!definition || typeof definition !== 'object' || Array.isArray(definition)) {
+            throw new TypeError('An isolated profile definition must be an object.');
+        }
+        if (typeof root.HOAProfileSmartSelect?.buildIsolated !== 'function') {
+            throw new Error('The isolated smart-select builder is unavailable.');
+        }
+        const formsdata = JSON.parse(JSON.stringify(definition));
+        const fields = Object.create(null);
+        const sectionNames = [];
+        initialize(formsdata, fields, sectionNames, root.HOAProfileSmartSelect.buildIsolated);
+        return {formsdata, fields, sectionNames};
+    }
+
+    root.HOAProfileFormInitializer = Object.freeze({initialize, initializeIsolated});
 })(window);

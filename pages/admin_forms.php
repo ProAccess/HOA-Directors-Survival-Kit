@@ -85,6 +85,8 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         window.hoaFetch = window.fetch.bind(window);
     </script>
     <script src="/js/profile-form-components.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/profile-form-components.js'); ?>"></script>
+    <script src="/js/profile-smart-select.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/profile-smart-select.js'); ?>"></script>
+    <script src="/js/profile-form-initializer.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/profile-form-initializer.js'); ?>"></script>
     <script src="/js/profile-appearance.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/profile-appearance.js'); ?>"></script>
     <script src="/js/profile-disable-rules.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/profile-disable-rules.js'); ?>"></script>
     <script src="/js/form-definition-editor.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/form-definition-editor.js'); ?>"></script>
