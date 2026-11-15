@@ -4,6 +4,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const source = fs.readFileSync(path.join(__dirname, '../../pages/profiler_form.php'), 'utf8');
+const moduleSource = fs.readFileSync(path.join(__dirname, '../../js/profile-form-components.js'), 'utf8');
 const iconStart = source.indexOf('                        getIconError(iconErrorArray)');
 const iconEnd = source.indexOf('\n                    },', iconStart);
 assert.ok(iconStart >= 0 && iconEnd > iconStart);
@@ -44,9 +45,6 @@ assert.ok(!elements.get('errMsgID_name').classes.has('errMsg_status'));
 assert.equal(otherElements.get('errMsgID_name').textContent, 'Other form error.');
 assert.ok(otherElements.get('icon_name').classes.has('fld_err_icon_status'));
 
-const start = source.indexOf('                        async validateSec(silent)');
-const end = source.indexOf('                        getObjName(obj)', start);
-assert.ok(start >= 0 && end > start);
 const dialogs = [];
 const calls = [];
 const context = vm.createContext({
@@ -55,8 +53,15 @@ const context = vm.createContext({
     showDialog: dialog => dialogs.push(dialog),
     confetti() {},
     console: {log() {}},
+    window: {},
 });
-vm.runInContext('var methods = {' + source.slice(start, end) + '};', context);
+vm.runInContext(moduleSource, context);
+context.window.HOAProfileFormComponents.registerSection({
+    component(name, options) {
+        assert.equal(name, 'input-section');
+        context.methods = options.methods;
+    }
+});
 const proofStart = source.indexOf('                        showProfileSectionVerified(section)');
 const proofEnd = source.indexOf('                        getProfileComponentValidation()', proofStart);
 assert.ok(proofStart >= 0 && proofEnd > proofStart);

@@ -4,14 +4,20 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const source = fs.readFileSync(path.join(__dirname, '../../pages/profiler_form.php'), 'utf8');
-const sectionStart = source.indexOf("                Vue.component('input-section',");
-const sectionEnd = source.indexOf("                Vue.component('input-items-row',", sectionStart);
-assert.ok(sectionStart >= 0 && sectionEnd > sectionStart);
-const section = source.slice(sectionStart, sectionEnd);
+const moduleSource = fs.readFileSync(path.join(__dirname, '../../js/profile-form-components.js'), 'utf8');
+const componentContext = vm.createContext({window: {}});
+vm.runInContext(moduleSource, componentContext);
+let section;
+componentContext.window.HOAProfileFormComponents.registerSection({
+    component(name, options) {
+        assert.equal(name, 'input-section');
+        section = options.template;
+    }
+});
 assert.match(section, /<b-card no-body class="mb-1">/);
 assert.match(section, /v-b-toggle="\$root\.profileSectionCollapseId\(section_key\)"/);
 assert.match(section, /<b-collapse[^>]*:id="\$root\.profileSectionCollapseId\(section_key\)"/);
-assert.doesNotMatch(section, /:id="\\'accordion-\\' \+ section_key"/);
+assert.doesNotMatch(section, /:id="'accordion-' \+ section_key"/);
 
 const start = source.indexOf('                        profileSectionCollapseId(sectionKey)');
 const end = source.indexOf('                        showProfileSectionVerified(', start);

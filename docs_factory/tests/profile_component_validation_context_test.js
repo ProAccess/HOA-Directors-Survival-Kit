@@ -4,6 +4,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const source = fs.readFileSync(path.join(__dirname, '../../pages/profiler_form.php'), 'utf8');
+const moduleSource = fs.readFileSync(path.join(__dirname, '../../js/profile-form-components.js'), 'utf8');
 function extract(start, end) {
     const from = source.indexOf(start);
     const to = source.indexOf(end, from);
@@ -16,12 +17,18 @@ const context = vm.createContext({
     getCurrentProfileValidation: async () => liveState,
     profileValidation: {current: () => liveState},
     checkSectionsVerified: celebrate => { assert.equal(celebrate, false); liveChecks++; },
-    formVerifiedAtLeastOnce: false
+    formVerifiedAtLeastOnce: false,
+    window: {}
 });
 vm.runInContext('var field = {' + extract('                        async validate(silent)',
     '                        applyValidationResult: function(result)') + '};', context);
-vm.runInContext('var section = {' + extract('                        async validateSec(silent)',
-    '                        applySectionValidation(results, silent)') + '};', context);
+vm.runInContext(moduleSource, context);
+context.window.HOAProfileFormComponents.registerSection({
+    component(name, options) {
+        assert.equal(name, 'input-section');
+        context.section = options.methods;
+    }
+});
 vm.runInContext('var root = {' + extract('                        getProfileComponentValidation()',
     '                        readProfileFieldHelp(text)') + '};', context);
 

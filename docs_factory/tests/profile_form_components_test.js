@@ -11,18 +11,26 @@ const context = vm.createContext({window: {}});
 vm.runInContext(moduleSource, context);
 assert.ok(Object.isFrozen(context.window.HOAProfileFormComponents));
 const registrations = [];
-context.window.HOAProfileFormComponents.registerTooltip({
+const vue = {
     component(name, options) { registrations.push({name, options}); }
-});
-assert.equal(registrations.length, 1);
-assert.equal(registrations[0].name, 'tooltip-item');
-assert.equal(registrations[0].options.props.text.name, 'String');
-assert.match(registrations[0].options.template, /<slot><\/slot>/);
-assert.match(registrations[0].options.template, /<span class="tooltip-text">\{\{ text \}\}<\/span>/);
+};
+context.window.HOAProfileFormComponents.registerSection(vue);
+context.window.HOAProfileFormComponents.registerTooltip(vue);
+assert.equal(registrations.length, 2);
+assert.equal(registrations[0].name, 'input-section');
+assert.equal(typeof registrations[0].options.methods.validateSec, 'function');
+assert.match(registrations[0].options.template, /<input-items-row/);
+assert.equal(registrations[1].name, 'tooltip-item');
+assert.equal(registrations[1].options.props.text.name, 'String');
+assert.match(registrations[1].options.template, /<slot><\/slot>/);
+assert.match(registrations[1].options.template, /<span class="tooltip-text">\{\{ text \}\}<\/span>/);
 assert.match(page, /profile-form-components\.js/);
 assert.match(admin, /profile-form-components\.js/);
 assert.equal((page.match(/HOAProfileFormComponents\.registerTooltip\(Vue\)/g) || []).length, 1);
+assert.equal((page.match(/HOAProfileFormComponents\.registerSection\(Vue\)/g) || []).length, 1);
 assert.doesNotMatch(page, /Vue\.component\('tooltip-item'/);
+assert.doesNotMatch(page, /Vue\.component\('input-section'/);
+assert.ok(page.indexOf('HOAProfileFormComponents.registerSection(Vue)') < page.indexOf("Vue.component('input-items-row'"));
 assert.ok(page.indexOf('HOAProfileFormComponents.registerTooltip(Vue)') < page.indexOf('window.app = new Vue'));
-assert.doesNotMatch(admin, /registerTooltip\(Vue\)/);
-console.log('PASS profile tooltip registration is shared without mounting an editor preview');
+assert.doesNotMatch(admin, /register(?:Section|Tooltip)\(Vue\)/);
+console.log('PASS profile section and tooltip registrations are shared without mounting an editor preview');
