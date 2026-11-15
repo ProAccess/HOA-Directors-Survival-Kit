@@ -45,12 +45,14 @@ try {
     $draft->section->name->label = 'Changed';
     $draft->section->name->width = '22ch';
     $draft->section->name->label_align = 'right';
+    $draft->section->section_hue = 240;
     $nameField = $draft->section->name;
     unset($draft->section->name);
     $draft->section->name = $nameField;
     $result = $editor->save($path, $draft, $revision);
     $saved = file_get_contents($path);
-    assertProfileEditor(array_keys(get_object_vars(json_decode($saved)->section)) === ['name', 'new_field'], 'Save must preserve server field ordering.');
+    assertProfileEditor(array_keys(get_object_vars(json_decode($saved)->section)) === ['name', 'new_field', 'section_hue'], 'Save must preserve server field ordering.');
+    assertProfileEditor(json_decode($saved)->section->section_hue === 240, 'Save must persist section hue.');
     assertProfileEditor($result['revision'] === hash('sha256', $saved), 'Save revision must describe written bytes.');
     $backups = $editor->backups($path);
     assertProfileEditor(count($backups) === 1 && file_get_contents($directory . '/' . $backups[0]['id']) === $initial, 'Save must back up exact bytes.');
@@ -82,6 +84,7 @@ try {
     assertProfileEditor($recovery['definition']->section->name->options->new_option === true, 'Recovery must preserve newer options.');
     assertProfileEditor($recovery['definition']->section->name->width === '22ch' &&
         $recovery['definition']->section->name->label_align === 'right', 'Text recovery must preserve current field appearance.');
+    assertProfileEditor($recovery['definition']->section->section_hue === 240, 'Text recovery must preserve current section hue.');
     assertProfileEditor($recovery['definition']->section->added->label === 'New field', 'Recovery must preserve newer fields.');
     assertProfileEditor(count($recovery['skipped']) === 1 && str_contains($recovery['skipped'][0], 'section.added'), 'Recovery must report newer fields not restored.');
     assertProfileEditor(file_get_contents($path) === $current, 'Recovery must not write.');

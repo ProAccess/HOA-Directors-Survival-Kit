@@ -577,6 +577,11 @@ field types whose live renderer uses width. Existing unsupported values are
 preserved unless explicitly replaced. A blank alignment removes the explicit
 override; the current renderer does not consistently apply its calculated section
 alignment default.
+Section hue is optional and accepts whole numbers from 0 to 360; a blank value
+removes the section-level override. The renderer first uses a hue in
+`section_appearance`, then the section hue, then the global default. The editor
+shows when an appearance hue takes precedence and preserves that object unchanged.
+The disabled-control preview does not render section appearance.
 Defaults, field types, validation rules and other properties are read-only.
 **Validate and review changes** checks locally and then sends the draft to the
 administrator-only, CSRF-protected `profile_validate` action. The server reads
@@ -602,7 +607,7 @@ must reload to use the new definition. No-op saves are rejected.
 eligible text for matching existing fields of the same type onto the current
 definition, leaving Setup, new fields, options and other newer properties intact.
 Field alignment and width are retained from the current definition, not restored
-from the backup.
+from the backup. Section hue is also retained.
 It does not write or restore the complete file; the result must be reviewed and
 explicitly saved. Some backup fields may not be eligible and are not restored.
 The simplified preview is not a substitute for testing representative profiles.

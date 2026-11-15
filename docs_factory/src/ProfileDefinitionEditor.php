@@ -18,7 +18,8 @@ final class ProfileDefinitionEditor
             if ($review['changes'] === []) throw new InvalidArgumentException('There are no changes to save.');
             $definition = json_decode($original, false, 64, JSON_THROW_ON_ERROR);
             foreach ($review['changes'] as $change) {
-                $field = $definition->{$change['section']}->{$change['field']};
+                $section = $definition->{$change['section']};
+                $field = $change['field'] === null ? $section : $section->{$change['field']};
                 if ($change['afterPresent']) {
                     $field->{$change['property']} = $change['after'];
                 } else {

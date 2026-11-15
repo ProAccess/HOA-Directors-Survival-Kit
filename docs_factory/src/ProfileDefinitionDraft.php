@@ -33,6 +33,20 @@ final class ProfileDefinitionDraft
                 continue;
             }
             foreach (array_unique([...array_keys(get_object_vars($before)), ...array_keys(get_object_vars($after))]) as $field) {
+                if ($field === 'section_hue') {
+                    $had = property_exists($before, $field);
+                    $has = property_exists($after, $field);
+                    if ($had && $has && $this->equal($before->$field, $after->$field)) continue;
+                    if ($section === 'setup' ||
+                        ($had && !is_int($before->$field) && !is_float($before->$field)) ||
+                        ($has && (!is_int($after->$field) || $after->$field < 0 || $after->$field > 360))) {
+                        throw new InvalidArgumentException("Profile property cannot be edited: $section.$field.");
+                    }
+                    $changes[] = ['section' => $section, 'field' => null, 'property' => $field,
+                        'beforePresent' => $had, 'before' => $had ? $before->$field : null,
+                        'afterPresent' => $has, 'after' => $has ? $after->$field : null];
+                    continue;
+                }
                 if (!property_exists($before, $field) || !property_exists($after, $field)) {
                     throw new InvalidArgumentException("Profile field or property cannot be added or removed: $section.$field.");
                 }

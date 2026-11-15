@@ -133,6 +133,7 @@
             return Object.entries(draft).filter(([, value]) => value && typeof value === 'object' && !Array.isArray(value))
                 .map(([id, value]) => ({
                     id, label: value.section_descrip || id,
+                    properties: value,
                     fields: Object.entries(value).filter(([, field]) => field && typeof field === 'object' && typeof field.type === 'string')
                         .map(([fieldId, field]) => ({id: fieldId, properties: field}))
                 }));
@@ -149,6 +150,20 @@
                     continue;
                 }
                 for (const fieldId of new Set([...Object.keys(before), ...Object.keys(after)])) {
+                    if (fieldId === 'section_hue') {
+                        const had = own(before, fieldId);
+                        const has = own(after, fieldId);
+                        if (had === has && same(before[fieldId], after[fieldId])) continue;
+                        if (sectionId === 'setup' || (had && typeof before[fieldId] !== 'number') ||
+                            (has && (!Number.isInteger(after[fieldId]) || after[fieldId] < 0 || after[fieldId] > 360))) {
+                            errors.push(`${sectionId}.section_hue: enter a whole number from 0 to 360.`);
+                        } else {
+                            changes.push({section: sectionId, field: null, property: fieldId,
+                                beforePresent: had, before: had ? before[fieldId] : null,
+                                afterPresent: has, after: has ? after[fieldId] : null});
+                        }
+                        continue;
+                    }
                     const oldField = before[fieldId];
                     const newField = after[fieldId];
                     if (!oldField || !newField || typeof oldField !== 'object' || typeof newField !== 'object' ||
@@ -189,11 +204,12 @@
         const result = await request({action: 'profile'});
         let adapter = profileAdapter(result.source);
         const ui = shell('Profile definition — inspection and local draft preview');
-        node('p', 'Edit labels, placeholders, help, alignment and supported field widths outside Setup. Defaults, Setup, options and other properties are read-only. Review checks help expression syntax, functions and field references, but does not test results or live-form behavior. Saving affects all users.', ui.body);
+        node('p', 'Edit section hue and supported field text and appearance outside Setup. Defaults, Setup, options and other properties are read-only. Review checks help expression syntax, functions and field references, but does not test results or live-form behavior. Saving affects all users.', ui.body);
         const preview = node('div', null, ui.body);
         const editor = node('div', null, ui.body);
         let sections = adapter.sections();
         const invalidWidths = new Map();
+        const invalidHues = new Map();
         let draftRevision = 0;
         let reviewedRevision = -1;
         let saving = false;
@@ -210,6 +226,29 @@
             const section = sections.find(item => item.id === picker.value);
             if (!section) return;
             node('h3', section.label, properties).className = 'profile-section-heading';
+            const hue = section.properties.section_hue;
+            if (hue === undefined || typeof hue === 'number') {
+                const hueInput = control(properties, 'Section hue (0–360; blank uses fallback)',
+                    invalidHues.get(section.id) ?? (hue === undefined ? '' : String(hue)), value => {
+                        if (value === '') {
+                            delete section.properties.section_hue;
+                            invalidHues.delete(section.id);
+                        } else if (/^\d+$/.test(value) && Number.isSafeInteger(Number(value)) && Number(value) <= 360) {
+                            section.properties.section_hue = Number(value);
+                            invalidHues.delete(section.id);
+                        } else {
+                            invalidHues.set(section.id, value);
+                        }
+                        changed();
+                    });
+                hueInput.disabled = section.id === 'setup';
+                const override = section.properties.section_appearance?.section_hue;
+                if (override !== undefined && override !== null) {
+                    node('p', `Appearance hue ${JSON.stringify(override)} takes precedence over this section hue.`, properties);
+                }
+            } else {
+                node('p', 'Section hue has a non-numeric value and is preserved read-only.', properties);
+            }
             for (const {id, properties: field} of section.fields) {
                 const box = group(properties, id);
                 const fields = grid(box);
@@ -275,7 +314,8 @@
         }
         ui.button('Validate and review changes', async () => {
             const review = adapter.review();
-            const errors = [...review.errors, ...Array.from(invalidWidths.keys(), key => `${key}.width: enter a non-negative CSS length with px, em, rem, ch, or %.`)];
+            const errors = [...review.errors, ...Array.from(invalidWidths.keys(), key => `${key}.width: enter a non-negative CSS length with px, em, rem, ch, or %.`),
+                ...Array.from(invalidHues.keys(), key => `${key}.section_hue: enter a whole number from 0 to 360.`)];
             reviewedRevision = -1;
             preview.replaceChildren();
             preview.className = 'definition-preview';
@@ -301,7 +341,7 @@
             node('h3', 'Server-checked draft review', preview);
             if (!checked.changes.length) node('p', 'No changes to supported properties.', preview);
             for (const change of checked.changes) {
-                const box = group(preview, `${change.section} / ${change.field} / ${change.property}`);
+                const box = group(preview, [change.section, change.field, change.property].filter(part => part !== null).join(' / '));
                 node('p', `Before: ${change.beforePresent ? JSON.stringify(change.before) : '(not present)'}`, box);
                 node('p', `After: ${change.afterPresent ? JSON.stringify(change.after) : '(not present)'}`, box);
             }
@@ -309,8 +349,8 @@
             ui.status.textContent = `Supported edits validated: ${checked.changes.length} change(s). Help expression results and live-form behavior were not tested.`;
         });
         ui.button('Preview local draft', () => {
-            if (invalidWidths.size) {
-                ui.status.textContent = 'Correct invalid custom widths before previewing.';
+            if (invalidWidths.size || invalidHues.size) {
+                ui.status.textContent = 'Correct invalid custom widths or section hues before previewing.';
                 return;
             }
             preview.replaceChildren();
@@ -355,6 +395,7 @@
                 adapter = profileAdapter(result.source, recovered.definition);
                 sections = adapter.sections();
                 invalidWidths.clear();
+                invalidHues.clear();
                 changed();
                 render();
                 if (recovered.skipped.length) {

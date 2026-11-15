@@ -116,13 +116,28 @@ async function runFormDefinitionEditorTests(folder) {
             await HOAFormDefinitionEditor.openProfile();
             await wait(() => document.querySelectorAll('dialog.hoa-definition-editor').length === 2);
             const inspector = Array.from(document.querySelectorAll('dialog.hoa-definition-editor')).at(-1);
+            const hueLabel = 'Section hue (0–360; blank uses fallback)';
             const reviewButtons = () => Array.from(inspector.querySelectorAll('button'))
                 .filter(node => node.textContent === 'Validate and review changes').length;
             check(reviewButtons() === 1, 'Profile inspector must have one review action.');
+            check(input(hueLabel, inspector).disabled && inspector.textContent.includes('takes precedence'),
+                'Setup hue must be read-only and its appearance override shown.');
             check(input('Input label / placeholder', inspector).disabled, 'Setup controls must be read-only.');
             change('Profile section', 'ar_ID_fields', inspector);
             check(reviewButtons() === 1, 'Switching sections must not duplicate review actions.');
             check(!!button('Save profile definition', inspector), 'Profile save action is missing.');
+            change(hueLabel, '361', inspector);
+            change('Profile section', 'ar_GovDocs_fields', inspector);
+            change('Profile section', 'ar_ID_fields', inspector);
+            check(input(hueLabel, inspector).value === '361', 'Invalid section hue must survive section changes.');
+            button('Validate and review changes', inspector).click();
+            await wait(() => inspector.querySelector('[role="status"]').textContent.includes('Draft validation failed'));
+            check(inspector.querySelector('.definition-preview').textContent.includes('section_hue'), 'Invalid hue must block review.');
+            change(hueLabel, '0', inspector);
+            button('Validate and review changes', inspector).click();
+            await wait(() => inspector.querySelector('[role="status"]').textContent.includes('Supported edits validated: 1'));
+            check(inspector.querySelector('.definition-preview').textContent.includes('After: 0'), 'Hue zero must be reviewed by the server.');
+            change(hueLabel, String(profileBefore.source.ar_ID_fields.section_hue), inspector);
             const nameField = Array.from(inspector.querySelectorAll('fieldset')).find(node =>
                 node.querySelector(':scope > legend')?.textContent === 'name_first');
             change('Field width (blank: no explicit width)', 'Custom length', nameField);
