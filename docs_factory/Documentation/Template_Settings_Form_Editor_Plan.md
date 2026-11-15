@@ -668,7 +668,9 @@ help policy and must not use that live root implementation for draft data.
 Field and section components request validation, check snapshot freshness and
 trigger post-validation rechecks through the form root. The live root delegates
 to the existing live validation service. A preview requires a separate validation
-policy; section proof dialogs, uploads and other component behavior still use
+policy. Successful section proof display also delegates through the root; the
+live root still uses the shared expression evaluator and dialog. A preview must
+supply its own proof behavior. Uploads and other component behavior still use
 live or document-wide services and are not safe for a separate preview.
 
 After reviewing the current draft, an administrator can confirm **Save profile

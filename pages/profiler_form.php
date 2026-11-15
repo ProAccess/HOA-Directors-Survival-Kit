@@ -3518,29 +3518,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                                 err_element.classList.remove("sec_errMsg_status"); // Remove error message
                             }
                             if (this.newState === "ok") { // If all entries in section are valid
-                                let proofText = evalExpressionsSync("", "Section '" + this.section.section_descrip + "' Proof text in the form configuration file 'formfields.json'", this.section.section_proof ?? "Warning: No proof text has been provided for this section."); // Get proof text
-
-                                showDialog({
-                                    modal: false,
-                                    title: '✅ Section Verified',
-                                    dialogMsg: "<span style='font-size: 92%'>All required entries in this <em>" + this.section.section_descrip + "</em> section have been completed. Please review the following <em>proof text</em> to ensure it makes sense and, if necessary, revise your entries:<br><hr></span>" +
-                                        "<h4>Proof text:</h4>" + proofText,
-                                    buttons: [{
-                                        class: "dialog-button button-default",
-                                        text: "Okay",
-                                        onClick: "closeDialog(event)"
-                                    }]
-                                })
-                                // Show confetti
-                                confetti({ // Celebrate section validation
-                                    particleCount: 15,
-                                    spread: 5,
-                                    origin: {
-                                        y: 0.8
-                                    },
-                                    zIndex: 1060 // Display above Bootstrap modals (z-index: 1050)
-                                });
-                                console.log("Section " + this.section_descrip + " has been validated.");
+                                this.$root.showProfileSectionVerified(this.section);
                             }
                             return counter; // Return number of errors
                         },
@@ -4457,6 +4435,27 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         //InputSection: InputSection,
                     },
                     methods: {
+                        showProfileSectionVerified(section) {
+                            let proofText = evalExpressionsSync("", "Section '" + section.section_descrip + "' Proof text in the form configuration file 'formfields.json'", section.section_proof ?? "Warning: No proof text has been provided for this section.");
+                            showDialog({
+                                modal: false,
+                                title: '✅ Section Verified',
+                                dialogMsg: "<span style='font-size: 92%'>All required entries in this <em>" + section.section_descrip + "</em> section have been completed. Please review the following <em>proof text</em> to ensure it makes sense and, if necessary, revise your entries:<br><hr></span>" +
+                                    "<h4>Proof text:</h4>" + proofText,
+                                buttons: [{
+                                    class: "dialog-button button-default",
+                                    text: "Okay",
+                                    onClick: "closeDialog(event)"
+                                }]
+                            });
+                            confetti({
+                                particleCount: 15,
+                                spread: 5,
+                                origin: {y: 0.8},
+                                zIndex: 1060
+                            });
+                            console.log("Section " + section.section_descrip + " has been validated.");
+                        },
                         getProfileComponentValidation() {
                             return getCurrentProfileValidation();
                         },

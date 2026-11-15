@@ -55,6 +55,10 @@ const context = vm.createContext({
     console: {log() {}},
 });
 vm.runInContext('var methods = {' + source.slice(start, end) + '};', context);
+const proofStart = source.indexOf('                        showProfileSectionVerified(section)');
+const proofEnd = source.indexOf('                        getProfileComponentValidation()', proofStart);
+assert.ok(proofStart >= 0 && proofEnd > proofStart);
+vm.runInContext('var proofMethods = {' + source.slice(proofStart, proofEnd) + '};', context);
 function sectionMarkers() {
     const markers = new Map();
     for (const prefix of ['sec_err_icon_', 'sec_ok_icon_', 'sec_err_msg_']) {
@@ -70,7 +74,7 @@ const markers = sectionMarkers();
 const otherMarkers = sectionMarkers();
 const section = {
     $el: {querySelector: selector => markers.get(selector.slice(1))},
-    $root: {$emit() {}},
+    $root: {$emit() {}, showProfileSectionVerified: context.proofMethods.showProfileSectionVerified},
     $refs: {theRow: [
         {$refs: {}},
         {$refs: {theInput: [{fldname: 'name', applyValidationResult: result => {calls.push(result); return ['', result.message];}}]}},
@@ -98,6 +102,15 @@ assert.ok(markers.get('sec_err_msg_ar_GovDocs_fields').classes.has('sec_errMsg_s
 assert.equal(otherMarkers.get('sec_err_icon_ar_GovDocs_fields').classes.size, 0);
 assert.equal(dialogs.length, 1, 'Invalid entries must not receive a verification dialog.');
 assert.deepEqual(calls, [validResults.name, validResults.name, validResults.name], 'Visible inputs must still be validated.');
+const localProofs = [];
+const separate = {...section, $refs: {theRow: [section.$refs.theRow[1]]},
+    section: {section_descrip: 'Draft'}, lastSecState: '',
+    $root: {showProfileSectionVerified: value => localProofs.push(value)}};
+assert.equal(context.methods.applySectionValidation.call(separate, validResults, false), 0);
+assert.equal(localProofs[0], separate.section);
+assert.equal(dialogs.length, 1, 'A separate root must not open the live proof dialog.');
+assert.equal(context.methods.applySectionValidation.call(separate, validResults, true), 0);
+assert.equal(localProofs.length, 1, 'Silent validation must not show a proof.');
 otherMarkers.get('sec_err_icon_ar_GovDocs_fields').classes.add('sec_err_icon_status');
 otherMarkers.get('sec_err_msg_ar_GovDocs_fields').classes.add('sec_errMsg_status');
 context.methods.removeSecStatus.call(section);
