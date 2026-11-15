@@ -4383,30 +4383,26 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         </div>
 
                         <!-- Checkbox -->
-                        <div v-else-if="fld.type === \'checkbox\'" style="position: relative; top: 14px"><span v-for="(opt,i) in fld.options" :key="opt.name">
+                        <div v-else-if="fld.type === \'checkbox\'" style="position: relative; top: 14px"><span v-for="(opt,i) in fld.options" :key="i">
                             <tooltip-item :text="getHelp()">
-                                <input type="checkbox" :name="$root.profileControlName(fldname)" v-model="fld.options[i]" @change=validate(false) style="margin-right:4px" :value="opt">
-                                <span v-if="Object.keys(fld.options).length === 1"><label for="option">{{fld.placeholder}}</label></span> 
-                                <span v-else="fld.options.length > 1"><label for="option">{{i}}</label></span> 
+                                <label><input type="checkbox" :name="$root.profileControlName(fldname)" v-model="fld.options[i]" @change=validate(false) style="margin-right:4px" :value="opt"><span v-if="Object.keys(fld.options).length === 1">{{fld.placeholder}}</span><span v-else>{{i}}</span></label>
                                 &ensp;&ensp;
                             </tooltip-item>
                         </span></div> 
 
                         <!-- Checkbox Horizontal -->
                         <div v-else-if="fld.type === \'checkbox_h\'" style="position: relative; top: 8px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center;">
-                            <span v-for="(opt,i) in fld.options" :key="opt.name" style="display: inline-flex; align-items: center; white-space: nowrap; padding-bottom:8px;">
+                            <span v-for="(opt,i) in fld.options" :key="i" style="display: inline-flex; align-items: center; white-space: nowrap; padding-bottom:8px;">
                                 <tooltip-item :text="getHelp()">
-                                    <input type="checkbox" :name="$root.profileControlName(fldname)" v-model="fld.options[i]" @change=validate(false) style="margin-right:4px" :value="opt">
-                                    <span v-if="Object.keys(fld.options).length === 1"><label for="option" style="margin: 0;">{{fld.placeholder}}</label></span> 
-                                    <span v-else="fld.options.length > 1"><label for="option" style="margin: 0;">{{i}}</label></span>
+                                    <label style="margin: 0;"><input type="checkbox" :name="$root.profileControlName(fldname)" v-model="fld.options[i]" @change=validate(false) style="margin-right:4px" :value="opt"><span v-if="Object.keys(fld.options).length === 1">{{fld.placeholder}}</span><span v-else>{{i}}</span></label>
                                 </tooltip-item>
                             </span>
                         </div> 
 
                         <!-- Radio button -->
-                        <div v-else-if="fld.type === \'radio\'" style="position: relative; top: 14px"><span v-for="(opt,i) in fld.options" :key="opt.name">
+                        <div v-else-if="fld.type === \'radio\'" style="position: relative; top: 14px"><span v-for="(opt,i) in fld.options" :key="i">
                             <tooltip-item :text="getHelp()">
-                                <input type="radio" v-model="fld.value"  :name="$root.profileControlName(fldname)" style="margin-right:4px" :value="i"  @change=validate(false)><label for="option">{{i}}</label>&ensp;&ensp;
+                                <label><input type="radio" v-model="fld.value" :name="$root.profileControlName(fldname)" style="margin-right:4px" :value="i" @change=validate(false)>{{i}}</label>&ensp;&ensp;
                             </tooltip-item>
                         </span></div>
 

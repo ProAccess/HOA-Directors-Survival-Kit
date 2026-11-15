@@ -671,8 +671,9 @@ live root retains existing names. A preview must supply names unique to its root
 so radio groups do not interfere. Text, textarea and smart-select IDs also come
 from the root; text and smart-select floating labels target those IDs. The live
 root preserves existing text and smart-select IDs, while textareas now have
-field-specific IDs. A preview must provide unique IDs for its root. Other
-component IDs and option labels still need review for isolation and association.
+field-specific IDs. A preview must provide unique IDs for its root. Checkbox and
+radio option labels contain their own controls, so label activation does not
+depend on document-wide IDs. Other component IDs still need isolation review.
 Field help also delegates to the form root; the live root retains the existing
 shared help service and global profile sources. A preview must supply a separate
 help policy and must not use that live root implementation for draft data.

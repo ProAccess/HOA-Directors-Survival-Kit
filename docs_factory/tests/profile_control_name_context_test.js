@@ -21,4 +21,7 @@ assert.doesNotMatch(template, /:name="\\'input_/);
 assert.equal((template.match(/:id="\$root\.profileControlId\(fldname\)"/g) || []).length, 3);
 assert.equal((template.match(/:for="\$root\.profileControlId\(fldname\)"/g) || []).length, 2);
 assert.doesNotMatch(template, /id="input_textarea"/);
+assert.doesNotMatch(template, /for="option"/);
+assert.equal((template.match(/<label(?: style="margin: 0;")?><input type="(?:checkbox|radio)"/g) || []).length, 3,
+    'Checkbox and radio option labels contain their controls.');
 console.log('PASS profile control names preserve live names and use the root policy');
