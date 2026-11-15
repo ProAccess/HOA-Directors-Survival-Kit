@@ -812,6 +812,9 @@ values change and disposing services with the Vue root. Callers must provide
 visible status, error and proof presentation, manage draft-only education
 metadata, and revalidate changed appearance. The Forms Editor does not yet
 invoke this mount or replace its simplified preview.
+The disposable-browser root test exercises two simultaneous roots, field and
+section validation, draft-only proof output, dialog-owned dropdown portals,
+isolated teardown and the unchanged saved-definition revision.
 Disable-rule debug logging delegates through each root, so preview components
 do not depend on the live page's `Logger` global.
 Uploads and other component behavior still use

@@ -1,4 +1,6 @@
 (function (root) {
+    const registered = new WeakSet();
+
     function mount(host, definition, options) {
         if (!(host instanceof Element) || !host.isConnected || !host.closest('dialog')?.open) {
             throw new TypeError('Profile preview requires a connected host in an open dialog.');
@@ -12,11 +14,14 @@
             throw new TypeError('Profile preview requires a help update callback.');
         }
         root.Vue.use(root.BootstrapVue);
-        const components = root.HOAProfileFormComponents;
-        components.registerSection(root.Vue);
-        components.registerRow(root.Vue);
-        components.registerInput(root.Vue);
-        components.registerTooltip(root.Vue);
+        if (!registered.has(root.Vue)) {
+            const components = root.HOAProfileFormComponents;
+            components.registerSection(root.Vue);
+            components.registerRow(root.Vue);
+            components.registerInput(root.Vue);
+            components.registerTooltip(root.Vue);
+            registered.add(root.Vue);
+        }
 
         let vm;
         let destroyed = false;
