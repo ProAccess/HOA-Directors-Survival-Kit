@@ -122,8 +122,19 @@ async function runFormDefinitionEditorTests(folder) {
             check(reviewButtons() === 1, 'Profile inspector must have one review action.');
             check(input(hueLabel, inspector).disabled && inspector.textContent.includes('takes precedence'),
                 'Setup hue must be read-only and its appearance override shown.');
+            const appearance = () => inspector.querySelector('.profile-section-appearance');
+            check(appearance()?.querySelector('summary')?.textContent === 'Section appearance (read-only)' &&
+                JSON.stringify(JSON.parse(appearance().querySelector('pre').textContent)) ===
+                    JSON.stringify(profileBefore.source.setup.section_appearance),
+                'Setup must show its complete stored appearance read-only.');
+            check(!appearance().querySelector('input,textarea,select,button') &&
+                appearance().textContent.includes('effective values'),
+                'Appearance inspection must not expose editing or claim effective values.');
             check(input('Input label / placeholder', inspector).disabled, 'Setup controls must be read-only.');
             change('Profile section', 'ar_ID_fields', inspector);
+            check(JSON.stringify(JSON.parse(appearance().querySelector('pre').textContent)) ===
+                JSON.stringify(profileBefore.source.ar_ID_fields.section_appearance),
+                'Appearance inspection must follow the selected section.');
             check(reviewButtons() === 1, 'Switching sections must not duplicate review actions.');
             check(!!button('Save profile definition', inspector), 'Profile save action is missing.');
             change(hueLabel, '361', inspector);
@@ -251,6 +262,35 @@ async function runFormDefinitionEditorTests(folder) {
                 window.confirm = originalConfirm;
             }
             await wait(() => document.querySelectorAll('dialog.hoa-definition-editor').length === 1);
+            const inspectionFetch = hoaFetch;
+            const inspectionSource = {
+                missing: {section_descrip: 'Missing'},
+                empty: {section_descrip: 'Empty', section_appearance: {}},
+                unusual: {section_descrip: 'Unusual', section_appearance: {future: ['<img src=x>'], nil: null}},
+                null_value: {section_descrip: 'Null', section_appearance: null}
+            };
+            let inspectionDialog;
+            try {
+                hoaFetch = async () => ({ok: true, json: async () => ({success: true, source: inspectionSource, revision: 'test'})});
+                await HOAFormDefinitionEditor.openProfile();
+                inspectionDialog = Array.from(document.querySelectorAll('dialog.hoa-definition-editor')).at(-1);
+                const inspect = id => {
+                    change('Profile section', id, inspectionDialog);
+                    return inspectionDialog.querySelector('.profile-section-appearance');
+                };
+                const missing = inspect('missing');
+                check(missing.textContent.includes('No section appearance is defined.') && !missing.querySelector('pre'),
+                    'Absent appearance must be distinguished from an existing value.');
+                check(inspect('empty').querySelector('pre').textContent === '{}', 'Empty appearance must remain visible.');
+                const unusual = inspect('unusual');
+                check(JSON.stringify(JSON.parse(unusual.querySelector('pre').textContent)) ===
+                    JSON.stringify(inspectionSource.unusual.section_appearance) && !unusual.querySelector('img'),
+                    'Unknown appearance properties must be displayed as text.');
+                check(inspect('null_value').querySelector('pre').textContent === 'null', 'Null appearance must remain visible.');
+            } finally {
+                if (inspectionDialog?.open) inspectionDialog.close();
+                hoaFetch = inspectionFetch;
+            }
         }
         window.confirm = () => true;
         button('Save definition').click();

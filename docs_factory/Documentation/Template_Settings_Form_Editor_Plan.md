@@ -581,6 +581,10 @@ Section hue is optional and accepts whole numbers from 0 to 360; a blank value
 removes the section-level override. The renderer first uses a hue in
 `section_appearance`, then the section hue, then the global default. The editor
 shows when an appearance hue takes precedence and preserves that object unchanged.
+The **Section appearance (read-only)** disclosure shows the selected section's
+complete stored `section_appearance` value, including unfamiliar properties, or
+states when it is absent. It does not calculate effective inherited settings or
+edit the appearance object.
 The disabled-control preview does not render section appearance.
 Defaults, field types, validation rules and other properties are read-only.
 **Validate and review changes** checks locally and then sends the draft to the

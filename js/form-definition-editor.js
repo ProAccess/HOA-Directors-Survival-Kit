@@ -249,6 +249,15 @@
             } else {
                 node('p', 'Section hue has a non-numeric value and is preserved read-only.', properties);
             }
+            const appearance = node('details', null, properties);
+            appearance.className = 'profile-section-appearance';
+            node('summary', 'Section appearance (read-only)', appearance);
+            node('p', 'Stored section appearance only; effective values may also come from other section settings or defaults. These settings are not applied in the preview.', appearance);
+            if (Object.prototype.hasOwnProperty.call(section.properties, 'section_appearance')) {
+                node('pre', JSON.stringify(section.properties.section_appearance, null, 2), appearance);
+            } else {
+                node('p', 'No section appearance is defined.', appearance);
+            }
             for (const {id, properties: field} of section.fields) {
                 const box = group(properties, id);
                 const fields = grid(box);
