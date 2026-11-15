@@ -3880,7 +3880,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             if (!this.fld.disable) return;
                             const disableRules = Array.isArray(this.fld.disable) ? this.fld.disable : [this.fld.disable];
                             for (const rule of disableRules) {
-                                if (eval(rule.condition)) { // If condition exists to disable specified inputs
+                                if (this.$root.evaluateProfileDisableCondition(this, rule, disableRules)) { // If condition exists to disable specified inputs
                                     for (let f of rule.targets) {
                                         let iname = "input_" + f; // Input name
                                         let element = this.$root.$el.querySelector('[name="' + CSS.escape(iname) + '"]');
@@ -4459,6 +4459,11 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     methods: {
                         buildProfileSmartSelectOptions(field, parentValue) {
                             return buildSmartSelectFieldOpts(field, parentValue);
+                        },
+                        evaluateProfileDisableCondition(component, rule, disableRules) {
+                            return (function(rule, disableRules) {
+                                return eval(rule.condition);
+                            }).call(component, rule, disableRules);
                         },
                         // Complete EMPTY profile fields from an AI analysis of the
                         // user's uploaded governing documents. Never overwrites a

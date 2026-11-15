@@ -658,9 +658,10 @@ refresh errors and logs a warning. Autofill error-marker cleanup is scoped to th
 component root, and missing markers do not prevent subsequent autofills.
 Row-level validation markers are scoped to their row component, not the document.
 Section status markers are likewise scoped to their section component.
-Disable-rule target lookups are scoped to the form root, but their conditions
-still execute using the live JavaScript evaluator; draft conditions must not be
-executed until a safe preview policy is implemented.
+Disable-rule target lookups and evaluation are routed through the form root.
+The live root retains JavaScript evaluation with the field component as its
+context; a preview must provide its own safe evaluator and surface failures.
+Draft conditions must not be executed through the live evaluator.
 Validation and other DOM operations still use live or document-wide services and
 are not safe for a separate preview.
 
