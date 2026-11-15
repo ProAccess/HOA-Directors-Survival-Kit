@@ -651,8 +651,13 @@ global definition, allowing separate roots to retain separate appearances.
 Other component dependencies are not yet isolated.
 Smart-select processing uses the component root's field map for parent lookup,
 autofill and dependent-option refresh; concurrent selections keep their own
-column state. Its validation, option-builder choice and DOM updates still use
-live or document-wide services and are not safe for a separate preview.
+column state. Dependent-option refresh calls the component root's builder; the
+live root delegates to the existing legacy builder. A future preview must supply
+the isolated builder and surface its errors, as the current component catches
+refresh errors and logs a warning. Autofill error-marker cleanup is scoped to the
+component root, and missing markers do not prevent subsequent autofills.
+Validation and other DOM operations still use live or document-wide services and
+are not safe for a separate preview.
 
 After reviewing the current draft, an administrator can confirm **Save profile
 definition**. The server independently checks permission, CSRF, revision,

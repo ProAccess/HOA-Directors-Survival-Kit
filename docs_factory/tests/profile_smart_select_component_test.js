@@ -7,18 +7,21 @@ const source = fs.readFileSync(path.join(__dirname, '../../pages/profiler_form.p
 const start = source.indexOf('                        process_smart_select: async function()');
 const end = source.indexOf('                        // ── Custom combobox helpers', start);
 assert.ok(start >= 0 && end > start);
+const rootStart = source.indexOf('                        buildProfileSmartSelectOptions(field, parentValue)');
+const rootEnd = source.indexOf('                        // Complete EMPTY profile fields', rootStart);
+assert.ok(rootStart >= 0 && rootEnd > rootStart);
 const rebuilt = [];
+const warnings = [];
 const globalFields = {destination: {value: 'live'}, dependent: {depends_on: 'choice', type: 'select_smart', value: 'live'}};
 const context = vm.createContext({
     fields: globalFields,
-    document: {getElementById: () => ({classList: {remove() {}}, innerHTML: ''})},
-    buildSmartSelectFieldOpts(field, value) {
-        rebuilt.push([field, value]);
-        field.options._columns = [[value]];
-    },
-    console: {log() {}, warn() {}}
+    CSS: {escape: value => value},
+    console: {log() {}, warn: message => warnings.push(message)}
 });
 vm.runInContext('var methods = {' + source.slice(start, end) + '};', context);
+vm.runInContext('var rootMethods = {' + source.slice(rootStart, rootEnd) + '};', context);
+vm.runInContext(fs.readFileSync(path.join(__dirname, '../../js/profile-smart-select.js'), 'utf8'),
+    Object.assign(context, {window: {}}));
 
 function fixture(parentValue, key, label, fill) {
     let resolve;
@@ -36,9 +39,23 @@ function fixture(parentValue, key, label, fill) {
         destination: {value: ''},
         dependent: {type: 'select_smart', depends_on: 'choice', value: 'stale', options: {_record_column: 0}}
     };
+    const markers = new Map(['icon_destination', 'errMsgID_destination'].map(id => [id, {
+        classList: {removed: [], remove(name) {this.removed.push(name);}},
+        textContent: 'error'
+    }]));
     return {
-        fields, resolve,
-        component: {$root: {fields}, fld: choice, fldname: 'choice', validate: () => pending}
+        fields, resolve, markers,
+        component: {
+            $root: {
+                fields,
+                $el: {querySelector: selector => markers.get(selector.slice(1)) || null},
+                buildProfileSmartSelectOptions(field, value) {
+                    rebuilt.push([field, value, parentValue]);
+                    field.options._columns = [[value]];
+                }
+            },
+            fld: choice, fldname: 'choice', validate: () => pending
+        }
     };
 }
 
@@ -60,14 +77,48 @@ async function run() {
     assert.deepEqual(rebuilt.map(([, value]) => value), ['B', 'A']);
     assert.equal(rebuilt[0][0], second.fields.dependent);
     assert.equal(rebuilt[1][0], first.fields.dependent);
+    assert.deepEqual(rebuilt.map(([, , root]) => root), ['au', 'us'], 'Each root supplies its own builder.');
     assert.equal(globalFields.destination.value, 'live');
     assert.equal(globalFields.dependent.value, 'live');
+    for (const fixture of [first, second]) {
+        assert.deepEqual(fixture.markers.get('icon_destination').classList.removed, ['fld_err_icon_status']);
+        assert.deepEqual(fixture.markers.get('errMsgID_destination').classList.removed, ['errMsg_status']);
+        assert.equal(fixture.markers.get('errMsgID_destination').textContent, '');
+    }
+
+    const missingMarkers = fixture('us', 'A', 'First', 'first fill');
+    missingMarkers.markers.clear();
+    missingMarkers.fields.extra = {value: ''};
+    missingMarkers.fields.choice.options.us.A.auto_fills.push({source_column: 2, dest_field: 'extra'});
+    missingMarkers.resolve(['', '']);
+    await context.methods.process_smart_select.call(missingMarkers.component);
+    assert.equal(missingMarkers.fields.destination.value, 'first fill');
+    assert.equal(missingMarkers.fields.extra.value, 'first fill', 'Missing error markers must not interrupt later autofills.');
+    assert.equal(rebuilt.length, 3);
 
     const invalid = fixture('us', 'A', 'First', 'not applied');
     invalid.resolve(['', 'Invalid']);
     await context.methods.process_smart_select.call(invalid.component);
     assert.equal(invalid.fields.destination.value, '', 'Invalid selections do not autofill.');
-    assert.equal(rebuilt.length, 2, 'Invalid selections do not refresh dependents.');
-    console.log('PASS smart-select component root field maps and concurrent selections');
+    assert.equal(rebuilt.length, 3, 'Invalid selections do not refresh dependents.');
+
+    let liveCalls = 0;
+    context.buildSmartSelectFieldOpts = (field, parent) => {
+        liveCalls++;
+        return {field, parent};
+    };
+    const marker = {};
+    assert.equal(context.rootMethods.buildProfileSmartSelectOptions(marker, 'us').field, marker);
+    assert.equal(liveCalls, 1, 'The live root delegates to the legacy builder.');
+
+    const isolated = fixture('us', 'A', 'First', 'fill');
+    isolated.fields.dependent.options.a = {item: {option_labels: ['{window.injected = true}']}};
+    isolated.component.$root.buildProfileSmartSelectOptions = context.window.HOAProfileSmartSelect.buildIsolated;
+    isolated.resolve(['', '']);
+    await context.methods.process_smart_select.call(isolated.component);
+    assert.equal(context.window.injected, undefined, 'The isolated root must not use legacy evaluation.');
+    assert.equal(liveCalls, 1);
+    assert.match(warnings.at(-1), /Unsupported smart-select label expression/);
+    console.log('PASS smart-select root field maps, builder selection and concurrent selections');
 }
 run().catch(error => {console.error(error); process.exitCode = 1;});

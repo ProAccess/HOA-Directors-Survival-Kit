@@ -3978,13 +3978,17 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                                                     }
                                                 }
                                             }
-                                            let element = document.getElementById("icon_" + dest); // Remove any error icon on destination
-                                            element.classList.remove("fld_err_icon_status");
-                                            element = document.getElementById("errMsgID_" + dest); // Remove any error message on destination
-                                            element.classList.remove("errMsg_status");
-                                            element.innerHTML = "";
+                                            const icon = this.$root.$el.querySelector("#" + CSS.escape("icon_" + dest));
+                                            const message = this.$root.$el.querySelector("#" + CSS.escape("errMsgID_" + dest));
+                                            if (icon) icon.classList.remove("fld_err_icon_status");
+                                            if (message) {
+                                                message.classList.remove("errMsg_status");
+                                                message.textContent = "";
+                                            }
                                         }
-                                    } catch (e) {}
+                                    } catch (e) {
+                                        console.warn("Cannot process autofills for field " + this.fldname + ": ", e);
+                                    }
                                 }
                             }
                             // If any other field declares `depends_on === this.fldname`, refresh
@@ -3994,7 +3998,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                                 for (const otherKey in formFields) {
                                     const other = formFields[otherKey];
                                     if (!other || other.depends_on !== this.fldname || other.type !== 'select_smart') continue;
-                                    buildSmartSelectFieldOpts(other, this.fld.value);
+                                    this.$root.buildProfileSmartSelectOptions(other, this.fld.value);
                                     if (other.value) {
                                         const recCol = (other.options && other.options._record_column) ?? 0;
                                         const cols = (other.options && other.options._columns) ?? [];
@@ -4453,6 +4457,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         //InputSection: InputSection,
                     },
                     methods: {
+                        buildProfileSmartSelectOptions(field, parentValue) {
+                            return buildSmartSelectFieldOpts(field, parentValue);
+                        },
                         // Complete EMPTY profile fields from an AI analysis of the
                         // user's uploaded governing documents. Never overwrites a
                         // value already present (user-entered or completed from a
