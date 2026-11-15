@@ -120,8 +120,9 @@ async function runFormDefinitionEditorTests(folder) {
             const reviewButtons = () => Array.from(inspector.querySelectorAll('button'))
                 .filter(node => node.textContent === 'Validate and review changes').length;
             check(reviewButtons() === 1, 'Profile inspector must have one review action.');
-            check(input(hueLabel, inspector).disabled && inspector.textContent.includes('takes precedence'),
-                'Setup hue must be read-only and its appearance override shown.');
+            check(input(hueLabel, inspector).disabled && input(hueLabel, inspector).value === '200',
+                'Setup must show its preserved hue read-only.');
+            check(!input('Appearance hue (0–360; blank uses section hue)', inspector), 'The editor must offer only one hue control.');
             const appearance = () => inspector.querySelector('.profile-section-appearance');
             check(appearance()?.querySelector('summary')?.textContent === 'Section appearance (read-only)' &&
                 JSON.stringify(JSON.parse(appearance().querySelector('pre').textContent)) ===
@@ -267,7 +268,8 @@ async function runFormDefinitionEditorTests(folder) {
                 missing: {section_descrip: 'Missing'},
                 empty: {section_descrip: 'Empty', section_appearance: {}},
                 unusual: {section_descrip: 'Unusual', section_appearance: {future: ['<img src=x>'], nil: null}},
-                null_value: {section_descrip: 'Null', section_appearance: null}
+                null_value: {section_descrip: 'Null', section_appearance: null},
+                legacy: {section_descrip: 'Legacy', section_hue: 210, section_appearance: {section_hue: 200, border: 'retained'}}
             };
             let inspectionDialog;
             try {
@@ -287,6 +289,19 @@ async function runFormDefinitionEditorTests(folder) {
                     JSON.stringify(inspectionSource.unusual.section_appearance) && !unusual.querySelector('img'),
                     'Unknown appearance properties must be displayed as text.');
                 check(inspect('null_value').querySelector('pre').textContent === 'null', 'Null appearance must remain visible.');
+                inspect('legacy');
+                check(input(hueLabel, inspectionDialog).value === '200' &&
+                    inspectionDialog.textContent.includes('older definition stores its effective hue'),
+                    'Single hue control must show the effective legacy value.');
+                change(hueLabel, '0', inspectionDialog);
+                check(JSON.parse(inspectionDialog.querySelector('.profile-section-appearance pre').textContent).section_hue === 0,
+                    'Editing a legacy hue must update the stored override.');
+                change(hueLabel, '', inspectionDialog);
+                inspect('empty');
+                inspect('legacy');
+                check(input(hueLabel, inspectionDialog).value === '210' &&
+                    !('section_hue' in JSON.parse(inspectionDialog.querySelector('.profile-section-appearance pre').textContent)),
+                    'Removing a legacy hue must reveal the section fallback without deleting the appearance object.');
             } finally {
                 if (inspectionDialog?.open) inspectionDialog.close();
                 hoaFetch = inspectionFetch;

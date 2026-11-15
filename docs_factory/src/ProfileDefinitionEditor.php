@@ -20,10 +20,15 @@ final class ProfileDefinitionEditor
             foreach ($review['changes'] as $change) {
                 $section = $definition->{$change['section']};
                 $field = $change['field'] === null ? $section : $section->{$change['field']};
+                $property = $change['property'];
+                if ($change['field'] === null && $property === 'section_appearance.section_hue') {
+                    $field = $section->section_appearance;
+                    $property = 'section_hue';
+                }
                 if ($change['afterPresent']) {
-                    $field->{$change['property']} = $change['after'];
+                    $field->$property = $change['after'];
                 } else {
-                    unset($field->{$change['property']});
+                    unset($field->$property);
                 }
             }
             $json = json_encode($definition, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES |

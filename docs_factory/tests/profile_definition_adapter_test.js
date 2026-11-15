@@ -5,6 +5,9 @@ const vm = require('node:vm');
 const context = vm.createContext({window: {}});
 vm.runInContext(fs.readFileSync(path.join(__dirname, '../../js/form-definition-editor.js'), 'utf8'), context);
 const source = JSON.parse(fs.readFileSync(path.join(__dirname, '../formfields.json'), 'utf8'));
+assert.equal(source.setup.section_hue, 200, 'Setup must retain its prior effective hue.');
+assert.equal(Object.hasOwn(source.setup.section_appearance, 'section_hue'), false,
+    'Setup must no longer contain the redundant nested hue.');
 const snapshot = JSON.stringify(source);
 const adapter = context.window.HOAFormDefinitionEditor.profileAdapter(source);
 assert.equal(JSON.stringify(adapter.export()), snapshot, 'No-op load/export must be structurally identical');
@@ -61,6 +64,22 @@ assert.equal(hue.review().valid, true, 'Zero hue must be valid.');
 assert.equal(hue.review().changes[0].field, null, 'Hue changes belong to the section.');
 hue.sections()[0].properties.section_hue = 361;
 assert.equal(hue.review().valid, false, 'Out-of-range hue must fail.');
+const appearance = context.window.HOAFormDefinitionEditor.profileAdapter({
+    section: {section_appearance: {section_hue: 150, other: {future: []}}}
+});
+const appearanceProperties = appearance.sections()[0].properties.section_appearance;
+appearanceProperties.section_hue = 0;
+assert.equal(appearance.review().changes[0].property, 'section_appearance.section_hue');
+assert.equal(appearance.review().valid, true, 'Zero appearance hue must pass.');
+appearanceProperties.section_hue = 361;
+assert.equal(appearance.review().valid, false, 'Out-of-range appearance hue must fail.');
+delete appearanceProperties.section_hue;
+assert.equal(appearance.review().valid, true, 'Appearance hue can be removed.');
+appearanceProperties.other.future.push('changed');
+assert.equal(appearance.review().valid, false, 'Other appearance properties remain protected.');
+const noOverride = context.window.HOAFormDefinitionEditor.profileAdapter({section: {section_appearance: {}}});
+noOverride.sections()[0].properties.section_appearance.section_hue = 30;
+assert.equal(noOverride.review().valid, false, 'New legacy appearance overrides cannot be created.');
 const numeric = context.window.HOAFormDefinitionEditor.profileAdapter({section: {n: {type: 'number', default_value: 1}}});
 numeric.sections()[0].fields[0].properties.default_value = Infinity;
 assert.equal(numeric.review().valid, false, 'Non-finite defaults fail validation.');

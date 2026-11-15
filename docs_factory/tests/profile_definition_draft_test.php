@@ -95,6 +95,30 @@ rejectedDraft(fn() => $validator->validate($layout, $d, $layoutRev), 'section_hu
 $withHue = '{"section":{"section_hue":0,"section_appearance":{"section_hue":150},"field":{"type":"text"}}}';
 $d = json_decode($withHue); unset($d->section->section_hue);
 checkDraft(count($validator->validate($withHue, $d, hash('sha256', $withHue))['changes']) === 1, 'Hue fallback must allow removing section override.');
-$d = json_decode($withHue); $d->section->section_appearance->section_hue = 3;
+$d = json_decode($withHue); $d->section->section_appearance->section_hue = 0;
+$changes = $validator->validate($withHue, $d, hash('sha256', $withHue))['changes'];
+checkDraft(count($changes) === 1 && $changes[0]['property'] === 'section_appearance.section_hue' &&
+    $changes[0]['before'] === 150 && $changes[0]['after'] === 0, 'Appearance hue changes must be reviewed.');
+$d = json_decode($withHue); unset($d->section->section_appearance->section_hue);
+checkDraft(count($validator->validate($withHue, $d, hash('sha256', $withHue))['changes']) === 1, 'Appearance hue can be removed.');
+$withoutAppearanceHue = '{"section":{"section_appearance":{"border":"retained"}}}';
+$d = json_decode($withoutAppearanceHue); $d->section->section_appearance->section_hue = 360;
+rejectedDraft(fn() => $validator->validate($withoutAppearanceHue, $d, hash('sha256', $withoutAppearanceHue)),
+    'section_appearance.section_hue');
+$legacyAppearanceHue = '{"section":{"section_appearance":{"section_hue":"legacy"}}}';
+$d = json_decode($legacyAppearanceHue); $d->section->section_appearance->section_hue = 10;
+rejectedDraft(fn() => $validator->validate($legacyAppearanceHue, $d, hash('sha256', $legacyAppearanceHue)), 'section_appearance.section_hue');
+foreach ([-1, 361, 1.5, '20', null] as $badHue) {
+    $d = json_decode($withHue); $d->section->section_appearance->section_hue = $badHue;
+    rejectedDraft(fn() => $validator->validate($withHue, $d, hash('sha256', $withHue)), 'section_appearance.section_hue');
+}
+$d = json_decode($withHue); $d->section->section_appearance->other = 'not allowed';
 rejectedDraft(fn() => $validator->validate($withHue, $d, hash('sha256', $withHue)), 'section_appearance');
+$d = json_decode($withHue); $d->section->section_appearance = [];
+rejectedDraft(fn() => $validator->validate($withHue, $d, hash('sha256', $withHue)), 'section_appearance');
+$setupHue = '{"setup":{"section_appearance":{"section_hue":200}}}';
+$d = json_decode($setupHue); $d->setup->section_appearance->section_hue = 210;
+rejectedDraft(fn() => $validator->validate($setupHue, $d, hash('sha256', $setupHue)), 'setup.section_appearance');
+$d = json_decode($layout); $d->section->section_appearance = (object)['section_hue' => 10];
+rejectedDraft(fn() => $validator->validate($layout, $d, $layoutRev), 'section_appearance');
 echo "PASS server profile draft review, revision, types and structure preservation\n";

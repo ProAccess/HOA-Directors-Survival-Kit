@@ -150,6 +150,30 @@
                     continue;
                 }
                 for (const fieldId of new Set([...Object.keys(before), ...Object.keys(after)])) {
+                    if (fieldId === 'section_appearance' && own(before, fieldId) && own(after, fieldId) &&
+                        before[fieldId] && after[fieldId] && typeof before[fieldId] === 'object' &&
+                        typeof after[fieldId] === 'object' && !Array.isArray(before[fieldId]) && !Array.isArray(after[fieldId])) {
+                        const oldAppearance = {...before[fieldId]};
+                        const newAppearance = {...after[fieldId]};
+                        const had = own(oldAppearance, 'section_hue');
+                        const has = own(newAppearance, 'section_hue');
+                        const oldHue = oldAppearance.section_hue;
+                        const newHue = newAppearance.section_hue;
+                        delete oldAppearance.section_hue;
+                        delete newAppearance.section_hue;
+                        if (!same(oldAppearance, newAppearance)) {
+                            errors.push(`${sectionId}.section_appearance: other appearance properties cannot be edited.`);
+                        }
+                        if (had === has && same(oldHue, newHue)) continue;
+                        if (sectionId === 'setup' || !had || typeof oldHue !== 'number' ||
+                            (has && (!Number.isInteger(newHue) || newHue < 0 || newHue > 360))) {
+                            errors.push(`${sectionId}.section_appearance.section_hue: enter a whole number from 0 to 360.`);
+                        } else {
+                            changes.push({section: sectionId, field: null, property: 'section_appearance.section_hue',
+                                beforePresent: had, before: had ? oldHue : null, afterPresent: has, after: has ? newHue : null});
+                        }
+                        continue;
+                    }
                     if (fieldId === 'section_hue') {
                         const had = own(before, fieldId);
                         const has = own(after, fieldId);
@@ -226,25 +250,29 @@
             const section = sections.find(item => item.id === picker.value);
             if (!section) return;
             node('h3', section.label, properties).className = 'profile-section-heading';
-            const hue = section.properties.section_hue;
+            const appearanceSettings = section.properties.section_appearance;
+            const legacyHue = appearanceSettings?.section_hue;
+            const hueTarget = legacyHue !== undefined && legacyHue !== null ? appearanceSettings : section.properties;
+            const hue = hueTarget.section_hue;
+            let appearanceJson;
             if (hue === undefined || typeof hue === 'number') {
                 const hueInput = control(properties, 'Section hue (0–360; blank uses fallback)',
                     invalidHues.get(section.id) ?? (hue === undefined ? '' : String(hue)), value => {
                         if (value === '') {
-                            delete section.properties.section_hue;
+                            delete hueTarget.section_hue;
                             invalidHues.delete(section.id);
                         } else if (/^\d+$/.test(value) && Number.isSafeInteger(Number(value)) && Number(value) <= 360) {
-                            section.properties.section_hue = Number(value);
+                            hueTarget.section_hue = Number(value);
                             invalidHues.delete(section.id);
                         } else {
                             invalidHues.set(section.id, value);
                         }
+                        if (appearanceJson) appearanceJson.textContent = JSON.stringify(appearanceSettings, null, 2);
                         changed();
                     });
                 hueInput.disabled = section.id === 'setup';
-                const override = section.properties.section_appearance?.section_hue;
-                if (override !== undefined && override !== null) {
-                    node('p', `Appearance hue ${JSON.stringify(override)} takes precedence over this section hue.`, properties);
+                if (hueTarget === appearanceSettings) {
+                    node('p', 'This older definition stores its effective hue in section appearance. Clearing it uses the section hue or global default.', properties);
                 }
             } else {
                 node('p', 'Section hue has a non-numeric value and is preserved read-only.', properties);
@@ -254,7 +282,7 @@
             node('summary', 'Section appearance (read-only)', appearance);
             node('p', 'Stored section appearance only; effective values may also come from other section settings or defaults. These settings are not applied in the preview.', appearance);
             if (Object.prototype.hasOwnProperty.call(section.properties, 'section_appearance')) {
-                node('pre', JSON.stringify(section.properties.section_appearance, null, 2), appearance);
+                appearanceJson = node('pre', JSON.stringify(section.properties.section_appearance, null, 2), appearance);
             } else {
                 node('p', 'No section appearance is defined.', appearance);
             }
@@ -359,7 +387,7 @@
         });
         ui.button('Preview local draft', () => {
             if (invalidWidths.size || invalidHues.size) {
-                ui.status.textContent = 'Correct invalid custom widths or section hues before previewing.';
+                ui.status.textContent = 'Correct invalid custom widths or hues before previewing.';
                 return;
             }
             preview.replaceChildren();

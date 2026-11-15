@@ -33,6 +33,27 @@ final class ProfileDefinitionDraft
                 continue;
             }
             foreach (array_unique([...array_keys(get_object_vars($before)), ...array_keys(get_object_vars($after))]) as $field) {
+                if ($field === 'section_appearance' && property_exists($before, $field) && property_exists($after, $field) &&
+                    $before->$field instanceof stdClass && $after->$field instanceof stdClass) {
+                    $oldAppearance = clone $before->$field;
+                    $newAppearance = clone $after->$field;
+                    $had = property_exists($oldAppearance, 'section_hue');
+                    $has = property_exists($newAppearance, 'section_hue');
+                    $oldHue = $had ? $oldAppearance->section_hue : null;
+                    $newHue = $has ? $newAppearance->section_hue : null;
+                    unset($oldAppearance->section_hue, $newAppearance->section_hue);
+                    if (!$this->equal($oldAppearance, $newAppearance)) {
+                        throw new InvalidArgumentException("Profile property cannot be edited: $section.section_appearance.");
+                    }
+                    if ($had === $has && $this->equal($oldHue, $newHue)) continue;
+                    if ($section === 'setup' || !$had || (!is_int($oldHue) && !is_float($oldHue)) ||
+                        ($has && (!is_int($newHue) || $newHue < 0 || $newHue > 360))) {
+                        throw new InvalidArgumentException("Profile property cannot be edited: $section.section_appearance.section_hue.");
+                    }
+                    $changes[] = ['section' => $section, 'field' => null, 'property' => 'section_appearance.section_hue',
+                        'beforePresent' => $had, 'before' => $oldHue, 'afterPresent' => $has, 'after' => $newHue];
+                    continue;
+                }
                 if ($field === 'section_hue') {
                     $had = property_exists($before, $field);
                     $has = property_exists($after, $field);

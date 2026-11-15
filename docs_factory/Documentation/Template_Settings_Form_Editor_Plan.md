@@ -578,13 +578,17 @@ preserved unless explicitly replaced. A blank alignment removes the explicit
 override; the current renderer does not consistently apply its calculated section
 alignment default.
 Section hue is optional and accepts whole numbers from 0 to 360; a blank value
-removes the section-level override. The renderer first uses a hue in
-`section_appearance`, then the section hue, then the global default. The editor
-shows when an appearance hue takes precedence and preserves that object unchanged.
+removes the currently edited hue and uses its fallback. New settings use the
+section-level hue. For compatibility with older definitions, the renderer still
+uses an existing non-null hue in `section_appearance` before the section hue
+and global default. The single hue control edits that legacy value when present;
+clearing it falls back to the section hue. New nested hue overrides cannot be
+created, and non-numeric legacy hues remain read-only. The appearance object and
+all other appearance settings are preserved.
 The **Section appearance (read-only)** disclosure shows the selected section's
 complete stored `section_appearance` value, including unfamiliar properties, or
-states when it is absent. It does not calculate effective inherited settings or
-edit the appearance object.
+states when it is absent. It does not calculate effective inherited settings;
+the hue control can change a pre-existing legacy hue in the object.
 The disabled-control preview does not render section appearance.
 Defaults, field types, validation rules and other properties are read-only.
 **Validate and review changes** checks locally and then sends the draft to the
@@ -611,7 +615,7 @@ must reload to use the new definition. No-op saves are rejected.
 eligible text for matching existing fields of the same type onto the current
 definition, leaving Setup, new fields, options and other newer properties intact.
 Field alignment and width are retained from the current definition, not restored
-from the backup. Section hue is also retained.
+from the backup. Section hue and appearance hue are also retained.
 It does not write or restore the complete file; the result must be reviewed and
 explicitly saved. Some backup fields may not be eligible and are not restored.
 The simplified preview is not a substitute for testing representative profiles.
