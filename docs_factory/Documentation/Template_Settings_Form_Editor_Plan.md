@@ -723,15 +723,17 @@ can create independent caches with explicitly supplied evaluation, snapshot,
 fetch and update dependencies. The live singleton retains its existing API and
 refresh behavior. Independent instances have an idempotent `dispose()` that
 cancels queued work and active requests, rejects pending consumers and prevents
-late updates. A preview must configure a separate instance with draft-only sources,
-dispose it on teardown and must not use the live root implementation for draft
-data; preview wiring remains necessary.
+late updates. `HOAProfilePreviewHelp.create()` binds an independent cache to
+one preview's draft fields and definitions, with explicit fetch and update
+callbacks and author-friendly errors. Its root-compatible help reader never
+accepts a source from the caller. A future preview root must refresh this
+service as needed and dispose it on teardown; it is not mounted yet.
 `HOAProfileExpressionValues.fieldValue()` is shared by the live expression
 wrapper and the Forms Editor, so preview snapshots can use the same checkbox
 and field-value conversion without depending on live profile state.
 `HOATemplateBalancedExpressions.find()` exposes the existing balanced-expression
 parser to both pages; the live global wrapper and expression analysis remain in
-the profile page. Preview help still needs its own cache and lifecycle wiring.
+the profile page. Preview help uses both shared helpers without live profile state.
 Field edits delegate education-organization metadata handling to the form root;
 the live root retains the existing unlink helper and profile fields. A preview
 must supply its own edit handler rather than invoking the live implementation.
