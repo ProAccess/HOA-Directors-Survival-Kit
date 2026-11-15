@@ -561,7 +561,11 @@ review, validate, and explicitly save it. A recovery draft must still retain any
 identifiers introduced after that backup; destructive identifier migration is
 not implemented.
 
-Administrators see **Inspect profile definition** in the definition editor.
+Administrators can open **Forms Editor** from the account menu and select
+**Inspect profile definition**, independently of Author mode. The page and
+profile API both verify administrator permission against the database. The
+Publication Properties definition editor is limited to the current template
+and does not offer a profile-inspection entry point.
 The server refreshes administrator permission from the database. The adapter
 retains the complete original structure, including active/unfinished `setup`
 properties, appearance, options, expressions, and unknown features. Its section
@@ -586,11 +590,23 @@ No-op adapter load/export is structurally identical, including empty objects and
 arrays. Administrator-only live writes, backups/recovery for profile definitions,
 system-field protections, and live-renderer fidelity remain future work.
 
+As preparation for safe profile saves, the jurisdiction splicer uses
+`ProfileDefinitionStore` to serialize cooperating writers, retain the exact
+previous bytes in a uniquely named backup, and replace the definition atomically.
+The standalone splicer calls the same implementation. It preserves existing
+country help and JSON object/array distinctions. The lock is advisory: manual
+edits and other nonparticipating writers are not protected from races. A future
+profile save must use the same lock, check its revision within that lock, and
+validate expression-bearing help as well as ordinary text. The initial intended
+save scope is labels, placeholders and help; validation-rule editing is a
+separate later step.
+
 Verification:
 
 ```bash
 php docs_factory/tests/form_definition_editor_test.php
 php docs_factory/tests/profile_definition_draft_test.php
+php docs_factory/tests/profile_definition_store_test.php
 node docs_factory/tests/profile_definition_adapter_test.js
 ```
 

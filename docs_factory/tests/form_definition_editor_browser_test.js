@@ -38,6 +38,7 @@ async function runFormDefinitionEditorTests(folder) {
         check(!(await api({action: 'profile_save', source: {}})).success, 'Profile saving must have no endpoint.');
         await HOAFormDefinitionEditor.openTemplate(folder, `${folder}_YAML.yaml`, () => {saved = true;});
         check(!!editor(), 'Visual editor missing.');
+        check(!button('Inspect profile definition'), 'Template editor must not offer profile inspection.');
         change('Title', 'Fixture definition revised');
         change('New section identifier', 'added_section');
         change('New section label', 'Added section');
@@ -105,7 +106,7 @@ async function runFormDefinitionEditorTests(folder) {
             check(!forgedResult.success && forgedResult.status === 422, 'Unsupported profile edits must be rejected on the server.');
             const badCsrf = await api({action: 'profile_validate', revision: profileBefore.revision, definition: profileBefore.source, csrf: 'invalid'});
             check(!badCsrf.success && badCsrf.status === 403, 'Profile validation must reject invalid CSRF.');
-            button('Inspect profile definition').click();
+            await HOAFormDefinitionEditor.openProfile();
             await wait(() => document.querySelectorAll('dialog.hoa-definition-editor').length === 2);
             const inspector = Array.from(document.querySelectorAll('dialog.hoa-definition-editor')).at(-1);
             const reviewButtons = () => Array.from(inspector.querySelectorAll('button'))

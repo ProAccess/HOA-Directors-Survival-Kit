@@ -145,6 +145,7 @@
                         echo "<div class='dropdown-divider'></div>";
                         echo "<a class='dropdown-item' href='/pages/admin.php'><i class='fas fa-tachometer-alt'></i> Site Administration</a>";
                         echo "<a class='dropdown-item' href='/pages/admin_legal_packages.php'><i class='fas fa-balance-scale'></i> Legal Packages</a>";
+                        echo "<a class='dropdown-item' href='/pages/admin_forms.php'><i class='fas fa-edit'></i> Forms Editor</a>";
                         echo "<div class='dropdown-divider'></div>";
                         echo "<a class='dropdown-item' href='/pages/logout.php'>Logout</a>";
                         break;

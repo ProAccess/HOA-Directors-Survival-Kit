@@ -561,13 +561,12 @@
                 jsonDetails.inert = false;
             }
         }, true);
-        if (loaded.is_admin) ui.button('Inspect profile definition', openProfile);
         ui.button('Cancel', () => {if (!saving) ui.dialog.close();});
         render();
     }
 
     window.HOAFormDefinitionEditor = Object.freeze({
-        openTemplate, profileAdapter,
+        openTemplate, openProfile, profileAdapter,
         previewValues(folder, yamlFile, definition, profile, draft) {
             return request({action: 'validate', folder, yaml_file: yamlFile, definition, profile, draft});
         }

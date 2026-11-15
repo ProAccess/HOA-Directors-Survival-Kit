@@ -152,24 +152,32 @@ class JurisdictionSync
         $formfieldsPath = $formfieldsPath ?? self::defaultFormfieldsPath();
         $generatedDir   = $generatedDir   ?? self::defaultGeneratedDir();
 
-        if (!is_file($formfieldsPath)) {
-            throw new \RuntimeException("Not found: $formfieldsPath");
-        }
-        $data = json_decode(file_get_contents($formfieldsPath), true);
-        if (!is_array($data)) {
-            throw new \RuntimeException("Could not parse formfields.json");
-        }
-
         $countryOpts       = self::loadGenerated($generatedDir, 'country_options.json');
         $mgCountryOpts     = self::loadGenerated($generatedDir, 'mg_country_options.json');
         $stateMergedOpts   = self::loadGenerated($generatedDir, 'state_abbr_options.merged.json');
         $mgStateMergedOpts = self::loadGenerated($generatedDir, 'mg_state_abbr_options.merged.json');
 
+        return ProfileDefinitionStore::update($formfieldsPath, static fn(string $original): string =>
+            self::spliceOptions($original, $countryOpts, $mgCountryOpts, $stateMergedOpts, $mgStateMergedOpts)
+        );
+    }
+
+    private static function spliceOptions(
+        string $original,
+        \stdClass $countryOpts,
+        \stdClass $mgCountryOpts,
+        \stdClass $stateMergedOpts,
+        \stdClass $mgStateMergedOpts
+    ): string {
+        $data = json_decode($original);
+        if (!$data instanceof \stdClass) {
+            throw new \RuntimeException("Could not parse formfields.json");
+        }
         $located = ['country' => null, 'state_abbr' => null, 'mg_country' => null, 'mg_state_abbr' => null];
         foreach ($data as $sectionKey => $section) {
-            if (!is_array($section)) continue;
+            if (!$section instanceof \stdClass) continue;
             foreach (array_keys($located) as $fname) {
-                if (isset($section[$fname]) && is_array($section[$fname])) {
+                if (isset($section->$fname) && $section->$fname instanceof \stdClass) {
                     $located[$fname] = $sectionKey;
                 }
             }
@@ -180,21 +188,21 @@ class JurisdictionSync
             }
         }
 
-        $data[$located['country']]['country'] = self::makeCountryField(
-            $data[$located['country']]['country'],
+        $data->{$located['country']}->country = self::makeCountryField(
+            $data->{$located['country']}->country,
             $countryOpts
         );
-        $data[$located['mg_country']]['mg_country'] = self::makeCountryField(
-            $data[$located['mg_country']]['mg_country'],
+        $data->{$located['mg_country']}->mg_country = self::makeCountryField(
+            $data->{$located['mg_country']}->mg_country,
             $mgCountryOpts
         );
-        $data[$located['state_abbr']]['state_abbr'] = self::makeStateField(
-            $data[$located['state_abbr']]['state_abbr'],
+        $data->{$located['state_abbr']}->state_abbr = self::makeStateField(
+            $data->{$located['state_abbr']}->state_abbr,
             $stateMergedOpts,
             'country'
         );
-        $data[$located['mg_state_abbr']]['mg_state_abbr'] = self::makeStateField(
-            $data[$located['mg_state_abbr']]['mg_state_abbr'],
+        $data->{$located['mg_state_abbr']}->mg_state_abbr = self::makeStateField(
+            $data->{$located['mg_state_abbr']}->mg_state_abbr,
             $mgStateMergedOpts,
             'mg_country'
         );
@@ -213,19 +221,7 @@ class JurisdictionSync
             $pretty4
         );
 
-        $backup = $formfieldsPath . '.bak-' . date('Ymd-His');
-        if (!copy($formfieldsPath, $backup)) {
-            throw new \RuntimeException("Could not create backup at $backup");
-        }
-        if (file_put_contents($formfieldsPath, $pretty2 . "\n") === false) {
-            throw new \RuntimeException("Could not write formfields.json");
-        }
-
-        return [
-            'path'   => $formfieldsPath,
-            'backup' => $backup,
-            'bytes'  => strlen($pretty2) + 1,
-        ];
+        return $pretty2 . "\n";
     }
 
     /**
@@ -294,30 +290,30 @@ class JurisdictionSync
     private const COUNTRY_HLP_MSG =
     "The country in which {ifThen(lengthOf(assn_name) > 2, assn_name + \" \", \"your association\")} is physically located. Selecting a different country adjusts the list of regions available in the State/Region dropdown.";
 
-    private static function makeCountryField(array $existing, array $generatedOpts): array
+    private static function makeCountryField(\stdClass $existing, \stdClass $generatedOpts): \stdClass
     {
         $out = $existing;
-        $out['type']          = 'select_smart';
-        $out['placeholder']   = $existing['placeholder']   ?? 'Country';
-        $out['width']         = $existing['width']         ?? 'cf_size_medium';
-        $out['default_value'] = $existing['default_value'] ?? 'us';
-        $out['hlpMsg']        = self::COUNTRY_HLP_MSG;
-        $out['options']       = $generatedOpts;
-        unset($out['select']);    // legacy CSV pipeline reference
-        unset($out['errCheck']);  // dropdown enforces validity
+        $out->type          = 'select_smart';
+        $out->placeholder   = $existing->placeholder   ?? 'Country';
+        $out->width         = $existing->width         ?? 'cf_size_medium';
+        $out->default_value = $existing->default_value ?? 'us';
+        $out->hlpMsg        = $existing->hlpMsg ?? self::COUNTRY_HLP_MSG;
+        $out->options       = $generatedOpts;
+        unset($out->select);
+        unset($out->errCheck);
         return $out;
     }
 
-    private static function makeStateField(array $existing, array $generatedOpts, string $parentName): array
+    private static function makeStateField(\stdClass $existing, \stdClass $generatedOpts, string $parentName): \stdClass
     {
         $out = $existing;
-        $out['type']          = 'select_smart';
-        $out['placeholder']   = $existing['placeholder']   ?? 'State abbrev';
-        $out['width']         = $existing['width']         ?? 'cf_size_small';
-        $out['depends_on']    = $parentName;
-        $out['default_value'] = $existing['default_value'] ?? '';
-        $out['options']       = $generatedOpts;
-        unset($out['select']);
+        $out->type          = 'select_smart';
+        $out->placeholder   = $existing->placeholder   ?? 'State abbrev';
+        $out->width         = $existing->width         ?? 'cf_size_small';
+        $out->depends_on    = $parentName;
+        $out->default_value = $existing->default_value ?? '';
+        $out->options       = $generatedOpts;
+        unset($out->select);
         return $out;
     }
 
@@ -333,14 +329,14 @@ class JurisdictionSync
         $written[basename($path)] = $path;
     }
 
-    private static function loadGenerated(string $dir, string $name): array
+    private static function loadGenerated(string $dir, string $name): \stdClass
     {
         $path = $dir . '/' . $name;
         if (!is_file($path)) {
             throw new \RuntimeException("Missing generated file: $path (run regenerateOptionFiles first)");
         }
-        $arr = json_decode(file_get_contents($path), true);
-        if (!is_array($arr)) {
+        $arr = json_decode(file_get_contents($path));
+        if (!$arr instanceof \stdClass) {
             throw new \RuntimeException("Could not parse $path");
         }
         return $arr;

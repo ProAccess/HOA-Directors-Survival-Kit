@@ -97,6 +97,7 @@ docs_factory/gendocs/legal_packages/cache/spend_ledgers/
 # Backup and temporary files
 *.backup
 *.bak
+docs_factory/formfields.json.bak-*
 *.tmp
 ~*
 
