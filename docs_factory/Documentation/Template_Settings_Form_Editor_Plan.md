@@ -815,6 +815,10 @@ invoke this mount or replace its simplified preview.
 The disposable-browser root test exercises two simultaneous roots, field and
 section validation, draft-only proof output, dialog-owned dropdown portals,
 isolated teardown and the unchanged saved-definition revision.
+`HOAProfilePreviewPanel` supplies an accessible status, visible errors and
+section proof presentation to an isolated root. It hides displayed proof when
+sample values change and owns the root's teardown. The panel is not yet
+connected to the Forms Editor preview button.
 Disable-rule debug logging delegates through each root, so preview components
 do not depend on the live page's `Logger` global.
 Uploads and other component behavior still use

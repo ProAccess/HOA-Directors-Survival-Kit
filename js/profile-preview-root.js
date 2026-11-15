@@ -10,8 +10,9 @@
             typeof root.HOAProfileExpressionValues?.fieldValue !== 'function') {
             throw new Error('Profile preview renderer dependencies are unavailable.');
         }
-        if (!options || typeof options.onHelpUpdated !== 'function') {
-            throw new TypeError('Profile preview requires a help update callback.');
+        if (!options || typeof options.onHelpUpdated !== 'function' ||
+            typeof options.onValuesChanged !== 'function') {
+            throw new TypeError('Profile preview requires help update and value change callbacks.');
         }
         root.Vue.use(root.BootstrapVue);
         if (!registered.has(root.Vue)) {
@@ -50,6 +51,7 @@
                 watch: {
                     profilePreviewHelpSnapshot() {
                         services.refreshHelp();
+                        options.onValuesChanged();
                     }
                 },
                 errorCaptured(error) {

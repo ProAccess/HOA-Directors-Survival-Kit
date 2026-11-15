@@ -26,6 +26,7 @@ async function runProfilePreviewRootTests() {
                 onValidationChange: state => states[index].push(state),
                 onCompleteness() {},
                 onHelpUpdated() {},
+                onValuesChanged() {},
                 onError: (error, source) => errors[index].push(`${source}: ${error.message}`),
                 onDebug() {},
                 notify() {},

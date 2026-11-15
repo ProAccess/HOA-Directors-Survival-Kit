@@ -108,6 +108,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
     <script src="/js/profile-preview-foundation.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/profile-preview-foundation.js'); ?>"></script>
     <script src="/js/profile-preview-services.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/profile-preview-services.js'); ?>"></script>
     <script src="/js/profile-preview-root.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/profile-preview-root.js'); ?>"></script>
+    <script src="/js/profile-preview-panel.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/profile-preview-panel.js'); ?>"></script>
     <script src="/js/form-definition-editor.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/form-definition-editor.js'); ?>"></script>
     <script>
         document.getElementById('open-profile-definition').addEventListener('click', async event => {
