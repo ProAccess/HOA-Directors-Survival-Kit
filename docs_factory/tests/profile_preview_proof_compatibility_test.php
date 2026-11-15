@@ -1,0 +1,74 @@
+<?php
+declare(strict_types=1);
+
+require_once dirname(__DIR__, 2) . '/vendor/autoload.php';
+require_once dirname(__DIR__) . '/config.php';
+
+use HOAKit\FormHelpExpressionEvaluator;
+use HOAKit\TemplateExpressionHandler;
+
+function proofCheck(bool $condition, string $message): void
+{
+    if (!$condition) throw new RuntimeException($message);
+}
+
+$definition = json_decode(file_get_contents(dirname(__DIR__) . '/formfields.json'), true, 512, JSON_THROW_ON_ERROR);
+$values = [];
+$types = [];
+foreach ($definition as $section) {
+    foreach ($section as $name => $field) {
+        if (!is_array($field) || !isset($field['type'])) continue;
+        $types[$name] = $field['type'];
+        if (in_array($field['type'], ['checkbox', 'checkbox_h'], true)) {
+            $options = array_fill_keys(array_keys($field['options'] ?? []), false);
+            $values[$name] = count($options) === 1 ? false : $options;
+        } else {
+            $values[$name] = $field['default_value'] ?? '';
+        }
+    }
+}
+$values['clubhouses'] = '2';
+$values['clubhouse_ref'] = 'clubhouse';
+$values['pools'] = '1';
+$values['assn_name'] = 'Sample Association';
+$values['formal_name'] = 'Sample Association Inc.';
+$values['restricted_commons'] = ['Patios' => true, 'Decks' => false];
+
+$engine = new FormHelpExpressionEvaluator();
+$unsupported = [];
+$count = 0;
+foreach ($definition as $sectionName => $section) {
+    if (!isset($section['section_proof'])) continue;
+    proofCheck(is_string($section['section_proof']), "$sectionName proof must be text.");
+    preg_match_all('/\{([^{}]+)\}/', $section['section_proof'], $matches);
+    $results = $engine->evaluate($matches[1], $values, $types);
+    proofCheck(count($results) === count($matches[1]), "$sectionName result count differs.");
+    foreach ($results as $index => $result) {
+        $count++;
+        if (!$result['success']) {
+            $unsupported[] = [$sectionName, $matches[1][$index], strip_tags($result['error'])];
+        }
+    }
+}
+proofCheck($count > 20, 'The full current proof expression inventory must be included.');
+proofCheck(count($unsupported) === 10, 'Review proof compatibility: the current unsupported-expression count changed.');
+foreach ($unsupported as [$sectionName, $expression, $error]) {
+    proofCheck($sectionName === 'ar_Assets_fields' && str_starts_with($expression, 'conditionalPlural(') &&
+        str_contains($error, 'Function not permitted'), 'Unexpected help-evaluator proof failure: ' . $expression);
+}
+
+$handler = new TemplateExpressionHandler();
+$handler->setVariableTypes($types);
+$plural = $handler->evaluate("conditionalPlural('clubhouses', 2, clubhouse_ref, ', ')", $values);
+proofCheck($plural['success'] && $plural['result'] === 'two clubhouses, ',
+    'Proof evaluation needs populated named-field conditionalPlural behavior.');
+$handler = new TemplateExpressionHandler();
+$handler->setVariableTypes($types);
+$singular = $handler->evaluate("conditionalPlural('pools', 2, 'swimming pool', ', ')", $values);
+proofCheck($singular['success'] && $singular['result'] === 'one swimming pool, ',
+    'Proof evaluation needs singular conditionalPlural behavior.');
+proofCheck(str_contains($definition['ar_GovDocs_fields']['section_proof'], '<em>') &&
+    str_contains($definition['ar_GovDocs_fields']['section_proof'], '<br>'),
+    'Proof display must account for existing markup and untrusted interpolated values.');
+
+echo "PASS $count proof expressions inventoried; 10 conditionalPlural calls require a proof-specific policy\n";

@@ -771,7 +771,12 @@ preview root must supply visible status/error callbacks and dispose it on teardo
 the service is not mounted yet. Successful section proof
 display also delegates through the root; the
 live root still uses the shared expression evaluator and dialog. A preview must
-supply its own proof behavior. Uploads and other component behavior still use
+supply its own proof behavior. The current help evaluator rejects all ten
+`conditionalPlural` calls in the Assets proof; it must not be used as a
+success-shaped proof substitute. `profile_preview_proof_compatibility_test.php`
+inventories current proof expressions and characterizes that incompatibility.
+Proof display must also safely handle existing markup and interpolated values.
+Uploads and other component behavior still use
 live or document-wide services and are not safe for a separate preview.
 
 After reviewing the current draft, an administrator can confirm **Save profile
