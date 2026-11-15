@@ -2,11 +2,9 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const loadProfileInput = require('./profile_input_component_fixture');
 
 const source = fs.readFileSync(path.join(__dirname, '../../pages/profiler_form.php'), 'utf8');
-const start = source.indexOf('                        process_smart_select: async function()');
-const end = source.indexOf('                        // ── Custom combobox helpers', start);
-assert.ok(start >= 0 && end > start);
 const rootStart = source.indexOf('                        buildProfileSmartSelectOptions(field, parentValue)');
 const rootEnd = source.indexOf('                        // Complete EMPTY profile fields', rootStart);
 assert.ok(rootStart >= 0 && rootEnd > rootStart);
@@ -18,7 +16,7 @@ const context = vm.createContext({
     CSS: {escape: value => value},
     console: {log() {}, warn: message => warnings.push(message)}
 });
-vm.runInContext('var methods = {' + source.slice(start, end) + '};', context);
+context.methods = loadProfileInput(context).methods;
 vm.runInContext('var rootMethods = {' + source.slice(rootStart, rootEnd) + '};', context);
 vm.runInContext(fs.readFileSync(path.join(__dirname, '../../js/profile-smart-select.js'), 'utf8'),
     Object.assign(context, {window: {}}));

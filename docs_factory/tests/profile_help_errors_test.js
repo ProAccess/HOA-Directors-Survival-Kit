@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const loadProfileInput = require('./profile_input_component_fixture');
 
 const source = fs.readFileSync(path.join(__dirname, '../../pages/profiler_form.php'), 'utf8');
 const warnings = [];
@@ -62,6 +63,9 @@ context.HOAProfileHelp.snapshot = () => ({values: {example: 0}});
 assert.match(context.getVariablesTabContent(), /Current: 0/);
 context.HOAProfileHelp.snapshot = () => ({values: {example: '<img>'}});
 assert.match(context.getVariablesTabContent(), /Current: &lt;img&gt;/);
-assert.match(source, /return HOAProfileHelp\.read\(this\.fld\.hlpMsg, fields, formsdata\)/,
-    'Profile tooltips must use the shared Symfony help cache.');
+assert.match(source, /return HOAProfileHelp\.read\(text, fields, formsdata\)/,
+    'The live root must use the shared Symfony help cache.');
+const field = loadProfileInput(context);
+assert.match(field.methods.getHelp.toString(), /this\.\$root\.readProfileFieldHelp\(this\.fld\.hlpMsg\)/,
+    'Profile tooltips must delegate help to their root.');
 console.log('PASS help-only errors, author diagnostics, recovery and escaped variable descriptions');

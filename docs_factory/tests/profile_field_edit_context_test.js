@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const loadProfileInput = require('./profile_input_component_fixture');
 
 const source = fs.readFileSync(path.join(__dirname, '../../pages/profiler_form.php'), 'utf8');
 function extract(start, end) {
@@ -16,8 +17,7 @@ const context = vm.createContext({
     fields: liveFields,
     window: {hoaEdOrgCapture: {handleFieldEdit(fields, name) { calls.push([fields, name]); }}}
 });
-vm.runInContext('var field = {' + extract('                        reformatInput() {',
-    '                        async validate(silent)') + '};', context);
+context.field = loadProfileInput(context).methods;
 vm.runInContext('var root = {' + extract('                        handleProfileFieldEdit(fieldName)',
     '                        buildProfileSmartSelectOptions(') + '};', context);
 

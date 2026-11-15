@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const loadProfileInput = require('./profile_input_component_fixture');
 
 const source = fs.readFileSync(path.join(__dirname, '../../pages/profiler_form.php'), 'utf8');
 function extract(start, end) {
@@ -18,8 +19,7 @@ const context = vm.createContext({
     theme_target: 'target',
     apply_appearance: (...args) => { calls.push(args); return 'applied'; }
 });
-vm.runInContext('var field = {' + extract('                        btn_function: function()',
-    '                        openFilePicker()') + '};', context);
+context.field = loadProfileInput(context).methods;
 vm.runInContext('var root = {' + extract('                        executeProfileButtonAction(component)',
     '                        buildProfileSmartSelectOptions(') + '};', context);
 

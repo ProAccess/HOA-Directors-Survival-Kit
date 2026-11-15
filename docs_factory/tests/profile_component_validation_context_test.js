@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const loadProfileInput = require('./profile_input_component_fixture');
 
 const source = fs.readFileSync(path.join(__dirname, '../../pages/profiler_form.php'), 'utf8');
 const moduleSource = fs.readFileSync(path.join(__dirname, '../../js/profile-form-components.js'), 'utf8');
@@ -20,8 +21,7 @@ const context = vm.createContext({
     formVerifiedAtLeastOnce: false,
     window: {}
 });
-vm.runInContext('var field = {' + extract('                        async validate(silent)',
-    '                        applyValidationResult: function(result)') + '};', context);
+context.field = loadProfileInput(context).methods;
 vm.runInContext(moduleSource, context);
 context.window.HOAProfileFormComponents.registerSection({
     component(name, options) {

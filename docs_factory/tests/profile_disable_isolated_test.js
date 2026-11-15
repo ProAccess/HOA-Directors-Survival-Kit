@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const loadProfileInput = require('./profile_input_component_fixture');
 
 const root = path.join(__dirname, '../..');
 const page = fs.readFileSync(path.join(root, 'pages/profiler_form.php'), 'utf8');
@@ -44,10 +45,7 @@ for (const condition of ['true', '{window.mutated=true}', '{this.fld.value.inclu
     assert.throws(() => isolated({fld: {value: 'self'}}, {condition}), /Unsupported profile disable condition/);
 }
 assert.equal(context.window.mutated, false);
-const applyStart = page.indexOf('                        applyDisableRules: function()');
-const applyEnd = page.indexOf('                        process_smart_select:', applyStart);
-assert.ok(applyStart >= 0 && applyEnd > applyStart);
-vm.runInContext('var field = {' + page.slice(applyStart, applyEnd) + '};', context);
+context.field = loadProfileInput(context).methods;
 function fixture(value) {
     const node = {
         disabled: false,

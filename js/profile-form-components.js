@@ -267,6 +267,724 @@
 
     }
 
+    function registerInput(Vue) {
+        Vue.component('input-item', { // =========== Define a new component for input field
+            data() {
+                return {
+                    inputValue: "",
+                    comboOpen: false, // combobox panel visibility
+                    comboFilter: '', // text the user is typing in the combobox
+                    comboDirty: false, // true once user types while panel is open
+                    // comboTop/Left/Width removed — panel is a body-level DOM portal
+                };
+            },
+            props: {
+                section: Object,
+                row: Array,
+                fld: Object,
+                fldname: String,
+                section_color: String,
+                fldLabel: String,
+                lastFldState: String,
+                newState: String,
+                emsg: String,
+                errMsg: String,
+                function_params: String,
+                /*                        inputType: {
+                                           type: String,
+                                           default: 'text'
+                                       },
+                */
+            },
+            emits: {
+                iconError: String,
+            },
+
+            methods: {
+                // 'width' in formfields.json is a size class ("cf_size_small") or, for a field the scale does not
+                // fit, a CSS length ("100px"); a length becomes the field's width, anything else its class.
+                fieldWidthIsLength: function() {
+                    return /^\d+(\.\d+)?(px|em|rem|ch|%)$/.test(String(this.fld.width ?? '').trim());
+                },
+                fieldWidthClass: function() {
+                    return this.fieldWidthIsLength() ? '' : this.fld.width;
+                },
+                fieldWidthStyle: function() {
+                    return this.fieldWidthIsLength() ? {
+                        width: String(this.fld.width).trim()
+                    } : {};
+                },
+                getHelp: function() {
+                    if (this.fld.hlpMsg == undefined) { // Ensure help message exists
+                        this.fld.hlpMsg = "";
+                    }
+                    return this.$root.readProfileFieldHelp(this.fld.hlpMsg);
+                },
+
+                screenAndReformatInput(event) {
+                    let value = event.target.value;
+                    switch (this.fld.type) {
+                        case 'number':
+                            //value = value.replace(/[^0-9]/g, ''); // Allow only digits
+                            value = value.replace(/[^0-9.,]/g, ''); // Allow only digits
+                            break;
+                        case 'tel':
+                            value = value.replace(/[^0-9\-+() ]/g, ''); // Allow digits, dashes, plus, parentheses, and spaces
+                            break;
+                        case 'email':
+                            value = value.replace(/[^a-zA-Z0-9@._-]/g, ''); // Allow alphanumeric characters and email-specific symbols
+                            break;
+                        case 'url':
+                            value = value.replace(/[^a-zA-Z0-9:/.?&=_-]/g, ''); // Allow URL-specific characters
+                            break;
+                        default:
+                            // For text and other input types, no specific screening
+                            break;
+                    }
+                    //this.inputValue = value;
+                    this.fld.value = value;
+                },
+
+                reformatInput() {
+                    switch (this.fld.type) {
+                        case 'tel':
+                            // Example: Reformat phone number to (123) 456-7890
+                            this.fld.value = this.fld.value.replace(
+                                /^(\d{3})(\d{3})(\d{4})$/,
+                                '($1) $2-$3'
+                            );
+                            break;
+                        case 'email':
+                            // Example: Convert email to lowercase
+                            this.fld.value = this.fld.value.toLowerCase();
+                            break;
+                        case 'url':
+                            // Example: Ensure URL starts with http:// or https://
+                            if (
+                                this.fld.value &&
+                                !/^https?:\/\//i.test(this.fld.value)
+                            ) {
+                                this.fld.value = 'http://' + this.fld.value;
+                            }
+                            break;
+                        default:
+                            // For text and other input types, no specific reformatting
+                            break;
+                    }
+                    this.$root.handleProfileFieldEdit(this.fldname);
+                    this.validate(false); // Validate field and display any error status and message
+                },
+
+                async validate(silent) {
+                    if ((this.fld.type === "checkbox" || this.fld.type === "checkbox_h") && Object.keys(this.fld.options).length === 1) {
+                        this.fld.value = Object.values(this.fld.options)[0];
+                    }
+                    this.applyDisableRules();
+                    const state = await this.$root.getProfileComponentValidation();
+                    if (state.status !== 'ready' || !this.$root.isProfileComponentValidationCurrent(state)) return null;
+                    const result = this.applyValidationResult(state.results[this.fldname]);
+                    this.$root.recheckProfileAfterFieldValidation();
+                    return result;
+                },
+
+                applyValidationResult: function(result) {
+                    // Note:  'errMsg' is previous error message.  'emsg' is new error message.
+                    let emsg = result.message;
+                    let newState = "ok"; // Initialize new state
+                    let lastFldState = ""; // Initialize last field state
+
+                    this.iconError = ""; // Initialize icon error
+                    if (this.fld.errMsg == undefined) { // Ensure error message exists
+                        this.fld.errMsg = "";
+                    }
+                    if (this.fld.errMsg.length > 0) { // Determine previous state
+                        lastFldState = "error";
+                    } else {
+                        lastFldState = "ok";
+                    }
+
+                    this.fld.errCheck = this.fld.errCheck ?? ""; // See if error check exists
+                    if (this.fld.errCheck !== "") { // If error check exists
+                        newState = (emsg === "" ? "ok" : "error");
+                        if (newState == "ok" && lastFldState == "error") {
+                            this.iconError = "errorToOk";
+                            this.section._section_errors -= 1; // Decrement section error count
+                        } else if (newState == "error" && lastFldState == "ok") {
+                            this.iconError = "okToError";
+                            this.section._section_errors += 1; // Increment section error count
+                        } else {
+                            this.iconError = "";
+                        }
+                        this.$emit('iconAnim', [this.fldname, this.iconError, emsg]); // Emit icon animation back to parent
+                        if (lastFldState !== newState) { // If state has changed, trigger revision of section error status
+                            this.$emit('triggerremoveSecStatus'); // Trigger display of section status
+                        }
+                    }
+                    return [this.iconError, emsg]; // Return error message
+                },
+
+                // Apply this field's `disable` rule(s) (single {condition, targets} object
+                // or an array of them) against its CURRENT value. Callable independently of
+                // validate() so initial page render / profile load can sync disabled state
+                // without re-running error checks on untouched fields.
+                applyDisableRules: function() {
+                    if (!this.fld.disable) return;
+                    const disableRules = Array.isArray(this.fld.disable) ? this.fld.disable : [this.fld.disable];
+                    for (const rule of disableRules) {
+                        if (this.$root.evaluateProfileDisableCondition(this, rule, disableRules)) { // If condition exists to disable specified inputs
+                            for (let f of rule.targets) {
+                                let iname = this.$root.profileControlName(f);
+                                let element = this.$root.$el.querySelector('[name="' + CSS.escape(iname) + '"]');
+                                if (element) {
+                                    element.setAttribute("disabled", "disabled");
+                                }
+                            }
+                            Logger.debug("Disabled: " + rule.targets.join(", "));
+                        } else {
+                            for (let f of rule.targets) {
+                                let iname = this.$root.profileControlName(f);
+                                let element = this.$root.$el.querySelector('[name="' + CSS.escape(iname) + '"]');
+                                if (element) {
+                                    element.removeAttribute("disabled");
+                                }
+                            }
+                            Logger.debug("Enabled: " + rule.targets.join(", "));
+                        }
+                    }
+                },
+
+                process_smart_select: async function() { // Process smart select field entry
+                    const val_selected = this.fld.value; // Get selected value
+                    const formFields = this.$root.fields;
+                    let validation_result;
+                    let selectionValid = true;
+                    let _columns;
+                    let i = 0;
+                    try { // Get columns of alternative values if select_smart dropdown
+                        let opts = this.fld.opts; // Get selected value
+                        _columns = this.fld.options._columns ?? [0]; // Get columns of alternative values
+                        let first_column = this.fld.options._columns[0] ?? 0; // Get first, key column
+                        let _select_column = this.fld.options._select_column ?? 0; // Get column to display in smart select menu
+                        let _record_column = this.fld.options._record_column ?? 0; // Get column to record
+                        if (val_selected !== "") { // If value selected
+                            //while (val_selected !== _columns[i][_select_column] && i < _columns.length) { // Locate option that includes selected value
+                            while (val_selected !== _columns[i][_select_column] && i < _columns.length) { // Locate option that includes selected value
+                                i++; // Increment counter
+                            }
+                            if (val_selected === _columns[i][_select_column]) { // Set value to user-selected option
+                                this.fld.value = _columns[i][_record_column]; // Set value to column for recording
+                                selectionValid = true;
+                            } else {
+                                selectionValid = false;
+                                console.warn("The selected value " + val_selected + " was not found in the list of options (options_list) for the field " + this.fldname + ". (Did you forget to include it?)");
+                            }
+                        }
+                    } catch (e) {
+                        selectionValid = false;
+                        //console.warn("The 'select_smart' dropdown input for the '" + this.fldname + "' field is not correctly configured for use with 'autofill' or 'column-select' feature). Check to ensure 'option_labels' and 'auto_fills' are correct. — " + e);
+                    }
+                    validation_result = await this.validate(false); // Validate this field
+                    if (!validation_result) return null;
+                    if (validation_result[1].length > 0) { // If error message exists
+                        return validation_result; // Return and reject validation result
+                    }
+                    if (selectionValid) { // If option label selected is valid
+                        let key = _columns[i][0]; // Get key for selected value
+                        // When this field has `depends_on`, options are grouped by parent
+                        // value: options[parentValue][key].auto_fills. Otherwise flat:
+                        // options[key].auto_fills.
+                        let optionEntry;
+                        if (this.fld.depends_on) {
+                            const parentFld = formFields[this.fld.depends_on];
+                            const parentValue = (parentFld && parentFld.value) ?
+                                parentFld.value :
+                                (parentFld && parentFld.default_value) ? parentFld.default_value : '';
+                            const parentKey = parentValue.toString().toLowerCase();
+                            const group = this.fld.options[parentKey];
+                            optionEntry = (group && typeof group === 'object') ? group[key] : undefined;
+                        } else {
+                            optionEntry = this.fld.options[key];
+                        }
+                        let autofills = (optionEntry && optionEntry.auto_fills) ? optionEntry.auto_fills : []; // Get autofills array
+                        if (autofills.length > 0) { // If autofills
+                            try {
+                                for (const autofill of autofills) { // For each autofill in field
+                                    let sel_num = autofill.source_column ?? -1; // Get source column
+                                    let source;
+                                    try {
+                                        //source = (this.fld.options._columns[i][sel_num] ?? opts[0]) ?? ""; // Get autofill source
+                                        source = (this.fld.options._columns[i][sel_num]); // Get autofill source
+                                    } catch (e) {
+                                        source = this.fld.options._columns[i][0]; // Autofill from first option
+                                    }
+                                    let dest = autofill.dest_field ?? ""; // Get destination field
+                                    let overwrite = autofill.overwrite; // Get overwrte flag
+
+                                    if (formFields[dest] !== undefined && sel_num !== -1) { // If destination field exists and source found
+                                        if (formFields[dest].value === "" || overwrite) { // If destination field empty or overwrite flag set
+                                            try {
+                                                formFields[dest].value = source; // Overwrite destination with source
+                                            } catch (e) {
+                                                console.warn("Cannot autofill field " + dest + " with value " + source + "."); // Warn if cannot autofill
+                                            }
+                                        }
+                                    }
+                                    const icon = this.$root.$el.querySelector("#" + CSS.escape(this.$root.profileMarkerId("icon_", dest)));
+                                    const message = this.$root.$el.querySelector("#" + CSS.escape(this.$root.profileMarkerId("errMsgID_", dest)));
+                                    if (icon) icon.classList.remove("fld_err_icon_status");
+                                    if (message) {
+                                        message.classList.remove("errMsg_status");
+                                        message.textContent = "";
+                                    }
+                                }
+                            } catch (e) {
+                                console.warn("Cannot process autofills for field " + this.fldname + ": ", e);
+                            }
+                        }
+                    }
+                    // If any other field declares `depends_on === this.fldname`, refresh
+                    // its option list now (parent value just changed) and clear it if its
+                    // current value isn't valid in the new option set.
+                    try {
+                        for (const otherKey in formFields) {
+                            const other = formFields[otherKey];
+                            if (!other || other.depends_on !== this.fldname || other.type !== 'select_smart') continue;
+                            this.$root.buildProfileSmartSelectOptions(other, this.fld.value);
+                            if (other.value) {
+                                const recCol = (other.options && other.options._record_column) ?? 0;
+                                const cols = (other.options && other.options._columns) ?? [];
+                                const stillValid = cols.some(c => c[recCol] === other.value);
+                                if (!stillValid) other.value = '';
+                            }
+                        }
+                    } catch (e) {
+                        this.$root.reportProfileSmartSelectRefreshError(this, e);
+                    }
+                    console.log("Smart select field " + this.fldname + " processed.");
+                    return validation_result; // Return validation result
+                },
+
+                // ── Custom combobox helpers for select_smart ─────────────────────────
+                // The dropdown is rendered as a raw DOM div appended directly to
+                // document.body, so it is completely outside the form's stacking
+                // context — the same effective scheme as the native <datalist> it
+                // replaces. No z-index changes are needed inside the form at all.
+
+                comboFilteredOpts: function() {
+                    if (!this.comboDirty) {
+                        return this.fld.opts || [];
+                    }
+                    const q = (this.comboFilter || '').toLowerCase();
+                    const opts = this.fld.opts || [];
+                    if (!q) return opts;
+                    return opts.filter(o => String(o).toLowerCase().includes(q));
+                },
+
+                onComboFocus: function() {
+                    clearTimeout(this._comboBlurTimer);
+                    this._comboBlurTimer = null;
+                    this.comboFilter = this.fld.value || '';
+                    this.comboDirty = false;
+                    this.comboOpen = true;
+                    this._comboCreatePortal();
+                },
+
+                onComboInput: function(event) {
+                    this.comboFilter = event.target.value;
+                    this.comboDirty = true;
+                    this.fld.value = event.target.value; // Allow free-text values
+                    this.comboOpen = true;
+                    this._comboRefreshPortal();
+                },
+
+                onComboKeydown: function(event) {
+                    if (event.key === 'Escape') {
+                        this.comboOpen = false;
+                        this.comboFilter = '';
+                        this.comboDirty = false;
+                        this._comboDestroyPortal();
+                        return;
+                    }
+                    if (event.key === 'Enter') {
+                        event.preventDefault();
+                        this.comboOpen = false;
+                        this._comboDestroyPortal();
+                        this.process_smart_select();
+                        this.comboFilter = '';
+                        this.comboDirty = false;
+                    }
+                },
+
+                onComboBlur: function() {
+                    clearTimeout(this._comboBlurTimer);
+                    this._comboBlurTimer = setTimeout(() => {
+                        this._comboBlurTimer = null;
+                        // Commit typed text (including custom values not in options).
+                        if (this.comboDirty) {
+                            this.fld.value = this.comboFilter;
+                        }
+                        this.comboOpen = false;
+                        this.comboDirty = false;
+                        this.process_smart_select();
+                        this.comboFilter = '';
+                        this._comboDestroyPortal();
+                    }, 180);
+                },
+
+                selectComboOption: function(opt) {
+                    this.fld.value = opt;
+                    this.comboOpen = false;
+                    this.comboFilter = '';
+                    this._comboDestroyPortal();
+                    this.process_smart_select();
+                },
+
+                _comboCreatePortal: function() {
+                    this._comboDestroyPortal();
+                    const input = this.$refs.comboInput;
+                    if (!input) return;
+                    const rect = input.getBoundingClientRect();
+                    const panel = document.createElement('div');
+                    panel.setAttribute('data-combo-portal', this.fldname);
+                    Object.assign(panel.style, {
+                        position: 'fixed',
+                        top: rect.bottom + 'px',
+                        left: rect.left + 'px',
+                        width: rect.width + 'px',
+                        background: '#fff',
+                        border: '1px solid #bbb',
+                        borderRadius: '4px',
+                        maxHeight: '220px',
+                        overflowY: 'auto',
+                        zIndex: '99999',
+                        boxShadow: '0 3px 8px rgba(0,0,0,.15)',
+                        fontFamily: 'inherit',
+                        fontSize: '1rem'
+                    });
+                    document.body.appendChild(panel);
+                    this._comboPortal = panel;
+                    this._comboRefreshPortal();
+                },
+
+                _comboRefreshPortal: function() {
+                    const panel = this._comboPortal;
+                    if (!panel) return;
+                    const opts = this.comboFilteredOpts();
+                    const current = this.fld.value;
+                    const self = this;
+                    panel.innerHTML = '';
+                    if (opts.length === 0) {
+                        const empty = document.createElement('div');
+                        empty.textContent = 'No matching options';
+                        empty.style.cssText = 'padding:8px 10px;color:#999;font-size:0.9em;';
+                        panel.appendChild(empty);
+                        return;
+                    }
+                    opts.forEach(function(opt) {
+                        const div = document.createElement('div');
+                        div.textContent = opt;
+                        div.style.cssText = 'padding:8px 10px;cursor:pointer;font-size:0.97em;';
+                        div.style.background = (opt === current) ? '#e8f2ff' : 'transparent';
+                        div.addEventListener('mouseover', function() {
+                            div.style.background = '#f0f0f0';
+                        });
+                        div.addEventListener('mouseout', function() {
+                            div.style.background = (opt === current) ? '#e8f2ff' : 'transparent';
+                        });
+                        div.addEventListener('mousedown', function(e) {
+                            e.preventDefault();
+                            self.selectComboOption(opt);
+                        });
+                        panel.appendChild(div);
+                    });
+                },
+
+                _comboDestroyPortal: function() {
+                    if (this._comboPortal) {
+                        this._comboPortal.remove();
+                        this._comboPortal = null;
+                    }
+                },
+
+                /*                         clean_input: function(data) { // Safeguard input
+                                            if (data === undefined) {
+                                                data = "";
+                                            }
+                                            if (typeof data === "string") {
+                                                data = data.trim();
+                                            }
+                                            return data;
+                                        },
+                 */
+                checkThisEmail: function() { // Check for valid e-mail address
+                    let field = this.fld;
+                    let atpos = field.value.indexOf("@", 0);
+                    let dotpos = field.value.lastIndexOf(".");
+                    if (atpos < 1 || dotpos < atpos + 2 || dotpos + 2 >= field.value.length) {
+                        emsg = "Please enter a correct e-mail address.";
+                    } else {
+                        emsg = "";
+                    }
+                    return emsg; // Return error message
+                },
+
+                btn_function: function() { // Process button function
+                    this.$root.executeProfileButtonAction(this);
+                    console.log("Button function called");
+                    return true; // Return result
+                },
+
+                openFilePicker() {
+                    if (this.$refs.fileInput) {
+                        this.$refs.fileInput.click();
+                    }
+                },
+
+                onFileDragOver() {
+                    this.$set(this.fld, 'isDragOver', true);
+                },
+
+                onFileDragLeave() {
+                    this.$set(this.fld, 'isDragOver', false);
+                },
+
+                async onFileDrop(event) {
+                    this.$set(this.fld, 'isDragOver', false);
+                    const dropped = event.dataTransfer?.files?.[0];
+                    if (dropped) {
+                        await this.$root.uploadProfileDocument(this, dropped);
+                    }
+                },
+
+                async onFileSelected(event) {
+                    const selected = event.target?.files?.[0];
+                    if (selected) {
+                        await this.$root.uploadProfileDocument(this, selected);
+                    }
+                },
+
+                async uploadSelectedFile(file) {
+                    const accept = (this.fld.accept || '').toLowerCase();
+                    if (accept.length > 0) {
+                        const allowed = accept.split(',').map(x => x.trim()).filter(Boolean);
+                        const lowerName = file.name.toLowerCase();
+                        const matchesAllowed = allowed.some(ext => lowerName.endsWith(ext));
+                        if (!matchesAllowed) {
+                            this.$set(this.fld, 'uploadStatus', 'Unsupported format. Use PDF, DOCX, RTF, or TXT.');
+                            return;
+                        }
+                    }
+
+                    const assn_ID = (typeof getAssnID === 'function') ? getAssnID() : '';
+                    if (!assn_ID) {
+                        this.$set(this.fld, 'uploadStatus', 'Cannot upload: association ID unavailable. Save profile first.');
+                        return;
+                    }
+
+                    const formData = new FormData();
+                    formData.append('action', 'uploadFile');
+                    formData.append('assn_ID', assn_ID);
+                    formData.append('pathFile', this.fld.upload_target || 'governing_docs/');
+                    formData.append('fileToUpload', file);
+
+                    const fileUtilsUrl = window.HOA_CONFIG?.url_path_file_utils || '../docs_factory/utilities/file_functions.php';
+                    this.$set(this.fld, 'uploading', true);
+                    this.$set(this.fld, 'uploadStatus', 'Uploading...');
+
+                    try {
+                        const response = await hoaFetch(fileUtilsUrl, {
+                            method: 'POST',
+                            body: formData
+                        });
+
+                        const result = await response.json();
+                        const target = (this.fld.upload_target || 'governing_docs/').replace(/^\//, '');
+                        this.fld.value = target + file.name;
+                        if (!response.ok) {
+                            const duplicateExists = response.status === 409 || String(result.error || '').toLowerCase().includes('already exists');
+                            if (!duplicateExists) {
+                                throw new Error(result.error || ('Upload failed (' + response.status + ')'));
+                            }
+                        }
+
+                        this.$set(this.fld, 'uploadStatus', response.ok ? 'Processing...' : 'File exists already. Processing existing file...');
+
+                        const processResult = await this.processGoverningDocumentByPath(this.fld.value, fileUtilsUrl, assn_ID);
+                        if (Array.isArray(processResult.suggestions) && processResult.suggestions.length > 0 && this.$root && typeof this.$root.addGoverningSuggestions === 'function') {
+                            this.$root.addGoverningSuggestions(processResult.suggestions);
+                        }
+                        if (this.$root && typeof this.$root.persistProfileIfReady === 'function') {
+                            this.$root.persistProfileIfReady();
+                        }
+                        if (this.$root && typeof this.$root.fetchGoverningDocsRetentionStatus === 'function') {
+                            this.$root.fetchGoverningDocsRetentionStatus();
+                        }
+
+                        this.$set(this.fld, 'uploading', false);
+                        this.$set(this.fld, 'uploadStatus', 'Analyzed (' + (processResult.characters || 0) + ' chars). Review the form below.');
+                    } catch (error) {
+                        this.$set(this.fld, 'uploading', false);
+                        this.$set(this.fld, 'uploadStatus', error.message || 'Upload failed.');
+                    }
+                },
+
+                async processGoverningDocumentByPath(relativePath, fileUtilsUrl, assn_ID) {
+                    const processForm = new FormData();
+                    processForm.append('action', 'processGoverningDocument');
+                    processForm.append('assn_ID', assn_ID);
+                    processForm.append('pathFile', relativePath);
+                    // Pass AIEnhance checkbox state so backend can gate the health check.
+                    const aiEnhance = (typeof window.isCreateAiEnhanceEnabled === 'function') ?
+                        window.isCreateAiEnhanceEnabled() :
+                        false;
+                    processForm.append('ai_enhance_enabled', aiEnhance ? '1' : '0');
+
+                    const processResponse = await hoaFetch(fileUtilsUrl, {
+                        method: 'POST',
+                        body: processForm
+                    });
+
+                    const processResult = await processResponse.json();
+                    if (!processResponse.ok || processResult.error) {
+                        throw new Error(processResult.error || ('Processing failed (' + processResponse.status + ')'));
+                    }
+                    return processResult;
+                },
+
+                shouldShowProcessingSpinner(statusText, isUploading) {
+                    if (isUploading === true) return true;
+                    const text = String(statusText || '').toLowerCase();
+                    return text.includes('processing') || text.includes('uploading');
+                },
+            },
+
+            mounted: function() {
+                // Component mounted - no additional setup needed for select_smart fields.
+                // (Governing documents are no longer re-analyzed automatically on
+                // load; AI runs only when a document is uploaded, and results are
+                // persisted via the profile save.)
+
+                // Sync any fields this one controls to its CURRENT (default or loaded)
+                // value, since disable state otherwise only updates on user interaction.
+                this.$nextTick(() => this.applyDisableRules());
+            },
+
+            beforeDestroy: function() {
+                clearTimeout(this._comboBlurTimer);
+                this._comboBlurTimer = null;
+                this._comboDestroyPortal(); // clean up any open body-level panel
+            },
+
+                    template: `<div v-if="fld.type === \'heading\'" :class="fld.style" style="padding-top:16px">{{fld.text}}</div>
+
+                        <!-- Single-line text input -->
+                        <div class="relative" :class="fieldWidthClass()" :style="fieldWidthStyle()" v-else-if="fld.type === \'text\' || fld.type === \'number\' || fld.type === \'tel\' || fld.type === \'email\' || fld.type === \'url\'" style="padding-top:12px">
+                            <tooltip-item :text="getHelp()">
+                                <input :id="$root.profileControlId(fldname)" :name="$root.profileControlName(fldname)" :type="fld.type" v-model="fld.value" @input="screenAndReformatInput" placeholder=" " class="input-base" :class="{ \'has-value\': fld.value && fld.value.trim() !== \'\' }" @change="reformatInput" style="z-index: 1"><label :for="$root.profileControlId(fldname)" class="floating-label">{{fld.placeholder}}</label>
+                            </tooltip-item>
+                        </div>
+
+                        <!-- Multi-line text input -->
+                        <div class="relative" :class="fieldWidthClass()" :style="fieldWidthStyle()" v-else-if="fld.type === \'textarea\'" style="padding-top:12px;">
+                            <tooltip-item :text="getHelp()">
+                                <textarea :id="$root.profileControlId(fldname)" :name="$root.profileControlName(fldname)" v-model="fld.value" placeholder="" class="input-base" @change=this.validate(false) style="z-index: 1; resize: both"></textarea>
+                            </tooltip-item>
+                        </div>
+
+                        <!-- Custom combobox replacing html-5 datalist.
+                             Dropdown is a raw DOM div appended to document.body (_comboCreatePortal),
+                             so it shares the same effective z-index scheme as the native datalist:
+                             nothing special is needed inside the form itself. -->
+                        <div class="relative" :class="fieldWidthClass()" :style="fieldWidthStyle()" v-else-if="fld.type === \'select_smart\'" style="padding-top:12px">
+                            <tooltip-item :text="getHelp()">
+                                <input
+                                    ref="comboInput"
+                                    :id="$root.profileControlId(fldname)"
+                                    :name="$root.profileControlName(fldname)"
+                                    :value="comboOpen ? comboFilter : fld.value"
+                                    placeholder=" "
+                                    class="input-base"
+                                    :class="{ \'has-value\': fld.value && fld.value.trim() !== \'\' }"
+                                    @focus="onComboFocus"
+                                    @input="onComboInput"
+                                    @keydown="onComboKeydown"
+                                    @blur="onComboBlur"
+                                    autocomplete="off"
+                                    style="z-index:1"
+                                /><label :for="$root.profileControlId(fldname)" class="floating-label">{{fldLabel}}</label>
+                            </tooltip-item>
+                        </div>
+
+                        <!-- Checkbox -->
+                        <div v-else-if="fld.type === 'file'" :class="fieldWidthClass()" :style="fieldWidthStyle()" style="padding-top:12px">
+                            <tooltip-item :text="getHelp()">
+                                <div
+                                    class="governing-upload-dropzone"
+                                    :style="{
+                                        border: fld.isDragOver ? '2px solid #2f6db3' : '1.5px dashed #9aa8b6',
+                                        borderRadius: '8px',
+                                        padding: '10px 12px',
+                                        background: fld.isDragOver ? '#eef5ff' : '#fbfcfe',
+                                        cursor: 'pointer'
+                                    }"
+                                    @click="openFilePicker"
+                                    @dragover.prevent="onFileDragOver"
+                                    @dragleave.prevent="onFileDragLeave"
+                                    @drop.prevent="onFileDrop"
+                                >
+                                    <input
+                                        ref="fileInput"
+                                        type="file"
+                                        :accept="fld.accept || '.pdf,.docx,.rtf,.txt'"
+                                        style="display:none"
+                                        @change="onFileSelected"
+                                    />
+                                    <div style="font-weight:600; color:#2f3b4a;">{{ fld.placeholder || 'Upload file' }}</div>
+                                    <div style="font-size:0.86em; color:#66798a; margin-top:2px;">Drag/drop or click to browse (PDF, DOCX, RTF, TXT)</div>
+                                    <div v-if="fld.value" style="font-size:0.85em; color:#2f6db3; margin-top:6px;">Current file: {{ fld.value }}</div>
+                                    <div v-if="fld.uploadStatus" style="font-size:0.84em; margin-top:6px; color:#4d5f70; display:flex; align-items:center; gap:6px; min-height:1.6rem;">
+                                        <span>{{ fld.uploadStatus }}</span>
+                                        <span
+                                            v-if="shouldShowProcessingSpinner(fld.uploadStatus, fld.uploading)"
+                                            class="governing-status-spinner"
+                                            role="status"
+                                            aria-label="Processing"
+                                        ></span>
+                                    </div>
+                                </div>
+                            </tooltip-item>
+                        </div>
+
+                        <!-- Checkbox -->
+                        <div v-else-if="fld.type === \'checkbox\'" style="position: relative; top: 14px"><span v-for="(opt,i) in fld.options" :key="i">
+                            <tooltip-item :text="getHelp()">
+                                <label><input type="checkbox" :name="$root.profileControlName(fldname)" v-model="fld.options[i]" @change=validate(false) style="margin-right:4px" :value="opt"><span v-if="Object.keys(fld.options).length === 1">{{fld.placeholder}}</span><span v-else>{{i}}</span></label>
+                                &ensp;&ensp;
+                            </tooltip-item>
+                        </span></div>
+
+                        <!-- Checkbox Horizontal -->
+                        <div v-else-if="fld.type === \'checkbox_h\'" style="position: relative; top: 8px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center;">
+                            <span v-for="(opt,i) in fld.options" :key="i" style="display: inline-flex; align-items: center; white-space: nowrap; padding-bottom:8px;">
+                                <tooltip-item :text="getHelp()">
+                                    <label style="margin: 0;"><input type="checkbox" :name="$root.profileControlName(fldname)" v-model="fld.options[i]" @change=validate(false) style="margin-right:4px" :value="opt"><span v-if="Object.keys(fld.options).length === 1">{{fld.placeholder}}</span><span v-else>{{i}}</span></label>
+                                </tooltip-item>
+                            </span>
+                        </div>
+
+                        <!-- Radio button -->
+                        <div v-else-if="fld.type === \'radio\'" style="position: relative; top: 14px"><span v-for="(opt,i) in fld.options" :key="i">
+                            <tooltip-item :text="getHelp()">
+                                <label><input type="radio" v-model="fld.value" :name="$root.profileControlName(fldname)" style="margin-right:4px" :value="i" @change=validate(false)>{{i}}</label>&ensp;&ensp;
+                            </tooltip-item>
+                        </span></div>
+
+                        <!-- Button -->
+                        <div v-else-if="fld.type === \'button\'"><button class="dialog-button" :style="{color: section_color}" v-on:click.prevent="btn_function">{{fldLabel}}</button></div>`
+        })
+
+    }
+
     function registerTooltip(Vue) {
         Vue.component('tooltip-item', {
             props: {
@@ -281,5 +999,5 @@
         });
     }
 
-    root.HOAProfileFormComponents = Object.freeze({registerSection, registerRow, registerTooltip});
+    root.HOAProfileFormComponents = Object.freeze({registerSection, registerRow, registerInput, registerTooltip});
 })(window);

@@ -2,13 +2,12 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const loadProfileInput = require('./profile_input_component_fixture');
 
 const source = fs.readFileSync(path.join(__dirname, '../../pages/profiler_form.php'), 'utf8');
-const fieldStart = source.indexOf('                        getHelp: function()');
-const fieldEnd = source.indexOf('                        screenAndReformatInput(event)', fieldStart);
 const rootStart = source.indexOf('                        readProfileFieldHelp(text)');
 const rootEnd = source.indexOf('                        buildProfileSmartSelectOptions(', rootStart);
-assert.ok(fieldStart >= 0 && fieldEnd > fieldStart && rootStart >= 0 && rootEnd > rootStart);
+assert.ok(rootStart >= 0 && rootEnd > rootStart);
 const fields = {name: {value: 'live'}};
 const formsdata = {section: {name: {hlpMsg: 'Hello {name}'}}};
 const calls = [];
@@ -19,7 +18,7 @@ const context = vm.createContext({
         return 'live help';
     }}
 });
-vm.runInContext('var fieldMethods = {' + source.slice(fieldStart, fieldEnd) + '};', context);
+context.fieldMethods = loadProfileInput(context).methods;
 vm.runInContext('var rootMethods = {' + source.slice(rootStart, rootEnd) + '};', context);
 const live = {$root: {readProfileFieldHelp: context.rootMethods.readProfileFieldHelp}, fld: {hlpMsg: 'Hello {name}'}};
 assert.equal(context.fieldMethods.getHelp.call(live), 'live help');

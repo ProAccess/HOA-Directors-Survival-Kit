@@ -1,15 +1,6 @@
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
 const vm = require('node:vm');
-
-const source = fs.readFileSync(path.join(__dirname, '../../pages/profiler_form.php'), 'utf8');
-function extract(start, end) {
-    const first = source.indexOf(start);
-    const last = source.indexOf(end, first);
-    assert.ok(first >= 0 && last > first, start);
-    return source.slice(first, last);
-}
+const loadProfileInput = require('./profile_input_component_fixture');
 let nextTimer = 0;
 const timers = new Map();
 const panels = [];
@@ -32,11 +23,10 @@ const context = vm.createContext({
         body: {appendChild(panel) { panels.push(panel); }}
     }
 });
-vm.runInContext('var methods = {' + extract('                        comboFilteredOpts: function()',
-    '                        /*                         clean_input:') + '};', context);
-vm.runInContext('var lifecycle = {' + extract('                    beforeDestroy: function()',
-    '                    template: `<div v-if="fld.type') + '};', context);
-assert.match(source, /ref="comboInput"\s+:id="\$root\.profileControlId\(fldname\)"/);
+const component = loadProfileInput(context);
+context.methods = component.methods;
+context.lifecycle = component;
+assert.match(component.template, /ref="comboInput"\s+:id="\$root\.profileControlId\(fldname\)"/);
 
 function fixture(left) {
     const component = {
