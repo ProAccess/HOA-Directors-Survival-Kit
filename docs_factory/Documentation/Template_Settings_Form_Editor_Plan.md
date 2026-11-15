@@ -680,7 +680,10 @@ target their root-specific control IDs.
 Disable-rule target lookups and evaluation are routed through the form root.
 The live root retains JavaScript evaluation with the field component as its
 context; a preview must provide its own safe evaluator and surface failures.
-Draft conditions must not be executed through the live evaluator.
+`HOAProfileDisableRules.evaluateIsolated` recognizes the three exact conditions
+in the current definition without evaluating JavaScript; it rejects other
+conditions and invalid values. A preview must use an isolated policy, surface
+its errors, and must not execute draft conditions through the live evaluator.
 Control names also come from the form root, including disable-rule lookups; the
 live root retains existing names. A preview must supply names unique to its root
 so radio groups do not interfere. Text, textarea and smart-select IDs also come

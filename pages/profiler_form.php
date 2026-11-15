@@ -79,6 +79,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
     <!-- Load Vue followed by BootstrapVue -->
     <script src="/js/vue.js"></script>
     <script src="/js/profile-appearance.js?v=<?php echo filemtime(__DIR__ . '/../js/profile-appearance.js'); ?>"></script>
+    <script src="/js/profile-disable-rules.js?v=<?php echo filemtime(__DIR__ . '/../js/profile-disable-rules.js'); ?>"></script>
     <script src="/js/profile-smart-select.js?v=<?php echo filemtime(__DIR__ . '/../js/profile-smart-select.js'); ?>"></script>
     <script src="/js/profile-form-initializer.js?v=<?php echo filemtime(__DIR__ . '/../js/profile-form-initializer.js'); ?>"></script>
     <script src="/js/profile-help.js?v=<?php echo filemtime(__DIR__ . '/../js/profile-help.js'); ?>"></script>
