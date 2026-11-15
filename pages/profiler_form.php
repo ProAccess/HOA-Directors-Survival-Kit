@@ -78,6 +78,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
     <link type="text/css" rel="stylesheet" href="/css/bootstrap-vue.css" />
     <!-- Load Vue followed by BootstrapVue -->
     <script src="/js/vue.js"></script>
+    <script src="/js/profile-smart-select.js?v=<?php echo filemtime(__DIR__ . '/../js/profile-smart-select.js'); ?>"></script>
     <script src="/js/profile-form-initializer.js?v=<?php echo filemtime(__DIR__ . '/../js/profile-form-initializer.js'); ?>"></script>
     <script src="/js/profile-help.js?v=<?php echo filemtime(__DIR__ . '/../js/profile-help.js'); ?>"></script>
     <script src="/js/profile-validation.js?v=<?php echo filemtime(__DIR__ . '/../js/profile-validation.js'); ?>"></script>
@@ -3327,74 +3328,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         // Mutates fld_obj.opts and fld_obj.options._columns in place.
         // ============================================================
         function buildSmartSelectFieldOpts(fld_obj, parent_value) {
-            const outerOptions = (fld_obj && fld_obj.options) ? fld_obj.options : {};
-            let optionsToIterate;
-            if (fld_obj && fld_obj.depends_on) {
-                const key = (parent_value == null ? '' : parent_value.toString()).toLowerCase();
-                const narrowed = outerOptions[key];
-                optionsToIterate = (narrowed && typeof narrowed === 'object') ? narrowed : {};
-            } else {
-                optionsToIterate = outerOptions || {};
-            }
-
-            const _select_column = (outerOptions._select_column ?? 0);
-            const convertBraceToTemplateFormat = (str) => str.replace(/\{([^}]+)\}/g, '${$1}');
-
-            let _common_columns = [];
-            let _column = [];
-
-            const option_labels = outerOptions.option_labels ?? [];
-            if (option_labels.length) {
-                for (const o in option_labels) {
-                    const r = eval('`' + convertBraceToTemplateFormat(option_labels[o]) + '`');
-                    _column.push(r);
-                }
-                _common_columns.push(_column);
-            }
-
-            let _columns = [];
-            _column = [];
-            const opts = [];
-            for (const opt in optionsToIterate) {
-                // Skip internal metadata keys so they never appear in the
-                // visible option list (e.g., '_columns').
-                if (opt === '_columns' || opt === '_select_column' || opt === '_record_column') {
-                    continue;
-                }
-                const entry = optionsToIterate[opt];
-                if (typeof entry === 'string' || typeof entry === 'boolean') {
-                    opts.push(entry);
-                } else if (typeof entry === 'object' && entry !== null && opt !== 'option_labels' && opt !== 'auto_fills') {
-                    _column = [opt];
-                    if (entry.option_labels !== undefined) {
-                        for (const o in entry.option_labels) {
-                            const r = eval('`' + convertBraceToTemplateFormat(entry.option_labels[o]) + '`');
-                            _column.push(r);
-                        }
-                        _columns.push(_column);
-                    } else {
-                        _column = _column.concat(_common_columns.flat());
-                        _columns.push(_column);
-                    }
-                    if (_column[_select_column] === undefined || _column[_select_column] === 0) {
-                        opts[opt] = _column[0];
-                    } else {
-                        opts.push(_column[_select_column > _column.length - 1 ? 0 : _select_column]);
-                    }
-                }
-            }
-
-            try {
-                fld_obj.options['_columns'] = _columns;
-            } catch (e) {
-                console.log("Note: 'select_smart' field is not configured for autofill/column-select. " + e);
-            }
-            // Replace the array reference so Vue reactivity picks up the change.
-            fld_obj.opts = opts;
-            return {
-                opts: opts,
-                _columns: _columns
-            };
+            return HOAProfileSmartSelect.buildLegacy(fld_obj, parent_value);
         }
 
         // ============================================================

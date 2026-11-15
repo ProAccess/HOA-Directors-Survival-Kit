@@ -637,10 +637,14 @@ Profile definition initialization is shared through `js/profile-form-initializer
 and accepts an explicit definition, field map, section list and smart-select builder.
 It mutates the definition and maps passed to it, so a future preview must supply
 its own cloned definition and state. Vue components, expression/help services,
-validation and uploads still use live application state. The supplied live
-smart-select builder also evaluates option labels in its existing application
-context; an isolated preview must address that dependency before using it with
-draft data. This extraction alone does not provide an isolated or faithful
+validation and uploads still use live application state. Smart-select option
+building is shared in `js/profile-smart-select.js`: the live form retains its
+legacy JavaScript label evaluation, while the isolated entry point permits only
+literal text, numeric literals, and indexed column references and rejects
+unsupported or ambiguous label syntax. Current definition labels produce the
+same results in both paths. A future preview must use the isolated entry point
+and report unsupported custom labels; it must not use legacy evaluation on a
+draft. These extractions alone do not provide an isolated or faithful
 live-renderer preview.
 Row border defaults now come from the component's Vue root rather than the
 global definition, allowing separate roots to retain separate appearances.
