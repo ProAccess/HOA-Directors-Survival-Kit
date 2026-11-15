@@ -3515,9 +3515,94 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         handleProfileFieldEdit(fieldName) {
                             window.hoaEdOrgCapture?.handleFieldEdit(fields, fieldName);
                         },
-                        uploadProfileDocument(component, file) {
-                            return component.uploadSelectedFile(file);
+                        async uploadProfileDocument(component, file) {
+                            const accept = (component.fld.accept || '').toLowerCase();
+                            if (accept.length > 0) {
+                                const allowed = accept.split(',').map(x => x.trim()).filter(Boolean);
+                                const lowerName = file.name.toLowerCase();
+                                const matchesAllowed = allowed.some(ext => lowerName.endsWith(ext));
+                                if (!matchesAllowed) {
+                                    component.$set(component.fld, 'uploadStatus', 'Unsupported format. Use PDF, DOCX, RTF, or TXT.');
+                                    return;
+                                }
+                            }
+
+                            const assn_ID = (typeof getAssnID === 'function') ? getAssnID() : '';
+                            if (!assn_ID) {
+                                component.$set(component.fld, 'uploadStatus', 'Cannot upload: association ID unavailable. Save profile first.');
+                                return;
+                            }
+
+                            const formData = new FormData();
+                            formData.append('action', 'uploadFile');
+                            formData.append('assn_ID', assn_ID);
+                            formData.append('pathFile', component.fld.upload_target || 'governing_docs/');
+                            formData.append('fileToUpload', file);
+
+                            const fileUtilsUrl = window.HOA_CONFIG?.url_path_file_utils || '../docs_factory/utilities/file_functions.php';
+                            component.$set(component.fld, 'uploading', true);
+                            component.$set(component.fld, 'uploadStatus', 'Uploading...');
+
+                            try {
+                                const response = await hoaFetch(fileUtilsUrl, {
+                                    method: 'POST',
+                                    body: formData
+                                });
+
+                                const result = await response.json();
+                                const target = (component.fld.upload_target || 'governing_docs/').replace(/^\//, '');
+                                component.fld.value = target + file.name;
+                                if (!response.ok) {
+                                    const duplicateExists = response.status === 409 || String(result.error || '').toLowerCase().includes('already exists');
+                                    if (!duplicateExists) {
+                                        throw new Error(result.error || ('Upload failed (' + response.status + ')'));
+                                    }
+                                }
+
+                                component.$set(component.fld, 'uploadStatus', response.ok ? 'Processing...' : 'File exists already. Processing existing file...');
+
+                                const processResult = await this.processProfileGoverningDocumentByPath(component.fld.value, fileUtilsUrl, assn_ID);
+                                if (Array.isArray(processResult.suggestions) && processResult.suggestions.length > 0 && typeof this.addGoverningSuggestions === 'function') {
+                                    this.addGoverningSuggestions(processResult.suggestions);
+                                }
+                                if (typeof this.persistProfileIfReady === 'function') {
+                                    this.persistProfileIfReady();
+                                }
+                                if (typeof this.fetchGoverningDocsRetentionStatus === 'function') {
+                                    this.fetchGoverningDocsRetentionStatus();
+                                }
+
+                                component.$set(component.fld, 'uploading', false);
+                                component.$set(component.fld, 'uploadStatus', 'Analyzed (' + (processResult.characters || 0) + ' chars). Review the form below.');
+                            } catch (error) {
+                                component.$set(component.fld, 'uploading', false);
+                                component.$set(component.fld, 'uploadStatus', error.message || 'Upload failed.');
+                            }
                         },
+
+                        async processProfileGoverningDocumentByPath(relativePath, fileUtilsUrl, assn_ID) {
+                            const processForm = new FormData();
+                            processForm.append('action', 'processGoverningDocument');
+                            processForm.append('assn_ID', assn_ID);
+                            processForm.append('pathFile', relativePath);
+                            // Pass AIEnhance checkbox state so backend can gate the health check.
+                            const aiEnhance = (typeof window.isCreateAiEnhanceEnabled === 'function') ?
+                                window.isCreateAiEnhanceEnabled() :
+                                false;
+                            processForm.append('ai_enhance_enabled', aiEnhance ? '1' : '0');
+
+                            const processResponse = await hoaFetch(fileUtilsUrl, {
+                                method: 'POST',
+                                body: processForm
+                            });
+
+                            const processResult = await processResponse.json();
+                            if (!processResponse.ok || processResult.error) {
+                                throw new Error(processResult.error || ('Processing failed (' + processResponse.status + ')'));
+                            }
+                            return processResult;
+                        },
+
                         executeProfileButtonAction(component) {
                             return (function() {
                                 let result = eval(this.fld.function);

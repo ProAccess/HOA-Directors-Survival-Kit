@@ -13,13 +13,14 @@ function extract(start, end) {
 }
 const requests = [];
 const queue = [];
+let associationId = 'association';
 class FormDataStub {
     constructor() { this.values = {}; }
     append(key, value) { this.values[key] = value; }
 }
 const context = vm.createContext({
     FormData: FormDataStub,
-    getAssnID: () => 'association',
+    getAssnID: () => associationId,
     window: {HOA_CONFIG: {url_path_file_utils: '/files'}, isCreateAiEnhanceEnabled: () => true},
     hoaFetch: async (url, options) => {
         requests.push({url, values: options.body.values});
@@ -28,7 +29,7 @@ const context = vm.createContext({
     }
 });
 context.field = loadProfileInput(context).methods;
-vm.runInContext('var root = {' + extract('                        uploadProfileDocument(component, file)',
+vm.runInContext('var root = {' + extract('                        async uploadProfileDocument(component, file)',
     '                        executeProfileButtonAction(') + '};', context);
 
 function response(ok, status, data) {
@@ -58,6 +59,8 @@ async function run() {
     assert.equal(events[0][1], first);
     assert.equal(events[1][1], first);
     assert.equal(requests.length, 0, 'Draft policy must not invoke the live workflow.');
+    assert.equal(draft.uploadSelectedFile, undefined);
+    assert.equal(draft.processGoverningDocumentByPath, undefined);
     draft.$root.uploadProfileDocument = async () => { throw new Error('Uploads disabled in preview'); };
     await assert.rejects(draft.onFileSelected({target: {files: [first]}}), /Uploads disabled in preview/);
 
@@ -71,6 +74,11 @@ async function run() {
     await live.onFileSelected({target: {files: [{name: 'bad.exe'}]}});
     assert.match(live.fld.uploadStatus, /Unsupported format/);
     assert.equal(requests.length, 0);
+    associationId = '';
+    await live.onFileSelected({target: {files: [first]}});
+    assert.match(live.fld.uploadStatus, /association ID unavailable/);
+    assert.equal(requests.length, 0);
+    associationId = 'association';
     queue.push(response(false, 409, {error: 'File already exists'}),
         response(true, 200, {characters: 42, suggestions: [{field: 'name'}]}));
     await live.onFileDrop({dataTransfer: {files: [first]}});
@@ -87,11 +95,22 @@ async function run() {
     assert.equal(live.fld.uploading, false);
     assert.equal(live.fld.uploadStatus, 'Analyzed (42 chars). Review the form below.');
 
+    queue.push(response(true, 200, {}), response(true, 200, {characters: 10, suggestions: []}));
+    await live.onFileSelected({target: {files: [first]}});
+    assert.equal(requests.length, 4);
+    assert.equal(live.fld.uploadStatus, 'Analyzed (10 chars). Review the form below.');
+    assert.deepEqual(liveEvents.map(event => event[0]), ['suggestions', 'persist', 'retention', 'persist', 'retention']);
+
     queue.push(response(false, 500, {error: 'Upload error'}));
     await live.onFileSelected({target: {files: [first]}});
     assert.equal(live.fld.uploading, false);
     assert.equal(live.fld.uploadStatus, 'Upload error');
-    assert.equal(liveEvents.length, 3);
+    assert.equal(liveEvents.length, 5);
+    queue.push(response(true, 200, {}), response(false, 500, {error: 'Processing error'}));
+    await live.onFileSelected({target: {files: [first]}});
+    assert.equal(live.fld.uploading, false);
+    assert.equal(live.fld.uploadStatus, 'Processing error');
+    assert.equal(liveEvents.length, 5);
     console.log('PASS profile uploads use root policies and preserve live upload behavior');
 }
 run().catch(error => { console.error(error); process.exitCode = 1; });

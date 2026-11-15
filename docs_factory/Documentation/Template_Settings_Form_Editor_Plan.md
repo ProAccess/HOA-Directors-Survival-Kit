@@ -651,7 +651,7 @@ The tooltip, section, row and input components are now registered from
 The live page registers them at its original initialization point. Loading the
 module does not register components or mount a preview. The components still
 require explicit isolated root services and policies before they can safely be
-used in a preview; in particular, input upload methods retain live services.
+used in a preview.
 Row border defaults now come from the component's Vue root rather than the
 global definition, allowing separate roots to retain separate appearances.
 Row appearance interpolation also delegates to the root. The live root retains
@@ -712,10 +712,10 @@ must supply its own edit handler rather than invoking the live implementation.
 Button actions also delegate to the form root; the live root retains legacy
 JavaScript evaluation with the field component as its context. A preview must
 provide a safe action policy and must not pass draft actions to the live evaluator.
-File selection and drops delegate to the form root; the live root invokes the
-existing upload and processing workflow on the component. A preview must supply
-its own non-uploading policy and must not invoke that live workflow, which can
-process files and persist profile data.
+File selection and drops delegate to the form root; the live root owns the
+upload and processing workflow. The shared input component no longer contains
+that workflow. A preview must supply its own non-uploading policy and must not
+invoke the live root, which can process files and persist profile data.
 Field and section components request validation, check snapshot freshness and
 trigger post-validation rechecks through the form root. The live root delegates
 to the existing live validation service. A preview requires a separate validation
