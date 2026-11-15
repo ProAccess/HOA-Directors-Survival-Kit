@@ -88,6 +88,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
     <script src="/js/profile-smart-select.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/profile-smart-select.js'); ?>"></script>
     <script src="/js/profile-form-initializer.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/profile-form-initializer.js'); ?>"></script>
     <script src="/js/profile-expression-values.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/profile-expression-values.js'); ?>"></script>
+    <script src="/js/template-balanced-expressions.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/template-balanced-expressions.js'); ?>"></script>
     <script src="/js/profile-preview-identifiers.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/profile-preview-identifiers.js'); ?>"></script>
     <script src="/js/profile-appearance.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/profile-appearance.js'); ?>"></script>
     <script src="/js/profile-disable-rules.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/profile-disable-rules.js'); ?>"></script>

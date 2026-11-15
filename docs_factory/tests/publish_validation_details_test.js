@@ -2,10 +2,12 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const loadBalancedExpressions = require('./template_balanced_expressions_fixture');
 const root = path.join(__dirname, '../..');
 const profiler = fs.readFileSync(path.join(root, 'pages/profiler_form.php'), 'utf8');
 const publish = fs.readFileSync(path.join(root, 'pages/publish.php'), 'utf8');
-const optionDeclarations = profiler.match(/const optionToken = [^\n]+/g);
+const parser = fs.readFileSync(path.join(root, 'js/template-balanced-expressions.js'), 'utf8');
+const optionDeclarations = (profiler + '\n' + parser).match(/const optionToken = [^\n]+/g);
 assert.equal(optionDeclarations.length, 3);
 for (const declaration of optionDeclarations) {
     const accepts = vm.runInNewContext(`${declaration}\n(value) => new RegExp('^' + optionToken + '(\\\\s+' + optionToken + ')*$').test(value)`);
@@ -20,7 +22,9 @@ for (const declaration of optionDeclarations) {
 }
 const balancedStart = profiler.indexOf('        function findBalancedExpressions(content)');
 const balancedEnd = profiler.indexOf('\n        }', balancedStart) + '\n        }'.length;
-const balanced = vm.runInNewContext(profiler.slice(balancedStart, balancedEnd) + '\nfindBalancedExpressions');
+const context = vm.createContext({window: {}});
+loadBalancedExpressions(context);
+const balanced = vm.runInContext(profiler.slice(balancedStart, balancedEnd) + '\nfindBalancedExpressions', context);
 assert.equal(balanced('![Caption](image.png){width=50% position=float-left adjust_frame_ht=-2 close_frame}').length, 0);
 assert.equal(balanced('{3 + 2}').length, 1);
 assert.equal(balanced('{close_frame}').length, 1);

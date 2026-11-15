@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const loadExpressionValues = require('./profile_expression_values_fixture');
+const loadBalancedExpressions = require('./template_balanced_expressions_fixture');
 const { spawnSync } = require('node:child_process');
 const yaml = require('../../js/js-yaml.min.js');
 
@@ -61,6 +62,7 @@ const context = vm.createContext({
 });
 context.window = context;
 loadExpressionValues(context);
+loadBalancedExpressions(context);
 
 function loadSection(source, start, end) {
     const from = source.indexOf(start);

@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const loadExpressionValues = require('./profile_expression_values_fixture');
+const loadBalancedExpressions = require('./template_balanced_expressions_fixture');
 const root = path.join(__dirname, '../..');
 const profiler = fs.readFileSync(path.join(root, 'pages/profiler_form.php'), 'utf8');
 const requests = [];
@@ -21,6 +22,7 @@ const context = vm.createContext({
 });
 context.window = context;
 loadExpressionValues(context);
+loadBalancedExpressions(context);
 function load(start, end) {
     const from = profiler.indexOf(start);
     const to = profiler.indexOf(end, from);

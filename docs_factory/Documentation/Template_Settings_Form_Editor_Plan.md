@@ -728,8 +728,10 @@ dispose it on teardown and must not use the live root implementation for draft
 data; preview wiring remains necessary.
 `HOAProfileExpressionValues.fieldValue()` is shared by the live expression
 wrapper and the Forms Editor, so preview snapshots can use the same checkbox
-and field-value conversion without depending on live profile state. The balanced
-expression parser still needs a shared entry point before preview help is wired.
+and field-value conversion without depending on live profile state.
+`HOATemplateBalancedExpressions.find()` exposes the existing balanced-expression
+parser to both pages; the live global wrapper and expression analysis remain in
+the profile page. Preview help still needs its own cache and lifecycle wiring.
 Field edits delegate education-organization metadata handling to the form root;
 the live root retains the existing unlink helper and profile fields. A preview
 must supply its own edit handler rather than invoking the live implementation.
