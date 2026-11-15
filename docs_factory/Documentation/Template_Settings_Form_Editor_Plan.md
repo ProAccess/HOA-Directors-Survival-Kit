@@ -684,6 +684,10 @@ Row-level validation markers are scoped to their row component, not the document
 Section status markers are likewise scoped to their section component. Field
 and section marker IDs and their lookups use a root-supplied policy; the live
 root keeps existing IDs, while a preview must provide unique IDs.
+`HOAProfilePreviewIdentifiers.create()` supplies a fresh secure UUID namespace
+for control names and IDs, section wrapper and collapse IDs, and field/section
+markers. It rejects missing names and unavailable secure UUID generation. The
+Forms Editor loads this policy but does not yet attach it to a preview root.
 Section validation keeps error counts and status-transition flags local to each
 invocation, rather than writing shared JavaScript globals.
 Section collapse targets use root-supplied IDs, retaining the existing live
