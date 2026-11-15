@@ -8,11 +8,13 @@
         if (typeof initializer?.initializeIsolated !== 'function' ||
             typeof identifiers?.create !== 'function' ||
             typeof smartSelect?.buildIsolated !== 'function' ||
-            typeof appearance?.substituteIsolated !== 'function' ||
+            typeof appearance?.safeCss !== 'function' ||
+            typeof appearance?.validateDefinition !== 'function' ||
             typeof disableRules?.evaluateIsolated !== 'function') {
             throw new Error('Profile preview isolation helpers are unavailable.');
         }
 
+        appearance.validateDefinition(definition);
         const state = initializer.initializeIsolated(definition);
         const ids = identifiers.create();
         return {
@@ -32,7 +34,7 @@
                     return dialog;
                 },
                 substituteProfileAppearance(component, text) {
-                    return appearance.substituteIsolated(component, text);
+                    return appearance.safeCss(component, text);
                 },
                 evaluateProfileDisableCondition(component, rule) {
                     return disableRules.evaluateIsolated(component, rule);

@@ -8,6 +8,7 @@ const page = fs.readFileSync(path.join(root, 'pages/profiler_form.php'), 'utf8')
 const context = vm.createContext({window: {mutation: 0}});
 vm.runInContext(fs.readFileSync(path.join(root, 'js/profile-appearance.js'), 'utf8'), context);
 const {substituteIsolated} = context.window.HOAProfileAppearance;
+const {safeCss, validateDefinition} = context.window.HOAProfileAppearance;
 const start = page.indexOf('                        substituteProfileAppearance(component, text)');
 const end = page.indexOf('                        showProfileSectionVerified(', start);
 assert.ok(start >= 0 && end > start);
@@ -25,6 +26,8 @@ for (const section of Object.values(definition)) {
             if (typeof text !== 'string') continue;
             assert.equal(substituteIsolated(component, text), context.live.substituteProfileAppearance(component, text),
                 `${section.section_descrip}: ${key}`);
+            assert.equal(safeCss(component, text), context.live.substituteProfileAppearance(component, text),
+                `Safe CSS must preserve ${section.section_descrip}: ${key}`);
             checked++;
         }
     }
@@ -41,6 +44,27 @@ for (const hue of [-1, 361, 1.5, '42', NaN, Infinity, undefined]) {
     assert.throws(() => substituteIsolated({section_hue: hue}, '{section_hue}'), /section hue/i);
 }
 assert.throws(() => substituteIsolated({section_hue: 1}, null), /must be a string/);
+validateDefinition(definition);
+assert.equal(safeCss({section_hue: 1}, '1px solid #abcdef'), '1px solid #abcdef');
+for (const text of [
+    'url(https://example.invalid/x)', 'u\\72l(https://example.invalid/x)',
+    'image-set("https://example.invalid/x" 1x)', 'var(--unsafe)', 'hsl(1,2%,3%); color:red',
+    'linear-gradient(red, url(x))', 'expression(alert(1))', 'red/**/blue', 'attr(data-secret)'
+]) {
+    assert.throws(() => safeCss({section_hue: 1}, text), /Unsupported profile preview appearance CSS/, text);
+}
+for (const mutate of [
+    d => {d.ar_ID_fields.section_appearance.section_background_img = 'url(https://example.invalid/x)';},
+    d => {d.setup.setup.default_appearance.default_section_border_top = 'url(x)';},
+    d => {d.ar_ID_fields.section_hue = '20); background:url(x';},
+    d => {d.ar_ID_fields.assn_name.label_width = 'var(--unsafe)';},
+    d => {d.ar_ID_fields.assn_name.label_align = 'inherit';},
+    d => {d.ar_ID_fields.assn_name.width = 'arbitrary-class';}
+]) {
+    const invalid = JSON.parse(JSON.stringify(definition));
+    mutate(invalid);
+    assert.throws(() => validateDefinition(invalid), /profile (preview|section)/i);
+}
 assert.equal(context.window.mutation, 0);
 context.i = 'existing global index';
 let nestedCalls = 0;

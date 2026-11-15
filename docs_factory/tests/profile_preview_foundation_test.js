@@ -42,6 +42,12 @@ assert.equal(first.methods.substituteProfileAppearance({section_hue: 42}, 'hsl({
     'hsl(42, 50%, 50%)');
 assert.throws(() => first.methods.substituteProfileAppearance({section_hue: 42}, '{unknown}'),
     /Unsupported profile appearance/);
+assert.throws(() => first.methods.substituteProfileAppearance({section_hue: 42}, 'url(https://example.invalid/x)'),
+    /Unsupported profile preview appearance CSS/);
+const unsafe = JSON.parse(original);
+unsafe.ar_ID_fields.section_appearance.section_background_img = 'url(https://example.invalid/x)';
+assert.throws(() => context.window.HOAProfilePreviewFoundation.create(unsafe),
+    /Unsupported profile preview appearance CSS/);
 assert.equal(first.methods.evaluateProfileDisableCondition(
     {fld: {value: 'Homeowners Association'}},
     {condition: '{String(this.fld.value).toLowerCase().includes("homeowners")}'}), true);

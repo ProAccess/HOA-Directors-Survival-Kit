@@ -664,7 +664,11 @@ its legacy evaluator with the row as its context. The shared
 `section_hue` substitution with an integer hue from 0 through 360 and rejects
 unsupported or malformed expressions. A preview must use the isolated policy
 and report errors; it must not pass draft appearance strings to the live
-evaluator. This policy restricts substitutions, not CSS content.
+evaluator. The preview foundation validates hue, label styles, field widths and
+appearance values before initializing a draft. Interpolated appearance uses a
+restricted resource-free CSS vocabulary; unsupported CSS is rejected rather
+than rendered. Future changes that permit editing appearance in an already
+initialized preview must revalidate before applying the changed values.
 The live interpolation loop uses an invocation-local index so nested rendering
 cannot overwrite another row's progress.
 Other component dependencies are not yet isolated.
@@ -696,7 +700,7 @@ identifiers with the isolated appearance, disable-rule and smart-select
 policies. It rejects smart-select updates to fields outside its own draft and
 propagates unsupported expressions. It is not a complete Vue root: validation,
 help, proof, upload, button, field-edit and error-reporting services must still
-be supplied before mounting. Appearance substitution does not sanitize CSS.
+be supplied before mounting.
 Section validation keeps error counts and status-transition flags local to each
 invocation, rather than writing shared JavaScript globals.
 Section collapse targets use root-supplied IDs, retaining the existing live
