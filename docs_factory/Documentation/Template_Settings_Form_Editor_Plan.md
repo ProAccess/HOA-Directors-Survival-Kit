@@ -793,8 +793,12 @@ are treated as literal text. It rejects malformed or unsupported expressions
 and proofs with more than 200 expressions. The read-only
 `profile_preview_proof` Forms Editor action accepts explicit draft proof text,
 types and values, with matching field keys, under the existing administrator,
-active-account, CSRF and request-size checks. It does not mount the preview.
-The future display must use this safe output rather than
+active-account, CSRF and request-size checks. `HOAProfilePreviewProof` binds
+that endpoint to isolated fields and sections, rejects stale results, reports
+errors through a required callback, and supports cancellation and disposal.
+The future root must check `isResultCurrent` immediately before displaying a
+result, provide visible error handling, and dispose the service. It does not
+mount the preview. The future display must use this safe output rather than
 reconstructing HTML from raw proof text or values.
 Uploads and other component behavior still use
 live or document-wide services and are not safe for a separate preview.

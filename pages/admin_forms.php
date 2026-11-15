@@ -95,6 +95,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
     <script src="/js/profile-preview-help.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/profile-preview-help.js'); ?>"></script>
     <script src="/js/profile-validation.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/profile-validation.js'); ?>"></script>
     <script src="/js/profile-preview-validation.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/profile-preview-validation.js'); ?>"></script>
+    <script src="/js/profile-preview-proof.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/profile-preview-proof.js'); ?>"></script>
     <script src="/js/profile-preview-actions.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/profile-preview-actions.js'); ?>"></script>
     <script src="/js/ed-org-field-edits.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/ed-org-field-edits.js'); ?>"></script>
     <script src="/js/profile-preview-field-edits.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/profile-preview-field-edits.js'); ?>"></script>
