@@ -160,276 +160,6 @@
       "hlpMsg": "Apply selected theme to selected target."
     }
   },
-  "ar_GovDocs_fields": {
-    "section_descrip": "Governing Documents",
-    "section_proof": "{formal_name} is governed by its {docs_name}, abbreviated as <em>\"{docs_abbrev}.\"</em> Within the Common Interest Development industry, this comprehensive governing document also may be referred to generally as the organization's <em>\"CC&Rs.\"</em><br><br>Exterior changes members wish to make are regulated by our {arc_name}, which we abbreviate as <em>\"{arc_abbrev}.\"</em> That organization, its purpose and powers are described in our {docs_abbrev} under {arc_article}.<br><br>{ifThen(has_seal, 'We have a corporate seal for embossing special documents.')}",
-    "section_hue": 35,
-    "section_appearance": {
-      "section_background_img": "linear-gradient(hsl({section_hue}, 80% , 94% ), hsl({section_hue}, 80%, 98% ), hsl({section_hue}, 80%, 94% ), hsl({section_hue}, 80% , 87% )",
-      "section_border": "1.5pt solid hsl({section_hue}, 50%, 100%)",
-      "section_border_bottom": "1.5pt solid hsl({section_hue}, 40%, 75%)",
-      "section_border_left": "1.5pt solid hsl({section_hue}, 65%, 80%)",
-      "section_border_right": "1.5pt solid hsl({section_hue}, 65%, 80%)",
-      "section_border_top": "1.5pt solid hsl({section_hue}, 50%, 100%)",
-      "section_default_label_align": "left",
-      "section_default_label_width": "150px"
-    },
-    "ccr_upload": {
-      "starts_new_group": true,
-      "placeholder": "Upload CC&Rs",
-      "label": "CC&Rs file",
-      "type": "file",
-      "accept": ".pdf,.docx,.rtf,.txt",
-      "upload_target": "governing_docs/",
-      "width": "cf_size_larger",
-      "hlpMsg": "Upload your CC&Rs (Covenants, Conditions and Restrictions) document. Accepted formats: PDF, DOCX, RTF, TXT. Files are retained for up to 12 months and then removed; re-upload if needed."
-    },
-    "bylaws_upload": {
-      "placeholder": "Upload Bylaws",
-      "label": "Bylaws file",
-      "type": "file",
-      "accept": ".pdf,.docx,.rtf,.txt",
-      "upload_target": "governing_docs/",
-      "width": "cf_size_larger",
-      "hlpMsg": "Upload your Bylaws document. Accepted formats: PDF, DOCX, RTF, TXT. Files are retained for up to 12 months and then removed; re-upload if needed."
-    },
-    "docs_name": {
-      "starts_new_group": true,
-      "placeholder": "Primary governing document",
-      "type": "select_smart",
-      "options": {
-        "_select_column": 0,
-        "_record_column": 0,
-        "option_labels": [
-          "Declaration",
-          "CC&Rs"
-        ],
-        "Declaration of Condominium": {
-          "auto_fills": [
-            {
-              "source_column": 1,
-              "dest_field": "docs_abbrev",
-              "overwrite": true
-            }
-          ]
-        },
-        "Covenants, Conditions and Restrictions": {
-          "auto_fills": [
-            {
-              "source_column": 2,
-              "dest_field": "docs_abbrev",
-              "overwrite": true
-            }
-          ]
-        }
-      },
-      "width": "cf_size_larger",
-      "hlpMsg": "Title of the Association's principal governing document, e.g., \"Covenants, Conditions and Restrictions,\" \"Declaration of Condominium,\" etc. For these purposes, your association's name should not be included. For example, you would omit \"of {ifThen(valueExists(formal_name), formal_name, \"Redwood Acres\")}\" from the end of \"Covenants, Conditions and Restrictions of {ifThen(valueExists(formal_name), formal_name, \"Redwood Acres\")}\".",
-      "errCheck": "{requireFieldLength(docs_name, 2, 'Please enter the title of the principal governing document for ' + ifThen(valueExists(formal_name), formal_name, 'your association') + ', e.g., \"Covenants, Conditions and Restrictions,\" \"Declaration of Condominium,\" etc. For these purposes, you need not include your association\\'s name. For example, you would omit \"of ' + ifThen(valueExists(assn_name), assn_name, 'Redwood Acres') + '\" from the end of \"Covenants, Conditions and Restrictions of ' + ifThen(valueExists(assn_name), assn_name, 'Redwood Acres') + '\".')}"
-    },
-    "docs_abbrev": {
-      "type": "text",
-      "placeholder": "Abbreviation",
-      "default_value": "CC&Rs",
-      "width": "cf_size_small",
-      "hlpMsg": "Abbreviation or shortened term for the Association's principal governing document. For example, the abbreviation for \"Covenants, Conditions and Restrictions\" would be \"CC&R's.\" The abbreviation for \"Declaration of Condominium\" would be \"Declaration,\" etc.",
-      "errCheck": "{requireFieldLength(docs_abbrev, 2, \"Please enter the abbreviation or shortened term for the name of your principal governing document.\")}"
-    },
-    "num_directors": {
-      "starts_new_group": true,
-      "placeholder": "#Directors",
-      "type": "text",
-      "width": "cf_size_smaller",
-      "hlpMsg": "Normal number of directors as specified in the Bylaws.",
-      "errCheck": "{requireFieldMin(num_directors, 3, \"A minimum of 3 directors is required for a common interest development.\")}"
-    },
-    "yrs_dir_term": {
-      "placeholder": "Term yrs",
-      "type": "text",
-      "width": "cf_size_smaller",
-      "hlpMsg": "A director's term of service (in years) as specified in the Bylaws.",
-      "errCheck": "{requireFieldMin(yrs_dir_term, 1, \"A valid term of service in years is required.\")}"
-    },
-    "month_annual_meeting": {
-      "placeholder": "Annual mtg",
-      "type": "select_smart",
-      "options": {
-        "_select_column": 0,
-        "_record_column": 0,
-        "option_labels": [
-          "1",
-          "2",
-          "3",
-          "4",
-          "5",
-          "6",
-          "7",
-          "8",
-          "9",
-          "10",
-          "11",
-          "12"
-        ],
-        "January": [
-        ],
-        "February": [
-        ],
-        "March": [
-        ],
-        "April": [
-        ],
-        "May": [
-        ],
-        "June": [
-        ],
-        "July": [
-        ],
-        "August": [
-        ],
-        "September": [
-        ],
-        "October": [
-        ],
-        "November": [
-        ],
-        "December": [
-        ]
-      },
-      "width": "cf_size_small",
-      "hlpMsg": "Month of the Annual Meeting as specified in the Bylaws.",
-      "errCheck": "{requireFieldLength(month_annual_meeting, 3, \"The month of your Annual Meeting as indicated in the Bylaws.\")}"
-    },
-    "month_fiscal_start": {
-      "placeholder": "Fiscal yr starts",
-      "type": "select_smart",
-      "options": {
-        "_select_column": 0,
-        "_record_column": 0,
-        "option_labels": [
-          "1",
-          "2",
-          "3",
-          "4",
-          "5",
-          "6",
-          "7",
-          "8",
-          "9",
-          "10",
-          "11",
-          "12"
-        ],
-        "January": [
-        ],
-        "February": [
-        ],
-        "March": [
-        ],
-        "April": [
-        ],
-        "May": [
-        ],
-        "June": [
-        ],
-        "July": [
-        ],
-        "August": [
-        ],
-        "September": [
-        ],
-        "October": [
-        ],
-        "November": [
-        ],
-        "December": [
-        ]
-      },
-      "width": "cf_size_small",
-      "hlpMsg": "Starting month of the Association's fiscal year. If the same as the calendar year or if unknown, this should be \"January.\"",
-      "errCheck": "{requireFieldLength(month_fiscal_start, 3, \"The starting month of the fiscal year. If unknown, this should be January\")}"
-    },
-    "yr_built": {
-      "starts_new_group": true,
-      "placeholder": "Yr built",
-      "type": "text",
-      "width": "cf_size_smaller",
-      "hlpMsg": "Year in which the development was constructed. If constructed in multiple phases, indicate the year of the earliest phase.",
-      "errCheck": "{requireFieldMin(yr_built, 1600, \"Please enter a valid, 4-digit year of construction.\")}"
-    },
-    "yr_assn": {
-      "placeholder": "Yr formed",
-      "type": "text",
-      "width": "cf_size_smaller",
-      "hlpMsg": "Year in which the Association was formed.",
-      "errCheck": "{requireFieldMin(yr_assn, 1800, \"Please enter the year in which the association was formed.\")}"
-    },
-    "has_seal": {
-      "placeholder": "Has corporate seal",
-      "type": "checkbox",
-      "options": {
-        "has_seal": false
-      },
-      "hlpMsg": "This box should be checked if {ifThen(valueExists(assn_name), assn_name, \"your association\")} has a corporate seal for embossing important documents."
-    },
-    "arc_name": {
-      "starts_new_group": true,
-      "type": "select_smart",
-      "options": {
-        "_select_column": 0,
-        "_record_column": 0,
-        "option_labels": [
-          "ARC",
-          "ACC",
-          "AC"
-        ],
-        "Architectural Review Committee": {
-          "auto_fills": [
-            {
-              "source_column": 1,
-              "dest_field": "arc_abbrev",
-              "overwrite": true
-            }
-          ]
-        },
-        "Architectural Control Committee": {
-          "auto_fills": [
-            {
-              "source_column": 2,
-              "dest_field": "arc_abbrev",
-              "overwrite": true
-            }
-          ]
-        },
-        "Architectural Committee": {
-          "auto_fills": [
-            {
-              "source_column": 3,
-              "dest_field": "arc_abbrev",
-              "overwrite": true
-            }
-          ]
-        }
-      },
-      "placeholder": "Architectural Committee",
-      "width": "cf_size_larger",
-      "hlpMsg": "The name of the committee or organization described in the governing documents responsible for regulating exterior modifications. For example, \"Architectural Review Committee,\" \"Architectural Control Committee,\" Architectural Committee, etc.",
-      "errCheck": "{requireFieldLength(arc_name, 2, \"Please enter the name of the organization regulating exterior modifications.\")}"
-    },
-    "arc_abbrev": {
-      "type": "text",
-      "placeholder": "Abbreviation",
-      "width": "cf_size_small",
-      "hlpMsg": "The abbreviation or shortened term referring to the organization described in the governing documents that is responsible for regulating exterior modifications. For example, \"ARC,\" \"ACC,\" \"AC,\" etc.",
-      "errCheck": "{requireFieldLength(arc_abbrev, 2, 'Please enter the abbreviation of the organization regulating exterior modifications. For example, \"ARC,\" \"ACC,\" \"AC,\" etc.')}"
-    },
-    "arc_article": {
-      "type": "text",
-      "placeholder": "Article/Section",
-      "width": "cf_size_small",
-      "hlpMsg": "Number or name of the principal Section or Article within the governing documents that describes the architectural regulating organization, for example, \"Article 5,\" \"Section 6,\" etc.",
-      "errCheck": "{requireFieldLength(arc_article, 2, \"Please identify the principal Article that authorizes and describes the architectural regulating organization.\")}"
-    }
-  },
   "ar_ID_fields": {
     "section_descrip": "Identification",
     "section_proof": "Our association, {formal_name}, which most residents refer to simply as \"{assn_name},\" is physically located at {address1}{ifThen(lengthOf(address2) > 0, \", \" + address2, \"\")} in {city}, {state}. Our mailing postal code is {zip}.{ifThen(lengthOf(phone) > 0, \" We can be reached at \" + phone + \".\", \"\")}{ifThen(lengthOf(web) > 0, \" We also have a website at \" + web + \".\", \"\")}",
@@ -2941,6 +2671,276 @@
       "placeholder": "Web URL",
       "hlpMsg": "If {ifThen(valueExists(assn_name), assn_name, \"your association\")} maintains a website for its members, this is its address, for example,\n\"www.RedwoodAcresHOA.org\".)",
       "width": "cf_size_medium"
+    }
+  },
+  "ar_GovDocs_fields": {
+    "section_descrip": "Governing Documents",
+    "section_proof": "{formal_name} is governed by its {docs_name}, abbreviated as <em>\"{docs_abbrev}.\"</em> Within the Common Interest Development industry, this comprehensive governing document also may be referred to generally as the organization's <em>\"CC&Rs.\"</em><br><br>Exterior changes members wish to make are regulated by our {arc_name}, which we abbreviate as <em>\"{arc_abbrev}.\"</em> That organization, its purpose and powers are described in our {docs_abbrev} under {arc_article}.<br><br>{ifThen(has_seal, 'We have a corporate seal for embossing special documents.')}",
+    "section_hue": 35,
+    "section_appearance": {
+      "section_background_img": "linear-gradient(hsl({section_hue}, 80% , 94% ), hsl({section_hue}, 80%, 98% ), hsl({section_hue}, 80%, 94% ), hsl({section_hue}, 80% , 87% )",
+      "section_border": "1.5pt solid hsl({section_hue}, 50%, 100%)",
+      "section_border_bottom": "1.5pt solid hsl({section_hue}, 40%, 75%)",
+      "section_border_left": "1.5pt solid hsl({section_hue}, 65%, 80%)",
+      "section_border_right": "1.5pt solid hsl({section_hue}, 65%, 80%)",
+      "section_border_top": "1.5pt solid hsl({section_hue}, 50%, 100%)",
+      "section_default_label_align": "left",
+      "section_default_label_width": "150px"
+    },
+    "ccr_upload": {
+      "starts_new_group": true,
+      "placeholder": "Upload CC&Rs",
+      "label": "CC&Rs file",
+      "type": "file",
+      "accept": ".pdf,.docx,.rtf,.txt",
+      "upload_target": "governing_docs/",
+      "width": "cf_size_larger",
+      "hlpMsg": "Upload your CC&Rs (Covenants, Conditions and Restrictions) document. Accepted formats: PDF, DOCX, RTF, TXT. Files are retained for up to 12 months and then removed; re-upload if needed."
+    },
+    "bylaws_upload": {
+      "placeholder": "Upload Bylaws",
+      "label": "Bylaws file",
+      "type": "file",
+      "accept": ".pdf,.docx,.rtf,.txt",
+      "upload_target": "governing_docs/",
+      "width": "cf_size_larger",
+      "hlpMsg": "Upload your Bylaws document. Accepted formats: PDF, DOCX, RTF, TXT. Files are retained for up to 12 months and then removed; re-upload if needed."
+    },
+    "docs_name": {
+      "starts_new_group": true,
+      "placeholder": "Primary governing document",
+      "type": "select_smart",
+      "options": {
+        "_select_column": 0,
+        "_record_column": 0,
+        "option_labels": [
+          "Declaration",
+          "CC&Rs"
+        ],
+        "Declaration of Condominium": {
+          "auto_fills": [
+            {
+              "source_column": 1,
+              "dest_field": "docs_abbrev",
+              "overwrite": true
+            }
+          ]
+        },
+        "Covenants, Conditions and Restrictions": {
+          "auto_fills": [
+            {
+              "source_column": 2,
+              "dest_field": "docs_abbrev",
+              "overwrite": true
+            }
+          ]
+        }
+      },
+      "width": "cf_size_larger",
+      "hlpMsg": "Title of the Association's principal governing document, e.g., \"Covenants, Conditions and Restrictions,\" \"Declaration of Condominium,\" etc. For these purposes, your association's name should not be included. For example, you would omit \"of {ifThen(valueExists(formal_name), formal_name, \"Redwood Acres\")}\" from the end of \"Covenants, Conditions and Restrictions of {ifThen(valueExists(formal_name), formal_name, \"Redwood Acres\")}\".",
+      "errCheck": "{requireFieldLength(docs_name, 2, 'Please enter the title of the principal governing document for ' + ifThen(valueExists(formal_name), formal_name, 'your association') + ', e.g., \"Covenants, Conditions and Restrictions,\" \"Declaration of Condominium,\" etc. For these purposes, you need not include your association\\'s name. For example, you would omit \"of ' + ifThen(valueExists(assn_name), assn_name, 'Redwood Acres') + '\" from the end of \"Covenants, Conditions and Restrictions of ' + ifThen(valueExists(assn_name), assn_name, 'Redwood Acres') + '\".')}"
+    },
+    "docs_abbrev": {
+      "type": "text",
+      "placeholder": "Abbreviation",
+      "default_value": "CC&Rs",
+      "width": "cf_size_small",
+      "hlpMsg": "Abbreviation or shortened term for the Association's principal governing document. For example, the abbreviation for \"Covenants, Conditions and Restrictions\" would be \"CC&R's.\" The abbreviation for \"Declaration of Condominium\" would be \"Declaration,\" etc.",
+      "errCheck": "{requireFieldLength(docs_abbrev, 2, \"Please enter the abbreviation or shortened term for the name of your principal governing document.\")}"
+    },
+    "num_directors": {
+      "starts_new_group": true,
+      "placeholder": "#Directors",
+      "type": "text",
+      "width": "cf_size_smaller",
+      "hlpMsg": "Normal number of directors as specified in the Bylaws.",
+      "errCheck": "{requireFieldMin(num_directors, 3, \"A minimum of 3 directors is required for a common interest development.\")}"
+    },
+    "yrs_dir_term": {
+      "placeholder": "Term yrs",
+      "type": "text",
+      "width": "cf_size_smaller",
+      "hlpMsg": "A director's term of service (in years) as specified in the Bylaws.",
+      "errCheck": "{requireFieldMin(yrs_dir_term, 1, \"A valid term of service in years is required.\")}"
+    },
+    "month_annual_meeting": {
+      "placeholder": "Annual mtg",
+      "type": "select_smart",
+      "options": {
+        "_select_column": 0,
+        "_record_column": 0,
+        "option_labels": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12"
+        ],
+        "January": [
+        ],
+        "February": [
+        ],
+        "March": [
+        ],
+        "April": [
+        ],
+        "May": [
+        ],
+        "June": [
+        ],
+        "July": [
+        ],
+        "August": [
+        ],
+        "September": [
+        ],
+        "October": [
+        ],
+        "November": [
+        ],
+        "December": [
+        ]
+      },
+      "width": "cf_size_small",
+      "hlpMsg": "Month of the Annual Meeting as specified in the Bylaws.",
+      "errCheck": "{requireFieldLength(month_annual_meeting, 3, \"The month of your Annual Meeting as indicated in the Bylaws.\")}"
+    },
+    "month_fiscal_start": {
+      "placeholder": "Fiscal yr starts",
+      "type": "select_smart",
+      "options": {
+        "_select_column": 0,
+        "_record_column": 0,
+        "option_labels": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12"
+        ],
+        "January": [
+        ],
+        "February": [
+        ],
+        "March": [
+        ],
+        "April": [
+        ],
+        "May": [
+        ],
+        "June": [
+        ],
+        "July": [
+        ],
+        "August": [
+        ],
+        "September": [
+        ],
+        "October": [
+        ],
+        "November": [
+        ],
+        "December": [
+        ]
+      },
+      "width": "cf_size_small",
+      "hlpMsg": "Starting month of the Association's fiscal year. If the same as the calendar year or if unknown, this should be \"January.\"",
+      "errCheck": "{requireFieldLength(month_fiscal_start, 3, \"The starting month of the fiscal year. If unknown, this should be January\")}"
+    },
+    "yr_built": {
+      "starts_new_group": true,
+      "placeholder": "Yr built",
+      "type": "text",
+      "width": "cf_size_smaller",
+      "hlpMsg": "Year in which the development was constructed. If constructed in multiple phases, indicate the year of the earliest phase.",
+      "errCheck": "{requireFieldMin(yr_built, 1600, \"Please enter a valid, 4-digit year of construction.\")}"
+    },
+    "yr_assn": {
+      "placeholder": "Yr formed",
+      "type": "text",
+      "width": "cf_size_smaller",
+      "hlpMsg": "Year in which the Association was formed.",
+      "errCheck": "{requireFieldMin(yr_assn, 1800, \"Please enter the year in which the association was formed.\")}"
+    },
+    "has_seal": {
+      "placeholder": "Has corporate seal",
+      "type": "checkbox",
+      "options": {
+        "has_seal": false
+      },
+      "hlpMsg": "This box should be checked if {ifThen(valueExists(assn_name), assn_name, \"your association\")} has a corporate seal for embossing important documents."
+    },
+    "arc_name": {
+      "starts_new_group": true,
+      "type": "select_smart",
+      "options": {
+        "_select_column": 0,
+        "_record_column": 0,
+        "option_labels": [
+          "ARC",
+          "ACC",
+          "AC"
+        ],
+        "Architectural Review Committee": {
+          "auto_fills": [
+            {
+              "source_column": 1,
+              "dest_field": "arc_abbrev",
+              "overwrite": true
+            }
+          ]
+        },
+        "Architectural Control Committee": {
+          "auto_fills": [
+            {
+              "source_column": 2,
+              "dest_field": "arc_abbrev",
+              "overwrite": true
+            }
+          ]
+        },
+        "Architectural Committee": {
+          "auto_fills": [
+            {
+              "source_column": 3,
+              "dest_field": "arc_abbrev",
+              "overwrite": true
+            }
+          ]
+        }
+      },
+      "placeholder": "Architectural Committee",
+      "width": "cf_size_larger",
+      "hlpMsg": "The name of the committee or organization described in the governing documents responsible for regulating exterior modifications. For example, \"Architectural Review Committee,\" \"Architectural Control Committee,\" Architectural Committee, etc.",
+      "errCheck": "{requireFieldLength(arc_name, 2, \"Please enter the name of the organization regulating exterior modifications.\")}"
+    },
+    "arc_abbrev": {
+      "type": "text",
+      "placeholder": "Abbreviation",
+      "width": "cf_size_small",
+      "hlpMsg": "The abbreviation or shortened term referring to the organization described in the governing documents that is responsible for regulating exterior modifications. For example, \"ARC,\" \"ACC,\" \"AC,\" etc.",
+      "errCheck": "{requireFieldLength(arc_abbrev, 2, 'Please enter the abbreviation of the organization regulating exterior modifications. For example, \"ARC,\" \"ACC,\" \"AC,\" etc.')}"
+    },
+    "arc_article": {
+      "type": "text",
+      "placeholder": "Article/Section",
+      "width": "cf_size_small",
+      "hlpMsg": "Number or name of the principal Section or Article within the governing documents that describes the architectural regulating organization, for example, \"Article 5,\" \"Section 6,\" etc.",
+      "errCheck": "{requireFieldLength(arc_article, 2, \"Please identify the principal Article that authorizes and describes the architectural regulating organization.\")}"
     }
   },
   "ar_Ownership_fields": {
