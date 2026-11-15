@@ -3677,13 +3677,13 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             let errorToOk = (iconError === "errorToOk" ? true : false);
                             let useAnim = (iconError === "errorToOk" || iconError === "okToError" ? true : false);
                             //err_status = ((useAnim && okToError) ? "fld_err_icon_status" : "");
-                            let element = document.getElementById("icon_" + fldname);
+                            let element = this.$el.querySelector("#" + CSS.escape("icon_" + fldname));
                             if (useAnim && okToError) {
                                 element.classList.add("fld_err_icon_status");
                             } else if (useAnim && errorToOk) {
                                 element.classList.remove("fld_err_icon_status");
                             }
-                            element = document.getElementById("errMsgID_" + fldname);
+                            element = this.$el.querySelector("#" + CSS.escape("errMsgID_" + fldname));
                             if (iconErrorArray[2].length > 0) {
                                 element.textContent = iconErrorArray[2];
                                 element.classList.add("errMsg_status");

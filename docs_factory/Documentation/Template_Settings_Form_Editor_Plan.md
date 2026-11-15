@@ -656,6 +656,7 @@ live root delegates to the existing legacy builder. A future preview must supply
 the isolated builder and surface its errors, as the current component catches
 refresh errors and logs a warning. Autofill error-marker cleanup is scoped to the
 component root, and missing markers do not prevent subsequent autofills.
+Row-level validation markers are scoped to their row component, not the document.
 Validation and other DOM operations still use live or document-wide services and
 are not safe for a separate preview.
 

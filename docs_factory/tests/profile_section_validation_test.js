@@ -7,28 +7,40 @@ const source = fs.readFileSync(path.join(__dirname, '../../pages/profiler_form.p
 const iconStart = source.indexOf('                        getIconError(iconErrorArray)');
 const iconEnd = source.indexOf('\n                    },', iconStart);
 assert.ok(iconStart >= 0 && iconEnd > iconStart);
-const elements = new Map();
-for (const id of ['icon_name', 'errMsgID_name']) {
-    const classes = new Set();
-    elements.set(id, {
-        textContent: '',
-        classList: {add: name => classes.add(name), remove: name => classes.delete(name)},
-        classes,
-    });
+function createElements() {
+    const result = new Map();
+    for (const id of ['icon_name', 'errMsgID_name']) {
+        const classes = new Set();
+        result.set(id, {
+            textContent: '',
+            classList: {add: name => classes.add(name), remove: name => classes.delete(name)},
+            classes,
+        });
+    }
+    return result;
 }
-const iconContext = vm.createContext({document: {getElementById: id => elements.get(id)}});
+const elements = createElements();
+const otherElements = createElements();
+const iconContext = vm.createContext({CSS: {escape: value => value}});
 vm.runInContext('var methods = {' + source.slice(iconStart, iconEnd) + '};', iconContext);
-const row = {section: {name: {}}};
+const row = {section: {name: {}}, $el: {querySelector: selector => elements.get(selector.slice(1))}};
+const otherRow = {section: {name: {}}, $el: {querySelector: selector => otherElements.get(selector.slice(1))}};
 const maliciousMessage = '<img src=x onerror=alert(1)>';
 iconContext.methods.getIconError.call(row, ['name', 'okToError', maliciousMessage]);
 assert.equal(elements.get('errMsgID_name').textContent, maliciousMessage);
 assert.equal(elements.get('errMsgID_name').innerHTML, undefined, 'Messages must never be inserted as HTML.');
 assert.ok(elements.get('errMsgID_name').classes.has('errMsg_status'));
+assert.equal(otherElements.get('errMsgID_name').textContent, '', 'A matching field in another row must not be changed.');
+iconContext.methods.getIconError.call(otherRow, ['name', 'okToError', 'Other form error.']);
+assert.equal(elements.get('errMsgID_name').textContent, maliciousMessage);
+assert.ok(otherElements.get('icon_name').classes.has('fld_err_icon_status'));
 iconContext.methods.getIconError.call(row, ['name', '', 'A different error.']);
 assert.equal(elements.get('errMsgID_name').textContent, 'A different error.', 'An unchanged error state must still refresh its message.');
 iconContext.methods.getIconError.call(row, ['name', 'errorToOk', '']);
 assert.equal(elements.get('errMsgID_name').textContent, '');
 assert.ok(!elements.get('errMsgID_name').classes.has('errMsg_status'));
+assert.equal(otherElements.get('errMsgID_name').textContent, 'Other form error.');
+assert.ok(otherElements.get('icon_name').classes.has('fld_err_icon_status'));
 
 const start = source.indexOf('                        async validateSec(silent)');
 const end = source.indexOf('                        removeSecStatus()', start);
