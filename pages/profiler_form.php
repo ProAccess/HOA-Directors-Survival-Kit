@@ -4307,14 +4307,14 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         <!-- Single-line text input -->
                         <div class="relative" :class="fieldWidthClass()" :style="fieldWidthStyle()" v-else-if="fld.type === \'text\' || fld.type === \'number\' || fld.type === \'tel\' || fld.type === \'email\' || fld.type === \'url\'" style="padding-top:12px">
                             <tooltip-item :text="getHelp()">
-                                <input :id="\'input_\' + fldname" :name="$root.profileControlName(fldname)" :type="fld.type" v-model="fld.value" @input="screenAndReformatInput" placeholder=" " class="input-base" :class="{ \'has-value\': fld.value && fld.value.trim() !== \'\' }" @change="reformatInput" style="z-index: 1"><label :for="\'input_\' + fldname" class="floating-label">{{fld.placeholder}}</label>
+                                <input :id="$root.profileControlId(fldname)" :name="$root.profileControlName(fldname)" :type="fld.type" v-model="fld.value" @input="screenAndReformatInput" placeholder=" " class="input-base" :class="{ \'has-value\': fld.value && fld.value.trim() !== \'\' }" @change="reformatInput" style="z-index: 1"><label :for="$root.profileControlId(fldname)" class="floating-label">{{fld.placeholder}}</label>
                             </tooltip-item>
                         </div> 
 
                         <!-- Multi-line text input -->
                         <div class="relative" :class="fieldWidthClass()" :style="fieldWidthStyle()" v-else-if="fld.type === \'textarea\'" style="padding-top:12px;">
                             <tooltip-item :text="getHelp()">
-                                <textarea id="input_textarea" :name="$root.profileControlName(fldname)" v-model="fld.value" placeholder="" class="input-base" @change=this.validate(false) style="z-index: 1; resize: both"></textarea>
+                                <textarea :id="$root.profileControlId(fldname)" :name="$root.profileControlName(fldname)" v-model="fld.value" placeholder="" class="input-base" @change=this.validate(false) style="z-index: 1; resize: both"></textarea>
                             </tooltip-item>
                         </div> 
 
@@ -4326,7 +4326,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             <tooltip-item :text="getHelp()">
                                 <input
                                     ref="comboInput"
-                                    :id="\'input_\' + fldname"
+                                    :id="$root.profileControlId(fldname)"
                                     :name="$root.profileControlName(fldname)"
                                     :value="comboOpen ? comboFilter : fld.value"
                                     placeholder=" "
@@ -4338,7 +4338,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                                     @blur="onComboBlur"
                                     autocomplete="off"
                                     style="z-index:1"
-                                /><label :for="\'input_\' + fldname" class="floating-label">{{fldLabel}}</label>
+                                /><label :for="$root.profileControlId(fldname)" class="floating-label">{{fldLabel}}</label>
                             </tooltip-item>
                         </div> 
 
@@ -4443,6 +4443,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     },
                     methods: {
                         profileControlName(fieldName) {
+                            return 'input_' + fieldName;
+                        },
+                        profileControlId(fieldName) {
                             return 'input_' + fieldName;
                         },
                         showProfileSectionVerified(section) {

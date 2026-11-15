@@ -36,7 +36,7 @@ vm.runInContext('var methods = {' + extract('                        comboFilter
     '                        /*                         clean_input:') + '};', context);
 vm.runInContext('var lifecycle = {' + extract('                    beforeDestroy: function()',
     '                    template: `<div v-if="fld.type') + '};', context);
-assert.match(source, /ref="comboInput"\s+:id="\\'input_\\' \+ fldname"/);
+assert.match(source, /ref="comboInput"\s+:id="\$root\.profileControlId\(fldname\)"/);
 
 function fixture(left) {
     const component = {

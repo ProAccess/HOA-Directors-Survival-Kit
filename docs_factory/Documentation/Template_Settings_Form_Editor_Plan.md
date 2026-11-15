@@ -668,7 +668,11 @@ context; a preview must provide its own safe evaluator and surface failures.
 Draft conditions must not be executed through the live evaluator.
 Control names also come from the form root, including disable-rule lookups; the
 live root retains existing names. A preview must supply names unique to its root
-so radio groups do not interfere. Field IDs and labels still need isolation.
+so radio groups do not interfere. Text, textarea and smart-select IDs also come
+from the root; text and smart-select floating labels target those IDs. The live
+root preserves existing text and smart-select IDs, while textareas now have
+field-specific IDs. A preview must provide unique IDs for its root. Other
+component IDs and option labels still need review for isolation and association.
 Field help also delegates to the form root; the live root retains the existing
 shared help service and global profile sources. A preview must supply a separate
 help policy and must not use that live root implementation for draft data.
