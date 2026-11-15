@@ -806,9 +806,12 @@ mount the preview. The future display must use this safe output rather than
 reconstructing HTML from raw proof text or values.
 `HOAProfilePreviewServices` composes the isolated foundation, help, validation,
 recheck, proof, action and field-edit policies with explicit callbacks and a
-single disposal method. It is not a mounted Vue root: the future root must
-provide visible status, error and proof presentation, refresh help as values
-change, manage draft-only education metadata, and revalidate changed appearance.
+single disposal method. `HOAProfilePreviewRoot.mount` can mount the shared
+components in an open dialog using those services, refreshing help when draft
+values change and disposing services with the Vue root. Callers must provide
+visible status, error and proof presentation, manage draft-only education
+metadata, and revalidate changed appearance. The Forms Editor does not yet
+invoke this mount or replace its simplified preview.
 Disable-rule debug logging delegates through each root, so preview components
 do not depend on the live page's `Logger` global.
 Uploads and other component behavior still use

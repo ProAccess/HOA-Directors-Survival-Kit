@@ -16,8 +16,7 @@
             snapshot: () => Object.fromEntries(Object.entries(fields).map(([name, field]) =>
                 [name, root.HOAProfileExpressionValues.fieldValue(field) ?? ''])),
             context: () => Object.fromEntries(Object.entries(fields).map(([name, field]) =>
-                [name, Object.prototype.hasOwnProperty.call(field, 'errCheck')
-                    ? {type: field.type, errCheck: field.errCheck} : {type: field.type}])),
+                [name, {type: field.type, errCheck: field.errCheck === undefined ? '' : field.errCheck}])),
             request: (input, signal) => options.fetch('/docs_factory/utilities/form_definition_editor.php', {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},

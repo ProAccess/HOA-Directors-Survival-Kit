@@ -55,7 +55,7 @@ async function run() {
     assert.equal(requests[0].url, '/docs_factory/utilities/form_definition_editor.php');
     assert.deepEqual(JSON.parse(requests[0].init.body), {
         action: 'profile_preview_validation', csrf: 'test-token',
-        fields: {name: {type: 'text', errCheck: '{name}'}, choices: {type: 'checkbox_h'}},
+        fields: {name: {type: 'text', errCheck: '{name}'}, choices: {type: 'checkbox_h', errCheck: ''}},
         values: {name: 'First', choices: {pool: true, clubhouse: false}}
     });
     assert.equal(JSON.parse(requests[1].init.body).values.name, 'Second');
@@ -67,6 +67,9 @@ async function run() {
     assert.equal(ready.results.name.message, 'Enter a name.');
     assert.equal(first.isProfileComponentValidationCurrent(ready), true);
     assert.equal(await first.getProfileComponentValidation(), ready);
+    firstData.fields.choices.errCheck = '';
+    assert.equal(first.isProfileComponentValidationCurrent(ready), true,
+        'Initializing an absent check to an empty string must not stale a result.');
 
     firstData.fields.name.errCheck = '{different}';
     assert.equal(first.isProfileComponentValidationCurrent(ready), false);

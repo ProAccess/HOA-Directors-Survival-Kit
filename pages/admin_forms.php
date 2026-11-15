@@ -33,6 +33,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Forms Editor - Directors' Survival Kit</title>
     <link rel="stylesheet" href="/css/bootstrap-4.4.1.css">
+    <link rel="stylesheet" href="/css/bootstrap-vue.css">
     <link rel="stylesheet" href="/css/style_sheet.css">
     <style>
         .forms-editor-page .dialog-button:not(.button-default) {
@@ -86,6 +87,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         window.hoaFetch = window.fetch.bind(window);
     </script>
     <script src="/js/vue.js"></script>
+    <script src="/js/bootstrap-vue.min.js"></script>
     <script src="/js/profile-form-components.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/profile-form-components.js'); ?>"></script>
     <script src="/js/profile-smart-select.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/profile-smart-select.js'); ?>"></script>
     <script src="/js/profile-form-initializer.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/profile-form-initializer.js'); ?>"></script>
@@ -105,6 +107,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
     <script src="/js/profile-disable-rules.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/profile-disable-rules.js'); ?>"></script>
     <script src="/js/profile-preview-foundation.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/profile-preview-foundation.js'); ?>"></script>
     <script src="/js/profile-preview-services.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/profile-preview-services.js'); ?>"></script>
+    <script src="/js/profile-preview-root.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/profile-preview-root.js'); ?>"></script>
     <script src="/js/form-definition-editor.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/form-definition-editor.js'); ?>"></script>
     <script>
         document.getElementById('open-profile-definition').addEventListener('click', async event => {
