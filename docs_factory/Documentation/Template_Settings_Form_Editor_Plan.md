@@ -649,9 +649,12 @@ live-renderer preview.
 Row border defaults now come from the component's Vue root rather than the
 global definition, allowing separate roots to retain separate appearances.
 Row appearance interpolation also delegates to the root. The live root retains
-its legacy evaluator with the row as its context. A preview must provide a
-restricted substitution policy and report unsupported values; it must not pass
-draft appearance strings to the live evaluator.
+its legacy evaluator with the row as its context. The shared
+`HOAProfileAppearance.substituteIsolated` policy supports the current
+`section_hue` substitution with an integer hue from 0 through 360 and rejects
+unsupported or malformed expressions. A preview must use the isolated policy
+and report errors; it must not pass draft appearance strings to the live
+evaluator. This policy restricts substitutions, not CSS content.
 Other component dependencies are not yet isolated.
 Smart-select processing uses the component root's field map for parent lookup,
 autofill and dependent-option refresh; concurrent selections keep their own

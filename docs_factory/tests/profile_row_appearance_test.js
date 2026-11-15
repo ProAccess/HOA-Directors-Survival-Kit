@@ -23,6 +23,8 @@ const rootStart = source.indexOf('                        substituteProfileAppea
 const rootEnd = source.indexOf('                        showProfileSectionVerified(', rootStart);
 assert.ok(rootStart >= 0 && rootEnd > rootStart);
 vm.runInContext('var rootMethods = {' + source.slice(rootStart, rootEnd) + '};', context);
+context.window = {};
+vm.runInContext(fs.readFileSync(path.join(__dirname, '../../js/profile-appearance.js'), 'utf8'), context);
 const Row = Vue.extend(rowOptions);
 function createRow(borders, section = {section_appearance: {}}, substitute = context.rootMethods.substituteProfileAppearance) {
     const root = new Vue({
@@ -77,12 +79,20 @@ assert.equal(intercepted[0][0], draft.row);
 assert.equal(intercepted[0][1], 'draft {section_hue}');
 assert.throws(() => draft.row.substituteVars('{unsupported}'), /Unsupported draft appearance/);
 assert.equal(hue.row.section_border_top, 'hsl(83, 50%, 50%)', 'Draft policy does not affect the live root.');
+const isolated = createRow({default_section_border_top: 'hsl({section_hue}, 50%, 50%)'},
+    {_section_hue: 12, section_appearance: {}}, context.window.HOAProfileAppearance.substituteIsolated);
+assert.equal(isolated.row.section_border_top, 'hsl(12, 50%, 50%)');
+isolated.row.section._section_hue = 24;
+assert.equal(isolated.row.section_border_top, 'hsl(24, 50%, 50%)', 'Isolated interpolation remains reactive.');
+assert.throws(() => isolated.row.substituteVars('{unknown}'), /Unsupported profile appearance/);
 first.row.$destroy();
 second.row.$destroy();
 hue.row.$destroy();
 draft.row.$destroy();
+isolated.row.$destroy();
 first.root.$destroy();
 second.root.$destroy();
 hue.root.$destroy();
 draft.root.$destroy();
+isolated.root.$destroy();
 console.log('PASS profile row appearance uses root-specific interpolation and reactive state');

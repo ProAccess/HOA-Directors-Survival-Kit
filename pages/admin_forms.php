@@ -84,6 +84,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalog_csrf'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>;
         window.hoaFetch = window.fetch.bind(window);
     </script>
+    <script src="/js/profile-appearance.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/profile-appearance.js'); ?>"></script>
     <script src="/js/form-definition-editor.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/form-definition-editor.js'); ?>"></script>
     <script>
         document.getElementById('open-profile-definition').addEventListener('click', async event => {
