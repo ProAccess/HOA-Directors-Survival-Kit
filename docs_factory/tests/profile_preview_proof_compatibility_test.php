@@ -67,8 +67,40 @@ $handler->setVariableTypes($types);
 $singular = $handler->evaluate("conditionalPlural('pools', 2, 'swimming pool', ', ')", $values);
 proofCheck($singular['success'] && $singular['result'] === 'one swimming pool, ',
     'Proof evaluation needs singular conditionalPlural behavior.');
+
+$pluralValues = [
+    'count' => '2',
+    'blank' => '',
+    'zero' => '0',
+    'one' => '1',
+    'invalid' => 'not a number',
+    'decimal' => '2.7',
+    'negative' => '-1',
+    'five' => '5',
+];
+$pluralCases = [
+    ["conditionalPlural('count', 2, 'home', ', ')", 'two homes, '],
+    ["conditionalPlural('blank', 2, 'home', ', ')", ''],
+    ["conditionalPlural('zero', 2, 'home', ', ')", ''],
+    ["conditionalPlural('one', 2, 'home', ', ')", 'one home, '],
+    ["conditionalPlural('invalid', 2, 'home', ', ')", ''],
+    ["conditionalPlural('decimal', 1, 'home', ', ')", '2 homes, '],
+    ["conditionalPlural('negative', 1, 'home', ', ')", '-1 home, '],
+    ["conditionalPlural('unknown', 1, 'home', ', ')", ''],
+    ["conditionalPlural(2, 1, 'home', ', ')", ''],
+    ["conditionalPlural('2', 1, 'home', ', ')", ''],
+    ["conditionalPlural(count, 1, 'home', ', ')", ''],
+    ["conditionalPlural('five', 0, 'home', ', ')", 'homes'],
+    ["conditionalPlural('five', '2', 'home', ', ')", 'five homes, '],
+];
+foreach ($pluralCases as [$expression, $expected]) {
+    $handler = new TemplateExpressionHandler();
+    $result = $handler->evaluate($expression, $pluralValues);
+    proofCheck($result['success'] && $result['result'] === $expected,
+        "Unexpected Symfony conditionalPlural result for $expression: " . json_encode($result));
+}
 proofCheck(str_contains($definition['ar_GovDocs_fields']['section_proof'], '<em>') &&
     str_contains($definition['ar_GovDocs_fields']['section_proof'], '<br>'),
     'Proof display must account for existing markup and untrusted interpolated values.');
 
-echo "PASS $count proof expressions inventoried; 10 conditionalPlural calls require a proof-specific policy\n";
+echo "PASS $count proof expressions inventoried; Symfony conditionalPlural edge cases characterized\n";

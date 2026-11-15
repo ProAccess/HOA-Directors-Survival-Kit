@@ -775,6 +775,12 @@ supply its own proof behavior. The current help evaluator rejects all ten
 `conditionalPlural` calls in the Assets proof; it must not be used as a
 success-shaped proof substitute. `profile_preview_proof_compatibility_test.php`
 inventories current proof expressions and characterizes that incompatibility.
+The Symfony implementation resolves its first argument as a field name and
+converts field values to integers; the JavaScript fallback also accepts direct
+numbers and field wrappers and retains decimal values. A string format of `2`
+selects spelled-out numbers in Symfony but numeric output in the fallback.
+The proof compatibility and plural fallback tests record these differences;
+preview support must not assume the two implementations are interchangeable.
 Proof display must also safely handle existing markup and interpolated values.
 Uploads and other component behavior still use
 live or document-wide services and are not safe for a separate preview.
