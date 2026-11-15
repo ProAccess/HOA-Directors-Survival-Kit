@@ -3481,7 +3481,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             this.section._section_errors = counter; // Store number of errors in section object
                             if (silent) return counter; // If silent validation, return error count without updating display
 
-                            errs = this.section._section_errors; // Get number of errors in section
+                            const errs = this.section._section_errors; // Get number of errors in section
                             if (errs > 0) {
                                 this.secErrMsgToDisplay = errs + (errs > 1 ? " issues " : " issue ");
                             } else {
@@ -3501,8 +3501,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                                 iconError = "";
                             }
                             this.lastSecState = this.newState; // Store recent state of section
-                            okToError = (iconError === "okToError" ? true : false);
-                            errorToOk = (iconError === "errorToOk" ? true : false);
+                            const okToError = (iconError === "okToError" ? true : false);
+                            const errorToOk = (iconError === "errorToOk" ? true : false);
                             let useAnim = (iconError === "errorToOk" || iconError === "okToError" ? true : false);
                             let err_element = this.$el.querySelector("#" + CSS.escape(this.$root.profileMarkerId("sec_err_icon_", this.section_key)));
                             let ok_element = this.$el.querySelector("#" + CSS.escape(this.$root.profileMarkerId("sec_ok_icon_", this.section_key)));

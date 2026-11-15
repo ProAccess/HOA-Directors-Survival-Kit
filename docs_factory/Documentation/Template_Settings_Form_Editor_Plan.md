@@ -671,6 +671,8 @@ Row-level validation markers are scoped to their row component, not the document
 Section status markers are likewise scoped to their section component. Field
 and section marker IDs and their lookups use a root-supplied policy; the live
 root keeps existing IDs, while a preview must provide unique IDs.
+Section validation keeps error counts and status-transition flags local to each
+invocation, rather than writing shared JavaScript globals.
 Section collapse targets use root-supplied IDs, retaining the existing live
 collapse IDs while allowing a preview to supply distinct ones. The section card
 no longer declares the same ID as its collapse panel. Other section and wrapper

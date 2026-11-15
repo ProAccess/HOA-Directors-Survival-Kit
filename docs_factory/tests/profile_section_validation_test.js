@@ -74,6 +74,9 @@ function sectionMarkers() {
 }
 const markers = sectionMarkers();
 const otherMarkers = sectionMarkers();
+context.errs = 'existing count';
+context.okToError = 'existing error transition';
+context.errorToOk = 'existing success transition';
 const section = {
     $el: {querySelector: selector => markers.get(selector.slice(1))},
     $root: {$emit() {}, profileMarkerId: markerId, showProfileSectionVerified: context.proofMethods.showProfileSectionVerified},
@@ -101,6 +104,9 @@ assert.equal(context.methods.applySectionValidation.call(section, invalidResults
 assert.equal(section.section.section_errMsg, '1 issue ');
 assert.ok(markers.get('sec_err_icon_ar_GovDocs_fields').classes.has('sec_err_icon_status'));
 assert.ok(markers.get('sec_err_msg_ar_GovDocs_fields').classes.has('sec_errMsg_status'));
+assert.equal(context.errs, 'existing count', 'Section validation must not overwrite shared global state.');
+assert.equal(context.okToError, 'existing error transition');
+assert.equal(context.errorToOk, 'existing success transition');
 assert.equal(otherMarkers.get('sec_err_icon_ar_GovDocs_fields').classes.size, 0);
 assert.equal(dialogs.length, 1, 'Invalid entries must not receive a verification dialog.');
 assert.deepEqual(calls, [validResults.name, validResults.name, validResults.name], 'Visible inputs must still be validated.');
@@ -113,6 +119,38 @@ assert.equal(localProofs[0], separate.section);
 assert.equal(dialogs.length, 1, 'A separate root must not open the live proof dialog.');
 assert.equal(context.methods.applySectionValidation.call(separate, validResults, true), 0);
 assert.equal(localProofs.length, 1, 'Silent validation must not show a proof.');
+const nestedMarkers = sectionMarkers();
+let nested = false;
+const nestedSection = {
+    ...section,
+    $el: {querySelector: selector => nestedMarkers.get(selector.slice(1))},
+    $refs: {theRow: [section.$refs.theRow[1]]},
+    section: {section_descrip: 'Nested'},
+    lastSecState: '',
+    $root: {profileMarkerId: markerId, showProfileSectionVerified() {}}
+};
+const outerMarkers = sectionMarkers();
+const outerSection = {
+    ...section,
+    $el: {querySelector: selector => outerMarkers.get(selector.slice(1))},
+    section: {section_descrip: 'Outer'},
+    lastSecState: '',
+    $root: {
+        profileMarkerId(prefix, key) {
+            if (!nested) {
+                nested = true;
+                context.methods.applySectionValidation.call(nestedSection, validResults, false);
+            }
+            return markerId(prefix, key);
+        },
+        showProfileSectionVerified() { throw new Error('Invalid outer section cannot be verified'); }
+    }
+};
+assert.equal(context.methods.applySectionValidation.call(outerSection, invalidResults, false), 1);
+assert.ok(outerMarkers.get('sec_err_icon_ar_GovDocs_fields').classes.has('sec_err_icon_status'),
+    'Nested validation must not overwrite the outer section transition.');
+assert.ok(outerMarkers.get('sec_err_msg_ar_GovDocs_fields').classes.has('sec_errMsg_status'));
+assert.ok(nestedMarkers.get('sec_ok_icon_ar_GovDocs_fields').classes.has('sec_ok_icon_status'));
 otherMarkers.get('sec_err_icon_ar_GovDocs_fields').classes.add('sec_err_icon_status');
 otherMarkers.get('sec_err_msg_ar_GovDocs_fields').classes.add('sec_errMsg_status');
 context.methods.removeSecStatus.call(section);
