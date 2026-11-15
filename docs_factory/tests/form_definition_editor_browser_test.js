@@ -275,7 +275,9 @@ async function runFormDefinitionEditorTests(folder) {
                 window.confirm = recoveryConfirm;
             }
             button('Preview local draft', inspector).click();
-            await wait(() => inspector.querySelector('.definition-preview')?.textContent.includes('Changed during validation'));
+            await wait(() => !!inspector.querySelector('.hoa-profile-preview-root'));
+            check(inspector.querySelector('.hoa-profile-preview-root').textContent.includes('Changed during validation'),
+                'Shared renderer must display the recovered draft label.');
             const profileAfter = await api({action: 'profile'});
             check(profileAfter.revision === profileBefore.revision, 'Profile draft modified the live file.');
             button('Validate and review changes', inspector).click();

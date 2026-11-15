@@ -69,10 +69,10 @@
         node('style', `
             .hoa-definition-editor .definition-toolbar {display:flex;gap:10px;flex-wrap:wrap;margin:12px 0;}
             .hoa-definition-editor .dialog-button {margin:0;white-space:normal;}
-            .hoa-definition-editor fieldset {border:1px solid #bbb;padding:12px;margin:12px 0;min-width:0;}
-            .hoa-definition-editor legend {font-size:1.05rem;width:auto;padding:0 6px;}
+            .hoa-definition-editor .definition-group {border:1px solid #bbb;padding:12px;margin:12px 0;min-width:0;}
+            .hoa-definition-editor .definition-group > legend {font-size:1.05rem;width:auto;padding:0 6px;}
             .hoa-definition-editor .definition-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;}
-            .hoa-definition-editor label {display:flex;flex-direction:column;margin:0;font-weight:600;min-width:0;}
+            .hoa-definition-editor .definition-control label {display:flex;flex-direction:column;margin:0;font-weight:600;min-width:0;}
             .hoa-definition-editor .definition-control {position:relative;min-width:0;}
             .hoa-definition-editor .definition-control label {padding-right:26px;}
             .hoa-definition-editor .definition-help-button {position:absolute;right:2px;top:0;width:21px;height:21px;border:1px solid #666;border-radius:50%;background:#fff;color:#333;font-size:13px;font-weight:bold;line-height:18px;padding:0;cursor:pointer;}
@@ -83,8 +83,8 @@
             .hoa-definition-editor .profile-section-heading {margin-top:10px;}
             .hoa-definition-editor .profile-section-appearance,
             .hoa-definition-editor .profile-field-properties {margin-top:10px;}
-            .hoa-definition-editor input,.hoa-definition-editor select,.hoa-definition-editor textarea {box-sizing:border-box;width:100%;padding:6px;border:1px solid #aaa;border-radius:4px;font-weight:400;}
-            .hoa-definition-editor textarea {min-height:75px;}
+            .hoa-definition-editor .definition-control input,.hoa-definition-editor .definition-control select,.hoa-definition-editor .definition-control textarea,.hoa-definition-editor .definition-json {box-sizing:border-box;width:100%;padding:6px;border:1px solid #aaa;border-radius:4px;font-weight:400;}
+            .hoa-definition-editor .definition-control textarea {min-height:75px;}
             .hoa-definition-editor pre {white-space:pre-wrap;overflow-wrap:anywhere;max-height:450px;overflow:auto;}
             .hoa-definition-editor .definition-json {min-height:300px;font-family:monospace;}
             .hoa-definition-editor .definition-preview {padding:12px;border:1px solid #ccc;}
@@ -168,6 +168,7 @@
 
     function group(parent, label) {
         const fieldset = node('fieldset', null, parent);
+        fieldset.className = 'definition-group';
         node('legend', label, fieldset);
         return fieldset;
     }
@@ -292,8 +293,6 @@
     }
 
     async function openProfile() {
-        // Deferred: preview through the actual Vue profile renderer in isolation.
-        // Until then, preserve advanced properties without executing their expressions or option sources.
         const result = await request({action: 'profile'});
         let adapter = profileAdapter(result.source);
         const ui = shell('Profile definition — inspection and local draft preview');
@@ -306,11 +305,22 @@
         let draftRevision = 0;
         let reviewedRevision = -1;
         let saving = false;
+        let previewPanel = null;
+        let previewGeneration = 0;
+        function clearPreview() {
+            previewGeneration++;
+            if (previewPanel) {
+                previewPanel.dispose();
+                previewPanel = null;
+            }
+            preview.replaceChildren();
+        }
+        ui.dialog.addEventListener('close', clearPreview, {once: true});
         function changed() {
             draftRevision++;
             reviewedRevision = -1;
             ui.status.textContent = 'Local draft changed. Validate and review before relying on it.';
-            preview.replaceChildren();
+            clearPreview();
         }
         const picker = control(editor, 'Profile section', sections[0]?.id, render, 'text', sections.map(section => section.id));
         const properties = node('div', null, editor);
@@ -349,7 +359,7 @@
             const appearance = node('details', null, properties);
             appearance.className = 'profile-section-appearance';
             node('summary', 'Section appearance (read-only)', appearance);
-            node('p', 'Stored section appearance only; effective values may also come from other section settings or defaults. These settings are not applied in the preview.', appearance);
+            node('p', 'Stored section appearance only; effective values may also come from other section settings or defaults. The preview applies supported appearance settings.', appearance);
             if (Object.prototype.hasOwnProperty.call(section.properties, 'section_appearance')) {
                 appearanceJson = node('pre', JSON.stringify(section.properties.section_appearance, null, 2), appearance);
             } else {
@@ -435,7 +445,8 @@
             const errors = [...review.errors, ...Array.from(invalidWidths.keys(), key => `${key}.width: enter a non-negative CSS length with px, em, rem, ch, or %.`),
                 ...Array.from(invalidHues.keys(), key => `${key}.section_hue: enter a whole number from 0 to 360.`)];
             reviewedRevision = -1;
-            preview.replaceChildren();
+            clearPreview();
+            const generation = previewGeneration;
             preview.className = 'definition-preview';
             node('h3', 'Local draft review', preview);
             if (errors.length) {
@@ -450,12 +461,12 @@
             try {
                 checked = await request({action: 'profile_validate', revision: result.revision, definition: adapter.export()});
             } catch (error) {
-                if (submittedRevision !== draftRevision || !ui.dialog.isConnected) return;
+                if (submittedRevision !== draftRevision || generation !== previewGeneration || !ui.dialog.isConnected) return;
                 throw error;
             }
-            if (submittedRevision !== draftRevision || !ui.dialog.isConnected) return;
+            if (submittedRevision !== draftRevision || generation !== previewGeneration || !ui.dialog.isConnected) return;
             if (!Array.isArray(checked.changes)) throw new Error('Invalid profile draft validation response.');
-            preview.replaceChildren();
+            clearPreview();
             node('h3', 'Server-checked draft review', preview);
             if (!checked.changes.length) node('p', 'No changes to supported properties.', preview);
             for (const change of checked.changes) {
@@ -471,31 +482,27 @@
                 ui.status.textContent = 'Correct invalid custom widths or hues before previewing.';
                 return;
             }
-            preview.replaceChildren();
+            clearPreview();
             preview.className = 'definition-preview';
-            node('h3', 'Simplified draft preview — not the live profile renderer', preview);
-            const section = sections.find(item => item.id === picker.value);
-            for (const {id, properties: field} of section?.fields || []) {
-                const label = node('label', field.placeholder || field.label || id, preview);
-                const input = node('input', null, label);
-                input.disabled = true;
-                const value = field.default_value;
-                input.value = ['string', 'number', 'boolean'].includes(typeof value) ? String(value) : `[${field.type}: preserved; advanced rendering unavailable]`;
-                if (field.hlpMsg) node('p', field.hlpMsg, preview);
-            }
-            ui.status.textContent = 'Local preview only. No live fields, profile values, or files changed.';
+            previewPanel = window.HOAProfilePreviewPanel.mount(preview, adapter.export(), {
+                fetch: window.hoaFetch,
+                csrf: window.HOA_AUTHOR_CATALOG_CSRF,
+                registry: window.HOA_CONFIG.educationalOrganizations
+            });
+            ui.status.textContent = 'Profile renderer preview. Sample values are temporary; no profile or files are saved.';
         });
         ui.button('Inspect complete draft JSON', () => {
-            preview.replaceChildren();
+            clearPreview();
             node('pre', JSON.stringify(adapter.export(), null, 2), preview);
         });
         ui.button('Load backup into draft', async () => {
             if (saving) return;
             const requestedRevision = draftRevision;
+            const generation = previewGeneration;
             const response = await request({action: 'profile_backups'});
-            if (saving || !ui.dialog.isConnected || draftRevision !== requestedRevision) return;
+            if (saving || !ui.dialog.isConnected || draftRevision !== requestedRevision || generation !== previewGeneration) return;
             if (!Array.isArray(response.backups)) throw new Error('Invalid backup list.');
-            preview.replaceChildren();
+            clearPreview();
             node('h3', 'Load backup text into draft', preview);
             node('p', 'Only eligible text is copied onto the current definition. Loading replaces your current draft; saving still requires review and confirmation.', preview);
             if (!response.backups.length) {
@@ -507,8 +514,9 @@
             ui.button('Load selected backup', async () => {
                 if (!window.confirm('Replace this local draft with eligible text from the selected backup? Nothing is saved yet.')) return;
                 const submitted = draftRevision;
+                const recoveryGeneration = previewGeneration;
                 const recovered = await request({action: 'profile_recovery', backup: select.value, revision: result.revision});
-                if (saving || !ui.dialog.isConnected || draftRevision !== submitted) return;
+                if (saving || !ui.dialog.isConnected || draftRevision !== submitted || recoveryGeneration !== previewGeneration) return;
                 if (!recovered.definition || !Array.isArray(recovered.changes) || !Array.isArray(recovered.skipped)) throw new Error('Invalid recovery response.');
                 adapter = profileAdapter(result.source, recovered.definition);
                 sections = adapter.sections();

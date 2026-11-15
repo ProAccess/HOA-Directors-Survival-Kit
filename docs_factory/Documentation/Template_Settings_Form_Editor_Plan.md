@@ -630,32 +630,28 @@ Review also checks changed help text for complete expressions, permitted
 functions, known profile references and Symfony syntax. It does not evaluate
 expressions against profile values or validate dynamic options or live-form
 behavior; representative profiles remain necessary.
-The simplified disabled-control preview is deliberately not the live Vue profile
-renderer: it does not evaluate expressions, dynamic options, or file controls.
-The complete draft JSON is available for inspection.
+The profile draft preview uses the shared Vue renderer with isolated sample
+values and preview-safe services. The complete draft JSON is also available
+for inspection.
 Profile definition initialization is shared through `js/profile-form-initializer.js`
 and accepts an explicit definition, field map, section list and smart-select builder.
 The live initializer mutates the definition and maps passed to it. Its isolated
 entry point clones a JSON draft, creates a separate field map and section list,
-and uses only the restricted smart-select builder. A future preview must use
-that entry point, report initialization errors, and own its resulting state.
-The Forms Editor loads these helpers but does not yet mount a live-renderer
-preview. Expression/help services, validation and uploads still require separate
-preview policies. Smart-select option
+and uses only the restricted smart-select builder. The preview uses that
+entry point, reports initialization errors, and owns its resulting state.
+Smart-select option
 building is shared in `js/profile-smart-select.js`: the live form retains its
 legacy JavaScript label evaluation, while the isolated entry point permits only
 literal text, numeric literals, and indexed column references and rejects
 unsupported or ambiguous label syntax. Current definition labels produce the
-same results in both paths. A future preview must use the isolated entry point
-and report unsupported custom labels; it must not use legacy evaluation on a
-draft. These extractions alone do not provide an isolated or faithful
-live-renderer preview.
+same results in both paths. The preview uses the isolated entry point and
+reports unsupported custom labels; it does not use legacy evaluation on a
+draft.
 The tooltip, section, row and input components are now registered from
 `js/profile-form-components.js`, which is also loaded by the Forms Editor.
 The live page registers them at its original initialization point. Loading the
-module does not register components or mount a preview. The components still
-require explicit isolated root services and policies before they can safely be
-used in a preview.
+module alone does not register components or mount a preview. The preview root
+supplies explicit isolated services and policies.
 Row border defaults now come from the component's Vue root rather than the
 global definition, allowing separate roots to retain separate appearances.
 Row appearance interpolation also delegates to the root. The live root retains
@@ -671,7 +667,6 @@ than rendered. Future changes that permit editing appearance in an already
 initialized preview must revalidate before applying the changed values.
 The live interpolation loop uses an invocation-local index so nested rendering
 cannot overwrite another row's progress.
-Other component dependencies are not yet isolated.
 Smart-select processing uses the component root's field map for parent lookup,
 autofill and dependent-option refresh; concurrent selections keep their own
 column state. Dependent-option refresh calls the component root's builder; the
@@ -685,7 +680,7 @@ use a root-supplied portal container. The live form keeps its body-level portal;
 the isolated foundation requires the component to belong to its own open
 dialog and uses that dialog as the container. Components remove their portal
 and cancel pending blur processing when destroyed; refocusing cancels a pending
-blur as well. A future preview must mount inside the open dialog and preserve
+blur as well. The preview mounts inside the open dialog and preserves
 viewport-based portal positioning.
 Row-level validation markers are scoped to their row component, not the document.
 Section status markers are likewise scoped to their section component. Field
@@ -694,7 +689,7 @@ root keeps existing IDs, while a preview must provide unique IDs.
 `HOAProfilePreviewIdentifiers.create()` supplies a fresh secure UUID namespace
 for control names and IDs, section wrapper and collapse IDs, and field/section
 markers. It rejects missing names and unavailable secure UUID generation. The
-Forms Editor loads this policy but does not yet attach it to a preview root.
+preview root uses this policy for its isolated components.
 `HOAProfilePreviewFoundation.create()` combines independent draft data and
 identifiers with the isolated appearance, disable-rule and smart-select
 policies. It rejects smart-select updates to fields outside its own draft and
@@ -733,8 +728,8 @@ cancels queued work and active requests, rejects pending consumers and prevents
 late updates. `HOAProfilePreviewHelp.create()` binds an independent cache to
 one preview's draft fields and definitions, with explicit fetch and update
 callbacks and author-friendly errors. Its root-compatible help reader never
-accepts a source from the caller. A future preview root must refresh this
-service as needed and dispose it on teardown; it is not mounted yet.
+accepts a source from the caller. The preview root refreshes this service as
+needed and disposes it on teardown.
 `HOAProfileExpressionValues.fieldValue()` is shared by the live expression
 wrapper and the Forms Editor, so preview snapshots can use the same checkbox
 and field-value conversion without depending on live profile state.
@@ -746,7 +741,7 @@ The live capture service and `HOAProfilePreviewFieldEdits` share the field-only
 unlink rule; the preview policy binds it to its own draft and does not capture
 URL parameters or access browser storage. Preview roots must supply the
 appropriate draft-only organization metadata where needed; this policy does
-not initialize those fields and is not mounted yet.
+not initialize those fields.
 Button actions also delegate to the form root; the live root retains legacy
 JavaScript evaluation with the field component as its context.
 File selection and drops delegate to the form root; the live root owns the
@@ -754,8 +749,8 @@ upload and processing workflow. The shared input component no longer contains
 that workflow. `HOAProfilePreviewActions` blocks button execution and file
 uploads for fields belonging to the preview, reporting the restriction through
 an explicit notification or the field's upload status. It never evaluates draft
-actions or invokes upload services. A future preview must supply a visible
-notification callback; the policy is not mounted yet.
+actions or invokes upload services. The preview panel supplies visible
+notifications.
 Field and section components request validation, check snapshot freshness and
 trigger post-validation rechecks through the form root. The live root delegates
 to the existing live validation service. A preview requires a separate validation
@@ -766,12 +761,12 @@ through the read-only `profile_preview_validation` action, protected by its
 administrator, active-account and CSRF checks and request-size limit. The live
 validation endpoint remains unchanged. `HOAProfilePreviewValidation` projects
 the preview fields' checks, types and values, uses the shared request coordinator
-for response validation and stale-result handling, and provides disposal. A future
-preview root must supply visible status/error callbacks and dispose it on teardown;
-the service is not mounted yet. `HOAProfilePreviewRecheck` silently reapplies
+for response validation and stale-result handling, and provides disposal. The
+preview panel supplies visible status/error callbacks and the root disposes the
+service on teardown. `HOAProfilePreviewRecheck` silently reapplies
 current validation results only to the preview's own rendered sections, reporting
 completeness and errors through callbacks without touching live document controls.
-The future root must supply those callbacks and dispose the adapter on teardown.
+The preview root supplies those callbacks and disposes the adapter on teardown.
 Successful section proof
 display also delegates through the root; the
 live root still uses the shared expression evaluator and dialog. A preview must
@@ -800,29 +795,29 @@ types and values, with matching field keys, under the existing administrator,
 active-account, CSRF and request-size checks. `HOAProfilePreviewProof` binds
 that endpoint to isolated fields and sections, rejects stale results, reports
 errors through a required callback, and supports cancellation and disposal.
-The future root must check `isResultCurrent` immediately before displaying a
-result, provide visible error handling, and dispose the service. It does not
-mount the preview. The future display must use this safe output rather than
-reconstructing HTML from raw proof text or values.
+The preview root checks `isResultCurrent` immediately before displaying a
+result, provides visible error handling, and disposes the service. The panel
+displays the safe output without reconstructing HTML from raw proof text or
+values.
 `HOAProfilePreviewServices` composes the isolated foundation, help, validation,
 recheck, proof, action and field-edit policies with explicit callbacks and a
 single disposal method. `HOAProfilePreviewRoot.mount` can mount the shared
 components in an open dialog using those services, refreshing help when draft
 values change and disposing services with the Vue root. Callers must provide
-visible status, error and proof presentation, manage draft-only education
-metadata, and revalidate changed appearance. The Forms Editor does not yet
-invoke this mount or replace its simplified preview.
+visible status, error and proof presentation and manage draft-only education
+metadata. The Forms Editor mounts the panel from a cloned draft and disposes it
+when the draft or view changes or the dialog closes. Reopening the preview
+revalidates appearance.
 The disposable-browser root test exercises two simultaneous roots, field and
 section validation, draft-only proof output, dialog-owned dropdown portals,
 isolated teardown and the unchanged saved-definition revision.
 `HOAProfilePreviewPanel` supplies an accessible status, visible errors and
 section proof presentation to an isolated root. It hides displayed proof when
-sample values change and owns the root's teardown. The panel is not yet
-connected to the Forms Editor preview button.
+sample values change and owns the root's teardown. The Forms Editor preview
+button mounts this panel.
 Disable-rule debug logging delegates through each root, so preview components
 do not depend on the live page's `Logger` global.
-Uploads and other component behavior still use
-live or document-wide services and are not safe for a separate preview.
+Preview button actions and uploads are intentionally blocked.
 
 After reviewing the current draft, an administrator can confirm **Save profile
 definition**. The server independently checks permission, CSRF, revision,
@@ -839,7 +834,7 @@ Recovery matches field types exactly, so text from a backup with a different
 checkbox layout is skipped rather than restored.
 It does not write or restore the complete file; the result must be reviewed and
 explicitly saved. Some backup fields may not be eligible and are not restored.
-The simplified preview is not a substitute for testing representative profiles.
+The restricted preview is not a substitute for testing representative profiles.
 
 The jurisdiction splicer and profile editor use
 `ProfileDefinitionStore` to serialize cooperating writers, retain the exact
@@ -847,7 +842,7 @@ previous bytes in a uniquely named backup, and replace the definition atomically
 The standalone splicer calls the same implementation. It preserves existing
 country help and JSON object/array distinctions. The lock is advisory: manual
 edits and other nonparticipating writers are not protected from races.
-Validation-rule editing and live-renderer fidelity remain later work.
+Validation-rule editing and remaining preview fidelity checks remain later work.
 
 Verification:
 
