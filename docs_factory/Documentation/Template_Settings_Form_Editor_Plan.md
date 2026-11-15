@@ -667,7 +667,9 @@ root keeps existing IDs, while a preview must provide unique IDs.
 Section collapse targets use root-supplied IDs, retaining the existing live
 collapse IDs while allowing a preview to supply distinct ones. The section card
 no longer declares the same ID as its collapse panel. Other section and wrapper
-IDs still need isolation review.
+IDs still need isolation review. The field-row wrapper no longer repeats an
+unused literal ID; prompts for text-like, textarea and smart-select controls
+target their root-specific control IDs.
 Disable-rule target lookups and evaluation are routed through the form root.
 The live root retains JavaScript evaluation with the field component as its
 context; a preview must provide its own safe evaluator and surface failures.

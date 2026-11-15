@@ -27,4 +27,10 @@ assert.doesNotMatch(template, /id="input_textarea"/);
 assert.doesNotMatch(template, /for="option"/);
 assert.equal((template.match(/<label(?: style="margin: 0;")?><input type="(?:checkbox|radio)"/g) || []).length, 3,
     'Checkbox and radio option labels contain their controls.');
+const rowStart = source.indexOf("                Vue.component('input-items-row',");
+const rowEnd = source.indexOf("                Vue.component('input-item',", rowStart);
+assert.ok(rowStart >= 0 && rowEnd > rowStart);
+const rowTemplate = source.slice(rowStart, rowEnd);
+assert.match(rowTemplate, /:for="[^"]*\$root\.profileControlId\(item\.fldname\) : null"/);
+assert.doesNotMatch(rowTemplate, /for=item\.fldname|fld_\\' \+ \\'item\.fldname/);
 console.log('PASS profile control names preserve live names and use the root policy');

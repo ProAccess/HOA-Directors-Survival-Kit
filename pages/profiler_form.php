@@ -3681,9 +3681,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
                         <div :style="{clear: \'both\', float: \'left\'}">  
 
-                        <div class="prompt-col" v-if="item.fld.label !== undefined" :style="{width: item.fld.label_width, \'text-align\': item.fld.label_align}"><label for=item.fldname>{{item.fld.label}} </label></div>  
+                        <div class="prompt-col" v-if="item.fld.label !== undefined" :style="{width: item.fld.label_width, \'text-align\': item.fld.label_align}"><label :for="[\'text\', \'number\', \'tel\', \'email\', \'url\', \'textarea\', \'select_smart\'].includes(item.fld.type) ? $root.profileControlId(item.fldname) : null">{{item.fld.label}} </label></div>
 
-                        <div class="input-col" :id="\'fld_\' + \'item.fldname\'" :style="{\'display\': \'inline-block\'}">  
+                        <div class="input-col" :style="{\'display\': \'inline-block\'}">
 
                         <div class="input_field relative" :style="{\'z-index\': \'1\'}"><input-item ref="theInput" @iconAnim="getIconError" @triggerValidateSec="$emit(\'triggerValidateSec\')" @triggerremoveSecStatus="$emit(\'triggerremoveSecStatus\')" :section=\'section\' :fldname=\'item.fldname\' :fld=\'item.fld\' :type=\'item.fld.type\' :section_color=\'section_color\' :fldLabel=\'item.fld.placeholder\'></input-item></div><div v-if="item.fld.errCheck && !item.fld.optional && item.fld.type != \'checkbox\' && item.fld.type != \'checkbox_h\' && item.fld.type != \'radio\'" class="required_astrsk">*</div>
 
