@@ -3502,8 +3502,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             okToError = (iconError === "okToError" ? true : false);
                             errorToOk = (iconError === "errorToOk" ? true : false);
                             let useAnim = (iconError === "errorToOk" || iconError === "okToError" ? true : false);
-                            let err_element = document.getElementById("sec_err_icon_" + this.section_key);
-                            let ok_element = document.getElementById("sec_ok_icon_" + this.section_key);
+                            let err_element = this.$el.querySelector("#" + CSS.escape("sec_err_icon_" + this.section_key));
+                            let ok_element = this.$el.querySelector("#" + CSS.escape("sec_ok_icon_" + this.section_key));
                             if (useAnim && okToError) {
                                 err_element.classList.add("sec_err_icon_status"); // Show error icon
                                 ok_element.classList.remove("sec_ok_icon_status");
@@ -3511,7 +3511,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                                 err_element.classList.remove("sec_err_icon_status"); // Remove error icon
                                 ok_element.classList.add("sec_ok_icon_status");
                             }
-                            err_element = document.getElementById("sec_err_msg_" + this.section_key);
+                            err_element = this.$el.querySelector("#" + CSS.escape("sec_err_msg_" + this.section_key));
                             if (useAnim && okToError) {
                                 err_element.classList.add("sec_errMsg_status"); // Show error message
                             } else if (useAnim && errorToOk || this.newState === "ok") {
@@ -3546,11 +3546,11 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         },
 
                         removeSecStatus() {
-                            let ok_element = document.getElementById("sec_ok_icon_" + this.section_key);
-                            let err_element = document.getElementById("sec_err_icon_" + this.section_key);
+                            let ok_element = this.$el.querySelector("#" + CSS.escape("sec_ok_icon_" + this.section_key));
+                            let err_element = this.$el.querySelector("#" + CSS.escape("sec_err_icon_" + this.section_key));
                             ok_element.classList.remove("sec_ok_icon_status"); // Remove any error or ok icon
                             err_element.classList.remove("sec_err_icon_status");
-                            err_element = document.getElementById("sec_err_msg_" + this.section_key);
+                            err_element = this.$el.querySelector("#" + CSS.escape("sec_err_msg_" + this.section_key));
                             err_element.classList.remove("sec_errMsg_status"); // Remove any error message
                         },
 

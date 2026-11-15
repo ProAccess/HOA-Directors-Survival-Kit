@@ -43,19 +43,33 @@ assert.equal(otherElements.get('errMsgID_name').textContent, 'Other form error.'
 assert.ok(otherElements.get('icon_name').classes.has('fld_err_icon_status'));
 
 const start = source.indexOf('                        async validateSec(silent)');
-const end = source.indexOf('                        removeSecStatus()', start);
+const end = source.indexOf('                        getObjName(obj)', start);
 assert.ok(start >= 0 && end > start);
 const dialogs = [];
 const calls = [];
 const context = vm.createContext({
-    document: {getElementById: () => ({classList: {add() {}, remove() {}}})},
+    CSS: {escape: value => value},
     evalExpressionsSync: (_field, _description, text) => text,
     showDialog: dialog => dialogs.push(dialog),
     confetti() {},
     console: {log() {}},
 });
 vm.runInContext('var methods = {' + source.slice(start, end) + '};', context);
+function sectionMarkers() {
+    const markers = new Map();
+    for (const prefix of ['sec_err_icon_', 'sec_ok_icon_', 'sec_err_msg_']) {
+        const classes = new Set();
+        markers.set(prefix + 'ar_GovDocs_fields', {
+            classes,
+            classList: {add: name => classes.add(name), remove: name => classes.delete(name)}
+        });
+    }
+    return markers;
+}
+const markers = sectionMarkers();
+const otherMarkers = sectionMarkers();
 const section = {
+    $el: {querySelector: selector => markers.get(selector.slice(1))},
     $root: {$emit() {}},
     $refs: {theRow: [
         {$refs: {}},
@@ -71,14 +85,26 @@ assert.equal(context.methods.applySectionValidation.call(section, validResults, 
 assert.equal(dialogs.length, 1, 'Hidden upload rows must not prevent the verification dialog.');
 assert.match(dialogs[0].dialogMsg, /Proof text\./);
 assert.equal(section.section._section_errors, 0);
+assert.ok(markers.get('sec_ok_icon_ar_GovDocs_fields').classes.has('sec_ok_icon_status'));
+assert.equal(otherMarkers.get('sec_ok_icon_ar_GovDocs_fields').classes.size, 0);
 assert.equal(context.methods.applySectionValidation.call(section, validResults, true), 0);
 assert.equal(dialogs.length, 1, 'Silent validation must not show a dialog.');
 section.$refs.theRow.push({$refs: {theInput: [{fldname: 'other', applyValidationResult: result => ['', result.message]}]}});
 const invalidResults = {...validResults, other: {status: 'invalid', message: 'Required field.'}};
 assert.equal(context.methods.applySectionValidation.call(section, invalidResults, false), 1);
 assert.equal(section.section.section_errMsg, '1 issue ');
+assert.ok(markers.get('sec_err_icon_ar_GovDocs_fields').classes.has('sec_err_icon_status'));
+assert.ok(markers.get('sec_err_msg_ar_GovDocs_fields').classes.has('sec_errMsg_status'));
+assert.equal(otherMarkers.get('sec_err_icon_ar_GovDocs_fields').classes.size, 0);
 assert.equal(dialogs.length, 1, 'Invalid entries must not receive a verification dialog.');
 assert.deepEqual(calls, [validResults.name, validResults.name, validResults.name], 'Visible inputs must still be validated.');
+otherMarkers.get('sec_err_icon_ar_GovDocs_fields').classes.add('sec_err_icon_status');
+otherMarkers.get('sec_err_msg_ar_GovDocs_fields').classes.add('sec_errMsg_status');
+context.methods.removeSecStatus.call(section);
+assert.equal(markers.get('sec_err_icon_ar_GovDocs_fields').classes.size, 0);
+assert.equal(markers.get('sec_err_msg_ar_GovDocs_fields').classes.size, 0);
+assert.ok(otherMarkers.get('sec_err_icon_ar_GovDocs_fields').classes.has('sec_err_icon_status'));
+assert.ok(otherMarkers.get('sec_err_msg_ar_GovDocs_fields').classes.has('sec_errMsg_status'));
 const verifyStart = source.indexOf('        function sectionsVerify(silent, results)');
 const verifyEnd = source.indexOf('        async function genVerify(', verifyStart);
 assert.ok(verifyStart >= 0 && verifyEnd > verifyStart);
