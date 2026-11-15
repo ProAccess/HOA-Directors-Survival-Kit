@@ -578,8 +578,10 @@ and returns original and draft values for supported text properties and existing
 scalar defaults. It rejects changes to all other properties and preserves JSON
 objects and arrays. The action does not write any files. Invalid numeric input stays
 visible when switching sections and blocks preview and validation until corrected.
-This is a local edit-scope/type check, not validation of expressions, dynamic
-options, or live-form behavior.
+Review also checks changed help text for complete expressions, permitted
+functions, known profile references and Symfony syntax. It does not evaluate
+expressions against profile values or validate dynamic options or live-form
+behavior; representative profiles remain necessary.
 The simplified disabled-control preview is deliberately not the live Vue profile
 renderer: it does not evaluate expressions, dynamic options, or file controls.
 The complete draft JSON is available for inspection.

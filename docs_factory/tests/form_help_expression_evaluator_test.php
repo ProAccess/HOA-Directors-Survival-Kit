@@ -121,6 +121,7 @@ $values['assn_name'] = 'Redwood Acres';
 $values['formal_name'] = 'Redwood Acres HOA';
 $values['assn_type'] = 'homeowners';
 helpCheck(count($profileExpressions) >= 12, 'Expected existing profile help expressions.');
+$engine->validateMessages($messages, array_keys($types));
 $blankValues = array_fill_keys(array_keys($values), '');
 foreach ([
     'populated' => $values,

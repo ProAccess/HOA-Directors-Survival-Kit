@@ -31,6 +31,21 @@ rejectedDraft(fn() => $validator->validate($json, $draft, str_repeat('0', 64)), 
 $draft->ar_ID_fields->name_first->errCheck = '';
 rejectedDraft(fn() => $validator->validate($json, $draft, $revision), 'errCheck');
 
+$draft = json_decode($json, false, 64, JSON_THROW_ON_ERROR);
+$draft->ar_ID_fields->name_first->hlpMsg = 'Name: {ifThen(valueExists(assn_name), assn_name, "your association")}';
+checkDraft(count($validator->validate($json, $draft, $revision)['changes']) === 1, 'Valid changed help expression must pass.');
+foreach ([
+    'Unknown {missing_field}' => 'Unknown help value',
+    'Incomplete {assn_name' => 'incomplete expression',
+    'Nested {assn_name {city}}' => 'nested opening brace',
+    'Bad function {danger(assn_name)}' => 'Function not permitted',
+    'Bad syntax {ifThen(assn_name,)}' => 'help:',
+    'Object access {assn_name.foo}' => 'not permitted',
+] as $text => $error) {
+    $draft->ar_ID_fields->name_first->hlpMsg = $text;
+    rejectedDraft(fn() => $validator->validate($json, $draft, $revision), $error);
+}
+
 $fixture = '{"setup":{"config":{"unknown":{},"list":[]},"field":{"type":"number","default_value":1,"options":{},"unknown":{"x":[]}}}}';
 $rev = hash('sha256', $fixture);
 $copy = fn() => json_decode($fixture, false, 64, JSON_THROW_ON_ERROR);

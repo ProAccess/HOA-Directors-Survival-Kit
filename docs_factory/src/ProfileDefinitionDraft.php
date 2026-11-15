@@ -57,6 +57,22 @@ final class ProfileDefinitionDraft
                 }
             }
         }
+        $names = [];
+        foreach ($original as $section) {
+            if (!$section instanceof stdClass) continue;
+            foreach ($section as $name => $field) {
+                if ($field instanceof stdClass && isset($field->type) && is_string($field->type)) {
+                    $names[] = $name;
+                }
+            }
+        }
+        $help = [];
+        foreach ($changes as $change) {
+            if ($change['property'] === 'hlpMsg') {
+                $help[$change['section'] . '.' . $change['field']] = $change['after'];
+            }
+        }
+        (new FormHelpExpressionEvaluator())->validateMessages($help, $names);
         return ['changes' => $changes];
     }
 

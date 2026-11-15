@@ -181,7 +181,7 @@
         const result = await request({action: 'profile'});
         const adapter = profileAdapter(result.source);
         const ui = shell('Profile definition — inspection and local draft preview');
-        node('p', 'Administrator local draft only. Edit supported labels, help, and simple defaults, then validate and review changes. There is no profile-definition Save action. Setup, appearance, options, expressions, and unknown properties are preserved. Validation checks supported edits and value types only; it does not evaluate expressions, dynamic options, or the live form.', ui.body);
+        node('p', 'Administrator local draft only. Edit supported labels, help, and simple defaults, then validate and review changes. There is no profile-definition Save action. Setup, appearance, options, expressions, and unknown properties are preserved. Review checks changed help expression syntax, functions, and field references; it does not test expression results, dynamic options, or the live form.', ui.body);
         const preview = node('div', null, ui.body);
         const editor = node('div', null, ui.body);
         const sections = adapter.sections();
@@ -263,7 +263,7 @@
                 node('p', `Before: ${change.beforePresent ? JSON.stringify(change.before) : '(not present)'}`, box);
                 node('p', `After: ${JSON.stringify(change.after)}`, box);
             }
-            ui.status.textContent = `Supported edits validated: ${checked.changes.length} change(s). Expressions and live-form behavior were not validated.`;
+            ui.status.textContent = `Supported edits validated: ${checked.changes.length} change(s). Help expression results and live-form behavior were not tested.`;
         });
         ui.button('Preview local draft', () => {
             if (invalidDefaults.size) {

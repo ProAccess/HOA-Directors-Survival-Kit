@@ -104,6 +104,11 @@ async function runFormDefinitionEditorTests(folder) {
             forged.ar_ID_fields.name_first.errCheck = '';
             const forgedResult = await api({action: 'profile_validate', revision: profileBefore.revision, definition: forged});
             check(!forgedResult.success && forgedResult.status === 422, 'Unsupported profile edits must be rejected on the server.');
+            const invalidHelp = JSON.parse(JSON.stringify(profileBefore.source));
+            invalidHelp.ar_ID_fields.name_first.hlpMsg = 'Name: {unknown_profile_field}';
+            const invalidHelpResult = await api({action: 'profile_validate', revision: profileBefore.revision, definition: invalidHelp});
+            check(!invalidHelpResult.success && invalidHelpResult.status === 422 &&
+                invalidHelpResult.error.includes('unknown_profile_field'), 'Invalid help must be rejected with its unknown reference.');
             const badCsrf = await api({action: 'profile_validate', revision: profileBefore.revision, definition: profileBefore.source, csrf: 'invalid'});
             check(!badCsrf.success && badCsrf.status === 403, 'Profile validation must reject invalid CSRF.');
             await HOAFormDefinitionEditor.openProfile();
