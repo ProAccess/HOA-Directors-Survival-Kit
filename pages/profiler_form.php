@@ -3767,7 +3767,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             if (this.fld.hlpMsg == undefined) { // Ensure help message exists
                                 this.fld.hlpMsg = "";
                             }
-                            return HOAProfileHelp.read(this.fld.hlpMsg, fields, formsdata);
+                            return this.$root.readProfileFieldHelp(this.fld.hlpMsg);
                         },
 
                         screenAndReformatInput(event) {
@@ -4457,6 +4457,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         //InputSection: InputSection,
                     },
                     methods: {
+                        readProfileFieldHelp(text) {
+                            return HOAProfileHelp.read(text, fields, formsdata);
+                        },
                         buildProfileSmartSelectOptions(field, parentValue) {
                             return buildSmartSelectFieldOpts(field, parentValue);
                         },
