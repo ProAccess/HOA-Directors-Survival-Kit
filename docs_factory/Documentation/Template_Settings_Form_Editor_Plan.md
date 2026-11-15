@@ -790,8 +790,11 @@ It uses Symfony semantics and unsupported expressions fail explicitly.
 escapes every evaluated value. In literal proof text it preserves only
 attribute-free `em` and `br` tags, escaping all other markup; HTML entities
 are treated as literal text. It rejects malformed or unsupported expressions
-and proofs with more than 200 expressions. It does not provide an endpoint
-or mount the preview. The future display must use this safe output rather than
+and proofs with more than 200 expressions. The read-only
+`profile_preview_proof` Forms Editor action accepts explicit draft proof text,
+types and values, with matching field keys, under the existing administrator,
+active-account, CSRF and request-size checks. It does not mount the preview.
+The future display must use this safe output rather than
 reconstructing HTML from raw proof text or values.
 Uploads and other component behavior still use
 live or document-wide services and are not safe for a separate preview.

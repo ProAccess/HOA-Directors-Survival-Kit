@@ -37,10 +37,31 @@ try {
     }
     $admin = (int)$user['user_type'] === USER_TYPE_ADMIN;
     $action = $request['action'] ?? '';
-    if (in_array($action, ['profile', 'profile_validate', 'profile_preview_validation', 'profile_save', 'profile_backups', 'profile_recovery'], true)) {
+    if (in_array($action, ['profile', 'profile_validate', 'profile_preview_validation', 'profile_preview_proof', 'profile_save', 'profile_backups', 'profile_recovery'], true)) {
         if (!$admin) {
             http_response_code(403);
             throw new RuntimeException('Administrator access is required to inspect profile definitions.');
+        }
+        if ($action === 'profile_preview_proof') {
+            $objectRequest = json_decode($raw, false, 64, JSON_THROW_ON_ERROR);
+            if (!$objectRequest instanceof stdClass ||
+                !is_string($objectRequest->proof ?? null) ||
+                !($objectRequest->types ?? null) instanceof stdClass ||
+                !($objectRequest->values ?? null) instanceof stdClass ||
+                array_diff(array_keys($request), ['action', 'csrf', 'proof', 'types', 'values'])) {
+                throw new InvalidArgumentException('Preview proof requires text and type and value objects.');
+            }
+            foreach ($objectRequest->values as $value) {
+                if (is_array($value)) {
+                    throw new InvalidArgumentException('Preview proof checkbox values must be objects.');
+                }
+            }
+            $html = (new \HOAKit\ProfilePreviewProofRequest())->render(
+                $request['proof'], $request['types'], $request['values']
+            );
+            echo json_encode(['success' => true, 'read_only' => true, 'html' => $html],
+                JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE);
+            exit;
         }
         if ($action === 'profile_preview_validation') {
             $objectRequest = json_decode($raw, false, 64, JSON_THROW_ON_ERROR);
