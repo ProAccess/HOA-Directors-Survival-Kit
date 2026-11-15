@@ -688,6 +688,12 @@ root keeps existing IDs, while a preview must provide unique IDs.
 for control names and IDs, section wrapper and collapse IDs, and field/section
 markers. It rejects missing names and unavailable secure UUID generation. The
 Forms Editor loads this policy but does not yet attach it to a preview root.
+`HOAProfilePreviewFoundation.create()` combines independent draft data and
+identifiers with the isolated appearance, disable-rule and smart-select
+policies. It rejects smart-select updates to fields outside its own draft and
+propagates unsupported expressions. It is not a complete Vue root: validation,
+help, proof, upload, button, field-edit and error-reporting services must still
+be supplied before mounting. Appearance substitution does not sanitize CSS.
 Section validation keeps error counts and status-transition flags local to each
 invocation, rather than writing shared JavaScript globals.
 Section collapse targets use root-supplied IDs, retaining the existing live
