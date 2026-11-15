@@ -8,6 +8,7 @@ const { execFileSync } = require('node:child_process');
 
 const root = path.resolve(__dirname, '../..');
 const source = fs.readFileSync(path.join(root, 'js/ed-org-capture.js'), 'utf8');
+const fieldEdits = fs.readFileSync(path.join(root, 'js/ed-org-field-edits.js'), 'utf8');
 const config = fs.readFileSync(path.join(root, 'docs_factory/config.php'), 'utf8');
 const registryStart = config.indexOf('$educational_organizations = [');
 const registryEnd = config.indexOf('$session_timeout', registryStart);
@@ -42,6 +43,7 @@ function setup(search = '', stored = {}, blockedStorage = false) {
     const context = vm.createContext({
         window, URLSearchParams, console: { log() {}, warn: (...args) => warnings.push(args) },
     });
+    vm.runInContext(fieldEdits, context);
     vm.runInContext(source, context);
     return { api: window.hoaEdOrgCapture, storage, warnings, context };
 }
@@ -269,7 +271,8 @@ test('real profile assignment integrates registry fields on every profile load',
 
 test('all active capture pages supply the shared registry before loading the helper', () => {
     const partial = fs.readFileSync(path.join(root, 'docs_factory/educational_org_config.php'), 'utf8');
-    assert.ok(partial.indexOf('window.HOA_CONFIG.educationalOrganizations =') < partial.indexOf('<script src="/js/ed-org-capture.js"'));
+    assert.ok(partial.indexOf('window.HOA_CONFIG.educationalOrganizations =') < partial.indexOf('<script src="/js/ed-org-capture.js?'));
+    assert.ok(partial.indexOf('<script src="/js/ed-org-field-edits.js?') < partial.indexOf('<script src="/js/ed-org-capture.js?'));
     for (const file of ['index.php', 'pages/profiler_form.php']) {
         const page = fs.readFileSync(path.join(root, file), 'utf8');
         assert.match(page, /require __DIR__ .*educational_org_config\.php/);

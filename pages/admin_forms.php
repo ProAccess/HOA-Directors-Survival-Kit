@@ -81,6 +81,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
     <script src="/js/bootstrap-4.4.1.js"></script>
     <script>
         window.HOA_CONFIG = {url_base: '/'};
+        window.HOA_CONFIG.educationalOrganizations = <?php echo json_encode($educational_organizations, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>;
         window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalog_csrf'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>;
         window.hoaFetch = window.fetch.bind(window);
     </script>
@@ -95,6 +96,8 @@ if (empty($_SESSION['author_catalog_csrf'])) {
     <script src="/js/profile-validation.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/profile-validation.js'); ?>"></script>
     <script src="/js/profile-preview-validation.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/profile-preview-validation.js'); ?>"></script>
     <script src="/js/profile-preview-actions.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/profile-preview-actions.js'); ?>"></script>
+    <script src="/js/ed-org-field-edits.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/ed-org-field-edits.js'); ?>"></script>
+    <script src="/js/profile-preview-field-edits.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/profile-preview-field-edits.js'); ?>"></script>
     <script src="/js/profile-preview-identifiers.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/profile-preview-identifiers.js'); ?>"></script>
     <script src="/js/profile-appearance.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/profile-appearance.js'); ?>"></script>
     <script src="/js/profile-disable-rules.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/profile-disable-rules.js'); ?>"></script>

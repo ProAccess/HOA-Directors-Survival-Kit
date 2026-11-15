@@ -734,9 +734,12 @@ and field-value conversion without depending on live profile state.
 `HOATemplateBalancedExpressions.find()` exposes the existing balanced-expression
 parser to both pages; the live global wrapper and expression analysis remain in
 the profile page. Preview help uses both shared helpers without live profile state.
-Field edits delegate education-organization metadata handling to the form root;
-the live root retains the existing unlink helper and profile fields. A preview
-must supply its own edit handler rather than invoking the live implementation.
+Field edits delegate education-organization metadata handling to the form root.
+The live capture service and `HOAProfilePreviewFieldEdits` share the field-only
+unlink rule; the preview policy binds it to its own draft and does not capture
+URL parameters or access browser storage. Preview roots must supply the
+appropriate draft-only organization metadata where needed; this policy does
+not initialize those fields and is not mounted yet.
 Button actions also delegate to the form root; the live root retains legacy
 JavaScript evaluation with the field component as its context.
 File selection and drops delegate to the form root; the live root owns the

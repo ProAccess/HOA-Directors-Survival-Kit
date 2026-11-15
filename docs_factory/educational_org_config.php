@@ -6,4 +6,5 @@
         edu_id: <?php echo json_encode($default_edu_id); ?>
     };
 </script>
-<script src="/js/ed-org-capture.js"></script>
+<script src="/js/ed-org-field-edits.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/ed-org-field-edits.js'); ?>"></script>
+<script src="/js/ed-org-capture.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/ed-org-capture.js'); ?>"></script>

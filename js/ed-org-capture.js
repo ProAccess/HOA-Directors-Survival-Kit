@@ -5,6 +5,10 @@
     // Pages that load this script without the registry partial skip capture.
     if (!registry) return;
     const fieldNames = [...new Set(['edu_id', ...Object.values(registry).flatMap(Object.keys)])];
+    if (typeof window.HOAEducationalOrgFieldEdits?.create !== 'function') {
+        throw new Error('Educational organization field editing is unavailable.');
+    }
+    const handleFieldEdit = window.HOAEducationalOrgFieldEdits.create(registry);
     let urlId = '';
     let rememberedId = '';
 
@@ -85,28 +89,6 @@
         for (const [key, value] of Object.entries(registry[id])) {
             fieldsObj[key].value = value;
         }
-    }
-
-    // A user edit that departs from the linked registry entry unlinks the profile from edu_id,
-    // so the edit is not overwritten by the registry on the next load.
-    function handleFieldEdit(fieldsObj, name) {
-        if (name === 'edu_id' || !fieldNames.includes(name) || !fieldsObj.edu_id) return false;
-        const id = normalize(fieldsObj.edu_id.value);
-        if (!isKnown(id)) return false;
-        const edited = String(fieldsObj[name]?.value ?? '');
-        if (edited === String(registry[id][name] ?? '')) return false;
-        fieldsObj.edu_id.value = '';
-        for (const key of fieldNames) {
-            if (key !== 'edu_id' && fieldsObj[key] && !isUserEditable(fieldsObj[key])) {
-                fieldsObj[key].value = '';
-            }
-        }
-        return true;
-    }
-
-    // Registry-only fields (e.g., edu_org_logo) have no form label/placeholder.
-    function isUserEditable(field) {
-        return Object.prototype.hasOwnProperty.call(field, 'placeholder');
     }
 
     function clearStored() {
